@@ -1,0 +1,12 @@
+# Repo-root ignores (each project may also have its own .gitignore)
+.DS_Store
+**/.DS_Store
+
+# Python
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Secrets — never commit
+**/.env
+**/.streamlit/secrets.toml
