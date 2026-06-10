@@ -1,0 +1,35 @@
+"""Central configuration for Project Nexus.
+
+All tunable parameters live here so that app.py / compare.py / ui.py stay clean.
+Values can be overridden via environment variables (handy for swapping models).
+"""
+
+import os
+
+# --- Model selection -------------------------------------------------------
+# Generation: Nebius AI Studio (hosted Llama-3.3-70B). Requires NEBIUS_API_KEY.
+#   Measured ~1.5s/call -- Nebius is used here because that is the high-frequency
+#   path where it performs well. (Its only embedding model is an 8B monster at
+#   ~15s/call, so embeddings are kept local instead.)
+# Embeddings: local FastEmbed (ONNX) -> FAISS. Fast, no network, no billing.
+# Judge: Nebius Qwen3-32B -- a DIFFERENT model family from the Llama generator,
+#   so the judge never grades answers written by its own model (no self-bias).
+MODEL_LLM = os.getenv("MODEL_LLM", "meta-llama/Llama-3.3-70B-Instruct")
+MODEL_EMBED = os.getenv("MODEL_EMBED", "BAAI/bge-small-en-v1.5")
+MODEL_JUDGE = os.getenv("MODEL_JUDGE", "Qwen/Qwen3-32B")
+
+# Production embeddings (Pinecone). Hosted Google Gemini by default; needs
+# GEMINI_API_KEY. The in-memory app.py keeps using local MODEL_EMBED above.
+MODEL_EMBED_PROD = os.getenv("MODEL_EMBED_PROD", "models/gemini-embedding-001")
+
+# Generation temperature. Kept low for factual, deterministic answers.
+TEMPERATURE = float(os.getenv("NEXUS_TEMPERATURE", "0.0"))
+
+# --- Vector RAG baseline parameters ---------------------------------------
+CHUNK_SIZE = 300
+CHUNK_OVERLAP = 50
+RETRIEVER_K = 2
+
+# --- GraphRAG parameters ---------------------------------------------------
+GRAPH_HOPS = 2  # breadth-first traversal depth outward from matched seeds
+FUZZY_CUTOFF = 0.72  # difflib character-similarity threshold for node matching

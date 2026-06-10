@@ -1,0 +1,496 @@
+# Project Nexus — Overview, Design & Architecture
+
+> **Value proposition.** Project Nexus helps creative-agency leadership and
+> production teams answer complex, multi-hop relationship and
+> resource-allocation questions from cross-functional brand campaigns, scripts,
+> style guides, and executive decision logs — in a side-by-side Streamlit
+> comparison dashboard, targeting **95% faithfulness** and **90% relevance**.
+
+---
+
+## 1. Overview
+
+### 1.1 The problem
+
+Creative agencies accumulate knowledge that is *relational by nature* but
+*stored as disconnected prose*: who worked on which campaign, which skill they
+used, what tool a decision involved, who proposed an idea, and who signed off.
+The questions leadership actually asks are **multi-hop**:
+
+- *"Who approved the virtual-sets decision on the Lumina campaign, and what tool did it involve?"* → decision → approver **and** decision → tool.
+- *"Who has Spark AR Filter Design skill, and what campaign did they use it on?"* → skill → person → campaign.
+- *"Which copywriter proposed the palette shift, and who approved it?"* → decision → proposer **and** decision → approver.
+
+A single document rarely contains the whole answer; the facts are scattered
+across people, projects, skills, tools, and decision logs. Classic
+"retrieve-the-most-similar-chunks" RAG can miss the connective tissue.
+
+### 1.2 What Project Nexus is
+
+A **comparison workbench** that runs the *same* question through two retrieval
+strategies and shows them side by side:
+
+| | Vector RAG (baseline) | Stateful GraphRAG |
+|---|---|---|
+| Retrieval unit | Top-k similar text chunks | A traversed 2-hop subgraph + attached docs |
+| Strength | Simple, cheap, good on local facts | Follows relationships across entities |
+| Backed by | FAISS embeddings | NetworkX knowledge graph + LangGraph state machine |
+
+The goal is not just to answer questions, but to make the **mechanism**
+visible — including a live, interactive PyVis rendering of exactly which graph
+paths the answer was built from.
+
+---
+
+## 2. System Architecture
+
+### 2.1 Component map
+
+```
+                        ┌──────────────────────────────────────┐
+                        │  ui.py  (Streamlit dashboard)          │
+                        │  • 3 scenario buttons                  │
+                        │  • split-screen: Vector | GraphRAG     │
+                        │  • PyVis interactive subgraph render   │
+                        └───────────────┬────────────────────────┘
+                                        │ imports
+                ┌───────────────────────┴────────────────────────┐
+                │                  app.py (engine)                 │
+                │                                                  │
+   ┌────────────┴─────────────┐              ┌────────────────────┴───────────┐
+   │ run_vector_rag_baseline  │              │  run_graph_rag_pipeline          │
+   │  FAISS + LCEL chain      │              │  LangGraph 3-node state machine  │
+   └────────────┬─────────────┘              └────────────────────┬───────────┘
+                │                                                  │
+   ┌────────────┴─────────────┐              ┌────────────────────┴───────────┐
+   │ FastEmbed (ONNX, LOCAL)  │              │ NetworkX MultiDiGraph (55 nodes,│
+   │ → FAISS (+ disk cache)   │              │ 75 edges) + 2-hop BFS traversal │
+   └────────────┬─────────────┘              └────────────────────┬───────────┘
+                └──────────────────┬───────────────────────────────┘
+                                   │
+                  ┌────────────────┴───────────────┐   ┌────────────────────┐
+                  │ Nebius Llama-3.3-70B            │   │ config.py / mock_  │
+                  │   (generation + extraction)     │   │ data.py (KB+graph) │
+                  │ Nebius Qwen3-32B (eval judge)   │   └────────────────────┘
+                  └─────────────────────────────────┘
+```
+
+### 2.2 Technology stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Generation LLM | **Nebius** `meta-llama/Llama-3.3-70B-Instruct` | Hosted Llama; ~1.5s/call — used on the high-frequency path where it performs well |
+| Embeddings | **Local** FastEmbed `BAAI/bge-small-en-v1.5` (ONNX) | No torch, ~2s import, no network/billing. *(Nebius's only embedding model is an 8B one at ~15s/call — far too slow, so embeddings stay local.)* |
+| Eval judge | **Nebius** `Qwen/Qwen3-32B` | A *different* model family from the generator → no self-grading bias |
+| Vector store | FAISS (in-memory + on-disk cache) | Zero-setup similarity search; corpus embedded once and reloaded |
+| Graph | NetworkX `MultiDiGraph` | Typed directed edges, easy traversal |
+| Orchestration | LangGraph `StateGraph` | Explicit, inspectable multi-step state |
+| Composition | LangChain LCEL + Pydantic structured output | Declarative chains, typed extraction |
+| UI | Streamlit + PyVis | Side-by-side scoreboard + live graph viz |
+| Packaging | `uv` (pyproject + uv.lock) | Reproducible, fast installs |
+
+> **Why Nebius for generation, not embeddings?** Generation is the
+> high-frequency call (3+ per question); embedding is one query per question.
+> Measured latency: Nebius generation **~1.5s**, Nebius embedding **~14.7s**.
+> So Nebius lands on generation, embeddings stay local — the fast combination.
+
+---
+
+## 3. Data Model
+
+The synthetic knowledge base (`mock_data.py`) models a creative agency. Every
+item's `id` doubles as a graph node identifier.
+
+### 3.1 Entities (graph node kinds)
+
+| Kind | Count | Examples |
+|---|---|---|
+| person | 14 | Sarah Jenkins (ECD), Kai Tanaka (copywriter), Elena Rostova (AR designer), Tom Becker (DP), Mei Lin (jr. copywriter) |
+| campaign | 7 | Lumina Electric SUV, Apex Wearables, Pulse Athletics Super Bowl, Aurora Bank, Cosmo Trailer |
+| skill | 10 | Spark AR Filter Design, Virtual Production, Copywriting, Sound Design, Cinematography |
+| tool | 8 | Unreal Engine 5, Spark AR Studio, DaVinci Resolve, Pro Tools, Figma |
+| decision | 6 | "Utilize Virtual Production Stages over Location Scouting", "Use Practical Pyrotechnics over CGI" |
+| document | 10 | Lumina Production Memo, Apex Rebrand Brief, + 2 unlinked distractor docs |
+
+> **Distractors by design.** Several entities deliberately overlap with the
+> benchmark answers — e.g. *Mei Lin* is a second copywriter, *Carlos Mendez*
+> also worked on Lumina and knows Virtual Production, and the *Agency Skills
+> Matrix* / *Q4 Resourcing Plan* documents are added to the vector corpus but
+> left **unlinked** in the graph. This tests whether each pipeline can stay
+> precise under noise rather than on a frictionless toy set.
+
+### 3.2 Relationship schema (13 edge types, 75 edges)
+
+```
+APPROVED_BY, PROPOSED_BY, HAS_DECISION, INVOLVES_TOOL, APPLIES_SKILL,
+HAS_SKILL, USED_SKILL, USES_TOOL, WORKED_ON, LEADS, DOCUMENTED_IN,
+AUTHORED_WITH, MEMBER_OF
+```
+
+These typed, directed edges are the connective tissue GraphRAG traverses and
+that flat vector RAG never sees explicitly.
+
+### 3.3 Deliberate design property
+
+The data is **engineered to be multi-hop**: answers live across several
+entities, and documents are *also* linked to graph nodes so GraphRAG can attach
+supporting prose. This is what makes the two strategies comparable on the same
+corpus.
+
+---
+
+## 4. Pipeline 1 — Vector RAG Baseline
+
+`run_vector_rag_baseline(question)` in `app.py`:
+
+1. **Flatten** every entity list into descriptive string blocks
+   (e.g. *"PERSON: Sarah Jenkins is an Executive Creative Director…"*).
+2. **Chunk** the prose documents with
+   `RecursiveCharacterTextSplitter(chunk_size=300, chunk_overlap=50)`.
+3. **Embed** all texts with local FastEmbed and build a **FAISS** store. The
+   index is **persisted to disk** (`.faiss_cache/<hash>`, keyed on corpus +
+   model) so the embedding cost is paid once and reloaded on later runs.
+4. **Retrieve** the top **k** chunks (`RETRIEVER_K`, default **2**) and run an
+   LCEL chain: `retriever → prompt → llm → StrOutputParser`.
+5. **Grounding prompt:** *"answer using only the retrieved context… name every
+   person, project, tool, and decision… if context is insufficient, say so."*
+
+Returns `{"answer", "retrieved_context"}`.
+
+**Limitation by design:** retrieval is similarity-only. If the connecting fact
+sits in a chunk that isn't in the top-k (e.g. a tight `RETRIEVER_K`, at scale,
+or behind distractors), the answer degrades — vector RAG has no notion of
+*relationships*. This is exactly what the k=2 results in §6 expose.
+
+---
+
+## 5. Pipeline 2 — Stateful GraphRAG (LangGraph)
+
+`run_graph_rag_pipeline(question)` compiles a 3-node `StateGraph` over a shared
+`GraphRAGState` (`question`, `extracted_entities`, `extracted_relations`,
+`seed_nodes`, `graph_facts`, `document_contexts`, `final_answer`).
+
+```mermaid
+flowchart LR
+    START --> extract[Node 1: LLM Extractor]
+    extract --> link[Node 2: Linker + 2-hop Traversal]
+    link --> generate[Node 3: Context Blender + Generator]
+    generate --> END
+```
+
+**Node 1 — LLM Extractor.** A LangChain chain with
+`llm.with_structured_output(ExtractedQuery)` (Pydantic) isolates the concrete
+**keywords** and probed **relation types** from the question.
+
+**Node 2 — Linker & Subgraph Traversal.** A pure-Python routing function maps
+keywords to canonical node ids via a cascade: exact → substring → `difflib`
+fuzzy (cutoff 0.72) → `TOPIC_FALLBACKS` (colloquial phrase map), plus a
+whole-question fallback safety net. From the matched **seed nodes** it runs a
+**2-hop breadth-first traversal** (treating directed edges as bidirectional for
+reachability), collects every typed edge in the subgraph as a fact string
+(`A --[RELATION]--> B`), and grabs the prose of any document nodes on the path.
+
+**Node 3 — Context Blender & Generator.** Blends the graph facts (primary
+source of truth) and document snippets (supporting prose) into one structured
+context window and generates the answer.
+**Grounding prompt:** *"Treat the structured graph facts as the primary source
+of truth and use document snippets only for supporting prose detail…"*
+
+Returns `{"answer", "retrieved_context"}` where `retrieved_context` =
+graph facts + document prose.
+
+---
+
+## 6. Evaluation Framework & Results
+
+### 6.1 Method (`compare.py`)
+
+**Four scenarios**: three multi-hop questions (each with a gold list of target
+entities the answer *must* name) plus one **out-of-bounds refusal** scenario
+(nothing in the KB matches — the correct behavior is to decline). Each question
+is run through **both** pipelines inside a `get_usage_metadata_callback()`
+(cross-provider token counter). The harness reports:
+
+- For the refusal scenario, **success = a clean refusal** (no hallucination),
+  shown as `Refused ✅` / `Answered ❌`; faithfulness/relevance are skipped
+  (judging a decline isn't meaningful). It exercises the §7.1 guardrails.
+
+For the three multi-hop scenarios it reports four metrics:
+
+- **Recall** — case-insensitive substring containment of each gold target
+  across the answer **and** the retrieved context.
+- **Faithfulness** (0–100) — **LLM-as-judge**: are the answer's claims supported
+  by the retrieved context (no hallucination)?
+- **Relevance** (0–100) — **LLM-as-judge**: does the answer address the question?
+- **Total tokens** — pipeline LLM consumption (the judge's own calls are
+  excluded so they don't distort pipeline cost).
+
+The judge is a **Nebius `Qwen/Qwen3-32B`** chain with Pydantic structured output
+(`JudgeScore`) — deliberately a *different model family* from the Llama
+generator, so it never grades its own model's output. Its score fields accept
+`int | str` and coerce to a clamped 0–100 int, because some tool calls emit
+numbers as quoted strings.
+
+### 6.2 Results (at `RETRIEVER_K = 2`)
+
+| Scenario | Targets | Recall (V / G) | Faithfulness (V / G) | Relevance (V / G) | Tokens (V / G) |
+|---|---|---|---|---|---|
+| 1 — Lumina virtual sets approver + tool | 4 | 100% / 100% | 95 / 100 | 95 / 100 | 254 / 1,122 |
+| 2 — Spark AR skill → person → campaign | 3 | **33% / 100%** | 100 / 100 | 100 / 100 | 239 / 968 |
+| 3 — Apex palette proposer + approver | 4 | 100% / 100% | 100 / 100 | 100 / 100 | 247 / 1,120 |
+| **Aggregate** | | **77.8% / 100%** | **98 / 100** | **98 / 100** | **740 / 3,210** |
+
+*(V = Vector RAG, G = GraphRAG. 55-node / 75-edge corpus, judged by Qwen3-32B.)*
+
+In Scenario 2 the Vector baseline missed **Elena Rostova** and **Neon Pulse
+Music Festival Promo** — the answer-bearing chunks ranked just below the top-2
+cutoff. GraphRAG reached them by traversing `Spark AR Filter Design → Elena
+Rostova → Neon Pulse`.
+
+### 6.3 How to read these results
+
+- **GraphRAG clearly wins on multi-hop recall under a tight retrieval budget:**
+  100% vs Vector RAG's 77.8%. It does not depend on similarity ranking — it
+  walks the relationship edges to the answer.
+- **The independent judge is discriminating, not a rubber stamp:** it scored the
+  Vector baseline **95** (not 100) on Scenario 1 faithfulness/relevance,
+  yielding a 98 aggregate. A judge that finds *some* fault is more credible than
+  one that always says 100.
+- **The cost trade-off is real:** GraphRAG uses ~**4× the tokens** (feeding both
+  structured facts and supporting prose to the generator).
+- **`RETRIEVER_K` is the dial.** At a generous `k=8` both pipelines hit 100% —
+  the corpus is small enough that the answer chunk is usually retrieved. At
+  `k=2` the baseline's blind spot appears. The tighter budget mimics what
+  happens at scale, where the right chunk falls outside the top-k window.
+
+### 6.4 Where GraphRAG pulls ahead (general principle)
+
+1. **Tight retrieval budget / scale** — demonstrated above; the relevant chunk
+   falls outside top-k for similarity search, but graph traversal is
+   deterministic. *(Reproduce: set `RETRIEVER_K=2` and re-run `compare.py`.)*
+2. **Facts with no single source document** — if a relationship exists *only* as
+   a graph edge (strip the answer sentence from the prose), vector RAG has
+   nothing to retrieve while GraphRAG still traverses to it.
+3. **Aggregation across hops** — "list everyone who used tool X across all
+   campaigns approved by Y" is a graph query, not a similarity query.
+
+---
+
+## 7. Quality: Faithfulness & Relevance
+
+The value proposition targets **95% faithfulness** (the answer is supported by
+retrieved context, no hallucination) and **90% relevance** (the answer actually
+addresses the question). These are pursued through specific design choices:
+
+- **Grounding prompts** in both pipelines explicitly forbid guessing and
+  require an "insufficient context" admission.
+- **Structured graph facts as primary source of truth** reduce the surface for
+  fabrication in the GraphRAG path.
+- **Temperature 0.0** for deterministic, conservative generation.
+- **Recall = 100%** on the benchmark means the necessary facts are *present* in
+  context, which is a precondition for faithful answers.
+
+**Measured (LLM-as-judge):** the harness scores both metrics directly, using an
+**independent judge** (Qwen3-32B) that is a *different model family* from the
+Llama generator — so it does not grade its own output. On the current suite the
+generator scores **faithfulness 98–100 and relevance 98–100**, meeting the
+95%/90% targets, while the judge still docked the Vector baseline to 95 on one
+scenario (so it isn't rubber-stamping).
+
+**Honesty note — interpret with care.** These scores come from **3 scenarios on
+a small, clean, hand-authored corpus**. The self-grading-bias concern is
+addressed (separate judge family), but a perfect-ish score still means "no
+contradictions on an easy set," **not** a statistically robust 95/90 guarantee.
+To make the figures defensible you would: (1) expand to dozens of scenarios
+including adversarial/under-specified ones, (2) cross-check with a second,
+stronger judge, and (3) report confidence intervals. The harness (`compare.py`)
+is structured so adding scenarios is the only change needed.
+
+---
+
+### 7.1 The Refusal Path: Explicit "I Don't Know" Verification
+
+Per production RAG design constraints, the system's fallback refusal path is
+treated with equal priority to the happy path. To eliminate hallucination when
+facing unlinked distractors, out-of-bounds queries, or adversarial inputs,
+specialized guarding behavior is enforced across both pipelines:
+
+1. **Vector RAG Guardrail (prompt-enforced):** The baseline grounding prompt
+   explicitly restricts response generation to the top-K chunks, mandating an
+   immediate admission of "insufficient context" if a structural relationship or
+   entity keyword cannot be verified within the retrieved text snippets.
+2. **GraphRAG Edge Guardrail (deterministic):** If Node 1 (LLM Extractor)
+   isolates keywords that fail fuzzy-matching boundaries or return zero seed
+   nodes during the NetworkX / Neo4j link stage, Node 2 passes an empty graph
+   path array. Node 3 (Generator) detects this empty context window and returns
+   a fixed refusal string **without invoking the LLM at all** — so the model is
+   never given the opportunity to invent relational context.
+
+Verified: an out-of-bounds query ("Who manages the quantum computing division
+in Antarctica?") matches zero nodes, so GraphRAG short-circuits to the refusal
+message (`_REFUSAL_MESSAGE`) with no generation call, while in-scope questions
+answer normally.
+
+---
+
+## 8. Performance Engineering
+
+Three performance problems were found and fixed by measurement, not guesswork:
+
+**1. Heavy embedding import (~60s startup).** `sentence-transformers` (25s) +
+`torch` (7.7s) + `transformers` (7.9s) was ~41s of dead weight. **Fix:** swap to
+**FastEmbed (ONNX, no torch)** and remove that stack entirely.
+
+| Phase | Before | After |
+|---|---|---|
+| `import app` (startup) | ~60s | **~5s** |
+| First query (model cached) | ~26s | ~1–3s |
+| Warm query | ~10s | **~1s** |
+
+**2. Hosted embeddings were the wrong place for Nebius.** A brief experiment put
+embeddings on Nebius (`Qwen3-Embedding-8B`); measured **~14.7s per query** and
+~8+ min to embed the corpus. **Fix:** keep embeddings local (FastEmbed) and put
+Nebius on **generation** (~1.5s/call) instead — see §2.2.
+
+**3. Re-embedding the corpus every run.** **Fix:** persist the FAISS index to
+disk (`.faiss_cache/<corpus+model hash>`), so the corpus is embedded once and
+reloaded instantly thereafter; it auto-rebuilds only when data or model changes.
+
+Other measures: FAISS store and the LangGraph app are built once per process and
+cached in memory; `.env` is loaded with `override=True` so a stale shell key
+can't silently shadow the project key (this caused a real 401 during
+development).
+
+---
+
+## 9. User Interface
+
+`ui.py` (Streamlit, `layout="wide"`):
+
+- **Three scenario buttons** map to the evaluation suite.
+- **📊 Comparison scoreboard** (above the answers): a side-by-side table of
+  **Recall / Faithfulness / Relevance / Tokens** for Vector RAG vs GraphRAG on
+  the selected scenario, plus a callout when GraphRAG out-recalls the baseline.
+  Each click runs both pipelines *and* the judge, scored live.
+- **Gold-targets breakdown**: a per-entity ✅/❌ table showing exactly which gold
+  targets each pipeline recalled (this is where Scenario 2's missing
+  *Elena Rostova* / *Neon Pulse* are visible at a glance).
+- **Split-screen `st.columns(2)`**: left = Vector RAG answer + raw chunk
+  expander; right = GraphRAG answer + **live PyVis graph** + path/prose
+  expander.
+- **PyVis visualization** parses the `A --[REL]--> B` facts back into a
+  NetworkX subgraph, colors nodes by kind (person/campaign/skill/tool/decision/
+  document), labels edges with relationship types, applies a force-directed
+  layout (`force_atlas_2based`), and renders it inline — so users *see* the
+  exact reasoning path behind each answer.
+
+---
+
+## 10. Production Deployment (Pinecone + Neo4j + Gemini)
+
+Project Nexus ships a second, **enterprise variant** that swaps the in-memory
+stores for managed services — identical two-pipeline contract and return shape.
+
+| Concern | In-memory (`app.py`) | Production (`app_production.py`) |
+|---|---|---|
+| Vector store | FAISS (local) | **Pinecone** serverless (`project-nexus`) |
+| Knowledge graph | NetworkX | **Neo4j** (Aura) |
+| Embeddings | local FastEmbed (bge-small, 384d) | **Google Gemini** `gemini-embedding-001` (3072d) |
+| Generation | Nebius Llama-3.3-70B | *same* |
+| Graph traversal | Python 2-hop BFS | **native 2-hop Cypher** |
+| Judge (eval) | Nebius Qwen3-32B | *same (eval not yet ported)* |
+
+**Files**
+- **`db_setup.py`** — provisions + seeds both services from `mock_data.py`.
+  Creates the Pinecone index (dimension *derived from the embedder*, and
+  auto-recreated on mismatch) and upserts `CREATIVE_DOCUMENTS`; clears Neo4j
+  then bulk-`MERGE`s nodes (one `UNWIND` per label) and typed edges (one
+  `UNWIND` per relationship type).
+- **`app_production.py`** — `run_vector_rag_production` (Pinecone retriever,
+  `k=3` → LCEL) and `run_graph_rag_production` (LangGraph: extract → fuzzy
+  anchor + **native 2-hop Cypher** → generate). The Neo4j handle is lazy so the
+  module imports without DB creds.
+- **`embeddings_factory.py`** — `make_embeddings(model_name)` selects Gemini vs
+  local FastEmbed by name, so `db_setup` and `app_production` always use the
+  **same** embedder (their vector dimensions must match the index).
+
+**Operational notes (learned the hard way)**
+- Embeddings use **Gemini `gemini-embedding-001`** (3072-dim, ~0.8s); the
+  smaller `text-embedding-004` wasn't enabled on the key. Generation stays on
+  Nebius; **Groq is no longer used anywhere**.
+- **Neo4j Aura names each instance's database** (e.g. `771a851d`), *not* `neo4j`
+  — set `NEO4J_DATABASE`. LangChain's `Neo4jGraph` defaults to `neo4j` and will
+  raise `DatabaseNotFound` otherwise.
+- The Pinecone vector store relies on a `text` metadata key to rehydrate
+  `page_content`; `db_setup.py` writes the document body there.
+- **Eval ported:** `compare_production.py` runs the same suite (incl. the
+  refusal scenario) against the live Pinecone + Neo4j pipelines. The Streamlit
+  `ui.py` still drives the in-memory backends.
+
+---
+
+## 11. Limitations & Future Work
+
+- **Synthetic, small KB.** Real value requires ingesting actual campaign docs,
+  style guides, and decision logs, and auto-extracting the graph (LLM-based
+  entity/relation extraction) instead of hand-authored `RELATIONSHIPS`.
+- **Small eval set.** Faithfulness/relevance are measured by an independent
+  judge (different model family), but on only 3 clean scenarios. Expand the
+  suite, cross-check with a second judge, and report confidence intervals before
+  treating 95/90 as guaranteed.
+- **No reranking in the Vector baseline.** It is single-stage similarity only. A
+  retrieve-wide-then-rerank stage (cross-encoder) would be the fair way to
+  strengthen the baseline and is the obvious next experiment.
+- **Graph is hand-authored.** `RELATIONSHIPS` are curated; real use needs
+  LLM-based entity/relation extraction from actual documents.
+- **PyVis temp-file routing** (multi-user) — see §11.1.
+
+### 11.1 Stateful UI Limitations: PyVis Temporary File Routing
+
+- **Current Behavior:** The inline interactive graph rendering layer inside
+  `ui.py` utilizes a static local file write (`net.save_graph("temp_graph.html")`)
+  inside the working directory. While this functions flawlessly for a local video
+  demonstration or a single-user standalone workspace, it creates a race
+  condition vulnerability in a multi-user shared production cluster.
+- **Production Resolution:** Moving this interface to a live shared cloud
+  deployment (e.g., Streamlit Community Cloud or an enterprise ECS cluster)
+  requires modifying the visualization compilation step. The static local file
+  write must be swapped out for isolated, dynamically named, per-session
+  temporary file streams utilizing Python's built-in `tempfile` library, or
+  injected directly as an in-memory base64-encoded HTML string asset into
+  `st.components.v1.html`.
+
+---
+
+## 12. How to Run
+
+**In-memory stack (no external DBs):**
+```bash
+uv sync                         # install from uv.lock
+cp .env.example .env            # add NEBIUS_API_KEY (generation + judge)
+uv run python compare.py        # benchmark: recall / faithfulness / relevance / tokens
+uv run streamlit run ui.py      # interactive dashboard with the comparison scoreboard
+```
+Needs only `NEBIUS_API_KEY`; embeddings run locally (no key). Set
+`RETRIEVER_K=2` in `config.py` (the default) to reproduce the divergent results.
+
+**Production stack (Pinecone + Neo4j + Gemini):**
+```bash
+# .env also needs: GEMINI_API_KEY, PINECONE_API_KEY,
+#                  NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE
+uv run python db_setup.py         # provision + seed Pinecone & Neo4j
+uv run python app_production.py   # smoke-test both production pipelines
+```
+
+**Files**
+
+| File | Role |
+|---|---|
+| `app.py` | In-memory engine (FAISS + NetworkX) |
+| `compare.py` | Benchmark + LLM judge |
+| `ui.py` | Streamlit comparison dashboard |
+| `config.py` | Models + tunable params |
+| `mock_data.py` | Knowledge base + relationships |
+| `db_setup.py` | Provision/seed Pinecone + Neo4j |
+| `app_production.py` | Production engine (Pinecone + Neo4j) |
+| `embeddings_factory.py` | Gemini / FastEmbed selector |

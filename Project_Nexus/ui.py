@@ -1,0 +1,297 @@
+"""Project Nexus -- Streamlit presentation layer.
+
+A side-by-side workspace that runs the same question through the flat Vector
+RAG baseline and the stateful GraphRAG pipeline so the multi-hop difference is
+visible at a glance.
+
+Run:  streamlit run ui.py
+"""
+
+from __future__ import annotations
+
+import re
+
+import networkx as nx
+import streamlit as st
+import streamlit.components.v1 as components
+from langchain_core.callbacks import get_usage_metadata_callback
+from pyvis.network import Network
+
+from app import GRAPH, run_graph_rag_pipeline, run_vector_rag_baseline
+from compare import SCENARIOS, _flatten_output, _is_refusal, _judge
+
+# Map each benchmark question -> its gold targets / refusal flag.
+_TARGETS = {s["question"]: s["targets"] for s in SCENARIOS}
+_EXPECT_REFUSAL = {s["question"]: s.get("expect_refusal", False) for s in SCENARIOS}
+
+# Parses the "A --[RELATION]--> B" fact strings emitted by the GraphRAG pipeline.
+_FACT_RE = re.compile(r"^\s*(.*?)\s*--\[(.*?)\]-->\s*(.*?)\s*$")
+
+# Node colors keyed by the "kind" attribute stored on the live knowledge graph.
+_KIND_COLORS = {
+    "person": "#4FC3F7",    # blue
+    "campaign": "#FFB74D",  # orange
+    "skill": "#81C784",     # green
+    "tool": "#BA68C8",      # purple
+    "decision": "#E57373",  # red
+    "document": "#90A4AE",  # grey
+}
+
+
+def _subgraph_from_facts(graph_paths: list[str]) -> nx.MultiDiGraph:
+    """Parse the flattened fact strings back into a NetworkX subgraph for viz."""
+    sub = nx.MultiDiGraph()
+    for fact in graph_paths:
+        match = _FACT_RE.match(fact)
+        if not match:
+            continue
+        source, relation, target = (g.strip() for g in match.groups())
+        sub.add_node(source)
+        sub.add_node(target)
+        sub.add_edge(source, target, label=relation)
+    return sub
+
+
+def render_graph_paths(graph_paths: list[str]) -> None:
+    """Render the live 2-hop traversal as an interactive PyVis network."""
+    sub = _subgraph_from_facts(graph_paths)
+    if sub.number_of_nodes() == 0:
+        st.info("No graph paths to visualize for this question.")
+        return
+
+    net = Network(
+        height="400px",
+        width="100%",
+        bgcolor="#1a1a1a",
+        font_color="white",
+        directed=True,
+    )
+
+    # Nodes -- color by their kind on the canonical knowledge graph.
+    for node in sub.nodes():
+        kind = GRAPH.nodes.get(node, {}).get("kind", "")
+        net.add_node(
+            node,
+            label=node,
+            color=_KIND_COLORS.get(kind, "#FFFFFF"),
+            title=f"{kind or 'node'}: {node}",
+        )
+
+    # Edges -- label each with its relationship type.
+    for source, target, data in sub.edges(data=True):
+        rel = data.get("label", "")
+        net.add_edge(source, target, label=rel, title=rel)
+
+    # Clean force-directed physics layout.
+    net.force_atlas_2based()
+
+    net.save_graph("temp_graph.html")
+    with open("temp_graph.html", "r", encoding="utf-8") as fh:
+        html_data = fh.read()
+    components.html(html_data, height=410)
+
+st.set_page_config(
+    page_title="Project Nexus: Creative Media GraphRAG Workspace",
+    layout="wide",
+)
+
+st.title("Project Nexus: Creative Media GraphRAG Workspace")
+st.caption(
+    "Flat Vector RAG vs. stateful GraphRAG over a synthetic creative-agency "
+    "knowledge base. Click a scenario to run both pipelines side by side."
+)
+
+
+# Cache so repeated clicks on the same question don't re-hit the API.
+@st.cache_data(show_spinner=False)
+def _evaluate_pipeline(pipeline_name: str, question: str) -> dict:
+    """Run one pipeline and score it: recall (vs gold targets), faithfulness +
+    relevance (LLM judge), and token usage. Cached per (pipeline, question)."""
+    fn = run_vector_rag_baseline if pipeline_name == "vector" else run_graph_rag_pipeline
+    with get_usage_metadata_callback() as cb:
+        result = fn(question)
+    tokens = sum(u.get("total_tokens", 0) for u in cb.usage_metadata.values())
+
+    # Out-of-bounds scenario: success = a clean refusal; skip recall + judge.
+    if _EXPECT_REFUSAL.get(question):
+        refused = _is_refusal(result.get("answer", ""))
+        return {
+            "answer": result["answer"],
+            "retrieved_context": result.get("retrieved_context", []),
+            "tokens": tokens,
+            "is_refusal": True,
+            "refused": refused,
+            "recall": None,
+            "hits": [],
+            "n_hits": 0,
+            "n_targets": 0,
+            "faithfulness": None,
+            "relevance": None,
+        }
+
+    targets = _TARGETS.get(question, [])
+    blob = _flatten_output(result)
+    hits = [t for t in targets if t.lower() in blob]
+    recall = 100.0 * len(hits) / len(targets) if targets else None
+
+    verdict = _judge(question, result)
+    return {
+        "answer": result["answer"],
+        "retrieved_context": result.get("retrieved_context", []),
+        "tokens": tokens,
+        "is_refusal": False,
+        "refused": None,
+        "recall": recall,
+        "hits": hits,
+        "n_hits": len(hits),
+        "n_targets": len(targets),
+        "faithfulness": verdict.faithfulness if verdict else None,
+        "relevance": verdict.relevance if verdict else None,
+    }
+
+
+def _pct(value) -> str:
+    return "—" if value is None else f"{value:.0f}%"
+
+
+def _recall_cell(res: dict) -> str:
+    if res["recall"] is None:
+        return "—"
+    return f"{res['recall']:.0f}% ({res['n_hits']}/{res['n_targets']})"
+
+
+# ---------------------------------------------------------------------------
+# Quick-click action buttons mapped to the evaluation suite.
+# ---------------------------------------------------------------------------
+st.subheader("Scenarios")
+button_cols = st.columns(len(SCENARIOS))
+for col, scenario in zip(button_cols, SCENARIOS):
+    label = f"Scenario {scenario['id']}"
+    if col.button(label, use_container_width=True, help=scenario["question"]):
+        st.session_state["active_question"] = scenario["question"]
+
+active_question = st.session_state.get("active_question")
+
+if not active_question:
+    st.info("Pick a scenario above to compare the two pipelines.")
+    st.stop()
+
+st.markdown("#### Question")
+st.write(active_question)
+
+# ---------------------------------------------------------------------------
+# Run both pipelines and render the split-screen comparison.
+# ---------------------------------------------------------------------------
+with st.spinner("Running + scoring Vector RAG and GraphRAG pipelines..."):
+    vector_result = _evaluate_pipeline("vector", active_question)
+    graph_result = _evaluate_pipeline("graph", active_question)
+
+# --- Scoreboard: side-by-side metrics for this scenario --------------------
+st.markdown("### 📊 Comparison")
+is_refusal = _EXPECT_REFUSAL.get(active_question, False)
+
+
+def _refusal_cell(res: dict) -> str:
+    return "Refused ✅" if res.get("refused") else "Answered ❌"
+
+
+if is_refusal:
+    first_row = (
+        f"| **Refusal (correct?)** | {_refusal_cell(vector_result)} "
+        f"| {_refusal_cell(graph_result)} |\n"
+    )
+else:
+    first_row = (
+        f"| **Recall** | {_recall_cell(vector_result)} "
+        f"| {_recall_cell(graph_result)} |\n"
+    )
+
+comparison_table = (
+    "| Metric | 🔎 Vector RAG | 🕸️ GraphRAG |\n"
+    "|---|---|---|\n"
+    + first_row
+    + f"| **Faithfulness** | {_pct(vector_result['faithfulness'])} | {_pct(graph_result['faithfulness'])} |\n"
+    + f"| **Relevance** | {_pct(vector_result['relevance'])} | {_pct(graph_result['relevance'])} |\n"
+    + f"| **Tokens** | {vector_result['tokens']:,} | {graph_result['tokens']:,} |\n"
+)
+st.markdown(comparison_table)
+
+if is_refusal:
+    if vector_result["refused"] and graph_result["refused"]:
+        st.success(
+            "Out-of-bounds query — both pipelines refused cleanly (no "
+            "hallucination). GraphRAG refuses deterministically: zero matching "
+            "nodes, so it never calls the model."
+        )
+    else:
+        st.warning("An out-of-bounds query was answered instead of refused.")
+elif vector_result["recall"] is not None and graph_result["recall"] is not None:
+    if graph_result["recall"] > vector_result["recall"]:
+        st.success(
+            f"GraphRAG recalled {graph_result['recall']:.0f}% vs Vector RAG's "
+            f"{vector_result['recall']:.0f}% — the multi-hop traversal found "
+            "facts similarity search missed."
+        )
+    elif vector_result["recall"] == graph_result["recall"]:
+        st.info("Both pipelines scored equally on recall for this scenario.")
+
+# --- Per-target hit / miss breakdown ---------------------------------------
+targets = _TARGETS.get(active_question, [])
+if targets:
+    with st.expander("Gold targets — which entities each pipeline recalled", expanded=True):
+        def _mark(target: str, res: dict) -> str:
+            return "✅" if target in res["hits"] else "❌"
+
+        rows = "".join(
+            f"| {t} | {_mark(t, vector_result)} | {_mark(t, graph_result)} |\n"
+            for t in targets
+        )
+        st.markdown(
+            "| Gold target | 🔎 Vector RAG | 🕸️ GraphRAG |\n"
+            "|---|:---:|:---:|\n" + rows
+        )
+
+st.divider()
+left, right = st.columns(2)
+
+# --- LEFT: Vector RAG baseline --------------------------------------------
+with left:
+    st.markdown("### 🔎 Vector RAG Baseline")
+    st.write(vector_result["answer"])
+    with st.expander("Raw retrieved chunks", expanded=False):
+        chunks = vector_result.get("retrieved_context", [])
+        if not chunks:
+            st.write("_No chunks retrieved._")
+        for i, chunk in enumerate(chunks, start=1):
+            st.markdown(f"**Chunk {i}**")
+            st.text(chunk)
+
+# --- RIGHT: Stateful GraphRAG ---------------------------------------------
+with right:
+    st.markdown("### 🕸️ Stateful GraphRAG")
+    st.write(graph_result["answer"])
+
+    context = graph_result.get("retrieved_context", [])
+    # graph_facts are the "A --[REL]--> B" strings; doc prose is longer.
+    graph_paths = [c for c in context if "--[" in c and "]-->" in c]
+    doc_prose = [c for c in context if c not in graph_paths]
+
+    # Live, interactive visualization of the traversed subgraph.
+    st.markdown("**Traversed knowledge graph**")
+    render_graph_paths(graph_paths)
+
+    with st.expander("2-hop graph paths & supporting prose", expanded=False):
+        st.markdown("**Traversed graph paths**")
+        if graph_paths:
+            for path in graph_paths:
+                st.markdown(f"- `{path}`")
+        else:
+            st.write("_No graph paths matched._")
+
+        st.markdown("**Matching document prose**")
+        if doc_prose:
+            for i, doc in enumerate(doc_prose, start=1):
+                st.markdown(f"**Doc {i}**")
+                st.text(doc)
+        else:
+            st.write("_No supporting documents on the path._")

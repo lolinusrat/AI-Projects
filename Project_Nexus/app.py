@@ -1,0 +1,506 @@
+"""Project Nexus -- core execution engine.
+
+Implements two retrieval-augmented-generation pipelines over the same synthetic
+creative-agency knowledge base:
+
+    1. run_vector_rag_baseline(question)  -> flat FAISS vector RAG (LCEL)
+    2. run_graph_rag_pipeline(question)   -> stateful GraphRAG (LangGraph +
+       NetworkX), with LLM entity extraction, 2-hop subgraph traversal, and a
+       context-blending generator.
+
+Both return: {"answer": str, "retrieved_context": list[str]}
+"""
+
+from __future__ import annotations
+
+import difflib
+import hashlib
+from pathlib import Path
+from typing import List
+
+from typing_extensions import TypedDict
+
+try:  # load credentials from a local .env if python-dotenv is installed
+    from dotenv import load_dotenv
+
+    # override=True so the project's .env wins over any stale GROQ_API_KEY that
+    # may already be exported in the shell (e.g. from ~/.zshrc).
+    load_dotenv(override=True)
+except ImportError:  # pragma: no cover - dotenv is optional
+    pass
+
+import networkx as nx
+from pydantic import BaseModel, Field
+
+from langchain_core.documents import Document
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.runnables import RunnablePassthrough
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import FAISS
+from langchain_nebius import ChatNebius
+from langchain_community.embeddings import FastEmbedEmbeddings
+from langgraph.graph import StateGraph, START, END
+
+from config import (
+    CHUNK_OVERLAP,
+    CHUNK_SIZE,
+    FUZZY_CUTOFF,
+    GRAPH_HOPS,
+    MODEL_EMBED,
+    MODEL_LLM,
+    RETRIEVER_K,
+    TEMPERATURE,
+)
+from mock_data import (
+    CAMPAIGNS,
+    CREATIVE_DECISIONS,
+    CREATIVE_DOCUMENTS,
+    CREATIVE_TALENT,
+    CREATIVE_TOOLS,
+    PRIMARY_LISTS,
+    RELATIONSHIPS,
+    SKILLS,
+    TOPIC_FALLBACKS,
+)
+
+# ---------------------------------------------------------------------------
+# Shared model wrappers (constructed once; API calls happen lazily on invoke)
+# ---------------------------------------------------------------------------
+llm = ChatNebius(model=MODEL_LLM, temperature=TEMPERATURE)
+embeddings = FastEmbedEmbeddings(model_name=MODEL_EMBED)
+
+# Fast lookup from document id -> full prose content.
+DOC_CONTENT = {doc["id"]: doc["content"] for doc in CREATIVE_DOCUMENTS}
+
+# The relation vocabulary, surfaced to the extractor LLM for guidance.
+RELATION_TYPES = sorted({rel for _, rel, _ in RELATIONSHIPS})
+
+
+# ===========================================================================
+# PART 1 -- VECTOR RAG BASELINE
+# ===========================================================================
+
+_VECTOR_SYSTEM_PROMPT = (
+    "You are an assistant answering questions about an organization using only "
+    "the retrieved context below. Be precise -- name every person, project, "
+    "tool, and decision the question asks about. If the context is "
+    "insufficient, say so explicitly rather than guessing."
+)
+
+
+def _describe_person(p: dict) -> str:
+    return (
+        f"PERSON: {p['id']} is a {p['role']} in the {p['department']} "
+        f"department. {p['bio']}"
+    )
+
+
+def _describe_campaign(c: dict) -> str:
+    return (
+        f"CAMPAIGN: {c['id']} (client: {c['client']}, year: {c['year']}). "
+        f"{c['summary']}"
+    )
+
+
+def _describe_skill(s: dict) -> str:
+    return f"SKILL: {s['id']} ({s['category']}). {s['description']}"
+
+
+def _describe_tool(t: dict) -> str:
+    return f"TOOL: {t['id']} by {t['vendor']}. Used for: {t['use_case']}"
+
+
+def _describe_decision(d: dict) -> str:
+    return (
+        f"DECISION: '{d['id']}' (status: {d['status']}). Rationale: "
+        f"{d['rationale']}"
+    )
+
+
+def _build_corpus_texts() -> List[str]:
+    """Flatten every primary list into descriptive blocks, then append chunked
+    document prose. Returns one flat list of strings ready for embedding."""
+    texts: List[str] = []
+    texts.extend(_describe_person(p) for p in CREATIVE_TALENT)
+    texts.extend(_describe_campaign(c) for c in CAMPAIGNS)
+    texts.extend(_describe_skill(s) for s in SKILLS)
+    texts.extend(_describe_tool(t) for t in CREATIVE_TOOLS)
+    texts.extend(_describe_decision(d) for d in CREATIVE_DECISIONS)
+
+    # Documents -> LangChain Document objects -> recursive character chunks.
+    docs = [
+        Document(page_content=doc["content"], metadata={"source": doc["id"]})
+        for doc in CREATIVE_DOCUMENTS
+    ]
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
+    )
+    chunks = splitter.split_documents(docs)
+    texts.extend(chunk.page_content for chunk in chunks)
+    return texts
+
+
+def _format_docs(docs: List[Document]) -> str:
+    return "\n\n".join(doc.page_content for doc in docs)
+
+
+# Lazy singletons so we only pay the embedding cost (and build FAISS) once.
+_baseline_cache: dict = {}
+
+# On-disk FAISS cache so the (slow, hosted) corpus embedding happens ONCE and is
+# reused across process restarts. Keyed on a hash of the corpus + embedding
+# model, so it auto-rebuilds whenever the data or model changes.
+_FAISS_CACHE_DIR = Path(__file__).parent / ".faiss_cache"
+
+
+def _corpus_fingerprint(texts: List[str]) -> str:
+    """Stable short hash of the corpus + embedding model identity."""
+    h = hashlib.sha256()
+    h.update(MODEL_EMBED.encode())
+    for t in texts:
+        h.update(b"\x00")
+        h.update(t.encode())
+    return h.hexdigest()[:16]
+
+
+def _load_or_build_store(texts: List[str]) -> FAISS:
+    """Load the FAISS index from disk if cached for this exact corpus + model,
+    otherwise embed the corpus, persist it, and return the new store."""
+    cache_path = _FAISS_CACHE_DIR / _corpus_fingerprint(texts)
+    if cache_path.exists():
+        return FAISS.load_local(
+            str(cache_path),
+            embeddings,
+            allow_dangerous_deserialization=True,  # we wrote this file ourselves
+        )
+    store = FAISS.from_texts(texts, embedding=embeddings)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    store.save_local(str(cache_path))
+    return store
+
+
+def _get_baseline():
+    if "chain" not in _baseline_cache:
+        texts = _build_corpus_texts()
+        store = _load_or_build_store(texts)
+        retriever = store.as_retriever(search_kwargs={"k": RETRIEVER_K})
+        prompt = ChatPromptTemplate.from_messages(
+            [
+                ("system", _VECTOR_SYSTEM_PROMPT),
+                ("human", "Context:\n{context}\n\nQuestion: {question}"),
+            ]
+        )
+        chain = (
+            {"context": retriever | _format_docs, "question": RunnablePassthrough()}
+            | prompt
+            | llm
+            | StrOutputParser()
+        )
+        _baseline_cache["retriever"] = retriever
+        _baseline_cache["chain"] = chain
+    return _baseline_cache["retriever"], _baseline_cache["chain"]
+
+
+def run_vector_rag_baseline(question: str) -> dict:
+    """Flat vector RAG: embed everything into FAISS, retrieve top-K, answer."""
+    retriever, chain = _get_baseline()
+    answer = chain.invoke(question)
+    retrieved_docs = retriever.invoke(question)
+    return {
+        "answer": answer,
+        "retrieved_context": [doc.page_content for doc in retrieved_docs],
+    }
+
+
+# ===========================================================================
+# PART 2 -- STATEFUL GRAPHRAG (LangGraph + NetworkX)
+# ===========================================================================
+
+_GRAPH_SYSTEM_PROMPT = (
+    "You are an assistant answering questions about an organization. Treat the "
+    "structured graph facts as the primary source of truth and use document "
+    "snippets only for supporting prose detail. Be precise -- name every "
+    "person, project, tool, and decision the question asks about. If the "
+    "context is insufficient, say so explicitly rather than guessing."
+)
+
+
+def _build_graph() -> nx.MultiDiGraph:
+    """Construct the directed knowledge graph from RELATIONSHIPS and decorate
+    each node with the properties from its source list."""
+    g = nx.MultiDiGraph()
+
+    # Add nodes with rich properties so downstream prompts can describe them.
+    for kind, items in PRIMARY_LISTS.items():
+        for item in items:
+            node_id = item["id"]
+            props = {k: v for k, v in item.items() if k != "id"}
+            g.add_node(node_id, kind=kind, **props)
+
+    # Add directed, typed edges. add_edge will auto-create any node that was
+    # not already declared above (keeps the graph robust to data drift).
+    for source, relation, target in RELATIONSHIPS:
+        g.add_edge(source, target, relation=relation)
+
+    return g
+
+
+GRAPH = _build_graph()
+# Lowercase index for fast/fuzzy node matching.
+_NODE_LOWER = {nid.lower(): nid for nid in GRAPH.nodes()}
+
+
+# --- Pydantic schema for structured extraction (Node 1) --------------------
+class ExtractedQuery(BaseModel):
+    """Structured view of a natural-language question."""
+
+    keywords: List[str] = Field(
+        default_factory=list,
+        description=(
+            "All concrete entities mentioned or strongly implied by the "
+            "question: people, campaigns/projects, skills, tools, and "
+            "decisions. Use the most specific noun phrases possible."
+        ),
+    )
+    relations: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Relationship types the question is probing. Choose from: "
+            + ", ".join(RELATION_TYPES)
+        ),
+    )
+
+
+# --- LangGraph state -------------------------------------------------------
+class GraphRAGState(TypedDict):
+    question: str
+    extracted_entities: List[str]
+    extracted_relations: List[str]
+    seed_nodes: List[str]
+    graph_facts: List[str]
+    document_contexts: List[str]
+    final_answer: str
+
+
+# --- Node 1: LLM extractor -------------------------------------------------
+_extractor_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "You extract structured search terms from a question about a "
+            "creative-media agency. Identify the concrete entities to look up "
+            "and the relationship types being probed. Known relationship "
+            "types: {relations}.",
+        ),
+        ("human", "Question: {question}"),
+    ]
+)
+_extractor_chain = _extractor_prompt | llm.with_structured_output(ExtractedQuery)
+
+
+def extract_entities_node(state: GraphRAGState) -> dict:
+    """Node 1 -- LLM structured extraction of keywords + relation types."""
+    result: ExtractedQuery = _extractor_chain.invoke(
+        {"question": state["question"], "relations": ", ".join(RELATION_TYPES)}
+    )
+    return {
+        "extracted_entities": result.keywords,
+        "extracted_relations": result.relations,
+    }
+
+
+# --- Node 2: linker + 2-hop subgraph traversal -----------------------------
+def _match_to_nodes(keywords: List[str], question: str) -> set:
+    """Resolve free-text keywords to canonical graph node ids using exact,
+    substring, fuzzy-character, and TOPIC_FALLBACKS strategies."""
+    seeds: set = set()
+    q_lower = question.lower()
+
+    for raw in keywords:
+        kw = raw.lower().strip()
+        if not kw:
+            continue
+
+        # 1) exact id match
+        if kw in _NODE_LOWER:
+            seeds.add(_NODE_LOWER[kw])
+            continue
+
+        # 2) substring match in either direction
+        substring_hits = [
+            nid for low, nid in _NODE_LOWER.items() if kw in low or low in kw
+        ]
+        if substring_hits:
+            seeds.update(substring_hits)
+            continue
+
+        # 3) fuzzy character similarity
+        close = difflib.get_close_matches(
+            kw, list(_NODE_LOWER.keys()), n=1, cutoff=FUZZY_CUTOFF
+        )
+        if close:
+            seeds.add(_NODE_LOWER[close[0]])
+            continue
+
+        # 4) colloquial topic fallback
+        for topic, node_id in TOPIC_FALLBACKS.items():
+            if topic in kw or kw in topic:
+                seeds.add(node_id)
+
+    # 5) safety net -- scan the whole question against the fallback phrases so
+    #    that even a weak extraction still anchors onto the right subgraph.
+    for topic, node_id in TOPIC_FALLBACKS.items():
+        if topic in q_lower:
+            seeds.add(node_id)
+
+    return {s for s in seeds if s in GRAPH}
+
+
+def _bfs_n_hop(seeds: set, hops: int) -> set:
+    """Breadth-first expansion outward from `seeds`, following both successor
+    and predecessor edges (treating the directed graph as undirected for
+    reachability) up to `hops` levels."""
+    visited = set(seeds)
+    frontier = set(seeds)
+    for _ in range(hops):
+        next_frontier: set = set()
+        for node in frontier:
+            if node not in GRAPH:
+                continue
+            next_frontier.update(GRAPH.successors(node))
+            next_frontier.update(GRAPH.predecessors(node))
+        next_frontier -= visited
+        visited |= next_frontier
+        frontier = next_frontier
+        if not frontier:
+            break
+    return visited
+
+
+def link_and_traverse_node(state: GraphRAGState) -> dict:
+    """Node 2 -- match keywords to node ids, run a 2-hop traversal, and gather
+    both the typed edge facts and any document prose hanging off the path."""
+    seeds = _match_to_nodes(state["extracted_entities"], state["question"])
+    subgraph_nodes = _bfs_n_hop(seeds, GRAPH_HOPS)
+
+    # Collect every typed edge whose endpoints both lie within the subgraph.
+    graph_facts: List[str] = []
+    seen_edges = set()
+    for u, v, data in GRAPH.edges(data=True):
+        if u in subgraph_nodes and v in subgraph_nodes:
+            fact = f"{u} --[{data['relation']}]--> {v}"
+            if fact not in seen_edges:
+                seen_edges.add(fact)
+                graph_facts.append(fact)
+
+    # Grab prose for any CREATIVE_DOCUMENTS nodes encountered on the path.
+    document_contexts = [
+        DOC_CONTENT[node] for node in subgraph_nodes if node in DOC_CONTENT
+    ]
+
+    return {
+        "seed_nodes": sorted(seeds),
+        "graph_facts": graph_facts,
+        "document_contexts": document_contexts,
+    }
+
+
+# --- Node 3: context blender + generator -----------------------------------
+_generator_prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", _GRAPH_SYSTEM_PROMPT),
+        (
+            "human",
+            "STRUCTURED GRAPH FACTS (primary source of truth):\n{graph_facts}\n\n"
+            "SUPPORTING DOCUMENT SNIPPETS:\n{documents}\n\n"
+            "Question: {question}",
+        ),
+    ]
+)
+_generator_chain = _generator_prompt | llm | StrOutputParser()
+
+
+_REFUSAL_MESSAGE = (
+    "I don't have enough information to answer that. No matching entities or "
+    "relationships were found in the knowledge graph, and no supporting "
+    "documents were retrieved."
+)
+
+
+def generate_answer_node(state: GraphRAGState) -> dict:
+    """Node 3 -- blend the traversed graph paths and document prose into one
+    structured context window, then generate the final grounded answer."""
+    graph_facts = state["graph_facts"]
+    documents = state["document_contexts"]
+
+    # Deterministic refusal: with an empty context window there is nothing to
+    # ground on, so return a clean refusal WITHOUT calling the LLM -- the model
+    # never gets a chance to invent relational facts.
+    if not graph_facts and not documents:
+        return {"final_answer": _REFUSAL_MESSAGE}
+
+    facts_block = (
+        "\n".join(f"- {fact}" for fact in graph_facts)
+        if graph_facts
+        else "(no graph facts matched)"
+    )
+    docs_block = (
+        "\n\n".join(documents) if documents else "(no supporting documents)"
+    )
+
+    answer = _generator_chain.invoke(
+        {
+            "graph_facts": facts_block,
+            "documents": docs_block,
+            "question": state["question"],
+        }
+    )
+    return {"final_answer": answer}
+
+
+# --- Assemble + compile the StateGraph -------------------------------------
+def _build_graph_app():
+    workflow = StateGraph(GraphRAGState)
+    workflow.add_node("extract", extract_entities_node)
+    workflow.add_node("link", link_and_traverse_node)
+    workflow.add_node("generate", generate_answer_node)
+
+    workflow.add_edge(START, "extract")
+    workflow.add_edge("extract", "link")
+    workflow.add_edge("link", "generate")
+    workflow.add_edge("generate", END)
+
+    return workflow.compile()
+
+
+_graph_app = _build_graph_app()
+
+
+def run_graph_rag_pipeline(question: str) -> dict:
+    """Run the compiled LangGraph machine end-to-end for one question."""
+    final_state = _graph_app.invoke({"question": question})
+    retrieved = list(final_state.get("graph_facts", [])) + list(
+        final_state.get("document_contexts", [])
+    )
+    return {
+        "answer": final_state.get("final_answer", ""),
+        "retrieved_context": retrieved,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Manual smoke test:  python app.py
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    q = (
+        "Who approved the creative decision to switch to virtual sets on the "
+        "Lumina Electric SUV campaign, and what specialized software tool did "
+        "that decision involve?"
+    )
+    print("=" * 70)
+    print("QUESTION:", q)
+    print("\n--- VECTOR RAG BASELINE ---")
+    print(run_vector_rag_baseline(q)["answer"])
+    print("\n--- GRAPHRAG PIPELINE ---")
+    print(run_graph_rag_pipeline(q)["answer"])
