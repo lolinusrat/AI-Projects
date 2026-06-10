@@ -166,6 +166,62 @@ def _recall_cell(res: dict) -> str:
     return f"{res['recall']:.0f}% ({res['n_hits']}/{res['n_targets']})"
 
 
+def _scenario_score(res: dict) -> float:
+    """A scenario's success %: entity recall, or 100/0 for a (non-)refusal."""
+    if res.get("is_refusal"):
+        return 100.0 if res.get("refused") else 0.0
+    return res["recall"] if res["recall"] is not None else 0.0
+
+
+def _render_aggregate(k: int, rerank: bool, hybrid: bool) -> None:
+    """Run all scenarios through both pipelines and show per-scenario + suite
+    aggregate (the same numbers as compare.py, under the current settings)."""
+    agg = {n: {"score": [], "faith": [], "rel": [], "tokens": 0}
+           for n in ("Vector RAG", "GraphRAG")}
+    per_rows = ""
+    for s in SCENARIOS:
+        q = s["question"]
+        v = _evaluate_pipeline("vector", q, k, rerank, hybrid)
+        g = _evaluate_pipeline("graph", q, k, rerank, hybrid)
+        for name, ev in (("Vector RAG", v), ("GraphRAG", g)):
+            agg[name]["score"].append(_scenario_score(ev))
+            if ev["faithfulness"] is not None:
+                agg[name]["faith"].append(ev["faithfulness"])
+            if ev["relevance"] is not None:
+                agg[name]["rel"].append(ev["relevance"])
+            agg[name]["tokens"] += ev["tokens"]
+        vc = "Refused ✅" if (v.get("is_refusal") and v.get("refused")) else (
+            "Answered ❌" if v.get("is_refusal") else _recall_cell(v))
+        gc = "Refused ✅" if (g.get("is_refusal") and g.get("refused")) else (
+            "Answered ❌" if g.get("is_refusal") else _recall_cell(g))
+        per_rows += f"| {s['id']} | {vc} | {gc} |\n"
+
+    st.markdown("### 📋 Full suite — all scenarios")
+    st.markdown(
+        "| Scenario | 🔎 Vector RAG | 🕸️ GraphRAG |\n|---|---|---|\n" + per_rows
+    )
+
+    def _avg(xs):
+        return sum(xs) / len(xs) if xs else None
+
+    st.markdown("#### Aggregate (averaged over the suite)")
+    rows = ""
+    for name, st_ in agg.items():
+        rows += (
+            f"| {name} | {_avg(st_['score']):.1f}% | {_pct(_avg(st_['faith']))} "
+            f"| {_pct(_avg(st_['rel']))} | {st_['tokens']:,} |\n"
+        )
+    st.markdown(
+        "| Pipeline | Recall | Faithfulness | Relevance | Tokens |\n"
+        "|---|---|---|---|---|\n" + rows
+    )
+    st.caption(
+        "Recall averages entity-recall + refusal-correctness; Faithfulness / "
+        "Relevance exclude the refusal scenario. Per-scenario values differ from "
+        "this average — e.g. Scenario 2 alone may be 100% while the suite is lower."
+    )
+
+
 # ---------------------------------------------------------------------------
 # Sidebar: live Vector RAG retrieval controls (the reranking experiment).
 # ---------------------------------------------------------------------------
@@ -200,11 +256,21 @@ for col, scenario in zip(button_cols, SCENARIOS):
     label = f"Scenario {scenario['id']}"
     if col.button(label, use_container_width=True, help=scenario["question"]):
         st.session_state["active_question"] = scenario["question"]
+        st.session_state["run_all"] = False
+
+if st.button("📋 Run all scenarios (suite aggregate)", use_container_width=True):
+    st.session_state["run_all"] = True
+
+# Full-suite aggregate view (shows the doc's averaged numbers).
+if st.session_state.get("run_all"):
+    with st.spinner("Running all scenarios through both pipelines..."):
+        _render_aggregate(top_k, rerank_on, hybrid_on)
+    st.stop()
 
 active_question = st.session_state.get("active_question")
 
 if not active_question:
-    st.info("Pick a scenario above to compare the two pipelines.")
+    st.info("Pick a scenario above (or run the full suite) to compare the pipelines.")
     st.stop()
 
 st.markdown("#### Question")

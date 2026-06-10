@@ -1,7 +1,7 @@
 # Project Nexus — 3–4 Minute Recording Script
 
 **Format:** screen recording of the Streamlit app + a few slides/voiceover.
-**Total runtime:** ~4:10. Spoken lines are in quotes; `[ACTION]` cues are stage directions.
+**Total runtime:** ~4:10 (≈5:10 with the optional retrieval-experiment beat). Spoken lines are in quotes; `[ACTION]` cues are stage directions.
 **Tip:** start the app first (`uv run streamlit run ui.py`) and pre-click Scenario 2 once so the FAISS index is warm.
 
 ---
@@ -47,6 +47,21 @@
 `[ACTION: scroll to the PyVis graph on the right]`
 
 > "And this is the actual reasoning path — the live two-hop subgraph the answer was built from. You can see the skill connecting to the person, connecting to the campaign."
+
+### [OPTIONAL +60s — retrieval experiment; skip for the tight 4-min cut]
+`[ACTION: stay on Scenario 2; in the sidebar toggle "Cross-encoder rerank" ON]`
+
+> "Could we just strengthen the baseline instead? A cross-encoder reranker — no change; the embedding order was already optimal."
+
+`[ACTION: toggle "Hybrid (BM25 + dense)" ON — watch Scenario 2 flip to 100%]`
+
+> "But hybrid retrieval — BM25 plus dense — recovers it. Lexical matching surfaces the chunk that pure similarity buried, so Scenario 2 jumps to 100%."
+
+`[ACTION: click "Run all scenarios (suite aggregate)"]`
+
+> "Across the whole suite that lifts the baseline from about 83 to 94 percent — stronger, but GraphRAG still leads at 100, because it never depended on retrieval ranking in the first place."
+
+`[ACTION: toggle Hybrid + Rerank back OFF to reset state]`
 
 `[ACTION: click Scenario 1 or 3 briefly]`
 

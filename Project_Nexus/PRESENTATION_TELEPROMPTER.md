@@ -1,6 +1,6 @@
 # Project Nexus — Teleprompter (spoken lines + micro-cues)
 
-_Read top to bottom. Pauses = paragraph breaks. `‹cue›` = quick on-screen action, don't read aloud. ~4 minutes._
+_Read top to bottom. Pauses = paragraph breaks. `‹cue›` = quick on-screen action, don't read aloud. ~4 min (≈5 with the optional retrieval-experiment beat)._
 
 ---
 
@@ -41,6 +41,10 @@ Let's run a real multi-hop question: "We want to use Spark AR Filter Design — 
 `‹expand Gold targets breakdown›` This breakdown shows exactly why. Vector RAG retrieved the skill, but missed Elena Rostova and the Neon Pulse campaign — those facts were in chunks that ranked just below the cutoff. GraphRAG didn't depend on similarity ranking; it walked the graph edges straight to them.
 
 `‹scroll to PyVis graph›` And this is the actual reasoning path — the live two-hop subgraph the answer was built from. You can see the skill connecting to the person, connecting to the campaign.
+
+**[OPTIONAL — retrieval experiment; skip for the 4-min cut]**
+`‹still on Scenario 2; toggle Rerank ON in sidebar›` Could we just fix the baseline instead? A cross-encoder reranker — no change; the embedding order was already optimal. `‹toggle Hybrid ON›` But hybrid retrieval — BM25 plus dense — recovers it. Lexical matching surfaces the chunk that similarity buried, and Scenario 2 jumps to a hundred percent. `‹click "Run all scenarios"›` Across the whole suite that lifts the baseline from about 83 to 94 percent — stronger, but GraphRAG still leads at a hundred, because it never depended on retrieval ranking in the first place. `‹toggle Hybrid and Rerank back OFF›`
+**[END OPTIONAL]**
 
 `‹click Scenario 1 or 3›` On simpler questions, where the answer sits in one document, both pipelines tie — which is the honest result. GraphRAG's edge shows up on the hard, multi-hop ones.
 
