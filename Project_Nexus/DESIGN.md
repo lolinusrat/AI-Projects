@@ -46,6 +46,10 @@ paths the answer was built from.
 
 ### 2.1 Component map
 
+![Project Nexus architecture](architecture.png)
+
+*(Editable source: [architecture.svg](architecture.svg). Text fallback below.)*
+
 ```
  ENTRY POINTS
  ┌────────────────────────────────┐   ┌────────────────────────────────────────┐
