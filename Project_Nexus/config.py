@@ -28,7 +28,22 @@ TEMPERATURE = float(os.getenv("NEXUS_TEMPERATURE", "0.0"))
 # --- Vector RAG baseline parameters ---------------------------------------
 CHUNK_SIZE = 300
 CHUNK_OVERLAP = 50
-RETRIEVER_K = 2
+RETRIEVER_K = int(os.getenv("RETRIEVER_K", "2"))  # chunks finally handed to the LLM
+
+# --- Optional reranking stage (experiment) --------------------------------
+# When enabled, the Vector baseline retrieves RERANK_FETCH_K candidates by
+# similarity, reranks them with a local cross-encoder, and keeps the top
+# RETRIEVER_K. Same LLM context budget, better-chosen chunks.
+RERANK_ENABLED = os.getenv("RERANK_ENABLED", "false").lower() in ("1", "true", "yes")
+RERANK_FETCH_K = int(os.getenv("RERANK_FETCH_K", "10"))
+RERANK_MODEL = os.getenv("RERANK_MODEL", "Xenova/ms-marco-MiniLM-L-6-v2")
+
+# --- Optional hybrid retrieval (experiment) -------------------------------
+# When enabled, the Vector baseline fuses dense (FAISS) + sparse (BM25 lexical)
+# candidates via Reciprocal Rank Fusion, then keeps the top RETRIEVER_K (after
+# reranking, if that's also on). Adds lexical matching to pure similarity.
+HYBRID_ENABLED = os.getenv("HYBRID_ENABLED", "false").lower() in ("1", "true", "yes")
+RRF_K = int(os.getenv("RRF_K", "60"))  # RRF damping constant
 
 # --- GraphRAG parameters ---------------------------------------------------
 GRAPH_HOPS = 2  # breadth-first traversal depth outward from matched seeds

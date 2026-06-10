@@ -38,6 +38,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
+from langchain_core.runnables import RunnableLambda
 from langchain_nebius import ChatNebius
 from langchain_community.embeddings import FastEmbedEmbeddings
 from langgraph.graph import StateGraph, START, END
@@ -47,9 +48,14 @@ from config import (
     CHUNK_SIZE,
     FUZZY_CUTOFF,
     GRAPH_HOPS,
+    HYBRID_ENABLED,
     MODEL_EMBED,
     MODEL_LLM,
+    RERANK_ENABLED,
+    RERANK_FETCH_K,
+    RERANK_MODEL,
     RETRIEVER_K,
+    RRF_K,
     TEMPERATURE,
 )
 from mock_data import (
@@ -180,11 +186,85 @@ def _load_or_build_store(texts: List[str]) -> FAISS:
     return store
 
 
-def _get_baseline():
-    if "chain" not in _baseline_cache:
-        texts = _build_corpus_texts()
-        store = _load_or_build_store(texts)
-        retriever = store.as_retriever(search_kwargs={"k": RETRIEVER_K})
+# Lazy cross-encoder reranker (local FastEmbed, ONNX).
+_reranker_cache: dict = {}
+
+
+def _get_reranker():
+    if "model" not in _reranker_cache:
+        from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+        _reranker_cache["model"] = TextCrossEncoder(model_name=RERANK_MODEL)
+    return _reranker_cache["model"]
+
+
+def _rerank(question: str, docs: List[Document], top_n: int) -> List[Document]:
+    """Cross-encoder rerank: score each candidate against the query, keep top_n."""
+    if not docs:
+        return docs
+    scores = list(_get_reranker().rerank(question, [d.page_content for d in docs]))
+    ranked = sorted(zip(scores, docs), key=lambda pair: pair[0], reverse=True)
+    return [doc for _, doc in ranked[:top_n]]
+
+
+# Lazy BM25 (sparse / lexical) retriever over the same corpus texts.
+_bm25_cache: dict = {}
+
+
+def _get_bm25(fetch_k: int):
+    from langchain_community.retrievers import BM25Retriever
+
+    if "retriever" not in _bm25_cache:
+        _bm25_cache["retriever"] = BM25Retriever.from_texts(_build_corpus_texts())
+    bm25 = _bm25_cache["retriever"]
+    bm25.k = fetch_k
+    return bm25
+
+
+def _rrf_fuse(ranked_lists: List[List[Document]], top_n: int) -> List[Document]:
+    """Reciprocal Rank Fusion of several ranked document lists -> top_n docs."""
+    scores: dict = {}
+    by_key: dict = {}
+    for docs in ranked_lists:
+        for rank, doc in enumerate(docs):
+            key = doc.page_content
+            scores[key] = scores.get(key, 0.0) + 1.0 / (RRF_K + rank)
+            by_key[key] = doc
+    ordered = sorted(scores, key=scores.get, reverse=True)
+    return [by_key[key] for key in ordered[:top_n]]
+
+
+def _get_baseline(k: int = RETRIEVER_K, rerank: bool = RERANK_ENABLED,
+                  fetch_k: int = RERANK_FETCH_K, hybrid: bool = HYBRID_ENABLED):
+    """Build (and cache per-config) the retriever + LCEL chain. The FAISS store
+    is shared; only the retrieval strategy varies with k / rerank / fetch_k /
+    hybrid, so the UI can toggle these live without re-embedding the corpus.
+
+    Stages compose: [dense | dense+BM25 (RRF)] -> [optional rerank] -> top-k.
+    """
+    key = (k, rerank, fetch_k, hybrid)
+    if key not in _baseline_cache:
+        store = _load_or_build_store(_build_corpus_texts())
+        # When a 2nd stage will trim later, fetch a wider candidate pool.
+        candidate_k = fetch_k if (rerank or hybrid) else k
+        dense = store.as_retriever(search_kwargs={"k": candidate_k})
+
+        if hybrid:
+            # Fuse dense (FAISS) + sparse (BM25 lexical) via RRF, then optionally
+            # rerank, then keep k.
+            bm25 = _get_bm25(candidate_k)
+
+            def _retrieve(q):
+                fused = _rrf_fuse([dense.invoke(q), bm25.invoke(q)],
+                                  top_n=(fetch_k if rerank else k))
+                return _rerank(q, fused, k) if rerank else fused
+
+            retriever = RunnableLambda(_retrieve)
+        elif rerank:
+            retriever = RunnableLambda(lambda q: _rerank(q, dense.invoke(q), k))
+        else:
+            retriever = dense
+
         prompt = ChatPromptTemplate.from_messages(
             [
                 ("system", _VECTOR_SYSTEM_PROMPT),
@@ -197,14 +277,21 @@ def _get_baseline():
             | llm
             | StrOutputParser()
         )
-        _baseline_cache["retriever"] = retriever
-        _baseline_cache["chain"] = chain
-    return _baseline_cache["retriever"], _baseline_cache["chain"]
+        _baseline_cache[key] = (retriever, chain)
+    return _baseline_cache[key]
 
 
-def run_vector_rag_baseline(question: str) -> dict:
-    """Flat vector RAG: embed everything into FAISS, retrieve top-K, answer."""
-    retriever, chain = _get_baseline()
+def run_vector_rag_baseline(
+    question: str,
+    *,
+    k: int = RETRIEVER_K,
+    rerank: bool = RERANK_ENABLED,
+    fetch_k: int = RERANK_FETCH_K,
+    hybrid: bool = HYBRID_ENABLED,
+) -> dict:
+    """Flat vector RAG: retrieve top-k (optionally hybrid BM25+dense and/or
+    cross-encoder reranked), answer."""
+    retriever, chain = _get_baseline(k, rerank, fetch_k, hybrid)
     answer = chain.invoke(question)
     retrieved_docs = retriever.invoke(question)
     return {

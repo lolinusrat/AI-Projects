@@ -86,3 +86,4 @@
 - Cost: GraphRAG ≈ **4× tokens** of Vector RAG.
 - Production stack: **Pinecone** (vectors) + **Neo4j/Aura** (graph) + **Gemini** `gemini-embedding-001` (embeddings); seed with `db_setup.py`, benchmark with `compare_production.py`.
 - Production result (verified): GraphRAG **100%** recall vs Vector RAG **93.8%**; both refuse Scenario 4. (Vector higher than in-memory because prod uses `k=3` + Gemini 3072-dim.)
+- Retrieval experiments (optional talking point): cross-encoder **rerank = no lift** (embedding order already optimal); **hybrid BM25+dense = lift** (in-memory k=2 Vector RAG 83.3% → 93.8%, recovers Scenario 2). Both are live toggles in the UI sidebar. GraphRAG stays 100% regardless — it doesn't depend on retrieval ranking.

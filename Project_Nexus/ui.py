@@ -19,6 +19,7 @@ from pyvis.network import Network
 
 from app import GRAPH, run_graph_rag_pipeline, run_vector_rag_baseline
 from compare import SCENARIOS, _flatten_output, _is_refusal, _judge
+from config import HYBRID_ENABLED, RERANK_ENABLED, RERANK_FETCH_K, RETRIEVER_K
 
 # Map each benchmark question -> its gold targets / refusal flag.
 _TARGETS = {s["question"]: s["targets"] for s in SCENARIOS}
@@ -104,12 +105,17 @@ st.caption(
 
 # Cache so repeated clicks on the same question don't re-hit the API.
 @st.cache_data(show_spinner=False)
-def _evaluate_pipeline(pipeline_name: str, question: str) -> dict:
+def _evaluate_pipeline(
+    pipeline_name: str, question: str, k: int, rerank: bool, hybrid: bool
+) -> dict:
     """Run one pipeline and score it: recall (vs gold targets), faithfulness +
-    relevance (LLM judge), and token usage. Cached per (pipeline, question)."""
-    fn = run_vector_rag_baseline if pipeline_name == "vector" else run_graph_rag_pipeline
+    relevance (LLM judge), and token usage. Cached per (pipeline, question,
+    k, rerank, hybrid) so the sidebar controls invalidate the cache."""
     with get_usage_metadata_callback() as cb:
-        result = fn(question)
+        if pipeline_name == "vector":
+            result = run_vector_rag_baseline(question, k=k, rerank=rerank, hybrid=hybrid)
+        else:  # graph pipeline ignores k / rerank / hybrid
+            result = run_graph_rag_pipeline(question)
     tokens = sum(u.get("total_tokens", 0) for u in cb.usage_metadata.values())
 
     # Out-of-bounds scenario: success = a clean refusal; skip recall + judge.
@@ -161,6 +167,31 @@ def _recall_cell(res: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Sidebar: live Vector RAG retrieval controls (the reranking experiment).
+# ---------------------------------------------------------------------------
+with st.sidebar:
+    st.header("Vector RAG retrieval")
+    hybrid_on = st.toggle(
+        "Hybrid (BM25 + dense)",
+        value=HYBRID_ENABLED,
+        help="Fuse lexical (BM25) and dense candidates via Reciprocal Rank Fusion.",
+    )
+    rerank_on = st.toggle(
+        "Cross-encoder rerank",
+        value=RERANK_ENABLED,
+        help=f"Retrieve {RERANK_FETCH_K} candidates, rerank with a local "
+             "cross-encoder, keep top-k.",
+    )
+    top_k = st.slider("Top-k chunks → LLM", min_value=1, max_value=8, value=RETRIEVER_K)
+
+    stages = []
+    stages.append("BM25+dense (RRF)" if hybrid_on else "dense similarity")
+    if rerank_on:
+        stages.append("cross-encoder rerank")
+    st.caption("🔎 Vector: " + " → ".join(stages) + f" → top-{top_k}")
+    st.caption("🕸️ GraphRAG ignores these — it traverses graph edges.")
+
+# ---------------------------------------------------------------------------
 # Quick-click action buttons mapped to the evaluation suite.
 # ---------------------------------------------------------------------------
 st.subheader("Scenarios")
@@ -183,8 +214,8 @@ st.write(active_question)
 # Run both pipelines and render the split-screen comparison.
 # ---------------------------------------------------------------------------
 with st.spinner("Running + scoring Vector RAG and GraphRAG pipelines..."):
-    vector_result = _evaluate_pipeline("vector", active_question)
-    graph_result = _evaluate_pipeline("graph", active_question)
+    vector_result = _evaluate_pipeline("vector", active_question, top_k, rerank_on, hybrid_on)
+    graph_result = _evaluate_pipeline("graph", active_question, top_k, rerank_on, hybrid_on)
 
 # --- Scoreboard: side-by-side metrics for this scenario --------------------
 st.markdown("### 📊 Comparison")

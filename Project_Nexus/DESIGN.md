@@ -287,6 +287,58 @@ Rostova → Neon Pulse`.
 
 ---
 
+### 6.5 Reranking experiment (cross-encoder)
+
+A retrieve-wide-then-rerank stage is available on the Vector baseline
+(`RERANK_ENABLED=true`): it fetches `RERANK_FETCH_K` (10) candidates by
+similarity, reranks them with a **local cross-encoder**
+(`Xenova/ms-marco-MiniLM-L-6-v2`, FastEmbed/ONNX, no torch), and keeps the top
+`RETRIEVER_K` — same LLM budget, better-chosen chunks.
+
+| Config (final budget = 2 unless noted) | Scenario 2 recall |
+|---|---|
+| k=2, no rerank | 33% |
+| k=2, **+ cross-encoder rerank** | 33% (no change) |
+| k=3, no rerank | 100% |
+
+**Result on this corpus: no lift.** Diagnosis: the answer-bearing chunk ranks
+**3rd by both embedding similarity and the cross-encoder** — they agree — so a
+top-2 keep drops it either way. The lever that recovers Scenario 2 is simply a
+larger budget: at **k=3** the baseline hits 100% (no rerank), matching the
+production result (Pinecone k=3).
+
+**Takeaway:** reranking pays off when the first-stage ordering is *wrong*; on
+this small, clean corpus the embedding order is already good, so **k**, not
+reranking, is the effective dial. The stage is kept as an opt-in for larger /
+noisier corpora where first-stage recall degrades.
+
+### 6.6 Hybrid retrieval experiment (BM25 + dense)
+
+A hybrid stage is available (`HYBRID_ENABLED=true`): it fuses **dense** (FAISS)
+and **sparse/lexical** (BM25, `rank-bm25`) candidates via **Reciprocal Rank
+Fusion**, then optionally reranks, then keeps top-k.
+
+| Vector RAG @ k=2 | Scenario 2 recall | Aggregate recall |
+|---|---|---|
+| dense only | 33% | 83.3% |
+| + cross-encoder rerank | 33% | 83.3% |
+| **+ hybrid (BM25 + dense RRF)** | **100%** | **93.8%** |
+
+**Result: hybrid moved the baseline** where reranking didn't. BM25's lexical
+match on the exact term *"Spark AR Filter Design"* surfaced the answer-bearing
+chunk that dense similarity ranked 3rd (and thus dropped at k=2). Aggregate
+Vector RAG recall rose **83.3% → 93.8%**, with a small regression on Scenario 3
+(exact decision-title recall) — a classic coverage/precision trade from fusing
+a second ranker.
+
+**Takeaway:** lexical signal complements dense similarity when answers hinge on
+*exact* names (skills, tools, decisions). It's the cheaper, higher-leverage way
+to strengthen the baseline than reranking — though GraphRAG still leads at 100%
+because it doesn't depend on retrieval ranking at all. Both stages compose:
+`[dense | dense+BM25] → [rerank] → top-k`.
+
+---
+
 ## 7. Quality: Faithfulness & Relevance
 
 The value proposition targets **95% faithfulness** (the answer is supported by
@@ -449,9 +501,10 @@ stores for managed services — identical two-pipeline contract and return shape
   judge (different model family), but on only 3 clean scenarios. Expand the
   suite, cross-check with a second judge, and report confidence intervals before
   treating 95/90 as guaranteed.
-- **No reranking in the Vector baseline.** It is single-stage similarity only. A
-  retrieve-wide-then-rerank stage (cross-encoder) would be the fair way to
-  strengthen the baseline and is the obvious next experiment.
+- **Reranking implemented, but no lift here.** A cross-encoder rerank stage is
+  available (`RERANK_ENABLED`); on this small/clean corpus it doesn't change
+  recall because the embedding order already matches the cross-encoder order
+  (see §6.5). It's kept for larger, noisier corpora where it should help.
 - **Graph is hand-authored.** `RELATIONSHIPS` are curated; real use needs
   LLM-based entity/relation extraction from actual documents.
 - **PyVis temp-file routing** (multi-user) — see §11.1.
