@@ -47,33 +47,44 @@ paths the answer was built from.
 ### 2.1 Component map
 
 ```
-                        ┌──────────────────────────────────────┐
-                        │  ui.py  (Streamlit dashboard)          │
-                        │  • 3 scenario buttons                  │
-                        │  • split-screen: Vector | GraphRAG     │
-                        │  • PyVis interactive subgraph render   │
-                        └───────────────┬────────────────────────┘
-                                        │ imports
-                ┌───────────────────────┴────────────────────────┐
-                │                  app.py (engine)                 │
-                │                                                  │
-   ┌────────────┴─────────────┐              ┌────────────────────┴───────────┐
-   │ run_vector_rag_baseline  │              │  run_graph_rag_pipeline          │
-   │  FAISS + LCEL chain      │              │  LangGraph 3-node state machine  │
-   └────────────┬─────────────┘              └────────────────────┬───────────┘
-                │                                                  │
-   ┌────────────┴─────────────┐              ┌────────────────────┴───────────┐
-   │ FastEmbed (ONNX, LOCAL)  │              │ NetworkX MultiDiGraph (55 nodes,│
-   │ → FAISS (+ disk cache)   │              │ 75 edges) + 2-hop BFS traversal │
-   └────────────┬─────────────┘              └────────────────────┬───────────┘
-                └──────────────────┬───────────────────────────────┘
-                                   │
-                  ┌────────────────┴───────────────┐   ┌────────────────────┐
-                  │ Nebius Llama-3.3-70B            │   │ config.py / mock_  │
-                  │   (generation + extraction)     │   │ data.py (KB+graph) │
-                  │ Nebius Qwen3-32B (eval judge)   │   └────────────────────┘
-                  └─────────────────────────────────┘
+ ENTRY POINTS
+ ┌────────────────────────────────┐   ┌────────────────────────────────────────┐
+ │ ui.py  (Streamlit dashboard)   │   │ compare.py / compare_production.py      │
+ │  • 4 scenarios (3 multi-hop    │   │  • recall + LLM-judge eval harness      │
+ │    + 1 out-of-bounds refusal)  │   │  • run_suite(vector_fn, graph_fn)       │
+ │  • scoreboard + PyVis graph    │   │  • recall / faithfulness / relevance    │
+ └───────────────┬────────────────┘   └───────────────────┬─────────────────────┘
+                 │   both call the standard pipeline API   │
+                 │   {"answer", "retrieved_context"}       │
+        ┌────────┴───────────────────────────┬────────────┘
+        ▼                                     ▼
+ ENGINES (identical two-pipeline contract; swap stores, not logic)
+ ┌─────────────────────────────────┐   ┌─────────────────────────────────────┐
+ │ app.py            (IN-MEMORY)   │   │ app_production.py     (PRODUCTION)   │
+ │  Vector: FAISS + LCEL (k=2)     │   │  Vector: Pinecone + LCEL (k=3)      │
+ │  Graph : LangGraph + NetworkX   │   │  Graph : LangGraph + Neo4j          │
+ │          Python 2-hop BFS       │   │          native 2-hop Cypher        │
+ └───────────────┬─────────────────┘   └──────────────────┬──────────────────┘
+                 │      GraphRAG = 3-node LangGraph state machine
+                 │      Node1 extract → Node2 link/traverse → Node3 generate
+                 │      (Node3: deterministic REFUSAL if context is empty)
+                 ▼                                          ▼
+ SHARED SERVICES
+ ┌─────────────────────────────────────────────────────────────────────────────┐
+ │ Generation   : Nebius  Llama-3.3-70B        (extraction + answer synthesis)  │
+ │ Eval judge   : Nebius  Qwen3-32B            (different family -> no self-bias)│
+ │ Embeddings   : embeddings_factory -> FastEmbed (local) | Gemini (production) │
+ │ Vector store : FAISS (local) ............... | Pinecone serverless           │
+ │ Graph store  : NetworkX (local) ............ | Neo4j Aura                     │
+ │ Data / seed  : config.py · mock_data.py · db_setup.py (provisions prod DBs)  │
+ └─────────────────────────────────────────────────────────────────────────────┘
 ```
+
+The two engines expose the **same** functions —
+`run_vector_rag_*(q)` and `run_graph_rag_*(q)`, both returning
+`{"answer", "retrieved_context"}` — so the UI and the eval harness are agnostic
+to whether they're hitting in-memory stores or the managed services. See §10 for
+the production stack and §5 for the GraphRAG state machine.
 
 ### 2.2 Technology stack
 
