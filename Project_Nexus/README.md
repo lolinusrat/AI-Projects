@@ -15,6 +15,22 @@ Two interchangeable stacks:
 | Generation | Nebius Llama-3.3-70B | Nebius Llama-3.3-70B |
 | Eval judge | Nebius Qwen3-32B (independent) | — |
 
+## Vector RAG vs GraphRAG (at a glance)
+
+| | Vector RAG | GraphRAG |
+|---|---|---|
+| Multi-hop recall | 77.8% (k=2) · 91.7% (prod k=3) | **100%** |
+| Faithfulness / Relevance | 98 / 98 | 100 / 100 |
+| Token cost / query | **1×** | ~3–4× |
+| Robust to tight-k / scale | ✗ drops facts | ✓ deterministic traversal |
+| Out-of-bounds refusal | prompt-enforced | deterministic (no LLM call) |
+| Interpretability | chunk list | reasoning path + live graph |
+
+**Takeaway:** GraphRAG wins on recall + robustness + explainability at ~4× the
+tokens; Vector RAG (especially **hybrid BM25+dense**, which lifts it to ~93.8%)
+is the cheaper default when answers are locally retrievable. Reranking gave no
+lift here. Full analysis in [DESIGN.md §6.7](DESIGN.md).
+
 ## Setup
 
 This is a [uv](https://docs.astral.sh/uv/) project:

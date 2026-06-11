@@ -72,7 +72,7 @@
 > "And just as important: what happens when the answer *isn't* in the data? Scenario 4 asks about a 'quantum cryptography lab' that doesn't exist here. Both pipelines **refuse cleanly — no hallucination**. GraphRAG does it *deterministically*: zero matching nodes, so it never even calls the model. We treat that refusal path as a first-class requirement, not an afterthought."
 
 ## 3:00 – 3:30 — Results & honest takeaway
-`[ON SCREEN: aggregate results — GraphRAG 100% recall vs Vector RAG 77.8%]`
+`[ON SCREEN: the head-to-head comparison table (DESIGN.md §6.7) — recall, faithfulness/relevance, token cost, robustness]`
 
 > "Across the suite, GraphRAG averages **100% recall** versus Vector RAG's **78%**, with both staying faithful and relevant per the independent judge.
 >
