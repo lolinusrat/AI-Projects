@@ -1,4 +1,4 @@
-# Project Nexus
+# Project Synapse
 
 Creative-media **GraphRAG workspace**: compares a flat **Vector RAG baseline**
 against a **stateful GraphRAG pipeline** (LangGraph) over a synthetic

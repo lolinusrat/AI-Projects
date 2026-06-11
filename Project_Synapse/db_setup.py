@@ -1,9 +1,9 @@
-"""Project Nexus -- production database provisioning + seeding.
+"""Project Synapse -- production database provisioning + seeding.
 
 Standalone utility that migrates the in-memory corpus/graph (mock_data.py) into
 two enterprise services:
 
-    1. Pinecone  -- vector index "project-nexus" (1536-dim, cosine) seeded from
+    1. Pinecone  -- vector index "project-synapse" (1536-dim, cosine) seeded from
                     CREATIVE_DOCUMENTS using OpenAI text-embedding-3-small.
     2. Neo4j     -- the labelled property graph (People/Campaign/Skill/Tool/
                     Decision/Document) + typed relationships from RELATIONSHIPS.
@@ -54,7 +54,7 @@ load_dotenv(override=True)
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-PINECONE_INDEX = os.getenv("PINECONE_INDEX", "project-nexus")
+PINECONE_INDEX = os.getenv("PINECONE_INDEX", "project-synapse")
 PINECONE_CLOUD = os.getenv("PINECONE_CLOUD", "aws")
 PINECONE_REGION = os.getenv("PINECONE_REGION", "us-east-1")
 # Production embedding model (Gemini by default). Dimension is derived at
@@ -76,7 +76,7 @@ _IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # PART 1 -- PINECONE
 # ===========================================================================
 def seed_pinecone() -> None:
-    """Provision the project-nexus index (if absent) and upsert every document
+    """Provision the project-synapse index (if absent) and upsert every document
     in CREATIVE_DOCUMENTS as a 1536-dim cosine vector."""
     print("\n=== PINECONE ===")
     pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
@@ -228,7 +228,7 @@ def seed_neo4j() -> None:
 # ===========================================================================
 def main() -> None:
     print("#" * 70)
-    print("#  PROJECT NEXUS -- production DB provisioning + seeding")
+    print("#  PROJECT SYNAPSE -- production DB provisioning + seeding")
     print("#" * 70)
     seed_pinecone()
     seed_neo4j()

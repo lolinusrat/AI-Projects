@@ -1,4 +1,4 @@
-"""Central configuration for Project Nexus.
+"""Central configuration for Project Synapse.
 
 All tunable parameters live here so that app.py / compare.py / ui.py stay clean.
 Values can be overridden via environment variables (handy for swapping models).
@@ -23,7 +23,7 @@ MODEL_JUDGE = os.getenv("MODEL_JUDGE", "Qwen/Qwen3-32B")
 MODEL_EMBED_PROD = os.getenv("MODEL_EMBED_PROD", "models/gemini-embedding-001")
 
 # Generation temperature. Kept low for factual, deterministic answers.
-TEMPERATURE = float(os.getenv("NEXUS_TEMPERATURE", "0.0"))
+TEMPERATURE = float(os.getenv("SYNAPSE_TEMPERATURE", "0.0"))
 
 # --- Vector RAG baseline parameters ---------------------------------------
 CHUNK_SIZE = 300

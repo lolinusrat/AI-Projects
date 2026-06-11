@@ -1,4 +1,4 @@
-# Project Nexus — Teleprompter (spoken lines + micro-cues)
+# Project Synapse — Teleprompter (spoken lines + micro-cues)
 
 _Read top to bottom. Pauses = paragraph breaks. `‹cue›` = quick on-screen action, don't read aloud. ~4 min (≈5 with the optional retrieval-experiment beat)._
 
@@ -14,7 +14,7 @@ The questions leadership asks are multi-hop: "Who approved the virtual-sets call
 
 `‹show app split-screen›`
 
-Project Nexus answers those questions — and proves how it got the answer. It runs the same question through two pipelines, side by side.
+Project Synapse answers those questions — and proves how it got the answer. It runs the same question through two pipelines, side by side.
 
 On the left, a classic Vector RAG baseline: embed everything, retrieve the most similar text chunks.
 
@@ -70,4 +70,4 @@ And this isn't just a notebook demo. The exact same two-pipeline design runs on 
 
 `‹title card›`
 
-Project Nexus turns scattered agency knowledge into answers you can trust — locally or in the cloud — and shows the receipts. Thanks for watching.
+Project Synapse turns scattered agency knowledge into answers you can trust — locally or in the cloud — and shows the receipts. Thanks for watching.

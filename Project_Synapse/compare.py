@@ -1,4 +1,4 @@
-"""Project Nexus -- benchmark harness.
+"""Project Synapse -- benchmark harness.
 
 Feeds three multi-hop scenarios into both retrieval pipelines and reports, side
 by side:
@@ -271,7 +271,7 @@ def run_suite(
     """Run the full benchmark for a given pair of pipelines (in-memory or
     production) and print per-scenario + aggregate tables."""
     print("\n" + "#" * 78)
-    print(f"#  PROJECT NEXUS  --  {title}")
+    print(f"#  PROJECT SYNAPSE  --  {title}")
     print("#" * 78)
 
     agg = {

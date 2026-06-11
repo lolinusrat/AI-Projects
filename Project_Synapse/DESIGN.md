@@ -1,6 +1,6 @@
-# Project Nexus — Overview, Design & Architecture
+# Project Synapse — Overview, Design & Architecture
 
-> **Value proposition.** Project Nexus helps creative-agency leadership and
+> **Value proposition.** Project Synapse helps creative-agency leadership and
 > production teams answer complex, multi-hop relationship and
 > resource-allocation questions from cross-functional brand campaigns, scripts,
 > style guides, and executive decision logs — in a side-by-side Streamlit
@@ -25,7 +25,7 @@ A single document rarely contains the whole answer; the facts are scattered
 across people, projects, skills, tools, and decision logs. Classic
 "retrieve-the-most-similar-chunks" RAG can miss the connective tissue.
 
-### 1.2 What Project Nexus is
+### 1.2 What Project Synapse is
 
 A **comparison workbench** that runs the *same* question through two retrieval
 strategies and shows them side by side:
@@ -46,7 +46,7 @@ paths the answer was built from.
 
 ### 2.1 Component map
 
-![Project Nexus architecture](architecture.png)
+![Project Synapse architecture](architecture.png)
 
 *(Editable source: [architecture.svg](architecture.svg). Text fallback below.)*
 
@@ -393,7 +393,7 @@ A consolidated head-to-head, using the measured results above.
   budgets, or before a knowledge graph exists.
 - Reach for **GraphRAG** when answers span entities ("who approved X *and* what
   tool did it use"), when recall must stay robust as the corpus grows, or when
-  you must *show the evidence*. Route by question type, or — as Nexus does — run
+  you must *show the evidence*. Route by question type, or — as Synapse does — run
   both and let the scoreboard + judge arbitrate.
 
 **Verdict (this corpus).** GraphRAG dominates on recall (**100%** vs 78–94%) and
@@ -520,12 +520,12 @@ development).
 
 ## 10. Production Deployment (Pinecone + Neo4j + Gemini)
 
-Project Nexus ships a second, **enterprise variant** that swaps the in-memory
+Project Synapse ships a second, **enterprise variant** that swaps the in-memory
 stores for managed services — identical two-pipeline contract and return shape.
 
 | Concern | In-memory (`app.py`) | Production (`app_production.py`) |
 |---|---|---|
-| Vector store | FAISS (local) | **Pinecone** serverless (`project-nexus`) |
+| Vector store | FAISS (local) | **Pinecone** serverless (`project-synapse`) |
 | Knowledge graph | NetworkX | **Neo4j** (Aura) |
 | Embeddings | local FastEmbed (bge-small, 384d) | **Google Gemini** `gemini-embedding-001` (3072d) |
 | Generation | Nebius Llama-3.3-70B | *same* |

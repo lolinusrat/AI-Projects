@@ -1,4 +1,4 @@
-"""Project Nexus -- PRODUCTION benchmark harness.
+"""Project Synapse -- PRODUCTION benchmark harness.
 
 Same evaluation as compare.py (recall / faithfulness / relevance / tokens over
 the 3 multi-hop scenarios, with the independent Nebius Qwen3-32B judge), but run

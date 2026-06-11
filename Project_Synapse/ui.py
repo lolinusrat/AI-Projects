@@ -1,4 +1,4 @@
-"""Project Nexus -- Streamlit presentation layer.
+"""Project Synapse -- Streamlit presentation layer.
 
 A side-by-side workspace that runs the same question through the flat Vector
 RAG baseline and the stateful GraphRAG pipeline so the multi-hop difference is
@@ -113,11 +113,11 @@ def render_graph_paths(graph_paths: list[str]) -> None:
     )
 
 st.set_page_config(
-    page_title="Project Nexus: Creative Media GraphRAG Workspace",
+    page_title="Project Synapse: Creative Media GraphRAG Workspace",
     layout="wide",
 )
 
-st.title("Project Nexus: Creative Media GraphRAG Workspace")
+st.title("Project Synapse: Creative Media GraphRAG Workspace")
 st.caption(
     "Flat Vector RAG vs. stateful GraphRAG over a synthetic creative-agency "
     "knowledge base. Click a scenario to run both pipelines side by side."

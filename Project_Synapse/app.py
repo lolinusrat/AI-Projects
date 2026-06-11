@@ -1,4 +1,4 @@
-"""Project Nexus -- core execution engine.
+"""Project Synapse -- core execution engine.
 
 Implements two retrieval-augmented-generation pipelines over the same synthetic
 creative-agency knowledge base:

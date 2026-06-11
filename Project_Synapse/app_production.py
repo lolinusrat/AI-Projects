@@ -1,4 +1,4 @@
-"""Project Nexus -- PRODUCTION execution engine (Pinecone + Neo4j).
+"""Project Synapse -- PRODUCTION execution engine (Pinecone + Neo4j).
 
 The production counterpart to app.py. Same two-pipeline contract, but backed by
 enterprise services instead of in-memory FAISS / NetworkX:
@@ -11,7 +11,7 @@ Both return: {"answer": str, "retrieved_context": list[str]}
 Providers
 ---------
     Embeddings  : local FastEmbed bge-small (no key; must match the seeded index)
-    Vector DB   : Pinecone ("project-nexus")
+    Vector DB   : Pinecone ("project-synapse")
     Graph DB    : Neo4j (LangChain Neo4jGraph wrapper)
     Generation  : Nebius Llama-3.3-70B (project standard)
 
@@ -50,7 +50,7 @@ load_dotenv(override=True)
 # ---------------------------------------------------------------------------
 # Shared handles
 # ---------------------------------------------------------------------------
-PINECONE_INDEX = os.getenv("PINECONE_INDEX", "project-nexus")
+PINECONE_INDEX = os.getenv("PINECONE_INDEX", "project-synapse")
 EMBED_MODEL = os.getenv("PINECONE_EMBED_MODEL", MODEL_EMBED_PROD)
 
 llm = ChatNebius(model=MODEL_LLM, temperature=TEMPERATURE)

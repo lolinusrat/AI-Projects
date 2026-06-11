@@ -1,4 +1,4 @@
-# Project Nexus — 3–4 Minute Recording Script
+# Project Synapse — 3–4 Minute Recording Script
 
 **Format:** screen recording of the Streamlit app + a few slides/voiceover.
 **Total runtime:** ~4:10 (≈5:10 with the optional retrieval-experiment beat). Spoken lines are in quotes; `[ACTION]` cues are stage directions.
@@ -7,16 +7,16 @@
 ---
 
 ## 0:00 – 0:25 — Hook & the problem
-`[ON SCREEN: title — "Project Nexus: Creative Media GraphRAG Workspace"]`
+`[ON SCREEN: title — "Project Synapse: Creative Media GraphRAG Workspace"]`
 
 > "Creative agencies run on relationships — who approved a decision, which designer has a skill, what tool a campaign used. But that knowledge is scattered across briefs, decision logs, and people's heads.
 >
 > The questions leadership asks are *multi-hop*: 'Who approved the virtual-sets call on the Lumina launch, and what tool did it involve?' The answer lives across three different records. Standard search often can't connect them."
 
-## 0:25 – 0:55 — What Project Nexus is
+## 0:25 – 0:55 — What Project Synapse is
 `[ON SCREEN: the app's split-screen layout]`
 
-> "Project Nexus answers those questions and proves *how* it got the answer. It runs the same question through two pipelines, side by side:
+> "Project Synapse answers those questions and proves *how* it got the answer. It runs the same question through two pipelines, side by side:
 >
 > On the left, a classic **Vector RAG** baseline — embed everything, retrieve the most similar text chunks.
 >
@@ -88,7 +88,7 @@
 ## 3:55 – 4:10 — Close
 `[ON SCREEN: title card again]`
 
-> "Project Nexus turns scattered agency knowledge into answers you can trust — locally or in the cloud — and shows the receipts. Thanks for watching."
+> "Project Synapse turns scattered agency knowledge into answers you can trust — locally or in the cloud — and shows the receipts. Thanks for watching."
 
 ---
 
