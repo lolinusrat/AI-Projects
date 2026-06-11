@@ -118,17 +118,18 @@
   <text x="710" y="356" text-anchor="middle" font-size="9.5" fill="#16A34A" font-style="italic">Empty match → deterministic refusal (no LLM call)</text>
 
   <!-- ===================== OUTPUTS ===================== -->
-  <rect x="22" y="404" width="916" height="74" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="480" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">What the system shows · scored by an independent judge (Qwen3-32B)</text>
+  <rect x="22" y="402" width="916" height="80" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="480" y="420" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">What the system shows</text>
+  <text x="480" y="435" text-anchor="middle" font-size="9" font-style="italic" fill="#64748B">Recall = exact string-match · Faithfulness &amp; Relevance = independent judge (Qwen3-32B) · plus token cost</text>
   <g text-anchor="middle">
-    <text x="180" y="450" font-size="16">📝</text>
-    <text x="180" y="468" font-size="10" font-weight="700" fill="#334155">Side-by-side answers</text>
+    <text x="180" y="458" font-size="16">📝</text>
+    <text x="180" y="475" font-size="10" font-weight="700" fill="#334155">Side-by-side answers</text>
 
-    <text x="480" y="450" font-size="16">📊</text>
-    <text x="480" y="468" font-size="10" font-weight="700" fill="#334155">Recall · Faithfulness · Relevance · Tokens</text>
+    <text x="480" y="458" font-size="16">📊</text>
+    <text x="480" y="475" font-size="10" font-weight="700" fill="#334155">Scoreboard: recall · faithfulness · relevance · tokens</text>
 
-    <text x="780" y="450" font-size="16">🔗</text>
-    <text x="780" y="468" font-size="10" font-weight="700" fill="#334155">Live PyVis subgraph + gold-target hits</text>
+    <text x="780" y="458" font-size="16">🔗</text>
+    <text x="780" y="475" font-size="10" font-weight="700" fill="#334155">Live PyVis subgraph + gold-target hits</text>
   </g>
 
   <!-- ===================== LEGEND ===================== -->
