@@ -39,6 +39,18 @@ _KIND_COLORS = {
 }
 
 
+def _legend_html() -> str:
+    """Color swatch legend for the PyVis node kinds."""
+    items = "".join(
+        f'<span style="margin-right:14px;white-space:nowrap;">'
+        f'<span style="display:inline-block;width:11px;height:11px;'
+        f'background:{color};border-radius:2px;margin-right:5px;'
+        f'vertical-align:middle;"></span>{kind.capitalize()}</span>'
+        for kind, color in _KIND_COLORS.items()
+    )
+    return f'<div style="font-size:12px;line-height:2;">{items}</div>'
+
+
 def _subgraph_from_facts(graph_paths: list[str]) -> nx.MultiDiGraph:
     """Parse the flattened fact strings back into a NetworkX subgraph for viz."""
     sub = nx.MultiDiGraph()
@@ -91,6 +103,15 @@ def render_graph_paths(graph_paths: list[str]) -> None:
         html_data = fh.read()
     components.html(html_data, height=410)
 
+    # Legend + traversal vs. full-graph size.
+    st.markdown(_legend_html(), unsafe_allow_html=True)
+    st.caption(
+        f"Traversed **{sub.number_of_nodes()} nodes / {sub.number_of_edges()} "
+        f"edges** of the full knowledge graph "
+        f"(**{GRAPH.number_of_nodes()} nodes · {GRAPH.number_of_edges()} "
+        f"relationships**)."
+    )
+
 st.set_page_config(
     page_title="Project Nexus: Creative Media GraphRAG Workspace",
     layout="wide",
@@ -100,6 +121,10 @@ st.title("Project Nexus: Creative Media GraphRAG Workspace")
 st.caption(
     "Flat Vector RAG vs. stateful GraphRAG over a synthetic creative-agency "
     "knowledge base. Click a scenario to run both pipelines side by side."
+)
+st.caption(
+    f"📊 Knowledge graph: **{GRAPH.number_of_nodes()} nodes** · "
+    f"**{GRAPH.number_of_edges()} relationships**"
 )
 
 

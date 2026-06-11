@@ -322,24 +322,41 @@ A hybrid stage is available (`HYBRID_ENABLED=true`): it fuses **dense** (FAISS)
 and **sparse/lexical** (BM25, `rank-bm25`) candidates via **Reciprocal Rank
 Fusion**, then optionally reranks, then keeps top-k.
 
-| Vector RAG @ k=2 | Scenario 2 recall | Aggregate recall |
+Sweeping **retrieval mode × budget** on the two scenarios that actually move
+(S2 = multi-hop, S3 = exact decision-title) exposes the real dynamics:
+
+| Config | S2 | S3 |
 |---|---|---|
-| dense only | 33% | 83.3% |
-| + cross-encoder rerank | 33% | 83.3% |
-| **+ hybrid (BM25 + dense RRF)** | **100%** | **93.8%** |
+| k=2 dense | 33% | 100% |
+| k=2 hybrid | 100% | 75% |
+| k=2 hybrid + rerank | 33% | 100% |
+| **k=3 dense** | **100%** | **100%** |
+| k=3 hybrid | 100% | 75% |
+| **k=3 hybrid + rerank** | **100%** | **100%** |
 
-**Result: hybrid moved the baseline** where reranking didn't. BM25's lexical
-match on the exact term *"Spark AR Filter Design"* surfaced the answer-bearing
-chunk that dense similarity ranked 3rd (and thus dropped at k=2). Aggregate
-Vector RAG recall rose **83.3% → 93.8%**, with a small regression on Scenario 3
-(exact decision-title recall) — a classic coverage/precision trade from fusing
-a second ranker.
+**What this shows (correcting the isolated k=2 readings above):**
 
-**Takeaway:** lexical signal complements dense similarity when answers hinge on
-*exact* names (skills, tools, decisions). It's the cheaper, higher-leverage way
-to strengthen the baseline than reranking — though GraphRAG still leads at 100%
-because it doesn't depend on retrieval ranking at all. Both stages compose:
-`[dense | dense+BM25] → [rerank] → top-k`.
+- **`k` is the dominant lever.** At the deliberately tight **k=2**, two different
+  answer-chunks each rank ~3rd for their query, so a 2-chunk budget can't hold
+  both — retrieval tweaks become whack-a-mole (dense misses S2, hybrid misses
+  S3, hybrid+rerank misses S2 again). At **k=3 plain dense already gets both to
+  100%** (so all four scenarios hit 100%, matching GraphRAG in-memory).
+- **Hybrid is a trade, not a free win.** BM25 fusion recovers S2 but *demotes*
+  S3's exact-title chunk at **every** k (S3 stays 75% whenever hybrid is on). Its
+  k=2 aggregate gain (83.3% → 93.8%) is real, but it comes from trading S3 for
+  the larger S2 swing.
+- **Reranking only helps layered on hybrid, with enough budget.** Alone it does
+  nothing (it agrees with the embedding order, §6.5); on the hybrid pool at k≥3
+  it re-promotes S3's chunk.
+- **GraphRAG stays 100% at every setting** — it never depends on retrieval
+  ranking, which is the whole point.
+
+**Takeaway:** for locally-retrievable answers the cheapest robust baseline is
+simply an adequate **k** (k=3 here). Hybrid / rerank are *situational* tools for
+larger, noisier corpora where first-stage recall genuinely degrades — not
+guaranteed wins on a small, clean set. Stages compose:
+`[dense | dense+BM25] → [rerank] → top-k`. (The default `RETRIEVER_K=2` is kept
+deliberately tight to dramatize the divergence.)
 
 ---
 
@@ -380,10 +397,11 @@ A consolidated head-to-head, using the measured results above.
   both and let the scoreboard + judge arbitrate.
 
 **Verdict (this corpus).** GraphRAG dominates on recall (**100%** vs 78–94%) and
-matches on faithfulness/relevance, at **~4× the token cost**. Strengthening the
-baseline with **hybrid retrieval** closed much of the recall gap (→ 93.8%) — far
-more than reranking, which gave no lift — but GraphRAG stayed ahead because it
-never depends on retrieval ranking in the first place. The honest summary:
+matches on faithfulness/relevance, at **~4× the token cost**. The baseline can
+be pushed up too: at the tight k=2, **hybrid** lifts it to 93.8% (a trade — see
+§6.6), while simply raising the budget to **k=3 reaches 100% in-memory**;
+reranking alone gives no lift. The point is that GraphRAG needs *no* such
+retrieval tuning — it stays at 100% regardless. The honest summary:
 **GraphRAG buys robustness and explainability with tokens and graph-maintenance
 effort; Vector RAG (especially hybrid) is the cheaper default when answers are
 locally retrievable.**
