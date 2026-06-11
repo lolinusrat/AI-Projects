@@ -343,6 +343,53 @@ because it doesn't depend on retrieval ranking at all. Both stages compose:
 
 ---
 
+### 6.7 Comparison Analysis — Vector RAG vs GraphRAG
+
+A consolidated head-to-head, using the measured results above.
+
+| Dimension | Vector RAG (baseline) | Stateful GraphRAG |
+|---|---|---|
+| Retrieval mechanism | dense similarity (top-k); optional BM25-hybrid / rerank | LLM extract → fuzzy link → **2-hop traversal** |
+| Multi-hop recall — in-memory, k=2 | 33–100% per scenario; **77.8% avg** | **100%** |
+| Multi-hop recall — production, k=3 | **91.7%** | **100%** |
+| Faithfulness / Relevance (judge) | **98 / 98** | **100 / 100** |
+| Token cost / query | ~250–340 (**1×**) | ~950–2,080 (**~3–4×**) |
+| Latency | 1 embed + 1 LLM call | 2–3 LLM calls + graph queries (slower) |
+| Infra / setup | embed corpus only | build + seed graph & relationships |
+| Robust to tight-k / distractors / scale | ✗ silently drops facts | ✓ deterministic traversal |
+| Out-of-bounds refusal | prompt-enforced | **deterministic** (no LLM call) |
+| Interpretability | opaque chunk list | explicit who→what→why path + PyVis graph |
+| Best lever to improve | **hybrid retrieval** (BM25), larger k | richer / cleaner graph edges |
+
+**Where each wins**
+
+- **Vector RAG** — single-document lookups, lowest cost and latency, simplest
+  infra. Genuinely "good enough" when the answer lives in one retrievable chunk
+  (Scenarios 1 & 3 at a generous k).
+- **GraphRAG** — multi-hop relationship and aggregation questions, robustness
+  under retrieval pressure, and **auditability** (it shows the exact reasoning
+  path). The price is ~4× tokens and the need to maintain a graph.
+
+**When to use which**
+
+- Reach for **Vector RAG** for FAQ-style / single-source retrieval, tight token
+  budgets, or before a knowledge graph exists.
+- Reach for **GraphRAG** when answers span entities ("who approved X *and* what
+  tool did it use"), when recall must stay robust as the corpus grows, or when
+  you must *show the evidence*. Route by question type, or — as Nexus does — run
+  both and let the scoreboard + judge arbitrate.
+
+**Verdict (this corpus).** GraphRAG dominates on recall (**100%** vs 78–94%) and
+matches on faithfulness/relevance, at **~4× the token cost**. Strengthening the
+baseline with **hybrid retrieval** closed much of the recall gap (→ 93.8%) — far
+more than reranking, which gave no lift — but GraphRAG stayed ahead because it
+never depends on retrieval ranking in the first place. The honest summary:
+**GraphRAG buys robustness and explainability with tokens and graph-maintenance
+effort; Vector RAG (especially hybrid) is the cheaper default when answers are
+locally retrievable.**
+
+---
+
 ## 7. Quality: Faithfulness & Relevance
 
 The value proposition targets **95% faithfulness** (the answer is supported by
