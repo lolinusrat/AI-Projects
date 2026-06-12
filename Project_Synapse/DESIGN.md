@@ -667,10 +667,11 @@ specialized guarding behavior is enforced across both pipelines:
    a fixed refusal string **without invoking the LLM at all** — so the model is
    never given the opportunity to invent relational context.
 
-Verified: an out-of-bounds query ("Who manages the quantum computing division
-in Antarctica?") matches zero nodes, so GraphRAG short-circuits to the refusal
-message (`_REFUSAL_MESSAGE`) with no generation call, while in-scope questions
-answer normally.
+Verified: the out-of-bounds Scenario 4 ("Who leads the quantum cryptography
+research lab, and which orbital satellite mission did they oversee?") matches
+zero nodes, so GraphRAG short-circuits to the refusal message
+(`_REFUSAL_MESSAGE`) with no generation call, while in-scope questions answer
+normally.
 
 ---
 
@@ -746,7 +747,7 @@ stores for managed services — identical two-pipeline contract and return shape
 | Embeddings | local FastEmbed (bge-small, 384d) | **Google Gemini** `gemini-embedding-001` (3072d) |
 | Generation | Nebius Llama-3.3-70B | *same* |
 | Graph traversal | Python 2-hop BFS | **native 2-hop Cypher** |
-| Judge (eval) | Nebius Qwen3-32B | *same (eval not yet ported)* |
+| Judge (eval) | Nebius Qwen3-32B | *same* — `compare_production.py` reuses `compare.run_suite` |
 
 **Files**
 - **`db_setup.py`** — provisions + seeds both services from `mock_data.py`.
