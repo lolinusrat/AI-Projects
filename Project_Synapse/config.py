@@ -48,3 +48,14 @@ RRF_K = int(os.getenv("RRF_K", "60"))  # RRF damping constant
 # --- GraphRAG parameters ---------------------------------------------------
 GRAPH_HOPS = 2  # breadth-first traversal depth outward from matched seeds
 FUZZY_CUTOFF = 0.72  # difflib character-similarity threshold for node matching
+
+# When enabled, the knowledge graph is DISCOVERED from raw briefs by an LLM
+# (graph_builder.py) instead of read from the curated RELATIONSHIPS table. This
+# is the realistic ingestion path; it costs one extraction pass (cached) and the
+# recovered edges may differ slightly from the hand-authored ground truth.
+DYNAMIC_GRAPH = os.getenv("DYNAMIC_GRAPH", "false").lower() in ("1", "true", "yes")
+
+# --- Global GraphRAG (community summaries) ---------------------------------
+# Resolution for greedy-modularity community detection over the undirected
+# projection of the graph (higher -> more, smaller communities).
+COMMUNITY_RESOLUTION = float(os.getenv("COMMUNITY_RESOLUTION", "1.0"))

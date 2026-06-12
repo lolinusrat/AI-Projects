@@ -1,6 +1,6 @@
 # Project Synapse — Teleprompter (spoken lines + micro-cues)
 
-_Read top to bottom. Pauses = paragraph breaks. `‹cue›` = quick on-screen action, don't read aloud. ~4 min (≈5 with the optional retrieval-experiment beat)._
+_Read top to bottom. Pauses = paragraph breaks. `‹cue›` = quick on-screen action, don't read aloud. ~4 min core (≈5 with the retrieval beat, ≈7 with the Advanced GraphRAG + LangSmith beats)._
 
 ---
 
@@ -49,6 +49,18 @@ Let's run a real multi-hop question: "We want to use Spark AR Filter Design — 
 `‹click Scenario 1 or 3›` On simpler questions, where the answer sits in one document, both pipelines tie — which is the honest result. GraphRAG's edge shows up on the hard, multi-hop ones.
 
 `‹click Scenario 4›` And just as important: what happens when the answer isn't in the data? Scenario four asks about a quantum cryptography lab that doesn't exist here. Both pipelines refuse cleanly — no hallucination. GraphRAG does it deterministically: zero matching nodes, so it never even calls the model. We treat that refusal path as a first-class requirement, not an afterthought.
+
+**[OPTIONAL — Advanced GraphRAG; skip for the 4-min cut]**
+`‹sidebar: switch Query mode to Global›` Local two-hop search can't answer global questions — like "what are the operational bottlenecks across all our Q4 projects?" There's no single entity to anchor on. So Synapse also does global GraphRAG: it detects communities in the graph, summarizes each with the LLM, then map-reduces those summaries. `‹expand Detected communities, run the bottlenecks question›` Seven communities, and a global answer with a table showing which ones contributed and how relevant each was — map-reduce over the whole graph, fully auditable.
+
+`‹terminal: graph_builder.py›` And the graph isn't hand-drawn — this module extracts the typed edges from raw briefs using an LLM with structured output. Curated or LLM-discovered, the pipeline traverses it the same way.
+
+`‹terminal: compare.py, scroll to drift chart›` To prove the evaluation isn't brittle, the benchmark includes adversarial queries — false premises, false attributions, ambiguous questions. The drift-resistance chart shows both pipelines hold at a hundred percent: they correct the bad premise instead of parroting it.
+**[END OPTIONAL]**
+
+**[OPTIONAL — LangSmith judge tuning]**
+`‹open LangSmith → project-synapse → a judge run›` The grader is itself an AI — Qwen 3 32B — so I tuned it with LangSmith. Every judge call is traced. My first prompt rubber-stamped everything a hundred; the traces showed it never penalized unsupported claims. I tightened the prompt to dock each hallucinated fact, and the traces also caught the judge emitting scores as strings, which I fixed with a coercion validator. One AI fine-tuning the grading of another — with the receipts.
+**[END OPTIONAL]**
 
 ---
 

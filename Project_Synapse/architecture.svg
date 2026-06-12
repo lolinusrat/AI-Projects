@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 712" font-family="Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
       <path d="M0,0 L6,3 L0,6 Z" fill="#94A3B8"/>
@@ -8,7 +8,7 @@
     </filter>
   </defs>
 
-  <rect x="0" y="0" width="960" height="580" rx="14" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="960" height="712" rx="14" fill="#FFFFFF"/>
 
   <!-- Title -->
   <text x="480" y="40" text-anchor="middle" font-size="27" font-weight="700" fill="#0F172A">Project Synapse — Creative-Media GraphRAG</text>
@@ -30,17 +30,14 @@
 
   <!-- vector steps: centers 95,200,305,410 -->
   <g>
-    <!-- step boxes -->
     <rect x="48"  y="210" width="94" height="120" rx="9" fill="#FFFFFF" stroke="#BFDBFE" filter="url(#shadow)"/>
     <rect x="153" y="210" width="94" height="120" rx="9" fill="#FFFFFF" stroke="#BFDBFE" filter="url(#shadow)"/>
     <rect x="258" y="210" width="94" height="120" rx="9" fill="#FFFFFF" stroke="#BFDBFE" filter="url(#shadow)"/>
     <rect x="363" y="210" width="94" height="120" rx="9" fill="#FFFFFF" stroke="#BFDBFE" filter="url(#shadow)"/>
-    <!-- between-step arrows -->
     <line x1="143" y1="270" x2="152" y2="270" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrow)"/>
     <line x1="248" y1="270" x2="257" y2="270" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrow)"/>
     <line x1="353" y1="270" x2="362" y2="270" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrow)"/>
   </g>
-  <!-- numbered circles -->
   <g fill="#2563EB">
     <circle cx="95"  cy="210" r="11"/><circle cx="200" cy="210" r="11"/>
     <circle cx="305" cy="210" r="11"/><circle cx="410" cy="210" r="11"/>
@@ -48,7 +45,6 @@
   <g fill="#FFFFFF" font-size="12" font-weight="700" text-anchor="middle">
     <text x="95" y="214">1</text><text x="200" y="214">2</text><text x="305" y="214">3</text><text x="410" y="214">4</text>
   </g>
-  <!-- step content -->
   <g text-anchor="middle">
     <text x="95"  y="246" font-size="17">🗂️</text>
     <text x="95"  y="272" font-size="11" font-weight="700" fill="#0F172A">Flatten &amp; Chunk</text>
@@ -75,9 +71,8 @@
   <!-- ===================== GRAPHRAG PANEL ===================== -->
   <rect x="482" y="172" width="456" height="216" rx="11" fill="#F6FDF9" stroke="#DCFCE7"/>
   <rect x="596" y="162" width="228" height="26" rx="13" fill="#15803D"/>
-  <text x="710" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">GraphRAG · Stateful (LangGraph)</text>
+  <text x="710" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">GraphRAG · Local 2-hop (LangGraph)</text>
 
-  <!-- graph steps: centers 555,660,765,870 -->
   <g>
     <rect x="508" y="210" width="94" height="120" rx="9" fill="#FFFFFF" stroke="#BBF7D0" filter="url(#shadow)"/>
     <rect x="613" y="210" width="94" height="120" rx="9" fill="#FFFFFF" stroke="#BBF7D0" filter="url(#shadow)"/>
@@ -117,28 +112,51 @@
   </g>
   <text x="710" y="356" text-anchor="middle" font-size="9.5" fill="#16A34A" font-style="italic">Empty match → deterministic refusal (no LLM call)</text>
 
+  <!-- ===================== ADVANCED GRAPHRAG BAND ===================== -->
+  <rect x="22" y="402" width="916" height="98" rx="11" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="40" y="421" font-size="12" font-weight="700" fill="#14532D">⚡ Advanced GraphRAG — state-of-the-art extensions</text>
+
+  <!-- card A: dynamic ingestion -->
+  <rect x="40" y="430" width="436" height="58" rx="9" fill="#FFFFFF" stroke="#BBF7D0" filter="url(#shadow)"/>
+  <text x="54" y="449" font-size="11" font-weight="700" fill="#0F172A">🏗️ Dynamic Graph Ingestion · graph_builder.py</text>
+  <text x="54" y="466" font-size="9.2" fill="#475569">Raw briefs → LLM structured extraction → typed edges</text>
+  <text x="54" y="480" font-size="9.2" fill="#64748B">Replaces curated RELATIONSHIPS  (DYNAMIC_GRAPH=true)</text>
+
+  <!-- card B: global search -->
+  <rect x="484" y="430" width="454" height="58" rx="9" fill="#FFFFFF" stroke="#BBF7D0" filter="url(#shadow)"/>
+  <text x="498" y="449" font-size="11" font-weight="700" fill="#0F172A">🌐 Global Community Search · community.py</text>
+  <text x="498" y="466" font-size="9.2" fill="#475569">Detect communities → LLM summary each → MAP → REDUCE</text>
+  <text x="498" y="480" font-size="9.2" fill="#64748B">Corpus-wide questions, alongside local 2-hop</text>
+
   <!-- ===================== OUTPUTS ===================== -->
-  <rect x="22" y="402" width="916" height="80" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
-  <text x="480" y="420" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">What the system shows</text>
-  <text x="480" y="435" text-anchor="middle" font-size="9" font-style="italic" fill="#64748B">Recall = exact string-match · Faithfulness &amp; Relevance = independent judge (Qwen3-32B) · plus token cost</text>
+  <rect x="22" y="512" width="916" height="84" rx="11" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="480" y="530" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">What the system shows</text>
+  <text x="480" y="545" text-anchor="middle" font-size="9" font-style="italic" fill="#64748B">Recall = exact string-match · Faithfulness, Relevance &amp; Drift resistance = independent judge (Qwen3-32B) · plus token cost</text>
   <g text-anchor="middle">
-    <text x="180" y="458" font-size="16">📝</text>
-    <text x="180" y="475" font-size="10" font-weight="700" fill="#334155">Side-by-side answers</text>
+    <text x="150" y="569" font-size="16">📝</text>
+    <text x="150" y="585" font-size="9.5" font-weight="700" fill="#334155">Side-by-side answers</text>
 
-    <text x="480" y="458" font-size="16">📊</text>
-    <text x="480" y="475" font-size="10" font-weight="700" fill="#334155">Scoreboard: recall · faithfulness · relevance · tokens</text>
+    <text x="400" y="569" font-size="16">📊</text>
+    <text x="400" y="585" font-size="9.5" font-weight="700" fill="#334155">Scoreboard: recall · faithfulness · relevance · tokens</text>
 
-    <text x="780" y="458" font-size="16">🔗</text>
-    <text x="780" y="475" font-size="10" font-weight="700" fill="#334155">Live PyVis subgraph + gold-target hits</text>
+    <text x="660" y="569" font-size="16">🛡️</text>
+    <text x="660" y="585" font-size="9.5" font-weight="700" fill="#334155">Adversarial drift-resistance chart</text>
+
+    <text x="850" y="569" font-size="16">🔗</text>
+    <text x="850" y="585" font-size="9.5" font-weight="700" fill="#334155">Live PyVis subgraph</text>
   </g>
 
   <!-- ===================== LEGEND ===================== -->
-  <rect x="22" y="492" width="916" height="68" rx="11" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="40" y="514" font-size="11" font-weight="700" fill="#0F172A">Same knowledge base — 55 nodes · 75 edges:</text>
-  <text x="40" y="533" font-size="10.5" fill="#475569">👥 People   🎬 Campaigns   🛠️ Tools   🎓 Skills   📄 Documents   ⚖️ Decisions   🔗 Relationships</text>
-  <text x="40" y="551" font-size="10.5" fill="#475569">
+  <rect x="22" y="608" width="916" height="84" rx="11" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="40" y="630" font-size="11" font-weight="700" fill="#0F172A">Same knowledge base — 55 nodes · 75 curated edges (≈125 when LLM-discovered):</text>
+  <text x="40" y="649" font-size="10.5" fill="#475569">👥 People   🎬 Campaigns   🛠️ Tools   🎓 Skills   📄 Documents   ⚖️ Decisions   🔗 Relationships</text>
+  <text x="40" y="668" font-size="10.5" fill="#475569">
     <tspan font-weight="700" fill="#2563EB">In-memory:</tspan> FastEmbed + FAISS + NetworkX
-    <tspan dx="14" font-weight="700" fill="#15803D">Production:</tspan> Gemini + Pinecone + Neo4j (native Cypher)
-    <tspan dx="14" font-weight="700" fill="#0F172A">Generation:</tspan> Nebius Llama-3.3-70B
+    <tspan dx="12" font-weight="700" fill="#15803D">Production:</tspan> Gemini + Pinecone + Neo4j (native Cypher)
+    <tspan dx="12" font-weight="700" fill="#0F172A">Generation:</tspan> Nebius Llama-3.3-70B
+  </text>
+  <text x="40" y="685" font-size="10.5" fill="#475569">
+    <tspan font-weight="700" fill="#14532D">Ingestion:</tspan> curated RELATIONSHIPS  |  dynamic LLM extraction (graph_builder.py)
+    <tspan dx="12" font-weight="700" fill="#14532D">Search:</tspan> local 2-hop  |  global community map-reduce
   </text>
 </svg>

@@ -46,6 +46,7 @@ from langgraph.graph import StateGraph, START, END
 from config import (
     CHUNK_OVERLAP,
     CHUNK_SIZE,
+    DYNAMIC_GRAPH,
     FUZZY_CUTOFF,
     GRAPH_HOPS,
     HYBRID_ENABLED,
@@ -314,8 +315,21 @@ _GRAPH_SYSTEM_PROMPT = (
 
 
 def _build_graph() -> nx.MultiDiGraph:
-    """Construct the directed knowledge graph from RELATIONSHIPS and decorate
-    each node with the properties from its source list."""
+    """Construct the directed knowledge graph.
+
+    Two ingestion modes (selected by ``DYNAMIC_GRAPH``):
+
+    * curated (default) -- read the hand-authored ``RELATIONSHIPS`` table and
+      decorate each node with the properties from its source list;
+    * dynamic           -- discover the edges from raw briefs at runtime with an
+      LLM (``graph_builder.build_graph_from_briefs``). Realistic ingestion: no
+      curated relationship table is consulted for the edges.
+    """
+    if DYNAMIC_GRAPH:
+        from graph_builder import build_graph_from_briefs
+
+        return build_graph_from_briefs()
+
     g = nx.MultiDiGraph()
 
     # Add nodes with rich properties so downstream prompts can describe them.

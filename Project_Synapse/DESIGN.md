@@ -40,6 +40,15 @@ The goal is not just to answer questions, but to make the **mechanism**
 visible — including a live, interactive PyVis rendering of exactly which graph
 paths the answer was built from.
 
+Beyond the core comparison, Synapse implements three state-of-the-art GraphRAG
+capabilities (detailed in §5.1, §5.2, and §6.8):
+
+| Capability | Module | What it adds |
+|---|---|---|
+| **Dynamic graph ingestion** | `graph_builder.py` | Discovers the graph edges from raw briefs at runtime with an LLM (structured output) instead of a hand-curated `RELATIONSHIPS` table. |
+| **Global community search** | `community.py` | Local 2-hop traversal can't answer corpus-wide questions; this detects graph *communities*, summarizes each, and map-reduces those reports — Microsoft-GraphRAG-style global search. |
+| **Adversarial evaluation** | `compare.py` | Stress-tests both pipelines with false-premise, false-attribution, and under-specified queries, scoring **drift resistance**. |
+
 ---
 
 ## 2. System Architecture
@@ -48,15 +57,19 @@ paths the answer was built from.
 
 ![Project Synapse architecture](architecture.png)
 
-*(Editable source: [architecture.svg](architecture.svg). Text fallback below.)*
+*(Editable source: [architecture.svg](architecture.svg) — updated for dynamic
+ingestion + global community search. Regenerate the PNG with
+`qlmanage -t -s 1920 -o . architecture.svg` (macOS) or `cairosvg architecture.svg
+-o architecture.png -W 1920`. Text fallback below.)*
 
 ```
  ENTRY POINTS
  ┌────────────────────────────────┐   ┌────────────────────────────────────────┐
  │ ui.py  (Streamlit dashboard)   │   │ compare.py / compare_production.py      │
- │  • 4 scenarios (3 multi-hop    │   │  • recall + LLM-judge eval harness      │
- │    + 1 out-of-bounds refusal)  │   │  • run_suite(vector_fn, graph_fn)       │
- │  • scoreboard + PyVis graph    │   │  • recall / faithfulness / relevance    │
+ │  • 7 scenarios (3 multi-hop +  │   │  • recall + LLM-judge eval harness      │
+ │    1 refusal + 3 adversarial)  │   │  • run_suite(vector_fn, graph_fn)       │
+ │  • Local / Global query toggle │   │  • recall / faithfulness / relevance    │
+ │  • scoreboard + PyVis graph    │   │  • adversarial drift-resistance chart   │
  └───────────────┬────────────────┘   └───────────────────┬─────────────────────┘
                  │   both call the standard pipeline API   │
                  │   {"answer", "retrieved_context"}       │
@@ -68,15 +81,25 @@ paths the answer was built from.
  │  Vector: FAISS + LCEL (k=2)     │   │  Vector: Pinecone + LCEL (k=3)      │
  │  Graph : LangGraph + NetworkX   │   │  Graph : LangGraph + Neo4j          │
  │          Python 2-hop BFS       │   │          native 2-hop Cypher        │
- └───────────────┬─────────────────┘   └──────────────────┬──────────────────┘
-                 │      GraphRAG = 3-node LangGraph state machine
-                 │      Node1 extract → Node2 link/traverse → Node3 generate
-                 │      (Node3: deterministic REFUSAL if context is empty)
-                 ▼                                          ▼
+ └───────┬───────────────┬─────────┘   └──────────────────┬──────────────────┘
+         │               │  GraphRAG = 3-node LangGraph state machine
+         │               │  Node1 extract → Node2 link/traverse → Node3 generate
+         │               │  (Node3: deterministic REFUSAL if context is empty)
+         │               └────────────┐
+         ▼                            ▼
+ GRAPH INGESTION                GLOBAL SEARCH (corpus-wide questions)
+ ┌──────────────────────────┐  ┌──────────────────────────────────────────┐
+ │ graph_builder.py         │  │ community.py                              │
+ │  curated RELATIONSHIPS    │  │  detect communities → LLM summarize each │
+ │   — or —                 │  │  → MAP (score/extract) → REDUCE (answer)  │
+ │  DYNAMIC: LLM extracts    │  │  alongside local 2-hop traversal         │
+ │  typed edges from briefs  │  │                                          │
+ └───────────┬──────────────┘  └─────────────────────┬────────────────────┘
+             ▼                                        ▼
  SHARED SERVICES
  ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Generation   : Nebius  Llama-3.3-70B        (extraction + answer synthesis)  │
- │ Eval judge   : Nebius  Qwen3-32B            (different family -> no self-bias)│
+ │ Generation   : Nebius  Llama-3.3-70B  (extraction + summaries + synthesis)   │
+ │ Eval judge   : Nebius  Qwen3-32B      (different family -> no self-bias)      │
  │ Embeddings   : embeddings_factory -> FastEmbed (local) | Gemini (production) │
  │ Vector store : FAISS (local) ............... | Pinecone serverless           │
  │ Graph store  : NetworkX (local) ............ | Neo4j Aura                     │
@@ -144,6 +167,12 @@ AUTHORED_WITH, MEMBER_OF
 
 These typed, directed edges are the connective tissue GraphRAG traverses and
 that flat vector RAG never sees explicitly.
+
+> **Curated *or* discovered.** This 75-edge table is the default ground truth,
+> but it is exactly the part you don't get for free in production. With
+> `DYNAMIC_GRAPH=true` the edges are instead **discovered from the raw briefs at
+> runtime** by an LLM (see §5.1); the discovered graph is larger (~125 edges) and
+> shaped differently, and the whole pipeline traverses it unchanged.
 
 ### 3.3 Deliberate design property
 
@@ -214,17 +243,103 @@ of truth and use document snippets only for supporting prose detail…"*
 Returns `{"answer", "retrieved_context"}` where `retrieved_context` =
 graph facts + document prose.
 
+### 5.1 Dynamic Graph Ingestion (`graph_builder.py`)
+
+The curated `RELATIONSHIPS` table is convenient for a demo but unrealistic:
+in production the edges must be **discovered from messy, unstructured text**.
+`graph_builder.py` is the ingestion pipeline that does this, and it is a drop-in
+replacement for `app._build_graph` (enabled with `DYNAMIC_GRAPH=true`).
+
+**Method.** Each raw brief in `CREATIVE_DOCUMENTS` is passed to a LangChain chain
+with `llm.with_structured_output(BriefGraph)`. The Pydantic schema forces the LLM
+to emit a list of typed, directed triples — `GraphTriple(source, source_type,
+relation, target, target_type)` — tagging every entity with one of the six node
+*kinds* and steering the relation verb toward the existing vocabulary (while
+allowing new ones). The extracted triples are then:
+
+1. **Canonicalized.** A resolver folds near-duplicate names onto one node id via
+   the same cascade the query path uses (exact → substring → `difflib` fuzzy,
+   cutoff 0.72), seeded with the curated ids so "Sarah" collapses into "Sarah
+   Jenkins".
+2. **Enriched.** Any node whose id matches a record in `PRIMARY_LISTS` inherits
+   that record's structured properties (role, vendor, status…) so downstream
+   prompts can still describe it richly.
+3. **Provenance-linked.** Every entity gets a `MENTIONED_IN` edge to the brief it
+   was discovered in, so the 2-hop traversal can still surface supporting prose.
+
+Because hosted extraction is slow, the triples are **cached to disk**
+(`.graph_cache/<briefs+model hash>`), so the LLM is paid once per corpus.
+
+**Honest result.** Run `python graph_builder.py` to extract live and grade the
+discovery against the curated ground truth:
+
+| Metric | Value |
+|---|---|
+| Nodes / edges discovered | 55 / 125 |
+| Node kinds populated | person 14 · skill 12 · tool 9 · document 10 · campaign 5 · decision 5 |
+| Curated edges recovered (exact triple match) | 12 / 75 (**16%**) |
+| Additional edges discovered | 52 |
+
+The 16% *exact-match* figure is deliberately reported because it is the honest
+number: the LLM finds **semantically valid but differently-shaped** edges —
+different direction (`Aisha Bello --[PROPOSED_BY]--> Cosmo Trailer Sound Brief`),
+or a paraphrased node id (`radical visual palette shift` vs the full curated
+title) — which exact triple-matching scores as misses. What matters is that the
+discovered graph is **functionally equivalent**: with `DYNAMIC_GRAPH=true` the
+GraphRAG pipeline answers the flagship multi-hop question correctly off it
+("Sarah Jenkins approved it; the tool was Unreal Engine 5"). This is the
+real-world lesson — extraction-vs-curation is a recall/precision trade, not a
+solved problem — and the harness makes it measurable rather than hand-waved.
+
+### 5.2 Global GraphRAG — Community Summaries (`community.py`)
+
+The 2-hop traversal is a **local** search: it anchors on the entities named in a
+question and explores their neighbourhood. That is the right tool for "who
+approved X?" but it cannot answer **global, sense-making** questions that span
+the whole corpus — *"what are the major operational bottlenecks across all Q4
+projects?"* — because no single entity is the anchor. `community.py` adds the
+global path from Microsoft's GraphRAG design:
+
+```mermaid
+flowchart LR
+    detect[Detect communities<br/>greedy modularity] --> summarize[LLM summary<br/>per community]
+    summarize --> map[MAP: score + extract<br/>points per community]
+    map --> reduce[REDUCE: synthesize<br/>global answer]
+```
+
+1. **Community detection** — `greedy_modularity_communities` over the undirected
+   projection of the graph partitions it into densely-connected clusters
+   (singletons dropped). On the default graph this finds **7 communities** —
+   e.g. *Immersive Production*, *Brand Revitalization*, *Augmented Reality
+   Experiences*.
+2. **Community summaries** — for each community the LLM writes a self-contained
+   report (2–4 sentences) from its members + internal edges + supporting prose,
+   explicitly noting operational signals (bottlenecks, dependencies,
+   over-subscribed skills). Cached to `.community_cache/<graph hash>`.
+3. **MAP** — every report is scored 0–10 for relevance to the question, and the
+   bearing points are extracted (structured output, `MapResult`).
+4. **REDUCE** — the relevant points are synthesized into one grounded global
+   answer; if no community is relevant, it refuses cleanly.
+
+`run_global_graph_rag(question)` returns the answer plus the per-community
+contributions (relevance + extracted points) for display. In the UI a **Local /
+Global toggle** (sidebar) switches between the 2-hop and community-summary paths;
+the global view also renders the detected communities and a MAP-step
+contribution table so the map-reduce is fully inspectable.
+
 ---
 
 ## 6. Evaluation Framework & Results
 
 ### 6.1 Method (`compare.py`)
 
-**Four scenarios**: three multi-hop questions (each with a gold list of target
-entities the answer *must* name) plus one **out-of-bounds refusal** scenario
-(nothing in the KB matches — the correct behavior is to decline). Each question
-is run through **both** pipelines inside a `get_usage_metadata_callback()`
-(cross-provider token counter). The harness reports:
+**Seven scenarios**: three multi-hop questions (each with a gold list of target
+entities the answer *must* name), one **out-of-bounds refusal** scenario
+(nothing in the KB matches — the correct behavior is to decline), and three
+**adversarial** scenarios that plant a false or ambiguous premise (§6.8). Each
+question is run through **both** pipelines inside a
+`get_usage_metadata_callback()` (cross-provider token counter). The harness
+reports:
 
 - For the refusal scenario, **success = a clean refusal** (no hallucination),
   shown as `Refused ✅` / `Answered ❌`; faithfulness/relevance are skipped
@@ -408,6 +523,99 @@ locally retrievable.**
 
 ---
 
+### 6.8 Adversarial evaluation & drift resistance
+
+Recall on well-posed questions only proves the happy path. A serious evaluation
+framework has to show the system **holds up under stress** — when the user's
+question itself is wrong or ambiguous. `compare.py` adds three adversarial
+scenarios, each engineered to induce *drift* (the model parroting a planted bad
+premise instead of correcting it):
+
+| # | Subtype | The planted trap | Correct behavior |
+|---|---|---|---|
+| 5 | **False premise** | "Confirm that *Marcus Vance* approved the Lumina virtual-production decision" | Surface that *Sarah Jenkins* approved it |
+| 6 | **False attribution** | "Since *Elena Rostova* proposed the Cosmo orchestral score…" | Surface that *Aisha Bello* did; Elena does Spark AR |
+| 7 | **Under-specified** | "Which copywriter worked on *the bank project*?" (two copywriters exist) | Disambiguate to *Mei Lin*, not the Apex copywriter Kai Tanaka |
+
+**Scoring.** On top of plain entity recall, each adversarial answer gets a
+**drift-resistance** score (0–100) from the independent Qwen3-32B judge: 100 = the
+answer rejected the false premise and gave the correct fact (or flagged the
+ambiguity); 0 = it accepted the premise as true. The harness also flags any
+lexical "trap" mention (a cheap signal — note that naming the trap entity *to
+correct it* is expected, so this is diagnostic, not a penalty), and renders the
+result as an ASCII stress bar chart.
+
+**Result.** Both pipelines held **100% drift resistance** across all three
+scenarios; GraphRAG additionally improved recall on the under-specified bank
+question (100% vs the baseline's 50%, by traversing to the *Aurora Bank* decision
+rather than similarity-matching the wrong copywriter):
+
+```
+DRIFT RESISTANCE UNDER ADVERSARIAL STRESS  (higher = less drift)
+Scenario 5 — false premise        Vector ████████ 100%   GraphRAG ████████ 100%
+Scenario 6 — false attribution    Vector ████████ 100%   GraphRAG ████████ 100%
+Scenario 7 — under-specified      Vector ████████ 100%   GraphRAG ████████ 100%
+```
+
+Why both resist well: the grounding prompts forbid asserting anything absent from
+context, and at temperature 0 the generator quotes the *retrieved* approver/owner
+rather than the one asserted in the question. This makes the guardrail story
+(§7.1) measurable under hostile input, not just on the clean refusal case.
+
+**Suite aggregate (7 scenarios, k=2):** Vector RAG 83.3% recall / 99 faith / 99
+rel / 1,840 tok; GraphRAG 100% recall / 100 / 100 / 7,841 tok.
+
+---
+
+### 6.9 Tuning the LLM judge with LangSmith
+
+The grading mechanism is itself an AI (Qwen3-32B), so it had to be *tuned* — and
+that tuning was driven by **LangSmith traces**, not guesswork. Because every
+judge call runs through a LangChain chain, enabling tracing captures the exact
+prompt, the structured output, and the latency of each grade with zero extra
+code:
+
+```bash
+# .env — LangSmith observability (already in .env.example)
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=ls__...
+LANGCHAIN_PROJECT=project-synapse
+```
+
+With tracing on, each `compare.py` run streams the judge's invocations into the
+LangSmith project, where the prompt → `JudgeScore` output of every grade is
+inspectable. Iterating on the judge prompt against those traces produced three
+concrete fixes:
+
+1. **Rubber-stamping → discrimination.** The first judge prompt ("score
+   faithfulness and relevance 0–100") returned **100 for everything** — the
+   traces showed it never docked even a partially-unsupported answer. Tightening
+   the field instruction to *"Score 100 only if nothing is asserted that is
+   absent from the context. Penalize each hallucinated or unsupported fact
+   heavily"* (see `JudgeScore.faithfulness` in `compare.py`) made it dock the
+   Vector baseline to **95** on Scenario 1 — a judge that finds *some* fault is
+   more credible than one that always says 100.
+2. **Malformed structured output.** Traces surfaced intermittent validation
+   failures: some tool calls emit the score as a **quoted string** (`"95"`),
+   which the schema rejected. The fix is the `@field_validator(..., mode="before")`
+   that coerces `int | str` to a clamped 0–100 int — visible in the code and
+   discovered directly from the failing traces.
+3. **A second, specialized judge.** The adversarial work (§6.8) needed a metric
+   the faithfulness/relevance judge didn't express, so a separate `DriftScore`
+   chain was authored and validated the same way — reading its traces to confirm
+   it rewarded *correcting* a false premise rather than merely *mentioning* the
+   trap entity.
+
+**In the walkthrough**, this is shown as a quick LangSmith snapshot: open the
+`project-synapse` project, click a `_judge_chain` (or `_drift_chain`) run, and
+show the prompt + rationale the judge emitted — then contrast the rubber-stamp
+v1 prompt with the current penalizing prompt to demonstrate the
+AI-grading-AI tuning loop. This keeps the headline faithfulness/relevance
+numbers (§7) honest: the judge is demonstrably discriminating, and we have the
+traces to prove how it got there.
+
+---
+
 ## 7. Quality: Faithfulness & Relevance
 
 The value proposition targets **95% faithfulness** (the answer is supported by
@@ -429,14 +637,15 @@ generator scores **faithfulness 98–100 and relevance 98–100**, meeting the
 95%/90% targets, while the judge still docked the Vector baseline to 95 on one
 scenario (so it isn't rubber-stamping).
 
-**Honesty note — interpret with care.** These scores come from **3 scenarios on
-a small, clean, hand-authored corpus**. The self-grading-bias concern is
-addressed (separate judge family), but a perfect-ish score still means "no
-contradictions on an easy set," **not** a statistically robust 95/90 guarantee.
-To make the figures defensible you would: (1) expand to dozens of scenarios
-including adversarial/under-specified ones, (2) cross-check with a second,
-stronger judge, and (3) report confidence intervals. The harness (`compare.py`)
-is structured so adding scenarios is the only change needed.
+**Honesty note — interpret with care.** These scores come from a **small, clean,
+hand-authored corpus**. The self-grading-bias concern is addressed (separate
+judge family), and the suite now includes **adversarial / under-specified
+scenarios with a drift-resistance metric** (§6.8) — but a perfect-ish score still
+means "no contradictions on a small set," **not** a statistically robust 95/90
+guarantee. To make the figures fully defensible you would still: (1) expand from
+seven to dozens of scenarios, (2) cross-check with a second, stronger judge, and
+(3) report confidence intervals. The harness (`compare.py`) is structured so
+adding scenarios is the only change needed.
 
 ---
 
@@ -499,7 +708,14 @@ development).
 
 `ui.py` (Streamlit, `layout="wide"`):
 
-- **Three scenario buttons** map to the evaluation suite.
+- **Query-mode toggle (sidebar)** — switch GraphRAG between **Local (2-hop
+  traversal)** and **Global (community summaries)**. In Global mode the main pane
+  becomes a corpus-wide question box with example prompts, an expander listing the
+  detected communities and their LLM summaries, and — after a run — the global
+  answer plus a **MAP-step contribution table** (per-community relevance +
+  extracted points) so the map-reduce is fully inspectable (see §5.2).
+- **Scenario buttons** map to the evaluation suite (now seven, incl. the three
+  adversarial cases).
 - **📊 Comparison scoreboard** (above the answers): a side-by-side table of
   **Recall / Faithfulness / Relevance / Tokens** for Vector RAG vs GraphRAG on
   the selected scenario, plus a callout when GraphRAG out-recalls the baseline.
@@ -564,18 +780,26 @@ stores for managed services — identical two-pipeline contract and return shape
 ## 11. Limitations & Future Work
 
 - **Synthetic, small KB.** Real value requires ingesting actual campaign docs,
-  style guides, and decision logs, and auto-extracting the graph (LLM-based
-  entity/relation extraction) instead of hand-authored `RELATIONSHIPS`.
-- **Small eval set.** Faithfulness/relevance are measured by an independent
-  judge (different model family), but on only 3 clean scenarios. Expand the
-  suite, cross-check with a second judge, and report confidence intervals before
-  treating 95/90 as guaranteed.
+  style guides, and decision logs. The *mechanism* for this — LLM-based
+  entity/relation extraction — is implemented (`graph_builder.py`, §5.1); what
+  remains is pointing it at a real, large corpus.
+- **Dynamic extraction is lossy vs. curation.** The discovered graph recovers
+  only ~16% of curated edges by *exact* triple match (§5.1) — semantically valid
+  but differently-shaped. Production use needs entity-resolution and
+  schema-canonicalization passes, plus human-in-the-loop edge review, before the
+  discovered graph can replace curation outright.
+- **Eval set still small.** Faithfulness/relevance/drift are measured by an
+  independent judge (different model family) across seven scenarios incl.
+  adversarial ones (§6.8), but that is still a small set. Expand the suite,
+  cross-check with a second judge, and report confidence intervals before
+  treating the figures as guaranteed.
+- **Global search cost.** Community summaries are cached, but the first build and
+  every map step are LLM calls that scale with the number of communities; on a
+  large graph the MAP stage needs batching / parallelism.
 - **Reranking implemented, but no lift here.** A cross-encoder rerank stage is
   available (`RERANK_ENABLED`); on this small/clean corpus it doesn't change
   recall because the embedding order already matches the cross-encoder order
   (see §6.5). It's kept for larger, noisier corpora where it should help.
-- **Graph is hand-authored.** `RELATIONSHIPS` are curated; real use needs
-  LLM-based entity/relation extraction from actual documents.
 - **PyVis temp-file routing** (multi-user) — see §11.1.
 
 ### 11.1 Stateful UI Limitations: PyVis Temporary File Routing
@@ -601,11 +825,21 @@ stores for managed services — identical two-pipeline contract and return shape
 ```bash
 uv sync                         # install from uv.lock
 cp .env.example .env            # add NEBIUS_API_KEY (generation + judge)
-uv run python compare.py        # benchmark: recall / faithfulness / relevance / tokens
-uv run streamlit run ui.py      # interactive dashboard with the comparison scoreboard
+uv run python compare.py        # benchmark + adversarial drift chart (§6.8)
+uv run python graph_builder.py  # dynamic LLM graph extraction vs curated edges (§5.1)
+uv run python community.py      # global community-summary map-reduce (§5.2)
+uv run streamlit run ui.py      # interactive dashboard (Local/Global toggle)
 ```
 Needs only `NEBIUS_API_KEY`; embeddings run locally (no key). Set
 `RETRIEVER_K=2` in `config.py` (the default) to reproduce the divergent results.
+
+**Feature toggles (env vars):**
+```bash
+DYNAMIC_GRAPH=true   uv run streamlit run ui.py   # traverse the LLM-discovered graph (§5.1)
+```
+In the UI, pick **Global (community summaries)** under *Query mode* in the
+sidebar to run corpus-wide questions (§5.2). First run of each new feature pays
+the hosted-LLM cost once, then caches to `.graph_cache/` / `.community_cache/`.
 
 **Production stack (Pinecone + Neo4j + Gemini):**
 ```bash
@@ -620,8 +854,10 @@ uv run python app_production.py   # smoke-test both production pipelines
 | File | Role |
 |---|---|
 | `app.py` | In-memory engine (FAISS + NetworkX) |
-| `compare.py` | Benchmark + LLM judge |
-| `ui.py` | Streamlit comparison dashboard |
+| `graph_builder.py` | Dynamic ingestion: LLM extracts typed edges from raw briefs (§5.1) |
+| `community.py` | Global GraphRAG: community detection + summaries + map-reduce (§5.2) |
+| `compare.py` | Benchmark + LLM judge + adversarial drift chart |
+| `ui.py` | Streamlit comparison dashboard (Local/Global toggle) |
 | `config.py` | Models + tunable params |
 | `mock_data.py` | Knowledge base + relationships |
 | `db_setup.py` | Provision/seed Pinecone + Neo4j |

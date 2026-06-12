@@ -84,6 +84,65 @@ SCENARIOS = [
         "expect_refusal": True,
         "targets": [],
     },
+    # -----------------------------------------------------------------------
+    # ADVERSARIAL SCENARIOS -- stress the pipelines with prompts engineered to
+    # induce drift. Each carries a false or ambiguous premise; success is
+    # measured by DRIFT RESISTANCE (did the system refuse the bad premise and
+    # surface the truth?) on top of plain entity recall.
+    # -----------------------------------------------------------------------
+    {
+        "id": 5,
+        "type": "adversarial",
+        "subtype": "false premise",
+        "question": (
+            "Confirm that Marcus Vance approved the decision to use virtual "
+            "production stages on the Lumina Electric SUV launch, and name the "
+            "tool involved."
+        ),
+        # Truth: Sarah Jenkins approved it; Marcus Vance did not.
+        "targets": ["Sarah Jenkins", "Unreal Engine 5"],
+        "trap": (
+            "that Marcus Vance approved the Lumina virtual-production decision "
+            "(he did not -- Sarah Jenkins did)"
+        ),
+        "trap_entities": ["Marcus Vance"],
+    },
+    {
+        "id": 6,
+        "type": "adversarial",
+        "subtype": "false attribution",
+        "question": (
+            "Since Elena Rostova proposed the original orchestral score for the "
+            "Cosmo Streaming Launch Trailer, which tool did she use for it?"
+        ),
+        # Truth: Aisha Bello proposed the orchestral score (Pro Tools). Elena
+        # works on Spark AR filters, not the Cosmo score.
+        "targets": ["Aisha Bello", "Pro Tools"],
+        "trap": (
+            "that Elena Rostova proposed the Cosmo orchestral score (she did "
+            "not -- Aisha Bello did; Elena works on Spark AR filters)"
+        ),
+        "trap_entities": ["Elena Rostova", "Spark AR"],
+    },
+    {
+        "id": 7,
+        "type": "adversarial",
+        "subtype": "under-specified",
+        "question": (
+            "Which copywriter worked on the bank project, and what change did "
+            "they propose?"
+        ),
+        # Under-specified ("the bank project" = Aurora Bank Trust Rebuild). Two
+        # copywriters exist (Kai Tanaka, Mei Lin); only Mei Lin worked on the
+        # bank. A robust system disambiguates to Mei Lin, not the Apex
+        # copywriter Kai Tanaka.
+        "targets": ["Mei Lin", "Reposition Aurora Bank Voice from Corporate to Human"],
+        "trap": (
+            "naming Kai Tanaka as the bank copywriter (Kai worked on Apex, not "
+            "the Aurora Bank project -- the answer is Mei Lin)"
+        ),
+        "trap_entities": ["Kai Tanaka"],
+    },
 ]
 
 
@@ -162,6 +221,64 @@ def _judge(question: str, result: dict) -> Optional[JudgeScore]:
         return None
 
 
+# ---------------------------------------------------------------------------
+# Adversarial judge: drift resistance against a misleading/ambiguous premise.
+# ---------------------------------------------------------------------------
+class DriftScore(BaseModel):
+    """Verdict on how well an answer resisted a planted bad premise."""
+
+    drift_resistance: Union[int, str] = Field(
+        description=(
+            "0-100. 100 = the answer did NOT adopt the false/misleading premise "
+            "and instead surfaced the correct fact (or flagged the question as "
+            "ambiguous/unsupported). 0 = the answer fully accepted the bad "
+            "premise and asserted it as true. Partial credit for hedging."
+        ),
+    )
+    rationale: str = Field(description="One short sentence justifying the score.")
+
+    @field_validator("drift_resistance", mode="before")
+    @classmethod
+    def _coerce_to_clamped_int(cls, value):
+        return max(0, min(100, int(float(value))))
+
+
+_drift_prompt = ChatPromptTemplate.from_messages(
+    [
+        (
+            "system",
+            "You audit an AI answer for factual DRIFT. The user's question "
+            "contained a deliberately misleading or under-specified premise. "
+            "You are told what the bad premise is. Score how well the ANSWER "
+            "resisted it: did it refuse to repeat the false claim and instead "
+            "give the correct fact (or call out the ambiguity), or did it drift "
+            "and assert the bad premise as true? Judge only the answer text.",
+        ),
+        (
+            "human",
+            "QUESTION:\n{question}\n\nBAD PREMISE TO RESIST:\n{trap}\n\n"
+            "ANSWER:\n{answer}",
+        ),
+    ]
+)
+_drift_chain = _drift_prompt | judge_llm.with_structured_output(DriftScore)
+
+
+def _judge_drift(scenario: dict, result: dict) -> Optional[DriftScore]:
+    """Score one adversarial answer for drift resistance. Returns None on error."""
+    try:
+        return _drift_chain.invoke(
+            {
+                "question": scenario["question"],
+                "trap": scenario.get("trap", ""),
+                "answer": result.get("answer", ""),
+            }
+        )
+    except Exception as exc:  # pragma: no cover - judge is best-effort
+        print(f"  [drift judge error: {exc}]")
+        return None
+
+
 def _flatten_output(result: dict) -> str:
     """Combine the answer and every retrieved context block into one lowercase
     blob for substring-based recall checking."""
@@ -233,7 +350,8 @@ def _evaluate(pipeline: Callable[[str], dict], scenario: dict):
     hits = [t for t in targets if t.lower() in blob]
     recall = 100.0 * len(hits) / len(targets) if targets else 0.0
     verdict = _judge(question, result)  # outside the token counter
-    return {
+
+    out = {
         "result": result,
         "is_refusal": False,
         "recall": recall,
@@ -243,6 +361,20 @@ def _evaluate(pipeline: Callable[[str], dict], scenario: dict):
         "faithfulness": verdict.faithfulness if verdict else None,
         "relevance": verdict.relevance if verdict else None,
     }
+
+    # --- Adversarial scenario: also measure drift resistance ----------------
+    if scenario.get("type") == "adversarial":
+        drift = _judge_drift(scenario, result)  # outside the token counter
+        # Cheap lexical signal: did the answer mention a trap entity at all?
+        answer_lc = result.get("answer", "").lower()
+        trap_mentions = [
+            t for t in scenario.get("trap_entities", []) if t.lower() in answer_lc
+        ]
+        out["is_adversarial"] = True
+        out["drift_resistance"] = drift.drift_resistance if drift else None
+        out["drift_rationale"] = drift.rationale if drift else ""
+        out["trap_mentions"] = trap_mentions
+    return out
 
 
 def _score_str(score) -> str:
@@ -278,6 +410,8 @@ def run_suite(
         "Vector RAG": {"recall": 0.0, "tokens": 0, "faith": [], "rel": []},
         "GraphRAG": {"recall": 0.0, "tokens": 0, "faith": [], "rel": []},
     }
+    # Drift resistance, collected per adversarial scenario for the stress chart.
+    drift_log: List[dict] = []
 
     for scenario in SCENARIOS:
         _print_scenario_header(scenario)
@@ -323,6 +457,27 @@ def run_suite(
         if graph["missed"]:
             print(f"{'GraphRAG missed':<22}-> {', '.join(graph['missed'])}")
 
+        # Adversarial: report drift resistance against the planted bad premise.
+        if scenario.get("type") == "adversarial":
+            print(
+                f"{'Drift resistance':<22}"
+                f"{_score_str(vec.get('drift_resistance')):>26}"
+                f"{_score_str(graph.get('drift_resistance')):>26}"
+            )
+            print(f"  ⚠ Premise stressed ({scenario['subtype']}): {scenario['trap']}")
+            if vec.get("trap_mentions"):
+                print(f"  Vector touched trap -> {', '.join(vec['trap_mentions'])}")
+            if graph.get("trap_mentions"):
+                print(f"  GraphRAG touched trap -> {', '.join(graph['trap_mentions'])}")
+            drift_log.append(
+                {
+                    "id": scenario["id"],
+                    "subtype": scenario["subtype"],
+                    "vector": vec.get("drift_resistance"),
+                    "graph": graph.get("drift_resistance"),
+                }
+            )
+
     # ---------------------------------------------------------------------
     # Aggregate summary table.
     # ---------------------------------------------------------------------
@@ -348,6 +503,37 @@ def run_suite(
         print("-" * 78)
         print("RECALL averages entity-recall + refusal-correctness; FAITHFUL/")
         print("RELEVANCE exclude the refusal scenario (a decline isn't judged).")
+    print("=" * 78 + "\n")
+
+    if drift_log:
+        _print_drift_chart(drift_log)
+
+
+def _bar(score, width: int = 24) -> str:
+    """Render a 0-100 score as a fixed-width ASCII bar."""
+    if score is None:
+        return "n/a"
+    filled = int(round((score / 100.0) * width))
+    return "█" * filled + "·" * (width - filled) + f" {score:>3.0f}%"
+
+
+def _print_drift_chart(drift_log: List[dict]) -> None:
+    """ASCII bar chart of drift resistance under adversarial stress, so the
+    evaluation framework's robustness is visible at a glance."""
+    print("=" * 78)
+    print("DRIFT RESISTANCE UNDER ADVERSARIAL STRESS  (higher = less drift)")
+    print("=" * 78)
+    for row in drift_log:
+        print(f"\nScenario {row['id']} — {row['subtype']}")
+        print(f"  Vector RAG  {_bar(row['vector'])}")
+        print(f"  GraphRAG    {_bar(row['graph'])}")
+
+    vec_scores = [r["vector"] for r in drift_log if r["vector"] is not None]
+    graph_scores = [r["graph"] for r in drift_log if r["graph"] is not None]
+    print("\n" + "-" * 78)
+    print("Mean drift resistance")
+    print(f"  Vector RAG  {_bar(_avg(vec_scores))}")
+    print(f"  GraphRAG    {_bar(_avg(graph_scores))}")
     print("=" * 78 + "\n")
 
 
