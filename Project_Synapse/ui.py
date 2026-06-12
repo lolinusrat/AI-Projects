@@ -18,6 +18,7 @@ from langchain_core.callbacks import get_usage_metadata_callback
 from pyvis.network import Network
 
 from app import GRAPH, run_graph_rag_pipeline, run_vector_rag_baseline
+from community import build_community_summaries, run_global_graph_rag
 from compare import SCENARIOS, _flatten_output, _is_refusal, _judge
 from config import HYBRID_ENABLED, RERANK_ENABLED, RERANK_FETCH_K, RETRIEVER_K
 
@@ -181,6 +182,23 @@ def _evaluate_pipeline(
     }
 
 
+@st.cache_data(show_spinner=False)
+def _run_global(question: str) -> dict:
+    """Global GraphRAG (map-reduce over community summaries), token-counted."""
+    with get_usage_metadata_callback() as cb:
+        result = run_global_graph_rag(question)
+    result["tokens"] = sum(
+        u.get("total_tokens", 0) for u in cb.usage_metadata.values()
+    )
+    return result
+
+
+@st.cache_data(show_spinner=False)
+def _community_overview() -> list[dict]:
+    """Community detection + summaries (cached on disk by community.py too)."""
+    return [s.model_dump() for s in build_community_summaries()]
+
+
 def _pct(value) -> str:
     return "—" if value is None else f"{value:.0f}%"
 
@@ -251,6 +269,18 @@ def _render_aggregate(k: int, rerank: bool, hybrid: bool) -> None:
 # Sidebar: live Vector RAG retrieval controls (the reranking experiment).
 # ---------------------------------------------------------------------------
 with st.sidebar:
+    st.header("Query mode")
+    query_mode = st.radio(
+        "GraphRAG search type",
+        ("Local (2-hop traversal)", "Global (community summaries)"),
+        help="Local anchors on the entities named in a question and explores "
+             "their 2-hop neighbourhood. Global detects graph communities, "
+             "summarizes each, then map-reduces those reports — for corpus-wide "
+             "questions no single entity can anchor.",
+    )
+    global_mode = query_mode.startswith("Global")
+    st.divider()
+
     st.header("Vector RAG retrieval")
     hybrid_on = st.toggle(
         "Hybrid (BM25 + dense)",
@@ -271,6 +301,71 @@ with st.sidebar:
         stages.append("cross-encoder rerank")
     st.caption("🔎 Vector: " + " → ".join(stages) + f" → top-{top_k}")
     st.caption("🕸️ GraphRAG ignores these — it traverses graph edges.")
+
+# ---------------------------------------------------------------------------
+# GLOBAL MODE: community-summary map-reduce over corpus-wide questions.
+# ---------------------------------------------------------------------------
+if global_mode:
+    st.subheader("🌐 Global Graph Query")
+    st.caption(
+        "Detects communities in the knowledge graph, summarizes each, then "
+        "map-reduces those reports to answer questions that span the whole "
+        "corpus — beyond what a single 2-hop traversal can reach."
+    )
+
+    _EXAMPLES = [
+        "Summarize the major operational bottlenecks across all Q4 projects.",
+        "Which skills and tools recur across the agency's immersive work?",
+        "Who are the key approvers and what kinds of decisions do they own?",
+    ]
+    ex_cols = st.columns(len(_EXAMPLES))
+    for col, ex in zip(ex_cols, _EXAMPLES):
+        if col.button(ex, use_container_width=True):
+            st.session_state["global_question"] = ex
+
+    global_q = st.text_input(
+        "Ask a global question",
+        value=st.session_state.get("global_question", _EXAMPLES[0]),
+    )
+
+    with st.expander("🗂️ Detected communities (graph structure)", expanded=False):
+        with st.spinner("Detecting + summarizing communities..."):
+            communities = _community_overview()
+        st.caption(
+            f"Greedy modularity detected **{len(communities)} communities** "
+            f"over the {GRAPH.number_of_nodes()}-node graph."
+        )
+        for c in communities:
+            st.markdown(f"**[{c['index']}] {c['title']}**  ·  {len(c['members'])} members")
+            st.write(c["summary"])
+            st.caption("Members: " + ", ".join(c["members"]))
+
+    if st.button("Run global query", type="primary", use_container_width=True):
+        with st.spinner("Map-reduce over community summaries..."):
+            result = _run_global(global_q)
+
+        st.markdown("### 🧠 Global answer")
+        st.write(result["answer"])
+        st.caption(f"Tokens: {result.get('tokens', 0):,}")
+
+        st.markdown("### 🔬 How each community contributed (MAP step)")
+        contribs = sorted(
+            result["communities"], key=lambda c: c["relevance"], reverse=True
+        )
+        rows = "".join(
+            f"| {c['title']} | {c['relevance']}/10 | "
+            f"{(c['points'][:90] + '…') if len(c['points']) > 90 else (c['points'] or '—')} |\n"
+            for c in contribs
+        )
+        st.markdown(
+            "| Community | Relevance | Extracted points |\n|---|:---:|---|\n" + rows
+        )
+        st.caption(
+            "Only communities with relevance > 0 feed the REDUCE step that "
+            "synthesizes the final answer."
+        )
+    st.stop()
+
 
 # ---------------------------------------------------------------------------
 # Quick-click action buttons mapped to the evaluation suite.

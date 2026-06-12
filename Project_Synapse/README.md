@@ -45,12 +45,36 @@ locally, no key). The production stack also needs `GEMINI_API_KEY`,
 `PINECONE_API_KEY`, and `NEO4J_URI` / `NEO4J_USERNAME` / `NEO4J_PASSWORD` /
 `NEO4J_DATABASE`.
 
+## Advanced GraphRAG features
+
+* **Dynamic graph ingestion** — `graph_builder.py` discovers the graph edges
+  from the raw briefs at runtime with an LLM under a Pydantic schema, instead of
+  reading the curated `RELATIONSHIPS` table. Set `DYNAMIC_GRAPH=true` to make the
+  whole pipeline traverse the *discovered* graph. Run `uv run python
+  graph_builder.py` to extract live and see recall vs. the curated ground truth.
+* **Global community summaries** — `community.py` adds Microsoft-GraphRAG-style
+  *global* search: it detects graph communities (greedy modularity), writes one
+  LLM report per community, then map-reduces those reports to answer corpus-wide
+  questions ("what are the major operational bottlenecks across all Q4
+  projects?") that no single 2-hop traversal can reach. Toggle **Local vs.
+  Global** in the Streamlit sidebar.
+* **Adversarial evaluation** — `compare.py` includes false-premise,
+  false-attribution, and under-specified scenarios and scores **drift
+  resistance** (does the system reject the bad premise and surface the truth?),
+  rendered as a stress bar chart.
+* **LangSmith-tuned judge** — the Qwen3-32B eval judge is traced via LangSmith
+  (`LANGCHAIN_TRACING_V2=true`); those traces drove the judge-prompt iteration
+  (stop rubber-stamping, coerce string scores, add a drift judge). See
+  [DESIGN.md §6.9](DESIGN.md).
+
 ## Run
 
 **In-memory:**
 ```bash
-uv run python compare.py        # benchmark table (recall / faithfulness / relevance / tokens)
-uv run streamlit run ui.py      # interactive split-screen workspace
+uv run python compare.py        # benchmark + adversarial drift chart
+uv run python graph_builder.py  # dynamic LLM graph extraction (vs curated edges)
+uv run python community.py      # global community-summary map-reduce
+uv run streamlit run ui.py      # interactive split-screen workspace (Local/Global toggle)
 ```
 
 **Production (Pinecone + Neo4j + Gemini):**
@@ -64,8 +88,10 @@ uv run python app_production.py   # smoke-test both production pipelines
 | File | Purpose |
 |------|---------|
 | app.py | In-memory engine: `run_vector_rag_baseline` (FAISS LCEL) + `run_graph_rag_pipeline` (LangGraph) |
-| compare.py | Benchmark harness over 3 multi-hop scenarios + LLM judge |
-| ui.py | Streamlit side-by-side comparison UI (scoreboard + PyVis graph) |
+| graph_builder.py | Dynamic ingestion: LLM extracts typed graph edges from raw briefs (replaces curated `RELATIONSHIPS`) |
+| community.py | Global GraphRAG: community detection + summaries + map-reduce over the whole graph |
+| compare.py | Benchmark harness: multi-hop + out-of-bounds + adversarial scenarios, LLM judge, drift chart |
+| ui.py | Streamlit comparison UI (scoreboard + PyVis graph + Local/Global query toggle) |
 | config.py | Models and tunable parameters |
 | mock_data.py | Entities, documents, and graph relationships |
 | db_setup.py | Provision + seed Pinecone & Neo4j from `mock_data.py` |
