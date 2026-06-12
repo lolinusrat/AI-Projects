@@ -13,7 +13,7 @@ Two interchangeable stacks:
 | Knowledge graph | NetworkX | Neo4j (Aura) |
 | Embeddings | local FastEmbed `bge-small` | Google Gemini `gemini-embedding-001` |
 | Generation | Nebius Llama-3.3-70B | Nebius Llama-3.3-70B |
-| Eval judge | Nebius Qwen3-32B (independent) | — |
+| Eval judge | Nebius Qwen3-32B (independent) | Nebius Qwen3-32B (same, via `compare_production.py`) |
 
 ## Vector RAG vs GraphRAG (at a glance)
 
@@ -79,8 +79,9 @@ uv run streamlit run ui.py      # interactive split-screen workspace (Local/Glob
 
 **Production (Pinecone + Neo4j + Gemini):**
 ```bash
-uv run python db_setup.py         # provision + seed both databases
-uv run python app_production.py   # smoke-test both production pipelines
+uv run python db_setup.py            # provision + seed both databases
+uv run python app_production.py      # smoke-test both production pipelines
+uv run python compare_production.py  # same benchmark + independent judge vs live Pinecone/Neo4j
 ```
 
 ## Files
@@ -91,6 +92,7 @@ uv run python app_production.py   # smoke-test both production pipelines
 | graph_builder.py | Dynamic ingestion: LLM extracts typed graph edges from raw briefs (replaces curated `RELATIONSHIPS`) |
 | community.py | Global GraphRAG: community detection + summaries + map-reduce over the whole graph |
 | compare.py | Benchmark harness: multi-hop + out-of-bounds + adversarial scenarios, LLM judge, drift chart |
+| compare_production.py | Runs the same `compare.py` suite + judge against the live Pinecone/Neo4j pipelines |
 | ui.py | Streamlit comparison UI (scoreboard + PyVis graph + Local/Global query toggle) |
 | config.py | Models and tunable parameters |
 | mock_data.py | Entities, documents, and graph relationships |
