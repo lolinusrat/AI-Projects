@@ -17,7 +17,13 @@ import streamlit.components.v1 as components
 from langchain_core.callbacks import get_usage_metadata_callback
 from pyvis.network import Network
 
-from app import GRAPH, run_graph_rag_pipeline, run_vector_rag_baseline
+from app import (
+    GRAPH,
+    NODE_KINDS,
+    run_graph_rag_pipeline,
+    run_metadata_filtered_search,
+    run_vector_rag_baseline,
+)
 from community import build_community_summaries, run_global_graph_rag
 from compare import SCENARIOS, _flatten_output, _is_refusal, _judge
 from config import HYBRID_ENABLED, RERANK_ENABLED, RERANK_FETCH_K, RETRIEVER_K
@@ -132,17 +138,24 @@ st.caption(
 # Cache so repeated clicks on the same question don't re-hit the API.
 @st.cache_data(show_spinner=False)
 def _evaluate_pipeline(
-    pipeline_name: str, question: str, k: int, rerank: bool, hybrid: bool
+    pipeline_name: str, question: str, k: int, rerank: bool, hybrid: bool,
+    meta_kinds: tuple = (),
 ) -> dict:
     """Run one pipeline and score it: recall (vs gold targets), faithfulness +
     relevance (LLM judge), and token usage. Cached per (pipeline, question,
-    k, rerank, hybrid) so the sidebar controls invalidate the cache."""
+    k, rerank, hybrid, meta_kinds) so the sidebar controls invalidate the cache."""
     with get_usage_metadata_callback() as cb:
         if pipeline_name == "vector":
             result = run_vector_rag_baseline(question, k=k, rerank=rerank, hybrid=hybrid)
+        elif pipeline_name == "metadata":
+            # empty override -> let the pipeline infer the filter from the question
+            result = run_metadata_filtered_search(
+                question, k=k, kinds=(list(meta_kinds) or None)
+            )
         else:  # graph pipeline ignores k / rerank / hybrid
             result = run_graph_rag_pipeline(question)
     tokens = sum(u.get("total_tokens", 0) for u in cb.usage_metadata.values())
+    applied_filter = result.get("applied_filter")
 
     # Out-of-bounds scenario: success = a clean refusal; skip recall + judge.
     if _EXPECT_REFUSAL.get(question):
@@ -150,6 +163,7 @@ def _evaluate_pipeline(
         return {
             "answer": result["answer"],
             "retrieved_context": result.get("retrieved_context", []),
+            "applied_filter": applied_filter,
             "tokens": tokens,
             "is_refusal": True,
             "refused": refused,
@@ -170,6 +184,7 @@ def _evaluate_pipeline(
     return {
         "answer": result["answer"],
         "retrieved_context": result.get("retrieved_context", []),
+        "applied_filter": applied_filter,
         "tokens": tokens,
         "is_refusal": False,
         "refused": None,
@@ -216,40 +231,55 @@ def _scenario_score(res: dict) -> float:
     return res["recall"] if res["recall"] is not None else 0.0
 
 
-def _render_aggregate(k: int, rerank: bool, hybrid: bool) -> None:
-    """Run all scenarios through both pipelines and show per-scenario + suite
-    aggregate (the same numbers as compare.py, under the current settings)."""
-    agg = {n: {"score": [], "faith": [], "rel": [], "tokens": 0}
-           for n in ("Vector RAG", "GraphRAG")}
+def _render_aggregate(k: int, rerank: bool, hybrid: bool,
+                      meta_on: bool = False, meta_kinds: tuple = ()) -> None:
+    """Run all scenarios through every active pipeline and show per-scenario +
+    suite aggregate (the same numbers as compare.py, under the current settings).
+
+    The Metadata-Filtered pipeline is included only when `meta_on` is set."""
+    names = ["Vector RAG", "GraphRAG"] + (["Metadata-Filtered"] if meta_on else [])
+    agg = {n: {"score": [], "faith": [], "rel": [], "tokens": 0} for n in names}
+
+    def _cell(ev):
+        if ev.get("is_refusal"):
+            return "Refused ✅" if ev.get("refused") else "Answered ❌"
+        return _recall_cell(ev)
+
     per_rows = ""
     for s in SCENARIOS:
         q = s["question"]
-        v = _evaluate_pipeline("vector", q, k, rerank, hybrid)
-        g = _evaluate_pipeline("graph", q, k, rerank, hybrid)
-        for name, ev in (("Vector RAG", v), ("GraphRAG", g)):
+        evals = {
+            "Vector RAG": _evaluate_pipeline("vector", q, k, rerank, hybrid),
+            "GraphRAG": _evaluate_pipeline("graph", q, k, rerank, hybrid),
+        }
+        if meta_on:
+            evals["Metadata-Filtered"] = _evaluate_pipeline(
+                "metadata", q, k, rerank, hybrid, meta_kinds)
+        for name in names:
+            ev = evals[name]
             agg[name]["score"].append(_scenario_score(ev))
             if ev["faithfulness"] is not None:
                 agg[name]["faith"].append(ev["faithfulness"])
             if ev["relevance"] is not None:
                 agg[name]["rel"].append(ev["relevance"])
             agg[name]["tokens"] += ev["tokens"]
-        vc = "Refused ✅" if (v.get("is_refusal") and v.get("refused")) else (
-            "Answered ❌" if v.get("is_refusal") else _recall_cell(v))
-        gc = "Refused ✅" if (g.get("is_refusal") and g.get("refused")) else (
-            "Answered ❌" if g.get("is_refusal") else _recall_cell(g))
-        per_rows += f"| {s['id']} | {vc} | {gc} |\n"
+        per_rows += f"| {s['id']} | " + " | ".join(
+            _cell(evals[n]) for n in names) + " |\n"
 
     st.markdown("### 📋 Full suite — all scenarios")
-    st.markdown(
-        "| Scenario | 🔎 Vector RAG | 🕸️ GraphRAG |\n|---|---|---|\n" + per_rows
-    )
+    head_labels = {"Vector RAG": "🔎 Vector RAG", "GraphRAG": "🕸️ GraphRAG",
+                   "Metadata-Filtered": "🏷️ Metadata-Filtered"}
+    header = "| Scenario | " + " | ".join(head_labels[n] for n in names) + " |\n"
+    header += "|---|" + "---|" * len(names) + "\n"
+    st.markdown(header + per_rows)
 
     def _avg(xs):
         return sum(xs) / len(xs) if xs else None
 
     st.markdown("#### Aggregate (averaged over the suite)")
     rows = ""
-    for name, st_ in agg.items():
+    for name in names:
+        st_ = agg[name]
         rows += (
             f"| {name} | {_avg(st_['score']):.1f}% | {_pct(_avg(st_['faith']))} "
             f"| {_pct(_avg(st_['rel']))} | {st_['tokens']:,} |\n"
@@ -301,6 +331,29 @@ with st.sidebar:
         stages.append("cross-encoder rerank")
     st.caption("🔎 Vector: " + " → ".join(stages) + f" → top-{top_k}")
     st.caption("🕸️ GraphRAG ignores these — it traverses graph edges.")
+
+    st.divider()
+    st.header("Metadata-Filtered Search")
+    meta_on = st.toggle(
+        "Add as 3rd pipeline",
+        value=False,
+        help="Dense retrieval constrained to only the entity kinds the question "
+             "targets (Pinecone/Weaviate-style metadata filter).",
+    )
+    meta_kinds_override = st.multiselect(
+        "Force kinds (empty = LLM-inferred per question)",
+        options=NODE_KINDS,
+        default=[],
+        disabled=not meta_on,
+        help="Leave empty to let an LLM infer which kinds to filter on from each "
+             "question; or pin specific kinds here.",
+    )
+    if meta_on:
+        forced = ", ".join(meta_kinds_override) if meta_kinds_override else "auto (LLM-inferred)"
+        st.caption(f"🏷️ Metadata: filter kind ∈ {{{forced}}} → dense top-{top_k}")
+
+# Hashable filter for the metadata pipeline's cache key (empty = LLM-inferred).
+meta_kinds_tuple = tuple(sorted(meta_kinds_override))
 
 # ---------------------------------------------------------------------------
 # GLOBAL MODE: community-summary map-reduce over corpus-wide questions.
@@ -383,8 +436,8 @@ if st.button("📋 Run all scenarios (suite aggregate)", use_container_width=Tru
 
 # Full-suite aggregate view (shows the doc's averaged numbers).
 if st.session_state.get("run_all"):
-    with st.spinner("Running all scenarios through both pipelines..."):
-        _render_aggregate(top_k, rerank_on, hybrid_on)
+    with st.spinner("Running all scenarios through every active pipeline..."):
+        _render_aggregate(top_k, rerank_on, hybrid_on, meta_on, meta_kinds_tuple)
     st.stop()
 
 active_question = st.session_state.get("active_question")
@@ -399,9 +452,14 @@ st.write(active_question)
 # ---------------------------------------------------------------------------
 # Run both pipelines and render the split-screen comparison.
 # ---------------------------------------------------------------------------
-with st.spinner("Running + scoring Vector RAG and GraphRAG pipelines..."):
+with st.spinner("Running + scoring the active pipelines..."):
     vector_result = _evaluate_pipeline("vector", active_question, top_k, rerank_on, hybrid_on)
     graph_result = _evaluate_pipeline("graph", active_question, top_k, rerank_on, hybrid_on)
+    meta_result = (
+        _evaluate_pipeline("metadata", active_question, top_k, rerank_on,
+                           hybrid_on, meta_kinds_tuple)
+        if meta_on else None
+    )
 
 # --- Scoreboard: side-by-side metrics for this scenario --------------------
 st.markdown("### 📊 Comparison")
@@ -412,26 +470,37 @@ def _refusal_cell(res: dict) -> str:
     return "Refused ✅" if res.get("refused") else "Answered ❌"
 
 
+# Columns: always Vector + GraphRAG; Metadata-Filtered when toggled on.
+_cols = [("🔎 Vector RAG", vector_result), ("🕸️ GraphRAG", graph_result)]
+if meta_on:
+    _cols.append(("🏷️ Metadata-Filtered", meta_result))
+
+
+def _row(label: str, cell_fn) -> str:
+    return f"| **{label}** | " + " | ".join(cell_fn(r) for _, r in _cols) + " |\n"
+
+
 if is_refusal:
-    first_row = (
-        f"| **Refusal (correct?)** | {_refusal_cell(vector_result)} "
-        f"| {_refusal_cell(graph_result)} |\n"
-    )
+    first_row = _row("Refusal (correct?)", _refusal_cell)
 else:
-    first_row = (
-        f"| **Recall** | {_recall_cell(vector_result)} "
-        f"| {_recall_cell(graph_result)} |\n"
-    )
+    first_row = _row("Recall", _recall_cell)
 
 comparison_table = (
-    "| Metric | 🔎 Vector RAG | 🕸️ GraphRAG |\n"
-    "|---|---|---|\n"
+    "| Metric | " + " | ".join(h for h, _ in _cols) + " |\n"
+    "|---|" + "---|" * len(_cols) + "\n"
     + first_row
-    + f"| **Faithfulness** | {_pct(vector_result['faithfulness'])} | {_pct(graph_result['faithfulness'])} |\n"
-    + f"| **Relevance** | {_pct(vector_result['relevance'])} | {_pct(graph_result['relevance'])} |\n"
-    + f"| **Tokens** | {vector_result['tokens']:,} | {graph_result['tokens']:,} |\n"
+    + _row("Faithfulness", lambda r: _pct(r["faithfulness"]))
+    + _row("Relevance", lambda r: _pct(r["relevance"]))
+    + _row("Tokens", lambda r: f"{r['tokens']:,}")
 )
 st.markdown(comparison_table)
+
+if meta_on and meta_result is not None:
+    af = meta_result.get("applied_filter")
+    st.caption(
+        "🏷️ Metadata filter applied: kind ∈ {"
+        + (", ".join(af) if af else "unconstrained") + "}"
+    )
 
 if is_refusal:
     if vector_result["refused"] and graph_result["refused"]:
@@ -460,12 +529,12 @@ if targets:
             return "✅" if target in res["hits"] else "❌"
 
         rows = "".join(
-            f"| {t} | {_mark(t, vector_result)} | {_mark(t, graph_result)} |\n"
+            f"| {t} | " + " | ".join(_mark(t, r) for _, r in _cols) + " |\n"
             for t in targets
         )
         st.markdown(
-            "| Gold target | 🔎 Vector RAG | 🕸️ GraphRAG |\n"
-            "|---|:---:|:---:|\n" + rows
+            "| Gold target | " + " | ".join(h for h, _ in _cols) + " |\n"
+            "|---|" + ":---:|" * len(_cols) + "\n" + rows
         )
 
 st.divider()
@@ -512,3 +581,25 @@ with right:
                 st.text(doc)
         else:
             st.write("_No supporting documents on the path._")
+
+# --- THIRD PIPELINE: Metadata-Filtered Search (full width, when toggled on) -
+if meta_on and meta_result is not None:
+    st.divider()
+    st.markdown("### 🏷️ Metadata-Filtered Search")
+    af = meta_result.get("applied_filter")
+    st.caption(
+        "Dense retrieval restricted to entity kind ∈ {"
+        + (", ".join(af) if af else "unconstrained")
+        + "}"
+        + (" — inferred from the question by an LLM"
+           if not meta_kinds_override else " — pinned in the sidebar")
+        + f", then dense top-{top_k}."
+    )
+    st.write(meta_result["answer"])
+    with st.expander("Filtered retrieved chunks", expanded=False):
+        chunks = meta_result.get("retrieved_context", [])
+        if not chunks:
+            st.write("_No chunks matched the filter._")
+        for i, chunk in enumerate(chunks, start=1):
+            st.markdown(f"**Chunk {i}**")
+            st.text(chunk)
