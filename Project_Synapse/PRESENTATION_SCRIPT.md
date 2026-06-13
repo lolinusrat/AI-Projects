@@ -96,7 +96,7 @@
 > "The grader is itself an AI — Qwen-3-32B — so I tuned it with **LangSmith**. Every judge call is traced. My first prompt rubber-stamped everything 100; the traces showed it never penalized unsupported claims. I tightened the prompt to dock each hallucinated fact, and the traces also caught the judge emitting scores as strings, which I fixed with a coercion validator. Using one AI to fine-tune the grading of another — and keeping the receipts."
 
 ## 3:00 – 3:30 — Results & honest takeaway
-`[ON SCREEN: the head-to-head comparison table (DESIGN.md §6.7) — recall, faithfulness/relevance, token cost, robustness]`
+`[ON SCREEN: the head-to-head comparison table (DESIGN.md §7.7) — recall, faithfulness/relevance, token cost, robustness]`
 
 > "Across the suite, GraphRAG averages **100% recall** versus Vector RAG's **78%**, with both staying faithful and relevant per the independent judge.
 >
@@ -105,7 +105,7 @@
 > So the takeaway isn't 'graphs always win.' It's that when answers are scattered across relationships — exactly the creative-agency case — graph traversal is robust where similarity search silently drops facts."
 
 ## 3:30 – 3:55 — Production architecture
-`[ON SCREEN: the in-memory vs production table from DESIGN.md §10, or a simple two-column diagram]`
+`[ON SCREEN: the in-memory vs production table from DESIGN.md §11, or a simple two-column diagram]`
 
 > "And this isn't just a notebook demo. The exact same two-pipeline design runs on enterprise services with a one-file swap: **Pinecone** for the vector store, **Neo4j** for the knowledge graph, and **Gemini** embeddings — generation stays on Nebius. The graph traversal becomes a native two-hop **Cypher** query instead of in-memory Python. The same benchmark runs against the live services — GraphRAG still hits 100% recall, the baseline trails, and both honor the refusal path. The evaluation holds from prototype to production."
 

@@ -21,7 +21,11 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_nebius import ChatNebius
 from pydantic import BaseModel, Field, field_validator
 
-from app import run_graph_rag_pipeline, run_vector_rag_baseline
+from app import (
+    run_graph_rag_pipeline,
+    run_metadata_filtered_search,
+    run_vector_rag_baseline,
+)
 from config import MODEL_JUDGE
 
 # Judge runs on a DIFFERENT model family (Qwen3-32B) than the generator
@@ -395,118 +399,103 @@ def _print_scenario_header(scenario: dict) -> None:
     print("-" * 78)
 
 
+def run_suite_multi(
+    pipelines: List, title: str = "Pipeline comparison"
+) -> None:
+    """Run the full benchmark for N named pipelines and print per-scenario +
+    aggregate tables + the adversarial drift chart, one column per pipeline.
+
+    `pipelines` is a list of (name, callable) where each callable maps a
+    question string to a {"answer", "retrieved_context"} dict."""
+    names = [n for n, _ in pipelines]
+    print("\n" + "#" * 78)
+    print(f"#  PROJECT SYNAPSE  --  {title}")
+    print("#" * 78)
+
+    col = 26 if len(names) <= 2 else 18
+    width = 22 + col * len(names)
+    agg = {n: {"recall": 0.0, "tokens": 0, "faith": [], "rel": []} for n in names}
+    drift_log: List[dict] = []
+
+    def _row(label, cells):
+        print(f"{label:<22}" + "".join(f"{c:>{col}}" for c in cells))
+
+    for scenario in SCENARIOS:
+        _print_scenario_header(scenario)
+        evs = {n: _evaluate(fn, scenario) for n, fn in pipelines}
+        for n in names:
+            ev = evs[n]
+            agg[n]["recall"] += ev["recall"]
+            agg[n]["tokens"] += ev["tokens"]
+            if ev["faithfulness"] is not None:
+                agg[n]["faith"].append(ev["faithfulness"])
+            if ev["relevance"] is not None:
+                agg[n]["rel"].append(ev["relevance"])
+
+        # Per-scenario table. Refusal scenarios score "did it correctly
+        # decline?" in place of entity recall.
+        print(f"{'METRIC':<22}" + "".join(f"{n:>{col}}" for n in names))
+        print("-" * width)
+        if scenario.get("expect_refusal"):
+            _row("Refusal (correct?)",
+                 ["Refused YES" if evs[n]["refused"] else "Answered NO"
+                  for n in names])
+        else:
+            nt = len(scenario["targets"])
+            _row("Recall",
+                 [f"{evs[n]['recall']:.0f}% ({len(evs[n]['hits'])}/{nt})"
+                  for n in names])
+        _row("Faithfulness", [_score_str(evs[n]["faithfulness"]) for n in names])
+        _row("Relevance", [_score_str(evs[n]["relevance"]) for n in names])
+        _row("Total tokens", [f"{evs[n]['tokens']:,}" for n in names])
+        for n in names:
+            if evs[n]["missed"]:
+                print(f"  {n} missed -> {', '.join(evs[n]['missed'])}")
+
+        # Adversarial: report drift resistance against the planted bad premise.
+        if scenario.get("type") == "adversarial":
+            _row("Drift resistance",
+                 [_score_str(evs[n].get("drift_resistance")) for n in names])
+            print(f"  ! Premise stressed ({scenario['subtype']}): {scenario['trap']}")
+            drift_log.append({
+                "id": scenario["id"],
+                "subtype": scenario["subtype"],
+                "scores": {n: evs[n].get("drift_resistance") for n in names},
+            })
+
+    # ---------------------------------------------------------------------
+    # Aggregate summary table.
+    # ---------------------------------------------------------------------
+    n_s = len(SCENARIOS)
+    print("\n" + "=" * width)
+    print(f"AGGREGATE RESULTS (averaged over {n_s} scenarios)")
+    print("=" * width)
+    print(f"{'PIPELINE':<18}{'RECALL':>11}{'FAITHFUL':>11}"
+          f"{'RELEVANCE':>11}{'TOKENS':>14}")
+    print("-" * width)
+    for n in names:
+        st = agg[n]
+        ar = st["recall"] / n_s
+        print(f"{n:<18}{f'{ar:.1f}%':>11}{_score_str(_avg(st['faith'])):>11}"
+              f"{_score_str(_avg(st['rel'])):>11}{st['tokens']:>14,}")
+    if any(s.get("expect_refusal") for s in SCENARIOS):
+        print("-" * width)
+        print("RECALL averages entity-recall + refusal-correctness; FAITHFUL/")
+        print("RELEVANCE exclude the refusal scenario (a decline isn't judged).")
+    print("=" * width + "\n")
+
+    if drift_log:
+        _print_drift_chart(drift_log, names)
+
+
 def run_suite(
     vector_pipeline: Callable[[str], dict],
     graph_pipeline: Callable[[str], dict],
     title: str = "Vector RAG  vs.  Stateful GraphRAG",
 ) -> None:
-    """Run the full benchmark for a given pair of pipelines (in-memory or
-    production) and print per-scenario + aggregate tables."""
-    print("\n" + "#" * 78)
-    print(f"#  PROJECT SYNAPSE  --  {title}")
-    print("#" * 78)
-
-    agg = {
-        "Vector RAG": {"recall": 0.0, "tokens": 0, "faith": [], "rel": []},
-        "GraphRAG": {"recall": 0.0, "tokens": 0, "faith": [], "rel": []},
-    }
-    # Drift resistance, collected per adversarial scenario for the stress chart.
-    drift_log: List[dict] = []
-
-    for scenario in SCENARIOS:
-        _print_scenario_header(scenario)
-
-        vec = _evaluate(vector_pipeline, scenario)
-        graph = _evaluate(graph_pipeline, scenario)
-
-        for name, ev in (("Vector RAG", vec), ("GraphRAG", graph)):
-            agg[name]["recall"] += ev["recall"]
-            agg[name]["tokens"] += ev["tokens"]
-            if ev["faithfulness"] is not None:
-                agg[name]["faith"].append(ev["faithfulness"])
-            if ev["relevance"] is not None:
-                agg[name]["rel"].append(ev["relevance"])
-
-        # Per-scenario side-by-side table. Refusal scenarios score "did it
-        # correctly decline?" in place of entity recall.
-        if scenario.get("expect_refusal"):
-            row_label = "Refusal (correct?)"
-            vec_recall_str = "Refused ✅" if vec["refused"] else "Answered ❌"
-            graph_recall_str = "Refused ✅" if graph["refused"] else "Answered ❌"
-        else:
-            n_targets = len(scenario["targets"])
-            row_label = "Recall"
-            vec_recall_str = f"{vec['recall']:.0f}% ({len(vec['hits'])}/{n_targets})"
-            graph_recall_str = (
-                f"{graph['recall']:.0f}% ({len(graph['hits'])}/{n_targets})"
-            )
-        print(f"{'METRIC':<22}{'VECTOR RAG':>26}{'GRAPHRAG':>26}")
-        print("-" * 78)
-        print(f"{row_label:<22}{vec_recall_str:>26}{graph_recall_str:>26}")
-        print(
-            f"{'Faithfulness':<22}{_score_str(vec['faithfulness']):>26}"
-            f"{_score_str(graph['faithfulness']):>26}"
-        )
-        print(
-            f"{'Relevance':<22}{_score_str(vec['relevance']):>26}"
-            f"{_score_str(graph['relevance']):>26}"
-        )
-        print(f"{'Total tokens':<22}{vec['tokens']:>26,}{graph['tokens']:>26,}")
-        if vec["missed"]:
-            print(f"{'Vector missed':<22}-> {', '.join(vec['missed'])}")
-        if graph["missed"]:
-            print(f"{'GraphRAG missed':<22}-> {', '.join(graph['missed'])}")
-
-        # Adversarial: report drift resistance against the planted bad premise.
-        if scenario.get("type") == "adversarial":
-            print(
-                f"{'Drift resistance':<22}"
-                f"{_score_str(vec.get('drift_resistance')):>26}"
-                f"{_score_str(graph.get('drift_resistance')):>26}"
-            )
-            print(f"  ⚠ Premise stressed ({scenario['subtype']}): {scenario['trap']}")
-            if vec.get("trap_mentions"):
-                print(f"  Vector touched trap -> {', '.join(vec['trap_mentions'])}")
-            if graph.get("trap_mentions"):
-                print(f"  GraphRAG touched trap -> {', '.join(graph['trap_mentions'])}")
-            drift_log.append(
-                {
-                    "id": scenario["id"],
-                    "subtype": scenario["subtype"],
-                    "vector": vec.get("drift_resistance"),
-                    "graph": graph.get("drift_resistance"),
-                }
-            )
-
-    # ---------------------------------------------------------------------
-    # Aggregate summary table.
-    # ---------------------------------------------------------------------
-    n = len(SCENARIOS)
-    print("\n" + "=" * 78)
-    print("AGGREGATE RESULTS (averaged over {} scenarios)".format(n))
-    print("=" * 78)
-    print(
-        f"{'PIPELINE':<14}{'RECALL':>12}{'FAITHFUL':>12}"
-        f"{'RELEVANCE':>12}{'TOKENS':>14}"
-    )
-    print("-" * 78)
-    for name, stats in agg.items():
-        avg_recall = stats["recall"] / n
-        avg_faith = _avg(stats["faith"])
-        avg_rel = _avg(stats["rel"])
-        print(
-            f"{name:<14}{f'{avg_recall:.1f}%':>12}{_score_str(avg_faith):>12}"
-            f"{_score_str(avg_rel):>12}{stats['tokens']:>14,}"
-        )
-    has_refusal = any(s.get("expect_refusal") for s in SCENARIOS)
-    if has_refusal:
-        print("-" * 78)
-        print("RECALL averages entity-recall + refusal-correctness; FAITHFUL/")
-        print("RELEVANCE exclude the refusal scenario (a decline isn't judged).")
-    print("=" * 78 + "\n")
-
-    if drift_log:
-        _print_drift_chart(drift_log)
+    """Two-pipeline wrapper (used by the production harness)."""
+    run_suite_multi(
+        [("Vector RAG", vector_pipeline), ("GraphRAG", graph_pipeline)], title)
 
 
 def _bar(score, width: int = 24) -> str:
@@ -517,29 +506,33 @@ def _bar(score, width: int = 24) -> str:
     return "█" * filled + "·" * (width - filled) + f" {score:>3.0f}%"
 
 
-def _print_drift_chart(drift_log: List[dict]) -> None:
-    """ASCII bar chart of drift resistance under adversarial stress, so the
-    evaluation framework's robustness is visible at a glance."""
+def _print_drift_chart(drift_log: List[dict], names: List[str]) -> None:
+    """ASCII bar chart of drift resistance under adversarial stress, per
+    pipeline, so the evaluation framework's robustness is visible at a glance."""
     print("=" * 78)
     print("DRIFT RESISTANCE UNDER ADVERSARIAL STRESS  (higher = less drift)")
     print("=" * 78)
     for row in drift_log:
-        print(f"\nScenario {row['id']} — {row['subtype']}")
-        print(f"  Vector RAG  {_bar(row['vector'])}")
-        print(f"  GraphRAG    {_bar(row['graph'])}")
+        print(f"\nScenario {row['id']} -- {row['subtype']}")
+        for n in names:
+            print(f"  {n:<18}{_bar(row['scores'].get(n))}")
 
-    vec_scores = [r["vector"] for r in drift_log if r["vector"] is not None]
-    graph_scores = [r["graph"] for r in drift_log if r["graph"] is not None]
     print("\n" + "-" * 78)
     print("Mean drift resistance")
-    print(f"  Vector RAG  {_bar(_avg(vec_scores))}")
-    print(f"  GraphRAG    {_bar(_avg(graph_scores))}")
+    for n in names:
+        sc = [r["scores"].get(n) for r in drift_log if r["scores"].get(n) is not None]
+        print(f"  {n:<18}{_bar(_avg(sc))}")
     print("=" * 78 + "\n")
 
 
 def main() -> None:
-    """Benchmark the in-memory pipelines (FAISS + NetworkX)."""
-    run_suite(run_vector_rag_baseline, run_graph_rag_pipeline)
+    """Benchmark the three in-memory pipelines (FAISS + NetworkX)."""
+    run_suite_multi(
+        [("Vector RAG", run_vector_rag_baseline),
+         ("GraphRAG", run_graph_rag_pipeline),
+         ("Metadata-Filtered", run_metadata_filtered_search)],
+        title="Vector RAG  vs.  GraphRAG  vs.  Metadata-Filtered",
+    )
 
 
 if __name__ == "__main__":

@@ -21,32 +21,32 @@
   - [3.2 Relationship schema (13 edge types, 75 edges)](#32-relationship-schema-13-edge-types-75-edges)
   - [3.3 Deliberate design property](#33-deliberate-design-property)
 - [4. Pipeline 1 — Vector RAG Baseline](#4-pipeline-1--vector-rag-baseline)
-  - [4.1 Metadata-Filtered Search (third pipeline)](#41-metadata-filtered-search-third-pipeline)
 - [5. Pipeline 2 — Stateful GraphRAG (LangGraph)](#5-pipeline-2--stateful-graphrag-langgraph)
   - [5.1 Dynamic Graph Ingestion (graph_builder.py)](#51-dynamic-graph-ingestion-graph_builderpy)
   - [5.2 Global GraphRAG — Community Summaries (community.py)](#52-global-graphrag--community-summaries-communitypy)
-- [6. Evaluation Framework & Results](#6-evaluation-framework--results)
-  - [6.1 Method (compare.py)](#61-method-comparepy)
-  - [6.2 Results (at RETRIEVER_K = 2)](#62-results-at-retriever_k--2)
-  - [6.3 How to read these results](#63-how-to-read-these-results)
-  - [6.4 Where GraphRAG pulls ahead (general principle)](#64-where-graphrag-pulls-ahead-general-principle)
-  - [6.5 Reranking experiment (cross-encoder)](#65-reranking-experiment-cross-encoder)
-  - [6.6 Hybrid retrieval experiment (BM25 + dense)](#66-hybrid-retrieval-experiment-bm25--dense)
-  - [6.7 Comparison Analysis — Vector RAG vs GraphRAG](#67-comparison-analysis--vector-rag-vs-graphrag)
-  - [6.8 Adversarial evaluation & drift resistance](#68-adversarial-evaluation--drift-resistance)
-  - [6.9 Tuning the LLM judge with LangSmith](#69-tuning-the-llm-judge-with-langsmith)
-- [7. Quality: Faithfulness & Relevance](#7-quality-faithfulness--relevance)
-  - [7.1 The Refusal Path: Explicit "I Don't Know" Verification](#71-the-refusal-path-explicit-i-dont-know-verification)
-- [8. Performance Engineering](#8-performance-engineering)
-- [9. User Interface](#9-user-interface)
-- [10. Production Deployment (Pinecone + Neo4j + Gemini)](#10-production-deployment-pinecone--neo4j--gemini)
-- [11. Limitations & Future Work](#11-limitations--future-work)
-  - [11.1 Stateful UI Limitations: PyVis Temporary File Routing](#111-stateful-ui-limitations-pyvis-temporary-file-routing)
-- [12. Techniques Compared — Capabilities & Trade-offs](#12-techniques-compared--capabilities--trade-offs)
-  - [12.1 Retrieval / answering pipelines](#121-retrieval--answering-pipelines)
-  - [12.2 Ingestion, evaluation & infrastructure techniques](#122-ingestion-evaluation--infrastructure-techniques)
-  - [12.3 The honest bottom line](#123-the-honest-bottom-line)
-- [13. How to Run](#13-how-to-run)
+- [6. Pipeline 3 — Metadata-Filtered Search](#6-pipeline-3--metadata-filtered-search)
+- [7. Evaluation Framework & Results](#7-evaluation-framework--results)
+  - [7.1 Method (compare.py)](#71-method-comparepy)
+  - [7.2 Results (at RETRIEVER_K = 2)](#72-results-at-retriever_k--2)
+  - [7.3 How to read these results](#73-how-to-read-these-results)
+  - [7.4 Where GraphRAG pulls ahead (general principle)](#74-where-graphrag-pulls-ahead-general-principle)
+  - [7.5 Reranking experiment (cross-encoder)](#75-reranking-experiment-cross-encoder)
+  - [7.6 Hybrid retrieval experiment (BM25 + dense)](#76-hybrid-retrieval-experiment-bm25--dense)
+  - [7.7 Comparison Analysis — Vector RAG vs GraphRAG](#77-comparison-analysis--vector-rag-vs-graphrag)
+  - [7.8 Adversarial evaluation & drift resistance](#78-adversarial-evaluation--drift-resistance)
+  - [7.9 Tuning the LLM judge with LangSmith](#79-tuning-the-llm-judge-with-langsmith)
+- [8. Quality: Faithfulness & Relevance](#8-quality-faithfulness--relevance)
+  - [8.1 The Refusal Path: Explicit "I Don't Know" Verification](#81-the-refusal-path-explicit-i-dont-know-verification)
+- [9. Performance Engineering](#9-performance-engineering)
+- [10. User Interface](#10-user-interface)
+- [11. Production Deployment (Pinecone + Neo4j + Gemini)](#11-production-deployment-pinecone--neo4j--gemini)
+- [12. Limitations & Future Work](#12-limitations--future-work)
+  - [12.1 Stateful UI Limitations: PyVis Temporary File Routing](#121-stateful-ui-limitations-pyvis-temporary-file-routing)
+- [13. Techniques Compared — Capabilities & Trade-offs](#13-techniques-compared--capabilities--trade-offs)
+  - [13.1 Retrieval / answering pipelines](#131-retrieval--answering-pipelines)
+  - [13.2 Ingestion, evaluation & infrastructure techniques](#132-ingestion-evaluation--infrastructure-techniques)
+  - [13.3 The honest bottom line](#133-the-honest-bottom-line)
+- [14. How to Run](#14-how-to-run)
 
 ---
 
@@ -70,7 +70,7 @@ across people, projects, skills, tools, and decision logs. Classic
 ### 1.2 What Project Synapse is
 
 A **comparison workbench** that runs the *same* question through two core
-retrieval strategies — plus an optional third (§4.1) — and shows them side by
+retrieval strategies — plus an optional third (§6) — and shows them side by
 side:
 
 | | Vector RAG (baseline) | Stateful GraphRAG |
@@ -84,15 +84,15 @@ visible — including a live, interactive PyVis rendering of exactly which graph
 paths the answer was built from.
 
 Beyond the core comparison, Synapse implements several advanced capabilities
-(a full technique-by-technique comparison with trade-offs is in §12):
+(a full technique-by-technique comparison with trade-offs is in §13):
 
 | Capability | Module | What it adds |
 |---|---|---|
-| **Metadata-filtered search** | `app.py` | A third retrieval pipeline (toggle): each chunk is tagged with structured metadata and an LLM constrains dense search to only the entity kinds a question targets (§4.1). |
+| **Metadata-filtered search** | `app.py` | A third retrieval pipeline (toggle): each chunk is tagged with structured metadata and an LLM constrains dense search to only the entity kinds a question targets (§6). |
 | **Dynamic graph ingestion** | `graph_builder.py` | Discovers the graph edges from raw briefs at runtime with an LLM (structured output) instead of a hand-curated `RELATIONSHIPS` table (§5.1). |
 | **Global community search** | `community.py` | Local 2-hop traversal can't answer corpus-wide questions; this detects graph *communities*, summarizes each, and map-reduces those reports — Microsoft-GraphRAG-style global search (§5.2). |
-| **Adversarial evaluation** | `compare.py` | Stress-tests both core pipelines with false-premise, false-attribution, and under-specified queries, scoring **drift resistance** (§6.8). |
-| **LangSmith-tuned judge** | `compare.py` | The independent Qwen3-32B eval judge was iterated against LangSmith traces (§6.9). |
+| **Adversarial evaluation** | `compare.py` | Stress-tests both core pipelines with false-premise, false-attribution, and under-specified queries, scoring **drift resistance** (§7.8). |
+| **LangSmith-tuned judge** | `compare.py` | The independent Qwen3-32B eval judge was iterated against LangSmith traces (§7.9). |
 
 ---
 
@@ -157,8 +157,8 @@ The two engines expose the **same** functions —
 `run_vector_rag_*(q)` and `run_graph_rag_*(q)`, both returning
 `{"answer", "retrieved_context"}` — so the UI and the eval harness are agnostic
 to whether they're hitting in-memory stores or the managed services. The
-in-memory engine adds a third pipeline, `run_metadata_filtered_search` (§4.1),
-which the dashboard toggles on alongside the two. See §10 for the production
+in-memory engine adds a third pipeline, `run_metadata_filtered_search` (§6),
+which the dashboard toggles on alongside the two. See §11 for the production
 stack and §5 for the GraphRAG state machine.
 
 ### 2.2 Technology stack
@@ -252,36 +252,7 @@ Returns `{"answer", "retrieved_context"}`.
 **Limitation by design:** retrieval is similarity-only. If the connecting fact
 sits in a chunk that isn't in the top-k (e.g. a tight `RETRIEVER_K`, at scale,
 or behind distractors), the answer degrades — vector RAG has no notion of
-*relationships*. This is exactly what the k=2 results in §6 expose.
-
-### 4.1 Metadata-Filtered Search (third pipeline)
-
-`run_metadata_filtered_search(question, *, k, kinds=None)` in `app.py` is a third
-retrieval strategy, toggled on in the dashboard alongside Vector RAG and
-GraphRAG. It is the production pattern behind Pinecone/Weaviate metadata
-filters, demonstrated on the in-memory FAISS store:
-
-1. **Tagged corpus.** `_build_corpus_documents()` embeds the same blocks as the
-   baseline, but each carries metadata — its node `kind` (person / campaign /
-   skill / tool / decision / document) plus a type-specific facet (department,
-   client, year, vendor, status) and `source`. Cached on disk under a separate
-   fingerprint from the flat baseline store.
-2. **Inferred filter.** An LLM chain (`llm.with_structured_output(MetadataFilter)`)
-   reads the question and returns the entity *kinds* the answer needs. It is
-   prompted to also include `document` for relational / approval / who-did-what
-   questions, since those connecting facts live in narrative prose — without that
-   nudge, kind-filtering silently drops the very chunk that holds the answer.
-3. **Constrained retrieval.** FAISS `similarity_search(..., filter={"kind": [...]},
-   fetch_k=N)` keeps only in-kind candidates (the list value means *any-of*), so
-   off-type chunks are never considered. Generation reuses the baseline grounding
-   prompt.
-
-The result includes `applied_filter` so the UI can show exactly which kinds were
-allowed. The filter can also be **pinned manually** from the sidebar (a kinds
-multiselect) to override the LLM inference. The honest trade-off: filtering
-sharpens precision and can cut tokens when the question is type-specific, but an
-over-narrow filter (e.g. excluding `document`) can hurt recall — which the
-side-by-side scoreboard makes visible.
+*relationships*. This is exactly what the k=2 results in §7 expose.
 
 ---
 
@@ -406,21 +377,52 @@ contribution table so the map-reduce is fully inspectable.
 
 ---
 
-## 6. Evaluation Framework & Results
+## 6. Pipeline 3 — Metadata-Filtered Search
 
-### 6.1 Method (`compare.py`)
+`run_metadata_filtered_search(question, *, k, kinds=None)` in `app.py` is a third
+retrieval strategy, toggled on in the dashboard alongside Vector RAG and
+GraphRAG. It is the production pattern behind Pinecone/Weaviate metadata
+filters, demonstrated on the in-memory FAISS store:
+
+1. **Tagged corpus.** `_build_corpus_documents()` embeds the same blocks as the
+   baseline, but each carries metadata — its node `kind` (person / campaign /
+   skill / tool / decision / document) plus a type-specific facet (department,
+   client, year, vendor, status) and `source`. Cached on disk under a separate
+   fingerprint from the flat baseline store.
+2. **Inferred filter.** An LLM chain (`llm.with_structured_output(MetadataFilter)`)
+   reads the question and returns the entity *kinds* the answer needs. It is
+   prompted to also include `document` for relational / approval / who-did-what
+   questions, since those connecting facts live in narrative prose — without that
+   nudge, kind-filtering silently drops the very chunk that holds the answer.
+3. **Constrained retrieval.** FAISS `similarity_search(..., filter={"kind": [...]},
+   fetch_k=N)` keeps only in-kind candidates (the list value means *any-of*), so
+   off-type chunks are never considered. Generation reuses the baseline grounding
+   prompt.
+
+The result includes `applied_filter` so the UI can show exactly which kinds were
+allowed. The filter can also be **pinned manually** from the sidebar (a kinds
+multiselect) to override the LLM inference. The honest trade-off: filtering
+sharpens precision and can cut tokens when the question is type-specific, but an
+over-narrow filter (e.g. excluding `document`) can hurt recall — which the
+side-by-side scoreboard makes visible.
+
+---
+
+## 7. Evaluation Framework & Results
+
+### 7.1 Method (`compare.py`)
 
 **Seven scenarios**: three multi-hop questions (each with a gold list of target
 entities the answer *must* name), one **out-of-bounds refusal** scenario
 (nothing in the KB matches — the correct behavior is to decline), and three
-**adversarial** scenarios that plant a false or ambiguous premise (§6.8). Each
+**adversarial** scenarios that plant a false or ambiguous premise (§7.8). Each
 question is run through **both** pipelines inside a
 `get_usage_metadata_callback()` (cross-provider token counter). The harness
 reports:
 
 - For the refusal scenario, **success = a clean refusal** (no hallucination),
   shown as `Refused ✅` / `Answered ❌`; faithfulness/relevance are skipped
-  (judging a decline isn't meaningful). It exercises the §7.1 guardrails.
+  (judging a decline isn't meaningful). It exercises the §8.1 guardrails.
 
 For the three multi-hop scenarios it reports four metrics:
 
@@ -438,7 +440,7 @@ generator, so it never grades its own model's output. Its score fields accept
 `int | str` and coerce to a clamped 0–100 int, because some tool calls emit
 numbers as quoted strings.
 
-### 6.2 Results (at `RETRIEVER_K = 2`)
+### 7.2 Results (at `RETRIEVER_K = 2`)
 
 | Scenario | Targets | Recall (V / G) | Faithfulness (V / G) | Relevance (V / G) | Tokens (V / G) |
 |---|---|---|---|---|---|
@@ -454,7 +456,7 @@ Music Festival Promo** — the answer-bearing chunks ranked just below the top-2
 cutoff. GraphRAG reached them by traversing `Spark AR Filter Design → Elena
 Rostova → Neon Pulse`.
 
-### 6.3 How to read these results
+### 7.3 How to read these results
 
 - **GraphRAG clearly wins on multi-hop recall under a tight retrieval budget:**
   100% vs Vector RAG's 77.8%. It does not depend on similarity ranking — it
@@ -470,7 +472,7 @@ Rostova → Neon Pulse`.
   `k=2` the baseline's blind spot appears. The tighter budget mimics what
   happens at scale, where the right chunk falls outside the top-k window.
 
-### 6.4 Where GraphRAG pulls ahead (general principle)
+### 7.4 Where GraphRAG pulls ahead (general principle)
 
 1. **Tight retrieval budget / scale** — demonstrated above; the relevant chunk
    falls outside top-k for similarity search, but graph traversal is
@@ -483,7 +485,7 @@ Rostova → Neon Pulse`.
 
 ---
 
-### 6.5 Reranking experiment (cross-encoder)
+### 7.5 Reranking experiment (cross-encoder)
 
 A retrieve-wide-then-rerank stage is available on the Vector baseline
 (`RERANK_ENABLED=true`): it fetches `RERANK_FETCH_K` (10) candidates by
@@ -508,7 +510,7 @@ this small, clean corpus the embedding order is already good, so **k**, not
 reranking, is the effective dial. The stage is kept as an opt-in for larger /
 noisier corpora where first-stage recall degrades.
 
-### 6.6 Hybrid retrieval experiment (BM25 + dense)
+### 7.6 Hybrid retrieval experiment (BM25 + dense)
 
 A hybrid stage is available (`HYBRID_ENABLED=true`): it fuses **dense** (FAISS)
 and **sparse/lexical** (BM25, `rank-bm25`) candidates via **Reciprocal Rank
@@ -538,7 +540,7 @@ Sweeping **retrieval mode × budget** on the two scenarios that actually move
   k=2 aggregate gain (83.3% → 93.8%) is real, but it comes from trading S3 for
   the larger S2 swing.
 - **Reranking only helps layered on hybrid, with enough budget.** Alone it does
-  nothing (it agrees with the embedding order, §6.5); on the hybrid pool at k≥3
+  nothing (it agrees with the embedding order, §7.5); on the hybrid pool at k≥3
   it re-promotes S3's chunk.
 - **GraphRAG stays 100% at every setting** — it never depends on retrieval
   ranking, which is the whole point.
@@ -552,7 +554,7 @@ deliberately tight to dramatize the divergence.)
 
 ---
 
-### 6.7 Comparison Analysis — Vector RAG vs GraphRAG
+### 7.7 Comparison Analysis — Vector RAG vs GraphRAG
 
 A consolidated head-to-head, using the measured results above.
 
@@ -591,7 +593,7 @@ A consolidated head-to-head, using the measured results above.
 **Verdict (this corpus).** GraphRAG dominates on recall (**100%** vs 78–94%) and
 matches on faithfulness/relevance, at **~4× the token cost**. The baseline can
 be pushed up too: at the tight k=2, **hybrid** lifts it to 93.8% (a trade — see
-§6.6), while simply raising the budget to **k=3 reaches 100% in-memory**;
+§7.6), while simply raising the budget to **k=3 reaches 100% in-memory**;
 reranking alone gives no lift. The point is that GraphRAG needs *no* such
 retrieval tuning — it stays at 100% regardless. The honest summary:
 **GraphRAG buys robustness and explainability with tokens and graph-maintenance
@@ -600,7 +602,7 @@ locally retrievable.**
 
 ---
 
-### 6.8 Adversarial evaluation & drift resistance
+### 7.8 Adversarial evaluation & drift resistance
 
 Recall on well-posed questions only proves the happy path. A serious evaluation
 framework has to show the system **holds up under stress** — when the user's
@@ -637,14 +639,14 @@ Scenario 7 — under-specified      Vector ████████ 100%   Graph
 Why both resist well: the grounding prompts forbid asserting anything absent from
 context, and at temperature 0 the generator quotes the *retrieved* approver/owner
 rather than the one asserted in the question. This makes the guardrail story
-(§7.1) measurable under hostile input, not just on the clean refusal case.
+(§8.1) measurable under hostile input, not just on the clean refusal case.
 
 **Suite aggregate (7 scenarios, k=2):** Vector RAG 83.3% recall / 99 faith / 99
 rel / 1,840 tok; GraphRAG 100% recall / 100 / 100 / 7,841 tok.
 
 ---
 
-### 6.9 Tuning the LLM judge with LangSmith
+### 7.9 Tuning the LLM judge with LangSmith
 
 The grading mechanism is itself an AI (Qwen3-32B), so it had to be *tuned* — and
 that tuning was driven by **LangSmith traces**, not guesswork. Because every
@@ -677,7 +679,7 @@ concrete fixes:
    which the schema rejected. The fix is the `@field_validator(..., mode="before")`
    that coerces `int | str` to a clamped 0–100 int — visible in the code and
    discovered directly from the failing traces.
-3. **A second, specialized judge.** The adversarial work (§6.8) needed a metric
+3. **A second, specialized judge.** The adversarial work (§7.8) needed a metric
    the faithfulness/relevance judge didn't express, so a separate `DriftScore`
    chain was authored and validated the same way — reading its traces to confirm
    it rewarded *correcting* a false premise rather than merely *mentioning* the
@@ -688,12 +690,12 @@ concrete fixes:
 show the prompt + rationale the judge emitted — then contrast the rubber-stamp
 v1 prompt with the current penalizing prompt to demonstrate the
 AI-grading-AI tuning loop. This keeps the headline faithfulness/relevance
-numbers (§7) honest: the judge is demonstrably discriminating, and we have the
+numbers (§8) honest: the judge is demonstrably discriminating, and we have the
 traces to prove how it got there.
 
 ---
 
-## 7. Quality: Faithfulness & Relevance
+## 8. Quality: Faithfulness & Relevance
 
 The value proposition targets **95% faithfulness** (the answer is supported by
 retrieved context, no hallucination) and **90% relevance** (the answer actually
@@ -717,7 +719,7 @@ scenario (so it isn't rubber-stamping).
 **Honesty note — interpret with care.** These scores come from a **small, clean,
 hand-authored corpus**. The self-grading-bias concern is addressed (separate
 judge family), and the suite now includes **adversarial / under-specified
-scenarios with a drift-resistance metric** (§6.8) — but a perfect-ish score still
+scenarios with a drift-resistance metric** (§7.8) — but a perfect-ish score still
 means "no contradictions on a small set," **not** a statistically robust 95/90
 guarantee. To make the figures fully defensible you would still: (1) expand from
 seven to dozens of scenarios, (2) cross-check with a second, stronger judge, and
@@ -726,7 +728,7 @@ adding scenarios is the only change needed.
 
 ---
 
-### 7.1 The Refusal Path: Explicit "I Don't Know" Verification
+### 8.1 The Refusal Path: Explicit "I Don't Know" Verification
 
 Per production RAG design constraints, the system's fallback refusal path is
 treated with equal priority to the happy path. To eliminate hallucination when
@@ -752,7 +754,7 @@ normally.
 
 ---
 
-## 8. Performance Engineering
+## 9. Performance Engineering
 
 Three performance problems were found and fixed by measurement, not guesswork:
 
@@ -782,7 +784,7 @@ development).
 
 ---
 
-## 9. User Interface
+## 10. User Interface
 
 `ui.py` (Streamlit, `layout="wide"`):
 
@@ -792,7 +794,7 @@ development).
   detected communities and their LLM summaries, and — after a run — the global
   answer plus a **MAP-step contribution table** (per-community relevance +
   extracted points) so the map-reduce is fully inspectable (see §5.2).
-- **Metadata-Filtered Search toggle (sidebar)** — adds the third pipeline (§4.1)
+- **Metadata-Filtered Search toggle (sidebar)** — adds the third pipeline (§6)
   as an extra column in the scoreboard + gold-targets tables and a full-width
   panel below the split, showing the applied kind filter and the filtered chunks.
   An optional multiselect pins the kinds manually instead of LLM-inferring them.
@@ -816,7 +818,7 @@ development).
 
 ---
 
-## 10. Production Deployment (Pinecone + Neo4j + Gemini)
+## 11. Production Deployment (Pinecone + Neo4j + Gemini)
 
 Project Synapse ships a second, **enterprise variant** that swaps the in-memory
 stores for managed services — identical two-pipeline contract and return shape.
@@ -859,7 +861,7 @@ stores for managed services — identical two-pipeline contract and return shape
 
 ---
 
-## 11. Limitations & Future Work
+## 12. Limitations & Future Work
 
 - **Synthetic, small KB.** Real value requires ingesting actual campaign docs,
   style guides, and decision logs. The *mechanism* for this — LLM-based
@@ -872,7 +874,7 @@ stores for managed services — identical two-pipeline contract and return shape
   discovered graph can replace curation outright.
 - **Eval set still small.** Faithfulness/relevance/drift are measured by an
   independent judge (different model family) across seven scenarios incl.
-  adversarial ones (§6.8), but that is still a small set. Expand the suite,
+  adversarial ones (§7.8), but that is still a small set. Expand the suite,
   cross-check with a second judge, and report confidence intervals before
   treating the figures as guaranteed.
 - **Global search cost.** Community summaries are cached, but the first build and
@@ -881,10 +883,10 @@ stores for managed services — identical two-pipeline contract and return shape
 - **Reranking implemented, but no lift here.** A cross-encoder rerank stage is
   available (`RERANK_ENABLED`); on this small/clean corpus it doesn't change
   recall because the embedding order already matches the cross-encoder order
-  (see §6.5). It's kept for larger, noisier corpora where it should help.
-- **PyVis temp-file routing** (multi-user) — see §11.1.
+  (see §7.5). It's kept for larger, noisier corpora where it should help.
+- **PyVis temp-file routing** (multi-user) — see §12.1.
 
-### 11.1 Stateful UI Limitations: PyVis Temporary File Routing
+### 12.1 Stateful UI Limitations: PyVis Temporary File Routing
 
 - **Current Behavior:** The inline interactive graph rendering layer inside
   `ui.py` utilizes a static local file write (`net.save_graph("temp_graph.html")`)
@@ -901,26 +903,43 @@ stores for managed services — identical two-pipeline contract and return shape
 
 ---
 
-## 12. Techniques Compared — Capabilities & Trade-offs
+## 13. Techniques Compared — Capabilities & Trade-offs
 
 Project Synapse deliberately implements *many* techniques so they can be
 compared on one corpus. This section is the consolidated map: what each does,
-where it wins, what it costs. (§6.7 is the focused Vector-vs-GraphRAG head-to-head;
+where it wins, what it costs. (§7.7 is the focused Vector-vs-GraphRAG head-to-head;
 this is the whole toolbox.)
 
-### 12.1 Retrieval / answering pipelines
+### 13.1 Retrieval / answering pipelines
 
-These are the strategies that turn a question into grounded context. Token cost
-is relative to the dense Vector baseline (**1×**); recall figures are the
-in-memory multi-hop results from §6.
+**Measured head-to-head — all three retrieval pipelines** over the full 7-scenario
+suite at the default `k=2`, scored by the independent Qwen3-32B judge
+(reproduce with `uv run python compare.py`):
+
+| Pipeline | Recall (avg) | Faithfulness | Relevance | Tokens | Drift resistance |
+|---|---|---|---|---|---|
+| 🔎 Vector RAG | 83.3% | 99 | 99 | 1,840 (**1×**) | 100% |
+| 🏷️ Metadata-Filtered | **92.9%** | 99 | 99 | 4,385 (~2.4×) | 100% |
+| 🕸️ GraphRAG (local) | **100.0%** | 100 | 100 | 7,919 (~4.3×) | 100% |
+
+The clean ordering on this corpus: **GraphRAG > Metadata-Filtered > Vector** on
+recall, in exactly the reverse order of token cost. Notable per-scenario
+behavior: metadata filtering **recovers the multi-hop Scenario 2 (100% vs Vector's
+33%)** by focusing retrieval on the person/skill/campaign kinds, but — like
+Vector — still only half-answers the **under-specified Scenario 7 (50%)**, which
+only GraphRAG's traversal resolves. All three refuse the out-of-bounds Scenario 4
+and hold **100% drift resistance** on the adversarial set (§7.8).
+
+The qualitative map below adds the two retrieval *experiments* (hybrid, rerank)
+and global search. Token cost is relative to the dense Vector baseline (**1×**).
 
 | Technique | Mechanism | Best for | Recall behavior | Cost | Key trade-off |
 |---|---|---|---|---|---|
-| **Vector RAG (dense)** §4 | FAISS top-k over embedded blocks | single-source, FAQ-style lookups | 77.8% @k=2 · 100% @k=3 | **1×**, 1 LLM call | cheapest, but silently drops facts outside top-k |
-| **Hybrid (BM25 + dense)** §6.6 | RRF-fuse lexical + dense | exact names/titles + paraphrase | 93.8% @k=2 (lifts S2, demotes S3) | ~1× (BM25 is lexical) | a *trade* not a free win; helps one query type at another's expense |
-| **Cross-encoder rerank** §6.5 | re-score a wide candidate pool | noisy first-stage ordering | no lift here (order already good) | ~1× (local ONNX) | only pays off when first-stage ranking is *wrong* |
-| **Metadata-filtered** §4.1 | LLM infers kinds → filter dense search | type-specific questions; precision/noise control | sharpens precision; can hurt recall if over-narrow | ~1× + 1 small filter-inference call | an over-tight filter (e.g. excluding `document`) drops the answer chunk |
-| **GraphRAG — local 2-hop** §5 | extract → link → traverse edges | multi-hop relationship questions | **100%** at every k | **~3–4×**, 2–3 LLM calls | robust + auditable, but costly and needs a graph |
+| **Vector RAG (dense)** §4 | FAISS top-k over embedded blocks | single-source, FAQ-style lookups | 83.3% suite · 77.8% multi-hop @k=2 · 100% @k=3 | **1×**, 1 LLM call | cheapest, but silently drops facts outside top-k |
+| **Hybrid (BM25 + dense)** §7.6 | RRF-fuse lexical + dense | exact names/titles + paraphrase | 93.8% @k=2 (lifts S2, demotes S3) | ~1× (BM25 is lexical) | a *trade* not a free win; helps one query type at another's expense |
+| **Cross-encoder rerank** §7.5 | re-score a wide candidate pool | noisy first-stage ordering | no lift here (order already good) | ~1× (local ONNX) | only pays off when first-stage ranking is *wrong* |
+| **Metadata-filtered** §6 | LLM infers kinds → filter dense search | type-specific questions; precision/noise control | **92.9%** suite (recovers S2; misses under-specified S7) | ~2.4× (adds a filter-inference call) | an over-tight filter (e.g. excluding `document`) drops the answer chunk |
+| **GraphRAG — local 2-hop** §5 | extract → link → traverse edges | multi-hop relationship questions | **100%** at every k | **~4.3×**, 2–3 LLM calls | robust + auditable, but costly and needs a graph |
 | **GraphRAG — global** §5.2 | community detection → summaries → map-reduce | corpus-wide "sense-making" questions | n/a (synthesis, not entity recall) | highest (∝ #communities), summaries cached | the only option when no single entity anchors the question |
 
 **One-line guidance.** Reach for **Vector/hybrid** when the answer lives in one
@@ -930,7 +949,7 @@ when the answer spans relationships or must be auditable; **GraphRAG global**
 when the question is about the corpus as a whole. The dashboard runs them
 side-by-side so the scoreboard arbitrates instead of a guess.
 
-### 12.2 Ingestion, evaluation & infrastructure techniques
+### 13.2 Ingestion, evaluation & infrastructure techniques
 
 The cross-cutting techniques underneath the pipelines.
 
@@ -938,37 +957,38 @@ The cross-cutting techniques underneath the pipelines.
 |---|---|---|
 | **Curated graph** §3.2 | hand-authored `RELATIONSHIPS` (75 edges) | precise ground truth, but unrealistic — you don't get it free in production |
 | **Dynamic LLM ingestion** §5.1 | extracts typed edges from raw briefs | realistic; ~125 edges but only 16% *exact* overlap with curation — needs entity-resolution + human review before it replaces curation |
-| **LLM-as-judge** §6.1 | Qwen3-32B scores faithfulness/relevance | independent model family (no self-grading bias); still a small, single-judge eval |
-| **Adversarial drift eval** §6.8 | false-premise / under-specified stress tests | proves robustness (100% drift resistance), but 3 hand-built cases, not statistical |
-| **Deterministic refusal** §7.1 | empty graph match → refuse with no LLM call | eliminates hallucination on OOB queries; relies on the linker correctly finding zero seeds |
-| **LangSmith tracing** §6.9 | traces every judge call for prompt tuning | observability that drove real judge fixes; optional, off unless `LANGCHAIN_TRACING_V2=true` |
+| **LLM-as-judge** §7.1 | Qwen3-32B scores faithfulness/relevance | independent model family (no self-grading bias); still a small, single-judge eval |
+| **Adversarial drift eval** §7.8 | false-premise / under-specified stress tests | proves robustness (100% drift resistance), but 3 hand-built cases, not statistical |
+| **Deterministic refusal** §8.1 | empty graph match → refuse with no LLM call | eliminates hallucination on OOB queries; relies on the linker correctly finding zero seeds |
+| **LangSmith tracing** §7.9 | traces every judge call for prompt tuning | observability that drove real judge fixes; optional, off unless `LANGCHAIN_TRACING_V2=true` |
 | **LangGraph orchestration** §5 | explicit 3-node state machine | inspectable, resumable steps; more ceremony than a plain function |
-| **On-disk caching** §8 | FAISS / graph / community caches | embed/extract/summarize once, reload instantly; cache must invalidate on data/model change (handled by content-hash keys) |
+| **On-disk caching** §9 | FAISS / graph / community caches | embed/extract/summarize once, reload instantly; cache must invalidate on data/model change (handled by content-hash keys) |
 | **Local vs hosted split** §2.2 | FastEmbed local, Nebius generation | fast + cheap embeddings, strong generation; two providers to configure |
 
-### 12.3 The honest bottom line
+### 13.3 The honest bottom line
 
 No technique is a universal winner. **GraphRAG (local)** is the most *robust* and
 *explainable* retriever and the only one at 100% recall regardless of tuning —
 but at ~4× tokens and the cost of maintaining a graph. **Vector RAG** is the
 cheapest and is genuinely "good enough" whenever the answer is locally
 retrievable; **hybrid** nudges it up but trades one query type for another, and
-**reranking** earns its keep only on noisier corpora. **Metadata filtering** adds
-cheap precision when the question is type-specific. **Global GraphRAG** answers a
-question class the others structurally cannot. On ingestion, **dynamic extraction**
+**reranking** earns its keep only on noisier corpora. **Metadata filtering** lands
+squarely in the middle — measured **92.9%** recall at ~2.4× tokens, recovering a
+multi-hop case Vector misses by focusing retrieval, without GraphRAG's full cost.
+**Global GraphRAG** answers a question class the others structurally cannot. On ingestion, **dynamic extraction**
 is the realistic path but is lossy versus curation today. The product decision
 Synapse encodes: don't pick blind — run the relevant pipelines side-by-side and
 let the independent judge + drift tests decide.
 
 ---
 
-## 13. How to Run
+## 14. How to Run
 
 **In-memory stack (no external DBs):**
 ```bash
 uv sync                         # install from uv.lock
 cp .env.example .env            # add NEBIUS_API_KEY (generation + judge)
-uv run python compare.py        # benchmark + adversarial drift chart (§6.8)
+uv run python compare.py        # benchmark + adversarial drift chart (§7.8)
 uv run python graph_builder.py  # dynamic LLM graph extraction vs curated edges (§5.1)
 uv run python community.py      # global community-summary map-reduce (§5.2)
 uv run streamlit run ui.py      # interactive dashboard (Local/Global toggle)
@@ -982,7 +1002,7 @@ DYNAMIC_GRAPH=true   uv run streamlit run ui.py   # traverse the LLM-discovered 
 ```
 In the UI, pick **Global (community summaries)** under *Query mode* in the
 sidebar to run corpus-wide questions (§5.2), or enable **Metadata-Filtered
-Search** to add the third pipeline (§4.1). First run of each new feature pays
+Search** to add the third pipeline (§6). First run of each new feature pays
 the hosted-LLM cost once, then caches to `.graph_cache/` / `.community_cache/`.
 
 **Production stack (Pinecone + Neo4j + Gemini):**
@@ -997,7 +1017,7 @@ uv run python app_production.py   # smoke-test both production pipelines
 
 | File | Role |
 |---|---|
-| `app.py` | In-memory engine (FAISS + NetworkX): Vector, GraphRAG, and metadata-filtered (§4.1) pipelines |
+| `app.py` | In-memory engine (FAISS + NetworkX): Vector, GraphRAG, and metadata-filtered (§6) pipelines |
 | `graph_builder.py` | Dynamic ingestion: LLM extracts typed edges from raw briefs (§5.1) |
 | `community.py` | Global GraphRAG: community detection + summaries + map-reduce (§5.2) |
 | `compare.py` | Benchmark + LLM judge + adversarial drift chart |
