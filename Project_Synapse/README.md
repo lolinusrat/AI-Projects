@@ -29,9 +29,22 @@ Two interchangeable stacks:
 **Takeaway:** GraphRAG wins on recall + robustness + explainability at ~4× the
 tokens; Vector RAG (especially **hybrid BM25+dense**, which lifts it to ~93.8%)
 is the cheaper default when answers are locally retrievable. Reranking gave no
-lift here. Full analysis in [DESIGN.md §6.7](DESIGN.md); a comparison of **all**
+lift here. Full analysis in [DESIGN.md §7.7](DESIGN.md); a comparison of **all**
 techniques (every retrieval pipeline + ingestion/eval/infra, with trade-offs) is
-in [DESIGN.md §12](DESIGN.md).
+in [DESIGN.md §13](DESIGN.md).
+
+### All three retrieval pipelines (measured, k=2, 7-scenario suite)
+
+Run `uv run python compare.py` (independent Qwen3-32B judge):
+
+| Pipeline | Recall | Faith / Rel | Tokens | Drift |
+|---|---|---|---|---|
+| 🔎 Vector RAG | 83.3% | 99 / 99 | 1,840 (1×) | 100% |
+| 🏷️ Metadata-Filtered | 92.9% | 99 / 99 | 4,385 (~2.4×) | 100% |
+| 🕸️ GraphRAG (local) | **100%** | 100 / 100 | 7,919 (~4.3×) | 100% |
+
+Recall tracks token cost in reverse: metadata filtering recovers a multi-hop case
+Vector misses (focusing retrieval by entity kind) without GraphRAG's full cost.
 
 ## Setup
 
@@ -73,7 +86,7 @@ locally, no key). The production stack also needs `GEMINI_API_KEY`,
 * **LangSmith-tuned judge** — the Qwen3-32B eval judge is traced via LangSmith
   (`LANGCHAIN_TRACING_V2=true`); those traces drove the judge-prompt iteration
   (stop rubber-stamping, coerce string scores, add a drift judge). See
-  [DESIGN.md §6.9](DESIGN.md).
+  [DESIGN.md §7.9](DESIGN.md).
 
 ## Run
 
