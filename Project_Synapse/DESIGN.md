@@ -8,6 +8,48 @@
 
 ---
 
+## Table of Contents
+
+- [1. Overview](#1-overview)
+  - [1.1 The problem](#11-the-problem)
+  - [1.2 What Project Synapse is](#12-what-project-synapse-is)
+- [2. System Architecture](#2-system-architecture)
+  - [2.1 Component map](#21-component-map)
+  - [2.2 Technology stack](#22-technology-stack)
+- [3. Data Model](#3-data-model)
+  - [3.1 Entities (graph node kinds)](#31-entities-graph-node-kinds)
+  - [3.2 Relationship schema (13 edge types, 75 edges)](#32-relationship-schema-13-edge-types-75-edges)
+  - [3.3 Deliberate design property](#33-deliberate-design-property)
+- [4. Pipeline 1 — Vector RAG Baseline](#4-pipeline-1--vector-rag-baseline)
+  - [4.1 Metadata-Filtered Search (third pipeline)](#41-metadata-filtered-search-third-pipeline)
+- [5. Pipeline 2 — Stateful GraphRAG (LangGraph)](#5-pipeline-2--stateful-graphrag-langgraph)
+  - [5.1 Dynamic Graph Ingestion (graph_builder.py)](#51-dynamic-graph-ingestion-graph_builderpy)
+  - [5.2 Global GraphRAG — Community Summaries (community.py)](#52-global-graphrag--community-summaries-communitypy)
+- [6. Evaluation Framework & Results](#6-evaluation-framework--results)
+  - [6.1 Method (compare.py)](#61-method-comparepy)
+  - [6.2 Results (at RETRIEVER_K = 2)](#62-results-at-retriever_k--2)
+  - [6.3 How to read these results](#63-how-to-read-these-results)
+  - [6.4 Where GraphRAG pulls ahead (general principle)](#64-where-graphrag-pulls-ahead-general-principle)
+  - [6.5 Reranking experiment (cross-encoder)](#65-reranking-experiment-cross-encoder)
+  - [6.6 Hybrid retrieval experiment (BM25 + dense)](#66-hybrid-retrieval-experiment-bm25--dense)
+  - [6.7 Comparison Analysis — Vector RAG vs GraphRAG](#67-comparison-analysis--vector-rag-vs-graphrag)
+  - [6.8 Adversarial evaluation & drift resistance](#68-adversarial-evaluation--drift-resistance)
+  - [6.9 Tuning the LLM judge with LangSmith](#69-tuning-the-llm-judge-with-langsmith)
+- [7. Quality: Faithfulness & Relevance](#7-quality-faithfulness--relevance)
+  - [7.1 The Refusal Path: Explicit "I Don't Know" Verification](#71-the-refusal-path-explicit-i-dont-know-verification)
+- [8. Performance Engineering](#8-performance-engineering)
+- [9. User Interface](#9-user-interface)
+- [10. Production Deployment (Pinecone + Neo4j + Gemini)](#10-production-deployment-pinecone--neo4j--gemini)
+- [11. Limitations & Future Work](#11-limitations--future-work)
+  - [11.1 Stateful UI Limitations: PyVis Temporary File Routing](#111-stateful-ui-limitations-pyvis-temporary-file-routing)
+- [12. Techniques Compared — Capabilities & Trade-offs](#12-techniques-compared--capabilities--trade-offs)
+  - [12.1 Retrieval / answering pipelines](#121-retrieval--answering-pipelines)
+  - [12.2 Ingestion, evaluation & infrastructure techniques](#122-ingestion-evaluation--infrastructure-techniques)
+  - [12.3 The honest bottom line](#123-the-honest-bottom-line)
+- [13. How to Run](#13-how-to-run)
+
+---
+
 ## 1. Overview
 
 ### 1.1 The problem
@@ -27,8 +69,9 @@ across people, projects, skills, tools, and decision logs. Classic
 
 ### 1.2 What Project Synapse is
 
-A **comparison workbench** that runs the *same* question through two retrieval
-strategies and shows them side by side:
+A **comparison workbench** that runs the *same* question through two core
+retrieval strategies — plus an optional third (§4.1) — and shows them side by
+side:
 
 | | Vector RAG (baseline) | Stateful GraphRAG |
 |---|---|---|
@@ -40,14 +83,16 @@ The goal is not just to answer questions, but to make the **mechanism**
 visible — including a live, interactive PyVis rendering of exactly which graph
 paths the answer was built from.
 
-Beyond the core comparison, Synapse implements three state-of-the-art GraphRAG
-capabilities (detailed in §5.1, §5.2, and §6.8):
+Beyond the core comparison, Synapse implements several advanced capabilities
+(a full technique-by-technique comparison with trade-offs is in §12):
 
 | Capability | Module | What it adds |
 |---|---|---|
-| **Dynamic graph ingestion** | `graph_builder.py` | Discovers the graph edges from raw briefs at runtime with an LLM (structured output) instead of a hand-curated `RELATIONSHIPS` table. |
-| **Global community search** | `community.py` | Local 2-hop traversal can't answer corpus-wide questions; this detects graph *communities*, summarizes each, and map-reduces those reports — Microsoft-GraphRAG-style global search. |
-| **Adversarial evaluation** | `compare.py` | Stress-tests both pipelines with false-premise, false-attribution, and under-specified queries, scoring **drift resistance**. |
+| **Metadata-filtered search** | `app.py` | A third retrieval pipeline (toggle): each chunk is tagged with structured metadata and an LLM constrains dense search to only the entity kinds a question targets (§4.1). |
+| **Dynamic graph ingestion** | `graph_builder.py` | Discovers the graph edges from raw briefs at runtime with an LLM (structured output) instead of a hand-curated `RELATIONSHIPS` table (§5.1). |
+| **Global community search** | `community.py` | Local 2-hop traversal can't answer corpus-wide questions; this detects graph *communities*, summarizes each, and map-reduces those reports — Microsoft-GraphRAG-style global search (§5.2). |
+| **Adversarial evaluation** | `compare.py` | Stress-tests both core pipelines with false-premise, false-attribution, and under-specified queries, scoring **drift resistance** (§6.8). |
+| **LangSmith-tuned judge** | `compare.py` | The independent Qwen3-32B eval judge was iterated against LangSmith traces (§6.9). |
 
 ---
 
@@ -57,8 +102,8 @@ capabilities (detailed in §5.1, §5.2, and §6.8):
 
 ![Project Synapse architecture](architecture.png)
 
-*(Editable source: [architecture.svg](architecture.svg) — updated for dynamic
-ingestion + global community search. Regenerate the PNG with
+*(Editable source: [architecture.svg](architecture.svg) — covers all three
+pipelines, dynamic ingestion, and global community search. Regenerate the PNG with
 `qlmanage -t -s 1920 -o . architecture.svg` (macOS) or `cairosvg architecture.svg
 -o architecture.png -W 1920`. Text fallback below.)*
 
@@ -76,7 +121,7 @@ ingestion + global community search. Regenerate the PNG with
                  │   {"answer", "retrieved_context"}       │
         ┌────────┴───────────────────────────┬────────────┘
         ▼                                     ▼
- ENGINES (identical two-pipeline contract; swap stores, not logic)
+ ENGINES (shared pipeline contract; swap stores, not logic)
  ┌─────────────────────────────────┐   ┌─────────────────────────────────────┐
  │ app.py            (IN-MEMORY)   │   │ app_production.py     (PRODUCTION)   │
  │  Vector: FAISS + LCEL (k=2)     │   │  Vector: Pinecone + LCEL (k=3)      │
@@ -111,8 +156,10 @@ ingestion + global community search. Regenerate the PNG with
 The two engines expose the **same** functions —
 `run_vector_rag_*(q)` and `run_graph_rag_*(q)`, both returning
 `{"answer", "retrieved_context"}` — so the UI and the eval harness are agnostic
-to whether they're hitting in-memory stores or the managed services. See §10 for
-the production stack and §5 for the GraphRAG state machine.
+to whether they're hitting in-memory stores or the managed services. The
+in-memory engine adds a third pipeline, `run_metadata_filtered_search` (§4.1),
+which the dashboard toggles on alongside the two. See §10 for the production
+stack and §5 for the GraphRAG state machine.
 
 ### 2.2 Technology stack
 
@@ -854,7 +901,68 @@ stores for managed services — identical two-pipeline contract and return shape
 
 ---
 
-## 12. How to Run
+## 12. Techniques Compared — Capabilities & Trade-offs
+
+Project Synapse deliberately implements *many* techniques so they can be
+compared on one corpus. This section is the consolidated map: what each does,
+where it wins, what it costs. (§6.7 is the focused Vector-vs-GraphRAG head-to-head;
+this is the whole toolbox.)
+
+### 12.1 Retrieval / answering pipelines
+
+These are the strategies that turn a question into grounded context. Token cost
+is relative to the dense Vector baseline (**1×**); recall figures are the
+in-memory multi-hop results from §6.
+
+| Technique | Mechanism | Best for | Recall behavior | Cost | Key trade-off |
+|---|---|---|---|---|---|
+| **Vector RAG (dense)** §4 | FAISS top-k over embedded blocks | single-source, FAQ-style lookups | 77.8% @k=2 · 100% @k=3 | **1×**, 1 LLM call | cheapest, but silently drops facts outside top-k |
+| **Hybrid (BM25 + dense)** §6.6 | RRF-fuse lexical + dense | exact names/titles + paraphrase | 93.8% @k=2 (lifts S2, demotes S3) | ~1× (BM25 is lexical) | a *trade* not a free win; helps one query type at another's expense |
+| **Cross-encoder rerank** §6.5 | re-score a wide candidate pool | noisy first-stage ordering | no lift here (order already good) | ~1× (local ONNX) | only pays off when first-stage ranking is *wrong* |
+| **Metadata-filtered** §4.1 | LLM infers kinds → filter dense search | type-specific questions; precision/noise control | sharpens precision; can hurt recall if over-narrow | ~1× + 1 small filter-inference call | an over-tight filter (e.g. excluding `document`) drops the answer chunk |
+| **GraphRAG — local 2-hop** §5 | extract → link → traverse edges | multi-hop relationship questions | **100%** at every k | **~3–4×**, 2–3 LLM calls | robust + auditable, but costly and needs a graph |
+| **GraphRAG — global** §5.2 | community detection → summaries → map-reduce | corpus-wide "sense-making" questions | n/a (synthesis, not entity recall) | highest (∝ #communities), summaries cached | the only option when no single entity anchors the question |
+
+**One-line guidance.** Reach for **Vector/hybrid** when the answer lives in one
+chunk and tokens are tight; **metadata-filtered** when the question is clearly
+about one entity type and you want to cut cross-type noise; **GraphRAG local**
+when the answer spans relationships or must be auditable; **GraphRAG global**
+when the question is about the corpus as a whole. The dashboard runs them
+side-by-side so the scoreboard arbitrates instead of a guess.
+
+### 12.2 Ingestion, evaluation & infrastructure techniques
+
+The cross-cutting techniques underneath the pipelines.
+
+| Technique | What it does | Trade-off |
+|---|---|---|
+| **Curated graph** §3.2 | hand-authored `RELATIONSHIPS` (75 edges) | precise ground truth, but unrealistic — you don't get it free in production |
+| **Dynamic LLM ingestion** §5.1 | extracts typed edges from raw briefs | realistic; ~125 edges but only 16% *exact* overlap with curation — needs entity-resolution + human review before it replaces curation |
+| **LLM-as-judge** §6.1 | Qwen3-32B scores faithfulness/relevance | independent model family (no self-grading bias); still a small, single-judge eval |
+| **Adversarial drift eval** §6.8 | false-premise / under-specified stress tests | proves robustness (100% drift resistance), but 3 hand-built cases, not statistical |
+| **Deterministic refusal** §7.1 | empty graph match → refuse with no LLM call | eliminates hallucination on OOB queries; relies on the linker correctly finding zero seeds |
+| **LangSmith tracing** §6.9 | traces every judge call for prompt tuning | observability that drove real judge fixes; optional, off unless `LANGCHAIN_TRACING_V2=true` |
+| **LangGraph orchestration** §5 | explicit 3-node state machine | inspectable, resumable steps; more ceremony than a plain function |
+| **On-disk caching** §8 | FAISS / graph / community caches | embed/extract/summarize once, reload instantly; cache must invalidate on data/model change (handled by content-hash keys) |
+| **Local vs hosted split** §2.2 | FastEmbed local, Nebius generation | fast + cheap embeddings, strong generation; two providers to configure |
+
+### 12.3 The honest bottom line
+
+No technique is a universal winner. **GraphRAG (local)** is the most *robust* and
+*explainable* retriever and the only one at 100% recall regardless of tuning —
+but at ~4× tokens and the cost of maintaining a graph. **Vector RAG** is the
+cheapest and is genuinely "good enough" whenever the answer is locally
+retrievable; **hybrid** nudges it up but trades one query type for another, and
+**reranking** earns its keep only on noisier corpora. **Metadata filtering** adds
+cheap precision when the question is type-specific. **Global GraphRAG** answers a
+question class the others structurally cannot. On ingestion, **dynamic extraction**
+is the realistic path but is lossy versus curation today. The product decision
+Synapse encodes: don't pick blind — run the relevant pipelines side-by-side and
+let the independent judge + drift tests decide.
+
+---
+
+## 13. How to Run
 
 **In-memory stack (no external DBs):**
 ```bash
@@ -873,7 +981,8 @@ Needs only `NEBIUS_API_KEY`; embeddings run locally (no key). Set
 DYNAMIC_GRAPH=true   uv run streamlit run ui.py   # traverse the LLM-discovered graph (§5.1)
 ```
 In the UI, pick **Global (community summaries)** under *Query mode* in the
-sidebar to run corpus-wide questions (§5.2). First run of each new feature pays
+sidebar to run corpus-wide questions (§5.2), or enable **Metadata-Filtered
+Search** to add the third pipeline (§4.1). First run of each new feature pays
 the hosted-LLM cost once, then caches to `.graph_cache/` / `.community_cache/`.
 
 **Production stack (Pinecone + Neo4j + Gemini):**
@@ -888,11 +997,12 @@ uv run python app_production.py   # smoke-test both production pipelines
 
 | File | Role |
 |---|---|
-| `app.py` | In-memory engine (FAISS + NetworkX) |
+| `app.py` | In-memory engine (FAISS + NetworkX): Vector, GraphRAG, and metadata-filtered (§4.1) pipelines |
 | `graph_builder.py` | Dynamic ingestion: LLM extracts typed edges from raw briefs (§5.1) |
 | `community.py` | Global GraphRAG: community detection + summaries + map-reduce (§5.2) |
 | `compare.py` | Benchmark + LLM judge + adversarial drift chart |
-| `ui.py` | Streamlit comparison dashboard (Local/Global toggle) |
+| `compare_production.py` | Runs the `compare.py` suite + judge against the live Pinecone/Neo4j pipelines |
+| `ui.py` | Streamlit comparison dashboard (Local/Global toggle + metadata-filtered toggle) |
 | `config.py` | Models + tunable params |
 | `mock_data.py` | Knowledge base + relationships |
 | `db_setup.py` | Provision/seed Pinecone + Neo4j |

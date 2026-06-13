@@ -29,7 +29,9 @@ Two interchangeable stacks:
 **Takeaway:** GraphRAG wins on recall + robustness + explainability at ~4× the
 tokens; Vector RAG (especially **hybrid BM25+dense**, which lifts it to ~93.8%)
 is the cheaper default when answers are locally retrievable. Reranking gave no
-lift here. Full analysis in [DESIGN.md §6.7](DESIGN.md).
+lift here. Full analysis in [DESIGN.md §6.7](DESIGN.md); a comparison of **all**
+techniques (every retrieval pipeline + ingestion/eval/infra, with trade-offs) is
+in [DESIGN.md §12](DESIGN.md).
 
 ## Setup
 
