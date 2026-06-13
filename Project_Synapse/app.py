@@ -16,7 +16,7 @@ from __future__ import annotations
 import difflib
 import hashlib
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 from typing_extensions import TypedDict
 
@@ -298,6 +298,184 @@ def run_vector_rag_baseline(
     return {
         "answer": answer,
         "retrieved_context": [doc.page_content for doc in retrieved_docs],
+    }
+
+
+# ===========================================================================
+# PART 1b -- METADATA-FILTERED SEARCH
+# ===========================================================================
+# Same dense embeddings as the Vector baseline, but each document carries
+# structured metadata (its node "kind", plus facets like department / year /
+# vendor). At query time an LLM infers which entity kinds the question targets
+# and the retriever is constrained to ONLY those kinds -- so similarity search
+# never even considers off-type chunks. This is the production pattern used by
+# Pinecone/Weaviate metadata filters, shown here on the in-memory FAISS store.
+
+# The metadata facets the demo can constrain on (node kinds drive the filter).
+NODE_KINDS = list(PRIMARY_LISTS.keys())
+
+
+def _build_corpus_documents() -> List[Document]:
+    """Like _build_corpus_texts, but returns Documents tagged with metadata
+    (kind + a type-specific facet + source) so retrieval can be filtered."""
+    docs: List[Document] = []
+    for p in CREATIVE_TALENT:
+        docs.append(Document(page_content=_describe_person(p),
+                             metadata={"kind": "person",
+                                       "department": p["department"],
+                                       "source": p["id"]}))
+    for c in CAMPAIGNS:
+        docs.append(Document(page_content=_describe_campaign(c),
+                             metadata={"kind": "campaign", "client": c["client"],
+                                       "year": c["year"], "source": c["id"]}))
+    for s in SKILLS:
+        docs.append(Document(page_content=_describe_skill(s),
+                             metadata={"kind": "skill", "category": s["category"],
+                                       "source": s["id"]}))
+    for t in CREATIVE_TOOLS:
+        docs.append(Document(page_content=_describe_tool(t),
+                             metadata={"kind": "tool", "vendor": t["vendor"],
+                                       "source": t["id"]}))
+    for d in CREATIVE_DECISIONS:
+        docs.append(Document(page_content=_describe_decision(d),
+                             metadata={"kind": "decision", "status": d["status"],
+                                       "source": d["id"]}))
+
+    # Document prose -> chunks; split_documents preserves the metadata.
+    raw = [
+        Document(page_content=doc["content"],
+                 metadata={"kind": "document", "source": doc["id"]})
+        for doc in CREATIVE_DOCUMENTS
+    ]
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
+    )
+    docs.extend(splitter.split_documents(raw))
+    return docs
+
+
+def _docs_fingerprint(docs: List[Document]) -> str:
+    """Stable short hash of the metadata-tagged corpus + embedding model."""
+    h = hashlib.sha256()
+    h.update(b"meta-v1")
+    h.update(MODEL_EMBED.encode())
+    for d in docs:
+        h.update(b"\x00")
+        h.update(d.page_content.encode())
+        h.update(repr(sorted(d.metadata.items())).encode())
+    return h.hexdigest()[:16]
+
+
+_meta_cache: dict = {}
+
+
+def _get_meta_store() -> FAISS:
+    """Build (once, cached on disk) the metadata-aware FAISS store."""
+    if "store" not in _meta_cache:
+        docs = _build_corpus_documents()
+        cache_path = _FAISS_CACHE_DIR / _docs_fingerprint(docs)
+        if cache_path.exists():
+            store = FAISS.load_local(
+                str(cache_path), embeddings,
+                allow_dangerous_deserialization=True,
+            )
+        else:
+            store = FAISS.from_documents(docs, embedding=embeddings)
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            store.save_local(str(cache_path))
+        _meta_cache["store"] = store
+    return _meta_cache["store"]
+
+
+# --- LLM filter extractor: which entity kinds does the question target? -----
+class MetadataFilter(BaseModel):
+    """Structured metadata filter inferred from a question."""
+
+    kinds: List[str] = Field(
+        default_factory=list,
+        description=(
+            "The entity KINDS the question is about, used to restrict retrieval. "
+            "Choose only from: " + ", ".join(NODE_KINDS) + ". Include every kind "
+            "the answer would need (e.g. a 'who approved X' question needs person "
+            "and decision). ALSO include 'document' whenever the question involves "
+            "relationships, approvals, or who-did-what, because those connecting "
+            "facts live in narrative prose. Leave empty only if truly "
+            "unconstrained."
+        ),
+    )
+
+
+_meta_filter_prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system",
+         "You translate a question about a creative-media agency into a metadata "
+         "filter for retrieval. Identify which entity kinds ({kinds}) the answer "
+         "requires so search can be restricted to them."),
+        ("human", "Question: {question}"),
+    ]
+)
+_meta_filter_chain = _meta_filter_prompt | llm.with_structured_output(MetadataFilter)
+
+
+def infer_metadata_kinds(question: str) -> List[str]:
+    """LLM-infer the entity kinds a question targets (deduped, validated)."""
+    try:
+        result: MetadataFilter = _meta_filter_chain.invoke(
+            {"question": question, "kinds": ", ".join(NODE_KINDS)}
+        )
+    except Exception:  # pragma: no cover - inference is best-effort
+        return []
+    seen, out = set(), []
+    for k in result.kinds:
+        kl = k.strip().lower()
+        if kl in NODE_KINDS and kl not in seen:
+            seen.add(kl)
+            out.append(kl)
+    return out
+
+
+_meta_gen_chain = (
+    ChatPromptTemplate.from_messages(
+        [
+            ("system", _VECTOR_SYSTEM_PROMPT),
+            ("human", "Context:\n{context}\n\nQuestion: {question}"),
+        ]
+    )
+    | llm
+    | StrOutputParser()
+)
+
+
+def run_metadata_filtered_search(
+    question: str,
+    *,
+    k: int = RETRIEVER_K,
+    kinds: Optional[List[str]] = None,
+) -> dict:
+    """Dense retrieval constrained to the entity kinds the question targets.
+
+    `kinds=None` -> infer the filter from the question with the LLM; pass an
+    explicit list to force it (e.g. from a UI control). Returns the usual
+    {answer, retrieved_context} plus `applied_filter` for transparency.
+    """
+    store = _get_meta_store()
+    applied = (
+        [k_ for k_ in kinds if k_ in NODE_KINDS]
+        if kinds is not None
+        else infer_metadata_kinds(question)
+    )
+    flt = {"kind": applied} if applied else None
+    # fetch_k spans the whole corpus so the filter can find the top-k in-kind.
+    fetch_k = store.index.ntotal
+    docs = store.similarity_search(question, k=k, filter=flt, fetch_k=fetch_k)
+
+    answer = _meta_gen_chain.invoke(
+        {"context": _format_docs(docs), "question": question}
+    )
+    return {
+        "answer": answer,
+        "retrieved_context": [d.page_content for d in docs],
+        "applied_filter": applied,
     }
 
 

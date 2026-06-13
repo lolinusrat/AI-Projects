@@ -69,7 +69,8 @@ ingestion + global community search. Regenerate the PNG with
  │  • 7 scenarios (3 multi-hop +  │   │  • recall + LLM-judge eval harness      │
  │    1 refusal + 3 adversarial)  │   │  • run_suite(vector_fn, graph_fn)       │
  │  • Local / Global query toggle │   │  • recall / faithfulness / relevance    │
- │  • scoreboard + PyVis graph    │   │  • adversarial drift-resistance chart   │
+ │  • 3rd pipeline: metadata-filt │   │  • adversarial drift-resistance chart   │
+ │  • scoreboard + PyVis graph    │   │                                         │
  └───────────────┬────────────────┘   └───────────────────┬─────────────────────┘
                  │   both call the standard pipeline API   │
                  │   {"answer", "retrieved_context"}       │
@@ -205,6 +206,35 @@ Returns `{"answer", "retrieved_context"}`.
 sits in a chunk that isn't in the top-k (e.g. a tight `RETRIEVER_K`, at scale,
 or behind distractors), the answer degrades — vector RAG has no notion of
 *relationships*. This is exactly what the k=2 results in §6 expose.
+
+### 4.1 Metadata-Filtered Search (third pipeline)
+
+`run_metadata_filtered_search(question, *, k, kinds=None)` in `app.py` is a third
+retrieval strategy, toggled on in the dashboard alongside Vector RAG and
+GraphRAG. It is the production pattern behind Pinecone/Weaviate metadata
+filters, demonstrated on the in-memory FAISS store:
+
+1. **Tagged corpus.** `_build_corpus_documents()` embeds the same blocks as the
+   baseline, but each carries metadata — its node `kind` (person / campaign /
+   skill / tool / decision / document) plus a type-specific facet (department,
+   client, year, vendor, status) and `source`. Cached on disk under a separate
+   fingerprint from the flat baseline store.
+2. **Inferred filter.** An LLM chain (`llm.with_structured_output(MetadataFilter)`)
+   reads the question and returns the entity *kinds* the answer needs. It is
+   prompted to also include `document` for relational / approval / who-did-what
+   questions, since those connecting facts live in narrative prose — without that
+   nudge, kind-filtering silently drops the very chunk that holds the answer.
+3. **Constrained retrieval.** FAISS `similarity_search(..., filter={"kind": [...]},
+   fetch_k=N)` keeps only in-kind candidates (the list value means *any-of*), so
+   off-type chunks are never considered. Generation reuses the baseline grounding
+   prompt.
+
+The result includes `applied_filter` so the UI can show exactly which kinds were
+allowed. The filter can also be **pinned manually** from the sidebar (a kinds
+multiselect) to override the LLM inference. The honest trade-off: filtering
+sharpens precision and can cut tokens when the question is type-specific, but an
+over-narrow filter (e.g. excluding `document`) can hurt recall — which the
+side-by-side scoreboard makes visible.
 
 ---
 
@@ -715,6 +745,10 @@ development).
   detected communities and their LLM summaries, and — after a run — the global
   answer plus a **MAP-step contribution table** (per-community relevance +
   extracted points) so the map-reduce is fully inspectable (see §5.2).
+- **Metadata-Filtered Search toggle (sidebar)** — adds the third pipeline (§4.1)
+  as an extra column in the scoreboard + gold-targets tables and a full-width
+  panel below the split, showing the applied kind filter and the filtered chunks.
+  An optional multiselect pins the kinds manually instead of LLM-inferring them.
 - **Scenario buttons** map to the evaluation suite (now seven, incl. the three
   adversarial cases).
 - **📊 Comparison scoreboard** (above the answers): a side-by-side table of

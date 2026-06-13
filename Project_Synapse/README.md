@@ -58,6 +58,12 @@ locally, no key). The production stack also needs `GEMINI_API_KEY`,
   questions ("what are the major operational bottlenecks across all Q4
   projects?") that no single 2-hop traversal can reach. Toggle **Local vs.
   Global** in the Streamlit sidebar.
+* **Metadata-filtered search** — `run_metadata_filtered_search` (in `app.py`) is
+  a third retrieval pipeline: each chunk is tagged with structured metadata (its
+  node *kind* + facets), an LLM infers which kinds a question targets, and dense
+  search is constrained to only those kinds (Pinecone/Weaviate-style filtering).
+  Toggle **Metadata-Filtered Search** in the Streamlit sidebar to add it as a
+  third side-by-side panel (with an optional manual kind override).
 * **Adversarial evaluation** — `compare.py` includes false-premise,
   false-attribution, and under-specified scenarios and scores **drift
   resistance** (does the system reject the bad premise and surface the truth?),
