@@ -1,0 +1,175 @@
+"""Intelligence layer — zero-LLM deterministic complexity scoring.
+
+`compute_complexity_profile` turns the parsed source files into a small set of
+explainable metrics and a routing decision — with **no model call**:
+
+  * **heavy** — high-risk or non-trivial code -> full adversarial reviewer matrix.
+  * **light** — simple, low-risk code -> a single fast "mini" model call.
+
+Four metric categories drive the score (all language-agnostic):
+  1. total lines of code   (size)
+  2. file count            (breadth)
+  3. external API imports   (network/DB/surface area)
+  4. safety risk keywords   (security-sensitive constructs)
+
+The composite score is a weighted sum of these; any single strong signal (a risk
+keyword, a large/broad/integration-heavy codebase) also trips "heavy" directly,
+so the route is never a pure function of the threshold alone.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Dict, List, Tuple
+
+# ---------------------------------------------------------------------------
+# Signal definitions (language-agnostic)
+# ---------------------------------------------------------------------------
+
+# (4) Safety risk keywords — case-insensitive substrings. Spans Python, JS/TS,
+# shell, Java, etc. A single hit is enough to force "heavy".
+RISK_KEYWORDS: Tuple[str, ...] = (
+    # secrets / credentials
+    "password", "passwd", "secret", "api_key", "apikey", "token",
+    "private_key", "aws_secret", "begin rsa",
+    # dynamic code / command execution
+    "eval(", "exec(", "os.system", "subprocess", "popen(", "system(",
+    "child_process", "runtime.exec", "shell=true", "__import__",
+    # unsafe (de)serialization
+    "pickle", "yaml.load", "marshal.loads",
+    # weak crypto
+    "md5", "sha1(",
+    # injection-prone web sinks
+    "innerhtml", "document.write", "dangerouslysetinnerhtml",
+    # inline SQL (injection risk)
+    "sql", "query(", "select ", "insert into", "delete from",
+    "drop table", "update set",
+)
+
+# (3) External API imports — network / DB / integration surface area, across
+# Python, JS/TS, Go, Java. Each pattern match counts once.
+API_IMPORT_PATTERNS: Tuple[re.Pattern, ...] = (
+    # Python: import/from <lib>
+    re.compile(
+        r"\b(?:import|from)\s+(?:requests|httpx|urllib|aiohttp|boto3|psycopg2?|"
+        r"sqlalchemy|pymysql|sqlite3|socket|openai|anthropic|flask|django|fastapi)\b",
+        re.IGNORECASE,
+    ),
+    # JS/TS: require('lib') / import ... from 'lib'
+    re.compile(
+        r"(?:require\(|from\s+)['\"](?:axios|node-fetch|got|http|https|express|"
+        r"mongoose|sequelize|knex|pg|mysql2?|redis)['\"]",
+        re.IGNORECASE,
+    ),
+    # Language-agnostic network/DB call primitives
+    re.compile(
+        r"\b(?:fetch\(|XMLHttpRequest|urlopen|http\.(?:get|post)|https\.request|"
+        r"net/http|database/sql|java\.sql|javax\.sql|jdbc:)\b",
+        re.IGNORECASE,
+    ),
+)
+
+# ---------------------------------------------------------------------------
+# Scoring weights + thresholds (explicit + tunable)
+# ---------------------------------------------------------------------------
+
+WEIGHT_RISK = 3            # points per safety-risk keyword hit
+WEIGHT_API = 2            # points per external API import
+LOC_PER_POINT = 200       # 1 point per this many lines of code
+FILES_PER_POINT = 5       # 1 point per this many files
+
+# Direct "heavy" triggers (any one trips heavy, independent of the score).
+HEAVY_LOC = 800           # total non-blank lines of code
+HEAVY_FILE_COUNT = 15     # number of files
+HEAVY_API_IMPORTS = 3     # external/network/DB imports
+HEAVY_SCORE = 8           # composite score cutoff
+
+
+# ---------------------------------------------------------------------------
+# Per-metric computations
+# ---------------------------------------------------------------------------
+
+
+def _count_loc(content: str) -> int:
+    """(1) Non-blank lines of code."""
+    return sum(1 for line in content.splitlines() if line.strip())
+
+
+def _count_risk_keywords(lower_content: str) -> Tuple[int, List[str]]:
+    """(4) Total risk-keyword hits and the distinct keywords matched."""
+    hits = 0
+    matched: List[str] = []
+    for kw in RISK_KEYWORDS:
+        n = lower_content.count(kw)
+        if n:
+            hits += n
+            matched.append(kw)
+    return hits, matched
+
+
+def _count_api_imports(content: str) -> int:
+    """(3) External API / network / DB imports and call primitives."""
+    return sum(len(pat.findall(content)) for pat in API_IMPORT_PATTERNS)
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+
+def compute_complexity_profile(source_files: Dict[str, str]) -> Dict[str, Any]:
+    """Compute the deterministic complexity profile + routing decision.
+
+    Returns a dict with the four metrics, a transparent score breakdown, the
+    composite score, the human-readable triggers, and the chosen `route`.
+    """
+    total_loc = 0
+    risk_hits = 0
+    api_imports = 0
+    matched_keywords: set[str] = set()
+
+    for content in source_files.values():
+        total_loc += _count_loc(content)
+        hits, matched = _count_risk_keywords(content.lower())
+        risk_hits += hits
+        matched_keywords.update(matched)
+        api_imports += _count_api_imports(content)
+
+    file_count = len(source_files)
+
+    # (2) breadth is just the file count.
+    # Composite score — a transparent weighted sum of the four categories.
+    breakdown = {
+        "risk": risk_hits * WEIGHT_RISK,
+        "api": api_imports * WEIGHT_API,
+        "loc": total_loc // LOC_PER_POINT,
+        "files": file_count // FILES_PER_POINT,
+    }
+    score = sum(breakdown.values())
+
+    # Direct heavy triggers (explainable).
+    triggers: List[str] = []
+    if risk_hits > 0:
+        triggers.append(f"risk_keywords={risk_hits}")
+    if total_loc > HEAVY_LOC:
+        triggers.append(f"loc={total_loc}>{HEAVY_LOC}")
+    if file_count > HEAVY_FILE_COUNT:
+        triggers.append(f"files={file_count}>{HEAVY_FILE_COUNT}")
+    if api_imports >= HEAVY_API_IMPORTS:
+        triggers.append(f"api_imports={api_imports}>={HEAVY_API_IMPORTS}")
+    if score >= HEAVY_SCORE:
+        triggers.append(f"score={score}>={HEAVY_SCORE}")
+
+    route = "heavy" if triggers else "light"
+
+    return {
+        "total_loc": total_loc,
+        "file_count": file_count,
+        "risk_hits": risk_hits,
+        "api_imports": api_imports,
+        "matched_risk_keywords": sorted(matched_keywords),
+        "score": score,
+        "score_breakdown": breakdown,
+        "triggers": triggers,
+        "route": route,
+    }

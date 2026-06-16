@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.tmp_repos/
+CODE_REVIEW_FINDINGS*.md
+CODE_REVIEW_PATCHES*.diff
+CODE_REVIEW_PATCHED_*/
+# generated analytics / checkpoint databases
+*.db
+*.sqlite
+code_review_history.db
+checkpoints.sqlite

@@ -1,0 +1,314 @@
+# Architecture & Design — Multi-Agent Code Review System
+
+## 1. Overview
+
+A language-agnostic, multi-agent system that reviews a public Git repository (or
+a single subfolder of a monorepo) and produces a severity-ranked Markdown report,
+gated by a human-in-the-loop (HITL) approval step. A zero-LLM **triage** node
+profiles each repo and routes it to either a **heavy adversarial matrix** (an
+accuser/defender debate plus parallel specialists, consolidated by a heavier
+reasoning model) or a **light single-pass** review on a fast mini model. A
+**self-correction loop** then auto-patches critical bugs and validates the result
+syntactically, and a **SQLite analytics logger** records every run for
+cross-run trends. A Streamlit UI drives the stateful LangGraph execution.
+
+## 2. Design Goals
+
+| Goal | How it's met |
+|------|--------------|
+| **Separation of concerns** | Specialist agents (accuser, defender, security, tests) + a consolidating compiler. |
+| **Cost / latency optimization** | Zero-LLM triage routes simple repos to a single mini-model call. |
+| **Adversarial precision** | The accuser over-reports; the defender cross-examines and drops false positives → higher-precision bug findings. |
+| **Self-correction** | An auto-patch + syntax-validated retry loop (max 3) fixes critical bugs automatically. |
+| **Cross-run analytics** | A SQLite logger records repo/language/severity counts per run for historical trends. |
+| **Human oversight** | A static interrupt after logging; the user curates findings *individually* (keep/reject + per-finding notes) and the report is finalized only on confirmation. |
+| **Statefulness** | Config-swappable checkpointer (`MemorySaver` ↔ `SqliteSaver`) + a per-session `thread_id` (UI). |
+| **Provider flexibility** | LangChain `BaseChatModel` clients, tiered (sub / compiler / mini); swapping providers is a one-line change. |
+| **Bounded cost / context** | Repo parsing caps file count, per-file size, and total bytes. |
+
+## 3. Architecture
+
+See **Figure 1** (in `DESIGN_DOCUMENT.docx`) for the visual schematic.
+
+### Graph topology
+
+```
+  START
+    └─> triage_node                 (zero-LLM complexity profile -> heavy | light)
+          │  route_by_complexity
+          │
+          │ heavy: accuser_node ─> defender_node ┐
+          │        security_reviewer_node ───────┼─> compiler_node  (defer=barrier)
+          │        test_reviewer_node ───────────┘          │
+          │ light: quick_review_node ────────────────────────┤
+          │                                                   ▼  route_to_patch
+          │                                  files_to_correct? │
+          │                                     patch ─> auto_patch_node ─> test_runner_node
+          │                                                 ▲ retry (syntax bad, <3) │
+          │                                                 └───────────────────────-┘
+          │                          skip / done ─> db_logger_node ──(INTERRUPT)──┐
+          │                                                                       ▼
+          │                                          route_after_approval(approved_by_user)
+          │                                               approved ─> finalize_node ─> END
+          │                                               rejected ─> END (halt)
+```
+
+- **Triage / complexity router** — `triage_node` computes a cheap deterministic
+  profile (no LLM); `route_by_complexity` routes **heavy** (composite score ≥ 8
+  or a risk keyword) or **light**.
+- **Adversarial debate (heavy)** — `accuser_node` aggressively over-reports raw
+  bug claims; `defender_node` cross-examines them against the source and emits
+  filtered `debated_bug_findings`. Runs alongside `security_reviewer_node` and
+  `test_reviewer_node`.
+- **Barrier fan-in** — `compiler_node` is declared `defer=True` so it waits for
+  the (longer) accuser→defender chain **and** the parallel specialists before
+  consolidating, rather than firing early on the shorter paths.
+- **Light path** — `quick_review_node` makes one fast mini-model call producing
+  the report directly. It stays a single call for clean code, but still enters
+  the self-correction loop if that review surfaces Critical, file-specific bugs.
+- **Self-correction loop** — on **either** path, if the report has Critical
+  findings tied to specific files, `auto_patch_node` rewrites them and
+  `test_runner_node` validates syntax; on failure it increments
+  `correction_attempts` and cycles back (max 3). The patched code is appended to
+  the report so the fix is visible.
+- **Analytics + HITL** — `db_logger_node` writes a row to SQLite, then the graph
+  **interrupts**. On resume, `route_after_approval` → `finalize_node` (approve) or
+  `END` (reject).
+
+### Module layout
+
+```
+app.py                # Streamlit UI: clone -> invoke -> display -> approve/reject
+graph.py              # Nodes, prompts, cycles, StateGraph wiring, MemorySaver
+schema/state.py       # CodeReviewState (TypedDict)
+config/settings.py    # nebius_sub_client, compiler_client, nebius_mini_client
+utils/repo.py         # clone_and_parse_repo + URL parsing + language detection
+utils/complexity.py   # compute_complexity_profile (triage heuristic)
+scripts/              # design-doc + architecture-diagram generators
+tests/                # pytest suite (52 tests)
+```
+
+### Compute configuration (model tiers)
+
+| Client | Model | Used by |
+|--------|-------|---------|
+| `nebius_sub_client` | `meta-llama/Llama-3.3-70B-Instruct` | accuser, security, tests |
+| `compiler_client` | `deepseek-ai/DeepSeek-V3.2` (heavier reasoning tier) | defender, compiler, auto_patch |
+| `nebius_mini_client` | `Qwen/Qwen3-30B-A3B-Instruct-2507` (fast MoE) | quick_review (light path) |
+
+### State schema (`CodeReviewState`)
+
+| Field | Type | Written by |
+|-------|------|-----------|
+| `source_files` | `Dict[str, str]` | caller (UI) |
+| `target_language` | `str` | caller (UI) |
+| `repo_url` | `Optional[str]` | caller (UI) — for analytics |
+| `complexity_profile` | `Optional[Dict]` | `triage_node` |
+| `route` | `Optional[str]` (`heavy`/`light`) | `triage_node` |
+| `raw_bug_claims` | `Optional[str]` | `accuser_node` |
+| `debated_bug_findings` | `Optional[str]` | `defender_node` |
+| `security_findings` | `Optional[str]` | `security_reviewer_node` |
+| `test_coverage_findings` | `Optional[str]` | `test_reviewer_node` |
+| `files_to_correct` | `Dict[str, str]` | `compiler_node` / `quick_review_node` / `auto_patch_node` |
+| `correction_attempts` | `int` | `test_runner_node` |
+| `structured_findings` | `List[StructuredFinding]` | `compiler_node` / `quick_review_node` (parsed); curated by the UI |
+| `final_report` | `Optional[str]` | `compiler_node` / `quick_review_node` / `test_runner_node` / `finalize_node` |
+| `approved_by_user` | `bool` | caller (UI, via `update_state`) |
+
+## 4. Data Flow
+
+1. **Input** — user pastes a repo URL; `clone_and_parse_repo` shallow-clones it
+   (subfolder `/tree/<branch>/<subdir>` URLs supported), skips vendored/build
+   dirs and binaries, and returns `{path: content}` + the dominant
+   `target_language`.
+2. **Invoke** — UI seeds `CodeReviewState` (incl. `repo_url`) and calls
+   `graph.invoke(initial, {"configurable": {"thread_id": <per-session id>}})`.
+3. **Triage** — `triage_node` sets `route`.
+4. **Review** — *heavy:* accuser → defender debate + security/tests, consolidated
+   by `compiler_node`. *light:* one `quick_review_node` call.
+5. **Self-correction** — if files are designated, `auto_patch_node` ↔
+   `test_runner_node` loop until syntax passes or 3 attempts are spent.
+6. **Analytics** — `db_logger_node` appends a row to the SQLite history DB; the
+   graph interrupts.
+7. **HITL** — UI shows a per-finding curation panel (keep/reject + notes);
+   confirm → write curated findings → resume → `finalize_node` re-compiles from
+   accepted findings → export; reject → halt + cleanup.
+
+## 5. Complexity-Based Router (Triage)
+
+`compute_complexity_profile` turns the parsed files into deterministic metrics
+(no LLM). A single risk-keyword hit, or large/import-heavy code, forces heavy.
+
+| Metric | Description |
+|--------|-------------|
+| `total_loc` | Non-blank lines of code across all files. |
+| `risk_hits` | Security keywords (password, eval, exec, subprocess, pickle, inline SQL, …). |
+| `api_imports` | External/network/DB imports (requests, boto3, sqlalchemy, sockets, …). |
+| `file_count` | Number of reviewed files. |
+| `score` | Composite: `risk_hits*3 + api_imports*2 + loc/200 + files/5`. |
+| `route` | heavy if any risk hit OR loc>800 OR files>15 OR api_imports≥3 OR score≥8; else light. |
+
+The profile is fully explainable: it also returns `score_breakdown` (per-category
+points), `triggers` (the human-readable reasons heavy was chosen), and
+`matched_risk_keywords`. API-import and risk-keyword detection are
+**language-agnostic** (Python, JS/TS, Go, Java, shell). The UI surfaces the
+triggers in the route caption.
+
+## 6. Adversarial Debate Cycle (heavy path)
+
+- **`accuser_node`** (`nebius_sub_client`) — a hyper-critical auditor that
+  over-reports every plausible logical error and structural anti-pattern into
+  `raw_bug_claims`. Recall is favored over precision.
+- **`defender_node`** (`compiler_client`) — assumes the role of the original
+  developer, cross-examines each flag against the actual source, dismisses false
+  positives, and sharpens the genuine ones into `debated_bug_findings`.
+
+This recall-then-precision split surfaces more real bugs while filtering noise
+before consolidation.
+
+## 7. Self-Correction Loop
+
+- **`route_to_patch`** — enters the loop only if `compiler_node` designated
+  `files_to_correct` (Critical findings referencing specific files).
+- **`auto_patch_node`** (`compiler_client`) — rewrites each designated file with
+  fixes applied; strips Markdown code fences from the model output.
+- **`test_runner_node`** — validates each patched file: Python via `ast.parse`,
+  other languages via a balanced-delimiter heuristic. On failure it increments
+  `correction_attempts` and `route_after_test` cycles back to `auto_patch_node`;
+  it stops at success or `MAX_CORRECTION_ATTEMPTS = 3`, appending an
+  "Auto-Patch Results" section to the report.
+
+## 8. Historical Analytics DB
+
+`db_logger_node` connects via SQLAlchemy to a local SQLite DB
+(`ANALYTICS_DB_URL`, default `sqlite:///code_review_history.db`) using
+`connect_args={"check_same_thread": False}`, creates the table if absent, and
+inserts one row per run. Writes are best-effort (wrapped in try/except) so
+analytics never break a review.
+
+```
+review_history(id, repo_url, target_language, route, created_at,
+               critical_count, warning_count)
+```
+
+Severity counts are parsed from the final report so the UI can show historical
+trends later.
+
+## 9. Human-in-the-Loop Mechanism
+
+The HITL gate is a **static interrupt** (`interrupt_after=["db_logger_node"]`),
+with **per-finding curation** rather than a single yes/no:
+
+1. `compiler_node` / `quick_review_node` parse the model report into
+   `structured_findings` (a `List[StructuredFinding]`: `id`, `severity`, `title`,
+   `file_path`, `description`, `remediation`, `approved=True`, `approver_note=""`).
+2. `graph.invoke(initial, config)` returns when the interrupt fires; the draft
+   report and the structured findings are on the checkpointed state.
+3. The UI renders a **curation panel**: each finding in a bordered container with
+   a **Keep Finding** checkbox and an **Approver Note** text box.
+4. **Confirm:** the UI writes the curated list back —
+   `update_state({"structured_findings": curated, "approved_by_user": True})` —
+   then `invoke(None, config)` resumes. `finalize_node` drops rejected findings,
+   **re-compiles `final_report` from only the accepted ones**, appends each
+   `approver_note` as a `> 💬 Approver Note` blockquote, and preserves the
+   Self-Correction block. The UI exports the report **and** the patches
+   (`CODE_REVIEW_PATCHED_<id>/` + a `git apply`-able `CODE_REVIEW_PATCHES_<id>.diff`).
+5. **Reject:** the UI resets `session_state` and wipes the cloned repo + patch
+   artifacts.
+
+> `StructuredFinding` and the `new_finding()` factory (which applies the
+> `approved=True` / `approver_note=""` defaults) live in `schema/state.py`. The
+> markdown→findings parser (`_extract_findings`) is heuristic; if nothing parses,
+> `finalize_node` falls back to the prior report.
+
+## 10. Tech Stack
+
+| Layer | Choice |
+|-------|--------|
+| Orchestration | **LangGraph** (`StateGraph`, conditional + cyclic edges, `defer` barrier, `interrupt_after`; `MemorySaver` / `SqliteSaver` via config) |
+| LLM abstraction | **LangChain** (`BaseChatModel`) |
+| Sub-agent model | **Nebius** `meta-llama/Llama-3.3-70B-Instruct` |
+| Reasoning tier (defense/compile/patch) | **Nebius** `deepseek-ai/DeepSeek-V3.2` |
+| Mini model (light path) | **Nebius** `Qwen/Qwen3-30B-A3B-Instruct-2507` |
+| Analytics | **SQLAlchemy** + **SQLite** |
+| UI | **Streamlit** |
+| Repo ingestion | **git** shallow clone + stdlib `os.walk` |
+| Config | **python-dotenv** |
+| Packaging / env | **uv** + `pyproject.toml` |
+| Tests / tooling | **pytest**, **matplotlib** (diagram), **python-docx** (design doc) |
+
+## 11. Performance Characteristics
+
+- **Zero-LLM stages** — `triage_node` and `db_logger_node` make no model calls.
+- **LLM calls per analysis** — *light:* **1** (quick_review) for clean code, plus
+  the self-correction loop only when Critical bugs are found. *heavy:* **5**
+  (accuser + defender + security + tests + compiler). On either path the loop
+  adds up to `3 × (designated files)` patch calls.
+- **Correct fan-in** — `compiler_node`'s `defer=True` barrier prevents premature
+  consolidation when the accuser→defender path is longer than the specialists.
+- **Adversarial trade-off** — the debate adds one call (defender) to raise bug
+  precision; the loop adds calls only when Critical, file-specific bugs exist.
+- **Token + byte bounds** — `utils/repo.py` enforces `MAX_FILES=80`,
+  `MAX_FILE_BYTES=80_000`, `MAX_TOTAL_BYTES=400_000`, and
+  `MAX_TOTAL_TOKENS=120_000` (conservative ~4 chars/token estimate). A file is
+  included only if it fits within **every** remaining budget; overflow skips the
+  file and keeps scanning, so the payload never exceeds any cap.
+- **Checkpointing** — config-swappable via `CHECKPOINTER_BACKEND`: `MemorySaver`
+  (default, in-process RAM; survives Streamlit reruns, not restarts) or
+  `SqliteSaver` (durable, file-local at `CHECKPOINT_DB_PATH`).
+
+## 12. Configuration
+
+Environment (via `.env`, see `.env.example`):
+
+| Variable | Required | Default / Effect |
+|----------|----------|------------------|
+| `NEBIUS_API_KEY` | ✅ | — |
+| `NEBIUS_BASE_URL` | optional | `https://api.studio.nebius.com/v1/` |
+| `NEBIUS_MODEL` | optional | `meta-llama/Llama-3.3-70B-Instruct` (sub-agents) |
+| `COMPILER_MODEL` | optional | `deepseek-ai/DeepSeek-V3.2` (reasoning tier) |
+| `NEBIUS_MINI_MODEL` | optional | `Qwen/Qwen3-30B-A3B-Instruct-2507` (light path) |
+| `ANALYTICS_DB_URL` | optional | `sqlite:///code_review_history.db` |
+| `CHECKPOINTER_BACKEND` | optional | `memory` (default) or `sqlite` |
+| `CHECKPOINT_DB_PATH` | optional | `checkpoints.sqlite` (used when backend is `sqlite`) |
+| `ANTHROPIC_API_KEY` | optional | unset → `claude_client = None` |
+| `CLAUDE_MODEL` | optional | `claude-opus-4-8` |
+
+## 13. Testing
+
+`pytest` suite under `tests/` (52 tests):
+
+- `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
+  with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
+  scoping, error paths).
+- `test_complexity.py` — the triage heuristic (risk keywords, inline SQL, large
+  LOC, many imports, blank-line handling, empty input).
+- `test_graph.py` — helpers (severity counts, file designation, syntax check,
+  code-fence extraction), triage/router, the adversarial debate nodes, the
+  light path, the compiler, the self-correction loop (patch / validate / retry /
+  exhaust), the SQLite logger (writes a row to a temp DB), HITL routing, and full
+  heavy- and light-path integration over a real compiled graph with mocked
+  clients.
+
+Run: `uv run pytest`
+
+## 14. Limitations & Future Work
+
+- **Syntax validation** is precise only for Python (`ast`); other languages use a
+  balanced-delimiter heuristic (no full parse).
+- **Checkpointer durability** — defaults to in-memory (per-process); switch to
+  `SqliteSaver` (`CHECKPOINTER_BACKEND=sqlite`) for file-local durability. Neither
+  is a shared multi-replica backend.
+- **Analytics writes are best-effort** — a DB failure is logged, not raised.
+- **Triage heuristic** is keyword/size-based (`risk_hits*3 + api_imports*2 +
+  loc/200 + files/5`) and may over-route to heavy on false positives (safe but
+  costlier). **Priority 1 future work:** upgrade the zero-LLM keyword/score
+  formula to an ultra-lightweight semantic / embedding classifier to eliminate
+  over-routing expense while keeping triage near-zero-latency and LLM-free in the
+  hot path.
+- **No retrieval (RAG)** — the whole (capped) file set is sent each call.
+- **Findings parser is heuristic** — `_extract_findings` parses the model's
+  markdown into `StructuredFinding` objects, so odd formatting can split
+  title/description/remediation imperfectly. The robust upgrade is to have the
+  compiler emit findings as JSON (structured output) and render from that — no
+  change needed to the curation panel or `finalize_node`.

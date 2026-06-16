@@ -1,0 +1,790 @@
+"""Multi-agent code review graph with advanced agentic cycles (LangGraph).
+
+Pipeline:
+
+  START
+    └─> triage_node  (zero-LLM complexity profile -> heavy | light)
+          │
+   route_by_complexity
+          │ heavy ─> accuser_node ─> defender_node ─┐
+          │          security_reviewer_node ────────┼─> compiler_node ─┐
+          │          test_reviewer_node ────────────┘                  │
+          │ light ─> quick_review_node ──────────────────────────────> (report)
+                                                                        │
+                                                          route_to_patch (files_to_correct?)
+                                                            │ patch ─> auto_patch_node ─> test_runner_node
+                                                            │             ▲                    │
+                                                            │             └── retry (syntax bad, <3) ┘
+                                                            │ skip / done
+                                                            ▼
+                                                       db_logger_node ──(INTERRUPT)──> route_after_approval
+                                                                                          approved ─> finalize_node ─> END
+                                                                                          rejected ─> END (halt)
+
+Three advanced cycles:
+  1. Complexity routing — `triage_node` deterministically routes heavy vs light.
+  2. Adversarial debate — `accuser_node` flags aggressively; `defender_node`
+     cross-examines and filters false positives into `debated_bug_findings`.
+  3. Self-correction loop — `auto_patch_node` patches flagged files; the
+     `test_runner_node` validates syntax and cycles back (max 3) on failure.
+
+Historical analytics are written by `db_logger_node` to a local SQLite DB.
+HITL: the graph interrupts after `db_logger_node`; the caller toggles
+`approved_by_user` and resumes with `invoke(None, config)`.
+"""
+
+from __future__ import annotations
+
+import ast
+import datetime as _dt
+import hashlib
+import os
+import re
+from typing import Dict, List, Union
+
+from langchain_core.messages import HumanMessage, SystemMessage
+from langgraph.checkpoint.memory import MemorySaver
+from langgraph.graph import END, START, StateGraph
+
+from config import settings as cfg
+from config.settings import compiler_client, nebius_mini_client, nebius_sub_client
+from schema.state import CodeReviewState, StructuredFinding, new_finding
+from utils.complexity import compute_complexity_profile
+from utils.patches import build_patch_diff
+
+MAX_CORRECTION_ATTEMPTS = 3
+DEFAULT_ANALYTICS_DB_URL = "sqlite:///code_review_history.db"
+
+
+# ---------------------------------------------------------------------------
+# System prompts
+# ---------------------------------------------------------------------------
+
+_ACCUSER_SYSTEM = """You are a hyper-critical {language} code auditor (the
+ACCUSER). Be aggressive: flag every plausible logical error, structural
+anti-pattern, broken edge case, and risky construct you can find. Over-report
+rather than under-report — a defender will later filter false positives.
+
+For each flag emit a bullet: a bold title, the `file path:line`, and a one-line
+rationale. Output Markdown only."""
+
+_DEFENDER_SYSTEM = """You are the ORIGINAL DEVELOPER of this {language} code (the
+DEFENDER). You are given the auditor's raw flags and the source. Cross-examine
+each flag against the actual code:
+- Dismiss false positives with a brief reason.
+- Keep genuine issues, sharpening their description.
+
+Produce the filtered, defensible findings only, as Markdown bullets — each with a
+bold title, the `file path:line`, the confirmed problem, a fix, and a severity
+tag (**[Critical]**, **[Warning]**, or **[Optimization]**). Drop dismissed
+claims entirely. Output Markdown only, no preamble."""
+
+_SECURITY_SYSTEM = """You are an application security engineer reviewing
+{language} code for SECURITY weaknesses (injection, secrets, unsafe input,
+auth gaps, SSRF, path traversal, weak crypto, risky deps).
+
+For each finding: a bold title, the `file path:line`, the impact, a remediation,
+and a severity tag (**[Critical]**, **[Warning]**, **[Optimization]**). Output
+Markdown only. If you find nothing, say so."""
+
+_TEST_SYSTEM = """You are a test engineer reviewing {language} code for TEST
+COVERAGE and testability gaps (untested paths, hard-to-test code, missing
+assertions).
+
+For each finding: a bold title, the `file path:line`, the gap, a suggested test
+or refactor, and a severity tag (**[Critical]**, **[Warning]**,
+**[Optimization]**). Output Markdown only. If you find nothing, say so."""
+
+_COMPILER_SYSTEM = """You are the lead reviewer COMPILING/CONSOLIDATING a final
+{language} code-review report from the provided specialist findings.
+
+Produce one cohesive Markdown document:
+1. `## Summary` — 2-3 sentences + overall risk read.
+2. `## Severity Overview` — a table of counts per severity.
+3. Findings grouped highest-first: `## 🔴 Critical`, `## 🟡 Warning`,
+   `## 🟢 Optimization`. Keep `file path:line` references intact.
+4. De-duplicate and merge overlapping findings.
+5. `## Recommended Next Steps` — an ordered checklist.
+
+Use ONLY the provided findings — do not invent. Output Markdown only."""
+
+_QUICK_SYSTEM = """You are a fast {language} reviewer doing a LIGHT single pass on
+simple, low-risk code. Cover bugs, security, and tests together — briefly.
+
+Output a compact Markdown report: `## Summary` (1-2 sentences), findings grouped
+under `## 🔴 Critical`, `## 🟡 Warning`, `## 🟢 Optimization` (omit empty
+headings), each with a bold title, `file path:line`, and a one-line fix, then
+`## Recommended Next Steps`. Be concise. Output Markdown only."""
+
+_PATCH_SYSTEM = """You are an automated {language} CODING AGENT performing
+AUTO-PATCHING. You are given one source file and the review findings. Rewrite the
+ENTIRE file with the critical bugs and clear optimizations fixed, preserving all
+unrelated behavior and public interfaces.
+
+Output ONLY the complete corrected file contents. Do not add commentary. You may
+wrap the code in a single fenced code block."""
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+
+def _content(response) -> str:
+    return response.content if isinstance(response.content, str) else str(response.content)
+
+
+def _format_source_files(source_files: Dict[str, str]) -> str:
+    if not source_files:
+        return "_No source files were provided._"
+    return "\n\n".join(
+        f"### File: `{path}`\n```\n{content}\n```"
+        for path, content in source_files.items()
+    )
+
+
+def _run(client, system_prompt: str, human: str) -> str:
+    """Single LLM call returning text (robust to non-string content)."""
+    response = client.invoke(
+        [SystemMessage(content=system_prompt), HumanMessage(content=human)]
+    )
+    return _content(response)
+
+
+def _count_severities(report: str) -> tuple[int, int]:
+    """Count Critical / Warning bullet findings in a compiled report."""
+    report = report or ""
+    section = None
+    crit = warn = 0
+    for line in report.splitlines():
+        stripped = line.strip()
+        low = stripped.lower()
+        if stripped.startswith("#"):
+            if "critical" in low or "🔴" in stripped:
+                section = "crit"
+            elif "warning" in low or "🟡" in stripped:
+                section = "warn"
+            else:
+                section = None
+            continue
+        if stripped.startswith(("- ", "* ", "• ")):
+            if section == "crit":
+                crit += 1
+            elif section == "warn":
+                warn += 1
+    return crit, warn
+
+
+def _designate_files_for_correction(
+    report: str, source_files: Dict[str, str], limit: int = 3
+) -> Dict[str, str]:
+    """Pick files to auto-patch: only when the report has Critical findings, and
+    only files actually referenced in the report (capped)."""
+    crit, _ = _count_severities(report)
+    if crit == 0:
+        return {}
+    designated: Dict[str, str] = {}
+    for path, code in source_files.items():
+        if path in (report or ""):
+            designated[path] = code
+        if len(designated) >= limit:
+            break
+    return designated
+
+
+# ---------------------------------------------------------------------------
+# Structured findings (parse model markdown -> per-finding objects; re-render)
+# ---------------------------------------------------------------------------
+
+SEVERITY_ORDER = ("🔴 Critical", "🟡 Warning", "🟢 Optimization")
+_FIX_RE = re.compile(
+    r"(?i)\b(fix|remediation|suggest(?:ion)?|recommend(?:ation)?)\b\s*[:\-—]\s*(.+)$"
+)
+
+
+def _severity_for_heading(line: str) -> str | None:
+    low = line.lower()
+    if "🔴" in line or "critical" in low:
+        return "🔴 Critical"
+    if "🟡" in line or "warning" in low:
+        return "🟡 Warning"
+    if "🟢" in line or "optimization" in low:
+        return "🟢 Optimization"
+    return None
+
+
+def _finding_id(severity: str, title: str, file_path: str) -> str:
+    digest = hashlib.sha1(f"{severity}|{title}|{file_path}".encode("utf-8")).hexdigest()
+    return f"f_{digest[:10]}"
+
+
+def _parse_bullet(body: str, severity: str) -> StructuredFinding:
+    # Title: first **bold** span if present.
+    title_match = re.search(r"\*\*(.+?)\*\*", body)
+    title = title_match.group(1).strip() if title_match else ""
+
+    # File path: first `code` token that looks like a path / location.
+    file_path = ""
+    for code in re.findall(r"`([^`]+)`", body):
+        if re.search(r"[./]", code) or re.search(r":\d", code):
+            file_path = code.strip()
+            break
+
+    # Strip the title span and the path token to get the prose body.
+    text = re.sub(r"\*\*.+?\*\*", "", body, count=1).strip() if title else body
+    if file_path:
+        text = text.replace(f"`{file_path}`", "").strip()
+    text = text.lstrip("—-:·• ").strip()
+
+    if not title:
+        title = (text.split(".")[0] or body).strip()[:100] or "Finding"
+
+    # Best-effort remediation split on a "fix/remediation/suggest" marker.
+    description, remediation = text, ""
+    fix_match = _FIX_RE.search(text)
+    if fix_match:
+        remediation = fix_match.group(2).strip()
+        description = text[: fix_match.start()].strip(" —-:·")
+
+    return new_finding(
+        id=_finding_id(severity, title, file_path),
+        severity=severity,
+        title=title,
+        file_path=file_path,
+        description=description,
+        remediation=remediation,
+    )
+
+
+def _extract_findings(report: str) -> List[StructuredFinding]:
+    """Parse a compiled markdown report into per-finding objects.
+
+    Heuristic: walk the severity sections (🔴/🟡/🟢) and turn each top-level
+    bullet into a StructuredFinding. Non-finding sections (Summary, Severity
+    Overview, Recommended Next Steps) have no severity marker, so their lines are
+    ignored.
+    """
+    findings: List[StructuredFinding] = []
+    severity: str | None = None
+    seen_ids: set[str] = set()
+    for raw in (report or "").splitlines():
+        line = raw.strip()
+        if line.startswith("#"):
+            severity = _severity_for_heading(line)
+            continue
+        if severity and line.startswith(("- ", "* ", "• ")):
+            body = line[2:].strip()
+            if not body:
+                continue
+            finding = _parse_bullet(body, severity)
+            # De-dup on id; disambiguate genuine collisions.
+            fid = finding["id"]
+            if fid in seen_ids:
+                fid = f"{fid}_{len(findings)}"
+                finding["id"] = fid
+            seen_ids.add(fid)
+            findings.append(finding)
+    return findings
+
+
+def _render_findings_report(findings: List[StructuredFinding]) -> str:
+    """Render a clean severity-ranked markdown report from structured findings,
+    appending an Approver Note blockquote under any finding that has one."""
+    counts = {s: sum(1 for f in findings if f.get("severity") == s) for s in SEVERITY_ORDER}
+
+    lines = ["## Summary"]
+    if findings:
+        lines.append(
+            f"{len(findings)} accepted finding(s): "
+            + ", ".join(f"{counts[s]} {s}" for s in SEVERITY_ORDER)
+            + "."
+        )
+    else:
+        lines.append("No findings were accepted.")
+
+    lines += ["\n## Severity Overview\n", "| Severity | Count |", "|---|---|"]
+    lines += [f"| {s} | {counts[s]} |" for s in SEVERITY_ORDER]
+
+    for severity in SEVERITY_ORDER:
+        group = [f for f in findings if f.get("severity") == severity]
+        if not group:
+            continue
+        lines.append(f"\n## {severity}\n")
+        for f in group:
+            loc = f" — `{f['file_path']}`" if f.get("file_path") else ""
+            lines.append(f"### {f.get('title', 'Finding')}{loc}")
+            if f.get("description"):
+                lines.append(f["description"])
+            if f.get("remediation"):
+                lines.append(f"\n**Remediation:** {f['remediation']}")
+            note = (f.get("approver_note") or "").strip()
+            if note:
+                lines.append(f"\n> 💬 **Approver Note:** *{note}*\n")
+
+    return "\n".join(lines)
+
+
+def _extract_code_block(text: str) -> str:
+    """Strip a single Markdown code fence if the model wrapped its output."""
+    match = re.search(r"```[a-zA-Z0-9_+-]*\n(.*?)```", text, re.DOTALL)
+    return match.group(1) if match else text.strip()
+
+
+def _syntax_ok(code: str, language: str) -> bool:
+    """Best-effort syntax validation.
+
+    Python is checked precisely with the `ast` module; other languages fall back
+    to a balanced-delimiter heuristic (a pragmatic, language-agnostic proxy).
+    """
+    lang = (language or "").lower()
+    if "python" in lang:
+        try:
+            ast.parse(code)
+            return True
+        except SyntaxError:
+            return False
+
+    pairs = {")": "(", "]": "[", "}": "{"}
+    stack: List[str] = []
+    for ch in code:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in ")]}":
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+    return not stack
+
+
+# ---------------------------------------------------------------------------
+# Triage + complexity router
+# ---------------------------------------------------------------------------
+
+
+def triage_node(state: CodeReviewState) -> Dict[str, object]:
+    """Deterministic complexity profile -> heavy/light route (no LLM)."""
+    profile = compute_complexity_profile(state.get("source_files", {}))
+    return {"complexity_profile": profile, "route": profile["route"]}
+
+
+def route_by_complexity(state: CodeReviewState) -> Union[str, List[str]]:
+    if state.get("route") == "light":
+        return "quick_review_node"
+    return ["accuser_node", "security_reviewer_node", "test_reviewer_node"]
+
+
+# ---------------------------------------------------------------------------
+# Adversarial debate (heavy path)
+# ---------------------------------------------------------------------------
+
+
+def accuser_node(state: CodeReviewState) -> Dict[str, str]:
+    """Hyper-critical auditor — over-reports raw bug claims (nebius_sub_client)."""
+    language = state.get("target_language") or "the target language"
+    human = (
+        f"Audit the following {language} source files and flag every plausible "
+        f"issue.\n\n{_format_source_files(state.get('source_files', {}))}"
+    )
+    return {"raw_bug_claims": _run(nebius_sub_client, _ACCUSER_SYSTEM.format(language=language), human)}
+
+
+def defender_node(state: CodeReviewState) -> Dict[str, str]:
+    """Defends the code, filters false positives (compiler_client)."""
+    language = state.get("target_language") or "the target language"
+    human = (
+        "AUDITOR'S RAW FLAGS:\n"
+        f"{state.get('raw_bug_claims') or '_No flags raised._'}\n\n"
+        "SOURCE FILES:\n"
+        f"{_format_source_files(state.get('source_files', {}))}\n\n"
+        "Cross-examine each flag and return only the defensible findings."
+    )
+    return {"debated_bug_findings": _run(compiler_client, _DEFENDER_SYSTEM.format(language=language), human)}
+
+
+def security_reviewer_node(state: CodeReviewState) -> Dict[str, str]:
+    language = state.get("target_language") or "the target language"
+    human = (
+        f"Review the following {language} source files for security weaknesses.\n\n"
+        f"{_format_source_files(state.get('source_files', {}))}"
+    )
+    return {"security_findings": _run(nebius_sub_client, _SECURITY_SYSTEM.format(language=language), human)}
+
+
+def test_reviewer_node(state: CodeReviewState) -> Dict[str, str]:
+    language = state.get("target_language") or "the target language"
+    human = (
+        f"Review the following {language} source files for test coverage gaps.\n\n"
+        f"{_format_source_files(state.get('source_files', {}))}"
+    )
+    return {"test_coverage_findings": _run(nebius_sub_client, _TEST_SYSTEM.format(language=language), human)}
+
+
+# ---------------------------------------------------------------------------
+# Light path
+# ---------------------------------------------------------------------------
+
+
+def quick_review_node(state: CodeReviewState) -> Dict[str, object]:
+    """One fast mini-model pass producing the report directly.
+
+    Stays a single call for clean code, but still enters the self-correction
+    loop if the review surfaces Critical, file-specific bugs (so low-risk code
+    with a real bug still gets auto-patched).
+    """
+    language = state.get("target_language") or "the target language"
+    human = (
+        f"Do a quick review of the following {language} source files.\n\n"
+        f"{_format_source_files(state.get('source_files', {}))}"
+    )
+    report = _run(nebius_mini_client, _QUICK_SYSTEM.format(language=language), human)
+    files_to_correct = _designate_files_for_correction(report, state.get("source_files", {}))
+    return {
+        "final_report": report,
+        "files_to_correct": files_to_correct,
+        "structured_findings": _extract_findings(report),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Compiler / orchestrator (heavy path) — uses compiler_client
+# ---------------------------------------------------------------------------
+
+
+def compiler_node(state: CodeReviewState) -> Dict[str, object]:
+    language = state.get("target_language") or "the target language"
+    human = (
+        "Consolidate these specialist findings into the final report.\n\n"
+        "## Bug Findings (post adversarial debate)\n"
+        f"{state.get('debated_bug_findings') or '_No bug findings._'}\n\n"
+        "## Security Findings\n"
+        f"{state.get('security_findings') or '_No security findings._'}\n\n"
+        "## Test Coverage Findings\n"
+        f"{state.get('test_coverage_findings') or '_No test findings._'}"
+    )
+    report = _run(compiler_client, _COMPILER_SYSTEM.format(language=language), human)
+    files_to_correct = _designate_files_for_correction(report, state.get("source_files", {}))
+    return {
+        "final_report": report,
+        "files_to_correct": files_to_correct,
+        "structured_findings": _extract_findings(report),
+    }
+
+
+def route_to_patch(state: CodeReviewState) -> str:
+    """Enter the self-correction loop only if files were designated."""
+    return "patch" if state.get("files_to_correct") else "skip"
+
+
+# ---------------------------------------------------------------------------
+# Self-correction loop — auto_patch + test_runner (uses compiler_client)
+# ---------------------------------------------------------------------------
+
+
+def auto_patch_node(state: CodeReviewState) -> Dict[str, object]:
+    """Rewrite each designated file with fixes applied."""
+    language = state.get("target_language") or "the target language"
+    report = state.get("final_report") or ""
+    patched: Dict[str, str] = {}
+    for path, code in (state.get("files_to_correct") or {}).items():
+        human = (
+            f"FILE: {path}\n\nFINDINGS:\n{report}\n\n"
+            f"CURRENT CONTENTS:\n```\n{code}\n```\n\n"
+            "Return the complete corrected file."
+        )
+        raw = _run(compiler_client, _PATCH_SYSTEM.format(language=language), human)
+        patched[path] = _extract_code_block(raw)
+    return {"files_to_correct": patched}
+
+
+def test_runner_node(state: CodeReviewState) -> Dict[str, object]:
+    """Validate patched files; on syntax failure bump the loop counter.
+
+    Report assembly is centralized in `_self_correction_block` (emitted by
+    `db_logger_node`), so this node only manages the retry counter.
+    """
+    language = state.get("target_language") or ""
+    patched = state.get("files_to_correct") or {}
+    all_ok = all(_syntax_ok(code, language) for code in patched.values()) if patched else True
+    if all_ok:
+        return {}
+    return {"correction_attempts": state.get("correction_attempts", 0) + 1}
+
+
+def _self_correction_block(state: CodeReviewState) -> str:
+    """Build the explicit, always-present Self-Correction section of the report.
+
+    Reads `files_to_correct` + `correction_attempts` from state and reports what
+    the loop did: files modified, per-file syntax-validation status, attempts
+    used, and a unified diff of the changes. Covers the no-patch case too.
+    """
+    patched = state.get("files_to_correct") or {}
+    attempts = state.get("correction_attempts", 0)
+    originals = state.get("source_files") or {}
+    language = state.get("target_language") or ""
+    route = state.get("route") or "unknown"
+
+    lines = ["\n\n---\n\n## 🔧 Self-Correction"]
+
+    if not patched:
+        lines.append(
+            f"_Route: **{route}**._ No files required auto-patching — the review "
+            "surfaced no Critical, file-specific bugs to fix automatically."
+        )
+        return "\n".join(lines)
+
+    statuses = {path: _syntax_ok(code, language) for path, code in patched.items()}
+    any_invalid = not all(statuses.values())
+    lines.append(
+        f"_Route: **{route}** · Files patched: **{len(patched)}** · "
+        f"Correction attempts: **{attempts} / {MAX_CORRECTION_ATTEMPTS}**._"
+    )
+    for path, ok in statuses.items():
+        lines.append(f"- `{path}` — {'✅ syntax valid' if ok else '❌ syntax errors remain'}")
+
+    if any_invalid and attempts >= MAX_CORRECTION_ATTEMPTS:
+        lines.append(f"\n_Max correction attempts ({MAX_CORRECTION_ATTEMPTS}) reached — patch left as-is._")
+
+    diff = build_patch_diff(originals, patched)
+    if diff:
+        lines.append("\n**Unified diff of changes:**\n\n```diff\n" + diff + "```")
+
+    return "\n".join(lines)
+
+
+def route_after_test(state: CodeReviewState) -> str:
+    """Retry the patch loop while syntax is bad and attempts remain."""
+    patched = state.get("files_to_correct") or {}
+    language = state.get("target_language") or ""
+    all_ok = all(_syntax_ok(code, language) for code in patched.values()) if patched else True
+    if all_ok:
+        return "done"
+    if state.get("correction_attempts", 0) >= MAX_CORRECTION_ATTEMPTS:
+        return "done"
+    return "retry"
+
+
+# ---------------------------------------------------------------------------
+# Analytics logger (SQLite via SQLAlchemy)
+# ---------------------------------------------------------------------------
+
+
+def db_logger_node(state: CodeReviewState) -> Dict[str, object]:
+    """Log analytics AND assemble the final self-correction block.
+
+    This is the single point both review paths pass through right before the
+    HITL interrupt, so injecting the Self-Correction section here guarantees it
+    appears in every report (heavy or light, patched or not) — in both the
+    Streamlit draft and the exported file. Severity counts are taken from the
+    pre-block report so the diff/status lines never skew analytics.
+    """
+    from sqlalchemy import create_engine, text
+
+    db_url = os.getenv("ANALYTICS_DB_URL", DEFAULT_ANALYTICS_DB_URL)
+    report = state.get("final_report") or ""
+    crit, warn = _count_severities(report)
+    row = {
+        "repo_url": state.get("repo_url") or "unknown",
+        "target_language": state.get("target_language") or "unknown",
+        "route": state.get("route") or "unknown",
+        "created_at": _dt.datetime.now(_dt.timezone.utc).isoformat(),
+        "critical_count": crit,
+        "warning_count": warn,
+    }
+    try:
+        engine = create_engine(db_url, connect_args={"check_same_thread": False})
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "CREATE TABLE IF NOT EXISTS review_history ("
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    "repo_url TEXT, target_language TEXT, route TEXT, "
+                    "created_at TEXT, critical_count INTEGER, warning_count INTEGER)"
+                )
+            )
+            conn.execute(
+                text(
+                    "INSERT INTO review_history "
+                    "(repo_url, target_language, route, created_at, critical_count, warning_count) "
+                    "VALUES (:repo_url, :target_language, :route, :created_at, "
+                    ":critical_count, :warning_count)"
+                ),
+                row,
+            )
+    except Exception as exc:  # analytics must never break the review
+        print(f"[db_logger] analytics write failed: {exc}")
+
+    # Inject the explicit Self-Correction block into the report (always present).
+    return {"final_report": report + _self_correction_block(state)}
+
+
+# ---------------------------------------------------------------------------
+# HITL routing + finalize
+# ---------------------------------------------------------------------------
+
+
+def route_after_approval(state: CodeReviewState) -> str:
+    return "finalize" if state.get("approved_by_user") else "halt"
+
+
+_SELF_CORRECTION_MARKER = "\n\n---\n\n## 🔧 Self-Correction"
+
+
+def finalize_node(state: CodeReviewState) -> Dict[str, str]:
+    """Re-compile the report from the human-curated findings, then stamp approval.
+
+    Runs right after the approval interrupt resumes. Filters out findings the user
+    rejected (`approved == False`), re-renders the findings document from only the
+    accepted ones (appending any approver notes), and preserves the orthogonal
+    Self-Correction block. Falls back to the prior report if no structured
+    findings were parsed.
+    """
+    prior = state.get("final_report") or ""
+
+    # The Self-Correction block (auto-patch results) is independent of finding
+    # approval — keep it verbatim.
+    self_correction = ""
+    if _SELF_CORRECTION_MARKER in prior:
+        idx = prior.index(_SELF_CORRECTION_MARKER)
+        self_correction = prior[idx:]
+        prior_findings_doc = prior[:idx]
+    else:
+        prior_findings_doc = prior
+
+    findings = state.get("structured_findings") or []
+    if findings:
+        accepted = [f for f in findings if f.get("approved", True)]
+        body = _render_findings_report(accepted)
+    else:
+        # No structured findings to filter — keep the original findings document.
+        body = prior_findings_doc
+
+    return {"final_report": f"> ✅ Approved by user.\n\n{body}{self_correction}"}
+
+
+# ---------------------------------------------------------------------------
+# Checkpointer
+# ---------------------------------------------------------------------------
+
+
+def _make_checkpointer():
+    """Build the checkpointer chosen in config (read at call time so it's easy
+    to swap via env / monkeypatch without re-importing the graph).
+
+    `memory` -> MemorySaver (default). `sqlite` -> SqliteSaver (durable,
+    file-local); its driver is imported lazily so the memory path needs no
+    extra dependency.
+    """
+    if cfg.CHECKPOINTER_BACKEND == "sqlite":
+        import sqlite3
+
+        from langgraph.checkpoint.sqlite import SqliteSaver
+
+        # check_same_thread=False: LangGraph runs nodes on a thread pool.
+        conn = sqlite3.connect(cfg.CHECKPOINT_DB_PATH, check_same_thread=False)
+        saver = SqliteSaver(conn)
+        saver.setup()  # idempotent: creates checkpoint tables if absent
+        return saver
+
+    return MemorySaver()
+
+
+# ---------------------------------------------------------------------------
+# Graph assembly
+# ---------------------------------------------------------------------------
+
+
+def build_graph(checkpointer=None):
+    builder = StateGraph(CodeReviewState)
+
+    builder.add_node("triage_node", triage_node)
+    builder.add_node("accuser_node", accuser_node)
+    builder.add_node("defender_node", defender_node)
+    builder.add_node("security_reviewer_node", security_reviewer_node)
+    builder.add_node("test_reviewer_node", test_reviewer_node)
+    builder.add_node("quick_review_node", quick_review_node)
+    # defer=True makes the compiler a barrier: it waits until the adversarial
+    # debate chain (accuser -> defender) AND the parallel specialists (security,
+    # test) have all settled, rather than firing early on the shorter paths.
+    builder.add_node("compiler_node", compiler_node, defer=True)
+    builder.add_node("auto_patch_node", auto_patch_node)
+    builder.add_node("test_runner_node", test_runner_node)
+    builder.add_node("db_logger_node", db_logger_node)
+    builder.add_node("finalize_node", finalize_node)
+
+    # Entry -> triage -> complexity routing.
+    builder.add_edge(START, "triage_node")
+    builder.add_conditional_edges(
+        "triage_node",
+        route_by_complexity,
+        ["accuser_node", "security_reviewer_node", "test_reviewer_node", "quick_review_node"],
+    )
+
+    # Heavy path: adversarial debate + parallel specialists -> compiler.
+    builder.add_edge("accuser_node", "defender_node")
+    builder.add_edge("defender_node", "compiler_node")
+    builder.add_edge("security_reviewer_node", "compiler_node")
+    builder.add_edge("test_reviewer_node", "compiler_node")
+
+    # Both report producers feed the self-correction gate.
+    for producer in ("compiler_node", "quick_review_node"):
+        builder.add_conditional_edges(
+            producer,
+            route_to_patch,
+            {"patch": "auto_patch_node", "skip": "db_logger_node"},
+        )
+
+    # Self-correction loop.
+    builder.add_edge("auto_patch_node", "test_runner_node")
+    builder.add_conditional_edges(
+        "test_runner_node",
+        route_after_test,
+        {"retry": "auto_patch_node", "done": "db_logger_node"},
+    )
+
+    # Analytics -> HITL gate -> finalize.
+    builder.add_conditional_edges(
+        "db_logger_node",
+        route_after_approval,
+        {"finalize": "finalize_node", "halt": END},
+    )
+    builder.add_edge("finalize_node", END)
+
+    # Interrupt AFTER analytics logging — pause for human approval.
+    return builder.compile(
+        checkpointer=checkpointer or _make_checkpointer(),
+        interrupt_after=["db_logger_node"],
+    )
+
+
+graph = build_graph()
+
+
+# ---------------------------------------------------------------------------
+# Demo (requires live keys; makes billed calls).
+# ---------------------------------------------------------------------------
+
+if __name__ == "__main__":
+    config = {"configurable": {"thread_id": "demo-1"}}
+    initial: CodeReviewState = {
+        "source_files": {
+            "app.py": (
+                "def get_user(db, user_id):\n"
+                "    q = \"SELECT * FROM users WHERE id = '\" + user_id + \"'\"\n"
+                "    return db.execute(q)\n"
+            ),
+        },
+        "target_language": "Python",
+        "repo_url": "https://github.com/example/demo",
+        "correction_attempts": 0,
+        "files_to_correct": {},
+        "approved_by_user": False,
+    }
+
+    graph.invoke(initial, config)
+    paused = graph.get_state(config)
+    print(f"=== Route: {paused.values.get('route')} (paused before {paused.next}) ===\n")
+    print(paused.values.get("final_report"))
+
+    graph.update_state(config, {"approved_by_user": True})
+    final = graph.invoke(None, config)
+    print("\n=== Final ===\n")
+    print(final["final_report"])

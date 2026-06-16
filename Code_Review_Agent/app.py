@@ -1,0 +1,349 @@
+"""Streamlit front-end for the multi-agent code review graph.
+
+Drives the LangGraph human-in-the-loop flow:
+
+  1. Clone + parse a public repo -> {source_files, target_language}.
+  2. Invoke the graph; it interrupts *after* the compiler node (per
+     `interrupt_after=["compiler_node"]` in graph.py), leaving a draft
+     `final_report` on the checkpointed state.
+  3. Show the draft and a Human-in-the-Loop approval panel.
+       - Approve & Export -> set approved_by_user=True, resume to END, write
+         CODE_REVIEW_FINDINGS.md.
+       - Reject & Clear   -> reset session state and wipe the cloned repo.
+
+The compiled `graph` is a module-level singleton with an in-memory MemorySaver;
+Streamlit reruns re-import the cached module, so the checkpoint for our
+thread_id persists across button clicks within the running server process.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import uuid
+
+import streamlit as st
+
+from graph import graph
+
+from utils.patches import build_patch_diff
+from utils.repo import clone_and_parse_repo
+
+# --- Constants --------------------------------------------------------------
+CLONE_ROOT = ".tmp_repos"
+
+_DEFAULTS = {
+    "phase": "idle",          # idle | awaiting_approval | done
+    "session_id": None,       # unique per browser session -> graph thread_id
+    "final_report": None,
+    "complexity_profile": None,
+    "route": None,
+    "repo_path": None,
+    "source_files": None,
+    "target_language": None,
+    "patch_diff": None,       # unified diff of auto-patched files (export)
+    "patched_dir": None,      # folder where patched files were written
+    "structured_findings": None,  # per-finding objects for the curation panel
+}
+
+
+# --- Per-session helpers ----------------------------------------------------
+def _new_session_id() -> str:
+    return f"review-{uuid.uuid4().hex[:12]}"
+
+
+def _config() -> dict:
+    """LangGraph config scoped to this browser session's thread."""
+    return {"configurable": {"thread_id": st.session_state.session_id}}
+
+
+def _clone_dir() -> str:
+    """Temp clone directory unique to this session (no cross-user collisions)."""
+    return os.path.join(CLONE_ROOT, st.session_state.session_id)
+
+
+def _report_path() -> str:
+    """Per-session export path so concurrent exports don't overwrite each other."""
+    return f"CODE_REVIEW_FINDINGS_{st.session_state.session_id}.md"
+
+
+def _patches_diff_path() -> str:
+    return f"CODE_REVIEW_PATCHES_{st.session_state.session_id}.diff"
+
+
+def _patched_dir() -> str:
+    return f"CODE_REVIEW_PATCHED_{st.session_state.session_id}"
+
+
+# --- Session bootstrap ------------------------------------------------------
+def _init_session() -> None:
+    for key, value in _DEFAULTS.items():
+        st.session_state.setdefault(key, value)
+    if not st.session_state.session_id:
+        st.session_state.session_id = _new_session_id()
+
+
+def _reset_session() -> None:
+    for key, value in _DEFAULTS.items():
+        st.session_state[key] = value
+    # Rotate to a fresh thread id so the next review starts from a clean
+    # checkpoint instead of resuming this session's (possibly stale) state.
+    st.session_state.session_id = _new_session_id()
+
+
+# --- Actions ----------------------------------------------------------------
+def run_analysis(repo_url: str) -> None:
+    """Clone, parse, and run the graph up to the post-compiler interrupt."""
+    clone_dir = _clone_dir()
+    with st.spinner("Cloning & parsing repository…"):
+        source_files, target_language = clone_and_parse_repo(repo_url, clone_dir)
+
+    if not source_files:
+        st.error("No reviewable source files were found in that repository.")
+        # Nothing to review — clean up the clone we just made.
+        shutil.rmtree(clone_dir, ignore_errors=True)
+        return
+
+    initial_state = {
+        "source_files": source_files,
+        "target_language": target_language,
+        "repo_url": repo_url,
+        "complexity_profile": None,
+        "route": None,
+        "raw_bug_claims": None,
+        "debated_bug_findings": None,
+        "security_findings": None,
+        "test_coverage_findings": None,
+        "files_to_correct": {},
+        "correction_attempts": 0,
+        "final_report": None,
+        "approved_by_user": False,
+    }
+
+    with st.spinner(
+        f"Triaging & reviewing {len(source_files)} {target_language} file(s)…"
+    ):
+        # Returns when the graph interrupts after the chosen review path.
+        graph.invoke(initial_state, _config())
+
+    snapshot = graph.get_state(_config())
+    st.session_state.final_report = snapshot.values.get("final_report")
+    st.session_state.complexity_profile = snapshot.values.get("complexity_profile")
+    st.session_state.route = snapshot.values.get("route")
+    st.session_state.structured_findings = snapshot.values.get("structured_findings") or []
+    st.session_state.source_files = source_files
+    st.session_state.target_language = target_language
+    st.session_state.repo_path = clone_dir
+    st.session_state.phase = "awaiting_approval"
+
+
+def _curated_findings() -> list[dict]:
+    """Read the per-finding checkbox/note widgets back into finding objects."""
+    updated = []
+    for f in st.session_state.get("structured_findings") or []:
+        nf = dict(f)
+        nf["approved"] = bool(st.session_state.get(f"keep_{f['id']}", True))
+        nf["approver_note"] = (st.session_state.get(f"note_{f['id']}", "") or "").strip()
+        updated.append(nf)
+    return updated
+
+
+def approve_and_export() -> None:
+    """Apply the human curation, resume the graph, persist report + patches."""
+    config = _config()
+    # Push the user's per-finding keep/reject toggles and notes into the
+    # checkpointed state so finalize_node re-compiles from only accepted findings.
+    graph.update_state(
+        config,
+        {"structured_findings": _curated_findings(), "approved_by_user": True},
+    )
+    with st.spinner("Finalizing approved report…"):
+        final_state = graph.invoke(None, config)  # resume from the interrupt
+
+    report = final_state.get("final_report") or st.session_state.final_report or ""
+    with open(_report_path(), "w", encoding="utf-8") as fh:
+        fh.write(report)
+
+    # Export the self-correction loop's patches as applyable artifacts:
+    #   1) the patched file contents, written under CODE_REVIEW_PATCHED_<id>/
+    #   2) a unified diff (CODE_REVIEW_PATCHES_<id>.diff), appliable via git apply
+    patched = final_state.get("files_to_correct") or {}
+    originals = final_state.get("source_files") or {}
+    diff = build_patch_diff(originals, patched)
+    if diff:
+        for path, code in patched.items():
+            dest = os.path.join(_patched_dir(), path)
+            os.makedirs(os.path.dirname(dest) or _patched_dir(), exist_ok=True)
+            with open(dest, "w", encoding="utf-8") as fh:
+                fh.write(code)
+        with open(_patches_diff_path(), "w", encoding="utf-8") as fh:
+            fh.write(diff)
+        st.session_state.patch_diff = diff
+        st.session_state.patched_dir = _patched_dir()
+
+    st.session_state.final_report = report
+    st.session_state.phase = "done"
+
+
+def reject_and_clear() -> None:
+    """Wipe the cloned repo + any exported patch artifacts and reset the UI."""
+    repo_path = st.session_state.get("repo_path")
+    if repo_path and os.path.isdir(repo_path):
+        shutil.rmtree(repo_path, ignore_errors=True)
+    patched_dir = st.session_state.get("patched_dir")
+    if patched_dir and os.path.isdir(patched_dir):
+        shutil.rmtree(patched_dir, ignore_errors=True)
+    _reset_session()
+
+
+# --- UI ---------------------------------------------------------------------
+st.set_page_config(page_title="Multi-Agent Code Review", page_icon="🧑‍⚖️", layout="wide")
+_init_session()
+
+st.title("🤖 Multi-Agent Code Review")
+st.caption(
+    "Bug, security, and test reviewers run in parallel; a compiler node "
+    "synthesizes a severity-ranked report — with a human-in-the-loop gate."
+)
+
+# 1) Input + run
+with st.container(border=True):
+    repo_url = st.text_input(
+        "Public Git repository URL",
+        placeholder="https://github.com/owner/repo",
+        disabled=st.session_state.phase == "awaiting_approval",
+    )
+    if st.button(
+        "🚀 Run Multi-Agent Analysis",
+        type="primary",
+        disabled=st.session_state.phase == "awaiting_approval",
+    ):
+        if not repo_url.strip():
+            st.error("Please enter a repository URL.")
+        else:
+            try:
+                run_analysis(repo_url.strip())
+                st.rerun()
+            except RuntimeError as exc:
+                st.error(str(exc))
+
+# 2) Draft / final report
+if st.session_state.final_report and st.session_state.phase in ("awaiting_approval", "done"):
+    heading = "📋 Draft Report" if st.session_state.phase == "awaiting_approval" else "📋 Final Report"
+    st.markdown(f"## {heading}")
+    if st.session_state.target_language:
+        st.caption(f"Target language: **{st.session_state.target_language}**")
+
+    # Show the complexity-router decision.
+    profile = st.session_state.complexity_profile
+    route = st.session_state.route
+    if route:
+        if route == "heavy":
+            label = "🔴 Heavy path — adversarial matrix (accuser/defender + specialists)"
+        else:
+            label = "🟢 Light path — single fast mini-model call"
+        detail = ""
+        if profile:
+            detail = (
+                f" · LOC {profile.get('total_loc')} · risk hits "
+                f"{profile.get('risk_hits')} · API imports "
+                f"{profile.get('api_imports')} · score {profile.get('score')}"
+            )
+        st.caption(f"Triage route: **{label}**{detail}")
+
+        # Explain *why* this route was chosen.
+        if profile:
+            triggers = profile.get("triggers") or []
+            if triggers:
+                st.caption("↳ Triggered by: " + " · ".join(f"`{t}`" for t in triggers))
+            keywords = profile.get("matched_risk_keywords") or []
+            if keywords:
+                shown = ", ".join(keywords[:8]) + ("…" if len(keywords) > 8 else "")
+                st.caption(f"↳ Risk keywords: {shown}")
+
+    st.markdown(st.session_state.final_report)
+
+# 3) Human-in-the-loop curation panel (active during the post-logging interrupt)
+if st.session_state.phase == "awaiting_approval":
+    st.divider()
+    findings = st.session_state.get("structured_findings") or []
+    with st.container(border=True):
+        st.subheader("🧑‍⚖️ Curate Findings")
+        if findings:
+            st.write(
+                f"**{len(findings)} finding(s)** parsed. Keep or reject each claim and "
+                "add optional notes — only kept findings go into the final report."
+            )
+            for f in findings:
+                with st.container(border=True):
+                    loc = f" · `{f['file_path']}`" if f.get("file_path") else ""
+                    st.markdown(f"**{f.get('severity', '')} — {f.get('title', 'Finding')}**{loc}")
+                    if f.get("description"):
+                        st.write(f["description"])
+                    if f.get("remediation"):
+                        st.caption(f"🔧 Remediation: {f['remediation']}")
+
+                    keep_col, note_col = st.columns([1, 2])
+                    with keep_col:
+                        st.checkbox(
+                            "Keep Finding",
+                            value=bool(f.get("approved", True)),
+                            key=f"keep_{f['id']}",
+                        )
+                    with note_col:
+                        st.text_area(
+                            "Approver Note",
+                            value=f.get("approver_note", ""),
+                            key=f"note_{f['id']}",
+                            height=68,
+                            placeholder="Optional context, override, or rationale…",
+                        )
+        else:
+            st.info(
+                "No structured findings were parsed from the report — approving will "
+                "finalize it as-is."
+            )
+
+        confirm_col, reject_col = st.columns(2)
+        with confirm_col:
+            if st.button(
+                "✅ Confirm, Append Notes & Finalize",
+                type="primary",
+                use_container_width=True,
+            ):
+                approve_and_export()  # collects toggles/notes -> update_state -> resume
+                st.rerun()
+        with reject_col:
+            if st.button("❌ Reject Entire Run", use_container_width=True):
+                reject_and_clear()  # clears session + destroys temp folders
+                st.rerun()
+
+# 4) Done state
+if st.session_state.phase == "done":
+    st.success(f"Report approved and saved to `{_report_path()}`.")
+    st.download_button(
+        "⬇️ Download CODE_REVIEW_FINDINGS.md",
+        data=st.session_state.final_report or "",
+        file_name="CODE_REVIEW_FINDINGS.md",
+        mime="text/markdown",
+    )
+
+    # Auto-patch artifacts (only when the self-correction loop changed files).
+    if st.session_state.patch_diff:
+        st.markdown("### 🔧 Auto-patched files")
+        st.caption(
+            f"Patched files written to `{st.session_state.patched_dir}/` · "
+            "apply the diff with `git apply`."
+        )
+        st.download_button(
+            "⬇️ Download patches (.diff)",
+            data=st.session_state.patch_diff,
+            file_name="CODE_REVIEW_PATCHES.diff",
+            mime="text/x-diff",
+        )
+        with st.expander("View diff"):
+            st.code(st.session_state.patch_diff, language="diff")
+
+    if st.button("🔄 Start a new review"):
+        reject_and_clear()
+        st.rerun()
