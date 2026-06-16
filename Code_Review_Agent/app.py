@@ -19,6 +19,7 @@ thread_id persists across button clicks within the running server process.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import uuid
 
@@ -73,6 +74,32 @@ def _patches_diff_path() -> str:
 
 def _patched_dir() -> str:
     return f"CODE_REVIEW_PATCHED_{st.session_state.session_id}"
+
+
+_CODE_FENCE = re.compile(r"```([\w+.-]*)\n(.*?)```", re.DOTALL)
+
+
+def render_report(markdown: str) -> None:
+    """Render the report, but collapse every fenced code block into an expander.
+
+    Prose renders inline as Markdown; each ```code``` block (diffs, patched code,
+    snippets) is tucked under a 'Show code' expander so the report stays scannable.
+    """
+    pos = 0
+    for match in _CODE_FENCE.finditer(markdown or ""):
+        before = markdown[pos:match.start()]
+        if before.strip():
+            st.markdown(before)
+        lang = match.group(1) or None
+        code = match.group(2).rstrip("\n")
+        line_count = code.count("\n") + 1 if code else 0
+        label = f"📄 Show code ({lang}, {line_count} lines)" if lang else f"📄 Show code ({line_count} lines)"
+        with st.expander(label):
+            st.code(code, language=lang)
+        pos = match.end()
+    rest = markdown[pos:] if markdown else ""
+    if rest.strip():
+        st.markdown(rest)
 
 
 # --- Session bootstrap ------------------------------------------------------
@@ -261,7 +288,7 @@ if st.session_state.final_report and st.session_state.phase in ("awaiting_approv
                 shown = ", ".join(keywords[:8]) + ("…" if len(keywords) > 8 else "")
                 st.caption(f"↳ Risk keywords: {shown}")
 
-    st.markdown(st.session_state.final_report)
+    render_report(st.session_state.final_report)
 
 # 3) Human-in-the-loop curation panel (active during the post-logging interrupt)
 if st.session_state.phase == "awaiting_approval":
