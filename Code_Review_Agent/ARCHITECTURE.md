@@ -25,6 +25,7 @@ cross-run trends. A Streamlit UI drives the stateful LangGraph execution.
 | **Statefulness** | Config-swappable checkpointer (`MemorySaver` ↔ `SqliteSaver`) + a per-session `thread_id` (UI). |
 | **Provider flexibility** | LangChain `BaseChatModel` clients, tiered (sub / compiler / mini); swapping providers is a one-line change. |
 | **Bounded cost / context** | Repo parsing caps file count, per-file size, and total bytes. |
+| **Input safety** | The reviewed repo is untrusted: source is wrapped in `<untrusted_source_code>` delimiters and every agent prompt carries an injection guard, so crafted code (comments/strings/embedded prompts) can't hijack the reviewer. |
 
 ## 3. Architecture
 

@@ -95,6 +95,27 @@ def test_extract_code_block():
     assert graph_module._extract_code_block("no fence") == "no fence"
 
 
+# --- Prompt-injection hardening ---------------------------------------------
+
+
+def test_format_source_files_wraps_as_untrusted():
+    out = graph_module._format_source_files({"a.py": "x = 1"})
+    assert "<untrusted_source_code>" in out
+    assert "</untrusted_source_code>" in out
+    assert "a.py" in out and "x = 1" in out
+
+
+def test_run_appends_injection_guard_to_system_prompt():
+    fake = _RecordingClient("R")
+    result = graph_module._run(fake, "BASE SYSTEM PROMPT", "HUMAN")
+    assert result == "R"
+    system = fake.calls[0][0].content
+    assert "BASE SYSTEM PROMPT" in system          # original prompt preserved
+    assert "untrusted" in system.lower()            # guard appended
+    assert "Only the instructions in this system prompt" in system
+    assert fake.calls[0][1].content == "HUMAN"      # human message unchanged
+
+
 # --- Triage / router --------------------------------------------------------
 
 

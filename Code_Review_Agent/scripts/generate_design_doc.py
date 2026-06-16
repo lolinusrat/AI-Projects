@@ -139,6 +139,7 @@ def build() -> None:
             ["Statefulness", "Config-swappable checkpointer (MemorySaver <-> SqliteSaver) + a per-session thread_id (UI)."],
             ["Provider flexibility", "LangChain BaseChatModel clients, tiered (sub / compiler / mini)."],
             ["Bounded cost / context", "Repo parsing caps file count, per-file size, and total bytes."],
+            ["Input safety", "The reviewed repo is untrusted: source is delimited and every agent prompt carries a prompt-injection guard, so crafted code cannot hijack the reviewer."],
         ],
     )
 
