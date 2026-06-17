@@ -4,6 +4,36 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, TypedDict
 
+from pydantic import BaseModel, Field
+
+
+class FindingSchema(BaseModel):
+    """One finding the compiler model returns via native JSON structured output.
+
+    This is the *model-facing* contract bound with `.with_structured_output()`,
+    so the LLM emits findings as JSON — no markdown regex parsing. The UI-curation
+    fields on `StructuredFinding` (`approved`, `approver_note`) are intentionally
+    absent here: the model reports the finding; the human curates it afterwards.
+    """
+
+    id: str = Field(description="Unique incremental string ID, e.g. FINDING_01")
+    severity: str = Field(description='Exactly one of "Critical", "Warning", or "Optimization"')
+    title: str = Field(description="Short title of the issue")
+    file_path: str = Field(description="Relative path to the file (include :line when known)")
+    description: str = Field(description="Detailed explanation of the flaw")
+    remediation: str = Field(description="How to patch the code")
+
+
+class FinalReportSchema(BaseModel):
+    """The compiler's full structured review: the findings list plus a summary."""
+
+    findings: List[FindingSchema] = Field(
+        default_factory=list, description="All findings, highest severity first"
+    )
+    executive_summary: str = Field(
+        default="", description="Overall health summary of the repository"
+    )
+
 
 class StructuredFinding(TypedDict):
     """One reviewable finding the user can individually approve / annotate.

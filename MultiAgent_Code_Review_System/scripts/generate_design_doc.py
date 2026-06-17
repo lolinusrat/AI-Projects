@@ -136,7 +136,7 @@ def build() -> None:
             ["Self-correction", "An auto-patch + syntax-validated retry loop (max 3) fixes critical bugs automatically."],
             ["Cross-run analytics", "A SQLite logger records repo/language/severity counts per run for historical trends."],
             ["Human oversight", "A static interrupt after logging; the report is finalized only on approval."],
-            ["Statefulness", "Config-swappable checkpointer (MemorySaver <-> SqliteSaver) + a per-session thread_id (UI)."],
+            ["Statefulness", "Config-swappable checkpointer (SqliteSaver by default <-> MemorySaver) + a per-session thread_id (UI)."],
             ["Provider flexibility", "LangChain BaseChatModel clients, tiered (sub / compiler / mini)."],
             ["Bounded cost / context", "Repo parsing caps file count, per-file size, and total bytes."],
             ["Input safety", "The reviewed repo is untrusted: source is delimited and every agent prompt carries a prompt-injection guard, so crafted code cannot hijack the reviewer."],
@@ -163,9 +163,53 @@ def build() -> None:
         "Shared state: every block in Figure 1 passes data through a single, "
         "unified CodeReviewState dictionary — there are no side channels. That "
         "state is tracked across the whole run by a LangGraph checkpointer backend "
-        "(MemorySaver by default, or SqliteSaver via config), which is also what "
+        "(SqliteSaver by default for durable on-disk state, or MemorySaver via "
+        "config), which is also what "
         "enables the interrupt/resume of the human-in-the-loop gate. The dashed "
         "envelope in Figure 1 marks this checkpointed shared state."
+    )
+
+    doc.add_paragraph(
+        "Every key of that shared state is declared up front in one place "
+        "(schema/state.py). The full TypedDict — the exact backbone every node "
+        "reads from and writes to — is:"
+    )
+    _mono(
+        doc,
+        "class CodeReviewState(TypedDict, total=False):\n"
+        "    # --- Inputs (seeded by the UI) ---\n"
+        "    source_files: Dict[str, str]          # filename -> file text\n"
+        "    target_language: str                  # e.g. 'Python', 'TypeScript'\n"
+        "    repo_url: Optional[str]               # for analytics logging\n"
+        "\n"
+        "    # --- Triage / complexity routing ---\n"
+        "    complexity_profile: Optional[Dict[str, Any]]\n"
+        "    route: Optional[str]                  # 'heavy' | 'light'\n"
+        "\n"
+        "    # --- Adversarial debate (heavy path) ---\n"
+        "    raw_bug_claims: Optional[str]         # accuser's initial flags\n"
+        "    debated_bug_findings: Optional[str]   # survivors of cross-examination\n"
+        "\n"
+        "    # --- Other specialist reviews (heavy path) ---\n"
+        "    security_findings: Optional[str]\n"
+        "    test_coverage_findings: Optional[str]\n"
+        "\n"
+        "    # --- Self-correction loop ---\n"
+        "    files_to_correct: Dict[str, str]      # path -> code to auto-patch\n"
+        "    correction_attempts: int              # loop counter (max 3)\n"
+        "\n"
+        "    # --- Structured findings (per-finding approval + notes) ---\n"
+        "    structured_findings: List[StructuredFinding]\n"
+        "\n"
+        "    # --- Output + HITL ---\n"
+        "    final_report: Optional[str]\n"
+        "    approved_by_user: bool",
+    )
+    doc.add_paragraph(
+        "total=False means every key is optional, so each node populates only "
+        "the slice it owns and the parallel fan-out merges on disjoint keys "
+        "without write conflicts. Section 3.4 expands this into a per-field "
+        "table of types and the node that writes each key."
     )
 
     doc.add_heading("3.1 Graph Topology", level=2)
@@ -222,7 +266,7 @@ def build() -> None:
             ["utils/repo.py", "clone_and_parse_repo + URL parsing + language detection"],
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (52 tests)"],
+            ["tests/", "pytest suite (89 tests)"],
         ],
     )
 
@@ -253,7 +297,7 @@ def build() -> None:
             ["test_coverage_findings", "Optional[str]", "test_reviewer_node"],
             ["files_to_correct", "Dict[str, str]", "compiler / quick_review / auto_patch"],
             ["correction_attempts", "int", "test_runner_node"],
-            ["structured_findings", "List[StructuredFinding]", "compiler / quick_review (parsed); UI-curated"],
+            ["structured_findings", "List[StructuredFinding]", "compiler / quick_review (structured output); UI-curated"],
             ["final_report", "Optional[str]", "compiler / quick_review / test_runner / finalize"],
             ["approved_by_user", "bool", "caller (UI, via update_state)"],
         ],
@@ -316,6 +360,43 @@ def build() -> None:
             "HITL — UI shows the draft; approve -> resume -> finalize -> export; reject -> halt "
             "+ cleanup.",
         ],
+    )
+
+    doc.add_heading("4.3 Resilience & Fault Tolerance", level=2)
+    doc.add_paragraph(
+        "The self-correction loop handles one failure mode — model-generated code "
+        "that is syntactically invalid. The system is also hardened against the "
+        "failures that happen before a node ever produces output: a flaky "
+        "inference endpoint, a rate-limit, a hung request, an oversized file, or a "
+        "failing analytics write. Each is contained so a single fault degrades the "
+        "run gracefully instead of crashing it."
+    )
+    _table(
+        doc,
+        ["Failure mode", "Mitigation"],
+        [
+            ["Transient API / network failure to an inference client (rate-limit 429, 5xx, dropped connection)",
+             "Every ChatOpenAI client (sub / compiler / mini) is constructed with max_retries=3; the underlying OpenAI client automatically re-issues failed requests with exponential backoff + jitter, so a transient Nebius hiccup is absorbed without surfacing to the graph. (This is the built-in equivalent of a tenacity retry decorator; tenacity can be swapped in if finer-grained policy is needed.)"],
+            ["Hung / slow request (no response, stalled stream)",
+             "Each client sets a per-tier request timeout (sub 120s, compiler 180s, mini 90s) so a stalled call fails fast into the retry path rather than blocking the run indefinitely."],
+            ["Oversized file / context-window blow-up",
+             "utils/repo.py enforces context safety before any data reaches the state machine: a per-file cap (MAX_FILE_BYTES = 80KB, checked pre-read so a huge file is never even opened) plus cumulative budgets (MAX_TOTAL_BYTES = 400KB, MAX_TOTAL_TOKENS = 120K, MAX_FILES = 80). A file is included only if it fits every remaining budget; overflow skips that file and keeps scanning, so the payload can never exceed the model's context window."],
+            ["Runaway model output",
+             "max_tokens bounds generation on the cost-sensitive tiers (compiler 8K, mini 2K), capping both spend and response size."],
+            ["Repeated auto-patch failure",
+             "The self-correction loop is bounded at MAX_CORRECTION_ATTEMPTS = 3; after that it stops retrying, keeps the last report, and proceeds rather than looping forever."],
+            ["Analytics DB write failure",
+             "db_logger_node wraps the SQLite insert in try/except — a logging failure is recorded but never raised, so a broken analytics DB cannot abort a completed review."],
+            ["Unreadable / binary / non-UTF-8 file",
+             "Repo parsing catches OSError / UnicodeDecodeError per file and skips it, so one bad file never fails ingestion of the whole repo."],
+        ],
+    )
+    doc.add_paragraph(
+        "Net effect: the happy path and the first tool failure share the same code "
+        "path. Retries and timeouts keep a flaky endpoint from killing a run, the "
+        "ingestion caps keep a large repo from overflowing context, and the "
+        "best-effort analytics + bounded loops guarantee the review still reaches "
+        "the HITL gate."
     )
 
     # 5. Complexity router
@@ -415,7 +496,9 @@ def build() -> None:
     _numbers(
         doc,
         [
-            "compiler_node / quick_review_node parse the model report into structured_findings "
+            "compiler_node / quick_review_node call the model via "
+            "with_structured_output(FinalReportSchema), so it returns findings as native "
+            "JSON (no markdown parsing); these are mapped to structured_findings "
             "(StructuredFinding: id, severity, title, file_path, description, remediation, "
             "approved=True, approver_note=\"\").",
             "graph.invoke(initial, config) returns at the interrupt; the draft report and the "
@@ -432,9 +515,11 @@ def build() -> None:
     )
     doc.add_paragraph(
         "StructuredFinding and the new_finding() factory (which applies the "
-        "approved=True / approver_note=\"\" defaults) live in schema/state.py. The "
-        "markdown->findings parser (_extract_findings) is heuristic; if nothing parses, "
-        "finalize_node falls back to the prior report."
+        "approved=True / approver_note=\"\" defaults) live in schema/state.py, "
+        "alongside the Pydantic FinalReportSchema / FindingSchema bound to the model. "
+        "Because findings arrive as typed JSON, there is no fragile markdown parsing to "
+        "fail; if the endpoint can't satisfy structured output the node degrades to an "
+        "empty report and finalize_node falls back to the prior report."
     )
 
     # 10. Tech stack
@@ -443,7 +528,7 @@ def build() -> None:
         doc,
         ["Layer", "Choice"],
         [
-            ["Orchestration", "LangGraph (StateGraph, conditional + cyclic edges, defer barrier, interrupt_after; MemorySaver / SqliteSaver via config)"],
+            ["Orchestration", "LangGraph (StateGraph, conditional + cyclic edges, defer barrier, interrupt_after; SqliteSaver / MemorySaver via config)"],
             ["LLM abstraction", "LangChain (BaseChatModel)"],
             ["Sub-agent model", "Nebius meta-llama/Llama-3.3-70B-Instruct"],
             ["Reasoning tier", "Nebius deepseek-ai/DeepSeek-V3.2 (defense / compile / patch)"],
@@ -475,8 +560,8 @@ def build() -> None:
             "MAX_TOTAL_BYTES=400,000, and MAX_TOTAL_TOKENS=120,000 (~4 chars/token estimate). A "
             "file is included only if it fits within every remaining budget; overflow skips the "
             "file and keeps scanning, so the payload never exceeds any cap.",
-            "Checkpointing — config-swappable via CHECKPOINTER_BACKEND: MemorySaver (default, "
-            "in-process RAM) or SqliteSaver (durable, file-local at CHECKPOINT_DB_PATH).",
+            "Checkpointing — config-swappable via CHECKPOINTER_BACKEND: SqliteSaver (default, "
+            "durable, file-local at CHECKPOINT_DB_PATH) or MemorySaver (in-process RAM).",
         ],
     )
 
@@ -491,7 +576,7 @@ def build() -> None:
         ["Concern", "Approach"],
         [
             ["Working memory (one run)", "A single shared CodeReviewState dict (the blackboard) holds everything passed between nodes. Nodes write disjoint keys, so the parallel fan-out merges without copies or write conflicts — only the slices actually needed are kept."],
-            ["Checkpointer memory", "MemorySaver keeps each thread's state in process RAM (fast, ephemeral; lost on restart, and all live sessions share one process heap). SqliteSaver moves it to disk (durable, lower RAM, survives restarts) — a memory-vs-durability switch via CHECKPOINTER_BACKEND."],
+            ["Checkpointer memory", "The default SqliteSaver keeps each thread's state on disk (durable, low RAM, survives restarts, and live sessions don't accumulate in one heap). MemorySaver is the opt-out: state in process RAM (fast but ephemeral, lost on restart, all sessions share one heap) — a durability-vs-speed switch via CHECKPOINTER_BACKEND."],
             ["Model context memory (token budget)", "The reviewed repo is the dominant memory cost. utils/repo.py caps it hard (MAX_FILES=80, MAX_FILE_BYTES=80K, MAX_TOTAL_BYTES=400K, MAX_TOTAL_TOKENS=120K) so the payload and the model's context-window usage can never blow up. The compiler then consolidates findings strings, not raw files."],
             ["Bounded loops", "The self-correction loop is capped at MAX_CORRECTION_ATTEMPTS = 3 (tracked by correction_attempts), so state can't grow unbounded through retries."],
             ["No conversational memory", "Each review is independent — no chat history or context accumulated across runs. The only persistent memory is the compact SQLite analytics DB (one small row per run), used for trends, not agent context."],
@@ -499,9 +584,10 @@ def build() -> None:
         ],
     )
     doc.add_paragraph(
-        "Scaling note: because MemorySaver keeps every live session's state in one "
-        "process's RAM, high-concurrency or long-running deployments should prefer "
-        "SqliteSaver (or a shared external store) to bound heap growth."
+        "Scaling note: the default SqliteSaver already bounds heap growth by keeping "
+        "session state on disk; high-concurrency or long-running deployments should "
+        "keep it (or move to a shared external store) rather than the in-RAM "
+        "MemorySaver, which holds every live session in one process's heap."
     )
 
     # 13. Configuration
@@ -517,7 +603,7 @@ def build() -> None:
             ["COMPILER_MODEL", "No", "deepseek-ai/DeepSeek-V3.2 (reasoning tier)"],
             ["NEBIUS_MINI_MODEL", "No", "Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
             ["ANALYTICS_DB_URL", "No", "sqlite:///code_review_history.db"],
-            ["CHECKPOINTER_BACKEND", "No", "memory (default) or sqlite"],
+            ["CHECKPOINTER_BACKEND", "No", "sqlite (default) or memory"],
             ["CHECKPOINT_DB_PATH", "No", "checkpoints.sqlite (used when backend is sqlite)"],
             ["ANTHROPIC_API_KEY", "No", "unset -> claude_client = None"],
             ["CLAUDE_MODEL", "No", "claude-opus-4-8"],
@@ -526,7 +612,7 @@ def build() -> None:
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (52 tests):")
+    doc.add_paragraph("pytest suite under tests/ (89 tests):")
     _bullets(
         doc,
         [
@@ -550,9 +636,9 @@ def build() -> None:
         [
             "Syntax validation is precise only for Python (ast); other languages use a "
             "balanced-delimiter heuristic (no full parse).",
-            "Checkpointer durability — defaults to in-memory (per-process); switch to SqliteSaver "
-            "(CHECKPOINTER_BACKEND=sqlite) for file-local durability. Neither is a shared "
-            "multi-replica backend.",
+            "Checkpointer durability — defaults to file-local SqliteSaver (durable across "
+            "restarts); set CHECKPOINTER_BACKEND=memory for an ephemeral in-process saver. "
+            "Neither is a shared multi-replica backend (the SQLite file is local to one host).",
             "Analytics writes are best-effort — a DB failure is logged, not raised.",
             "Triage heuristic is keyword/size-based (risk_hits*3 + api_imports*2 + loc/200 + "
             "files/5) and may over-route to heavy on false positives (safe but costlier). "
@@ -560,11 +646,11 @@ def build() -> None:
             "ultra-lightweight semantic / embedding classifier to eliminate over-routing expense "
             "while keeping triage near-zero-latency and LLM-free in the hot path.",
             "No retrieval (RAG) — the whole (capped) file set is sent each call.",
-            "Findings parser is heuristic — _extract_findings parses the model's markdown into "
-            "StructuredFinding objects, so odd formatting can split title/description/remediation "
-            "imperfectly. The robust upgrade is to have the compiler emit findings as JSON "
-            "(structured output) and render from that — no change to the curation panel or "
-            "finalize_node.",
+            "Structured-output dependency — findings now come from the compiler via "
+            "with_structured_output(FinalReportSchema) (native JSON), which removed the old "
+            "fragile markdown parser. The trade-off is a dependency on the inference endpoint "
+            "supporting structured/function-calling output; if it can't, the node degrades to an "
+            "empty report rather than falling back to heuristic parsing.",
         ],
     )
 

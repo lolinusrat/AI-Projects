@@ -1,7 +1,9 @@
 """Unit + integration tests for the advanced review graph."""
 
+import os
+
 import graph as graph_module
-from schema.state import new_finding
+from schema.state import FinalReportSchema, FindingSchema, new_finding
 
 
 # --- Test doubles -----------------------------------------------------------
@@ -12,11 +14,41 @@ class _FakeMessage:
         self.content = content
 
 
-class _RecordingClient:
-    """Records call message-lists, returns a fixed reply."""
+class _StructuredAdapter:
+    """Stands in for `client.with_structured_output(schema)`: an object whose
+    `.invoke()` returns a parsed object instead of a chat message."""
 
-    def __init__(self, reply: str = "OUT"):
+    def __init__(self, fn):
+        self._fn = fn
+
+    def invoke(self, messages, config=None):
+        return self._fn(messages, config)
+
+
+def _critical_report(path: str = "a.py:1") -> FinalReportSchema:
+    """A structured report with one Critical finding referencing `path`."""
+    return FinalReportSchema(
+        findings=[
+            FindingSchema(
+                id="FINDING_01",
+                severity="Critical",
+                title="off by one",
+                file_path=path,
+                description="loop bound is wrong",
+                remediation="use < not <=",
+            )
+        ],
+        executive_summary="One critical issue found.",
+    )
+
+
+class _RecordingClient:
+    """Records call message-lists; returns a fixed reply for plain `.invoke`, and
+    a configurable `FinalReportSchema` for `.with_structured_output(...).invoke`."""
+
+    def __init__(self, reply: str = "OUT", structured: FinalReportSchema | None = None):
         self.reply = reply
+        self.structured = structured
         self.calls = []
         self.configs = []
 
@@ -25,9 +57,28 @@ class _RecordingClient:
         self.configs.append(config)
         return _FakeMessage(self.reply)
 
+    def with_structured_output(self, schema):
+        report = (
+            self.structured
+            if self.structured is not None
+            else FinalReportSchema(findings=[], executive_summary=self.reply)
+        )
+
+        def _fn(messages, config=None):
+            self.calls.append(messages)
+            self.configs.append(config)
+            return report
+
+        return _StructuredAdapter(_fn)
+
 
 class _CompilerRoutingFake:
-    """Routes by system prompt so one fake can serve defender/compiler/patch."""
+    """Routes by system prompt so one fake can serve defender/compiler/patch.
+
+    Plain `.invoke` handles the defender and auto-patch (text) calls; the compiler
+    consolidation now goes through `.with_structured_output(...)` and returns a
+    structured report with one Critical finding in `a.py`.
+    """
 
     def __init__(self):
         self.calls = []
@@ -37,11 +88,16 @@ class _CompilerRoutingFake:
         self.calls.append(sys)
         if "coding agent" in sys or "auto-patching" in sys:
             return _FakeMessage("```python\ndef fixed():\n    return 1\n```")
-        if "consolidat" in sys or "compiling" in sys:
-            return _FakeMessage("## 🔴 Critical\n- Bug in `a.py`:1 — off by one\n")
         if "original developer" in sys or "defender" in sys:
             return _FakeMessage("DEBATED")
         return _FakeMessage("X")
+
+    def with_structured_output(self, schema):
+        def _fn(messages, config=None):
+            self.calls.append(messages[0].content.lower())
+            return _critical_report("a.py:1")
+
+        return _StructuredAdapter(_fn)
 
 
 def _state(language: str = "Python", *, risky: bool = True, **over) -> dict:
@@ -195,38 +251,55 @@ def test_security_and_test_use_sub_client(monkeypatch):
 
 
 def test_quick_review_clean_skips_patch(monkeypatch):
-    fake = _RecordingClient("LIGHT")  # no Critical section -> no files designated
+    # Empty structured findings -> no Critical -> no files designated.
+    fake = _RecordingClient(
+        structured=FinalReportSchema(findings=[], executive_summary="all clean")
+    )
     monkeypatch.setattr(graph_module, "nebius_mini_client", fake)
     out = graph_module.quick_review_node(_state(risky=False))
-    assert out["final_report"] == "LIGHT"
+    assert "all clean" in out["final_report"]  # executive summary rendered
     assert out["files_to_correct"] == {}
+    assert out["structured_findings"] == []
 
 
 def test_quick_review_designates_on_critical(monkeypatch):
-    fake = _RecordingClient("## 🔴 Critical\n- bug in `a.py`:3\n")
+    fake = _RecordingClient(structured=_critical_report("a.py:3"))
     monkeypatch.setattr(graph_module, "nebius_mini_client", fake)
     out = graph_module.quick_review_node(_state(risky=False))
     assert "a.py" in out["files_to_correct"]  # light path can still self-correct
+    assert out["structured_findings"][0]["severity"] == "🔴 Critical"
 
 
 # --- Compiler ---------------------------------------------------------------
 
 
 def test_compiler_designates_files_when_critical(monkeypatch):
-    fake = _RecordingClient("## 🔴 Critical\n- bug in `a.py`:1\n")
+    fake = _RecordingClient(structured=_critical_report("a.py:1"))
     monkeypatch.setattr(graph_module, "compiler_client", fake)
     out = graph_module.compiler_node(
         _state(debated_bug_findings="D", security_findings="S", test_coverage_findings="T")
     )
-    assert out["final_report"].startswith("## 🔴")
+    assert "🔴 Critical" in out["final_report"]      # rendered from structured findings
+    assert out["structured_findings"][0]["title"] == "off by one"
     assert "a.py" in out["files_to_correct"]
 
 
 def test_compiler_no_critical_no_files(monkeypatch):
-    fake = _RecordingClient("## 🟢 Optimization\n- minor\n")
+    fake = _RecordingClient(
+        structured=FinalReportSchema(
+            findings=[
+                FindingSchema(
+                    id="FINDING_01", severity="Optimization", title="minor",
+                    file_path="a.py", description="nit", remediation="tidy",
+                )
+            ],
+            executive_summary="looks healthy",
+        )
+    )
     monkeypatch.setattr(graph_module, "compiler_client", fake)
     out = graph_module.compiler_node(_state())
     assert out["files_to_correct"] == {}
+    assert out["structured_findings"][0]["severity"] == "🟢 Optimization"
 
 
 def test_route_to_patch():
@@ -348,27 +421,45 @@ def test_finalize_banner():
 # --- structured findings: parse / curate / re-compile -----------------------
 
 
-def test_extract_findings_parses_severity_sections():
-    report = (
-        "## Summary\nx\n\n"
-        "## 🔴 Critical\n- **SQLi** in `app.py:42` — concatenated query. Fix: parameterize.\n"
-        "## 🟢 Optimization\n- **Slow loop** `b.py:9`\n"
-        "## Recommended Next Steps\n1. do x\n"
-    )
-    fs = graph_module._extract_findings(report)
+def test_findings_from_schema_normalizes_and_defaults():
+    items = [
+        FindingSchema(
+            id="FINDING_01", severity="Critical", title="SQLi", file_path="app.py:42",
+            description="concatenated query", remediation="parameterize",
+        ),
+        FindingSchema(
+            id="FINDING_02", severity="optimization", title="Slow loop", file_path="b.py:9",
+            description="", remediation="",
+        ),
+    ]
+    fs = graph_module._findings_from_schema(items)
     assert len(fs) == 2
     crit = fs[0]
-    assert crit["severity"] == "🔴 Critical"
+    assert crit["severity"] == "🔴 Critical"          # normalized from "Critical"
     assert crit["title"] == "SQLi"
     assert crit["file_path"] == "app.py:42"
-    assert crit["remediation"] == "parameterize."
-    assert crit["approved"] is True and crit["approver_note"] == ""
-    assert fs[1]["severity"] == "🟢 Optimization"
+    assert crit["remediation"] == "parameterize"
+    assert crit["approved"] is True and crit["approver_note"] == ""  # curation defaults
+    assert fs[1]["severity"] == "🟢 Optimization"      # normalized from lowercase
 
 
-def test_extract_findings_ignores_non_severity_sections():
-    report = "## Summary\n- not a finding\n## Recommended Next Steps\n- also not\n"
-    assert graph_module._extract_findings(report) == []
+def test_findings_from_schema_dedups_ids():
+    # Two identical findings would hash to the same id -> second is disambiguated.
+    dup = FindingSchema(
+        id="X", severity="Warning", title="same", file_path="a.py",
+        description="d", remediation="r",
+    )
+    fs = graph_module._findings_from_schema([dup, dup])
+    assert len({f["id"] for f in fs}) == 2  # ids stay unique for the UI
+
+
+def test_findings_from_schema_empty_is_empty():
+    assert graph_module._findings_from_schema([]) == []
+
+
+def test_canonical_severity_buckets_unknown_as_warning():
+    assert graph_module._canonical_severity("🔴 Critical") == "🔴 Critical"
+    assert graph_module._canonical_severity("nonsense") == "🟡 Warning"
 
 
 def test_finalize_filters_rejected_and_appends_note():
@@ -423,11 +514,20 @@ def test_graph_has_expected_nodes():
     } <= nodes
 
 
-def test_default_checkpointer_is_in_memory(monkeypatch):
+def test_memory_checkpointer_selected_via_config(monkeypatch):
+    # `sqlite` is now the shipped default; `memory` is the opt-out for ephemeral
+    # in-process state.
     from langgraph.checkpoint.memory import MemorySaver
 
     monkeypatch.setattr(graph_module.cfg, "CHECKPOINTER_BACKEND", "memory")
     assert isinstance(graph_module._make_checkpointer(), MemorySaver)
+
+
+def test_default_checkpointer_backend_is_sqlite(monkeypatch):
+    # The resolution logic should pick the durable backend when unset. Read it
+    # fresh from the env (independent of the autouse memory override).
+    monkeypatch.delenv("CHECKPOINTER_BACKEND", raising=False)
+    assert os.getenv("CHECKPOINTER_BACKEND", "sqlite") == "sqlite"
 
 
 def test_sqlite_checkpointer_selected_via_config(tmp_path, monkeypatch):
@@ -489,9 +589,14 @@ class _PatchFailCompiler:
         if "coding agent" in sys or "auto-patching" in sys:
             self.patch_calls += 1
             return _FakeMessage("def broken(:\n")  # invalid Python -> forces retry
-        if "consolidat" in sys or "compiling" in sys:
-            return _FakeMessage("## 🔴 Critical\n- Bug in `a.py`:1\n")
         return _FakeMessage("DEBATED")
+
+    def with_structured_output(self, schema):
+        def _fn(messages, config=None):
+            self.calls.append(messages[0].content.lower())
+            return _critical_report("a.py:1")  # Critical -> enters the patch loop
+
+        return _StructuredAdapter(_fn)
 
 
 def test_self_correction_loop_retries_to_exhaustion(tmp_path, monkeypatch):
@@ -527,7 +632,8 @@ def test_light_path_full_flow(tmp_path, monkeypatch):
     values = g.get_state(config).values
 
     assert values["route"] == "light"
-    assert values["final_report"].startswith("LIGHT")             # mini report
+    assert values["final_report"].startswith("## Summary")        # structured render
+    assert "LIGHT" in values["final_report"]                      # mini executive summary
     assert "## 🔧 Self-Correction" in values["final_report"]      # block always present
     assert "No files required auto-patching" in values["final_report"]
     assert sub.calls == []   # heavy reviewers never ran

@@ -22,7 +22,7 @@ cross-run trends. A Streamlit UI drives the stateful LangGraph execution.
 | **Self-correction** | An auto-patch + syntax-validated retry loop (max 3) fixes critical bugs automatically. |
 | **Cross-run analytics** | A SQLite logger records repo/language/severity counts per run for historical trends. |
 | **Human oversight** | A static interrupt after logging; the user curates findings *individually* (keep/reject + per-finding notes) and the report is finalized only on confirmation. |
-| **Statefulness** | Config-swappable checkpointer (`MemorySaver` ↔ `SqliteSaver`) + a per-session `thread_id` (UI). |
+| **Statefulness** | Config-swappable checkpointer (`SqliteSaver` by default ↔ `MemorySaver`) + a per-session `thread_id` (UI). |
 | **Provider flexibility** | LangChain `BaseChatModel` clients, tiered (sub / compiler / mini); swapping providers is a one-line change. |
 | **Bounded cost / context** | Repo parsing caps file count, per-file size, and total bytes. |
 | **Input safety** | The reviewed repo is untrusted: source is wrapped in `<untrusted_source_code>` delimiters and every agent prompt carries an injection guard, so crafted code (comments/strings/embedded prompts) can't hijack the reviewer. |
@@ -34,7 +34,8 @@ See **Figure 1** (in `DESIGN_DOCUMENT.docx`) for the visual schematic.
 > **Shared state.** Every block in Figure 1 passes data through a single,
 > unified `CodeReviewState` dictionary — there are no side channels. That state
 > is tracked across the whole run by a **LangGraph checkpointer backend**
-> (`MemorySaver` by default, or `SqliteSaver` via config), which is also what
+> (`SqliteSaver` by default for durable on-disk state, or `MemorySaver` via
+> config), which is also what
 > enables the interrupt/resume of the human-in-the-loop gate. The dashed envelope
 > in Figure 1 marks this checkpointed shared state.
 
@@ -87,13 +88,13 @@ See **Figure 1** (in `DESIGN_DOCUMENT.docx`) for the visual schematic.
 
 ```
 app.py                # Streamlit UI: clone -> invoke -> display -> approve/reject
-graph.py              # Nodes, prompts, cycles, StateGraph wiring, MemorySaver
+graph.py              # Nodes, prompts, cycles, StateGraph wiring, checkpointer
 schema/state.py       # CodeReviewState (TypedDict)
 config/settings.py    # nebius_sub_client, compiler_client, nebius_mini_client
 utils/repo.py         # clone_and_parse_repo + URL parsing + language detection
 utils/complexity.py   # compute_complexity_profile (triage heuristic)
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (52 tests)
+tests/                # pytest suite (89 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -119,7 +120,7 @@ tests/                # pytest suite (52 tests)
 | `test_coverage_findings` | `Optional[str]` | `test_reviewer_node` |
 | `files_to_correct` | `Dict[str, str]` | `compiler_node` / `quick_review_node` / `auto_patch_node` |
 | `correction_attempts` | `int` | `test_runner_node` |
-| `structured_findings` | `List[StructuredFinding]` | `compiler_node` / `quick_review_node` (parsed); curated by the UI |
+| `structured_findings` | `List[StructuredFinding]` | `compiler_node` / `quick_review_node` (structured output); curated by the UI |
 | `final_report` | `Optional[str]` | `compiler_node` / `quick_review_node` / `test_runner_node` / `finalize_node` |
 | `approved_by_user` | `bool` | caller (UI, via `update_state`) |
 
@@ -246,9 +247,11 @@ trends later.
 The HITL gate is a **static interrupt** (`interrupt_after=["db_logger_node"]`),
 with **per-finding curation** rather than a single yes/no:
 
-1. `compiler_node` / `quick_review_node` parse the model report into
-   `structured_findings` (a `List[StructuredFinding]`: `id`, `severity`, `title`,
-   `file_path`, `description`, `remediation`, `approved=True`, `approver_note=""`).
+1. `compiler_node` / `quick_review_node` call the model via
+   `with_structured_output(FinalReportSchema)`, so findings come back as native
+   JSON (no markdown parsing) and are mapped into `structured_findings` (a
+   `List[StructuredFinding]`: `id`, `severity`, `title`, `file_path`,
+   `description`, `remediation`, `approved=True`, `approver_note=""`).
 2. `graph.invoke(initial, config)` returns when the interrupt fires; the draft
    report and the structured findings are on the checkpointed state.
 3. The UI renders a **curation panel**: each finding in a bordered container with
@@ -264,15 +267,17 @@ with **per-finding curation** rather than a single yes/no:
    artifacts.
 
 > `StructuredFinding` and the `new_finding()` factory (which applies the
-> `approved=True` / `approver_note=""` defaults) live in `schema/state.py`. The
-> markdown→findings parser (`_extract_findings`) is heuristic; if nothing parses,
-> `finalize_node` falls back to the prior report.
+> `approved=True` / `approver_note=""` defaults) live in `schema/state.py`,
+> alongside the Pydantic `FinalReportSchema` / `FindingSchema` bound to the model.
+> Findings arrive as typed JSON — there is no fragile markdown parsing to fail; if
+> the endpoint can't satisfy structured output the node degrades to an empty report
+> and `finalize_node` falls back to the prior report.
 
 ## 10. Tech Stack
 
 | Layer | Choice |
 |-------|--------|
-| Orchestration | **LangGraph** (`StateGraph`, conditional + cyclic edges, `defer` barrier, `interrupt_after`; `MemorySaver` / `SqliteSaver` via config) |
+| Orchestration | **LangGraph** (`StateGraph`, conditional + cyclic edges, `defer` barrier, `interrupt_after`; `SqliteSaver` / `MemorySaver` via config) |
 | LLM abstraction | **LangChain** (`BaseChatModel`) |
 | Sub-agent model | **Nebius** `meta-llama/Llama-3.3-70B-Instruct` |
 | Reasoning tier (defense/compile/patch) | **Nebius** `deepseek-ai/DeepSeek-V3.2` |
@@ -300,9 +305,9 @@ with **per-finding curation** rather than a single yes/no:
   `MAX_TOTAL_TOKENS=120_000` (conservative ~4 chars/token estimate). A file is
   included only if it fits within **every** remaining budget; overflow skips the
   file and keeps scanning, so the payload never exceeds any cap.
-- **Checkpointing** — config-swappable via `CHECKPOINTER_BACKEND`: `MemorySaver`
-  (default, in-process RAM; survives Streamlit reruns, not restarts) or
-  `SqliteSaver` (durable, file-local at `CHECKPOINT_DB_PATH`).
+- **Checkpointing** — config-swappable via `CHECKPOINTER_BACKEND`: `SqliteSaver`
+  (default, durable, file-local at `CHECKPOINT_DB_PATH`; survives restarts) or
+  `MemorySaver` (in-process RAM; survives Streamlit reruns, not restarts).
 
 ## 12. Memory Considerations
 
@@ -312,15 +317,16 @@ conversational agent memory. Memory is managed at several levels:
 | Concern | Approach |
 |---------|----------|
 | **Working memory (one run)** | A single shared `CodeReviewState` dict (the blackboard) holds everything passed between nodes. Nodes write **disjoint keys**, so the parallel fan-out merges without copies or write conflicts — only the slices actually needed are kept. |
-| **Checkpointer memory** | `MemorySaver` keeps each thread's state in **process RAM** (fast, ephemeral; lost on restart, and *all* live sessions share one process heap). `SqliteSaver` moves it to **disk** (durable, lower RAM, survives restarts) — a memory-vs-durability switch via `CHECKPOINTER_BACKEND`. |
+| **Checkpointer memory** | The default `SqliteSaver` keeps each thread's state on **disk** (durable, low RAM, survives restarts, and live sessions don't accumulate in one heap). `MemorySaver` is the opt-out: state in **process RAM** (fast but ephemeral, lost on restart, *all* sessions share one heap) — a durability-vs-speed switch via `CHECKPOINTER_BACKEND`. |
 | **Model context memory (token budget)** | The reviewed repo is the dominant memory cost. `utils/repo.py` caps it hard — `MAX_FILES=80`, `MAX_FILE_BYTES=80K`, `MAX_TOTAL_BYTES=400K`, `MAX_TOTAL_TOKENS=120K` — so the payload (and the model's context-window usage) can never blow up. The compiler then consolidates *findings strings*, not raw files, keeping downstream prompts small. |
 | **Bounded loops** | The self-correction loop is capped at `MAX_CORRECTION_ATTEMPTS = 3` (tracked by `correction_attempts`), so state can't grow unbounded through retries. |
 | **No conversational memory** | Each review is independent — no chat history or context accumulated across runs. The only *persistent* "memory" is the compact **SQLite analytics DB** (one small row per run: repo, language, severity counts), used for trend analysis, not agent context. |
 | **Per-session isolation** | Each browser session gets its own `thread_id` and state; Streamlit `session_state` holds only the current report/findings and is reset on a new review, so UI memory stays bounded. |
 
-**Scaling note:** because `MemorySaver` keeps every live session's state in one
-process's RAM, high-concurrency or long-running deployments should prefer
-`SqliteSaver` (or a shared external store) to bound heap growth.
+**Scaling note:** the default `SqliteSaver` already bounds heap growth by keeping
+session state on disk; high-concurrency or long-running deployments should keep it
+(or move to a shared external store) rather than the in-RAM `MemorySaver`, which
+holds every live session in one process's heap.
 
 ## 13. Configuration
 
@@ -334,14 +340,14 @@ Environment (via `.env`, see `.env.example`):
 | `COMPILER_MODEL` | optional | `deepseek-ai/DeepSeek-V3.2` (reasoning tier) |
 | `NEBIUS_MINI_MODEL` | optional | `Qwen/Qwen3-30B-A3B-Instruct-2507` (light path) |
 | `ANALYTICS_DB_URL` | optional | `sqlite:///code_review_history.db` |
-| `CHECKPOINTER_BACKEND` | optional | `memory` (default) or `sqlite` |
+| `CHECKPOINTER_BACKEND` | optional | `sqlite` (default) or `memory` |
 | `CHECKPOINT_DB_PATH` | optional | `checkpoints.sqlite` (used when backend is `sqlite`) |
 | `ANTHROPIC_API_KEY` | optional | unset → `claude_client = None` |
 | `CLAUDE_MODEL` | optional | `claude-opus-4-8` |
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (52 tests):
+`pytest` suite under `tests/` (89 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
@@ -361,9 +367,9 @@ Run: `uv run pytest`
 
 - **Syntax validation** is precise only for Python (`ast`); other languages use a
   balanced-delimiter heuristic (no full parse).
-- **Checkpointer durability** — defaults to in-memory (per-process); switch to
-  `SqliteSaver` (`CHECKPOINTER_BACKEND=sqlite`) for file-local durability. Neither
-  is a shared multi-replica backend.
+- **Checkpointer durability** — defaults to file-local `SqliteSaver` (durable
+  across restarts); set `CHECKPOINTER_BACKEND=memory` for an ephemeral in-process
+  saver. Neither is a shared multi-replica backend (the SQLite file is host-local).
 - **Analytics writes are best-effort** — a DB failure is logged, not raised.
 - **Triage heuristic** is keyword/size-based (`risk_hits*3 + api_imports*2 +
   loc/200 + files/5`) and may over-route to heavy on false positives (safe but
@@ -372,8 +378,8 @@ Run: `uv run pytest`
   over-routing expense while keeping triage near-zero-latency and LLM-free in the
   hot path.
 - **No retrieval (RAG)** — the whole (capped) file set is sent each call.
-- **Findings parser is heuristic** — `_extract_findings` parses the model's
-  markdown into `StructuredFinding` objects, so odd formatting can split
-  title/description/remediation imperfectly. The robust upgrade is to have the
-  compiler emit findings as JSON (structured output) and render from that — no
-  change needed to the curation panel or `finalize_node`.
+- **Structured-output dependency** — findings now come from the compiler via
+  `with_structured_output(FinalReportSchema)` (native JSON), which removed the old
+  fragile markdown parser. The trade-off is a dependency on the inference endpoint
+  supporting structured / function-calling output; if it can't, the node degrades
+  to an empty report rather than falling back to heuristic parsing.

@@ -85,7 +85,7 @@ final = graph.invoke(None, config)["final_report"]
 Set the checkpointer backend in `.env`:
 
 ```
-CHECKPOINTER_BACKEND=memory   # default; or "sqlite" for durable, file-local state
+CHECKPOINTER_BACKEND=sqlite   # default; durable, file-local. Use "memory" for ephemeral in-process state
 CHECKPOINT_DB_PATH=checkpoints.sqlite
 ```
 
@@ -102,7 +102,7 @@ metadata) through every LLM call.
    ```
    LANGSMITH_TRACING=true
    LANGSMITH_API_KEY=lsv2_pt_...your key...
-   LANGSMITH_PROJECT=code-review-agent
+   LANGSMITH_PROJECT=MultiAgent_Code_Review_System
    ```
 
    (Legacy names `LANGCHAIN_TRACING_V2` / `LANGCHAIN_API_KEY` /
@@ -112,7 +112,7 @@ metadata) through every LLM call.
    **"📊 LangSmith Tracing Active"** (via `verify_telemetry_environment()`).
 4. **Run a review**, then open
    [smith.langchain.com](https://smith.langchain.com) → **Projects →
-   `code-review-agent`**. Each run is a trace tree: triage → accuser/defender
+   `MultiAgent_Code_Review_System`**. Each run is a trace tree: triage → accuser/defender
    debate → parallel security/tests → compiler → self-correction loop.
 
 Filter and compare runs by the attached metadata — `repository_url`,
@@ -126,5 +126,5 @@ key is set are captured.
 ## Tests
 
 ```bash
-uv run pytest          # 63 tests
+uv run pytest          # 89 tests
 ```

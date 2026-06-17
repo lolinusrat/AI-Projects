@@ -56,7 +56,13 @@ from langgraph.graph import END, START, StateGraph
 
 from config import settings as cfg
 from config.settings import compiler_client, nebius_mini_client, nebius_sub_client
-from schema.state import CodeReviewState, StructuredFinding, new_finding
+from schema.state import (
+    CodeReviewState,
+    FinalReportSchema,
+    FindingSchema,
+    StructuredFinding,
+    new_finding,
+)
 from utils.complexity import compute_complexity_profile
 from utils.patches import build_patch_diff
 
@@ -103,26 +109,30 @@ For each finding: a bold title, the `file path:line`, the gap, a suggested test
 or refactor, and a severity tag (**[Critical]**, **[Warning]**,
 **[Optimization]**). Output Markdown only. If you find nothing, say so."""
 
-_COMPILER_SYSTEM = """You are the lead reviewer COMPILING/CONSOLIDATING a final
-{language} code-review report from the provided specialist findings.
+_COMPILER_SYSTEM = """You are the lead reviewer CONSOLIDATING a final {language}
+code-review from the provided specialist findings.
 
-Produce one cohesive Markdown document:
-1. `## Summary` — 2-3 sentences + overall risk read.
-2. `## Severity Overview` — a table of counts per severity.
-3. Findings grouped highest-first: `## 🔴 Critical`, `## 🟡 Warning`,
-   `## 🟢 Optimization`. Keep `file path:line` references intact.
-4. De-duplicate and merge overlapping findings.
-5. `## Recommended Next Steps` — an ordered checklist.
+Return a STRUCTURED report (the response schema is enforced for you):
+- `findings`: one entry per genuine issue, each with a unique incremental `id`
+  (FINDING_01, FINDING_02, …), a `severity` of exactly "Critical", "Warning", or
+  "Optimization", a short `title`, the `file_path` (include `:line` when known), a
+  clear `description`, and a concrete `remediation`. De-duplicate and merge
+  overlapping findings, ordered highest-severity first.
+- `executive_summary`: 2-3 sentences with the overall risk read.
 
-Use ONLY the provided findings — do not invent. Output Markdown only."""
+Use ONLY the provided findings — do not invent."""
 
 _QUICK_SYSTEM = """You are a fast {language} reviewer doing a LIGHT single pass on
 simple, low-risk code. Cover bugs, security, and tests together — briefly.
 
-Output a compact Markdown report: `## Summary` (1-2 sentences), findings grouped
-under `## 🔴 Critical`, `## 🟡 Warning`, `## 🟢 Optimization` (omit empty
-headings), each with a bold title, `file path:line`, and a one-line fix, then
-`## Recommended Next Steps`. Be concise. Output Markdown only."""
+Return a STRUCTURED report (the response schema is enforced for you):
+- `findings`: one entry per issue with a unique `id` (FINDING_01, …), a `severity`
+  of exactly "Critical", "Warning", or "Optimization", a short `title`, the
+  `file_path` (include `:line` when known), a one-line `description`, and a
+  one-line `remediation`.
+- `executive_summary`: 1-2 sentences.
+
+Be concise. If the code is clean, return an empty `findings` list."""
 
 _PATCH_SYSTEM = """You are an automated {language} CODING AGENT performing
 AUTO-PATCHING. You are given one source file and the review findings. Rewrite the
@@ -182,14 +192,57 @@ def _run(client, system_prompt: str, human: str, config: RunnableConfig = None) 
     return _content(response)
 
 
+def _run_structured(
+    client, system_prompt: str, human: str, config: RunnableConfig = None
+) -> FinalReportSchema:
+    """Native JSON structured output: bind `FinalReportSchema` to the client and
+    return the parsed object directly — no markdown heuristics.
+
+    This is the structured twin of `_run`: the injection guard is appended at the
+    same single chokepoint, and the node's `RunnableConfig` is threaded through so
+    the call stays correctly parented in the LangSmith trace. If the endpoint
+    cannot satisfy structured output, we degrade to an empty report (with a note)
+    rather than hard-fail the run — consistent with the system's fault-tolerance
+    posture.
+    """
+    structured = client.with_structured_output(FinalReportSchema)
+    try:
+        result = structured.invoke(
+            [SystemMessage(content=system_prompt + _INJECTION_GUARD), HumanMessage(content=human)],
+            config=config,
+        )
+    except Exception as exc:  # noqa: BLE001 — degrade gracefully, never hard-fail
+        return FinalReportSchema(
+            findings=[],
+            executive_summary=f"Structured review unavailable ({exc.__class__.__name__}).",
+        )
+    if isinstance(result, FinalReportSchema):
+        return result
+    # Some providers hand back a dict; coerce defensively.
+    return FinalReportSchema.model_validate(result)
+
+
 def _count_severities(report: str) -> tuple[int, int]:
-    """Count Critical / Warning bullet findings in a compiled report."""
+    """Count Critical / Warning findings in a compiled report.
+
+    A finding is either a bullet (`- `/`* `/`• `) or an `### ` sub-heading within a
+    severity section — so this works on both the structured-render format
+    (`_render_findings_report`, which emits `### title`) and legacy bullet lists.
+    Only `##`/`#` lines change the active severity section.
+    """
     report = report or ""
     section = None
     crit = warn = 0
     for line in report.splitlines():
         stripped = line.strip()
         low = stripped.lower()
+        if stripped.startswith("### "):
+            # An h3 is a finding *within* the current section, not a new section.
+            if section == "crit":
+                crit += 1
+            elif section == "warn":
+                warn += 1
+            continue
         if stripped.startswith("#"):
             if "critical" in low or "🔴" in stripped:
                 section = "crit"
@@ -224,24 +277,10 @@ def _designate_files_for_correction(
 
 
 # ---------------------------------------------------------------------------
-# Structured findings (parse model markdown -> per-finding objects; re-render)
+# Structured findings (native JSON structured output -> per-finding objects)
 # ---------------------------------------------------------------------------
 
 SEVERITY_ORDER = ("🔴 Critical", "🟡 Warning", "🟢 Optimization")
-_FIX_RE = re.compile(
-    r"(?i)\b(fix|remediation|suggest(?:ion)?|recommend(?:ation)?)\b\s*[:\-—]\s*(.+)$"
-)
-
-
-def _severity_for_heading(line: str) -> str | None:
-    low = line.lower()
-    if "🔴" in line or "critical" in low:
-        return "🔴 Critical"
-    if "🟡" in line or "warning" in low:
-        return "🟡 Warning"
-    if "🟢" in line or "optimization" in low:
-        return "🟢 Optimization"
-    return None
 
 
 def _finding_id(severity: str, title: str, file_path: str) -> str:
@@ -249,82 +288,68 @@ def _finding_id(severity: str, title: str, file_path: str) -> str:
     return f"f_{digest[:10]}"
 
 
-def _parse_bullet(body: str, severity: str) -> StructuredFinding:
-    # Title: first **bold** span if present.
-    title_match = re.search(r"\*\*(.+?)\*\*", body)
-    title = title_match.group(1).strip() if title_match else ""
-
-    # File path: first `code` token that looks like a path / location.
-    file_path = ""
-    for code in re.findall(r"`([^`]+)`", body):
-        if re.search(r"[./]", code) or re.search(r":\d", code):
-            file_path = code.strip()
-            break
-
-    # Strip the title span and the path token to get the prose body.
-    text = re.sub(r"\*\*.+?\*\*", "", body, count=1).strip() if title else body
-    if file_path:
-        text = text.replace(f"`{file_path}`", "").strip()
-    text = text.lstrip("—-:·• ").strip()
-
-    if not title:
-        title = (text.split(".")[0] or body).strip()[:100] or "Finding"
-
-    # Best-effort remediation split on a "fix/remediation/suggest" marker.
-    description, remediation = text, ""
-    fix_match = _FIX_RE.search(text)
-    if fix_match:
-        remediation = fix_match.group(2).strip()
-        description = text[: fix_match.start()].strip(" —-:·")
-
-    return new_finding(
-        id=_finding_id(severity, title, file_path),
-        severity=severity,
-        title=title,
-        file_path=file_path,
-        description=description,
-        remediation=remediation,
-    )
+def _canonical_severity(value: str) -> str:
+    """Map a model-emitted severity ("Critical" / "🔴 Critical" / …) to the
+    canonical emoji-tagged label the rest of the system renders and counts on."""
+    text = value or ""
+    low = text.lower()
+    if "🔴" in text or "critical" in low:
+        return "🔴 Critical"
+    if "🟢" in text or "optim" in low:
+        return "🟢 Optimization"
+    # Warning is the safe default bucket for anything unrecognized.
+    return "🟡 Warning"
 
 
-def _extract_findings(report: str) -> List[StructuredFinding]:
-    """Parse a compiled markdown report into per-finding objects.
+def _findings_from_schema(items: List[FindingSchema]) -> List[StructuredFinding]:
+    """Convert the compiler's native structured output into the UI's
+    `StructuredFinding` objects (adding the curation defaults), normalizing
+    severity and assigning stable, de-duplicated ids.
 
-    Heuristic: walk the severity sections (🔴/🟡/🟢) and turn each top-level
-    bullet into a StructuredFinding. Non-finding sections (Summary, Severity
-    Overview, Recommended Next Steps) have no severity marker, so their lines are
-    ignored.
+    This replaces the old markdown-regex heuristic: the model now hands us typed
+    fields directly, so there is nothing to parse — only to normalize.
     """
     findings: List[StructuredFinding] = []
-    severity: str | None = None
     seen_ids: set[str] = set()
-    for raw in (report or "").splitlines():
-        line = raw.strip()
-        if line.startswith("#"):
-            severity = _severity_for_heading(line)
-            continue
-        if severity and line.startswith(("- ", "* ", "• ")):
-            body = line[2:].strip()
-            if not body:
-                continue
-            finding = _parse_bullet(body, severity)
-            # De-dup on id; disambiguate genuine collisions.
-            fid = finding["id"]
-            if fid in seen_ids:
-                fid = f"{fid}_{len(findings)}"
-                finding["id"] = fid
-            seen_ids.add(fid)
-            findings.append(finding)
+    for item in items:
+        severity = _canonical_severity(item.severity)
+        title = (item.title or "").strip() or "Finding"
+        file_path = (item.file_path or "").strip()
+        finding = new_finding(
+            id=_finding_id(severity, title, file_path),
+            severity=severity,
+            title=title,
+            file_path=file_path,
+            description=(item.description or "").strip(),
+            remediation=(item.remediation or "").strip(),
+        )
+        # De-dup on id; disambiguate genuine collisions.
+        fid = finding["id"]
+        if fid in seen_ids:
+            fid = f"{fid}_{len(findings)}"
+            finding["id"] = fid
+        seen_ids.add(fid)
+        findings.append(finding)
     return findings
 
 
-def _render_findings_report(findings: List[StructuredFinding]) -> str:
+def _render_findings_report(
+    findings: List[StructuredFinding], summary: str | None = None
+) -> str:
     """Render a clean severity-ranked markdown report from structured findings,
-    appending an Approver Note blockquote under any finding that has one."""
+    appending an Approver Note blockquote under any finding that has one.
+
+    `summary` is the model's executive summary (used when rendering a fresh
+    compiled report); when omitted (e.g. the HITL re-compile in `finalize_node`)
+    a count-based summary line is generated instead.
+    """
     counts = {s: sum(1 for f in findings if f.get("severity") == s) for s in SEVERITY_ORDER}
 
+    summary = (summary or "").strip()
     lines = ["## Summary"]
-    if findings:
+    if summary:
+        lines.append(summary)
+    elif findings:
         lines.append(
             f"{len(findings)} accepted finding(s): "
             + ", ".join(f"{counts[s]} {s}" for s in SEVERITY_ORDER)
@@ -466,12 +491,16 @@ def quick_review_node(state: CodeReviewState, config: RunnableConfig = None) -> 
         f"Do a quick review of the following {language} source files.\n\n"
         f"{_format_source_files(state.get('source_files', {}))}"
     )
-    report = _run(nebius_mini_client, _QUICK_SYSTEM.format(language=language), human, config)
+    structured = _run_structured(
+        nebius_mini_client, _QUICK_SYSTEM.format(language=language), human, config
+    )
+    findings = _findings_from_schema(structured.findings)
+    report = _render_findings_report(findings, summary=structured.executive_summary)
     files_to_correct = _designate_files_for_correction(report, state.get("source_files", {}))
     return {
         "final_report": report,
         "files_to_correct": files_to_correct,
-        "structured_findings": _extract_findings(report),
+        "structured_findings": findings,
     }
 
 
@@ -491,12 +520,16 @@ def compiler_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict
         "## Test Coverage Findings\n"
         f"{state.get('test_coverage_findings') or '_No test findings._'}"
     )
-    report = _run(compiler_client, _COMPILER_SYSTEM.format(language=language), human, config)
+    structured = _run_structured(
+        compiler_client, _COMPILER_SYSTEM.format(language=language), human, config
+    )
+    findings = _findings_from_schema(structured.findings)
+    report = _render_findings_report(findings, summary=structured.executive_summary)
     files_to_correct = _designate_files_for_correction(report, state.get("source_files", {}))
     return {
         "final_report": report,
         "files_to_correct": files_to_correct,
-        "structured_findings": _extract_findings(report),
+        "structured_findings": findings,
     }
 
 

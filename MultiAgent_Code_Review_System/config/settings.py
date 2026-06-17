@@ -70,9 +70,12 @@ nebius_client = nebius_sub_client
 
 # --- Checkpointer selection -------------------------------------------------
 # Swap the LangGraph checkpointer without touching graph.py:
-#   CHECKPOINTER_BACKEND=memory  -> MemorySaver (default; in-process RAM)
-#   CHECKPOINTER_BACKEND=sqlite  -> SqliteSaver (durable, file-local)
-CHECKPOINTER_BACKEND = os.getenv("CHECKPOINTER_BACKEND", "memory").strip().lower()
+#   CHECKPOINTER_BACKEND=sqlite  -> SqliteSaver (default; durable, file-local,
+#                                   low RAM, survives restarts)
+#   CHECKPOINTER_BACKEND=memory  -> MemorySaver (in-process RAM; ephemeral)
+# Default is durable on-disk so the HITL interrupt/resume survives a restart and
+# concurrent sessions don't accumulate in one process's heap.
+CHECKPOINTER_BACKEND = os.getenv("CHECKPOINTER_BACKEND", "sqlite").strip().lower()
 CHECKPOINT_DB_PATH = os.getenv("CHECKPOINT_DB_PATH", "checkpoints.sqlite")
 
 # --- Optional Anthropic client (unused by default; kept for easy swap-in) ---

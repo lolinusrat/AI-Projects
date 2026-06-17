@@ -49,7 +49,12 @@ Legend: **[SAY]** narration · **[SHOW]** on screen · **[DEMO]** live action.
 **[DEMO]** Paste a repo URL → **Run Multi-Agent Analysis**.
 
 **[SAY]** (while it runs)
-> "It clones the repo, triages, and runs the agents."
+> "It clones the repo and triages."
+
+**[SAY]** (as the heavy path fans out — call out Nebius natively)
+> "As the pipeline triggers on our Streamlit dashboard, notice that our parallel
+> specialist sub-agents are spinning up concurrently via Nebius Token Factory,
+> keeping our processing footprint fast and cost-efficient."
 
 **[SHOW]** The route caption.
 **[SAY]** "It tells me which path it took and *why* — the exact triggers."
@@ -58,23 +63,26 @@ Legend: **[SAY]** narration · **[SHOW]** on screen · **[DEMO]** live action.
 **[SAY]** "Critical / Warning / Optimization, de-duplicated, with file-and-line refs."
 
 **[SHOW]** The `🔧 Self-Correction` section + diff.
-**[SAY]** "And it didn't just *report* the bug — it *made the fix*: it rewrites the
-file, syntax-checks it **locally**, and shows the change as a diff. Important: it
-**never writes to your repository** — it doesn't commit, push, or open a PR."
+**[SAY]** "It didn't just *report* the bug — it *made the fix*: rewrites the file,
+syntax-checks **locally**, shows a diff. And it **never touches your repo** — no
+commit, push, or PR."
 
 **[DEMO]** In the curation panel, uncheck one finding, add a note, click
 **Confirm, Append Notes & Finalize**.
-**[SAY]** "I curate finding by finding — drop this false positive, annotate that
-one — and it re-compiles using only what I kept, then **exports** the report plus
-a git-applyable `.diff` and the patched files. So the developer team reviews the
-proposed fix and applies it on their own terms — the AI proposes, humans approve
-and merge."
+**[SAY]** "I curate finding by finding — drop a false positive, annotate another —
+and it re-compiles from only what I kept, then **exports** the report plus a
+git-applyable `.diff`. The AI proposes; humans approve and merge."
 
-**[SHOW]** *(optional, if time)* The LangSmith trace for this run.
-**[SAY]** "And the whole run is observable — every agent call is traced in
-LangSmith as a tree: triage, the debate, the parallel reviewers, the
-self-correction loop. I can filter runs by repo, language, complexity score, or
-path, and see exactly what each step cost in tokens and latency."
+**[SHOW]** Open the LangSmith trace for this run — call out LangSmith natively.
+**[SAY]**
+> "Now, let's open up LangSmith to inspect the internal distributed trace. You can
+> visually see the exact graph layout construct here: the clean split at our triage
+> gateway, the parallel execution tree, and the recursive cycles of our
+> self-correction loop when fixing critical syntax bugs."
+
+**[SAY]** (then make it concrete)
+> "Every call is a node here — and I can filter by repo, language, score, or path,
+> and see each step's tokens and latency."
 
 ---
 
@@ -87,8 +95,14 @@ path, and see exactly what each step cost in tokens and latency."
 > that drafts and locally tests the fix — without ever touching your repo — and a
 > human gate for trust. The AI does the heavy lifting and proposes a validated
 > patch; the developer team reviews and implements it. Cheap on the easy stuff,
-> rigorous on the risky stuff, 73 tests behind it. Thanks — happy to go deeper on
+> rigorous on the risky stuff, 89 tests behind it. Thanks — happy to go deeper on
 > any layer."
+
+**[SAY]** (land the task-completion point)
+> "By combining deterministic triage with a Human-in-the-Loop breakpoint, we ensure
+> complete developer task completion. The agent handles the bulk of the deep triage
+> and self-repair loops, but leaves ultimate decision-making control right at the
+> user's fingertips."
 
 ---
 
@@ -101,6 +115,7 @@ path, and see exactly what each step cost in tokens and latency."
 | "Does it change my repo?" | No — patches export as files + a `.diff`; you apply them. |
 | "Can I reject some findings?" | Yes — per-finding keep/reject + notes; the report re-compiles from what you keep. |
 | "Provider lock-in?" | LangChain clients, config-swappable; runs entirely on Nebius today. |
+| "Which models?" | Reasoning tier `deepseek-ai/DeepSeek-V3.2` (defender/compiler/auto-patch); sub-agents `Llama-3.3-70B`; light path `Qwen3-30B`. |
 | "How do you debug/observe it?" | LangSmith tracing — each run is a trace tree, filterable by repo, language, complexity score, and path, with per-call token/latency. |
 
 ## Pre-demo checklist
