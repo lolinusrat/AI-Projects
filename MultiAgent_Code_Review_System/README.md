@@ -6,6 +6,11 @@ subfolder of a monorepo), routes by complexity, runs an adversarial bug debate,
 auto-patches critical bugs, logs cross-run analytics, and gates the final report
 behind human approval.
 
+The pipeline is **language-agnostic** — triage, debate, patching, and reporting
+operate on source text and structural signals, not a single grammar. It has been
+validated end-to-end on both a **Python** project and a **Java (Spring Boot)**
+service, with no code changes between runs.
+
 ```
   START
     └─> triage_node            (zero-LLM complexity profile -> heavy | light)

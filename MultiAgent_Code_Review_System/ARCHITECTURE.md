@@ -192,7 +192,9 @@ The profile is fully explainable: it also returns `score_breakdown` (per-categor
 points), `triggers` (the human-readable reasons heavy was chosen), and
 `matched_risk_keywords`. API-import and risk-keyword detection are
 **language-agnostic** (Python, JS/TS, Go, Java, shell). The UI surfaces the
-triggers in the route caption.
+triggers in the route caption. The full pipeline has been validated end-to-end
+on both a Python project and a Java (Spring Boot) service — same code, no
+language-specific configuration.
 
 ## 6. Adversarial Debate Cycle (heavy path)
 

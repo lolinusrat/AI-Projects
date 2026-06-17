@@ -423,7 +423,9 @@ def build() -> None:
         "(per-category points), triggers (the reasons heavy was chosen), and "
         "matched_risk_keywords. API-import and risk-keyword detection are "
         "language-agnostic (Python, JS/TS, Go, Java, shell); the UI surfaces the "
-        "triggers in the route caption."
+        "triggers in the route caption. The full pipeline has been validated "
+        "end-to-end on both a Python project and a Java (Spring Boot) service "
+        "with no language-specific configuration between runs."
     )
 
     # 6. Adversarial debate

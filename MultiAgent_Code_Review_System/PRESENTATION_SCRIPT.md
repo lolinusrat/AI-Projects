@@ -110,6 +110,7 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 
 | Question | Answer |
 |---|---|
+| "Is it tied to one language?" | No — it's language-agnostic. Triage, debate, patching, and reporting work on source text and structural signals (Python, JS/TS, Go, Java, shell). Validated end-to-end on both a Python repo and a Java Spring Boot service, no code changes between runs. |
 | "Why not one big model call?" | Cost + precision: triage skips the heavy matrix for trivial files; the debate cuts false positives. |
 | "How is routing free?" | Deterministic Python scorer — zero LLM calls. |
 | "Does it change my repo?" | No — patches export as files + a `.diff`; you apply them. |
