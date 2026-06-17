@@ -102,7 +102,7 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 > that drafts and locally tests the fix — without ever touching your repo — and a
 > human gate for trust. The AI does the heavy lifting and proposes a validated
 > patch; the developer team reviews and implements it. Cheap on the easy stuff,
-> rigorous on the risky stuff, 116 tests behind it. Thanks — happy to go deeper on
+> rigorous on the risky stuff, 123 tests behind it. Thanks — happy to go deeper on
 > any layer."
 
 **[SAY]** (land the task-completion point)

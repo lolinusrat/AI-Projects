@@ -110,7 +110,7 @@ utils/repo.py         # language detection + caps (shared by MCP server); legacy
 utils/complexity.py   # compute_complexity_profile (triage heuristic)
 utils/analytics.py    # read-back of review_history -> trends dashboard (pandas)
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (116 tests)
+tests/                # pytest suite (123 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -355,8 +355,9 @@ three artifacts (the first two also as one-click downloads):
 | Unified diff | `CODE_REVIEW_PATCHES_<id>.diff` | Auto-patch fixes for critical bugs, in `git apply` format (`a/<path>` → `b/<path>`). |
 | Patched sources | `CODE_REVIEW_PATCHED_<id>/` | Full patched file contents at their original paths — a fallback if the diff won't apply cleanly. |
 
-Paths are relative to the **reviewed root**; for a `/tree/<branch>/<subdir>` review
-they start at that subfolder, so the diff is applied from inside it.
+Paths are relative to the **repository root**; for a `/tree/<branch>/<subdir>`
+review they include the subfolder prefix, so the diff is applied from the repo
+root (not from inside the subfolder).
 
 The engineering team then drives the fix through their **own** workflow — the
 review system is not in the path:
@@ -452,7 +453,7 @@ Environment (via `.env`, see `.env.example`):
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (116 tests):
+`pytest` suite under `tests/` (123 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import types
+from pathlib import Path
 
 import pytest
 
@@ -20,9 +21,10 @@ sys.argv = ["mcp_server.py", os.path.join(tempfile.mkdtemp(prefix="mcp_import_")
 
 import graph as graph_module  # noqa: E402
 import mcp_server  # noqa: E402
+import utils.mcp_client as mcp_client_mod  # noqa: E402
 from graph import build_run_config, triage_node  # noqa: E402
 from utils.mcp_client import connect_mcp_server  # noqa: E402
-from utils.repo import dominant_language_from_paths  # noqa: E402
+from utils.repo import MAX_FILE_BYTES, dominant_language_from_paths  # noqa: E402
 
 pytestmark = pytest.mark.skipif(
     __import__("shutil").which("git") is None, reason="git binary not available"
@@ -136,6 +138,53 @@ def test_read_escape_raises(sandbox):
         mcp.clone(url)
         with pytest.raises(Exception):
             mcp.read("../../../etc/passwd")
+
+
+def test_read_oversized_file_raises(sandbox):
+    url = _make_repo({"big.py": "a" * (MAX_FILE_BYTES + 1)})
+    with connect_mcp_server(sandbox) as mcp:
+        mcp.clone(url)
+        with pytest.raises(Exception, match="cap"):
+            mcp.read("big.py")
+
+
+def test_read_binary_file_raises(sandbox):
+    """A non-UTF-8 file is rejected rather than returning mojibake."""
+    src = tempfile.mkdtemp(prefix="mcp_bin_")
+    (Path(src) / "blob.py").write_bytes(b"\x89PNG\r\n\x1a\n\xff\xfe\x00bad")
+    for cmd in (["git", "init", "-q"], ["git", "add", "-A"], ["git", "commit", "-qm", "i"]):
+        subprocess.run(cmd, cwd=src, check=True, env=_GIT_ENV, capture_output=True)
+    with connect_mcp_server(sandbox) as mcp:
+        mcp.clone(f"file://{src}")
+        with pytest.raises(Exception):
+            mcp.read("blob.py")
+
+
+def test_list_directory_escape_and_non_dir(sandbox):
+    url = _make_repo({"app.py": "x = 1\n"})
+    with connect_mcp_server(sandbox) as mcp:
+        mcp.clone(url)
+        with pytest.raises(Exception):
+            mcp.list_dir("../..")          # escape
+        with pytest.raises(Exception):
+            mcp.list_dir("app.py")         # not a directory
+
+
+def test_startup_failure_raises(monkeypatch, sandbox):
+    """A server that can't launch surfaces as a clean RuntimeError, not a hang."""
+    monkeypatch.setattr(mcp_client_mod, "_SERVER_SCRIPT", Path("/nonexistent/nope.py"))
+    with pytest.raises(RuntimeError):
+        with connect_mcp_server(sandbox):
+            pass
+
+
+def test_triage_empty_repo_routes_light(sandbox):
+    """A repo with no reviewable code files yields an empty manifest + light route."""
+    url = _make_repo({"README.md": "# docs only\n", "data.json": "{}\n"})
+    out = triage_node({"repo_url": url, "workspace_path": sandbox})
+    assert out["file_manifest"] == []
+    assert out["route"] == "light"
+    assert "source_files" not in out
 
 
 def test_session_reusable_then_torn_down(sandbox):

@@ -26,10 +26,11 @@ as one-click downloads in the UI):
 > bugs. Findings that were informational, or that you rejected in the panel, are
 > reported but **not** patched — those are yours to address manually.
 
-> **Path scope:** paths in the diff are relative to the **reviewed root**. If you
-> reviewed a subfolder via a GitHub `/tree/<branch>/<subdir>` URL, the paths start
-> at that subfolder (e.g. `src/main/java/...`), so apply the diff from **inside
-> that subfolder** in your clone.
+> **Path scope:** paths in the diff are relative to the **repository root**. If you
+> reviewed a subfolder via a GitHub `/tree/<branch>/<subdir>` URL, the paths
+> **include the subfolder prefix** (e.g. `test_code_review/app/src/main/java/...`),
+> so apply the diff from the **repository root** of your clone — not from inside the
+> subfolder.
 
 ---
 
@@ -54,7 +55,7 @@ Confirm the diff applies cleanly against your current tree **before** changing
 anything:
 
 ```bash
-# from the repo root (or the reviewed subfolder, see "Path scope" above)
+# from the repository root (paths are repo-root-relative, see "Path scope" above)
 git apply --check CODE_REVIEW_PATCHES.diff
 ```
 

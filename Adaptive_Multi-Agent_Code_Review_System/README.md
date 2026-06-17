@@ -151,5 +151,5 @@ key is set are captured.
 ## Tests
 
 ```bash
-uv run pytest          # 116 tests
+uv run pytest          # 123 tests
 ```
