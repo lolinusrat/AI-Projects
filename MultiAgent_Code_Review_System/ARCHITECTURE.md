@@ -230,19 +230,32 @@ before consolidation.
 
 ## 8. Historical Analytics DB
 
+**Function.** The history file (`code_review_history.db`) is the system's
+**cross-run memory**: a compact, append-only ledger that records one row of
+metadata per completed review. It is the *only* state that persists *between*
+reviews — distinct from the per-run report (a single review's output) and the
+LangGraph checkpointer (mid-run state for HITL resume). Its purpose is
+longitudinal observability: tracking how many criticals/warnings a repo accrues
+over time, which languages and routes are exercised, and how review volume
+trends — without re-running or re-reading past reviews. It deliberately stores
+**only severity counts and metadata, never source code or finding text**, so the
+ledger stays tiny and carries no sensitive payload.
+
 `db_logger_node` connects via SQLAlchemy to a local SQLite DB
 (`ANALYTICS_DB_URL`, default `sqlite:///code_review_history.db`) using
 `connect_args={"check_same_thread": False}`, creates the table if absent, and
-inserts one row per run. Writes are best-effort (wrapped in try/except) so
-analytics never break a review.
+inserts one row per run. It is the single chokepoint both paths pass through
+before the HITL interrupt, so every review is logged exactly once. Writes are
+best-effort (wrapped in try/except) so analytics never break a review.
 
 ```
 review_history(id, repo_url, target_language, route, created_at,
                critical_count, warning_count)
 ```
 
-Severity counts are parsed from the final report so the UI can show historical
-trends later.
+Severity counts are parsed from the final report. The table is **write-only
+today** (each run appends a row); reading it back to surface historical trends in
+the UI is a planned enhancement (see §15).
 
 ## 9. Human-in-the-Loop Mechanism
 
@@ -274,6 +287,42 @@ with **per-finding curation** rather than a single yes/no:
 > Findings arrive as typed JSON — there is no fragile markdown parsing to fail; if
 > the endpoint can't satisfy structured output the node degrades to an empty report
 > and `finalize_node` falls back to the prior report.
+
+### 9.1 Remediation & Deployment Workflow (non-invasive by design)
+
+The system is **advisory**: it emits artifacts and **never writes to, commits to,
+or pushes to the reviewed repository**. This preserves workspace trust and leaves
+the developer in full control of their own Git history. On approval the UI exports
+three artifacts (the first two also as one-click downloads):
+
+| Artifact | Name | Role |
+|---|---|---|
+| Curated report | `CODE_REVIEW_FINDINGS_<id>.md` | Reviewer-approved, severity-ranked findings — the audit trail / PR description source. |
+| Unified diff | `CODE_REVIEW_PATCHES_<id>.diff` | Auto-patch fixes for critical bugs, in `git apply` format (`a/<path>` → `b/<path>`). |
+| Patched sources | `CODE_REVIEW_PATCHED_<id>/` | Full patched file contents at their original paths — a fallback if the diff won't apply cleanly. |
+
+Paths are relative to the **reviewed root**; for a `/tree/<branch>/<subdir>` review
+they start at that subfolder, so the diff is applied from inside it.
+
+The engineering team then drives the fix through their **own** workflow — the
+review system is not in the path:
+
+1. **Branch** off `main` in their own clone (the tool never had write access).
+2. **Dry-run** `git apply --check CODE_REVIEW_PATCHES.diff`; on drift, fall back to
+   `--3way` or the `CODE_REVIEW_PATCHED_<id>/` files.
+3. **Apply** `git apply CODE_REVIEW_PATCHES.diff`.
+4. **Review every hunk** against the findings report (patches are LLM-generated)
+   and handle any non-patched findings manually.
+5. **Build & test** with the project's real gates (the in-loop `test_runner_node`
+   is only a syntax-level check, not the full suite).
+6. **Commit** referencing the report, **open a PR**, and paste the curated
+   findings into the description.
+7. **Deploy** through the normal pipeline: human PR approval → CI → merge → CD.
+
+This yields two distinct human gates — in-app finding curation, then PR review —
+with a plain diff + Markdown handoff that needs no proprietary integration. See
+[REMEDIATION_WORKFLOW.md](REMEDIATION_WORKFLOW.md) for the full step-by-step with
+commands.
 
 ## 10. Tech Stack
 

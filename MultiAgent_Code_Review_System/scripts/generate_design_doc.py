@@ -473,11 +473,24 @@ def build() -> None:
     # 8. Analytics DB
     doc.add_heading("8. Historical Analytics DB", level=1)
     doc.add_paragraph(
+        "Function: the history file (code_review_history.db) is the system's "
+        "cross-run memory — a compact, append-only ledger that records one row of "
+        "metadata per completed review. It is the only state that persists between "
+        "reviews, distinct from the per-run report (a single review's output) and "
+        "the LangGraph checkpointer (mid-run state for HITL resume). Its purpose is "
+        "longitudinal observability: tracking how many criticals/warnings a repo "
+        "accrues over time, which languages and routes are exercised, and how "
+        "review volume trends — without re-running or re-reading past reviews. It "
+        "deliberately stores only severity counts and metadata, never source code "
+        "or finding text, so the ledger stays tiny and carries no sensitive payload."
+    )
+    doc.add_paragraph(
         "db_logger_node connects via SQLAlchemy to a local SQLite DB "
         "(ANALYTICS_DB_URL, default sqlite:///code_review_history.db) using "
         "connect_args={\"check_same_thread\": False}, creates the table if absent, "
-        "and inserts one row per run. Writes are best-effort (try/except) so "
-        "analytics never break a review."
+        "and inserts one row per run. It is the single chokepoint both paths pass "
+        "through before the HITL interrupt, so every review is logged exactly once. "
+        "Writes are best-effort (try/except) so analytics never break a review."
     )
     _mono(
         doc,
@@ -485,8 +498,9 @@ def build() -> None:
         "               critical_count, warning_count)",
     )
     doc.add_paragraph(
-        "Severity counts are parsed from the final report so the UI can show "
-        "historical trends later."
+        "Severity counts are parsed from the final report. The table is write-only "
+        "today (each run appends a row); reading it back to surface historical "
+        "trends in the UI is a planned enhancement."
     )
 
     # 9. HITL
@@ -522,6 +536,56 @@ def build() -> None:
         "Because findings arrive as typed JSON, there is no fragile markdown parsing to "
         "fail; if the endpoint can't satisfy structured output the node degrades to an "
         "empty report and finalize_node falls back to the prior report."
+    )
+
+    # 9.1 Remediation & deployment workflow
+    doc.add_heading("9.1 Remediation & Deployment Workflow", level=2)
+    doc.add_paragraph(
+        "The system is advisory: it emits artifacts and never writes to, commits "
+        "to, or pushes to the reviewed repository. This preserves workspace trust "
+        "and leaves the developer in full control of their own Git history. On "
+        "approval the UI exports three artifacts (the first two also as one-click "
+        "downloads):"
+    )
+    _table(
+        doc,
+        ["Artifact", "Name", "Role"],
+        [
+            ["Curated report", "CODE_REVIEW_FINDINGS_<id>.md",
+             "Reviewer-approved, severity-ranked findings; the audit trail / PR description source."],
+            ["Unified diff", "CODE_REVIEW_PATCHES_<id>.diff",
+             "Auto-patch fixes for critical bugs, in git apply format (a/<path> -> b/<path>)."],
+            ["Patched sources", "CODE_REVIEW_PATCHED_<id>/",
+             "Full patched file contents at their original paths; a fallback if the diff won't apply cleanly."],
+        ],
+    )
+    doc.add_paragraph(
+        "Paths are relative to the reviewed root; for a /tree/<branch>/<subdir> "
+        "review they start at that subfolder, so the diff is applied from inside "
+        "it. The engineering team then drives the fix through their own workflow "
+        "— the review system is not in the path:"
+    )
+    _numbers(
+        doc,
+        [
+            "Branch off main in their own clone (the tool never had write access).",
+            "Dry-run git apply --check CODE_REVIEW_PATCHES.diff; on drift, fall back "
+            "to --3way or the CODE_REVIEW_PATCHED_<id>/ files.",
+            "Apply git apply CODE_REVIEW_PATCHES.diff.",
+            "Review every hunk against the findings report (patches are "
+            "LLM-generated) and handle any non-patched findings manually.",
+            "Build and test with the project's real gates — the in-loop "
+            "test_runner_node is only a syntax-level check, not the full suite.",
+            "Commit referencing the report, open a PR, and paste the curated "
+            "findings into the description.",
+            "Deploy through the normal pipeline: human PR approval -> CI -> merge -> CD.",
+        ],
+    )
+    doc.add_paragraph(
+        "This yields two distinct human gates — in-app finding curation, then PR "
+        "review — with a plain diff + Markdown handoff that needs no proprietary "
+        "integration. The full step-by-step with commands lives in "
+        "REMEDIATION_WORKFLOW.md."
     )
 
     # 10. Tech stack

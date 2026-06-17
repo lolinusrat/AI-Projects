@@ -38,6 +38,9 @@ design (incl. the architecture diagram).
 - **Human-in-the-loop curation** — the graph interrupts after logging; you keep
   or reject each finding individually and add notes, and the report is
   re-compiled from only the findings you accept.
+- **Non-invasive remediation** — the system never writes to your repo; it exports
+  a `git apply`-able diff + curated report you ship through your own branch/PR/CI.
+  See [REMEDIATION_WORKFLOW.md](REMEDIATION_WORKFLOW.md).
 
 ## Model tiers (Nebius, OpenAI-compatible)
 
