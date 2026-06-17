@@ -12,6 +12,15 @@ reasoning model) or a **light single-pass** review on a fast mini model. A
 syntactically, and a **SQLite analytics logger** records every run for
 cross-run trends. A Streamlit UI drives the stateful LangGraph execution.
 
+Repository ingestion is decoupled into a dedicated **Git/Filesystem MCP server**
+(Model Context Protocol over stdio JSON-RPC). Rather than passing the whole
+codebase into the graph as one monolithic string, `triage_node` clones the repo
+into an **isolated sandbox** via the MCP `git_clone` tool and records a
+`file_manifest`; every downstream node then **lazily reads** only the files it
+needs through `read_file`. The full corpus never enters the checkpointed state —
+only serializable handles (`workspace_path`, `file_manifest`) — and the live MCP
+session is held on a worker thread, never serialized (see §3.6).
+
 ## 2. Design Goals
 
 | Goal | How it's met |
@@ -25,7 +34,8 @@ cross-run trends. A Streamlit UI drives the stateful LangGraph execution.
 | **Statefulness** | Config-swappable checkpointer (`SqliteSaver` by default ↔ `MemorySaver`) + a per-session `thread_id` (UI). |
 | **Provider flexibility** | LangChain `BaseChatModel` clients, tiered (sub / compiler / mini); swapping providers is a one-line change. |
 | **Bounded cost / context** | Repo parsing caps file count, per-file size, and total bytes. |
-| **Input safety** | The reviewed repo is untrusted: source is wrapped in `<untrusted_source_code>` delimiters and every agent prompt carries an injection guard, so crafted code (comments/strings/embedded prompts) can't hijack the reviewer. |
+| **Decoupled ingestion / context isolation** | A Git/Filesystem **MCP server** owns clone + file reads; the graph holds only `workspace_path` + `file_manifest`, loading file contents lazily on demand (§3.6). |
+| **Input safety** | The reviewed repo is untrusted: source is wrapped in `<untrusted_source_code>` delimiters and every agent prompt carries an injection guard, so crafted code (comments/strings/embedded prompts) can't hijack the reviewer. The MCP server additionally confines every path to the sandbox (no `..`/symlink escape). |
 
 ## 3. Architecture
 
@@ -37,7 +47,10 @@ See **Figure 1** (in `DESIGN_DOCUMENT.docx`) for the visual schematic.
 > (`SqliteSaver` by default for durable on-disk state, or `MemorySaver` via
 > config), which is also what
 > enables the interrupt/resume of the human-in-the-loop gate. The dashed envelope
-> in Figure 1 marks this checkpointed shared state.
+> in Figure 1 marks this checkpointed shared state. Note that the **source corpus
+> is deliberately *not* in that envelope** — only the `workspace_path` +
+> `file_manifest` handles are checkpointed; file contents are pulled from the MCP
+> sandbox on demand (§3.6), so the checkpoint stays small.
 
 ### Graph topology
 
@@ -87,14 +100,17 @@ See **Figure 1** (in `DESIGN_DOCUMENT.docx`) for the visual schematic.
 ### Module layout
 
 ```
-app.py                # Streamlit UI: clone -> invoke -> display -> approve/reject
-graph.py              # Nodes, prompts, cycles, StateGraph wiring, checkpointer
+app.py                # Streamlit UI: invoke (clone via MCP) -> display -> approve/reject
+graph.py              # Nodes, prompts, cycles, StateGraph wiring, checkpointer, lazy loader
+mcp_server.py         # Git/Filesystem MCP server (stdio): git_clone, list_directory, read_file
 schema/state.py       # CodeReviewState (TypedDict)
 config/settings.py    # nebius_sub_client, compiler_client, nebius_mini_client
-utils/repo.py         # clone_and_parse_repo + URL parsing + language detection
+utils/mcp_client.py   # connect_mcp_server(workspace_path) — sync stdio MCP session
+utils/repo.py         # language detection + caps (shared by MCP server); legacy clone_and_parse_repo
 utils/complexity.py   # compute_complexity_profile (triage heuristic)
+utils/analytics.py    # read-back of review_history -> trends dashboard (pandas)
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (89 tests)
+tests/                # pytest suite (116 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -109,9 +125,12 @@ tests/                # pytest suite (89 tests)
 
 | Field | Type | Written by |
 |-------|------|-----------|
-| `source_files` | `Dict[str, str]` | caller (UI) |
-| `target_language` | `str` | caller (UI) |
-| `repo_url` | `Optional[str]` | caller (UI) — for analytics |
+| `repo_url` | `Optional[str]` | caller (UI) — cloned via MCP + analytics |
+| `workspace_path` | `str` | caller (UI) — isolated MCP sandbox dir |
+| `file_manifest` | `List[str]` | `triage_node` — paths discovered post-clone |
+| `loaded_files_cache` | `Dict[str, str]` | reserved lazy-read cache (loader returns content transiently) |
+| `source_files` | `Dict[str, str]` | caller (UI) — **legacy/transitional** (pasted-code path only) |
+| `target_language` | `str` | caller (UI) or inferred by `triage_node` from the manifest |
 | `complexity_profile` | `Optional[Dict]` | `triage_node` |
 | `route` | `Optional[str]` (`heavy`/`light`) | `triage_node` |
 | `raw_bug_claims` | `Optional[str]` | `accuser_node` |
@@ -155,15 +174,46 @@ verify, and persist. The agent roster (the purple nodes in Figure 1):
 | **Barrier synchronization** | `compiler_node` is declared `defer=True` so it waits for all heavy branches before reducing. |
 | **Human-in-the-loop (HITL) gate** | a static interrupt + per-finding curation step before finalization. |
 
+### 3.6 MCP Ingestion Layer (decoupled clone + lazy reads)
+
+Repository access is brokered by a dedicated **Git/Filesystem MCP server**
+(`mcp_server.py`) so the graph never holds the whole codebase as one string.
+
+- **Server (`mcp_server.py`)** — a stdio JSON-RPC MCP server (FastMCP) exposing
+  three sandbox-scoped tools: `git_clone(repo_url, branch?)` (shallow-clones into
+  the sandbox, returns the discovered `file_manifest`), `list_directory(rel_path)`,
+  and `read_file(rel_path)`. Every path resolves *inside* the sandbox root; `..`,
+  absolute paths, and symlink escapes are rejected. The server reuses
+  `LANG_BY_EXT` / `SKIP_DIRS` / `MAX_FILE_BYTES` from `utils/repo.py` so its notion
+  of "a reviewable file" can't drift from the legacy parser. (Named `mcp_server.py`
+  — not an `mcp/` package — to avoid shadowing the installed `mcp` SDK.)
+- **Client (`utils/mcp_client.py`)** — `connect_mcp_server(workspace_path)` is a
+  context manager that spawns the server over stdio on a **dedicated worker
+  thread**, holds the session open for the `with` block, and tears it down on
+  exit. It exposes a synchronous facade (`clone`, `list_dir`, `read`). The live
+  session lives only on that thread — it is **never stored in state**, so the
+  `SqliteSaver` checkpointer only ever serializes plain handles.
+- **Loader (`_load_review_files` in `graph.py`)** — the single chokepoint every
+  review node uses to obtain source. It serves the in-state `source_files` bridge
+  when present (legacy/pasted path, zero I/O) and otherwise lazily reads the
+  `file_manifest` (or a subset of paths) from the sandbox via MCP. Because all
+  consumers funnel through it, ingestion strategy is swappable in one place.
+
+**Checkpointer safety.** Triage clones and *transiently* reads contents to compute
+the zero-LLM score, but on the MCP path it persists only `workspace_path` +
+`file_manifest` — never the corpus. Downstream nodes re-read on demand. This keeps
+each `SqliteSaver` superstep small and survives interrupt/resume (the sandbox
+outlives the run until the UI cleans it up on reject / new review).
+
 ## 4. Data Flow
 
-1. **Input** — user pastes a repo URL; `clone_and_parse_repo` shallow-clones it
-   (subfolder `/tree/<branch>/<subdir>` URLs supported), skips vendored/build
-   dirs and binaries, and returns `{path: content}` + the dominant
-   `target_language`.
-2. **Invoke** — UI seeds `CodeReviewState` (incl. `repo_url`) and calls
-   `graph.invoke(initial, {"configurable": {"thread_id": <per-session id>}})`.
-3. **Triage** — `triage_node` sets `route`.
+1. **Input** — user enters a repo URL; the UI creates an isolated `workspace_path`
+   sandbox and seeds `CodeReviewState` with `repo_url` + `workspace_path` (no
+   pre-clone). Subfolder `/tree/<branch>/<subdir>` URLs are still supported.
+2. **Invoke** — UI calls `graph.invoke(initial, build_run_config(thread_id, repo_url))`.
+   `triage_node` clones via the MCP `git_clone` tool into the sandbox, records the
+   `file_manifest`, and infers `target_language` from it.
+3. **Triage** — `triage_node` scores the (transiently read) files and sets `route`.
 4. **Review** — *heavy:* accuser → defender debate + security/tests, consolidated
    by `compiler_node`. *light:* one `quick_review_node` call.
 5. **Self-correction** — if files are designated, `auto_patch_node` ↔
@@ -253,9 +303,13 @@ review_history(id, repo_url, target_language, route, created_at,
                critical_count, warning_count)
 ```
 
-Severity counts are parsed from the final report. The table is **write-only
-today** (each run appends a row); reading it back to surface historical trends in
-the UI is a planned enhancement (see §15).
+Severity counts are parsed from the final report. **Both sides are implemented:**
+`db_logger_node` appends a row per run (write side), and the Streamlit UI reads the
+ledger back via `utils/analytics.py` to render a **Cross-Run Analytics & Trends**
+dashboard — headline metrics (total runs, cumulative criticals/warnings, distinct
+repos), a findings-over-time line chart, and runs-by-language / heavy-vs-light bar
+charts. Reads are best-effort: a missing DB/table degrades to an empty-state
+caption rather than raising.
 
 ## 9. Human-in-the-Loop Mechanism
 
@@ -333,9 +387,9 @@ commands.
 | Sub-agent model | **Nebius** `meta-llama/Llama-3.3-70B-Instruct` |
 | Reasoning tier (defense/compile/patch) | **Nebius** `deepseek-ai/DeepSeek-V3.2` |
 | Mini model (light path) | **Nebius** `Qwen/Qwen3-30B-A3B-Instruct-2507` |
-| Analytics | **SQLAlchemy** + **SQLite** |
+| Analytics | **SQLAlchemy** + **SQLite** (write); **pandas** + Streamlit charts (read-back trends) |
 | UI | **Streamlit** |
-| Repo ingestion | **git** shallow clone + stdlib `os.walk` |
+| Repo ingestion | **Model Context Protocol** — `mcp` SDK (FastMCP, stdio) + `langchain-mcp-adapters`; server wraps **git** shallow clone + stdlib `os.walk` |
 | Config | **python-dotenv** |
 | Packaging / env | **uv** + `pyproject.toml` |
 | Tests / tooling | **pytest**, **matplotlib** (diagram), **python-docx** (design doc) |
@@ -369,7 +423,7 @@ conversational agent memory. Memory is managed at several levels:
 |---------|----------|
 | **Working memory (one run)** | A single shared `CodeReviewState` dict (the blackboard) holds everything passed between nodes. Nodes write **disjoint keys**, so the parallel fan-out merges without copies or write conflicts — only the slices actually needed are kept. |
 | **Checkpointer memory** | The default `SqliteSaver` keeps each thread's state on **disk** (durable, low RAM, survives restarts, and live sessions don't accumulate in one heap). `MemorySaver` is the opt-out: state in **process RAM** (fast but ephemeral, lost on restart, *all* sessions share one heap) — a durability-vs-speed switch via `CHECKPOINTER_BACKEND`. |
-| **Model context memory (token budget)** | The reviewed repo is the dominant memory cost. `utils/repo.py` caps it hard — `MAX_FILES=80`, `MAX_FILE_BYTES=80K`, `MAX_TOTAL_BYTES=400K`, `MAX_TOTAL_TOKENS=120K` — so the payload (and the model's context-window usage) can never blow up. The compiler then consolidates *findings strings*, not raw files, keeping downstream prompts small. |
+| **Model context memory (token budget)** | The reviewed repo is the dominant memory cost. The MCP server caps each `read_file` at `MAX_FILE_BYTES`, and the legacy parser caps `MAX_FILES=80` / `MAX_TOTAL_BYTES=400K` / `MAX_TOTAL_TOKENS=120K`. Crucially the corpus is **not** carried in checkpointed state — nodes read files lazily via MCP — so the per-superstep state stays small. The compiler then consolidates *findings strings*, not raw files, keeping downstream prompts small. |
 | **Bounded loops** | The self-correction loop is capped at `MAX_CORRECTION_ATTEMPTS = 3` (tracked by `correction_attempts`), so state can't grow unbounded through retries. |
 | **No conversational memory** | Each review is independent — no chat history or context accumulated across runs. The only *persistent* "memory" is the compact **SQLite analytics DB** (one small row per run: repo, language, severity counts), used for trend analysis, not agent context. |
 | **Per-session isolation** | Each browser session gets its own `thread_id` and state; Streamlit `session_state` holds only the current report/findings and is reset on a new review, so UI memory stays bounded. |
@@ -398,13 +452,22 @@ Environment (via `.env`, see `.env.example`):
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (89 tests):
+`pytest` suite under `tests/` (116 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
   scoping, error paths).
 - `test_complexity.py` — the triage heuristic (risk keywords, inline SQL, large
   LOC, many imports, blank-line handling, empty input).
+- `test_mcp.py` — the MCP ingestion layer over a real `file://` clone: the
+  server's `_safe_path` containment guard (in-sandbox allowed, `..`/abs/symlink
+  escapes rejected), the sync client lifecycle (clone → manifest, lazy read,
+  re-usable then torn-down session), the `_load_review_files` chokepoint
+  (bridge / lazy-full / lazy-subset / missing-skip), and the triage MCP-path
+  invariant that the corpus is **not** persisted to state.
+- `test_analytics.py` — the `review_history` read-back: typed load, summary
+  metrics, per-language / per-route aggregation, findings-over-time ordering,
+  and empty/missing-DB/no-table degradation.
 - `test_graph.py` — helpers (severity counts, file designation, syntax check,
   code-fence extraction), triage/router, the adversarial debate nodes, the
   light path, the compiler, the self-correction loop (patch / validate / retry /
@@ -428,7 +491,11 @@ Run: `uv run pytest`
   formula to an ultra-lightweight semantic / embedding classifier to eliminate
   over-routing expense while keeping triage near-zero-latency and LLM-free in the
   hot path.
-- **No retrieval (RAG)** — the whole (capped) file set is sent each call.
+- **No retrieval (RAG)** — ingestion is lazy (MCP `read_file` on demand), but the
+  review *agents* still each embed the files they review in-prompt; there is no
+  embedding/relevance retrieval to send only the most relevant chunks. MCP makes
+  selective, per-node loading a one-place change (`_load_review_files`) when that
+  optimization is added.
 - **Structured-output dependency** — findings now come from the compiler via
   `with_structured_output(FinalReportSchema)` (native JSON), which removed the old
   fragile markdown parser. The trade-off is a dependency on the inference endpoint

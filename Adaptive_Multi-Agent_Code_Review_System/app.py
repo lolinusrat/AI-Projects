@@ -2,18 +2,21 @@
 
 Drives the LangGraph human-in-the-loop flow:
 
-  1. Clone + parse a public repo -> {source_files, target_language}.
-  2. Invoke the graph; it interrupts *after* the compiler node (per
-     `interrupt_after=["compiler_node"]` in graph.py), leaving a draft
+  1. Create an isolated sandbox and seed state with `repo_url` + `workspace_path`;
+     ingestion happens *inside* the graph — `triage_node` clones the repo through
+     the Git/Filesystem MCP server and records a `file_manifest`. The full corpus
+     is never passed in or checkpointed; nodes read files lazily via MCP.
+  2. Invoke the graph; it interrupts *after* `db_logger_node` (per
+     `interrupt_after=["db_logger_node"]` in graph.py), leaving a draft
      `final_report` on the checkpointed state.
   3. Show the draft and a Human-in-the-Loop approval panel.
        - Approve & Export -> set approved_by_user=True, resume to END, write
-         CODE_REVIEW_FINDINGS.md.
-       - Reject & Clear   -> reset session state and wipe the cloned repo.
+         CODE_REVIEW_FINDINGS.md (+ patch artifacts).
+       - Reject & Clear   -> reset session state and wipe the sandbox.
 
-The compiled `graph` is a module-level singleton with an in-memory MemorySaver;
-Streamlit reruns re-import the cached module, so the checkpoint for our
-thread_id persists across button clicks within the running server process.
+The compiled `graph` is a module-level singleton with a config-selected
+checkpointer (SqliteSaver by default); Streamlit reruns re-import the cached
+module, so the checkpoint for our thread_id persists across button clicks.
 """
 
 from __future__ import annotations
@@ -25,10 +28,16 @@ import uuid
 
 import streamlit as st
 
-from graph import build_run_config, graph
+from graph import build_run_config, graph, load_review_files
 
+from utils.analytics import (
+    findings_over_time,
+    load_review_history,
+    runs_by_language,
+    runs_by_route,
+    summary_metrics,
+)
 from utils.patches import build_patch_diff
-from utils.repo import clone_and_parse_repo
 
 # --- Constants --------------------------------------------------------------
 CLONE_ROOT = ".tmp_repos"
@@ -150,21 +159,21 @@ def _reset_session() -> None:
 
 # --- Actions ----------------------------------------------------------------
 def run_analysis(repo_url: str) -> None:
-    """Clone, parse, and run the graph up to the post-compiler interrupt."""
-    clone_dir = _clone_dir()
-    with st.spinner("Cloning & parsing repository…"):
-        source_files, target_language = clone_and_parse_repo(repo_url, clone_dir)
+    """Run the graph (which clones via MCP) up to the post-logging interrupt.
 
-    if not source_files:
-        st.error("No reviewable source files were found in that repository.")
-        # Nothing to review — clean up the clone we just made.
-        shutil.rmtree(clone_dir, ignore_errors=True)
-        return
+    Ingestion now lives inside the graph: triage clones the repo through the
+    Git/FS MCP server into this session's sandbox and records the
+    `file_manifest` + language on state. The full corpus is never passed in or
+    checkpointed — downstream nodes read files lazily via MCP.
+    """
+    workspace_path = _clone_dir()
+    # Start from a clean sandbox so the in-graph `git clone` succeeds.
+    shutil.rmtree(workspace_path, ignore_errors=True)
 
     initial_state = {
-        "source_files": source_files,
-        "target_language": target_language,
         "repo_url": repo_url,
+        "workspace_path": workspace_path,
+        "target_language": None,        # inferred in-graph from the manifest
         "complexity_profile": None,
         "route": None,
         "raw_bug_claims": None,
@@ -177,24 +186,26 @@ def run_analysis(repo_url: str) -> None:
         "approved_by_user": False,
     }
 
-    with st.spinner(
-        f"Triaging & reviewing {len(source_files)} {target_language} file(s)…"
-    ):
-        # Attach LangSmith run metadata (repo, language, triage score, path).
-        run_config = build_run_config(
-            st.session_state.session_id, repo_url, source_files, target_language
-        )
+    with st.spinner("Cloning, triaging & reviewing repository…"):
+        # thread_id + LangSmith metadata; triage score is filled in-graph.
+        run_config = build_run_config(st.session_state.session_id, repo_url)
         # Returns when the graph interrupts after the chosen review path.
         graph.invoke(initial_state, run_config)
 
     snapshot = graph.get_state(_config())
+    manifest = snapshot.values.get("file_manifest") or []
+    if not manifest:
+        st.error("No reviewable source files were found in that repository.")
+        shutil.rmtree(workspace_path, ignore_errors=True)
+        _reset_session()
+        return
+
     st.session_state.final_report = snapshot.values.get("final_report")
     st.session_state.complexity_profile = snapshot.values.get("complexity_profile")
     st.session_state.route = snapshot.values.get("route")
     st.session_state.structured_findings = snapshot.values.get("structured_findings") or []
-    st.session_state.source_files = source_files
-    st.session_state.target_language = target_language
-    st.session_state.repo_path = clone_dir
+    st.session_state.target_language = snapshot.values.get("target_language")
+    st.session_state.repo_path = workspace_path
     st.session_state.phase = "awaiting_approval"
 
 
@@ -229,7 +240,9 @@ def approve_and_export() -> None:
     #   1) the patched file contents, written under CODE_REVIEW_PATCHED_<id>/
     #   2) a unified diff (CODE_REVIEW_PATCHES_<id>.diff), appliable via git apply
     patched = final_state.get("files_to_correct") or {}
-    originals = final_state.get("source_files") or {}
+    # Originals for the diff: lazily load just the patched files from the sandbox
+    # (or the in-state bridge on the legacy path) — the corpus isn't checkpointed.
+    originals = load_review_files(final_state, paths=list(patched)) if patched else {}
     diff = build_patch_diff(originals, patched)
     if diff:
         for path, code in patched.items():
@@ -293,6 +306,41 @@ def verify_telemetry_environment() -> None:
         print(f"[telemetry] verification skipped: {exc}")
 
 
+# --- Cross-run analytics dashboard ------------------------------------------
+def render_analytics_dashboard() -> None:
+    """Read the `review_history` ledger back and render cross-run trend charts.
+
+    This is the read-side counterpart to `db_logger_node`'s writes — the same
+    SQLite analytics DB, surfaced as longitudinal trends. Empty/missing DB
+    degrades to a friendly caption (the loader never raises).
+    """
+    df = load_review_history()
+    with st.expander("📈 Cross-Run Analytics & Trends", expanded=False):
+        metrics = summary_metrics(df)
+        if metrics["total_runs"] == 0:
+            st.caption(
+                "No reviews logged yet — run an analysis to start building history."
+            )
+            return
+
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Total runs", metrics["total_runs"])
+        c2.metric("Critical findings", metrics["total_critical"])
+        c3.metric("Warnings", metrics["total_warning"])
+        c4.metric("Repos reviewed", metrics["repos_reviewed"])
+
+        st.markdown("**Findings over time** (per run)")
+        st.line_chart(findings_over_time(df), color=["#c0392b", "#b45309"])
+
+        left, right = st.columns(2)
+        with left:
+            st.markdown("**Runs by language**")
+            st.bar_chart(runs_by_language(df))
+        with right:
+            st.markdown("**Heavy vs. light route**")
+            st.bar_chart(runs_by_route(df))
+
+
 # --- UI ---------------------------------------------------------------------
 st.set_page_config(page_title="Multi-Agent Code Review", page_icon="🧑‍⚖️", layout="wide")
 _init_session()
@@ -324,6 +372,9 @@ with st.container(border=True):
                 st.rerun()
             except RuntimeError as exc:
                 st.error(str(exc))
+
+# 1b) Cross-run analytics & trends (read-back of the SQLite history ledger)
+render_analytics_dashboard()
 
 # 2) Draft / final report
 if st.session_state.final_report and st.session_state.phase in ("awaiting_approval", "done"):

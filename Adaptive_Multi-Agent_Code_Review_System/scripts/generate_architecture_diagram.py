@@ -96,17 +96,18 @@ def build() -> None:
     _text(ax, 12.5, 91.2, "numbered badge = step order within the chosen path  (heavy: 1→2→3 · light: 1)",
           size=7.5, ha="left")
 
-    # External input
-    _node(ax, 50, 87, 30, 5, "Repository Input", "clone & parse → source_files", "external")
+    # External input — brokered by the Git/Filesystem MCP server
+    _node(ax, 50, 87, 34, 5, "Git/Filesystem MCP Server", "git_clone · list_directory · read_file (stdio)", "external")
     _arrow(ax, (50, 84.5), (50, 82.2))
+    _text(ax, 50, 83.4, "lazy reads (no corpus in state)", size=6.5, color=MUTE, style="italic")
 
     # Checkpointed-state envelope
     _box(ax, 4, 11, 92, 71, fc="none", ec=STATE, lw=1.8, radius=1.5, ls="--")
-    _text(ax, 6, 80.2, "CodeReviewState  ·  checkpointed (MemorySaver / SqliteSaver)",
-          size=8, color=STATE, weight="bold", ha="left")
+    _text(ax, 6, 80.2, "CodeReviewState  ·  checkpointed (SqliteSaver / MemorySaver)  ·  handles only: workspace_path + file_manifest",
+          size=7.4, color=STATE, weight="bold", ha="left")
 
-    # Triage (deterministic router)
-    _node(ax, 50, 76, 30, 5.5, "triage_node", "complexity score → heavy | light", "deterministic")
+    # Triage (deterministic router) — also clones via MCP + builds the manifest
+    _node(ax, 50, 76, 32, 5.5, "triage_node", "MCP clone → manifest · score → heavy | light", "deterministic")
     _text(ax, 50, 72.2, "route_by_complexity", size=7, color=MUTE, style="italic")
     _arrow(ax, (40, 76), (24, 71), color=AGENTIC)
     _arrow(ax, (60, 76), (79, 71), color=AGENTIC)

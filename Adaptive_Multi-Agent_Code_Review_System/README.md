@@ -6,6 +6,14 @@ subfolder of a monorepo), routes by complexity, runs an adversarial bug debate,
 auto-patches critical bugs, logs cross-run analytics, and gates the final report
 behind human approval.
 
+Repository ingestion is decoupled into a dedicated **Git/Filesystem MCP server**
+(Model Context Protocol, stdio JSON-RPC) exposing `git_clone`, `list_directory`,
+and `read_file`. Triage clones into an isolated sandbox via MCP and records a
+`file_manifest`; downstream nodes **lazily read** file contents on demand. The
+full corpus is never checkpointed — only serializable handles (`workspace_path`,
+`file_manifest`) live in state, and the live MCP session is confined to a worker
+thread, never serialized.
+
 The pipeline is **language-agnostic** — triage, debate, patching, and reporting
 operate on source text and structural signals, not a single grammar. It has been
 validated end-to-end on both a **Python** project and a **Java (Spring Boot)**
@@ -13,10 +21,10 @@ service, with no code changes between runs.
 
 ```
   START
-    └─> triage_node            (zero-LLM complexity profile -> heavy | light)
+    └─> triage_node            (MCP git_clone -> manifest; zero-LLM score -> heavy | light)
           │ heavy: accuser -> defender ┐
           │        security ───────────┼─> compiler (defer barrier)
-          │        tests ──────────────┘        │
+          │        tests ──────────────┘        │   (nodes lazily read files via MCP)
           │ light: quick_review ─────────────────┤
           │                                       ▼  route_to_patch
           │            auto_patch <-> test_runner (max 3) -> db_logger
@@ -28,13 +36,18 @@ design (incl. the architecture diagram).
 
 ## Highlights
 
+- **MCP-driven lazy ingestion** — a dedicated Git/Filesystem MCP server clones the
+  repo into a sandbox and serves `read_file` on demand, so the full codebase stays
+  out of the checkpointed state and is loaded only when a node needs it.
 - **Complexity routing** — a zero-LLM triage scores LOC, file count, external API
   imports, and safety-risk keywords to route heavy vs light.
 - **Adversarial debate** — an accuser over-reports bugs; a defender filters false
   positives (recall → precision).
 - **Self-correction loop** — auto-patches critical bugs and validates syntax,
   retrying up to 3 times.
-- **Historical analytics** — every run is logged to SQLite via SQLAlchemy.
+- **Historical analytics + trends dashboard** — every run is logged to SQLite via
+  SQLAlchemy, and the UI reads it back into a **Cross-Run Analytics & Trends** panel
+  (findings-over-time, runs-by-language, heavy-vs-light).
 - **Human-in-the-loop curation** — the graph interrupts after logging; you keep
   or reject each finding individually and add notes, and the report is
   re-compiled from only the findings you accept.
@@ -68,16 +81,17 @@ Streamlit UI (paste a public Git URL, review, approve/reject):
 uv run streamlit run app.py
 ```
 
-Or drive the graph directly — every `invoke` needs a `thread_id`:
+Or drive the graph directly — every `invoke` needs a `thread_id`. Under the MCP
+model you pass a `repo_url` + an isolated `workspace_path`; triage clones via the
+MCP server and downstream nodes read files lazily:
 
 ```python
-from graph import graph
+from graph import build_run_config, graph
 
-config = {"configurable": {"thread_id": "run-1"}}
+config = build_run_config("run-1", "https://github.com/owner/repo")
 graph.invoke({
-    "source_files": {"app.py": "..."},
-    "target_language": "Python",
     "repo_url": "https://github.com/owner/repo",
+    "workspace_path": ".tmp_repos/run-1",   # isolated sandbox; cloned into via MCP
     "files_to_correct": {},
     "correction_attempts": 0,
     "approved_by_user": False,
@@ -87,6 +101,9 @@ draft = graph.get_state(config).values["final_report"]   # paused at HITL interr
 graph.update_state(config, {"approved_by_user": True})
 final = graph.invoke(None, config)["final_report"]
 ```
+
+> Pasted-code (no repo) still works via the legacy path: pass `source_files`
+> (`{path: text}`) + `target_language` instead of `repo_url`/`workspace_path`.
 
 ## Configuration
 
@@ -134,5 +151,5 @@ key is set are captured.
 ## Tests
 
 ```bash
-uv run pytest          # 89 tests
+uv run pytest          # 116 tests
 ```

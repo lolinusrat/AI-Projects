@@ -185,3 +185,18 @@ def _dominant_language(ext_counter: "Counter[str]") -> str:
         return "Unknown"
     most_common_ext, _ = ext_counter.most_common(1)[0]
     return LANG_BY_EXT.get(most_common_ext, "Unknown")
+
+
+def dominant_language_from_paths(paths: "list[str]") -> str:
+    """Infer the dominant language from a flat list of file paths (no contents).
+
+    Used by the MCP ingestion path, where triage has a `file_manifest` but has
+    not (and need not) read every file. Shares `LANG_BY_EXT` with the eager
+    parser so the inferred language can never drift between the two paths.
+    """
+    counter: Counter[str] = Counter()
+    for path in paths:
+        ext = os.path.splitext(path)[1].lower()
+        if ext in LANG_BY_EXT:
+            counter[ext] += 1
+    return _dominant_language(counter)

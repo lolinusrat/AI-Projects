@@ -77,9 +77,22 @@ def new_finding(
 
 class CodeReviewState(TypedDict, total=False):
     # --- Inputs ---
-    source_files: Dict[str, str]      # filename -> text
     target_language: str              # e.g., 'Python', 'TypeScript'
     repo_url: Optional[str]           # for analytics logging
+
+    # --- MCP lazy-ingestion footprint ------------------------------------
+    # The repo is no longer eagerly stuffed into state. Instead the Git/FS MCP
+    # server clones into an isolated sandbox and nodes pull file contents on
+    # demand. Only SERIALIZABLE handles live here — never an MCP session/pipe,
+    # which would break SqliteSaver checkpointing.
+    workspace_path: str               # isolated local sandbox directory (sandbox root)
+    file_manifest: List[str]          # flat list of target code file paths (post-clone discovery)
+    loaded_files_cache: Dict[str, str]  # path -> content; populated lazily as nodes read files
+
+    # --- LEGACY (transitional) -------------------------------------------
+    # Eager full-corpus map kept only until every node is migrated to the
+    # manifest + lazy `loaded_files_cache` above. Do NOT add new readers.
+    source_files: Dict[str, str]      # filename -> text  (deprecated)
 
     # --- Triage / complexity routing ---
     complexity_profile: Optional[Dict[str, Any]]

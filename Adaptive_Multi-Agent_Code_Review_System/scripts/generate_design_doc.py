@@ -97,12 +97,12 @@ def build() -> None:
     # Title page
     title = doc.add_heading("Adaptive Multi-Agent Code Review System", level=0)
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    sub = doc.add_paragraph("Design Document — Advanced Agentic Cycles")
+    sub = doc.add_paragraph("Design Document — Advanced Agentic Cycles + MCP Ingestion")
     sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
     sub.runs[0].bold = True
     sub.runs[0].font.size = Pt(14)
     sub.runs[0].font.color.rgb = RGBColor(0x40, 0x40, 0x40)
-    meta = doc.add_paragraph(f"Version 2.0  ·  {_dt.date.today():%B %d, %Y}")
+    meta = doc.add_paragraph(f"Version 3.0  ·  {_dt.date.today():%B %d, %Y}")
     meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
     doc.add_page_break()
 
@@ -123,6 +123,16 @@ def build() -> None:
         "and a SQLite analytics logger records every run for cross-run trends. A "
         "Streamlit UI drives the stateful LangGraph execution."
     )
+    doc.add_paragraph(
+        "Repository ingestion is decoupled into a dedicated Git/Filesystem MCP "
+        "server (Model Context Protocol, stdio JSON-RPC). Rather than passing the "
+        "whole codebase into the graph as one monolithic string, triage_node clones "
+        "the repo into an isolated sandbox via the MCP git_clone tool and records a "
+        "file_manifest; every downstream node then lazily reads only the files it "
+        "needs via read_file. The full corpus never enters the checkpointed state — "
+        "only serializable handles (workspace_path, file_manifest) — and the live "
+        "MCP session is held on a worker thread, never serialized (see Section 3.6)."
+    )
 
     # 2. Design Goals
     doc.add_heading("2. Design Goals", level=1)
@@ -139,7 +149,8 @@ def build() -> None:
             ["Statefulness", "Config-swappable checkpointer (SqliteSaver by default <-> MemorySaver) + a per-session thread_id (UI)."],
             ["Provider flexibility", "LangChain BaseChatModel clients, tiered (sub / compiler / mini)."],
             ["Bounded cost / context", "Repo parsing caps file count, per-file size, and total bytes."],
-            ["Input safety", "The reviewed repo is untrusted: source is delimited and every agent prompt carries a prompt-injection guard, so crafted code cannot hijack the reviewer."],
+            ["Decoupled ingestion / context isolation", "A Git/Filesystem MCP server owns clone + file reads; the graph holds only workspace_path + file_manifest, loading file contents lazily on demand (Section 3.6)."],
+            ["Input safety", "The reviewed repo is untrusted: source is delimited and every agent prompt carries a prompt-injection guard, so crafted code cannot hijack the reviewer. The MCP server additionally confines every path to the sandbox (no ../symlink escape)."],
         ],
     )
 
@@ -166,7 +177,11 @@ def build() -> None:
         "(SqliteSaver by default for durable on-disk state, or MemorySaver via "
         "config), which is also what "
         "enables the interrupt/resume of the human-in-the-loop gate. The dashed "
-        "envelope in Figure 1 marks this checkpointed shared state."
+        "envelope in Figure 1 marks this checkpointed shared state. Note that the "
+        "source corpus is deliberately NOT in that envelope — only the "
+        "workspace_path + file_manifest handles are checkpointed; file contents are "
+        "pulled from the MCP sandbox on demand (Section 3.6), so the checkpoint "
+        "stays small."
     )
 
     doc.add_paragraph(
@@ -178,9 +193,14 @@ def build() -> None:
         doc,
         "class CodeReviewState(TypedDict, total=False):\n"
         "    # --- Inputs (seeded by the UI) ---\n"
-        "    source_files: Dict[str, str]          # filename -> file text\n"
-        "    target_language: str                  # e.g. 'Python', 'TypeScript'\n"
-        "    repo_url: Optional[str]               # for analytics logging\n"
+        "    target_language: str                  # e.g. 'Python' (or inferred in triage)\n"
+        "    repo_url: Optional[str]               # cloned via MCP + analytics\n"
+        "\n"
+        "    # --- MCP lazy-ingestion footprint ---\n"
+        "    workspace_path: str                   # isolated MCP sandbox directory\n"
+        "    file_manifest: List[str]              # code file paths (post-clone)\n"
+        "    loaded_files_cache: Dict[str, str]    # path -> content (lazy read cache)\n"
+        "    source_files: Dict[str, str]          # LEGACY: pasted-code path only\n"
         "\n"
         "    # --- Triage / complexity routing ---\n"
         "    complexity_profile: Optional[Dict[str, Any]]\n"
@@ -259,14 +279,17 @@ def build() -> None:
         doc,
         ["Module", "Responsibility"],
         [
-            ["app.py", "Streamlit UI: clone -> invoke -> display -> approve/reject"],
-            ["graph.py", "Nodes, prompts, cycles, StateGraph wiring, MemorySaver"],
+            ["app.py", "Streamlit UI: invoke (clone via MCP) -> display -> approve/reject"],
+            ["graph.py", "Nodes, prompts, cycles, StateGraph wiring, checkpointer, lazy loader"],
+            ["mcp_server.py", "Git/Filesystem MCP server (stdio): git_clone, list_directory, read_file"],
             ["schema/state.py", "CodeReviewState (TypedDict)"],
             ["config/settings.py", "nebius_sub_client, compiler_client, nebius_mini_client"],
-            ["utils/repo.py", "clone_and_parse_repo + URL parsing + language detection"],
+            ["utils/mcp_client.py", "connect_mcp_server(workspace_path) — sync stdio MCP session"],
+            ["utils/repo.py", "language detection + caps (shared by MCP server); legacy clone_and_parse_repo"],
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
+            ["utils/analytics.py", "read-back of review_history -> trends dashboard (pandas)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (89 tests)"],
+            ["tests/", "pytest suite (116 tests)"],
         ],
     )
 
@@ -286,9 +309,12 @@ def build() -> None:
         doc,
         ["Field", "Type", "Written by"],
         [
-            ["source_files", "Dict[str, str]", "caller (UI)"],
-            ["target_language", "str", "caller (UI)"],
-            ["repo_url", "Optional[str]", "caller (UI) — analytics"],
+            ["repo_url", "Optional[str]", "caller (UI) — cloned via MCP + analytics"],
+            ["workspace_path", "str", "caller (UI) — isolated MCP sandbox dir"],
+            ["file_manifest", "List[str]", "triage_node — paths discovered post-clone"],
+            ["loaded_files_cache", "Dict[str, str]", "reserved lazy-read cache (loader returns content transiently)"],
+            ["source_files", "Dict[str, str]", "caller (UI) — LEGACY/transitional (pasted-code path)"],
+            ["target_language", "str", "caller (UI) or inferred by triage_node from manifest"],
             ["complexity_profile", "Optional[Dict]", "triage_node"],
             ["route", "Optional[str] (heavy/light)", "triage_node"],
             ["raw_bug_claims", "Optional[str]", "accuser_node"],
@@ -340,17 +366,54 @@ def build() -> None:
         ],
     )
 
+    doc.add_heading("3.6 MCP Ingestion Layer (decoupled clone + lazy reads)", level=2)
+    doc.add_paragraph(
+        "Repository access is brokered by a dedicated Git/Filesystem MCP server "
+        "(mcp_server.py) so the graph never holds the whole codebase as one string."
+    )
+    _bullets(
+        doc,
+        [
+            "Server (mcp_server.py) — a stdio JSON-RPC MCP server (FastMCP) exposing three "
+            "sandbox-scoped tools: git_clone(repo_url, branch?) (shallow-clones into the sandbox, "
+            "returns the discovered file_manifest), list_directory(rel_path), and "
+            "read_file(rel_path). Every path resolves inside the sandbox root; .., absolute paths, "
+            "and symlink escapes are rejected. It reuses LANG_BY_EXT / SKIP_DIRS / MAX_FILE_BYTES "
+            "from utils/repo.py so its notion of a reviewable file can't drift from the legacy "
+            "parser. (Named mcp_server.py — not an mcp/ package — to avoid shadowing the installed "
+            "mcp SDK.)",
+            "Client (utils/mcp_client.py) — connect_mcp_server(workspace_path) is a context manager "
+            "that spawns the server over stdio on a dedicated worker thread, holds the session open "
+            "for the with block, and tears it down on exit. It exposes a synchronous facade (clone, "
+            "list_dir, read). The live session lives only on that thread — never stored in state — "
+            "so the SqliteSaver checkpointer only ever serializes plain handles.",
+            "Loader (_load_review_files in graph.py) — the single chokepoint every review node uses "
+            "to obtain source. It serves the in-state source_files bridge when present "
+            "(legacy/pasted path, zero I/O) and otherwise lazily reads the file_manifest (or a "
+            "subset of paths) from the sandbox via MCP. Because all consumers funnel through it, "
+            "ingestion strategy is swappable in one place.",
+        ],
+    )
+    doc.add_paragraph(
+        "Checkpointer safety: triage clones and transiently reads contents to compute "
+        "the zero-LLM score, but on the MCP path it persists only workspace_path + "
+        "file_manifest — never the corpus. Downstream nodes re-read on demand. This "
+        "keeps each SqliteSaver superstep small and survives interrupt/resume (the "
+        "sandbox outlives the run until the UI cleans it up on reject / new review)."
+    )
+
     # 4. Data Flow
     doc.add_heading("4. Data Flow", level=1)
     _numbers(
         doc,
         [
-            "Input — clone_and_parse_repo shallow-clones the repo (subfolder /tree/ URLs "
-            "supported), skips vendored/build dirs and binaries, and returns {path: content} "
-            "+ the dominant target_language.",
-            "Invoke — UI seeds CodeReviewState (incl. repo_url) and calls graph.invoke with a "
-            "per-session thread_id.",
-            "Triage — triage_node sets route.",
+            "Input — the UI creates an isolated workspace_path sandbox and seeds "
+            "CodeReviewState with repo_url + workspace_path (no pre-clone). Subfolder /tree/ URLs "
+            "are still supported.",
+            "Invoke — UI calls graph.invoke with build_run_config(thread_id, repo_url). triage_node "
+            "clones via the MCP git_clone tool into the sandbox, records the file_manifest, and "
+            "infers target_language from it.",
+            "Triage — triage_node scores the (transiently read) files and sets route.",
             "Review — heavy: accuser -> defender debate + security/tests, consolidated by "
             "compiler_node. light: one quick_review_node call.",
             "Self-correction — if files are designated, auto_patch_node <-> test_runner_node "
@@ -498,9 +561,14 @@ def build() -> None:
         "               critical_count, warning_count)",
     )
     doc.add_paragraph(
-        "Severity counts are parsed from the final report. The table is write-only "
-        "today (each run appends a row); reading it back to surface historical "
-        "trends in the UI is a planned enhancement."
+        "Severity counts are parsed from the final report. Both sides are now "
+        "implemented: db_logger_node appends a row per run (write side), and the "
+        "Streamlit UI reads the ledger back via utils/analytics.py to render a "
+        "Cross-Run Analytics & Trends dashboard — headline metrics (total runs, "
+        "cumulative criticals/warnings, distinct repos), a findings-over-time line "
+        "chart, and runs-by-language / heavy-vs-light bar charts. Reads are "
+        "best-effort: a missing DB/table degrades to an empty-state caption rather "
+        "than raising."
     )
 
     # 9. HITL
@@ -599,9 +667,9 @@ def build() -> None:
             ["Sub-agent model", "Nebius meta-llama/Llama-3.3-70B-Instruct"],
             ["Reasoning tier", "Nebius deepseek-ai/DeepSeek-V3.2 (defense / compile / patch)"],
             ["Mini model", "Nebius Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
-            ["Analytics", "SQLAlchemy + SQLite"],
+            ["Analytics", "SQLAlchemy + SQLite (write); pandas + Streamlit charts (read-back trends)"],
             ["UI", "Streamlit"],
-            ["Repo ingestion", "git shallow clone + stdlib os.walk"],
+            ["Repo ingestion", "Model Context Protocol — mcp SDK (FastMCP, stdio) + langchain-mcp-adapters; server wraps git shallow clone + stdlib os.walk"],
             ["Config", "python-dotenv"],
             ["Packaging / env", "uv + pyproject.toml"],
             ["Tests / tooling", "pytest, matplotlib (diagram), python-docx (design doc)"],
@@ -643,7 +711,7 @@ def build() -> None:
         [
             ["Working memory (one run)", "A single shared CodeReviewState dict (the blackboard) holds everything passed between nodes. Nodes write disjoint keys, so the parallel fan-out merges without copies or write conflicts — only the slices actually needed are kept."],
             ["Checkpointer memory", "The default SqliteSaver keeps each thread's state on disk (durable, low RAM, survives restarts, and live sessions don't accumulate in one heap). MemorySaver is the opt-out: state in process RAM (fast but ephemeral, lost on restart, all sessions share one heap) — a durability-vs-speed switch via CHECKPOINTER_BACKEND."],
-            ["Model context memory (token budget)", "The reviewed repo is the dominant memory cost. utils/repo.py caps it hard (MAX_FILES=80, MAX_FILE_BYTES=80K, MAX_TOTAL_BYTES=400K, MAX_TOTAL_TOKENS=120K) so the payload and the model's context-window usage can never blow up. The compiler then consolidates findings strings, not raw files."],
+            ["Model context memory (token budget)", "The reviewed repo is the dominant memory cost. The MCP server caps each read_file at MAX_FILE_BYTES, and the legacy parser caps MAX_FILES=80 / MAX_TOTAL_BYTES=400K / MAX_TOTAL_TOKENS=120K. Crucially the corpus is NOT carried in checkpointed state — nodes read files lazily via MCP — so per-superstep state stays small. The compiler then consolidates findings strings, not raw files."],
             ["Bounded loops", "The self-correction loop is capped at MAX_CORRECTION_ATTEMPTS = 3 (tracked by correction_attempts), so state can't grow unbounded through retries."],
             ["No conversational memory", "Each review is independent — no chat history or context accumulated across runs. The only persistent memory is the compact SQLite analytics DB (one small row per run), used for trends, not agent context."],
             ["Per-session isolation", "Each browser session gets its own thread_id and state; Streamlit session_state holds only the current report/findings and resets on a new review, so UI memory stays bounded."],
@@ -678,7 +746,7 @@ def build() -> None:
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (89 tests):")
+    doc.add_paragraph("pytest suite under tests/ (116 tests):")
     _bullets(
         doc,
         [
@@ -686,6 +754,14 @@ def build() -> None:
             "mocked git clone (skip dirs, size caps, binary skip, subfolder scoping, error paths).",
             "test_complexity.py — the triage heuristic (risk keywords, inline SQL, large LOC, "
             "many imports, blank-line handling, empty input).",
+            "test_mcp.py — the MCP ingestion layer over a real file:// clone: the server's "
+            "_safe_path containment guard (escapes rejected), the sync client lifecycle "
+            "(clone -> manifest, lazy read, reusable-then-torn-down session), the "
+            "_load_review_files chokepoint (bridge / lazy-full / lazy-subset / missing-skip), and "
+            "the triage MCP-path invariant that the corpus is not persisted to state.",
+            "test_analytics.py — review_history read-back: typed load, summary metrics, "
+            "per-language / per-route aggregation, findings-over-time ordering, and empty / "
+            "missing-DB / no-table degradation.",
             "test_graph.py — helpers (severity counts, file designation, syntax check, code-fence "
             "extraction), triage/router, the adversarial debate nodes, the light path, the "
             "compiler, the self-correction loop (patch / validate / retry / exhaust), the SQLite "
@@ -711,7 +787,11 @@ def build() -> None:
             "Priority 1 future work: upgrade the zero-LLM keyword/score formula to an "
             "ultra-lightweight semantic / embedding classifier to eliminate over-routing expense "
             "while keeping triage near-zero-latency and LLM-free in the hot path.",
-            "No retrieval (RAG) — the whole (capped) file set is sent each call.",
+            "No retrieval (RAG) — ingestion is lazy (MCP read_file on demand), but the review "
+            "agents still each embed the files they review in-prompt; there is no "
+            "embedding/relevance retrieval to send only the most relevant chunks. MCP makes "
+            "selective per-node loading a one-place change (_load_review_files) when that "
+            "optimization is added.",
             "Structured-output dependency — findings now come from the compiler via "
             "with_structured_output(FinalReportSchema) (native JSON), which removed the old "
             "fragile markdown parser. The trade-off is a dependency on the inference endpoint "

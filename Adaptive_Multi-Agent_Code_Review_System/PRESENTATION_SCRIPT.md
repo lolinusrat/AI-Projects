@@ -25,7 +25,12 @@ Legend: **[SAY]** narration · **[SHOW]** on screen · **[DEMO]** live action.
 **[SHOW]** Walk the diagram left to right.
 
 **[SAY]**
-> "It's a LangGraph state machine with four moving parts:
+> "Underneath it all, ingestion is decoupled into a dedicated **Git/Filesystem
+> MCP server** — the graph never swallows the whole codebase as one giant string.
+> It clones into an isolated sandbox and the agents *lazily* pull only the files
+> they need, so the full corpus never bloats the checkpointed state.
+>
+> On top of that, it's a LangGraph state machine with four moving parts:
 >
 > **One — a Complexity Router.** A *zero-LLM* triage scores the repo on size,
 > imports, and risk keywords. Simple files take a cheap one-call path; risky ones
@@ -49,7 +54,9 @@ Legend: **[SAY]** narration · **[SHOW]** on screen · **[DEMO]** live action.
 **[DEMO]** Paste a repo URL → **Run Multi-Agent Analysis**.
 
 **[SAY]** (while it runs)
-> "It clones the repo and triages."
+> "The MCP server clones the repo into a sandbox and hands back a file manifest;
+> triage scores it and routes — and from here every agent reads files lazily over
+> MCP, not from one giant blob in memory."
 
 **[SAY]** (as the heavy path fans out — call out Nebius natively)
 > "As the pipeline triggers on our Streamlit dashboard, notice that our parallel
@@ -95,7 +102,7 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 > that drafts and locally tests the fix — without ever touching your repo — and a
 > human gate for trust. The AI does the heavy lifting and proposes a validated
 > patch; the developer team reviews and implements it. Cheap on the easy stuff,
-> rigorous on the risky stuff, 89 tests behind it. Thanks — happy to go deeper on
+> rigorous on the risky stuff, 116 tests behind it. Thanks — happy to go deeper on
 > any layer."
 
 **[SAY]** (land the task-completion point)
@@ -115,6 +122,7 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 | "How is routing free?" | Deterministic Python scorer — zero LLM calls. |
 | "Does it change my repo?" | No — patches export as files + a `.diff`; you apply them. |
 | "Can I reject some findings?" | Yes — per-finding keep/reject + notes; the report re-compiles from what you keep. |
+| "Why MCP for ingestion?" | Decouples repo/file access behind an open protocol (stdio JSON-RPC): clone + reads live in a sandbox-scoped server, the graph holds only `workspace_path` + a `file_manifest`, and files load lazily — so the corpus stays out of the checkpoint and the live session never gets serialized. |
 | "Provider lock-in?" | LangChain clients, config-swappable; runs entirely on Nebius today. |
 | "Which models?" | Reasoning tier `deepseek-ai/DeepSeek-V3.2` (defender/compiler/auto-patch); sub-agents `Llama-3.3-70B`; light path `Qwen3-30B`. |
 | "How do you debug/observe it?" | LangSmith tracing — each run is a trace tree, filterable by repo, language, complexity score, and path, with per-call token/latency. |
