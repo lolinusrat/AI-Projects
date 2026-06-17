@@ -89,6 +89,40 @@ CHECKPOINTER_BACKEND=memory   # default; or "sqlite" for durable, file-local sta
 CHECKPOINT_DB_PATH=checkpoints.sqlite
 ```
 
+## Observability — viewing traces in LangSmith
+
+Every graph run can be traced to [LangSmith](https://smith.langchain.com) with no
+code change — the nodes already thread a `RunnableConfig` (run name, tags, and
+metadata) through every LLM call.
+
+1. **Get a key** at [smith.langchain.com](https://smith.langchain.com) →
+   *Settings → API Keys* (`lsv2_pt_…`).
+2. **Add it to `.env`** (gitignored):
+
+   ```
+   LANGSMITH_TRACING=true
+   LANGSMITH_API_KEY=lsv2_pt_...your key...
+   LANGSMITH_PROJECT=code-review-agent
+   ```
+
+   (Legacy names `LANGCHAIN_TRACING_V2` / `LANGCHAIN_API_KEY` /
+   `LANGCHAIN_PROJECT` also work. EU users add
+   `LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com`.)
+3. **Restart** `uv run streamlit run app.py` — the sidebar shows
+   **"📊 LangSmith Tracing Active"** (via `verify_telemetry_environment()`).
+4. **Run a review**, then open
+   [smith.langchain.com](https://smith.langchain.com) → **Projects →
+   `code-review-agent`**. Each run is a trace tree: triage → accuser/defender
+   debate → parallel security/tests → compiler → self-correction loop.
+
+Filter and compare runs by the attached metadata — `repository_url`,
+`target_language`, `triage_score`, `execution_path` — and tags
+(`code-review`, `heavy`/`light`, language). Each LLM call reports its own tokens
+and latency, so you can see exactly what the debate vs. the compiler cost.
+
+The project is created on the first traced run; only runs executed **after** the
+key is set are captured.
+
 ## Tests
 
 ```bash

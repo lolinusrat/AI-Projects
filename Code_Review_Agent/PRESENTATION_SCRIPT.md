@@ -70,6 +70,12 @@ a git-applyable `.diff` and the patched files. So the developer team reviews the
 proposed fix and applies it on their own terms — the AI proposes, humans approve
 and merge."
 
+**[SHOW]** *(optional, if time)* The LangSmith trace for this run.
+**[SAY]** "And the whole run is observable — every agent call is traced in
+LangSmith as a tree: triage, the debate, the parallel reviewers, the
+self-correction loop. I can filter runs by repo, language, complexity score, or
+path, and see exactly what each step cost in tokens and latency."
+
 ---
 
 ## 3. Close (3:40–4:00)
@@ -95,9 +101,11 @@ and merge."
 | "Does it change my repo?" | No — patches export as files + a `.diff`; you apply them. |
 | "Can I reject some findings?" | Yes — per-finding keep/reject + notes; the report re-compiles from what you keep. |
 | "Provider lock-in?" | LangChain clients, config-swappable; runs entirely on Nebius today. |
+| "How do you debug/observe it?" | LangSmith tracing — each run is a trace tree, filterable by repo, language, complexity score, and path, with per-call token/latency. |
 
 ## Pre-demo checklist
 
 - [ ] `NEBIUS_API_KEY` set; `uv run streamlit run app.py` is up.
 - [ ] A small public repo URL with a real bug (shows self-correction).
 - [ ] Figure 1 open. Network up (clone + model calls are live).
+- [ ] *(Optional)* `LANGSMITH_TRACING=true` + key set; LangSmith project open in a tab.
