@@ -289,7 +289,7 @@ def build() -> None:
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
             ["utils/analytics.py", "read-back of review_history -> trends dashboard (pandas)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (123 tests)"],
+            ["tests/", "pytest suite (128 tests)"],
         ],
     )
 
@@ -746,7 +746,7 @@ def build() -> None:
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (123 tests):")
+    doc.add_paragraph("pytest suite under tests/ (128 tests):")
     _bullets(
         doc,
         [
@@ -762,6 +762,9 @@ def build() -> None:
             "test_analytics.py — review_history read-back: typed load, summary metrics, "
             "per-language / per-route aggregation, findings-over-time ordering, and empty / "
             "missing-DB / no-table degradation.",
+            "test_app_ui.py — the Streamlit UI flow via AppTest (graph singleton patched, no "
+            "LLM/clone): initial render, the analytics dashboard reading a seeded ledger, the "
+            "run -> draft -> curate -> approve path, and the empty-repo error branch.",
             "test_graph.py — helpers (severity counts, file designation, syntax check, code-fence "
             "extraction), triage/router, the adversarial debate nodes, the light path, the "
             "compiler, the self-correction loop (patch / validate / retry / exhaust), the SQLite "
