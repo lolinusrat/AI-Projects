@@ -77,29 +77,46 @@ def _patched_dir() -> str:
 
 
 _CODE_FENCE = re.compile(r"```([\w+.-]*)\n(.*?)```", re.DOTALL)
+_COLLAPSE_MIN_LINES = 12  # only collapse code blocks at least this long
 
 
 def render_report(markdown: str) -> None:
-    """Render the report, but collapse every fenced code block into an expander.
+    """Render the report, collapsing only *large* code blocks into expanders.
 
-    Prose renders inline as Markdown; each ```code``` block (diffs, patched code,
-    snippets) is tucked under a 'Show code' expander so the report stays scannable.
+    Prose and short inline snippets render as continuous Markdown (so the report
+    stays cohesive); large code dumps and diffs — the things that make the page
+    look scattered — are tucked under a 'Show code' expander.
     """
+    md = markdown or ""
+    buffer: list[str] = []  # accumulates prose + small inline code
+
+    def flush() -> None:
+        text = "".join(buffer).strip("\n")
+        if text.strip():
+            st.markdown(text)
+        buffer.clear()
+
     pos = 0
-    for match in _CODE_FENCE.finditer(markdown or ""):
-        before = markdown[pos:match.start()]
-        if before.strip():
-            st.markdown(before)
+    for match in _CODE_FENCE.finditer(md):
+        buffer.append(md[pos:match.start()])
         lang = match.group(1) or None
         code = match.group(2).rstrip("\n")
-        line_count = code.count("\n") + 1 if code else 0
-        label = f"📄 Show code ({lang}, {line_count} lines)" if lang else f"📄 Show code ({line_count} lines)"
-        with st.expander(label):
-            st.code(code, language=lang)
+        lines = code.count("\n") + 1 if code else 0
+        is_diff = (lang or "").lower() == "diff"
+
+        if lines >= _COLLAPSE_MIN_LINES or is_diff:
+            flush()  # emit the prose accumulated before this block
+            kind = "diff" if is_diff else "code"
+            label = f"📄 Show {kind} ({lang}, {lines} lines)" if lang else f"📄 Show {kind} ({lines} lines)"
+            with st.expander(label):
+                st.code(code, language=lang)
+        else:
+            # Keep short snippets inline — re-emit the fenced block as Markdown.
+            buffer.append(md[match.start():match.end()])
         pos = match.end()
-    rest = markdown[pos:] if markdown else ""
-    if rest.strip():
-        st.markdown(rest)
+
+    buffer.append(md[pos:])
+    flush()
 
 
 # --- Session bootstrap ------------------------------------------------------
