@@ -1,4 +1,4 @@
-# Multi-Agent Code Review System — 4-Minute Demo Script
+# Adaptive Multi-Agent Code Review System — 4-Minute Demo Script
 
 **Length:** ~4 minutes (2 min talk + 2 min live demo)
 **Have open:** the Streamlit app (`uv run streamlit run app.py`), the architecture

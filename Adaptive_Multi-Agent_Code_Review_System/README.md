@@ -1,4 +1,4 @@
-# Multi-Agent Code Review System
+# Adaptive Multi-Agent Code Review System
 
 A language-agnostic, multi-agent code review system built with **LangGraph** and
 **LangChain**, managed with **uv**. It reviews a public Git repo (or a single
@@ -110,7 +110,7 @@ metadata) through every LLM call.
    ```
    LANGSMITH_TRACING=true
    LANGSMITH_API_KEY=lsv2_pt_...your key...
-   LANGSMITH_PROJECT=MultiAgent_Code_Review_System
+   LANGSMITH_PROJECT=Adaptive_Multi-Agent_Code_Review_System
    ```
 
    (Legacy names `LANGCHAIN_TRACING_V2` / `LANGCHAIN_API_KEY` /
@@ -120,7 +120,7 @@ metadata) through every LLM call.
    **"📊 LangSmith Tracing Active"** (via `verify_telemetry_environment()`).
 4. **Run a review**, then open
    [smith.langchain.com](https://smith.langchain.com) → **Projects →
-   `MultiAgent_Code_Review_System`**. Each run is a trace tree: triage → accuser/defender
+   `Adaptive_Multi-Agent_Code_Review_System`**. Each run is a trace tree: triage → accuser/defender
    debate → parallel security/tests → compiler → self-correction loop.
 
 Filter and compare runs by the attached metadata — `repository_url`,

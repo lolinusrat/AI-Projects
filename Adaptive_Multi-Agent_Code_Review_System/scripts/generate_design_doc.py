@@ -95,7 +95,7 @@ def build() -> None:
     doc = Document()
 
     # Title page
-    title = doc.add_heading("Multi-Agent Code Review System", level=0)
+    title = doc.add_heading("Adaptive Multi-Agent Code Review System", level=0)
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     sub = doc.add_paragraph("Design Document — Advanced Agentic Cycles")
     sub.alignment = WD_ALIGN_PARAGRAPH.CENTER

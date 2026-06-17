@@ -1,4 +1,4 @@
-# Architecture & Design — Multi-Agent Code Review System
+# Architecture & Design — Adaptive Multi-Agent Code Review System
 
 ## 1. Overview
 
