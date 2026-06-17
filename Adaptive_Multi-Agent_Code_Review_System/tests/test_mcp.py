@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import types
 
 import pytest
 
@@ -87,6 +88,46 @@ def test_clone_returns_manifest_and_reads(sandbox):
         assert mcp.read("app.py") == "print('a')\n"
         names = {e["name"] for e in mcp.list_dir(".")}
         assert {"app.py", "pkg"} <= names
+
+
+def test_git_clone_scopes_github_tree_subfolder(monkeypatch, tmp_path):
+    """A GitHub /tree/<branch>/<subdir> web URL is parsed + scoped to the
+    subfolder; manifest paths stay sandbox-relative (regression: such URLs used
+    to be passed verbatim to `git clone`, which fails)."""
+    root = (tmp_path / "sbx").resolve()
+    root.mkdir(parents=True)
+    monkeypatch.setattr(mcp_server, "_SANDBOX_ROOT", root)
+    # Simulate the post-clone tree: a reviewed subfolder + a file outside it.
+    (root / "outside.py").write_text("x = 1\n")
+    sub = root / "test_code_review" / "app"
+    sub.mkdir(parents=True)
+    (sub / "Main.java").write_text("class Main {}\n")
+    (sub / "Util.java").write_text("class Util {}\n")
+    # Fake the actual clone (the tree is already on disk).
+    monkeypatch.setattr(
+        mcp_server.subprocess, "run",
+        lambda *a, **k: types.SimpleNamespace(returncode=0, stdout="", stderr=""),
+    )
+
+    info = mcp_server.git_clone("https://github.com/o/r/tree/main/test_code_review/app")
+    assert info["file_count"] == 2
+    assert sorted(info["file_manifest"]) == [
+        "test_code_review/app/Main.java",
+        "test_code_review/app/Util.java",
+    ]
+    assert "outside.py" not in info["file_manifest"]  # scoped to the subfolder
+
+
+def test_git_clone_missing_subfolder_raises(monkeypatch, tmp_path):
+    root = (tmp_path / "sbx").resolve()
+    root.mkdir(parents=True)
+    monkeypatch.setattr(mcp_server, "_SANDBOX_ROOT", root)
+    monkeypatch.setattr(
+        mcp_server.subprocess, "run",
+        lambda *a, **k: types.SimpleNamespace(returncode=0, stdout="", stderr=""),
+    )
+    with pytest.raises(ValueError, match="not found"):
+        mcp_server.git_clone("https://github.com/o/r/tree/main/does/not/exist")
 
 
 def test_read_escape_raises(sandbox):

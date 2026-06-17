@@ -35,9 +35,10 @@ from typing import List
 
 from mcp.server.fastmcp import FastMCP
 
-# Reuse the single source of truth for language detection and bounds so the
-# server's notion of "a reviewable file" can never drift from the ingester.
-from utils.repo import LANG_BY_EXT, MAX_FILE_BYTES, SKIP_DIRS
+# Reuse the single source of truth for language detection, bounds, and URL
+# parsing so the server's notion of "a reviewable file" — and how it interprets
+# GitHub web URLs — can never drift from the legacy ingester.
+from utils.repo import LANG_BY_EXT, MAX_FILE_BYTES, SKIP_DIRS, _parse_repo_url
 
 # Sandbox root: the isolated workspace dir. Resolved once, at startup, to a real
 # absolute path so every later containment check compares against the same base.
@@ -67,11 +68,15 @@ def _safe_path(rel_path: str) -> Path:
 
 
 def _discover_manifest(root: Path) -> List[str]:
-    """Walk `root` and return sandbox-relative paths of reviewable code files.
+    """Walk `root` and return reviewable code-file paths, relative to the SANDBOX
+    root (not `root`).
 
-    Mirrors the ingester's filters (skip dirs, known code extensions) so the
-    manifest matches what the eager path would have selected — minus the eager
-    read. Deterministic ordering keeps checkpointed state stable across runs.
+    Relativizing to the sandbox root — even when `root` is a subfolder — means the
+    returned paths remain valid arguments to ``read_file`` in *any* later session
+    (which only knows the sandbox root), so subfolder reviews work across the
+    independent MCP sessions that triage, the specialists, and the loader each
+    open. Mirrors the ingester's filters (skip dirs, known code extensions);
+    deterministic ordering keeps checkpointed state stable across runs.
     """
     manifest: List[str] = []
     for dirpath, dirnames, filenames in os.walk(root):
@@ -79,7 +84,7 @@ def _discover_manifest(root: Path) -> List[str]:
         for name in sorted(filenames):
             if os.path.splitext(name)[1].lower() in LANG_BY_EXT:
                 abs_path = Path(dirpath) / name
-                manifest.append(str(abs_path.relative_to(root)))
+                manifest.append(str(abs_path.relative_to(_SANDBOX_ROOT)))
     return manifest
 
 
@@ -93,17 +98,31 @@ def git_clone(repo_url: str, branch: str | None = None) -> dict:
     """Shallow-clone `repo_url` into the sandbox and return its code manifest.
 
     Args:
-        repo_url: Cloneable Git/HTTPS URL.
-        branch:   Optional branch to check out (``--branch``).
+        repo_url: A cloneable Git/HTTPS URL, OR a GitHub web URL pointing at a
+                  subfolder (``.../tree/<branch>/<subdir>``) — the latter can't be
+                  cloned directly, so it's split into a cloneable root + branch +
+                  subpath and only that subfolder is scoped for review.
+        branch:   Optional branch override (takes precedence over a parsed one).
 
     Returns a dict with ``workspace_path`` (sandbox root), ``file_count``, and
-    ``file_manifest`` (sandbox-relative paths of reviewable code files). Raises
-    on clone failure so the node can surface a clear error.
+    ``file_manifest`` (sandbox-relative paths of reviewable code files; for a
+    subfolder review these include the subfolder prefix so ``read_file`` resolves
+    them). Raises on clone failure or a missing subfolder.
     """
+    # Translate GitHub /tree/<branch>/<subdir> web URLs into something git can
+    # clone, mirroring the legacy clone_and_parse_repo behavior. Only adopt the
+    # rewrite when a branch/subpath was actually extracted (a /tree//blob/ URL);
+    # otherwise clone the URL verbatim, so plain/local (file://)/SSH URLs aren't
+    # mangled (e.g. having ".git" appended).
+    clone_url, parsed_branch, subpath = _parse_repo_url(repo_url)
+    if parsed_branch is None and subpath is None:
+        clone_url = repo_url
+    branch = branch or parsed_branch
+
     cmd = ["git", "clone", "--depth", "1"]
     if branch:
         cmd += ["--branch", branch]
-    cmd += [repo_url, str(_SANDBOX_ROOT)]
+    cmd += [clone_url, str(_SANDBOX_ROOT)]
     try:
         subprocess.run(cmd, check=True, capture_output=True, text=True)
     except FileNotFoundError as exc:  # git not on PATH
@@ -111,7 +130,15 @@ def git_clone(repo_url: str, branch: str | None = None) -> dict:
     except subprocess.CalledProcessError as exc:
         raise ValueError(f"git clone failed: {exc.stderr.strip()}") from exc
 
-    manifest = _discover_manifest(_SANDBOX_ROOT)
+    # Scope discovery to the requested subfolder, if any (paths stay sandbox-relative).
+    walk_root = _safe_path(subpath) if subpath else _SANDBOX_ROOT
+    if subpath and not walk_root.is_dir():
+        raise ValueError(
+            f"Subdirectory '{subpath}' not found in the repository "
+            f"(branch '{branch or 'default'}')."
+        )
+
+    manifest = _discover_manifest(walk_root)
     return {
         "workspace_path": str(_SANDBOX_ROOT),
         "file_count": len(manifest),
