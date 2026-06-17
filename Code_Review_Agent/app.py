@@ -25,7 +25,7 @@ import uuid
 
 import streamlit as st
 
-from graph import graph
+from graph import build_run_config, graph
 
 from utils.patches import build_patch_diff
 from utils.repo import clone_and_parse_repo
@@ -180,8 +180,12 @@ def run_analysis(repo_url: str) -> None:
     with st.spinner(
         f"Triaging & reviewing {len(source_files)} {target_language} file(s)…"
     ):
+        # Attach LangSmith run metadata (repo, language, triage score, path).
+        run_config = build_run_config(
+            st.session_state.session_id, repo_url, source_files, target_language
+        )
         # Returns when the graph interrupts after the chosen review path.
-        graph.invoke(initial_state, _config())
+        graph.invoke(initial_state, run_config)
 
     snapshot = graph.get_state(_config())
     st.session_state.final_report = snapshot.values.get("final_report")
@@ -253,9 +257,46 @@ def reject_and_clear() -> None:
     _reset_session()
 
 
+# --- Telemetry / LangSmith --------------------------------------------------
+def verify_telemetry_environment() -> None:
+    """Verify LangSmith tracing config and surface a non-blocking status badge.
+
+    Never raises — missing env vars degrade to a sidebar warning (tracing
+    requested but no key) or an 'off' caption. LangChain accepts either the
+    legacy LANGCHAIN_* names or the newer LANGSMITH_* names; we check both.
+    """
+    try:
+        tracing = (
+            os.getenv("LANGCHAIN_TRACING_V2") or os.getenv("LANGSMITH_TRACING") or ""
+        ).strip().lower() == "true"
+        api_key = os.getenv("LANGCHAIN_API_KEY") or os.getenv("LANGSMITH_API_KEY")
+        project = (
+            os.getenv("LANGCHAIN_PROJECT") or os.getenv("LANGSMITH_PROJECT") or "default"
+        )
+
+        if not tracing:
+            st.sidebar.caption("📊 LangSmith tracing: off")
+            return
+
+        if not api_key:
+            message = (
+                "LangSmith tracing is requested (LANGCHAIN_TRACING_V2=true) but no "
+                "API key is set — traces will not be sent."
+            )
+            st.sidebar.warning(f"⚠️ {message}")
+            print(f"[telemetry] {message}")
+            return
+
+        st.sidebar.success("📊 LangSmith Tracing Active")
+        st.sidebar.caption(f"Project: {project}")
+    except Exception as exc:  # never let telemetry checks break startup
+        print(f"[telemetry] verification skipped: {exc}")
+
+
 # --- UI ---------------------------------------------------------------------
 st.set_page_config(page_title="Multi-Agent Code Review", page_icon="🧑‍⚖️", layout="wide")
 _init_session()
+verify_telemetry_environment()
 
 st.title("🤖 Multi-Agent Code Review")
 st.caption(

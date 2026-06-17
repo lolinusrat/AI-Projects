@@ -159,6 +159,15 @@ def build() -> None:
         cap.runs[0].font.size = Pt(8)
         cap.runs[0].font.color.rgb = RGBColor(0x60, 0x60, 0x60)
 
+    doc.add_paragraph(
+        "Shared state: every block in Figure 1 passes data through a single, "
+        "unified CodeReviewState dictionary — there are no side channels. That "
+        "state is tracked across the whole run by a LangGraph checkpointer backend "
+        "(MemorySaver by default, or SqliteSaver via config), which is also what "
+        "enables the interrupt/resume of the human-in-the-loop gate. The dashed "
+        "envelope in Figure 1 marks this checkpointed shared state."
+    )
+
     doc.add_heading("3.1 Graph Topology", level=2)
     _mono(
         doc,
@@ -250,6 +259,43 @@ def build() -> None:
         ],
     )
 
+    doc.add_heading("3.5 Multi-Agent Definitions & Design Patterns", level=2)
+    doc.add_paragraph(
+        "An agent here is an LLM-backed node with a fixed role/persona, its own "
+        "system prompt, and a bounded task; it reasons over the shared state and "
+        "returns a result. Deterministic (no-LLM) nodes orchestrate, verify, and "
+        "persist. The agent roster (the purple nodes in Figure 1):"
+    )
+    _table(
+        doc,
+        ["Agent", "Role / persona", "Model tier"],
+        [
+            ["accuser", "hyper-critical auditor — maximize recall", "nebius_sub"],
+            ["defender", "original developer — cross-examine, drop false positives", "compiler (reasoning)"],
+            ["security_reviewer", "application-security specialist", "nebius_sub"],
+            ["test_reviewer", "test-coverage / testability specialist", "nebius_sub"],
+            ["compiler", "lead reviewer — consolidate into one report", "compiler (reasoning)"],
+            ["quick_review", "fast generalist (light path, single pass)", "nebius_mini"],
+            ["auto_patch", "coding agent — rewrite flagged files", "compiler (reasoning)"],
+        ],
+    )
+    doc.add_paragraph("Design patterns used:")
+    _table(
+        doc,
+        ["Pattern", "Where / how it's applied"],
+        [
+            ["Router / dynamic dispatch", "triage_node + route_by_complexity route heavy vs light by a deterministic score — a zero-LLM router."],
+            ["Orchestrator-Workers (fan-out / fan-in, map->reduce)", "the heavy path fans out to parallel specialist workers; compiler_node is the aggregator that reduces their outputs into one report."],
+            ["Multi-agent debate (generator-critic)", "accuser (generator, high recall) vs defender (critic, high precision) — an adversarial recall->precision pass."],
+            ["Reflection + tool-verified self-correction (generator-evaluator loop)", "auto_patch (generator) <-> test_runner (deterministic evaluator/verifier via ast), cycling until valid or MAX_CORRECTION_ATTEMPTS."],
+            ["Tool use / deterministic verification", "syntax checking, complexity scoring, diffing, analytics are deterministic tools — agents propose, tools verify."],
+            ["Model cascade / tiered routing", "three model tiers (nebius_sub / compiler reasoning / nebius_mini) matched to task difficulty."],
+            ["Blackboard / shared state", "every node reads and writes one CodeReviewState (LangGraph channels), with disjoint keys to avoid write conflicts."],
+            ["Barrier synchronization", "compiler_node is declared defer=True so it waits for all heavy branches before reducing."],
+            ["Human-in-the-loop (HITL) gate", "a static interrupt + per-finding curation step before finalization."],
+        ],
+    )
+
     # 4. Data Flow
     doc.add_heading("4. Data Flow", level=1)
     _numbers(
@@ -301,15 +347,24 @@ def build() -> None:
 
     # 6. Adversarial debate
     doc.add_heading("6. Adversarial Debate Cycle (heavy path)", level=1)
+    doc.add_paragraph(
+        "This is a sequential debate (reflection), not a parallel review: the "
+        "accuser runs first and the defender runs on its output, then the result "
+        "fans into the compiler alongside the security/test specialists. In "
+        "Figure 1 the accuser->defender pair sits inside the heavy-path block for "
+        "that reason."
+    )
     _bullets(
         doc,
         [
             "accuser_node (nebius_sub_client) — a hyper-critical auditor that over-reports every "
             "plausible logical error and structural anti-pattern into raw_bug_claims. Recall is "
             "favored over precision.",
-            "defender_node (compiler_client) — assumes the role of the original developer, "
-            "cross-examines each flag against the actual source, dismisses false positives, and "
-            "sharpens the genuine ones into debated_bug_findings.",
+            "defender_node (compiler_client) — is handed the accuser's raw_bug_claims AND the "
+            "source, and evaluates each specific claim: playing the original developer, it "
+            "cross-examines that flag against the actual code, dismisses the false positives, and "
+            "keeps/sharpens the genuine ones into debated_bug_findings. It only judges the "
+            "accuser's claims — it does not re-scan for new issues.",
             "This recall-then-precision split surfaces more real bugs while filtering noise "
             "before consolidation.",
         ],
@@ -425,8 +480,32 @@ def build() -> None:
         ],
     )
 
-    # 12. Configuration
-    doc.add_heading("12. Configuration", level=1)
+    # 12. Memory Considerations
+    doc.add_heading("12. Memory Considerations", level=1)
+    doc.add_paragraph(
+        "This is a short-lived, single-review workload — there is no long-term or "
+        "conversational agent memory. Memory is managed at several levels:"
+    )
+    _table(
+        doc,
+        ["Concern", "Approach"],
+        [
+            ["Working memory (one run)", "A single shared CodeReviewState dict (the blackboard) holds everything passed between nodes. Nodes write disjoint keys, so the parallel fan-out merges without copies or write conflicts — only the slices actually needed are kept."],
+            ["Checkpointer memory", "MemorySaver keeps each thread's state in process RAM (fast, ephemeral; lost on restart, and all live sessions share one process heap). SqliteSaver moves it to disk (durable, lower RAM, survives restarts) — a memory-vs-durability switch via CHECKPOINTER_BACKEND."],
+            ["Model context memory (token budget)", "The reviewed repo is the dominant memory cost. utils/repo.py caps it hard (MAX_FILES=80, MAX_FILE_BYTES=80K, MAX_TOTAL_BYTES=400K, MAX_TOTAL_TOKENS=120K) so the payload and the model's context-window usage can never blow up. The compiler then consolidates findings strings, not raw files."],
+            ["Bounded loops", "The self-correction loop is capped at MAX_CORRECTION_ATTEMPTS = 3 (tracked by correction_attempts), so state can't grow unbounded through retries."],
+            ["No conversational memory", "Each review is independent — no chat history or context accumulated across runs. The only persistent memory is the compact SQLite analytics DB (one small row per run), used for trends, not agent context."],
+            ["Per-session isolation", "Each browser session gets its own thread_id and state; Streamlit session_state holds only the current report/findings and resets on a new review, so UI memory stays bounded."],
+        ],
+    )
+    doc.add_paragraph(
+        "Scaling note: because MemorySaver keeps every live session's state in one "
+        "process's RAM, high-concurrency or long-running deployments should prefer "
+        "SqliteSaver (or a shared external store) to bound heap growth."
+    )
+
+    # 13. Configuration
+    doc.add_heading("13. Configuration", level=1)
     doc.add_paragraph("Environment (via .env, see .env.example):")
     _table(
         doc,
@@ -446,7 +525,7 @@ def build() -> None:
     )
 
     # 13. Testing
-    doc.add_heading("13. Testing", level=1)
+    doc.add_heading("14. Testing", level=1)
     doc.add_paragraph("pytest suite under tests/ (52 tests):")
     _bullets(
         doc,
@@ -465,7 +544,7 @@ def build() -> None:
     )
 
     # 14. Limitations
-    doc.add_heading("14. Limitations & Future Work", level=1)
+    doc.add_heading("15. Limitations & Future Work", level=1)
     _bullets(
         doc,
         [

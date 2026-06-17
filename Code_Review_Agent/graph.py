@@ -31,6 +31,13 @@ Three advanced cycles:
 Historical analytics are written by `db_logger_node` to a local SQLite DB.
 HITL: the graph interrupts after `db_logger_node`; the caller toggles
 `approved_by_user` and resumes with `invoke(None, config)`.
+
+LangSmith tracing: set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, and
+`LANGSMITH_PROJECT` in the environment; no code change is required to enable it.
+Per-run structure (repo, language, triage score, routed path) is attached via
+`build_run_config(...)`, and each node threads its `RunnableConfig` into the LLM
+call so the parallel fan-out and nested debate/loop runs stay correctly parented
+in the trace.
 """
 
 from __future__ import annotations
@@ -43,6 +50,7 @@ import re
 from typing import Dict, List, Union
 
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
@@ -159,15 +167,17 @@ def _format_source_files(source_files: Dict[str, str]) -> str:
     return f"<untrusted_source_code>\n{blocks}\n</untrusted_source_code>"
 
 
-def _run(client, system_prompt: str, human: str) -> str:
+def _run(client, system_prompt: str, human: str, config: RunnableConfig = None) -> str:
     """Single LLM call returning text (robust to non-string content).
 
-    The injection guard is appended to every system prompt here so all agents
-    (accuser, defender, specialists, compiler, quick, patch) are hardened at one
-    chokepoint.
+    The injection guard is appended to every system prompt here so all agents are
+    hardened at one chokepoint. `config` is the node's RunnableConfig — threading
+    it into `.invoke()` keeps each LLM call correctly parented in the LangSmith
+    trace (and carries run metadata/tags down), even across the parallel fan-out.
     """
     response = client.invoke(
-        [SystemMessage(content=system_prompt + _INJECTION_GUARD), HumanMessage(content=human)]
+        [SystemMessage(content=system_prompt + _INJECTION_GUARD), HumanMessage(content=human)],
+        config=config,
     )
     return _content(response)
 
@@ -398,17 +408,17 @@ def route_by_complexity(state: CodeReviewState) -> Union[str, List[str]]:
 # ---------------------------------------------------------------------------
 
 
-def accuser_node(state: CodeReviewState) -> Dict[str, str]:
+def accuser_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, str]:
     """Hyper-critical auditor — over-reports raw bug claims (nebius_sub_client)."""
     language = state.get("target_language") or "the target language"
     human = (
         f"Audit the following {language} source files and flag every plausible "
         f"issue.\n\n{_format_source_files(state.get('source_files', {}))}"
     )
-    return {"raw_bug_claims": _run(nebius_sub_client, _ACCUSER_SYSTEM.format(language=language), human)}
+    return {"raw_bug_claims": _run(nebius_sub_client, _ACCUSER_SYSTEM.format(language=language), human, config)}
 
 
-def defender_node(state: CodeReviewState) -> Dict[str, str]:
+def defender_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, str]:
     """Defends the code, filters false positives (compiler_client)."""
     language = state.get("target_language") or "the target language"
     human = (
@@ -418,25 +428,25 @@ def defender_node(state: CodeReviewState) -> Dict[str, str]:
         f"{_format_source_files(state.get('source_files', {}))}\n\n"
         "Cross-examine each flag and return only the defensible findings."
     )
-    return {"debated_bug_findings": _run(compiler_client, _DEFENDER_SYSTEM.format(language=language), human)}
+    return {"debated_bug_findings": _run(compiler_client, _DEFENDER_SYSTEM.format(language=language), human, config)}
 
 
-def security_reviewer_node(state: CodeReviewState) -> Dict[str, str]:
+def security_reviewer_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, str]:
     language = state.get("target_language") or "the target language"
     human = (
         f"Review the following {language} source files for security weaknesses.\n\n"
         f"{_format_source_files(state.get('source_files', {}))}"
     )
-    return {"security_findings": _run(nebius_sub_client, _SECURITY_SYSTEM.format(language=language), human)}
+    return {"security_findings": _run(nebius_sub_client, _SECURITY_SYSTEM.format(language=language), human, config)}
 
 
-def test_reviewer_node(state: CodeReviewState) -> Dict[str, str]:
+def test_reviewer_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, str]:
     language = state.get("target_language") or "the target language"
     human = (
         f"Review the following {language} source files for test coverage gaps.\n\n"
         f"{_format_source_files(state.get('source_files', {}))}"
     )
-    return {"test_coverage_findings": _run(nebius_sub_client, _TEST_SYSTEM.format(language=language), human)}
+    return {"test_coverage_findings": _run(nebius_sub_client, _TEST_SYSTEM.format(language=language), human, config)}
 
 
 # ---------------------------------------------------------------------------
@@ -444,7 +454,7 @@ def test_reviewer_node(state: CodeReviewState) -> Dict[str, str]:
 # ---------------------------------------------------------------------------
 
 
-def quick_review_node(state: CodeReviewState) -> Dict[str, object]:
+def quick_review_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, object]:
     """One fast mini-model pass producing the report directly.
 
     Stays a single call for clean code, but still enters the self-correction
@@ -456,7 +466,7 @@ def quick_review_node(state: CodeReviewState) -> Dict[str, object]:
         f"Do a quick review of the following {language} source files.\n\n"
         f"{_format_source_files(state.get('source_files', {}))}"
     )
-    report = _run(nebius_mini_client, _QUICK_SYSTEM.format(language=language), human)
+    report = _run(nebius_mini_client, _QUICK_SYSTEM.format(language=language), human, config)
     files_to_correct = _designate_files_for_correction(report, state.get("source_files", {}))
     return {
         "final_report": report,
@@ -470,7 +480,7 @@ def quick_review_node(state: CodeReviewState) -> Dict[str, object]:
 # ---------------------------------------------------------------------------
 
 
-def compiler_node(state: CodeReviewState) -> Dict[str, object]:
+def compiler_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, object]:
     language = state.get("target_language") or "the target language"
     human = (
         "Consolidate these specialist findings into the final report.\n\n"
@@ -481,7 +491,7 @@ def compiler_node(state: CodeReviewState) -> Dict[str, object]:
         "## Test Coverage Findings\n"
         f"{state.get('test_coverage_findings') or '_No test findings._'}"
     )
-    report = _run(compiler_client, _COMPILER_SYSTEM.format(language=language), human)
+    report = _run(compiler_client, _COMPILER_SYSTEM.format(language=language), human, config)
     files_to_correct = _designate_files_for_correction(report, state.get("source_files", {}))
     return {
         "final_report": report,
@@ -500,7 +510,7 @@ def route_to_patch(state: CodeReviewState) -> str:
 # ---------------------------------------------------------------------------
 
 
-def auto_patch_node(state: CodeReviewState) -> Dict[str, object]:
+def auto_patch_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, object]:
     """Rewrite each designated file with fixes applied."""
     language = state.get("target_language") or "the target language"
     report = state.get("final_report") or ""
@@ -511,7 +521,7 @@ def auto_patch_node(state: CodeReviewState) -> Dict[str, object]:
             f"CURRENT CONTENTS:\n```\n{code}\n```\n\n"
             "Return the complete corrected file."
         )
-        raw = _run(compiler_client, _PATCH_SYSTEM.format(language=language), human)
+        raw = _run(compiler_client, _PATCH_SYSTEM.format(language=language), human, config)
         patched[path] = _extract_code_block(raw)
     return {"files_to_correct": patched}
 
@@ -682,6 +692,44 @@ def finalize_node(state: CodeReviewState) -> Dict[str, str]:
 
 
 # ---------------------------------------------------------------------------
+# Run configuration / LangSmith tracing metadata
+# ---------------------------------------------------------------------------
+
+
+def build_run_config(
+    thread_id: str,
+    repo_url: str,
+    source_files: Dict[str, str],
+    target_language: str,
+) -> RunnableConfig:
+    """Build the RunnableConfig for one review execution.
+
+    Carries the LangGraph `thread_id` plus structured metadata/tags that flow to
+    LangSmith — so runs can be filtered and analysed in the dashboard by repo,
+    language, complexity score, and routed path. The triage score/path are
+    computed here from the same deterministic profiler the triage node uses, so
+    they're available as metadata *before* the graph runs.
+
+    Pair it with the invocation:
+        graph.invoke(initial_state, config=build_run_config(...))
+    """
+    profile = compute_complexity_profile(source_files)
+    route = profile["route"]
+    metadata = {
+        "repository_url": repo_url or "unknown",
+        "target_language": target_language or "unknown",
+        "triage_score": float(profile["score"]),
+        "execution_path": route,
+    }
+    return {
+        "configurable": {"thread_id": thread_id},
+        "metadata": metadata,
+        "run_name": f"code-review[{route}]",
+        "tags": ["code-review", route, target_language or "unknown"],
+    }
+
+
+# ---------------------------------------------------------------------------
 # Checkpointer
 # ---------------------------------------------------------------------------
 
@@ -784,21 +832,25 @@ graph = build_graph()
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    config = {"configurable": {"thread_id": "demo-1"}}
+    repo_url = "https://github.com/example/demo"
+    source_files = {
+        "app.py": (
+            "def get_user(db, user_id):\n"
+            "    q = \"SELECT * FROM users WHERE id = '\" + user_id + \"'\"\n"
+            "    return db.execute(q)\n"
+        ),
+    }
+    target_language = "Python"
     initial: CodeReviewState = {
-        "source_files": {
-            "app.py": (
-                "def get_user(db, user_id):\n"
-                "    q = \"SELECT * FROM users WHERE id = '\" + user_id + \"'\"\n"
-                "    return db.execute(q)\n"
-            ),
-        },
-        "target_language": "Python",
-        "repo_url": "https://github.com/example/demo",
+        "source_files": source_files,
+        "target_language": target_language,
+        "repo_url": repo_url,
         "correction_attempts": 0,
         "files_to_correct": {},
         "approved_by_user": False,
     }
+    # thread_id + LangSmith metadata (repo, language, triage score, routed path).
+    config = build_run_config("demo-1", repo_url, source_files, target_language)
 
     graph.invoke(initial, config)
     paused = graph.get_state(config)

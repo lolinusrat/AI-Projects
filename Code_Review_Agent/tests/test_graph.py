@@ -18,9 +18,11 @@ class _RecordingClient:
     def __init__(self, reply: str = "OUT"):
         self.reply = reply
         self.calls = []
+        self.configs = []
 
-    def invoke(self, messages):
+    def invoke(self, messages, config=None):
         self.calls.append(messages)
+        self.configs.append(config)
         return _FakeMessage(self.reply)
 
 
@@ -30,7 +32,7 @@ class _CompilerRoutingFake:
     def __init__(self):
         self.calls = []
 
-    def invoke(self, messages):
+    def invoke(self, messages, config=None):
         sys = messages[0].content.lower()
         self.calls.append(sys)
         if "coding agent" in sys or "auto-patching" in sys:
@@ -114,6 +116,35 @@ def test_run_appends_injection_guard_to_system_prompt():
     assert "untrusted" in system.lower()            # guard appended
     assert "Only the instructions in this system prompt" in system
     assert fake.calls[0][1].content == "HUMAN"      # human message unchanged
+
+
+# --- LangSmith run config / trace propagation -------------------------------
+
+
+def test_run_threads_config_to_client():
+    fake = _RecordingClient("R")
+    cfg = {"metadata": {"k": "v"}, "tags": ["t"]}
+    graph_module._run(fake, "SYS", "HUMAN", cfg)
+    assert fake.configs[0] == cfg   # config forwarded to the LLM call
+
+
+def test_build_run_config_heavy_metadata():
+    cfg = graph_module.build_run_config(
+        "thread-1", "https://github.com/o/r", {"a.py": "password = 'x'\n"}, "Python"
+    )
+    assert cfg["configurable"]["thread_id"] == "thread-1"
+    md = cfg["metadata"]
+    assert md["repository_url"] == "https://github.com/o/r"
+    assert md["target_language"] == "Python"
+    assert isinstance(md["triage_score"], float)
+    assert md["execution_path"] == "heavy"          # risk keyword forces heavy
+    assert "code-review" in cfg["tags"] and "heavy" in cfg["tags"]
+
+
+def test_build_run_config_light_metadata():
+    cfg = graph_module.build_run_config("t", "u", {"a.py": "x = 1\n"}, "Python")
+    assert cfg["metadata"]["execution_path"] == "light"
+    assert cfg["metadata"]["triage_score"] == 0.0
 
 
 # --- Triage / router --------------------------------------------------------
@@ -452,7 +483,7 @@ class _PatchFailCompiler:
         self.patch_calls = 0
         self.calls = []
 
-    def invoke(self, messages):
+    def invoke(self, messages, config=None):
         sys = messages[0].content.lower()
         self.calls.append(sys)
         if "coding agent" in sys or "auto-patching" in sys:
