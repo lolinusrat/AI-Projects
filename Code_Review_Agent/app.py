@@ -76,46 +76,59 @@ def _patched_dir() -> str:
     return f"CODE_REVIEW_PATCHED_{st.session_state.session_id}"
 
 
-_CODE_FENCE = re.compile(r"```([\w+.-]*)\n(.*?)```", re.DOTALL)
+_FENCE_OPEN = re.compile(r"^```([\w+.-]*)\s*$")  # a line that *is* a fence delimiter
 _COLLAPSE_MIN_LINES = 12  # only collapse code blocks at least this long
 
 
 def render_report(markdown: str) -> None:
     """Render the report, collapsing only *large* code blocks into expanders.
 
-    Prose and short inline snippets render as continuous Markdown (so the report
-    stays cohesive); large code dumps and diffs — the things that make the page
-    look scattered — are tucked under a 'Show code' expander.
+    Fences are detected **line-based** (a delimiter is a whole line of ``` /
+    ```lang), exactly like CommonMark — so triple-backticks that appear *inside*
+    reviewed source (e.g. a regex literal) don't split a block and spill code
+    out as raw Markdown. Prose and short snippets render as continuous Markdown;
+    large code dumps and diffs are tucked under a 'Show code' expander.
     """
-    md = markdown or ""
-    buffer: list[str] = []  # accumulates prose + small inline code
+    lines = (markdown or "").split("\n")
+    buffer: list[str] = []  # accumulates prose + short inline code
 
     def flush() -> None:
-        text = "".join(buffer).strip("\n")
+        text = "\n".join(buffer).strip("\n")
         if text.strip():
             st.markdown(text)
         buffer.clear()
 
-    pos = 0
-    for match in _CODE_FENCE.finditer(md):
-        buffer.append(md[pos:match.start()])
-        lang = match.group(1) or None
-        code = match.group(2).rstrip("\n")
-        lines = code.count("\n") + 1 if code else 0
+    i, n = 0, len(lines)
+    while i < n:
+        m = _FENCE_OPEN.match(lines[i].strip())
+        if not m:
+            buffer.append(lines[i])
+            i += 1
+            continue
+
+        lang = m.group(1) or None
+        code_lines: list[str] = []
+        j = i + 1
+        while j < n and lines[j].strip() != "```":
+            code_lines.append(lines[j])
+            j += 1
+        code = "\n".join(code_lines)
+        count = len(code_lines)
         is_diff = (lang or "").lower() == "diff"
 
-        if lines >= _COLLAPSE_MIN_LINES or is_diff:
-            flush()  # emit the prose accumulated before this block
+        if count >= _COLLAPSE_MIN_LINES or is_diff:
+            flush()
             kind = "diff" if is_diff else "code"
-            label = f"📄 Show {kind} ({lang}, {lines} lines)" if lang else f"📄 Show {kind} ({lines} lines)"
+            label = f"📄 Show {kind} ({lang}, {count} lines)" if lang else f"📄 Show {kind} ({count} lines)"
             with st.expander(label):
                 st.code(code, language=lang)
         else:
             # Keep short snippets inline — re-emit the fenced block as Markdown.
-            buffer.append(md[match.start():match.end()])
-        pos = match.end()
+            buffer.append(f"```{lang or ''}")
+            buffer.extend(code_lines)
+            buffer.append("```")
+        i = j + 1  # skip past the closing fence
 
-    buffer.append(md[pos:])
     flush()
 
 
