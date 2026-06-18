@@ -434,18 +434,22 @@ if st.session_state.phase == "awaiting_approval":
                     if f.get("remediation"):
                         st.caption(f"🔧 Remediation: {f['remediation']}")
 
+                    # Seed each widget's initial value into session_state ONCE,
+                    # then bind the widget by key only. Passing both `value=` and
+                    # `key=` is a Streamlit footgun (value/key conflict warning, and
+                    # the user's edits can fail to persist across reruns) — the
+                    # setdefault + key-only pattern is the robust, recommended form.
+                    keep_key, note_key = f"keep_{f['id']}", f"note_{f['id']}"
+                    st.session_state.setdefault(keep_key, bool(f.get("approved", True)))
+                    st.session_state.setdefault(note_key, f.get("approver_note", ""))
+
                     keep_col, note_col = st.columns([1, 2])
                     with keep_col:
-                        st.checkbox(
-                            "Keep Finding",
-                            value=bool(f.get("approved", True)),
-                            key=f"keep_{f['id']}",
-                        )
+                        st.checkbox("Keep Finding", key=keep_key)
                     with note_col:
                         st.text_area(
                             "Approver Note",
-                            value=f.get("approver_note", ""),
-                            key=f"note_{f['id']}",
+                            key=note_key,
                             height=68,
                             placeholder="Optional context, override, or rationale…",
                         )

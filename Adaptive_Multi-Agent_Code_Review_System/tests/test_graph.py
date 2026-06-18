@@ -462,21 +462,40 @@ def test_canonical_severity_buckets_unknown_as_warning():
     assert graph_module._canonical_severity("nonsense") == "🟡 Warning"
 
 
-def test_finalize_filters_rejected_and_appends_note():
+def test_finalize_audit_trail_keeps_and_records_rejected():
     findings = [
         new_finding(
             id="a", severity="🔴 Critical", title="Keep me", file_path="x.py:1",
             description="the desc", remediation="fix it", approver_note="looks right",
         ),
-        new_finding(id="b", severity="🟡 Warning", title="Drop me", approved=False),
+        new_finding(
+            id="b", severity="🟡 Warning", title="Drop me", file_path="y.py:2",
+            description="false alarm", approved=False, approver_note="used via reflection",
+        ),
     ]
     out = graph_module.finalize_node({"structured_findings": findings, "final_report": "draft"})
     rep = out["final_report"]
-    assert rep.startswith("> ✅ Approved by user.")
+    # Header now records the curation tally.
+    assert rep.startswith("> ✅ Approved by user — 1 kept, 1 rejected of 2.")
+    # Accepted finding + its note.
     assert "Keep me" in rep
-    assert "Drop me" not in rep                               # rejected finding removed
-    assert "💬 **Approver Note:** *looks right*" in rep       # note appended
+    assert "💬 **Approver Note:** *looks right*" in rep
     assert "**Remediation:** fix it" in rep
+    # Rejected finding is recorded in the audit-trail section, with its note.
+    assert "## 🚫 Rejected by reviewer" in rep
+    assert "Drop me" in rep
+    assert "💬 **Approver Note:** *used via reflection*" in rep
+    # The rejected finding must sit AFTER the accepted-findings body.
+    assert rep.index("Keep me") < rep.index("Rejected by reviewer") < rep.index("Drop me")
+
+
+def test_finalize_no_rejected_section_when_all_kept():
+    findings = [new_finding(id="a", severity="🔴 Critical", title="Keep me", file_path="x.py:1")]
+    rep = graph_module.finalize_node(
+        {"structured_findings": findings, "final_report": "draft"}
+    )["final_report"]
+    assert rep.startswith("> ✅ Approved by user — 1 kept, 0 rejected of 1.")
+    assert "Rejected by reviewer" not in rep
 
 
 def test_finalize_preserves_self_correction_block():
@@ -574,6 +593,32 @@ def test_heavy_path_full_flow(tmp_path, monkeypatch):
     g.update_state(config, {"approved_by_user": True})
     final = g.invoke(None, config)
     assert final["final_report"].startswith("> ✅ Approved")
+
+
+def test_approve_with_curation_records_audit_trail(tmp_path, monkeypatch):
+    """End-to-end: rejecting + annotating a finding via update_state surfaces in
+    the finalized report's audit trail (the real graph, not finalize_node alone)."""
+    monkeypatch.setenv("ANALYTICS_DB_URL", f"sqlite:///{tmp_path / 'c.db'}")
+    monkeypatch.setattr(graph_module, "nebius_sub_client", _RecordingClient("SUB"))
+    monkeypatch.setattr(graph_module, "nebius_mini_client", _RecordingClient("LIGHT"))
+    monkeypatch.setattr(graph_module, "compiler_client", _CompilerRoutingFake())
+
+    g = graph_module.build_graph()
+    config = {"configurable": {"thread_id": "curate"}}
+    g.invoke(_state(risky=True), config)
+
+    findings = list(g.get_state(config).values["structured_findings"])
+    assert findings, "expected at least one structured finding to curate"
+    # Reject the first finding and annotate it, as the UI's _curated_findings would.
+    curated = [dict(f) for f in findings]
+    curated[0]["approved"] = False
+    curated[0]["approver_note"] = "intended behavior"
+    g.update_state(config, {"structured_findings": curated, "approved_by_user": True})
+
+    rep = g.invoke(None, config)["final_report"]
+    assert "## 🚫 Rejected by reviewer" in rep
+    assert "intended behavior" in rep                       # note carried through
+    assert "0 kept, 1 rejected of 1" in rep                 # tally in the header
 
 
 class _PatchFailCompiler:

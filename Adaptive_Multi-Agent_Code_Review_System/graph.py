@@ -427,6 +427,34 @@ def _render_findings_report(
     return "\n".join(lines)
 
 
+def _render_rejected_section(rejected: List[StructuredFinding]) -> str:
+    """Render the '🚫 Rejected by reviewer' audit-trail section.
+
+    Lists each finding the human deselected — with its severity-as-flagged,
+    description, and any approver note — so the exported report is a full record
+    of the curation decisions, not just the accepted set. Returns "" when nothing
+    was rejected (no empty section).
+    """
+    if not rejected:
+        return ""
+    lines = [
+        "\n\n---\n\n## 🚫 Rejected by reviewer\n",
+        "_Flagged by the agents but dismissed during human review — kept here for "
+        "the audit trail, not part of the accepted findings._",
+    ]
+    for f in rejected:
+        loc = f" — `{f['file_path']}`" if f.get("file_path") else ""
+        lines.append(f"\n### {f.get('title', 'Finding')}{loc}")
+        if f.get("severity"):
+            lines.append(f"*Severity as flagged: {f['severity']}*")
+        if f.get("description"):
+            lines.append(f["description"])
+        note = (f.get("approver_note") or "").strip()
+        if note:
+            lines.append(f"\n> 💬 **Approver Note:** *{note}*")
+    return "\n".join(lines)
+
+
 def _extract_code_block(text: str) -> str:
     """Strip a single Markdown code fence if the model wrapped its output."""
     match = re.search(r"```[a-zA-Z0-9_+-]*\n(.*?)```", text, re.DOTALL)
@@ -792,11 +820,12 @@ _SELF_CORRECTION_MARKER = "\n\n---\n\n## 🔧 Self-Correction"
 def finalize_node(state: CodeReviewState) -> Dict[str, str]:
     """Re-compile the report from the human-curated findings, then stamp approval.
 
-    Runs right after the approval interrupt resumes. Filters out findings the user
-    rejected (`approved == False`), re-renders the findings document from only the
-    accepted ones (appending any approver notes), and preserves the orthogonal
-    Self-Correction block. Falls back to the prior report if no structured
-    findings were parsed.
+    Runs right after the approval interrupt resumes. Re-renders the report as a
+    full curation record: the accepted findings (with approver notes), followed by
+    a '🚫 Rejected by reviewer' section listing the findings the user deselected
+    (also with their notes), so the export documents *what was decided*, not just
+    the accepted set. Preserves the orthogonal Self-Correction block. Falls back to
+    the prior report if no structured findings were parsed.
     """
     prior = state.get("final_report") or ""
 
@@ -813,12 +842,18 @@ def finalize_node(state: CodeReviewState) -> Dict[str, str]:
     findings = state.get("structured_findings") or []
     if findings:
         accepted = [f for f in findings if f.get("approved", True)]
-        body = _render_findings_report(accepted)
+        rejected = [f for f in findings if not f.get("approved", True)]
+        body = _render_findings_report(accepted) + _render_rejected_section(rejected)
+        header = (
+            f"> ✅ Approved by user — {len(accepted)} kept, "
+            f"{len(rejected)} rejected of {len(findings)}.\n\n"
+        )
     else:
         # No structured findings to filter — keep the original findings document.
         body = prior_findings_doc
+        header = "> ✅ Approved by user.\n\n"
 
-    return {"final_report": f"> ✅ Approved by user.\n\n{body}{self_correction}"}
+    return {"final_report": f"{header}{body}{self_correction}"}
 
 
 # ---------------------------------------------------------------------------

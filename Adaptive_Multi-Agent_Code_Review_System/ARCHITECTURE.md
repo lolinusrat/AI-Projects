@@ -110,7 +110,7 @@ utils/repo.py         # language detection + caps (shared by MCP server); legacy
 utils/complexity.py   # compute_complexity_profile (triage heuristic)
 utils/analytics.py    # read-back of review_history -> trends dashboard (pandas)
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (128 tests)
+tests/                # pytest suite (131 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -327,10 +327,13 @@ with **per-finding curation** rather than a single yes/no:
    a **Keep Finding** checkbox and an **Approver Note** text box.
 4. **Confirm:** the UI writes the curated list back —
    `update_state({"structured_findings": curated, "approved_by_user": True})` —
-   then `invoke(None, config)` resumes. `finalize_node` drops rejected findings,
-   **re-compiles `final_report` from only the accepted ones**, appends each
-   `approver_note` as a `> 💬 Approver Note` blockquote, and preserves the
-   Self-Correction block. The UI exports the report **and** the patches
+   then `invoke(None, config)` resumes. `finalize_node` re-compiles `final_report`
+   as a **full curation record**: a header tally (`N kept, M rejected of T`), the
+   accepted findings (each `approver_note` rendered as a `> 💬 Approver Note`
+   blockquote), then a **`## 🚫 Rejected by reviewer`** section listing each
+   deselected finding with its note — so the export documents *what was decided*,
+   not just the accepted set. The orthogonal Self-Correction block is preserved.
+   The UI exports the report **and** the patches
    (`CODE_REVIEW_PATCHED_<id>/` + a `git apply`-able `CODE_REVIEW_PATCHES_<id>.diff`).
 5. **Reject:** the UI resets `session_state` and wipes the cloned repo + patch
    artifacts.
@@ -453,7 +456,7 @@ Environment (via `.env`, see `.env.example`):
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (128 tests):
+`pytest` suite under `tests/` (131 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder

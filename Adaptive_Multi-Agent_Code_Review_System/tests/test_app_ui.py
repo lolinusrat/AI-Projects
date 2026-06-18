@@ -139,6 +139,40 @@ def test_approve_finalizes(patched_app, monkeypatch):
     assert any("approved and saved" in s.value for s in at.success)
 
 
+def test_curation_capture_propagates_notes_and_rejects(patched_app, monkeypatch):
+    """Typing a note on a KEPT finding and deselecting+noting another must reach
+    update_state intact (guards the setdefault/key-only widget capture)."""
+    findings = [
+        new_finding(id="k1", severity="🔴 Critical", title="Keep", file_path="a:1",
+                    description="d", remediation="r"),
+        new_finding(id="r2", severity="🟡 Warning", title="Reject", file_path="b:2",
+                    description="d", remediation="r"),
+    ]
+    vals = _draft_values()
+    vals["structured_findings"] = findings
+    monkeypatch.setattr(graph_module.graph, "get_state",
+                        lambda *a, **k: _Snap(vals), raising=False)
+    captured = {}
+    monkeypatch.setattr(graph_module.graph, "update_state",
+                        lambda config, patch: captured.update(patch), raising=False)
+
+    at = AppTest.from_file(APP_PATH).run()
+    at.text_input[0].set_value("https://github.com/o/r").run()
+    next(b for b in at.button if "Run" in b.label).click().run()
+
+    # Note on the kept finding; deselect + note the second.
+    at.text_area[0].set_value("keep this — confirmed").run()
+    at.checkbox[1].uncheck().run()
+    at.text_area[1].set_value("false positive").run()
+    next(b for b in at.button if "Finalize" in b.label).click().run()
+
+    by_id = {f["id"]: f for f in captured["structured_findings"]}
+    assert by_id["k1"]["approved"] is True
+    assert by_id["k1"]["approver_note"] == "keep this — confirmed"
+    assert by_id["r2"]["approved"] is False
+    assert by_id["r2"]["approver_note"] == "false positive"
+
+
 # --- error branch -----------------------------------------------------------
 
 

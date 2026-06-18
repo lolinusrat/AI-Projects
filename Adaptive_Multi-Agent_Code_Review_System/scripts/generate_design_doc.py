@@ -289,7 +289,7 @@ def build() -> None:
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
             ["utils/analytics.py", "read-back of review_history -> trends dashboard (pandas)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (128 tests)"],
+            ["tests/", "pytest suite (131 tests)"],
         ],
     )
 
@@ -591,9 +591,11 @@ def build() -> None:
             "Keep Finding checkbox and an Approver Note text box.",
             "Confirm: the UI writes the curated list back via update_state({structured_findings: "
             "curated, approved_by_user: True}), then invoke(None, config) resumes. finalize_node "
-            "drops rejected findings, re-compiles final_report from only the accepted ones, "
-            "appends each approver_note as a blockquote, and preserves the Self-Correction block. "
-            "The UI then exports the report plus the patches.",
+            "re-compiles final_report as a full curation record: a header tally (N kept, M rejected "
+            "of T), the accepted findings (each approver_note as a blockquote), then a "
+            "'Rejected by reviewer' section listing each deselected finding with its note — "
+            "documenting what was decided, not just the accepted set. The Self-Correction block is "
+            "preserved. The UI then exports the report plus the patches.",
             "Reject: the UI resets session_state and wipes the cloned repo + patch artifacts.",
         ],
     )
@@ -746,7 +748,7 @@ def build() -> None:
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (128 tests):")
+    doc.add_paragraph("pytest suite under tests/ (131 tests):")
     _bullets(
         doc,
         [
