@@ -72,7 +72,7 @@ def patched_app(monkeypatch, tmp_path):
 def test_initial_render(patched_app):
     at = AppTest.from_file(APP_PATH).run()
     assert not at.exception
-    assert any("Multi-Agent Code Review" in t.value for t in at.title)
+    assert any("Adaptive Multi-Agent Code Review System" in t.value for t in at.title)
     # Analytics dashboard expander is present even with no history.
     assert any("Cross-Run Analytics" in e.label for e in at.expander)
 

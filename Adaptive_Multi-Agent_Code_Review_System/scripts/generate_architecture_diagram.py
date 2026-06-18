@@ -87,7 +87,7 @@ def build() -> None:
     ax.set_ylim(0, 100)
     ax.axis("off")
 
-    _text(ax, 50, 97.8, "Multi-Agent Code Review — Node Types & State Boundaries", size=15.5, weight="bold")
+    _text(ax, 50, 97.8, "Adaptive Multi-Agent Code Review System", size=15, weight="bold")
     # Legend — node-type swatches (row 1) + the numbered-badge meaning (row 2).
     _swatch(ax, 9, 94.3, AGENTIC_BG, AGENTIC, "Agentic node (LLM)")
     _swatch(ax, 38, 94.3, DET_BG, DET, "Deterministic node (no LLM)")

@@ -342,11 +342,13 @@ def render_analytics_dashboard() -> None:
 
 
 # --- UI ---------------------------------------------------------------------
-st.set_page_config(page_title="Multi-Agent Code Review", page_icon="🧑‍⚖️", layout="wide")
+st.set_page_config(
+    page_title="Adaptive Multi-Agent Code Review System", page_icon="🧑‍⚖️", layout="wide"
+)
 _init_session()
 verify_telemetry_environment()
 
-st.title("🤖 Multi-Agent Code Review")
+st.title("🤖 Adaptive Multi-Agent Code Review System")
 st.caption(
     "Bug, security, and test reviewers run in parallel; a compiler node "
     "synthesizes a severity-ranked report — with a human-in-the-loop gate."

@@ -95,7 +95,7 @@ mvn clean verify
 git add -A
 git commit -m "Fix issues from code review <session/ticket>
 
-Applies auto-patches from MultiAgent Code Review System and addresses
+Applies auto-patches from the Adaptive Multi-Agent Code Review System and addresses
 remaining findings. See CODE_REVIEW_FINDINGS.md for the full report."
 ```
 
