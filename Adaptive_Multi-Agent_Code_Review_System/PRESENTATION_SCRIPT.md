@@ -102,7 +102,7 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 > that drafts and locally tests the fix — without ever touching your repo — and a
 > human gate for trust. The AI does the heavy lifting and proposes a validated
 > patch; the developer team reviews and implements it. Cheap on the easy stuff,
-> rigorous on the risky stuff, 131 tests behind it. Thanks — happy to go deeper on
+> rigorous on the risky stuff, 132 tests behind it. Thanks — happy to go deeper on
 > any layer."
 
 **[SAY]** (land the task-completion point)
@@ -123,7 +123,7 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 | "Does it change my repo?" | No — patches export as files + a `.diff`; you apply them. |
 | "Can I reject some findings?" | Yes — per-finding keep/reject + notes; the report re-compiles from what you keep. |
 | "Why MCP for ingestion?" | Decouples repo/file access behind an open protocol (stdio JSON-RPC): clone + reads live in a sandbox-scoped server, the graph holds only `workspace_path` + a `file_manifest`, and files load lazily — so the corpus stays out of the checkpoint and the live session never gets serialized. |
-| "Provider lock-in?" | LangChain clients, config-swappable; runs entirely on Nebius today. |
+| "Provider lock-in?" | None — LangChain clients, config-swappable; runs entirely on Nebius today, and an optional one-line `LITELLM_PROXY_URL` switch routes every tier through a LiteLLM proxy for cross-provider fallback (reasoning tier fails over to Claude) and load-balancing, with no code change. |
 | "Which models?" | Reasoning tier `deepseek-ai/DeepSeek-V3.2` (defender/compiler/auto-patch); sub-agents `Llama-3.3-70B`; light path `Qwen3-30B`. |
 | "How do you debug/observe it?" | LangSmith tracing — each run is a trace tree, filterable by repo, language, complexity score, and path, with per-call token/latency. |
 
