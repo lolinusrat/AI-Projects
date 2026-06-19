@@ -288,9 +288,10 @@ def build() -> None:
             ["utils/repo.py", "language detection + caps (shared by MCP server); legacy clone_and_parse_repo"],
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
             ["utils/analytics.py", "read-back of review_history -> trends dashboard (pandas)"],
+            ["utils/memory.py", "Mem0 agentic memory: record_rejections / recall_auto_reject_preferences (Section 3.8)"],
             ["litellm_config.yaml", "Optional LiteLLM proxy config: tier aliases, cross-provider fallbacks, load-balancing (Section 3.7)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (132 tests)"],
+            ["tests/", "pytest suite (141 tests)"],
         ],
     )
 
@@ -438,6 +439,36 @@ def build() -> None:
         ],
     )
 
+    doc.add_heading("3.8 Agentic Memory Layer (Mem0 — learns from human curation)", level=2)
+    doc.add_paragraph(
+        "A dedicated long-term memory layer (Mem0, utils/memory.py) lets the system "
+        "learn from the maintainer's HITL curation across runs of the same repository. "
+        "The motivating case: if a senior developer repeatedly rejects the same kind of "
+        "finding (e.g. a particular linter false positive) through the dashboard, the "
+        "reviewer should stop surfacing it — without bothering the human again."
+    )
+    _bullets(
+        doc,
+        [
+            "Write (finalize_node) — after approval, record_rejections(repo_url, rejected) "
+            "persists each human-rejected finding as a memory scoped to that repository "
+            "(user_id = repo). Stored as a raw event (infer=False) so repeat rejections are "
+            "counted, not merged.",
+            "Read (defender_node) — recall_auto_reject_preferences(repo_url) returns the "
+            "finding types rejected at least MEM0_AUTO_REJECT_THRESHOLD times; the defender "
+            "receives them as an authoritative auto-dismiss clause (system prompt) plus the "
+            "preference list (data), and silently drops matching auditor flags. The threshold "
+            "(e.g. 5) is what turns a one-off rejection into a learned preference.",
+            "Backends — Mem0 Platform (hosted) via MEM0_API_KEY, or Mem0 OSS (MEM0_ENABLED) "
+            "reusing the Nebius LLM + embedder with a local vector store. Per the project's "
+            "fault-tolerance posture the layer is OPT-IN and GRACEFULLY DEGRADES: with no key "
+            "or package it is a safe no-op, so the graph behaves exactly as before.",
+            "Scope / safety — memories are partitioned per repository, so a preference learned "
+            "on one repo never leaks into another; the analytics ledger (Section 8) remains a "
+            "separate, counts-only store.",
+        ],
+    )
+
     # 4. Data Flow
     doc.add_heading("4. Data Flow", level=1)
     _numbers(
@@ -550,7 +581,9 @@ def build() -> None:
             "source, and evaluates each specific claim: playing the original developer, it "
             "cross-examines that flag against the actual code, dismisses the false positives, and "
             "keeps/sharpens the genuine ones into debated_bug_findings. It only judges the "
-            "accuser's claims — it does not re-scan for new issues.",
+            "accuser's claims — it does not re-scan for new issues. It also consults the agentic "
+            "memory layer (Section 3.8): finding types the maintainer has repeatedly rejected on "
+            "this repo are auto-dismissed without reaching the human.",
             "This recall-then-precision split surfaces more real bugs while filtering noise "
             "before consolidation.",
         ],
@@ -710,6 +743,7 @@ def build() -> None:
             ["Reasoning tier", "Nebius deepseek-ai/DeepSeek-V3.2 (defense / compile / patch)"],
             ["Mini model", "Nebius Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
             ["Optional model routing", "LiteLLM proxy (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via LITELLM_PROXY_URL, configured in litellm_config.yaml"],
+            ["Agentic memory", "Mem0 (mem0ai) — long-term, per-repo curation memory; hosted (MEM0_API_KEY) or OSS on Nebius. Opt-in, graceful no-op when unset (Section 3.8)"],
             ["Analytics", "SQLAlchemy + SQLite (write); pandas + Streamlit charts (read-back trends)"],
             ["UI", "Streamlit"],
             ["Repo ingestion", "Model Context Protocol — mcp SDK (FastMCP, stdio) + langchain-mcp-adapters; server wraps git shallow clone + stdlib os.walk"],
@@ -756,7 +790,7 @@ def build() -> None:
             ["Checkpointer memory", "The default SqliteSaver keeps each thread's state on disk (durable, low RAM, survives restarts, and live sessions don't accumulate in one heap). MemorySaver is the opt-out: state in process RAM (fast but ephemeral, lost on restart, all sessions share one heap) — a durability-vs-speed switch via CHECKPOINTER_BACKEND."],
             ["Model context memory (token budget)", "The reviewed repo is the dominant memory cost. The MCP server caps each read_file at MAX_FILE_BYTES, and the legacy parser caps MAX_FILES=80 / MAX_TOTAL_BYTES=400K / MAX_TOTAL_TOKENS=120K. Crucially the corpus is NOT carried in checkpointed state — nodes read files lazily via MCP — so per-superstep state stays small. The compiler then consolidates findings strings, not raw files."],
             ["Bounded loops", "The self-correction loop is capped at MAX_CORRECTION_ATTEMPTS = 3 (tracked by correction_attempts), so state can't grow unbounded through retries."],
-            ["No conversational memory", "Each review is independent — no chat history or context accumulated across runs. The only persistent memory is the compact SQLite analytics DB (one small row per run), used for trends, not agent context."],
+            ["Cross-run memory (curation, not conversation)", "There is no per-message chat history. Two persistent stores exist, both compact: the SQLite analytics DB (one counts row per run, for trends) and an optional Mem0 agentic-memory layer (Section 3.8) that records the human's rejected findings per repo so the defender can auto-dismiss recurring false positives. Memory is opt-in and degrades to a no-op when unconfigured."],
             ["Per-session isolation", "Each browser session gets its own thread_id and state; Streamlit session_state holds only the current report/findings and resets on a new review, so UI memory stays bounded."],
         ],
     )
@@ -790,12 +824,15 @@ def build() -> None:
             ["MCP_STARTUP_TIMEOUT", "No", "30 (seconds to wait for MCP server readiness)"],
             ["MCP_STARTUP_ATTEMPTS", "No", "2 (MCP server spawn attempts before failing)"],
             ["SANDBOX_MAX_AGE_HOURS", "No", "24 (prune .tmp_repos sandboxes older than this on startup)"],
+            ["MEM0_API_KEY", "No", "unset -> memory disabled; set -> Mem0 Platform (hosted) agentic memory"],
+            ["MEM0_ENABLED", "No", "true -> self-hosted Mem0 OSS on Nebius (when MEM0_API_KEY is unset)"],
+            ["MEM0_AUTO_REJECT_THRESHOLD", "No", "3 (repeat rejections before the defender auto-dismisses a finding type)"],
         ],
     )
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (132 tests):")
+    doc.add_paragraph("pytest suite under tests/ (141 tests):")
     _bullets(
         doc,
         [
@@ -815,6 +852,9 @@ def build() -> None:
             "LLM/clone): initial render, the analytics dashboard reading a seeded ledger, the "
             "run -> draft -> curate -> approve path, the empty-repo error branch, and the "
             "startup pruning of stale clone sandboxes.",
+            "test_memory.py — the Mem0 agentic-memory wrapper over a fake client (no network): "
+            "the rejection-count threshold for recall, per-repo scoping, graceful no-op when "
+            "disabled, raw-event recording, and the hosted-vs-OSS get_all fallback.",
             "test_graph.py — helpers (severity counts, file designation, syntax check, code-fence "
             "extraction), triage/router, the adversarial debate nodes, the light path, the "
             "compiler, the self-correction loop (patch / validate / retry / exhaust), the SQLite "
@@ -845,6 +885,19 @@ def build() -> None:
             "embedding/relevance retrieval to send only the most relevant chunks. MCP makes "
             "selective per-node loading a one-place change (_load_review_files) when that "
             "optimization is added.",
+            "Sandboxed test execution (future work) — the self-correction loop runs its "
+            "syntax/AST checks on the local decoupled filesystem. Executing untrusted, "
+            "model-generated patches (even syntax checks / shell commands) on local bare metal "
+            "is a security risk. Upgrade: spin up disposable micro-VM sandboxes per run via E2B "
+            "for the test_runner_node — isolated environments that boot in <150ms and "
+            "self-destruct once the validation loop completes, so untrusted code never touches "
+            "the host.",
+            "Automated prompt-regression eval (future work) — performance is currently tracked "
+            "live via LangSmith production telemetry. Add programmatic CI/CD evaluation with "
+            "Promptfoo: every tweak to the accuser/defender prompts risks breaking their "
+            "alignment, so running automated evals against a benchmark of ~50 known codebase "
+            "bugs before deploying graph updates guards against regressions (e.g. the token-"
+            "reduction efficiency) and catches precision/recall drift pre-merge.",
             "Structured-output dependency — findings now come from the compiler via "
             "with_structured_output(FinalReportSchema) (native JSON), which removed the old "
             "fragile markdown parser. The trade-off is a dependency on the inference endpoint "

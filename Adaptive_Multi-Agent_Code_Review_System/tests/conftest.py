@@ -14,6 +14,15 @@ import pytest
 os.environ.setdefault("NEBIUS_API_KEY", "test-dummy-key")
 # Ensure the optional Anthropic client stays disabled during tests.
 os.environ.pop("ANTHROPIC_API_KEY", None)
+# Hard-disable the Mem0 memory layer for tests so nothing ever hits a real
+# account. Setting these *before* `config.settings` runs `load_dotenv()` means
+# (override=False) a real key in `.env` can't re-enable it; tests that exercise
+# memory monkeypatch the wrapper functions directly instead.
+os.environ["MEM0_API_KEY"] = ""
+os.environ["MEM0_ENABLED"] = "false"
+# Likewise hard-disable E2B so the self-correction loop validates locally in tests
+# (no real micro-VMs spun up); the E2B path is unit-tested with a mocked client.
+os.environ["E2B_API_KEY"] = ""
 # The shipped default checkpointer is now SqliteSaver (durable, on-disk). Importing
 # `graph` compiles a module-level graph, so without this the mere import would
 # write a stray `checkpoints.sqlite` into the repo. Pin tests to the in-RAM saver
