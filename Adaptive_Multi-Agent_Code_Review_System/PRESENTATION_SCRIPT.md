@@ -41,7 +41,8 @@ Legend: **[SAY]** narration · **[SHOW]** on screen · **[DEMO]** live action.
 > cross-examines and throws out the false positives. Recall, then precision.
 >
 > **Three — a Self-Correction Loop.** For each critical bug it auto-patches the
-> file and syntax-checks it, retrying up to three times.
+> file and syntax-checks it — off-host in a disposable sandbox when enabled, so
+> untrusted patches never run on the host — retrying up to three times.
 >
 > **Four — Human-in-the-Loop curation.** It pauses and hands me a report where I
 > keep or reject each finding and add notes — then it re-compiles from only what I
@@ -71,7 +72,8 @@ Legend: **[SAY]** narration · **[SHOW]** on screen · **[DEMO]** live action.
 
 **[SHOW]** The `🔧 Self-Correction` section + diff.
 **[SAY]** "It didn't just *report* the bug — it *made the fix*: rewrites the file,
-syntax-checks **locally**, shows a diff. And it **never touches your repo** — no
+syntax-checks it **in an isolated sandbox** (a disposable E2B micro-VM when
+enabled, else in-process), shows a diff. And it **never touches your repo** — no
 commit, push, or PR."
 
 **[DEMO]** In the curation panel, uncheck one finding, add a note, click
@@ -99,10 +101,10 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 
 **[SAY]**
 > "Complexity routing for cost, adversarial debate for precision, self-correction
-> that drafts and locally tests the fix — without ever touching your repo — and a
+> that drafts and sandbox-tests the fix — without ever touching your repo — and a
 > human gate for trust. The AI does the heavy lifting and proposes a validated
 > patch; the developer team reviews and implements it. Cheap on the easy stuff,
-> rigorous on the risky stuff, 132 tests behind it. Thanks — happy to go deeper on
+> rigorous on the risky stuff, 147 tests behind it. Thanks — happy to go deeper on
 > any layer."
 
 **[SAY]** (land the task-completion point)
@@ -124,6 +126,8 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 | "Can I reject some findings?" | Yes — per-finding keep/reject + notes; the report re-compiles from what you keep. |
 | "Why MCP for ingestion?" | Decouples repo/file access behind an open protocol (stdio JSON-RPC): clone + reads live in a sandbox-scoped server, the graph holds only `workspace_path` + a `file_manifest`, and files load lazily — so the corpus stays out of the checkpoint and the live session never gets serialized. |
 | "Provider lock-in?" | None — LangChain clients, config-swappable; runs entirely on Nebius today, and an optional one-line `LITELLM_PROXY_URL` switch routes every tier through a LiteLLM proxy for cross-provider fallback (reasoning tier fails over to Claude) and load-balancing, with no code change. |
+| "Is it safe to run AI-written patches?" | Yes — validation is opt-in **off-host**: set `E2B_API_KEY` and the syntax/AST check runs in a disposable E2B micro-VM that self-destructs after each check, so untrusted, model-generated code never executes on the host (graceful in-process fallback when unset). |
+| "Does it learn from my feedback?" | Optionally — with Mem0 enabled, when a maintainer rejects the same finding type `MEM0_AUTO_REJECT_THRESHOLD` times on a repo, the defender auto-dismisses it on later runs (per-repo, opt-in, safe no-op when unset). |
 | "Which models?" | Reasoning tier `deepseek-ai/DeepSeek-V3.2` (defender/compiler/auto-patch); sub-agents `Llama-3.3-70B`; light path `Qwen3-30B`. |
 | "How do you debug/observe it?" | LangSmith tracing — each run is a trace tree, filterable by repo, language, complexity score, and path, with per-call token/latency. |
 
