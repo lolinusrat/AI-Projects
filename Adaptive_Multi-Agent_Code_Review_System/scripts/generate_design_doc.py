@@ -55,6 +55,18 @@ def _bullets(doc: Document, items: list[str]) -> None:
         doc.add_paragraph(item, style="List Bullet")
 
 
+def _limitations(doc: Document, items: list[dict]) -> None:
+    """Render two-tier limitation bullets: a main point plus sub-items whose
+    leading label (e.g. 'Future Work (...):') is bold."""
+    for item in items:
+        doc.add_paragraph(item["main"], style="List Bullet")
+        for label, text in item.get("subs", []):
+            p = doc.add_paragraph(style="List Bullet 2")
+            run = p.add_run(label)
+            run.bold = True
+            p.add_run(text)
+
+
 def _numbers(doc: Document, items: list[str]) -> None:
     for item in items:
         doc.add_paragraph(item, style="List Number")
@@ -928,80 +940,147 @@ def build() -> None:
 
     # 14. Limitations
     doc.add_heading("15. Limitations & Future Work", level=1)
-    _bullets(
+    _limitations(
         doc,
         [
-            "Cross-language syntax precision — validation is precise only for Python (native ast); "
-            "other languages degrade to a balanced-delimiter heuristic (bracket balance, not a real "
-            "parse). The practical consequence: a Java / JS / Go auto-patch with balanced braces but "
-            "a genuine syntax error (a missing semicolon, a malformed method signature) can pass the "
-            "check and exit the self-correction loop reported as valid. Future work — adopt "
-            "Tree-sitter: a fast, language-agnostic parser (native C bindings) that builds concrete "
-            "syntax trees for virtually any language (JS/TS, Go, Java, Rust), so the self-healing "
-            "loop catches true compiler-grade syntax errors across a polyglot monorepo without "
-            "installing a separate language runtime per language locally.",
-            "Checkpointer durability — defaults to file-local SqliteSaver (durable across "
-            "restarts); set CHECKPOINTER_BACKEND=memory for an ephemeral in-process saver. "
-            "Neither is a shared multi-replica backend (the SQLite file is local to one host). "
-            "Future work — Distributed state clustering: transition the checkpointer layer from a "
-            "single-host SqliteSaver instance to a centralized PostgreSQL checkpointer tier to "
-            "unlock horizontally scalable, multi-replica enterprise deployments.",
-            "Analytics writes are best-effort — a DB failure is logged, not raised.",
-            "Triage heuristic is keyword/size-based (risk_hits*3 + api_imports*2 + loc/200 + "
-            "files/5) and may over-route to heavy on false positives — e.g. a file with many "
-            "standard external import declarations scores high without real algorithmic complexity "
-            "(safe but costlier). Priority 1 future work: a two-tiered triage — keep the zero-LLM "
-            "formula as a Stage-1 filter, and when its score is ambiguous defer to an ultra-"
-            "lightweight LOCAL classifier (a small fine-tuned Random Forest or an ONNX-runtime "
-            "cross-encoder) that evaluates the structural pattern in under ~5 ms at zero API cost, "
-            "separating true algorithmic complexity from mere import-declaration volume — keeping "
-            "triage near-zero-latency and LLM-free in the hot path.",
-            "No retrieval (RAG) — ingestion is lazy (MCP read_file on demand) so the corpus stays "
-            "out of the checkpoint, but the review agents still each embed the entirety of the files "
-            "they review in-prompt; there is no semantic relevance retrieval to send only the most "
-            "relevant chunks. Future work — MCP-driven local vector search: host a small local "
-            "embedding layer (e.g. an in-memory Chroma / Qdrant store) behind the same open-standard "
-            "MCP server, so _load_review_files fetches only the highly relevant code blocks, helper "
-            "utilities, and structural definitions around the bug area instead of whole files — "
-            "pushing token savings further (toward the 90%+ range on massive codebases). Because all "
-            "consumers funnel through _load_review_files, this stays a one-place change.",
-            "Sandboxed test execution (implemented, opt-in) — executing untrusted, model-"
-            "generated patches (even a syntax / AST check) on the local host is a security "
-            "risk, so test_runner_node validates patched files inside a disposable E2B micro-VM "
-            "when E2B_API_KEY is configured: it boots in well under a second and self-destructs "
-            "once the validation loop completes, so untrusted code never touches the host "
-            "(utils/sandbox.py). It degrades gracefully to the in-process syntax check whenever "
-            "E2B is disabled, the SDK is missing, or the language is unsupported. Residual "
-            "limitation: when E2B is disabled or fails, validation degrades to a host-level check on "
-            "the local filesystem, so a malicious patch that exploits the parser could reach the host; "
-            "and only syntax/AST is checked — not behavioural test execution. Future work — strict-"
-            "isolation mode: in enterprise production, replace the graceful host-level fallback with "
-            "either a hard-fail policy (block host-level execution entirely when E2B is unavailable) "
-            "or a local restricted Docker container spun up via the Docker SDK, so untrusted, model-"
-            "generated code stays strictly sandboxed under all conditions rather than degrading to a "
-            "less-secure host check.",
-            "Learned auto-reject memory (implemented, opt-in) — when Mem0 is enabled the defender "
-            "auto-dismisses finding types the maintainer has rejected at least "
-            "MEM0_AUTO_REJECT_THRESHOLD times on a repo (Section 3.8). The trade-off is a false-"
-            "negative risk: a genuinely new bug that matches a previously-rejected finding type can "
-            "be silently suppressed. Mitigations in place — matching is per-repository (a preference "
-            "never leaks across repos) and threshold-gated (a one-off rejection won't trigger "
-            "suppression). Future work: surface auto-dismissed findings in a collapsed "
-            "'suppressed by memory' section so they stay auditable rather than invisible.",
-            "Automated prompt-regression eval (future work) — performance is currently tracked "
-            "live via LangSmith production telemetry. Add programmatic CI/CD evaluation with "
-            "Promptfoo: every tweak to the accuser/defender prompts risks breaking their "
-            "alignment, so running automated evals against a benchmark of ~50 known codebase "
-            "bugs before deploying graph updates guards against regressions (e.g. the token-"
-            "reduction efficiency) and catches precision/recall drift pre-merge.",
-            "Structured-output dependency — findings now come from the compiler via "
-            "with_structured_output(FinalReportSchema) (native JSON), which removed the old "
-            "fragile markdown parser. The trade-off is a dependency on the inference endpoint "
-            "supporting structured/function-calling output; if it can't, the node degrades to an "
-            "empty report rather than falling back to heuristic parsing. When the optional "
-            "LiteLLM proxy is enabled (Section 3.7), this is partially mitigated: a tier that "
-            "fails to satisfy structured output can fail over to a provider that does (e.g. the "
-            "review-compiler -> Claude fallback) before the empty-report degradation kicks in.",
+            {
+                "main": "Cross-Language Syntax Precision — Validation is precise only for Python "
+                "using the native 'ast' library; other languages degrade to a balanced-delimiter "
+                "heuristic (verifying structural bracket balance rather than a full semantic parse). "
+                "The practical consequence: a Java, JavaScript, or Go auto-patch containing balanced "
+                "braces but an inherent language-specific syntax error (e.g., a missing semicolon or "
+                "an invalid type declaration) can pass the heuristic check and exit the self-"
+                "correction loop reported as valid.",
+                "subs": [
+                    ("Future Work (Tree-sitter Integration): ",
+                     "Adopt Tree-sitter—a fast, language-agnostic parsing library with native C "
+                     "bindings—to construct concrete syntax trees for polyglot codebases (Java, "
+                     "JS/TS, Go, Rust). This transitions the self-healing verification loop from "
+                     "structural sanity checking to strict, compile-ready semantic validation "
+                     "without requiring heavy, language-specific runtimes installed inside the "
+                     "local execution environment."),
+                ],
+            },
+            {
+                "main": "Checkpointer Durability — State persistence defaults to a file-local "
+                "SqliteSaver instance (durable across process restarts), with an option to configure "
+                "CHECKPOINTER_BACKEND=memory for an ephemeral, in-process saver. Neither "
+                "configuration supports a shared, multi-replica distributed topology, binding the "
+                "SQLite state to a single host's disk.",
+                "subs": [
+                    ("Future Work (Distributed State Clustering): ",
+                     "Transition the checkpointer layer from a single-host SqliteSaver instance to a "
+                     "centralized PostgreSQL checkpointer tier (PostgresSaver) to unlock "
+                     "horizontally scalable, highly available, and multi-replica enterprise "
+                     "deployments."),
+                ],
+            },
+            {
+                "main": "Analytics Writes are Best-Effort — To maximize execution velocity, the "
+                "db_logger_node treats telemetry and analytics writes as non-blocking operations. "
+                "Any analytical database write failure is trapped and logged rather than being "
+                "raised as an exception, ensuring that backend infrastructure glitches never "
+                "compromise an active graph run.",
+            },
+            {
+                "main": "Triage Heuristic Over-Routing — The zero-LLM triage gate relies on a "
+                "deterministic structural formula: (risk_hits * 3) + (api_imports * 2) + (LOC / 200) "
+                "+ (files / 5). While safe, this raw size/keyword count can trigger false positives, "
+                "aggressively over-routing moderate-complexity files (such as files containing "
+                "massive blocks of standard import declarations) to the premium, cost-heavy path.",
+                "subs": [
+                    ("Priority 1 Future Work (Two-Tiered Triage): ",
+                     "Retain the zero-LLM formula as an initial Stage-1 filter. When a score lands "
+                     "within an ambiguous threshold, defer traffic to an ultra-lightweight, local "
+                     "structural classifier (e.g., a small fine-tuned Random Forest or an "
+                     "ONNX-runtime cross-encoder). This auxiliary model evaluates the structural "
+                     "signature in under 5 ms at zero API cost, accurately isolating genuine "
+                     "algorithmic complexity from mere configuration bloat while keeping the hot "
+                     "path near-zero latency."),
+                ],
+            },
+            {
+                "main": "Context Window Ingestion Density (No RAG) — Repository ingestion is "
+                "decoupled via the Model Context Protocol (MCP) server to keep the global corpus out "
+                "of the serialized state memory. However, downstream review agents still ingest the "
+                "entirety of their assigned files directly in-prompt. There is currently no mid-tier "
+                "semantic chunk retrieval layer.",
+                "subs": [
+                    ("Future Work (MCP-Driven Local Vector Search): ",
+                     "Leverage the open-standard MCP server architecture to host an in-memory vector "
+                     "storage layer (e.g., Chroma or Qdrant). Modifying the internal "
+                     "_load_review_files node to execute local token-chunking and semantic embedding "
+                     "retrieval allows the graph to inject only highly relevant code snippets, "
+                     "helper functions, and local interfaces surrounding the targeted bug area. This "
+                     "will drive token optimization further into the 90%+ range for "
+                     "large-scale enterprise repositories."),
+                ],
+            },
+            {
+                "main": "Sandboxed Test Execution (Implemented, Opt-In) — Executing model-generated "
+                "patches or command-line scripts directly on the host machine presents security "
+                "vulnerabilities. To mitigate this risk, test_runner_node automatically validates "
+                "code changes inside a disposable, secure E2B micro-VM when an E2B_API_KEY is "
+                "present. These sandboxes boot in under a second and self-destruct upon loop "
+                "completion, ensuring untrusted code never touches bare-metal storage "
+                "(utils/sandbox.py).",
+                "subs": [
+                    ("Residual Limitation: ",
+                     "If E2B is unconfigured, disabled, or fails, validation gracefully degrades "
+                     "back to a host-level check on the local filesystem. Additionally, the system "
+                     "currently evaluates syntax/AST validity rather than live behavioral test-suite "
+                     "execution."),
+                    ("Future Work (Strict-Isolation Mode): ",
+                     "For enterprise production topologies, replace the graceful local filesystem "
+                     "degradation with a rigid security policy: either enforce a hard-fail rule that "
+                     "blocks execution entirely when E2B is unavailable, or trigger a local "
+                     "restricted Docker container via the Docker SDK. This guarantees that "
+                     "model-generated code remains strictly sandboxed under all infrastructure "
+                     "conditions."),
+                ],
+            },
+            {
+                "main": "Episodic Auto-Reject Memory (Implemented, Opt-In) — When Mem0 is active, "
+                "the defender node cross-references an organizational memory store to automatically "
+                "dismiss finding types that a maintainer has manually rejected at least "
+                "MEM0_AUTO_REJECT_THRESHOLD times on that specific repository (Section 3.8). The "
+                "trade-off is a potential false-negative risk: a genuinely new bug matching a "
+                "previously-dismissed pattern could be suppressed.",
+                "subs": [
+                    ("Mitigations & Future Work: ",
+                     "Memory matches are isolated per-repository (preventing context leaks across "
+                     "teams) and strictly threshold-gated. Future iterations will surface these "
+                     "auto-dismissed items within a collapsed, auditable \"Suppressed by Memory\" "
+                     "section in the Streamlit UI rather than filtering them out invisibly."),
+                ],
+            },
+            {
+                "main": "Automated Prompt-Regression Evaluation — Performance metrics and latency "
+                "trends are currently captured and audited live via LangSmith production telemetry.",
+                "subs": [
+                    ("Future Work (CI/CD Prompt Validation): ",
+                     "Introduce programmatic CI/CD evaluation using Promptfoo. Because incremental "
+                     "modifications to the core accuser/defender prompts threaten behavioral "
+                     "alignment, running automated test suites against a benchmark of ~50 known "
+                     "codebase vulnerabilities prior to merging graph updates will safeguard token "
+                     "efficiency and actively prevent precision/recall drift."),
+                ],
+            },
+            {
+                "main": "Structured-Output Endpoint Dependency — Extracting findings via LangChain's "
+                "native with_structured_output(FinalReportSchema) eliminates fragile markdown "
+                "parsing, but introduces a hard structural dependency on the chosen inference model. "
+                "If a low-tier fallback model struggles to enforce native tool-calling or JSON "
+                "schemas, the node degrades to an empty report to protect graph continuity rather "
+                "than raising a fatal parsing exception.",
+                "subs": [
+                    ("Mitigation: ",
+                     "When the optional LiteLLM proxy tier is active (Section 3.7), this limitation "
+                     "is mitigated by automatic provider failover rules, allowing a schema-compliant "
+                     "model (e.g., a Claude or OpenAI tier) to intercept the payload before the "
+                     "empty-report degradation path is triggered."),
+                ],
+            },
         ],
     )
 
