@@ -545,4 +545,8 @@ Run: `uv run pytest`
   `with_structured_output(FinalReportSchema)` (native JSON), which removed the old
   fragile markdown parser. The trade-off is a dependency on the inference endpoint
   supporting structured / function-calling output; if it can't, the node degrades
-  to an empty report rather than falling back to heuristic parsing.
+  to an empty report rather than falling back to heuristic parsing. When the
+  optional [LiteLLM proxy](#optional-litellm-proxy-routing-fallback--load-balancing)
+  is enabled, this is partially mitigated: a tier that fails to satisfy structured
+  output can fail over to a provider that does (e.g. the `review-compiler` → Claude
+  fallback) before the empty-report degradation kicks in.
