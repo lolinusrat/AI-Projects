@@ -8,6 +8,11 @@
   * `nebius_mini_client` — fast single-pass light-path review.
 
 All are LangChain `BaseChatModel` instances, invoked uniformly with `.invoke()`.
+
+By default each client talks directly to Nebius (OpenAI-compatible). Set
+`LITELLM_PROXY_URL` to instead route every tier through a LiteLLM proxy
+(`litellm_config.yaml`) that owns provider credentials, fallbacks, and
+load-balancing — no change to `graph.py` is needed.
 """
 
 from __future__ import annotations
@@ -22,15 +27,53 @@ from langchain_openai import ChatOpenAI
 load_dotenv()
 
 _NEBIUS_BASE_URL = os.getenv("NEBIUS_BASE_URL", "https://api.studio.nebius.com/v1/")
-_NEBIUS_API_KEY = os.environ["NEBIUS_API_KEY"]
+
+# --- LiteLLM proxy (optional; opt-in routing / fallback / load-balancing) ----
+# When LITELLM_PROXY_URL is set, every model tier is routed through a LiteLLM
+# proxy (itself OpenAI-compatible) instead of hitting Nebius directly. The proxy
+# owns provider credentials, fallbacks, and load-balancing in litellm_config.yaml;
+# here we just point each client at it using stable model *aliases*. Either way a
+# client is a ChatOpenAI talking to an OpenAI-compatible endpoint, so graph.py and
+# the tests (which monkeypatch the client objects) are unaffected.
+LITELLM_PROXY_URL = os.getenv("LITELLM_PROXY_URL", "").strip()
+LITELLM_MASTER_KEY = os.getenv("LITELLM_MASTER_KEY", "").strip()
+_USE_LITELLM = bool(LITELLM_PROXY_URL)
+
+# Public aliases must match litellm_config.yaml `model_list[].model_name`.
+_LITELLM_SUB_ALIAS = os.getenv("LITELLM_SUB_MODEL", "review-sub")
+_LITELLM_COMPILER_ALIAS = os.getenv("LITELLM_COMPILER_MODEL", "review-compiler")
+_LITELLM_MINI_ALIAS = os.getenv("LITELLM_MINI_MODEL", "review-mini")
+
+# Nebius key is required only for the DIRECT path; in proxy mode the proxy holds
+# provider credentials, so a placeholder keeps the ChatOpenAI constructor happy.
+_NEBIUS_API_KEY = os.getenv("NEBIUS_API_KEY") or ("proxy" if _USE_LITELLM else None)
+if _NEBIUS_API_KEY is None:
+    raise RuntimeError(
+        "NEBIUS_API_KEY is required for direct Nebius access. Set it, or set "
+        "LITELLM_PROXY_URL to route every tier through a LiteLLM proxy instead."
+    )
+
+
+def _endpoint(direct_model: str, proxy_alias: str) -> tuple[str, str, str]:
+    """Resolve ``(model, base_url, api_key)`` for one tier.
+
+    Proxy mode (``LITELLM_PROXY_URL`` set): the LiteLLM alias + proxy URL + master
+    key. Direct mode (default): the Nebius model id + Nebius URL/key — identical to
+    the original behavior.
+    """
+    if _USE_LITELLM:
+        return proxy_alias, LITELLM_PROXY_URL, (LITELLM_MASTER_KEY or "sk-noop")
+    return direct_model, _NEBIUS_BASE_URL, _NEBIUS_API_KEY
+
 
 # --- Heavy-path sub-agents (accuser / security / tests) ---------------------
 NEBIUS_MODEL = os.getenv("NEBIUS_MODEL", "meta-llama/Llama-3.3-70B-Instruct")
+_sub_model, _sub_base, _sub_key = _endpoint(NEBIUS_MODEL, _LITELLM_SUB_ALIAS)
 
 nebius_sub_client: ChatOpenAI = ChatOpenAI(
-    model=NEBIUS_MODEL,
-    base_url=_NEBIUS_BASE_URL,
-    api_key=_NEBIUS_API_KEY,
+    model=_sub_model,
+    base_url=_sub_base,
+    api_key=_sub_key,
     temperature=0.1,
     max_retries=3,
     timeout=120,
@@ -41,11 +84,12 @@ nebius_sub_client: ChatOpenAI = ChatOpenAI(
 # generation. Override with COMPILER_MODEL (e.g. a different Nebius model, or
 # point it at Anthropic by editing this file).
 COMPILER_MODEL = os.getenv("COMPILER_MODEL", "deepseek-ai/DeepSeek-V3.2")
+_comp_model, _comp_base, _comp_key = _endpoint(COMPILER_MODEL, _LITELLM_COMPILER_ALIAS)
 
 compiler_client: ChatOpenAI = ChatOpenAI(
-    model=COMPILER_MODEL,
-    base_url=_NEBIUS_BASE_URL,
-    api_key=_NEBIUS_API_KEY,
+    model=_comp_model,
+    base_url=_comp_base,
+    api_key=_comp_key,
     temperature=0.1,
     max_retries=3,
     timeout=180,
@@ -54,11 +98,12 @@ compiler_client: ChatOpenAI = ChatOpenAI(
 
 # --- Light-path mini model --------------------------------------------------
 NEBIUS_MINI_MODEL = os.getenv("NEBIUS_MINI_MODEL", "Qwen/Qwen3-30B-A3B-Instruct-2507")
+_mini_model, _mini_base, _mini_key = _endpoint(NEBIUS_MINI_MODEL, _LITELLM_MINI_ALIAS)
 
 nebius_mini_client: ChatOpenAI = ChatOpenAI(
-    model=NEBIUS_MINI_MODEL,
-    base_url=_NEBIUS_BASE_URL,
-    api_key=_NEBIUS_API_KEY,
+    model=_mini_model,
+    base_url=_mini_base,
+    api_key=_mini_key,
     temperature=0.1,
     max_retries=3,
     timeout=90,
