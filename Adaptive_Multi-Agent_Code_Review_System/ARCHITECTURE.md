@@ -104,13 +104,14 @@ app.py                # Streamlit UI: invoke (clone via MCP) -> display -> appro
 graph.py              # Nodes, prompts, cycles, StateGraph wiring, checkpointer, lazy loader
 mcp_server.py         # Git/Filesystem MCP server (stdio): git_clone, list_directory, read_file
 schema/state.py       # CodeReviewState (TypedDict)
-config/settings.py    # nebius_sub_client, compiler_client, nebius_mini_client
+config/settings.py    # nebius_sub_client, compiler_client, nebius_mini_client (+ optional LiteLLM proxy)
 utils/mcp_client.py   # connect_mcp_server(workspace_path) — sync stdio MCP session
 utils/repo.py         # language detection + caps (shared by MCP server); legacy clone_and_parse_repo
 utils/complexity.py   # compute_complexity_profile (triage heuristic)
 utils/analytics.py    # read-back of review_history -> trends dashboard (pandas)
+litellm_config.yaml   # optional LiteLLM proxy: tier aliases, fallbacks, load-balancing
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (131 tests)
+tests/                # pytest suite (132 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -120,6 +121,11 @@ tests/                # pytest suite (131 tests)
 | `nebius_sub_client` | `meta-llama/Llama-3.3-70B-Instruct` | accuser, security, tests |
 | `compiler_client` | `deepseek-ai/DeepSeek-V3.2` (heavier reasoning tier) | defender, compiler, auto_patch |
 | `nebius_mini_client` | `Qwen/Qwen3-30B-A3B-Instruct-2507` (fast MoE) | quick_review (light path) |
+
+By default each client talks directly to Nebius (OpenAI-compatible). Setting
+`LITELLM_PROXY_URL` routes every tier through a **LiteLLM proxy** instead —
+adding cross-provider fallback and load-balancing with no change to `graph.py`
+(see [Optional LiteLLM proxy routing](#optional-litellm-proxy-routing-fallback--load-balancing)).
 
 ### State schema (`CodeReviewState`)
 
@@ -204,6 +210,30 @@ the zero-LLM score, but on the MCP path it persists only `workspace_path` +
 `file_manifest` — never the corpus. Downstream nodes re-read on demand. This keeps
 each `SqliteSaver` superstep small and survives interrupt/resume (the sandbox
 outlives the run until the UI cleans it up on reject / new review).
+
+### 3.7 Optional LiteLLM proxy routing (fallback + load-balancing)
+
+Each model tier is a LangChain `ChatOpenAI` client that, by default, points
+directly at Nebius. Setting `LITELLM_PROXY_URL` routes every tier through a
+**LiteLLM proxy** — itself OpenAI-compatible — with no change to `graph.py`: the
+clients reference stable model aliases (`review-sub` / `review-compiler` /
+`review-mini`) and the proxy ([`litellm_config.yaml`](litellm_config.yaml)) owns
+the provider credentials, fallbacks, and load-balancing. `NEBIUS_API_KEY` becomes
+optional in proxy mode (the proxy holds it). Both modes yield a `ChatOpenAI`
+against an OpenAI-compatible endpoint, so the graph and the tests (which
+monkeypatch the client objects) are unaffected.
+
+- **Resolver** (`config/settings.py::_endpoint`) — direct mode returns the Nebius
+  model id + base URL + key; proxy mode returns the alias + proxy URL + master
+  key. The selection is the only branch; client construction is otherwise identical.
+- **Cross-provider fallback** — `litellm_config.yaml` wires the reasoning tier
+  (`review-compiler`) to fail over to Claude (`anthropic/claude-opus-4-8`), then
+  to the Nebius sub model; the sub tier degrades to the mini model.
+  `ANTHROPIC_API_KEY` must be in the proxy's environment to enable the Claude hop.
+- **Load-balancing** — `simple-shuffle` across same-named deployments, with
+  proxy-side `num_retries` + `request_timeout`; `LITELLM_MASTER_KEY` gates access.
+- **Run** — `litellm --config litellm_config.yaml --port 4000`, then set
+  `LITELLM_PROXY_URL` + `LITELLM_MASTER_KEY` in `.env`.
 
 ## 4. Data Flow
 
@@ -391,6 +421,7 @@ commands.
 | Sub-agent model | **Nebius** `meta-llama/Llama-3.3-70B-Instruct` |
 | Reasoning tier (defense/compile/patch) | **Nebius** `deepseek-ai/DeepSeek-V3.2` |
 | Mini model (light path) | **Nebius** `Qwen/Qwen3-30B-A3B-Instruct-2507` |
+| Optional model routing | **LiteLLM proxy** (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via `LITELLM_PROXY_URL`, configured in `litellm_config.yaml` |
 | Analytics | **SQLAlchemy** + **SQLite** (write); **pandas** + Streamlit charts (read-back trends) |
 | UI | **Streamlit** |
 | Repo ingestion | **Model Context Protocol** — `mcp` SDK (FastMCP, stdio) + `langchain-mcp-adapters`; server wraps **git** shallow clone + stdlib `os.walk` |
@@ -451,12 +482,18 @@ Environment (via `.env`, see `.env.example`):
 | `ANALYTICS_DB_URL` | optional | `sqlite:///code_review_history.db` |
 | `CHECKPOINTER_BACKEND` | optional | `sqlite` (default) or `memory` |
 | `CHECKPOINT_DB_PATH` | optional | `checkpoints.sqlite` (used when backend is `sqlite`) |
-| `ANTHROPIC_API_KEY` | optional | unset → `claude_client = None` |
+| `ANTHROPIC_API_KEY` | optional | unset → `claude_client = None`; required in the proxy env for the Claude fallback |
 | `CLAUDE_MODEL` | optional | `claude-opus-4-8` |
+| `LITELLM_PROXY_URL` | optional | unset → direct Nebius; set → route all tiers through a LiteLLM proxy |
+| `LITELLM_MASTER_KEY` | optional | proxy auth key (proxy mode; matches `litellm_config.yaml`) |
+| `LITELLM_SUB_MODEL` / `_COMPILER_MODEL` / `_MINI_MODEL` | optional | proxy aliases (`review-sub` / `review-compiler` / `review-mini`) |
+| `MCP_STARTUP_TIMEOUT` | optional | `30` (seconds to wait for MCP server readiness) |
+| `MCP_STARTUP_ATTEMPTS` | optional | `2` (MCP server spawn attempts before failing) |
+| `SANDBOX_MAX_AGE_HOURS` | optional | `24` (prune `.tmp_repos` sandboxes older than this on startup) |
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (131 tests):
+`pytest` suite under `tests/` (132 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
@@ -474,7 +511,8 @@ Environment (via `.env`, see `.env.example`):
   and empty/missing-DB/no-table degradation.
 - `test_app_ui.py` — the Streamlit UI flow via `AppTest` (graph singleton patched,
   no LLM/clone): initial render, the analytics dashboard reading a seeded ledger,
-  the run → draft → curate → approve path, and the empty-repo error branch.
+  the run → draft → curate → approve path, the empty-repo error branch, and the
+  startup pruning of stale clone sandboxes.
 - `test_graph.py` — helpers (severity counts, file designation, syntax check,
   code-fence extraction), triage/router, the adversarial debate nodes, the
   light path, the compiler, the self-correction loop (patch / validate / retry /

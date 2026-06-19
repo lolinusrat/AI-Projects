@@ -147,7 +147,7 @@ def build() -> None:
             ["Cross-run analytics", "A SQLite logger records repo/language/severity counts per run for historical trends."],
             ["Human oversight", "A static interrupt after logging; the report is finalized only on approval."],
             ["Statefulness", "Config-swappable checkpointer (SqliteSaver by default <-> MemorySaver) + a per-session thread_id (UI)."],
-            ["Provider flexibility", "LangChain BaseChatModel clients, tiered (sub / compiler / mini)."],
+            ["Provider flexibility", "LangChain BaseChatModel clients, tiered (sub / compiler / mini); an optional LiteLLM proxy (LITELLM_PROXY_URL) adds cross-provider fallback + load-balancing with no code changes (Section 3.7)."],
             ["Bounded cost / context", "Repo parsing caps file count, per-file size, and total bytes."],
             ["Decoupled ingestion / context isolation", "A Git/Filesystem MCP server owns clone + file reads; the graph holds only workspace_path + file_manifest, loading file contents lazily on demand (Section 3.6)."],
             ["Input safety", "The reviewed repo is untrusted: source is delimited and every agent prompt carries a prompt-injection guard, so crafted code cannot hijack the reviewer. The MCP server additionally confines every path to the sandbox (no ../symlink escape)."],
@@ -288,8 +288,9 @@ def build() -> None:
             ["utils/repo.py", "language detection + caps (shared by MCP server); legacy clone_and_parse_repo"],
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
             ["utils/analytics.py", "read-back of review_history -> trends dashboard (pandas)"],
+            ["litellm_config.yaml", "Optional LiteLLM proxy config: tier aliases, cross-provider fallbacks, load-balancing (Section 3.7)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (131 tests)"],
+            ["tests/", "pytest suite (132 tests)"],
         ],
     )
 
@@ -302,6 +303,12 @@ def build() -> None:
             ["compiler_client", "deepseek-ai/DeepSeek-V3.2 (reasoning tier)", "defender, compiler, auto_patch"],
             ["nebius_mini_client", "Qwen/Qwen3-30B-A3B-Instruct-2507 (fast MoE)", "quick_review (light path)"],
         ],
+    )
+    doc.add_paragraph(
+        "By default each client talks directly to Nebius (an OpenAI-compatible "
+        "endpoint). Setting LITELLM_PROXY_URL transparently routes every tier "
+        "through a LiteLLM proxy instead — adding cross-provider fallback and "
+        "load-balancing without any change to graph.py (Section 3.7)."
     )
 
     doc.add_heading("3.4 State Schema (CodeReviewState)", level=2)
@@ -402,6 +409,35 @@ def build() -> None:
         "sandbox outlives the run until the UI cleans it up on reject / new review)."
     )
 
+    doc.add_heading("3.7 Optional LiteLLM Proxy Routing (fallback + load-balancing)", level=2)
+    doc.add_paragraph(
+        "Each model tier is a LangChain ChatOpenAI client. By default it points "
+        "directly at Nebius. Setting LITELLM_PROXY_URL routes every tier through a "
+        "LiteLLM proxy — itself OpenAI-compatible — without touching graph.py: the "
+        "clients reference stable model aliases (review-sub / review-compiler / "
+        "review-mini) and the proxy (litellm_config.yaml) owns the provider "
+        "credentials, fallbacks, and load-balancing. NEBIUS_API_KEY becomes optional "
+        "in proxy mode (the proxy holds it). Because both modes yield a ChatOpenAI "
+        "against an OpenAI-compatible endpoint, the graph and the tests (which "
+        "monkeypatch the client objects) are unaffected."
+    )
+    _bullets(
+        doc,
+        [
+            "Resolver (config/settings.py::_endpoint) — direct mode returns the Nebius model "
+            "id + base URL + key; proxy mode returns the alias + proxy URL + master key. The "
+            "selection is the only branch; client construction is otherwise identical.",
+            "Cross-provider fallback — litellm_config.yaml wires the reasoning tier "
+            "(review-compiler) to fail over to Claude (anthropic/claude-opus-4-8), then to the "
+            "Nebius sub model; the sub tier degrades to the mini model. ANTHROPIC_API_KEY must "
+            "be present in the proxy's environment to enable the Claude hop.",
+            "Load-balancing — simple-shuffle across same-named deployments, with proxy-side "
+            "num_retries + request_timeout; the master key (LITELLM_MASTER_KEY) gates client access.",
+            "Run — pip install 'litellm[proxy]'; litellm --config litellm_config.yaml --port 4000, "
+            "then set LITELLM_PROXY_URL + LITELLM_MASTER_KEY in .env.",
+        ],
+    )
+
     # 4. Data Flow
     doc.add_heading("4. Data Flow", level=1)
     _numbers(
@@ -440,6 +476,10 @@ def build() -> None:
         [
             ["Transient API / network failure to an inference client (rate-limit 429, 5xx, dropped connection)",
              "Every ChatOpenAI client (sub / compiler / mini) is constructed with max_retries=3; the underlying OpenAI client automatically re-issues failed requests with exponential backoff + jitter, so a transient Nebius hiccup is absorbed without surfacing to the graph. (This is the built-in equivalent of a tenacity retry decorator; tenacity can be swapped in if finer-grained policy is needed.)"],
+            ["Sustained outage / rate-limit on a whole model tier (optional)",
+             "When the LiteLLM proxy is enabled (LITELLM_PROXY_URL), litellm_config.yaml adds cross-provider fallback — the reasoning tier fails over to Claude then the Nebius sub model, the sub tier to the mini model — plus simple-shuffle load-balancing across deployments. Direct mode retains the per-client max_retries (Section 3.7)."],
+            ["MCP server subprocess fails or hangs on startup",
+             "connect_mcp_server retries the spawn (MCP_STARTUP_ATTEMPTS, default 2) and bounds the readiness wait (MCP_STARTUP_TIMEOUT, default 30s), surfacing the real underlying cause instead of a generic error — so a transient spawn flake under load self-recovers rather than aborting the run."],
             ["Hung / slow request (no response, stalled stream)",
              "Each client sets a per-tier request timeout (sub 120s, compiler 180s, mini 90s) so a stalled call fails fast into the retry path rather than blocking the run indefinitely."],
             ["Oversized file / context-window blow-up",
@@ -669,6 +709,7 @@ def build() -> None:
             ["Sub-agent model", "Nebius meta-llama/Llama-3.3-70B-Instruct"],
             ["Reasoning tier", "Nebius deepseek-ai/DeepSeek-V3.2 (defense / compile / patch)"],
             ["Mini model", "Nebius Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
+            ["Optional model routing", "LiteLLM proxy (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via LITELLM_PROXY_URL, configured in litellm_config.yaml"],
             ["Analytics", "SQLAlchemy + SQLite (write); pandas + Streamlit charts (read-back trends)"],
             ["UI", "Streamlit"],
             ["Repo ingestion", "Model Context Protocol — mcp SDK (FastMCP, stdio) + langchain-mcp-adapters; server wraps git shallow clone + stdlib os.walk"],
@@ -741,14 +782,20 @@ def build() -> None:
             ["ANALYTICS_DB_URL", "No", "sqlite:///code_review_history.db"],
             ["CHECKPOINTER_BACKEND", "No", "sqlite (default) or memory"],
             ["CHECKPOINT_DB_PATH", "No", "checkpoints.sqlite (used when backend is sqlite)"],
-            ["ANTHROPIC_API_KEY", "No", "unset -> claude_client = None"],
+            ["ANTHROPIC_API_KEY", "No", "unset -> claude_client = None; required in the proxy env for the Claude fallback"],
             ["CLAUDE_MODEL", "No", "claude-opus-4-8"],
+            ["LITELLM_PROXY_URL", "No", "unset -> direct Nebius; set -> route all tiers through a LiteLLM proxy"],
+            ["LITELLM_MASTER_KEY", "No", "proxy auth key (proxy mode; matches litellm_config.yaml)"],
+            ["LITELLM_SUB_MODEL / _COMPILER_MODEL / _MINI_MODEL", "No", "proxy model aliases (review-sub / review-compiler / review-mini)"],
+            ["MCP_STARTUP_TIMEOUT", "No", "30 (seconds to wait for MCP server readiness)"],
+            ["MCP_STARTUP_ATTEMPTS", "No", "2 (MCP server spawn attempts before failing)"],
+            ["SANDBOX_MAX_AGE_HOURS", "No", "24 (prune .tmp_repos sandboxes older than this on startup)"],
         ],
     )
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (131 tests):")
+    doc.add_paragraph("pytest suite under tests/ (132 tests):")
     _bullets(
         doc,
         [
@@ -766,7 +813,8 @@ def build() -> None:
             "missing-DB / no-table degradation.",
             "test_app_ui.py — the Streamlit UI flow via AppTest (graph singleton patched, no "
             "LLM/clone): initial render, the analytics dashboard reading a seeded ledger, the "
-            "run -> draft -> curate -> approve path, and the empty-repo error branch.",
+            "run -> draft -> curate -> approve path, the empty-repo error branch, and the "
+            "startup pruning of stale clone sandboxes.",
             "test_graph.py — helpers (severity counts, file designation, syntax check, code-fence "
             "extraction), triage/router, the adversarial debate nodes, the light path, the "
             "compiler, the self-correction loop (patch / validate / retry / exhaust), the SQLite "
