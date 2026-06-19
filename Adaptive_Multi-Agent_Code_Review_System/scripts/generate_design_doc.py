@@ -151,6 +151,8 @@ def build() -> None:
             ["Bounded cost / context", "Repo parsing caps file count, per-file size, and total bytes."],
             ["Decoupled ingestion / context isolation", "A Git/Filesystem MCP server owns clone + file reads; the graph holds only workspace_path + file_manifest, loading file contents lazily on demand (Section 3.6)."],
             ["Input safety", "The reviewed repo is untrusted: source is delimited and every agent prompt carries a prompt-injection guard, so crafted code cannot hijack the reviewer. The MCP server additionally confines every path to the sandbox (no ../symlink escape)."],
+            ["Isolated patch validation", "Untrusted, model-generated patches are syntax-checked off-host in a disposable E2B micro-VM (opt-in via E2B_API_KEY) so they never execute on the host; degrades gracefully to the in-process check when E2B is unset (Section 3.9)."],
+            ["Learning from human curation", "An optional Mem0 memory layer records the maintainer's rejected findings per repo, so the defender auto-dismisses recurring false positives on later runs of the same repo (Section 3.8)."],
         ],
     )
 
@@ -235,21 +237,42 @@ def build() -> None:
     doc.add_heading("3.1 Graph Topology", level=2)
     _mono(
         doc,
-        "  START\n"
-        "    └─> triage_node            (zero-LLM complexity profile -> heavy | light)\n"
-        "          | route_by_complexity\n"
-        "          | heavy: accuser_node -> defender_node ─┐\n"
-        "          |        security_reviewer_node ────────┼─> compiler_node (defer=barrier)\n"
-        "          |        test_reviewer_node ────────────┘          |\n"
-        "          | light: quick_review_node ─────────────────────────┤\n"
-        "          |                                                    v  route_to_patch\n"
-        "          |                            files_to_correct? ──────┤\n"
-        "          |               patch -> auto_patch_node -> test_runner_node\n"
-        "          |                            ^ retry (syntax bad, <3) |\n"
-        "          |                            └───────────────────────-┘\n"
-        "          |        skip / done -> db_logger_node --(INTERRUPT)--> route_after_approval\n"
-        "          |                                          approved -> finalize_node -> END\n"
-        "          |                                          rejected -> END (halt)",
+        "START\n"
+        "  │\n"
+        "  ▼\n"
+        "triage_node ─ zero-LLM complexity profile → heavy | light\n"
+        "  │ route_by_complexity\n"
+        "  │\n"
+        "  ├─ HEAVY ─┬─ accuser_node ─► defender_node ─┐\n"
+        "  │         ├─ security_reviewer_node ────────┼─► compiler_node  (defer = barrier)\n"
+        "  │         └─ test_reviewer_node ────────────┘         │\n"
+        "  │                                                     │\n"
+        "  └─ LIGHT ──── quick_review_node ──────────────────────┤\n"
+        "                                                        ▼\n"
+        "                                              route_to_patch  (files_to_correct?)\n"
+        "                                                │           │\n"
+        "                                          patch │           │ skip / done\n"
+        "                                                ▼           │\n"
+        "                          ┌────────► auto_patch_node        │\n"
+        "                          │               │                 │\n"
+        "            retry (syntax │ bad, < 3)      ▼                 │\n"
+        "                          └──────── test_runner_node        │\n"
+        "                                          │ done            │\n"
+        "                                          ▼                 │\n"
+        "                                       db_logger_node ◄──────┘\n"
+        "                                          │\n"
+        "                                          ▼\n"
+        "                                     (INTERRUPT)  HITL curation: keep / reject + notes\n"
+        "                                          │\n"
+        "                                          ▼\n"
+        "                                  route_after_approval\n"
+        "                                     │             │\n"
+        "                             approved │             │ rejected\n"
+        "                                     ▼             ▼\n"
+        "                               finalize_node     END (halt)\n"
+        "                                     │\n"
+        "                                     ▼\n"
+        "                                    END",
     )
     _bullets(
         doc,
@@ -266,9 +289,9 @@ def build() -> None:
             "directly; it stays a single call for clean code but still enters the self-correction "
             "loop if that review surfaces Critical, file-specific bugs.",
             "Self-correction loop — on either path, if the report has Critical findings tied to "
-            "files, auto_patch_node rewrites them and test_runner_node validates syntax; on failure "
-            "it increments correction_attempts and cycles back (max 3). The patched code is "
-            "appended to the report so the fix is visible.",
+            "files, auto_patch_node rewrites them and test_runner_node validates syntax (off-host "
+            "in an E2B micro-VM when configured, §3.9); on failure it increments correction_attempts "
+            "and cycles back (max 3). The patched code is appended to the report so the fix is visible.",
             "Analytics + HITL — db_logger_node writes a SQLite row, then the graph interrupts; "
             "on resume route_after_approval -> finalize_node (approve) or END (reject).",
         ],
@@ -289,9 +312,10 @@ def build() -> None:
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
             ["utils/analytics.py", "read-back of review_history -> trends dashboard (pandas)"],
             ["utils/memory.py", "Mem0 agentic memory: record_rejections / recall_auto_reject_preferences (Section 3.8)"],
+            ["utils/sandbox.py", "Optional E2B micro-VM: off-host syntax validation of patched files (Section 3.9)"],
             ["litellm_config.yaml", "Optional LiteLLM proxy config: tier aliases, cross-provider fallbacks, load-balancing (Section 3.7)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (141 tests)"],
+            ["tests/", "pytest suite (147 tests)"],
         ],
     )
 
@@ -466,6 +490,38 @@ def build() -> None:
             "Scope / safety — memories are partitioned per repository, so a preference learned "
             "on one repo never leaks into another; the analytics ledger (Section 8) remains a "
             "separate, counts-only store.",
+        ],
+    )
+
+    doc.add_heading("3.9 Isolated Patch Validation (E2B sandbox — untrusted code never runs on the host)", level=2)
+    doc.add_paragraph(
+        "The self-correction loop rewrites the reviewed code with model-generated patches and "
+        "then validates them. That validation — even a syntax / AST parse — is the one place the "
+        "pipeline touches untrusted, machine-written code, so running it on the host is a "
+        "security risk. A dedicated isolation layer (E2B, utils/sandbox.py) moves that check "
+        "off-host into a disposable micro-VM, so a malicious or malformed patch can never execute "
+        "on the machine running the reviewer."
+    )
+    _bullets(
+        doc,
+        [
+            "How it helps — it closes the trust gap in the auto-patch loop: the accuser/defender "
+            "review untrusted source (already prompt-injection-guarded), but test_runner_node was "
+            "the first node to take model-authored code and act on it. Validating inside an "
+            "ephemeral VM means even a crafted patch that abuses the checker stays contained.",
+            "Flow (test_runner_node) — when E2B_API_KEY is set, validate_files(files, language) "
+            "spins up one disposable sandbox per loop iteration, parses each patched file inside "
+            "the VM (ast.parse shipped as a string literal — parsed, never executed), collects a "
+            "{path: ok} map, and kills the micro-VM immediately. The result is stored on "
+            "syntax_status for route_after_test and the Self-Correction report to reuse — the "
+            "off-host call runs once per iteration, not once per reader.",
+            "Graceful degradation — exactly like the other optional layers, it is OPT-IN and "
+            "fault-tolerant: validate_files returns None (triggering the in-process syntax check) "
+            "whenever E2B is disabled, the SDK is missing, the language is unsupported, or any "
+            "sandbox/transport error occurs. Validation must never break a review.",
+            "Bounds — each sandbox is capped by E2B_SANDBOX_TIMEOUT (default 60s) and self-"
+            "destructs on completion, so no VM outlives the check it was created for. Precise "
+            "AST validation is Python-only; other languages use the balanced-delimiter heuristic.",
         ],
     )
 
@@ -744,6 +800,7 @@ def build() -> None:
             ["Mini model", "Nebius Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
             ["Optional model routing", "LiteLLM proxy (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via LITELLM_PROXY_URL, configured in litellm_config.yaml"],
             ["Agentic memory", "Mem0 (mem0ai) — long-term, per-repo curation memory; hosted (MEM0_API_KEY) or OSS on Nebius. Opt-in, graceful no-op when unset (Section 3.8)"],
+            ["Isolated execution", "E2B (e2b-code-interpreter) — disposable micro-VM for off-host patch syntax validation; opt-in via E2B_API_KEY, graceful local fallback when unset (Section 3.9)"],
             ["Analytics", "SQLAlchemy + SQLite (write); pandas + Streamlit charts (read-back trends)"],
             ["UI", "Streamlit"],
             ["Repo ingestion", "Model Context Protocol — mcp SDK (FastMCP, stdio) + langchain-mcp-adapters; server wraps git shallow clone + stdlib os.walk"],
@@ -857,6 +914,9 @@ def build() -> None:
             "test_memory.py — the Mem0 agentic-memory wrapper over a fake client (no network): "
             "the rejection-count threshold for recall, per-repo scoping, graceful no-op when "
             "disabled, raw-event recording, and the hosted-vs-OSS get_all fallback.",
+            "test_sandbox.py — the E2B sandbox wrapper over a fake Sandbox (no network): off-host "
+            "validation of valid vs broken patches, per-path results, micro-VM teardown, and the "
+            "graceful None fallback when E2B is disabled, the SDK is missing, or the VM errors.",
             "test_graph.py — helpers (severity counts, file designation, syntax check, code-fence "
             "extraction), triage/router, the adversarial debate nodes, the light path, the "
             "compiler, the self-correction loop (patch / validate / retry / exhaust), the SQLite "
@@ -896,6 +956,14 @@ def build() -> None:
             "E2B is disabled, the SDK is missing, or the language is unsupported. Residual "
             "limitation: the fallback path still runs validation on the local filesystem, and "
             "only syntax/AST is checked — not behavioural test execution.",
+            "Learned auto-reject memory (implemented, opt-in) — when Mem0 is enabled the defender "
+            "auto-dismisses finding types the maintainer has rejected at least "
+            "MEM0_AUTO_REJECT_THRESHOLD times on a repo (Section 3.8). The trade-off is a false-"
+            "negative risk: a genuinely new bug that matches a previously-rejected finding type can "
+            "be silently suppressed. Mitigations in place — matching is per-repository (a preference "
+            "never leaks across repos) and threshold-gated (a one-off rejection won't trigger "
+            "suppression). Future work: surface auto-dismissed findings in a collapsed "
+            "'suppressed by memory' section so they stay auditable rather than invisible.",
             "Automated prompt-regression eval (future work) — performance is currently tracked "
             "live via LangSmith production telemetry. Add programmatic CI/CD evaluation with "
             "Promptfoo: every tweak to the accuser/defender prompts risks breaking their "
