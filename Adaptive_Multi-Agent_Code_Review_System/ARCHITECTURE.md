@@ -560,7 +560,7 @@ Environment (via `.env`, see `.env.example`):
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (141 tests):
+`pytest` suite under `tests/` (147 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
@@ -598,30 +598,57 @@ Run: `uv run pytest`
 
 ## 15. Limitations & Future Work
 
-- **Syntax validation** is precise only for Python (`ast`); other languages use a
-  balanced-delimiter heuristic (no full parse).
+- **Cross-language syntax precision** — validation is precise only for Python
+  (native `ast`); other languages degrade to a balanced-delimiter heuristic (bracket
+  balance, not a real parse). The practical consequence: a Java/JS/Go auto-patch with
+  balanced braces but a genuine syntax error (a missing semicolon, a malformed method
+  signature) can pass the check and exit the self-correction loop reported as valid.
+  **Future work — Tree-sitter:** a fast, language-agnostic parser (native C bindings)
+  that builds concrete syntax trees for virtually any language (JS/TS, Go, Java, Rust),
+  so the self-healing loop catches true compiler-grade syntax errors across a polyglot
+  monorepo without installing a separate language runtime per language locally.
 - **Checkpointer durability** — defaults to file-local `SqliteSaver` (durable
   across restarts); set `CHECKPOINTER_BACKEND=memory` for an ephemeral in-process
   saver. Neither is a shared multi-replica backend (the SQLite file is host-local).
+  **Future work — Distributed state clustering:** transition the checkpointer layer
+  from a single-host `SqliteSaver` instance to a centralized **PostgreSQL**
+  checkpointer tier to unlock horizontally scalable, multi-replica enterprise
+  deployments.
 - **Analytics writes are best-effort** — a DB failure is logged, not raised.
 - **Triage heuristic** is keyword/size-based (`risk_hits*3 + api_imports*2 +
-  loc/200 + files/5`) and may over-route to heavy on false positives (safe but
-  costlier). **Priority 1 future work:** upgrade the zero-LLM keyword/score
-  formula to an ultra-lightweight semantic / embedding classifier to eliminate
-  over-routing expense while keeping triage near-zero-latency and LLM-free in the
-  hot path.
-- **No retrieval (RAG)** — ingestion is lazy (MCP `read_file` on demand), but the
-  review *agents* still each embed the files they review in-prompt; there is no
-  embedding/relevance retrieval to send only the most relevant chunks. MCP makes
-  selective, per-node loading a one-place change (`_load_review_files`) when that
-  optimization is added.
+  loc/200 + files/5`) and may over-route to heavy on false positives — e.g. a file
+  with many standard external import declarations scores high without real
+  algorithmic complexity (safe but costlier). **Priority 1 future work:** a
+  **two-tiered triage** — keep the zero-LLM formula as a *Stage-1 filter*, and when
+  its score is ambiguous defer to an ultra-lightweight **local** classifier (a small
+  fine-tuned Random Forest or an ONNX-runtime cross-encoder) that evaluates the
+  structural pattern in under ~5 ms at zero API cost, separating true algorithmic
+  complexity from mere import-declaration volume — keeping triage near-zero-latency
+  and LLM-free in the hot path.
+- **No retrieval (RAG)** — ingestion is lazy (MCP `read_file` on demand) so the
+  corpus stays out of the checkpoint, but the review *agents* still each embed the
+  *entirety* of the files they review in-prompt; there is no semantic relevance
+  retrieval to send only the most relevant chunks. **Future work — MCP-driven local
+  vector search:** host a small local embedding layer (e.g. an in-memory Chroma /
+  Qdrant store) behind the same open-standard MCP server, so `_load_review_files`
+  fetches only the highly relevant code blocks, helper utilities, and structural
+  definitions around the bug area instead of whole files — pushing token savings
+  further (toward the 90%+ range on massive codebases). Because all consumers funnel
+  through `_load_review_files`, this stays a one-place change.
 - **Sandboxed test execution** *(implemented, opt-in)* — running untrusted,
   model-generated patches (even a syntax/AST check) on the host is a security risk,
   so `test_runner_node` validates patched files inside a disposable E2B micro-VM when
   `E2B_API_KEY` is set (§3.9); it degrades gracefully to the in-process check when
   E2B is unset, the SDK is missing, or the language is unsupported. **Residual
-  limitation:** the fallback path still validates on the local filesystem, and only
-  syntax/AST is checked — not behavioural test execution.
+  limitation:** when E2B is disabled or fails, validation degrades to a host-level
+  check on the local filesystem, so a malicious patch that exploits the parser could
+  reach the host; and only syntax/AST is checked — not behavioural test execution.
+  **Future work — strict-isolation mode:** in enterprise production, replace the
+  graceful host-level fallback with either a hard-fail policy (block host-level
+  execution entirely when E2B is unavailable) or a local restricted **Docker**
+  container spun up via the Docker SDK, so untrusted, model-generated code stays
+  strictly sandboxed under all conditions rather than degrading to a less-secure
+  host check.
 - **Learned auto-reject memory** *(implemented, opt-in)* — when Mem0 is enabled the
   defender auto-dismisses finding types the maintainer has rejected at least
   `MEM0_AUTO_REJECT_THRESHOLD` times on a repo (§3.8). The trade-off is a

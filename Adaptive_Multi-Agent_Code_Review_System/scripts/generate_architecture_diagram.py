@@ -178,6 +178,14 @@ def build() -> None:
     _arrow(ax, (50, 11.7), (50, 9.4), color=EXT)
     _node(ax, 50, 6, 40, 4.8, "Export  (no repo writes)", "report .md + patched files + .diff", "external")
 
+    # Model-routing aside (optional) — every agentic node's LLM call goes direct to
+    # Nebius, or through a LiteLLM proxy for cross-provider fallback + load-balancing.
+    _box(ax, 68, 85.6, 30, 6.8, fc="#f7f7fb", ec=MUTE, lw=1.2, radius=0.6, ls="--")
+    _text(ax, 83, 90.5, "Model routing (optional)", size=7, weight="bold")
+    _text(ax, 83, 87.5,
+          "every tier → Nebius direct, or via a LiteLLM\nproxy: cross-provider fallback (→ Claude) + load-balancing",
+          size=5.4, color=MUTE)
+
     fig.savefig(OUT, dpi=160, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"Wrote {OUT}")
