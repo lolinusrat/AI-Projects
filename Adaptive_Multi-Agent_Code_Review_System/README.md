@@ -63,6 +63,25 @@ design (incl. the architecture diagram).
 | `compiler_client` | `deepseek-ai/DeepSeek-V3.2` | defender, compiler, auto_patch |
 | `nebius_mini_client` | `Qwen/Qwen3-30B-A3B-Instruct-2507` | light path |
 
+By default each client calls Nebius directly. To route every tier through a
+**LiteLLM proxy** (for cross-provider fallback and load-balancing), start the
+proxy and set `LITELLM_PROXY_URL` — no code change:
+
+```bash
+uv sync --group dev                              # installs litellm[proxy]
+litellm --config litellm_config.yaml --port 4000 # proxy needs NEBIUS_API_KEY in its env
+```
+
+Then in `.env`: `LITELLM_PROXY_URL=http://localhost:4000` and
+`LITELLM_MASTER_KEY=<your master key>`. Models, providers, fallbacks, and
+load-balancing are then owned by [litellm_config.yaml](litellm_config.yaml); the
+app references only the `review-sub` / `review-compiler` / `review-mini` aliases.
+
+The reasoning tier (`review-compiler`) is wired to fail over cross-provider to
+Claude (`claude-opus-4-8`), then to the Nebius sub model; the sub tier degrades
+to the mini model. Set `ANTHROPIC_API_KEY` in the proxy's environment to enable
+the Claude fallback.
+
 ## Setup
 
 ```bash

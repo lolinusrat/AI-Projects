@@ -1,0 +1,60 @@
+# LiteLLM proxy configuration for the Adaptive Multi-Agent Code Review System.
+#
+# Run it:
+#   pip install 'litellm[proxy]'        # or: uv sync --group dev
+#   litellm --config litellm_config.yaml --port 4000
+#
+# Point the app at it (in .env):
+#   LITELLM_PROXY_URL=http://localhost:4000
+#   LITELLM_MASTER_KEY=sk-local-dev      # must match general_settings.master_key
+#
+# The proxy holds the provider keys (NEBIUS_API_KEY / ANTHROPIC_API_KEY must be in
+# the proxy's environment). config/settings.py only references the model_name
+# ALIASES below, so models/providers can change here without touching the app.
+
+model_list:
+  # --- Heavy-path sub-agents (accuser / security / tests) -------------------
+  - model_name: review-sub
+    litellm_params:
+      model: openai/meta-llama/Llama-3.3-70B-Instruct   # openai/ = OpenAI-compatible
+      api_base: https://api.studio.nebius.com/v1/
+      api_key: os.environ/NEBIUS_API_KEY
+
+  # --- Reasoning tier (defender / compiler / auto-patch) -------------------
+  - model_name: review-compiler
+    litellm_params:
+      model: openai/deepseek-ai/DeepSeek-V3.2
+      api_base: https://api.studio.nebius.com/v1/
+      api_key: os.environ/NEBIUS_API_KEY
+
+  # --- Light-path mini model ----------------------------------------------
+  - model_name: review-mini
+    litellm_params:
+      model: openai/Qwen/Qwen3-30B-A3B-Instruct-2507
+      api_base: https://api.studio.nebius.com/v1/
+      api_key: os.environ/NEBIUS_API_KEY
+
+  # --- Anthropic deployment, used as the reasoning-tier fallback target below.
+  #     Requires ANTHROPIC_API_KEY in the proxy's environment.
+  - model_name: review-compiler-anthropic
+    litellm_params:
+      model: anthropic/claude-opus-4-8
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+litellm_settings:
+  num_retries: 3
+  request_timeout: 180
+  drop_params: true            # silently drop params a given provider rejects
+
+router_settings:
+  routing_strategy: simple-shuffle   # load-balance across same-named deployments
+  # Tier fallbacks: if a deployment is failing/rate-limited, retry on the next.
+  # The reasoning tier fails over cross-provider to Claude (kept strong so the
+  # compiler's structured output stays high quality), then to the Nebius sub
+  # model as a last resort. The sub tier degrades to the cheaper mini model.
+  fallbacks:
+    - review-compiler: ["review-compiler-anthropic", "review-sub"]
+    - review-sub: ["review-mini"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY   # clients authenticate with this
