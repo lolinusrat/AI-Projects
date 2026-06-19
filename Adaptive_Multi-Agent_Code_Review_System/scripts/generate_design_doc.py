@@ -824,6 +824,8 @@ def build() -> None:
             ["MCP_STARTUP_TIMEOUT", "No", "30 (seconds to wait for MCP server readiness)"],
             ["MCP_STARTUP_ATTEMPTS", "No", "2 (MCP server spawn attempts before failing)"],
             ["SANDBOX_MAX_AGE_HOURS", "No", "24 (prune .tmp_repos sandboxes older than this on startup)"],
+            ["E2B_API_KEY", "No", "unset -> patch validation runs in-process; set -> validate in a disposable E2B micro-VM"],
+            ["E2B_SANDBOX_TIMEOUT", "No", "60 (max seconds a validation sandbox may live before auto-kill)"],
             ["MEM0_API_KEY", "No", "unset -> memory disabled; set -> Mem0 Platform (hosted) agentic memory"],
             ["MEM0_ENABLED", "No", "true -> self-hosted Mem0 OSS on Nebius (when MEM0_API_KEY is unset)"],
             ["MEM0_AUTO_REJECT_THRESHOLD", "No", "3 (repeat rejections before the defender auto-dismisses a finding type)"],
@@ -885,13 +887,15 @@ def build() -> None:
             "embedding/relevance retrieval to send only the most relevant chunks. MCP makes "
             "selective per-node loading a one-place change (_load_review_files) when that "
             "optimization is added.",
-            "Sandboxed test execution (future work) — the self-correction loop runs its "
-            "syntax/AST checks on the local decoupled filesystem. Executing untrusted, "
-            "model-generated patches (even syntax checks / shell commands) on local bare metal "
-            "is a security risk. Upgrade: spin up disposable micro-VM sandboxes per run via E2B "
-            "for the test_runner_node — isolated environments that boot in <150ms and "
-            "self-destruct once the validation loop completes, so untrusted code never touches "
-            "the host.",
+            "Sandboxed test execution (implemented, opt-in) — executing untrusted, model-"
+            "generated patches (even a syntax / AST check) on the local host is a security "
+            "risk, so test_runner_node validates patched files inside a disposable E2B micro-VM "
+            "when E2B_API_KEY is configured: it boots in well under a second and self-destructs "
+            "once the validation loop completes, so untrusted code never touches the host "
+            "(utils/sandbox.py). It degrades gracefully to the in-process syntax check whenever "
+            "E2B is disabled, the SDK is missing, or the language is unsupported. Residual "
+            "limitation: the fallback path still runs validation on the local filesystem, and "
+            "only syntax/AST is checked — not behavioural test execution.",
             "Automated prompt-regression eval (future work) — performance is currently tracked "
             "live via LangSmith production telemetry. Add programmatic CI/CD evaluation with "
             "Promptfoo: every tweak to the accuser/defender prompts risks breaking their "
