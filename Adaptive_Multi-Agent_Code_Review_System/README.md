@@ -43,8 +43,8 @@ design (incl. the architecture diagram).
   imports, and safety-risk keywords to route heavy vs light.
 - **Adversarial debate** — an accuser over-reports bugs; a defender filters false
   positives (recall → precision).
-- **Self-correction loop** — auto-patches critical bugs and validates syntax,
-  retrying up to 3 times.
+- **Self-correction loop** — auto-patches critical bugs and validates syntax
+  (off-host in a disposable E2B micro-VM when enabled), retrying up to 3 times.
 - **Historical analytics + trends dashboard** — every run is logged to SQLite via
   SQLAlchemy, and the UI reads it back into a **Cross-Run Analytics & Trends** panel
   (findings-over-time, runs-by-language, heavy-vs-light).
@@ -89,6 +89,15 @@ when a maintainer rejects the same kind of finding `MEM0_AUTO_REJECT_THRESHOLD`
 times, the `defender_node` auto-dismisses it on future runs without asking again.
 Backed by [Mem0](https://mem0.ai) — set `MEM0_API_KEY` (hosted) or `MEM0_ENABLED=true`
 (self-hosted on Nebius). Opt-in; a safe no-op when unset. See [ARCHITECTURE.md](ARCHITECTURE.md) §3.8.
+
+## Isolated patch validation (optional)
+
+The self-correction loop acts on untrusted, model-generated patches, so validating
+them — even a syntax/AST check — on the host is a security risk. Set `E2B_API_KEY`
+and `test_runner_node` runs that check **off-host** in a disposable [E2B](https://e2b.dev)
+micro-VM that boots in well under a second and self-destructs when the check
+completes, so untrusted code never touches the host. Opt-in; degrades gracefully to
+the in-process syntax check when unset. See [ARCHITECTURE.md](ARCHITECTURE.md) §3.9.
 
 ## Setup
 
