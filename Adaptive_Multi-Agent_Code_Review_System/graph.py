@@ -66,7 +66,9 @@ from schema.state import (
 )
 from utils.complexity import compute_complexity_profile
 from utils.mcp_client import connect_mcp_server
+from utils.memory import recall_auto_reject_preferences, record_rejections
 from utils.patches import build_patch_diff
+from utils.sandbox import validate_files
 from utils.repo import dominant_language_from_paths
 
 MAX_CORRECTION_ATTEMPTS = 3
@@ -492,6 +494,21 @@ def _syntax_ok(code: str, language: str) -> bool:
     return not stack
 
 
+def _validate_syntax(files: Dict[str, str], language: str) -> Dict[str, bool]:
+    """Validate each patched file's syntax, off-host when possible.
+
+    Prefers an isolated E2B micro-VM (so untrusted, model-generated patches never
+    run a check on bare metal); transparently falls back to the in-process
+    `_syntax_ok` when E2B is disabled/unavailable. Returns ``{path: ok}``.
+    """
+    if not files:
+        return {}
+    sandboxed = validate_files(files, language)
+    if sandboxed is not None:
+        return sandboxed
+    return {path: _syntax_ok(code, language) for path, code in files.items()}
+
+
 # ---------------------------------------------------------------------------
 # Triage + complexity router
 # ---------------------------------------------------------------------------
@@ -571,17 +588,49 @@ def accuser_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[
     return {"raw_bug_claims": _run(nebius_sub_client, _ACCUSER_SYSTEM.format(language=language), human, config)}
 
 
+# Appended to the defender's system prompt only when the memory layer surfaces
+# learned preferences — kept in the AUTHORITATIVE system prompt (not the data-side
+# human message) so the injection guard doesn't cause the model to ignore it.
+_DEFENDER_MEMORY_CLAUSE = (
+    "\n\nLEARNED REVIEWER PREFERENCES: The human message includes a LEARNED "
+    "REVIEWER PREFERENCES list — finding types the maintainer has REPEATEDLY "
+    "rejected on this repository through past human review. Treat each as a "
+    "confirmed false positive: silently DROP any auditor flag that matches one, "
+    "and do not include it in your findings."
+)
+
+
 def defender_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, str]:
-    """Defends the code, filters false positives (compiler_client)."""
+    """Defends the code, filters false positives (compiler_client).
+
+    Beyond cross-examining the auditor's flags, the defender consults the
+    long-term memory layer: finding types the maintainer has rejected at least
+    `AUTO_REJECT_THRESHOLD` times on this repo are surfaced as confirmed false
+    positives and dropped automatically — so a recurring false positive stops
+    reaching the human after enough rejections (see utils/memory.py).
+    """
     language = state.get("target_language") or "the target language"
+    system = _DEFENDER_SYSTEM.format(language=language)
+
+    preferences = recall_auto_reject_preferences(state.get("repo_url"))
+    learned_block = ""
+    if preferences:
+        system += _DEFENDER_MEMORY_CLAUSE
+        bullets = "\n".join(f"- {p}" for p in preferences)
+        learned_block = (
+            "LEARNED REVIEWER PREFERENCES (confirmed false positives for this "
+            f"repo — DROP any matching flag):\n{bullets}\n\n"
+        )
+
     human = (
         "AUDITOR'S RAW FLAGS:\n"
         f"{state.get('raw_bug_claims') or '_No flags raised._'}\n\n"
+        f"{learned_block}"
         "SOURCE FILES:\n"
         f"{_format_source_files(_load_review_files(state))}\n\n"
         "Cross-examine each flag and return only the defensible findings."
     )
-    return {"debated_bug_findings": _run(compiler_client, _DEFENDER_SYSTEM.format(language=language), human, config)}
+    return {"debated_bug_findings": _run(compiler_client, system, human, config)}
 
 
 def security_reviewer_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, str]:
@@ -704,18 +753,38 @@ def auto_patch_node(state: CodeReviewState, config: RunnableConfig = None) -> Di
     return {"files_to_correct": patched}
 
 
+def _syntax_status(state: CodeReviewState) -> Dict[str, bool]:
+    """Per-file syntax-validity for the currently patched files.
+
+    Reuses the result `test_runner_node` already computed (and stored on state) so
+    the off-host E2B validation runs once per loop iteration, not once per reader;
+    falls back to a local check for any path not yet covered (e.g. unit tests that
+    call a reader directly)."""
+    patched = state.get("files_to_correct") or {}
+    stored = state.get("syntax_status") or {}
+    language = state.get("target_language") or ""
+    return {
+        path: stored[path] if path in stored else _syntax_ok(code, language)
+        for path, code in patched.items()
+    }
+
+
 def test_runner_node(state: CodeReviewState) -> Dict[str, object]:
     """Validate patched files; on syntax failure bump the loop counter.
 
-    Report assembly is centralized in `_self_correction_block` (emitted by
-    `db_logger_node`), so this node only manages the retry counter.
+    Validation runs HERE (once per loop iteration) — preferring an isolated E2B
+    micro-VM over the local host — and the result is stored on `syntax_status` so
+    `route_after_test` and `_self_correction_block` reuse it instead of
+    re-validating. Report assembly is centralized in `_self_correction_block`.
     """
     language = state.get("target_language") or ""
     patched = state.get("files_to_correct") or {}
-    all_ok = all(_syntax_ok(code, language) for code in patched.values()) if patched else True
-    if all_ok:
-        return {}
-    return {"correction_attempts": state.get("correction_attempts", 0) + 1}
+    status = _validate_syntax(patched, language)
+    all_ok = all(status.values()) if status else True
+    out: Dict[str, object] = {"syntax_status": status}
+    if not all_ok:
+        out["correction_attempts"] = state.get("correction_attempts", 0) + 1
+    return out
 
 
 def _self_correction_block(state: CodeReviewState) -> str:
@@ -730,7 +799,6 @@ def _self_correction_block(state: CodeReviewState) -> str:
     # Diff baseline: load only the patched files' originals (subset read) so this
     # works whether the content lives in the bridge or is lazily pulled via MCP.
     originals = _load_review_files(state, paths=list(patched)) if patched else {}
-    language = state.get("target_language") or ""
     route = state.get("route") or "unknown"
 
     lines = ["\n\n---\n\n## 🔧 Self-Correction"]
@@ -742,7 +810,7 @@ def _self_correction_block(state: CodeReviewState) -> str:
         )
         return "\n".join(lines)
 
-    statuses = {path: _syntax_ok(code, language) for path, code in patched.items()}
+    statuses = _syntax_status(state)
     any_invalid = not all(statuses.values())
     lines.append(
         f"_Route: **{route}** · Files patched: **{len(patched)}** · "
@@ -763,9 +831,8 @@ def _self_correction_block(state: CodeReviewState) -> str:
 
 def route_after_test(state: CodeReviewState) -> str:
     """Retry the patch loop while syntax is bad and attempts remain."""
-    patched = state.get("files_to_correct") or {}
-    language = state.get("target_language") or ""
-    all_ok = all(_syntax_ok(code, language) for code in patched.values()) if patched else True
+    status = _syntax_status(state)
+    all_ok = all(status.values()) if status else True
     if all_ok:
         return "done"
     if state.get("correction_attempts", 0) >= MAX_CORRECTION_ATTEMPTS:
@@ -865,6 +932,10 @@ def finalize_node(state: CodeReviewState) -> Dict[str, str]:
     if findings:
         accepted = [f for f in findings if f.get("approved", True)]
         rejected = [f for f in findings if not f.get("approved", True)]
+        # Teach the long-term memory layer from this human decision: persisting the
+        # rejected findings is what lets the defender auto-dismiss recurring false
+        # positives on future runs of this repo (no-op if memory is disabled).
+        record_rejections(state.get("repo_url"), rejected)
         body = _render_findings_report(accepted) + _render_rejected_section(rejected)
         header = (
             f"> ✅ Approved by user — {len(accepted)} kept, "

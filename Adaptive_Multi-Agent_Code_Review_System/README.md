@@ -82,6 +82,14 @@ Claude (`claude-opus-4-8`), then to the Nebius sub model; the sub tier degrades
 to the mini model. Set `ANTHROPIC_API_KEY` in the proxy's environment to enable
 the Claude fallback.
 
+## Agentic memory (optional)
+
+The reviewer can **learn from your HITL curation** across runs of the same repo:
+when a maintainer rejects the same kind of finding `MEM0_AUTO_REJECT_THRESHOLD`
+times, the `defender_node` auto-dismisses it on future runs without asking again.
+Backed by [Mem0](https://mem0.ai) — set `MEM0_API_KEY` (hosted) or `MEM0_ENABLED=true`
+(self-hosted on Nebius). Opt-in; a safe no-op when unset. See [ARCHITECTURE.md](ARCHITECTURE.md) §3.8.
+
 ## Setup
 
 ```bash

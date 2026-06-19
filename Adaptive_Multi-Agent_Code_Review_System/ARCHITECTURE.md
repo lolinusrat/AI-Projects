@@ -109,9 +109,10 @@ utils/mcp_client.py   # connect_mcp_server(workspace_path) — sync stdio MCP se
 utils/repo.py         # language detection + caps (shared by MCP server); legacy clone_and_parse_repo
 utils/complexity.py   # compute_complexity_profile (triage heuristic)
 utils/analytics.py    # read-back of review_history -> trends dashboard (pandas)
+utils/memory.py       # Mem0 agentic memory: record_rejections / recall_auto_reject_preferences
 litellm_config.yaml   # optional LiteLLM proxy: tier aliases, fallbacks, load-balancing
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (132 tests)
+tests/                # pytest suite (141 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -235,6 +236,31 @@ monkeypatch the client objects) are unaffected.
 - **Run** — `litellm --config litellm_config.yaml --port 4000`, then set
   `LITELLM_PROXY_URL` + `LITELLM_MASTER_KEY` in `.env`.
 
+### 3.8 Agentic memory layer (Mem0 — learns from human curation)
+
+A dedicated long-term memory layer ([Mem0](https://mem0.ai), `utils/memory.py`)
+lets the system learn from the maintainer's HITL curation across runs of the same
+repository. The motivating case: if a senior developer repeatedly rejects the
+same kind of finding (e.g. a particular linter false positive) through the
+dashboard, the reviewer should stop surfacing it — without bothering the human.
+
+- **Write** (`finalize_node`) — after approval, `record_rejections(repo_url,
+  rejected)` persists each human-rejected finding as a memory scoped to that repo
+  (`user_id = repo`), stored as a raw event (`infer=False`) so repeat rejections
+  are *counted*, not merged.
+- **Read** (`defender_node`) — `recall_auto_reject_preferences(repo_url)` returns
+  the finding types rejected at least `MEM0_AUTO_REJECT_THRESHOLD` times; the
+  defender gets them as an authoritative auto-dismiss clause (system prompt) plus
+  the preference list (data) and silently drops matching auditor flags. The
+  threshold (e.g. 5) is what turns a one-off rejection into a learned preference.
+- **Backends** — Mem0 Platform (hosted) via `MEM0_API_KEY`, or Mem0 OSS
+  (`MEM0_ENABLED`) reusing the Nebius LLM + embedder with a local vector store.
+  Opt-in and **graceful**: with no key/package it is a safe no-op, so the graph
+  behaves exactly as before.
+- **Scope** — memories are partitioned per repository, so a preference learned on
+  one repo never leaks into another; the analytics ledger stays a separate,
+  counts-only store.
+
 ## 4. Data Flow
 
 1. **Input** — user enters a repo URL; the UI creates an isolated `workspace_path`
@@ -291,7 +317,9 @@ accuser→defender pair sits inside the heavy-path block for that reason.
   playing the original developer, it cross-examines that flag against the actual
   code, dismisses the false positives, and keeps/sharpens the genuine ones into
   `debated_bug_findings`. It only judges the accuser's claims — it does not
-  re-scan for new issues.
+  re-scan for new issues. It also consults the agentic memory layer (§3.8):
+  finding types the maintainer has repeatedly rejected on this repo are
+  auto-dismissed without reaching the human.
 
 This recall-then-precision split surfaces more real bugs while filtering noise
 before consolidation.
@@ -422,6 +450,7 @@ commands.
 | Reasoning tier (defense/compile/patch) | **Nebius** `deepseek-ai/DeepSeek-V3.2` |
 | Mini model (light path) | **Nebius** `Qwen/Qwen3-30B-A3B-Instruct-2507` |
 | Optional model routing | **LiteLLM proxy** (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via `LITELLM_PROXY_URL`, configured in `litellm_config.yaml` |
+| Agentic memory | **Mem0** (`mem0ai`) — long-term, per-repo curation memory; hosted (`MEM0_API_KEY`) or OSS on Nebius. Opt-in, graceful no-op when unset (§3.8) |
 | Analytics | **SQLAlchemy** + **SQLite** (write); **pandas** + Streamlit charts (read-back trends) |
 | UI | **Streamlit** |
 | Repo ingestion | **Model Context Protocol** — `mcp` SDK (FastMCP, stdio) + `langchain-mcp-adapters`; server wraps **git** shallow clone + stdlib `os.walk` |
@@ -460,7 +489,7 @@ conversational agent memory. Memory is managed at several levels:
 | **Checkpointer memory** | The default `SqliteSaver` keeps each thread's state on **disk** (durable, low RAM, survives restarts, and live sessions don't accumulate in one heap). `MemorySaver` is the opt-out: state in **process RAM** (fast but ephemeral, lost on restart, *all* sessions share one heap) — a durability-vs-speed switch via `CHECKPOINTER_BACKEND`. |
 | **Model context memory (token budget)** | The reviewed repo is the dominant memory cost. The MCP server caps each `read_file` at `MAX_FILE_BYTES`, and the legacy parser caps `MAX_FILES=80` / `MAX_TOTAL_BYTES=400K` / `MAX_TOTAL_TOKENS=120K`. Crucially the corpus is **not** carried in checkpointed state — nodes read files lazily via MCP — so the per-superstep state stays small. The compiler then consolidates *findings strings*, not raw files, keeping downstream prompts small. |
 | **Bounded loops** | The self-correction loop is capped at `MAX_CORRECTION_ATTEMPTS = 3` (tracked by `correction_attempts`), so state can't grow unbounded through retries. |
-| **No conversational memory** | Each review is independent — no chat history or context accumulated across runs. The only *persistent* "memory" is the compact **SQLite analytics DB** (one small row per run: repo, language, severity counts), used for trend analysis, not agent context. |
+| **Cross-run memory (curation, not conversation)** | No per-message chat history. Two compact persistent stores: the **SQLite analytics DB** (one counts row per run, for trends) and an optional **Mem0 agentic-memory layer** (§3.8) recording the human's rejected findings per repo so the defender auto-dismisses recurring false positives. Memory is opt-in and degrades to a no-op when unconfigured. |
 | **Per-session isolation** | Each browser session gets its own `thread_id` and state; Streamlit `session_state` holds only the current report/findings and is reset on a new review, so UI memory stays bounded. |
 
 **Scaling note:** the default `SqliteSaver` already bounds heap growth by keeping
@@ -490,10 +519,13 @@ Environment (via `.env`, see `.env.example`):
 | `MCP_STARTUP_TIMEOUT` | optional | `30` (seconds to wait for MCP server readiness) |
 | `MCP_STARTUP_ATTEMPTS` | optional | `2` (MCP server spawn attempts before failing) |
 | `SANDBOX_MAX_AGE_HOURS` | optional | `24` (prune `.tmp_repos` sandboxes older than this on startup) |
+| `MEM0_API_KEY` | optional | unset → memory disabled; set → Mem0 Platform (hosted) agentic memory |
+| `MEM0_ENABLED` | optional | `true` → self-hosted Mem0 OSS on Nebius (when `MEM0_API_KEY` is unset) |
+| `MEM0_AUTO_REJECT_THRESHOLD` | optional | `3` (repeat rejections before the defender auto-dismisses a finding type) |
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (132 tests):
+`pytest` suite under `tests/` (141 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
@@ -513,6 +545,9 @@ Environment (via `.env`, see `.env.example`):
   no LLM/clone): initial render, the analytics dashboard reading a seeded ledger,
   the run → draft → curate → approve path, the empty-repo error branch, and the
   startup pruning of stale clone sandboxes.
+- `test_memory.py` — the Mem0 agentic-memory wrapper over a fake client (no
+  network): the rejection-count threshold for recall, per-repo scoping, graceful
+  no-op when disabled, raw-event recording, and the hosted-vs-OSS get_all fallback.
 - `test_graph.py` — helpers (severity counts, file designation, syntax check,
   code-fence extraction), triage/router, the adversarial debate nodes, the
   light path, the compiler, the self-correction loop (patch / validate / retry /

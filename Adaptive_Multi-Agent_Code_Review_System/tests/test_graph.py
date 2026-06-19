@@ -240,6 +240,30 @@ def test_defender_uses_compiler_client_and_sees_claims(monkeypatch):
     assert "RAW_FLAG" in fake.calls[0][1].content  # human message embeds the claims
 
 
+def test_defender_injects_learned_preferences(monkeypatch):
+    # Memory surfaces a repeatedly-rejected finding type -> defender gets an
+    # authoritative auto-dismiss clause (system) + the preference list (data).
+    fake = _RecordingClient("DEBATED")
+    monkeypatch.setattr(graph_module, "compiler_client", fake)
+    monkeypatch.setattr(
+        graph_module, "recall_auto_reject_preferences",
+        lambda repo: ["Unused import warning — dismissed 5× by the maintainer"],
+    )
+    out = graph_module.defender_node(_state(raw_bug_claims="RAW_FLAG"))
+    assert out == {"debated_bug_findings": "DEBATED"}
+    system, human = fake.calls[0][0].content, fake.calls[0][1].content
+    assert "LEARNED REVIEWER PREFERENCES" in system     # authoritative clause added
+    assert "Unused import warning" in human             # preference passed as data
+
+
+def test_defender_without_preferences_omits_clause(monkeypatch):
+    fake = _RecordingClient("DEBATED")
+    monkeypatch.setattr(graph_module, "compiler_client", fake)
+    monkeypatch.setattr(graph_module, "recall_auto_reject_preferences", lambda repo: [])
+    graph_module.defender_node(_state(raw_bug_claims="RAW_FLAG"))
+    assert "LEARNED REVIEWER PREFERENCES" not in fake.calls[0][0].content
+
+
 def test_security_and_test_use_sub_client(monkeypatch):
     fake = _RecordingClient("R")
     monkeypatch.setattr(graph_module, "nebius_sub_client", fake)
@@ -317,13 +341,14 @@ def test_auto_patch_strips_fences(monkeypatch):
     assert out["files_to_correct"]["a.py"] == "def f():\n    return 1\n"
 
 
-def test_test_runner_all_ok_is_noop():
-    # Valid patch -> no counter bump, no report mutation (report is assembled
-    # later in db_logger_node).
+def test_test_runner_all_ok_records_status_no_bump():
+    # Valid patch -> syntax_status recorded for downstream reuse, but no counter
+    # bump and no report mutation (report is assembled later in db_logger_node).
     out = graph_module.test_runner_node(
         _state(files_to_correct={"a.py": "y = 42\n"}, correction_attempts=1)
     )
-    assert out == {}
+    assert out == {"syntax_status": {"a.py": True}}
+    assert "correction_attempts" not in out
 
 
 def test_test_runner_failure_increments():
@@ -489,6 +514,26 @@ def test_finalize_audit_trail_keeps_and_records_rejected():
     assert rep.index("Keep me") < rep.index("Rejected by reviewer") < rep.index("Drop me")
 
 
+def test_finalize_records_rejections_to_memory(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(
+        graph_module, "record_rejections",
+        lambda repo, rejected: captured.update(repo=repo, rejected=rejected),
+    )
+    findings = [
+        new_finding(id="a", severity="🔴 Critical", title="Keep me", file_path="x.py:1"),
+        new_finding(id="b", severity="🟡 Warning", title="Drop me", file_path="y.py:2",
+                    approved=False, approver_note="false positive"),
+    ]
+    graph_module.finalize_node({
+        "structured_findings": findings,
+        "final_report": "draft",
+        "repo_url": "https://github.com/x/y",
+    })
+    assert captured["repo"] == "https://github.com/x/y"
+    assert [f["id"] for f in captured["rejected"]] == ["b"]   # only the rejected one
+
+
 def test_finalize_no_rejected_section_when_all_kept():
     findings = [new_finding(id="a", severity="🔴 Critical", title="Keep me", file_path="x.py:1")]
     rep = graph_module.finalize_node(
@@ -642,6 +687,28 @@ class _PatchFailCompiler:
             return _critical_report("a.py:1")  # Critical -> enters the patch loop
 
         return _StructuredAdapter(_fn)
+
+
+def test_validate_syntax_prefers_sandbox_then_local(monkeypatch):
+    # Sandbox result is trusted over the local check when available...
+    monkeypatch.setattr(graph_module, "validate_files", lambda files, lang: {p: True for p in files})
+    assert graph_module._validate_syntax({"a.py": "def broken("}, "Python") == {"a.py": True}
+    # ...and falls back to the local ast check when the sandbox is unavailable.
+    monkeypatch.setattr(graph_module, "validate_files", lambda files, lang: None)
+    out = graph_module._validate_syntax({"a.py": "def broken(:", "b.py": "x = 1"}, "Python")
+    assert out == {"a.py": False, "b.py": True}
+
+
+def test_test_runner_stores_syntax_status(monkeypatch):
+    monkeypatch.setattr(graph_module, "validate_files", lambda files, lang: None)  # local check
+    ok = graph_module.test_runner_node(_state(files_to_correct={"a.py": "x = 1"}))
+    assert ok["syntax_status"] == {"a.py": True}
+    assert "correction_attempts" not in ok                      # valid -> no retry bump
+    bad = graph_module.test_runner_node(
+        _state(files_to_correct={"a.py": "def broken(:"}, correction_attempts=0)
+    )
+    assert bad["syntax_status"] == {"a.py": False}
+    assert bad["correction_attempts"] == 1
 
 
 def test_self_correction_loop_retries_to_exhaustion(tmp_path, monkeypatch):

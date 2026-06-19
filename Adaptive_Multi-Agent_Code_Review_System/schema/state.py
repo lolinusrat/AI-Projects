@@ -109,6 +109,7 @@ class CodeReviewState(TypedDict, total=False):
     # --- Self-correction loop ---
     files_to_correct: Dict[str, str]  # path -> code designated for auto-patching
     correction_attempts: int          # loop counter (max 3)
+    syntax_status: Dict[str, bool]    # path -> syntax-valid? (set once by test_runner_node)
 
     # --- Structured findings (per-finding partial approval + notes) ---
     structured_findings: List[StructuredFinding]
