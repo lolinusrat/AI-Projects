@@ -36,6 +36,8 @@ session is held on a worker thread, never serialized (see §3.6).
 | **Bounded cost / context** | Repo parsing caps file count, per-file size, and total bytes. |
 | **Decoupled ingestion / context isolation** | A Git/Filesystem **MCP server** owns clone + file reads; the graph holds only `workspace_path` + `file_manifest`, loading file contents lazily on demand (§3.6). |
 | **Input safety** | The reviewed repo is untrusted: source is wrapped in `<untrusted_source_code>` delimiters and every agent prompt carries an injection guard, so crafted code (comments/strings/embedded prompts) can't hijack the reviewer. The MCP server additionally confines every path to the sandbox (no `..`/symlink escape). |
+| **Isolated patch validation** | Untrusted, model-generated patches are syntax-checked **off-host** in a disposable **E2B micro-VM** (opt-in via `E2B_API_KEY`) so they never execute on the host; degrades gracefully to the in-process check when unset (§3.9). |
+| **Learning from human curation** | An optional **Mem0** memory layer records the maintainer's rejected findings per repo, so the defender auto-dismisses recurring false positives on later runs of the same repo (§3.8). |
 
 ## 3. Architecture
 
@@ -90,7 +92,8 @@ See **Figure 1** (in `DESIGN_DOCUMENT.docx`) for the visual schematic.
   the self-correction loop if that review surfaces Critical, file-specific bugs.
 - **Self-correction loop** — on **either** path, if the report has Critical
   findings tied to specific files, `auto_patch_node` rewrites them and
-  `test_runner_node` validates syntax; on failure it increments
+  `test_runner_node` validates syntax — **off-host in a disposable E2B micro-VM
+  when configured** (§3.9), else in-process; on failure it increments
   `correction_attempts` and cycles back (max 3). The patched code is appended to
   the report so the fix is visible.
 - **Analytics + HITL** — `db_logger_node` writes a row to SQLite, then the graph
@@ -110,9 +113,10 @@ utils/repo.py         # language detection + caps (shared by MCP server); legacy
 utils/complexity.py   # compute_complexity_profile (triage heuristic)
 utils/analytics.py    # read-back of review_history -> trends dashboard (pandas)
 utils/memory.py       # Mem0 agentic memory: record_rejections / recall_auto_reject_preferences
+utils/sandbox.py      # optional E2B micro-VM: off-host syntax validation of patched files
 litellm_config.yaml   # optional LiteLLM proxy: tier aliases, fallbacks, load-balancing
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (141 tests)
+tests/                # pytest suite (147 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -174,7 +178,7 @@ verify, and persist. The agent roster (the purple nodes in Figure 1):
 | **Router / dynamic dispatch** | `triage_node` + `route_by_complexity` route heavy vs light by a deterministic score — a *zero-LLM router*. |
 | **Orchestrator–Workers (fan-out / fan-in, map→reduce)** | the heavy path fans out to parallel specialist *workers*; `compiler_node` is the *aggregator* that reduces their outputs into one report. |
 | **Multi-agent debate (generator–critic)** | `accuser` (generator, high recall) vs `defender` (critic, high precision) — an adversarial recall→precision pass. |
-| **Reflection + tool-verified self-correction (generator–evaluator loop)** | `auto_patch` (generator) ↔ `test_runner` (deterministic *evaluator/verifier* via `ast`), cycling until valid or `MAX_CORRECTION_ATTEMPTS`. |
+| **Reflection + tool-verified self-correction (generator–evaluator loop)** | `auto_patch` (generator) ↔ `test_runner` (deterministic *evaluator/verifier* via `ast`, **off-host in an E2B micro-VM when configured**), cycling until valid or `MAX_CORRECTION_ATTEMPTS`. |
 | **Tool use / deterministic verification** | syntax checking, complexity scoring, diffing, and analytics are deterministic tools — agents *propose*, tools *verify*. |
 | **Model cascade / tiered routing** | three model tiers (`nebius_sub` / `compiler` reasoning / `nebius_mini`) matched to task difficulty. |
 | **Blackboard / shared state** | every node reads and writes a single `CodeReviewState` (LangGraph channels) — the shared blackboard, with disjoint keys to avoid write conflicts. |
@@ -260,6 +264,34 @@ dashboard, the reviewer should stop surfacing it — without bothering the human
 - **Scope** — memories are partitioned per repository, so a preference learned on
   one repo never leaks into another; the analytics ledger stays a separate,
   counts-only store.
+
+### 3.9 Isolated patch validation (E2B sandbox — untrusted code never runs on the host)
+
+The self-correction loop rewrites the reviewed code with model-generated patches
+and then validates them. That validation — even a syntax/AST parse — is the one
+place the pipeline acts on untrusted, machine-written code, so running it on the
+host is a security risk. A dedicated isolation layer ([E2B](https://e2b.dev),
+`utils/sandbox.py`) moves the check **off-host** into a disposable micro-VM, so a
+malicious or malformed patch can never execute on the machine running the reviewer.
+
+- **How it helps** — it closes the trust gap in the auto-patch loop: the
+  accuser/defender review untrusted *source* (already injection-guarded), but
+  `test_runner_node` is the first node to take model-*authored* code and act on it.
+  Validating inside an ephemeral VM keeps even a crafted patch contained.
+- **Flow** (`test_runner_node`) — when `E2B_API_KEY` is set,
+  `validate_files(files, language)` spins up one disposable sandbox per loop
+  iteration, parses each patched file inside the VM (`ast.parse` shipped as a
+  string literal — *parsed, never executed*), returns a `{path: ok}` map, and kills
+  the micro-VM immediately. The result is stored on `syntax_status` so
+  `route_after_test` and the Self-Correction report reuse it (validated once per
+  iteration, not once per reader).
+- **Graceful degradation** — opt-in and fault-tolerant like the other layers:
+  `validate_files` returns `None` (falling back to the in-process check) whenever
+  E2B is disabled, the SDK is missing, the language is unsupported, or any sandbox
+  error occurs. Validation must never break a review.
+- **Bounds** — each sandbox is capped by `E2B_SANDBOX_TIMEOUT` (default 60s) and
+  self-destructs on completion; precise AST validation is Python-only (other
+  languages use the balanced-delimiter heuristic).
 
 ## 4. Data Flow
 
@@ -451,6 +483,7 @@ commands.
 | Mini model (light path) | **Nebius** `Qwen/Qwen3-30B-A3B-Instruct-2507` |
 | Optional model routing | **LiteLLM proxy** (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via `LITELLM_PROXY_URL`, configured in `litellm_config.yaml` |
 | Agentic memory | **Mem0** (`mem0ai`) — long-term, per-repo curation memory; hosted (`MEM0_API_KEY`) or OSS on Nebius. Opt-in, graceful no-op when unset (§3.8) |
+| Isolated execution | **E2B** (`e2b-code-interpreter`) — disposable micro-VM for off-host patch syntax validation; opt-in via `E2B_API_KEY`, graceful local fallback when unset (§3.9) |
 | Analytics | **SQLAlchemy** + **SQLite** (write); **pandas** + Streamlit charts (read-back trends) |
 | UI | **Streamlit** |
 | Repo ingestion | **Model Context Protocol** — `mcp` SDK (FastMCP, stdio) + `langchain-mcp-adapters`; server wraps **git** shallow clone + stdlib `os.walk` |
@@ -519,6 +552,8 @@ Environment (via `.env`, see `.env.example`):
 | `MCP_STARTUP_TIMEOUT` | optional | `30` (seconds to wait for MCP server readiness) |
 | `MCP_STARTUP_ATTEMPTS` | optional | `2` (MCP server spawn attempts before failing) |
 | `SANDBOX_MAX_AGE_HOURS` | optional | `24` (prune `.tmp_repos` sandboxes older than this on startup) |
+| `E2B_API_KEY` | optional | unset → patch validation runs in-process; set → validate in a disposable E2B micro-VM |
+| `E2B_SANDBOX_TIMEOUT` | optional | `60` (max seconds a validation sandbox may live before auto-kill) |
 | `MEM0_API_KEY` | optional | unset → memory disabled; set → Mem0 Platform (hosted) agentic memory |
 | `MEM0_ENABLED` | optional | `true` → self-hosted Mem0 OSS on Nebius (when `MEM0_API_KEY` is unset) |
 | `MEM0_AUTO_REJECT_THRESHOLD` | optional | `3` (repeat rejections before the defender auto-dismisses a finding type) |
@@ -548,6 +583,10 @@ Environment (via `.env`, see `.env.example`):
 - `test_memory.py` — the Mem0 agentic-memory wrapper over a fake client (no
   network): the rejection-count threshold for recall, per-repo scoping, graceful
   no-op when disabled, raw-event recording, and the hosted-vs-OSS get_all fallback.
+- `test_sandbox.py` — the E2B sandbox wrapper over a fake `Sandbox` (no network):
+  off-host validation of valid vs broken patches, per-path results, micro-VM
+  teardown, and the graceful `None` fallback when E2B is disabled, the SDK is
+  missing, or the VM errors.
 - `test_graph.py` — helpers (severity counts, file designation, syntax check,
   code-fence extraction), triage/router, the adversarial debate nodes, the
   light path, the compiler, the self-correction loop (patch / validate / retry /
@@ -576,6 +615,25 @@ Run: `uv run pytest`
   embedding/relevance retrieval to send only the most relevant chunks. MCP makes
   selective, per-node loading a one-place change (`_load_review_files`) when that
   optimization is added.
+- **Sandboxed test execution** *(implemented, opt-in)* — running untrusted,
+  model-generated patches (even a syntax/AST check) on the host is a security risk,
+  so `test_runner_node` validates patched files inside a disposable E2B micro-VM when
+  `E2B_API_KEY` is set (§3.9); it degrades gracefully to the in-process check when
+  E2B is unset, the SDK is missing, or the language is unsupported. **Residual
+  limitation:** the fallback path still validates on the local filesystem, and only
+  syntax/AST is checked — not behavioural test execution.
+- **Learned auto-reject memory** *(implemented, opt-in)* — when Mem0 is enabled the
+  defender auto-dismisses finding types the maintainer has rejected at least
+  `MEM0_AUTO_REJECT_THRESHOLD` times on a repo (§3.8). The trade-off is a
+  **false-negative risk**: a genuinely new bug matching a previously-rejected
+  finding type can be silently suppressed. Mitigations in place — matching is
+  per-repository (no cross-repo leakage) and threshold-gated (a one-off rejection
+  won't trigger suppression). **Future work:** surface auto-dismissed findings in a
+  collapsed "suppressed by memory" section so they stay auditable rather than invisible.
+- **Automated prompt-regression eval** *(future work)* — performance is currently
+  tracked live via LangSmith telemetry. Add programmatic CI/CD evaluation (e.g.
+  Promptfoo) against a benchmark of known bugs so accuser/defender prompt tweaks are
+  caught for precision/recall drift pre-merge.
 - **Structured-output dependency** — findings now come from the compiler via
   `with_structured_output(FinalReportSchema)` (native JSON), which removed the old
   fragile markdown parser. The trade-off is a dependency on the inference endpoint

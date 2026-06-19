@@ -139,12 +139,20 @@ def build() -> None:
 
     # Self-correction loop — kept on the left so the 'skip' lane stays clear
     _node(ax, 22, 38, 20, 6.5, "auto_patch_node", "compiler tier · rewrite", "agentic")
-    _node(ax, 46, 38, 20, 6.5, "test_runner_node", "syntax check (ast)", "deterministic")
+    _node(ax, 46, 38, 20, 6.5, "test_runner_node", "syntax check · E2B micro-VM", "deterministic")
     _arrow(ax, (41, 44.5), (27, 41.3))   # route -> auto_patch
     _text(ax, 37, 43.4, "patch", size=6.5, color=MUTE)
     _arrow(ax, (32, 38), (36, 38), color=PAUSE)           # auto_patch -> test_runner
     _arrow(ax, (46, 41.3), (22, 41.3), color=PAUSE, rad=-0.3)  # retry
     _text(ax, 25, 43.8, "retry (max 3)", size=6.5, color=PAUSE, weight="bold")
+
+    # Mem0 agentic memory (optional, per-repo) — left lane. Read feeds the
+    # defender (auto-dismiss learned rejections); write is fed by HITL curation.
+    _node(ax, 11, 46, 14, 6, "Mem0 memory", "per-repo curation · opt-in", "external")
+    _arrow(ax, (12, 49), (23, 62.5), color=EXT, rad=-0.15)   # recall -> defender
+    _text(ax, 8.5, 56, "recall:\nauto-reject", size=6, color=EXT, style="italic", ha="left")
+    _arrow(ax, (9, 21.5), (9, 43), color=EXT, rad=0.0)       # curation -> learn
+    _text(ax, 6.2, 32, "rejected\nfindings", size=6, color=EXT, style="italic", ha="left")
 
     # Analytics (deterministic) — 'skip' runs down a clear right-hand lane
     _node(ax, 50, 28.5, 34, 6, "db_logger_node", "SQLite analytics + Self-Correction block", "deterministic")
