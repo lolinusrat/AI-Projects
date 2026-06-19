@@ -6,7 +6,9 @@ update_state patched so no LLM calls or clones happen. Analytics and file writes
 are redirected into a tmp dir.
 """
 
+import os
 import sqlite3
+import time
 from pathlib import Path
 
 import pytest
@@ -189,3 +191,25 @@ def test_empty_repo_shows_error(patched_app, monkeypatch):
     assert not at.exception
     assert any("No reviewable source files" in e.value for e in at.error)
     assert at.session_state.phase == "idle"
+
+
+# --- sandbox housekeeping ---------------------------------------------------
+
+
+def test_startup_prunes_stale_sandboxes(patched_app, monkeypatch, tmp_path):
+    # Anything older than the (here 1h) threshold is removed on startup; recent
+    # sandboxes survive. patched_app has chdir'd into tmp_path, so .tmp_repos is here.
+    monkeypatch.setenv("SANDBOX_MAX_AGE_HOURS", "1")
+    root = tmp_path / ".tmp_repos"
+    stale = root / "review-stale000000"
+    recent = root / "review-recent00000"
+    stale.mkdir(parents=True)
+    recent.mkdir(parents=True)
+    old = time.time() - 2 * 3600
+    os.utime(stale, (old, old))
+
+    at = AppTest.from_file(APP_PATH).run()
+
+    assert not at.exception
+    assert not stale.exists()      # pruned
+    assert recent.exists()         # kept
