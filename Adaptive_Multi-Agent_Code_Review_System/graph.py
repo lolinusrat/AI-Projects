@@ -47,6 +47,7 @@ import datetime as _dt
 import hashlib
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 from typing import Dict, List, Union
 
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -69,6 +70,11 @@ from utils.patches import build_patch_diff
 from utils.repo import dominant_language_from_paths
 
 MAX_CORRECTION_ATTEMPTS = 3
+# Cap on concurrent per-file rewrites inside one auto_patch pass. The patch
+# fan-out is bounded to 3 files (`_designate_files_for_correction`), so 4 is
+# headroom — enough to run every designated file at once without unbounded
+# thread growth if that cap is ever raised.
+MAX_PATCH_CONCURRENCY = 4
 DEFAULT_ANALYTICS_DB_URL = "sqlite:///code_review_history.db"
 
 
@@ -667,18 +673,34 @@ def route_to_patch(state: CodeReviewState) -> str:
 
 
 def auto_patch_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, object]:
-    """Rewrite each designated file with fixes applied."""
+    """Rewrite each designated file with fixes applied.
+
+    The per-file rewrites are independent — each file is regenerated from the same
+    report — so they run concurrently. This turns one patch pass from the SUM of
+    the file latencies into the MAX, which matters most inside the self-correction
+    retry loop where this node can fire several times (each full-file rewrite on
+    the heavier compiler model is among the slowest calls in a run). The shared
+    `config` is threaded into every call so concurrent patches stay correctly
+    parented in the LangSmith trace, exactly like the graph's parallel specialists.
+    """
     language = state.get("target_language") or "the target language"
     report = state.get("final_report") or ""
-    patched: Dict[str, str] = {}
-    for path, code in (state.get("files_to_correct") or {}).items():
+    targets = list((state.get("files_to_correct") or {}).items())
+    if not targets:
+        return {"files_to_correct": {}}
+
+    def _patch_one(item: tuple[str, str]) -> tuple[str, str]:
+        path, code = item
         human = (
             f"FILE: {path}\n\nFINDINGS:\n{report}\n\n"
             f"CURRENT CONTENTS:\n```\n{code}\n```\n\n"
             "Return the complete corrected file."
         )
         raw = _run(compiler_client, _PATCH_SYSTEM.format(language=language), human, config)
-        patched[path] = _extract_code_block(raw)
+        return path, _extract_code_block(raw)
+
+    with ThreadPoolExecutor(max_workers=min(len(targets), MAX_PATCH_CONCURRENCY)) as pool:
+        patched = dict(pool.map(_patch_one, targets))
     return {"files_to_correct": patched}
 
 

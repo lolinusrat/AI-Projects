@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import queue
 import sys
 import threading
@@ -98,26 +99,19 @@ class _SyncMCPSession:
 # Sentinel pushed onto the command queue to tell the worker coroutine to exit.
 _SHUTDOWN = object()
 
+# Startup robustness knobs (overridable via env). The server is a freshly spawned
+# Python subprocess, so its readiness can occasionally be delayed or flake under
+# load; bound the wait and retry transient failures instead of hanging or dying
+# on the first hiccup.
+_STARTUP_TIMEOUT = float(os.getenv("MCP_STARTUP_TIMEOUT", "30"))
+_STARTUP_ATTEMPTS = max(1, int(os.getenv("MCP_STARTUP_ATTEMPTS", "2")))
 
-@contextmanager
-def connect_mcp_server(workspace_path: str) -> Iterator[_SyncMCPSession]:
-    """Spawn the sandbox-scoped MCP server over stdio and yield a sync session.
 
-    A dedicated worker thread runs one event loop whose single coroutine holds
-    the stdio + session ``async with`` stack open for the whole block and
-    services tool calls pulled off a queue. Opening and closing the anyio task
-    groups in the *same* task is mandatory — doing it across two
-    ``run_until_complete`` calls trips "exit cancel scope in a different task".
-
-    The subprocess and pipe are fully torn down when the ``with`` block exits.
-    Nothing here is stored in graph state.
+def _spawn_session(params: StdioServerParameters):
+    """Spawn one MCP server subprocess + worker thread and block until its session
+    is live. Returns ``(cmd_q, worker)`` on success; raises the underlying cause
+    (transport/startup error or a timeout) on failure so the caller can retry.
     """
-    params = StdioServerParameters(
-        command=sys.executable,                 # the venv interpreter
-        args=[str(_SERVER_SCRIPT), workspace_path],
-        cwd=str(_REPO_ROOT),                     # so the server's utils import resolves
-    )
-
     cmd_q: "queue.Queue[Any]" = queue.Queue()
     ready = threading.Event()
     startup: Dict[str, BaseException] = {}
@@ -152,10 +146,54 @@ def connect_mcp_server(workspace_path: str) -> Iterator[_SyncMCPSession]:
 
     worker = threading.Thread(target=_thread_main, name="mcp-session", daemon=True)
     worker.start()
-    ready.wait()
+    if not ready.wait(timeout=_STARTUP_TIMEOUT):
+        # The spawn is wedged (no readiness, no error). Tell the worker to unwind
+        # and surface a precise timeout rather than blocking the whole review.
+        cmd_q.put(_SHUTDOWN)
+        worker.join(timeout=5)
+        raise TimeoutError(
+            f"MCP server did not become ready within {_STARTUP_TIMEOUT:.0f}s."
+        )
     if "error" in startup:
         worker.join(timeout=5)
-        raise RuntimeError("MCP server failed to start.") from startup["error"]
+        raise startup["error"]
+    return cmd_q, worker
+
+
+@contextmanager
+def connect_mcp_server(workspace_path: str) -> Iterator[_SyncMCPSession]:
+    """Spawn the sandbox-scoped MCP server over stdio and yield a sync session.
+
+    A dedicated worker thread runs one event loop whose single coroutine holds
+    the stdio + session ``async with`` stack open for the whole block and
+    services tool calls pulled off a queue. Opening and closing the anyio task
+    groups in the *same* task is mandatory — doing it across two
+    ``run_until_complete`` calls trips "exit cancel scope in a different task".
+
+    The subprocess and pipe are fully torn down when the ``with`` block exits.
+    Nothing here is stored in graph state.
+    """
+    params = StdioServerParameters(
+        command=sys.executable,                 # the venv interpreter
+        args=[str(_SERVER_SCRIPT), workspace_path],
+        cwd=str(_REPO_ROOT),                     # so the server's utils import resolves
+    )
+
+    # Retry transient startup flakes (slow/failed subprocess spawn under load),
+    # surfacing the real underlying cause if every attempt fails — the old generic
+    # "failed to start" hid exactly what we needed to diagnose.
+    last_exc: BaseException | None = None
+    for attempt in range(1, _STARTUP_ATTEMPTS + 1):
+        try:
+            cmd_q, worker = _spawn_session(params)
+            break
+        except BaseException as exc:  # noqa: BLE001 — retry, then report with cause
+            last_exc = exc
+    else:
+        raise RuntimeError(
+            f"MCP server failed to start after {_STARTUP_ATTEMPTS} attempt(s) "
+            f"({type(last_exc).__name__}: {last_exc})."
+        ) from last_exc
 
     def _call(name: str, arguments: Dict[str, Any]) -> Any:
         fut: "Future[Any]" = Future()
