@@ -24,6 +24,7 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import time
 import uuid
 
 import streamlit as st
@@ -41,6 +42,9 @@ from utils.patches import build_patch_diff
 
 # --- Constants --------------------------------------------------------------
 CLONE_ROOT = ".tmp_repos"
+# Per-session clone sandboxes are never explicitly removed when a browser session
+# ends, so they pile up under CLONE_ROOT. Prune ones older than this on startup.
+SANDBOX_MAX_AGE_HOURS = float(os.getenv("SANDBOX_MAX_AGE_HOURS", "24"))
 
 _DEFAULTS = {
     "phase": "idle",          # idle | awaiting_approval | done
@@ -141,12 +145,41 @@ def render_report(markdown: str) -> None:
     flush()
 
 
+# --- Sandbox housekeeping ---------------------------------------------------
+def _prune_old_sandboxes() -> None:
+    """Drop stale per-session clone sandboxes from CLONE_ROOT.
+
+    Removes any ``.tmp_repos/<session_id>`` directory older than
+    SANDBOX_MAX_AGE_HOURS (by mtime), skipping the current session's own dir.
+    Best-effort: a sandbox still in use by a concurrent run, or any entry we
+    can't stat/remove, is simply skipped — housekeeping must never break startup.
+    """
+    cutoff = time.time() - SANDBOX_MAX_AGE_HOURS * 3600
+    current = st.session_state.get("session_id")
+    try:
+        entries = list(os.scandir(CLONE_ROOT))
+    except FileNotFoundError:
+        return
+    for entry in entries:
+        if not entry.is_dir() or entry.name == current:
+            continue
+        try:
+            if entry.stat().st_mtime < cutoff:
+                shutil.rmtree(entry.path, ignore_errors=True)
+        except OSError:
+            continue
+
+
 # --- Session bootstrap ------------------------------------------------------
 def _init_session() -> None:
     for key, value in _DEFAULTS.items():
         st.session_state.setdefault(key, value)
     if not st.session_state.session_id:
         st.session_state.session_id = _new_session_id()
+    # Prune once per browser session, not on every Streamlit rerun.
+    if not st.session_state.get("_sandboxes_pruned"):
+        _prune_old_sandboxes()
+        st.session_state["_sandboxes_pruned"] = True
 
 
 def _reset_session() -> None:
