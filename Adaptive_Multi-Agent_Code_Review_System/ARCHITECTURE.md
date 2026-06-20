@@ -117,7 +117,7 @@ utils/memory_dashboard.py # Streamlit sidebar memory-audit panel (get_memories /
 utils/sandbox.py      # optional E2B micro-VM: off-host syntax validation of patched files
 litellm_config.yaml   # optional LiteLLM proxy: tier aliases, fallbacks, load-balancing
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (152 tests)
+tests/                # pytest suite (155 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -561,7 +561,7 @@ Environment (via `.env`, see `.env.example`):
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (152 tests):
+`pytest` suite under `tests/` (155 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
