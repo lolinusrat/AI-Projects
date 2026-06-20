@@ -65,6 +65,62 @@ def test_record_disabled_or_empty_is_noop(monkeypatch):
     assert client.added == []
 
 
+def test_get_memories_returns_scoped_normalized_items(monkeypatch):
+    captured = {}
+
+    class C:
+        def get_all(self, user_id=None, **kw):
+            captured["uid"] = user_id
+            return {"results": [{"id": "m1", "memory": "x"}]}
+
+    monkeypatch.setattr(mem, "_get_client", lambda: C())
+    items = mem.get_memories("https://github.com/o/r")
+    assert items == [{"id": "m1", "memory": "x"}]
+    assert captured["uid"] == mem._user_id("https://github.com/o/r")  # per-repo scope
+
+
+def test_get_memories_disabled_or_no_repo_is_empty(monkeypatch):
+    monkeypatch.setattr(mem, "_get_client", lambda: None)
+    assert mem.get_memories("repo") == []
+    assert mem.get_memories(None) == []
+
+
+def test_get_memories_swallows_errors(monkeypatch):
+    class C:
+        def get_all(self, **kw):
+            raise RuntimeError("db down")
+
+    monkeypatch.setattr(mem, "_get_client", lambda: C())
+    assert mem.get_memories("repo") == []   # never propagates to the UI
+
+
+def test_delete_memory_success_and_positional_fallback(monkeypatch):
+    class C:
+        def __init__(self):
+            self.deleted = []
+
+        def delete(self, mid):                # rejects memory_id= kwarg -> TypeError
+            self.deleted.append(mid)
+
+    c = C()
+    monkeypatch.setattr(mem, "_get_client", lambda: c)
+    assert mem.delete_memory("m1") is True
+    assert c.deleted == ["m1"]
+
+
+def test_delete_memory_disabled_or_failure_returns_false(monkeypatch):
+    monkeypatch.setattr(mem, "_get_client", lambda: None)
+    assert mem.delete_memory("m1") is False
+    assert mem.delete_memory(None) is False
+
+    class Boom:
+        def delete(self, **kw):
+            raise RuntimeError("nope")
+
+    monkeypatch.setattr(mem, "_get_client", lambda: Boom())
+    assert mem.delete_memory("m1") is False
+
+
 def test_get_all_falls_back_to_v2_filters():
     class C:
         def __init__(self):
