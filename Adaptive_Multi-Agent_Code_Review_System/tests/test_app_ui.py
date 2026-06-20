@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 import graph as graph_module
+import utils.memory_dashboard as memdash
 from schema.state import new_finding
 
 APP_PATH = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -213,3 +214,72 @@ def test_startup_prunes_stale_sandboxes(patched_app, monkeypatch, tmp_path):
     assert not at.exception
     assert not stale.exists()      # pruned
     assert recent.exists()         # kept
+
+
+# --- memory-audit sidebar panel ---------------------------------------------
+
+
+def _sample_memories():
+    return [
+        {"id": "mem_001",
+         "memory": "The maintainer rejected the finding 'Unused import warning' in svc.py.",
+         "metadata": {"kind": "rejection", "title": "unused import warning",
+                      "title_display": "Unused import warning", "file_path": "svc.py"}},
+        {"id": "mem_002",
+         "memory": "The maintainer rejected the finding 'Broad except clause' in app.py.",
+         "metadata": {"kind": "rejection", "title": "broad except clause",
+                      "title_display": "Broad except clause", "file_path": "app.py"}},
+    ]
+
+
+def test_memory_panel_renders_and_wipes(patched_app, monkeypatch):
+    sample = _sample_memories()
+    deleted: list[str] = []
+    monkeypatch.setattr(memdash, "get_memories",
+                        lambda repo: [m for m in sample if m["id"] not in deleted])
+    monkeypatch.setattr(memdash, "delete_memory",
+                        lambda mid: (deleted.append(mid) or True))
+
+    at = AppTest.from_file(APP_PATH)
+    at.session_state["repo_url"] = "https://github.com/o/r"   # active repo -> panel scope
+    at.run()
+    assert not at.exception
+
+    # Panel is gated behind the inspector toggle.
+    toggle = next(t for t in at.toggle if "Memory Inspector" in t.label)
+    toggle.set_value(True).run()
+
+    assert any("Tracking 2 learned rule(s)" in s.value for s in at.success)
+    wipes = [b for b in at.button if "Wipe Memory Node" in b.label]
+    assert len(wipes) == 2
+    assert len(at.json) == 2   # one metadata block per memory
+
+    # Wiping a node deletes it and the refreshed tree shrinks.
+    wipes[0].click().run()
+    assert deleted == ["mem_001"]
+    assert any("Tracking 1 learned rule(s)" in s.value for s in at.success)
+    assert len([b for b in at.button if "Wipe Memory Node" in b.label]) == 1
+
+
+def test_memory_panel_empty_state(patched_app, monkeypatch):
+    monkeypatch.setattr(memdash, "get_memories", lambda repo: [])
+    at = AppTest.from_file(APP_PATH)
+    at.session_state["repo_url"] = "https://github.com/o/r"
+    at.run()
+    next(t for t in at.toggle if "Memory Inspector" in t.label).set_value(True).run()
+    assert any("No behavioral profiles or rejections" in i.value for i in at.info)
+
+
+def test_memory_panel_missing_dependency(patched_app, monkeypatch):
+    real_find_spec = memdash.importlib.util.find_spec
+    monkeypatch.setattr(
+        memdash.importlib.util, "find_spec",
+        lambda name, *a, **k: None if name == "mem0" else real_find_spec(name, *a, **k),
+    )
+    at = AppTest.from_file(APP_PATH)
+    at.session_state["repo_url"] = "https://github.com/o/r"
+    at.run()
+    assert not at.exception
+    assert any("Memory layer unavailable" in w.value for w in at.warning)
+    # No inspector toggle is offered when the dependency is absent.
+    assert not [t for t in at.toggle if "Memory Inspector" in t.label]

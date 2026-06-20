@@ -328,7 +328,7 @@ def build() -> None:
             ["utils/sandbox.py", "Optional E2B micro-VM: off-host syntax validation of patched files (Section 3.9)"],
             ["litellm_config.yaml", "Optional LiteLLM proxy config: tier aliases, cross-provider fallbacks, load-balancing (Section 3.7)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (152 tests)"],
+            ["tests/", "pytest suite (155 tests)"],
         ],
     )
 
@@ -904,7 +904,7 @@ def build() -> None:
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (152 tests):")
+    doc.add_paragraph("pytest suite under tests/ (155 tests):")
     _bullets(
         doc,
         [
