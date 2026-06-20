@@ -324,10 +324,11 @@ def build() -> None:
             ["utils/complexity.py", "compute_complexity_profile (triage heuristic)"],
             ["utils/analytics.py", "read-back of review_history -> trends dashboard (pandas)"],
             ["utils/memory.py", "Mem0 agentic memory: record_rejections / recall_auto_reject_preferences (Section 3.8)"],
+            ["utils/memory_dashboard.py", "Streamlit sidebar memory-audit panel: inspect / wipe stored memories (get_memories / delete_memory)"],
             ["utils/sandbox.py", "Optional E2B micro-VM: off-host syntax validation of patched files (Section 3.9)"],
             ["litellm_config.yaml", "Optional LiteLLM proxy config: tier aliases, cross-provider fallbacks, load-balancing (Section 3.7)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (147 tests)"],
+            ["tests/", "pytest suite (152 tests)"],
         ],
     )
 
@@ -903,7 +904,7 @@ def build() -> None:
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (147 tests):")
+    doc.add_paragraph("pytest suite under tests/ (152 tests):")
     _bullets(
         doc,
         [

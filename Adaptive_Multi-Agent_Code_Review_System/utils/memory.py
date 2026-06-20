@@ -145,6 +145,45 @@ def _as_items(raw: Any) -> List[Dict[str, Any]]:
     return raw or []
 
 
+def get_memories(repo_url: str | None) -> List[Dict[str, Any]]:
+    """Return every stored memory for a repo as a normalized list of dicts (each
+    with at least an 'id', a text field, and 'metadata'); [] when memory is
+    disabled, empty, or unreadable.
+
+    Powers the Streamlit memory-audit panel. Applies the same per-repo scoping the
+    writer uses (`_user_id`) so the panel shows exactly what the agents persisted.
+    """
+    if not repo_url:
+        return []
+    client = _get_client()
+    if not client:
+        return []
+    try:
+        return _as_items(_get_all(client, _user_id(repo_url)))
+    except Exception as exc:  # noqa: BLE001 — the UI must never crash on memory I/O
+        print(f"[memory] failed to list memories: {exc}")
+        return []
+
+
+def delete_memory(memory_id: str | None) -> bool:
+    """Delete a single memory by id across Mem0 backends. Returns True on success;
+    False if memory is disabled or the delete failed. Never raises."""
+    if not memory_id:
+        return False
+    client = _get_client()
+    if not client:
+        return False
+    try:
+        try:
+            client.delete(memory_id=memory_id)
+        except TypeError:  # backends that accept a positional id
+            client.delete(memory_id)
+        return True
+    except Exception as exc:  # noqa: BLE001
+        print(f"[memory] failed to delete {memory_id}: {exc}")
+        return False
+
+
 def record_rejections(repo_url: str | None, rejected: List[Dict[str, Any]]) -> None:
     """Persist the human's rejected findings for this repo (no-op if disabled)."""
     if not repo_url or not rejected:

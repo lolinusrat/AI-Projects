@@ -38,6 +38,7 @@ from utils.analytics import (
     runs_by_route,
     summary_metrics,
 )
+from utils.memory_dashboard import render_memory_dashboard
 from utils.patches import build_patch_diff
 
 # --- Constants --------------------------------------------------------------
@@ -52,6 +53,7 @@ _DEFAULTS = {
     "final_report": None,
     "complexity_profile": None,
     "route": None,
+    "repo_url": None,         # active repo identifier (scopes the memory panel)
     "repo_path": None,
     "source_files": None,
     "target_language": None,
@@ -239,6 +241,7 @@ def run_analysis(repo_url: str) -> None:
     st.session_state.structured_findings = snapshot.values.get("structured_findings") or []
     st.session_state.target_language = snapshot.values.get("target_language")
     st.session_state.repo_path = workspace_path
+    st.session_state.repo_url = repo_url
     st.session_state.phase = "awaiting_approval"
 
 
@@ -380,6 +383,7 @@ st.set_page_config(
 )
 _init_session()
 verify_telemetry_environment()
+render_memory_dashboard(st.session_state.get("repo_url") or "")
 
 st.title("🤖 Adaptive Multi-Agent Code Review System")
 st.caption(
