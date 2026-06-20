@@ -1085,6 +1085,50 @@ def build() -> None:
         ],
     )
 
+    doc.add_heading("16. Applicable References", level=1)
+    doc.add_paragraph(
+        "External frameworks, services, and standards this solution builds on (and "
+        "the roadmap technologies named in Section 15)."
+    )
+    doc.add_heading("16.1 Core dependencies (shipped)", level=2)
+    _table(
+        doc,
+        ["Technology", "Role in the solution", "Reference"],
+        [
+            ["LangGraph", "Stateful agent orchestration (StateGraph, cycles, defer barrier, interrupt, checkpointers)", "https://langchain-ai.github.io/langgraph/"],
+            ["LangChain", "BaseChatModel clients + with_structured_output(FinalReportSchema)", "https://python.langchain.com/"],
+            ["Model Context Protocol (MCP)", "Decoupled git clone + lazy file reads (Section 3.6)", "https://modelcontextprotocol.io/"],
+            ["mcp / FastMCP", "stdio MCP server implementation", "https://github.com/modelcontextprotocol/python-sdk"],
+            ["langchain-mcp-adapters", "Bridges MCP tools into the LangChain/LangGraph runtime", "https://github.com/langchain-ai/langchain-mcp-adapters"],
+            ["Nebius AI Studio", "Managed, OpenAI-compatible model serving (all tiers)", "https://studio.nebius.com/"],
+            ["LiteLLM", "Optional OpenAI-compatible proxy: cross-provider fallback + load-balancing (Section 3.7)", "https://docs.litellm.ai/"],
+            ["Mem0 (mem0ai)", "Agentic memory layer for learned auto-reject preferences (Section 3.8)", "https://docs.mem0.ai/"],
+            ["E2B (e2b-code-interpreter)", "Disposable micro-VM for off-host patch validation (Section 3.9)", "https://e2b.dev/docs"],
+            ["Chroma", "Local vector store for self-hosted Mem0 OSS", "https://docs.trychroma.com/"],
+            ["Streamlit", "Web UI, HITL curation panel, and memory-audit panel", "https://docs.streamlit.io/"],
+            ["LangSmith", "Production tracing / telemetry of graph runs", "https://docs.smith.langchain.com/"],
+            ["SQLAlchemy + SQLite", "Cross-run analytics ledger (write) and checkpointer backend", "https://docs.sqlalchemy.org/"],
+            ["pandas", "Analytics read-back + trend aggregation", "https://pandas.pydata.org/docs/"],
+            ["pytest", "Test suite (155 tests, incl. Streamlit AppTest UI flows)", "https://docs.pytest.org/"],
+            ["python-docx / matplotlib", "Design-doc and architecture-diagram generators", "https://python-docx.readthedocs.io/"],
+            ["uv", "Dependency + environment management", "https://docs.astral.sh/uv/"],
+        ],
+    )
+    doc.add_heading("16.2 Roadmap references (future work, Section 15)", level=2)
+    _table(
+        doc,
+        ["Technology", "Proposed role", "Reference"],
+        [
+            ["Tree-sitter", "Language-agnostic concrete-syntax-tree validation beyond Python", "https://tree-sitter.github.io/tree-sitter/"],
+            ["PostgreSQL + langgraph PostgresSaver", "Distributed, multi-replica checkpointer tier", "https://langchain-ai.github.io/langgraph/how-tos/persistence_postgres/"],
+            ["Docker SDK for Python", "Strict-isolation fallback when E2B is unavailable", "https://docker-py.readthedocs.io/"],
+            ["ONNX Runtime", "Ultra-lightweight local Stage-2 triage classifier", "https://onnxruntime.ai/docs/"],
+            ["scikit-learn", "Small Random Forest option for the two-tiered triage", "https://scikit-learn.org/stable/"],
+            ["Qdrant", "Alternative vector store for MCP-driven local retrieval (RAG)", "https://qdrant.tech/documentation/"],
+            ["Promptfoo", "CI/CD prompt-regression evaluation against a bug benchmark", "https://www.promptfoo.dev/docs/"],
+        ],
+    )
+
     _set_update_fields_on_open(doc)
     doc.save(OUTPUT)
     print(f"Wrote {OUTPUT}")
