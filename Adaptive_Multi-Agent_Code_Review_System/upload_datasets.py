@@ -61,6 +61,9 @@ def _build_examples(df: pd.DataFrame) -> list[dict]:
         examples.append(
             {
                 "inputs": {
+                    # test_id in inputs so it's a first-class column in the
+                    # LangSmith experiment grid (metadata isn't shown by default).
+                    "test_id": row["test_id"],
                     "input_primary": row["input_primary"],
                     "input_context": _parse_context(row["input_context"], row["test_id"]),
                     "sub_component": row["sub_component"],
