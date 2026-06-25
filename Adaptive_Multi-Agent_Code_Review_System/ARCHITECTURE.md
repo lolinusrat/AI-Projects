@@ -125,7 +125,7 @@ tests/                # pytest suite (155 tests)
 | Client | Model | Used by |
 |--------|-------|---------|
 | `nebius_sub_client` | `meta-llama/Llama-3.3-70B-Instruct` | accuser, security, tests |
-| `compiler_client` | `deepseek-ai/DeepSeek-V3.2` (heavier reasoning tier) | defender, compiler, auto_patch |
+| `compiler_client` | `deepseek-ai/DeepSeek-V4-Pro` (heavier reasoning tier) | defender, compiler, auto_patch |
 | `nebius_mini_client` | `Qwen/Qwen3-30B-A3B-Instruct-2507` (fast MoE) | quick_review (light path) |
 
 By default each client talks directly to Nebius (OpenAI-compatible). Setting
@@ -480,7 +480,7 @@ commands.
 | Orchestration | **LangGraph** (`StateGraph`, conditional + cyclic edges, `defer` barrier, `interrupt_after`; `SqliteSaver` / `MemorySaver` via config) |
 | LLM abstraction | **LangChain** (`BaseChatModel`) |
 | Sub-agent model | **Nebius** `meta-llama/Llama-3.3-70B-Instruct` |
-| Reasoning tier (defense/compile/patch) | **Nebius** `deepseek-ai/DeepSeek-V3.2` |
+| Reasoning tier (defense/compile/patch) | **Nebius** `deepseek-ai/DeepSeek-V4-Pro` |
 | Mini model (light path) | **Nebius** `Qwen/Qwen3-30B-A3B-Instruct-2507` |
 | Optional model routing | **LiteLLM proxy** (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via `LITELLM_PROXY_URL`, configured in `litellm_config.yaml` |
 | Agentic memory | **Mem0** (`mem0ai`) — long-term, per-repo curation memory; hosted (`MEM0_API_KEY`) or OSS on Nebius. Opt-in, graceful no-op when unset (§3.8) |
@@ -540,7 +540,7 @@ Environment (via `.env`, see `.env.example`):
 | `NEBIUS_API_KEY` | ✅ | — |
 | `NEBIUS_BASE_URL` | optional | `https://api.studio.nebius.com/v1/` |
 | `NEBIUS_MODEL` | optional | `meta-llama/Llama-3.3-70B-Instruct` (sub-agents) |
-| `COMPILER_MODEL` | optional | `deepseek-ai/DeepSeek-V3.2` (reasoning tier) |
+| `COMPILER_MODEL` | optional | `deepseek-ai/DeepSeek-V4-Pro` (reasoning tier) |
 | `NEBIUS_MINI_MODEL` | optional | `Qwen/Qwen3-30B-A3B-Instruct-2507` (light path) |
 | `ANALYTICS_DB_URL` | optional | `sqlite:///code_review_history.db` |
 | `CHECKPOINTER_BACKEND` | optional | `sqlite` (default) or `memory` |

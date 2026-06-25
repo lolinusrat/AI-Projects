@@ -26,8 +26,13 @@ from typing import Any, Dict, List, Tuple
 # Signal definitions (language-agnostic)
 # ---------------------------------------------------------------------------
 
-# (4) Safety risk keywords — case-insensitive substrings. Spans Python, JS/TS,
-# shell, Java, etc. A single hit is enough to force "heavy".
+# (4) Safety risk keywords — case-insensitive. Spans Python, JS/TS, shell, Java,
+# etc. A single hit is enough to force "heavy". Word-like keywords (only
+# [a-z0-9_]) are matched on WORD BOUNDARIES so an incidental substring inside a
+# larger identifier doesn't false-positive — e.g. "sql" must not fire inside
+# "mysql"/"postgresql", nor "token" inside "tokenizer". Keywords that already
+# carry punctuation ("eval(", "os.system", "select ") stay specific as-is and are
+# matched literally. See `_compile_risk_matcher`.
 RISK_KEYWORDS: Tuple[str, ...] = (
     # secrets / credentials
     "password", "passwd", "secret", "api_key", "apikey", "token",
@@ -82,7 +87,11 @@ FILES_PER_POINT = 5       # 1 point per this many files
 HEAVY_LOC = 800           # total non-blank lines of code
 HEAVY_FILE_COUNT = 15     # number of files
 HEAVY_API_IMPORTS = 3     # external/network/DB imports
-HEAVY_SCORE = 8           # composite score cutoff
+# Day-4 Lever 1: raised 8 -> 10. The old cutoff let a pile of *weak* signals
+# (moderate LOC + breadth + a couple imports, no strong/risk signal) trip "heavy"
+# on score alone. Validated against both golden sets: fixes the over-trigger with
+# zero regressions (no heavy-expected case routes via score alone).
+HEAVY_SCORE = 10          # composite score cutoff
 
 
 # ---------------------------------------------------------------------------
@@ -95,12 +104,34 @@ def _count_loc(content: str) -> int:
     return sum(1 for line in content.splitlines() if line.strip())
 
 
+_WORD_LIKE = re.compile(r"^[a-z0-9_]+$")
+
+
+def _compile_risk_matcher(keyword: str) -> re.Pattern:
+    """Compile the matcher for one risk keyword.
+
+    Word-like keywords (only `[a-z0-9_]`) get `\\b` boundaries so they match a
+    whole identifier, not an incidental substring of a larger word. Keywords that
+    carry punctuation/spaces are already specific and are matched literally.
+    """
+    if _WORD_LIKE.match(keyword):
+        return re.compile(r"\b" + re.escape(keyword) + r"\b")
+    return re.compile(re.escape(keyword))
+
+
+# Precompiled once at import; keywords are already lowercase, matched against the
+# lowercased content the caller passes in.
+_RISK_MATCHERS: Tuple[Tuple[str, re.Pattern], ...] = tuple(
+    (kw, _compile_risk_matcher(kw)) for kw in RISK_KEYWORDS
+)
+
+
 def _count_risk_keywords(lower_content: str) -> Tuple[int, List[str]]:
     """(4) Total risk-keyword hits and the distinct keywords matched."""
     hits = 0
     matched: List[str] = []
-    for kw in RISK_KEYWORDS:
-        n = lower_content.count(kw)
+    for kw, pattern in _RISK_MATCHERS:
+        n = len(pattern.findall(lower_content))
         if n:
             hits += n
             matched.append(kw)
@@ -117,27 +148,17 @@ def _count_api_imports(content: str) -> int:
 # ---------------------------------------------------------------------------
 
 
-def compute_complexity_profile(source_files: Dict[str, str]) -> Dict[str, Any]:
-    """Compute the deterministic complexity profile + routing decision.
+def route_from_metrics(
+    total_loc: int, file_count: int, risk_hits: int, api_imports: int
+) -> Dict[str, Any]:
+    """Apply the weighted-metric routing formula to already-computed metrics.
 
-    Returns a dict with the four metrics, a transparent score breakdown, the
-    composite score, the human-readable triggers, and the chosen `route`.
+    This is the pure decision core shared by `compute_complexity_profile` (which
+    derives the metrics from source) and any caller that already has the four
+    metrics in hand (e.g. an eval harness scoring precomputed cases). Returns the
+    composite `score`, its `score_breakdown`, the human-readable `triggers`, and
+    the chosen `route` ("heavy" if any trigger fires, else "light").
     """
-    total_loc = 0
-    risk_hits = 0
-    api_imports = 0
-    matched_keywords: set[str] = set()
-
-    for content in source_files.values():
-        total_loc += _count_loc(content)
-        hits, matched = _count_risk_keywords(content.lower())
-        risk_hits += hits
-        matched_keywords.update(matched)
-        api_imports += _count_api_imports(content)
-
-    file_count = len(source_files)
-
-    # (2) breadth is just the file count.
     # Composite score — a transparent weighted sum of the four categories.
     breakdown = {
         "risk": risk_hits * WEIGHT_RISK,
@@ -160,7 +181,36 @@ def compute_complexity_profile(source_files: Dict[str, str]) -> Dict[str, Any]:
     if score >= HEAVY_SCORE:
         triggers.append(f"score={score}>={HEAVY_SCORE}")
 
-    route = "heavy" if triggers else "light"
+    return {
+        "score": score,
+        "score_breakdown": breakdown,
+        "triggers": triggers,
+        "route": "heavy" if triggers else "light",
+    }
+
+
+def compute_complexity_profile(source_files: Dict[str, str]) -> Dict[str, Any]:
+    """Compute the deterministic complexity profile + routing decision.
+
+    Returns a dict with the four metrics, a transparent score breakdown, the
+    composite score, the human-readable triggers, and the chosen `route`.
+    """
+    total_loc = 0
+    risk_hits = 0
+    api_imports = 0
+    matched_keywords: set[str] = set()
+
+    for content in source_files.values():
+        total_loc += _count_loc(content)
+        hits, matched = _count_risk_keywords(content.lower())
+        risk_hits += hits
+        matched_keywords.update(matched)
+        api_imports += _count_api_imports(content)
+
+    file_count = len(source_files)
+
+    # (2) breadth is just the file count. Route via the shared decision core.
+    decision = route_from_metrics(total_loc, file_count, risk_hits, api_imports)
 
     return {
         "total_loc": total_loc,
@@ -168,8 +218,5 @@ def compute_complexity_profile(source_files: Dict[str, str]) -> Dict[str, Any]:
         "risk_hits": risk_hits,
         "api_imports": api_imports,
         "matched_risk_keywords": sorted(matched_keywords),
-        "score": score,
-        "score_breakdown": breakdown,
-        "triggers": triggers,
-        "route": route,
+        **decision,
     }

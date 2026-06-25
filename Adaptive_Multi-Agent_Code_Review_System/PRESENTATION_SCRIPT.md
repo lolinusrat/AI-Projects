@@ -128,7 +128,7 @@ git-applyable `.diff`. The AI proposes; humans approve and merge."
 | "Provider lock-in?" | None — LangChain clients, config-swappable; runs entirely on Nebius today, and an optional one-line `LITELLM_PROXY_URL` switch routes every tier through a LiteLLM proxy for cross-provider fallback (reasoning tier fails over to Claude) and load-balancing, with no code change. |
 | "Is it safe to run AI-written patches?" | Yes — validation is opt-in **off-host**: set `E2B_API_KEY` and the syntax/AST check runs in a disposable E2B micro-VM that self-destructs after each check, so untrusted, model-generated code never executes on the host (graceful in-process fallback when unset). |
 | "Does it learn from my feedback?" | Optionally — with Mem0 enabled, when a maintainer rejects the same finding type `MEM0_AUTO_REJECT_THRESHOLD` times on a repo, the defender auto-dismisses it on later runs (per-repo, opt-in, safe no-op when unset). |
-| "Which models?" | Reasoning tier `deepseek-ai/DeepSeek-V3.2` (defender/compiler/auto-patch); sub-agents `Llama-3.3-70B`; light path `Qwen3-30B`. |
+| "Which models?" | Reasoning tier `deepseek-ai/DeepSeek-V4-Pro` (defender/compiler/auto-patch); sub-agents `Llama-3.3-70B`; light path `Qwen3-30B`. |
 | "How do you debug/observe it?" | LangSmith tracing — each run is a trace tree, filterable by repo, language, complexity score, and path, with per-call token/latency. |
 
 ## Pre-demo checklist

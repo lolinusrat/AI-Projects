@@ -70,6 +70,7 @@ from utils.memory import recall_auto_reject_preferences, record_rejections
 from utils.patches import build_patch_diff
 from utils.sandbox import validate_files
 from utils.repo import dominant_language_from_paths
+from utils.tracing import trace_tool
 
 MAX_CORRECTION_ATTEMPTS = 3
 # Cap on concurrent per-file rewrites inside one auto_patch pass. The patch
@@ -867,26 +868,30 @@ def db_logger_node(state: CodeReviewState) -> Dict[str, object]:
         "critical_count": crit,
         "warning_count": warn,
     }
+    # Trace the analytics write as a tool span so the persistence step is visible
+    # in the trace (route + severity counts as inputs) alongside the LLM calls.
     try:
-        engine = create_engine(db_url, connect_args={"check_same_thread": False})
-        with engine.begin() as conn:
-            conn.execute(
-                text(
-                    "CREATE TABLE IF NOT EXISTS review_history ("
-                    "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    "repo_url TEXT, target_language TEXT, route TEXT, "
-                    "created_at TEXT, critical_count INTEGER, warning_count INTEGER)"
+        with trace_tool("sqlite.write_review_history", row) as set_output:
+            engine = create_engine(db_url, connect_args={"check_same_thread": False})
+            with engine.begin() as conn:
+                conn.execute(
+                    text(
+                        "CREATE TABLE IF NOT EXISTS review_history ("
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                        "repo_url TEXT, target_language TEXT, route TEXT, "
+                        "created_at TEXT, critical_count INTEGER, warning_count INTEGER)"
+                    )
                 )
-            )
-            conn.execute(
-                text(
-                    "INSERT INTO review_history "
-                    "(repo_url, target_language, route, created_at, critical_count, warning_count) "
-                    "VALUES (:repo_url, :target_language, :route, :created_at, "
-                    ":critical_count, :warning_count)"
-                ),
-                row,
-            )
+                conn.execute(
+                    text(
+                        "INSERT INTO review_history "
+                        "(repo_url, target_language, route, created_at, critical_count, warning_count) "
+                        "VALUES (:repo_url, :target_language, :route, :created_at, "
+                        ":critical_count, :warning_count)"
+                    ),
+                    row,
+                )
+            set_output({"written": True})
     except Exception as exc:  # analytics must never break the review
         print(f"[db_logger] analytics write failed: {exc}")
 

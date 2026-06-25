@@ -83,7 +83,10 @@ nebius_sub_client: ChatOpenAI = ChatOpenAI(
 # A stronger reasoning model for consolidation, adversarial defense, and code
 # generation. Override with COMPILER_MODEL (e.g. a different Nebius model, or
 # point it at Anthropic by editing this file).
-COMPILER_MODEL = os.getenv("COMPILER_MODEL", "deepseek-ai/DeepSeek-V3.2")
+# NOTE: the prior default `deepseek-ai/DeepSeek-V3.2` was DEPRECATED off Nebius
+# (returns HTTP 404), which broke the entire heavy review path. Default upgraded
+# to the active `deepseek-ai/DeepSeek-V4-Pro` tier.
+COMPILER_MODEL = os.getenv("COMPILER_MODEL", "deepseek-ai/DeepSeek-V4-Pro")
 _comp_model, _comp_base, _comp_key = _endpoint(COMPILER_MODEL, _LITELLM_COMPILER_ALIAS)
 
 compiler_client: ChatOpenAI = ChatOpenAI(

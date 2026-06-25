@@ -77,7 +77,8 @@ def _init_client() -> Any:
             "llm": {
                 "provider": "openai",
                 "config": {
-                    "model": os.getenv("MEM0_LLM_MODEL", "deepseek-ai/DeepSeek-V3.2"),
+                    # Same Nebius deprecation as COMPILER_MODEL: V3.2 404s, use V4-Pro.
+                    "model": os.getenv("MEM0_LLM_MODEL", "deepseek-ai/DeepSeek-V4-Pro"),
                     "api_key": nebius_key,
                     "openai_base_url": base_url,
                     "temperature": 0.1,

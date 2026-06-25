@@ -307,6 +307,20 @@ def reject_and_clear() -> None:
 
 
 # --- Telemetry / LangSmith --------------------------------------------------
+@st.cache_resource(show_spinner=False)
+def _ensure_model_prices_registered() -> dict:
+    """Register Nebius model pricing in the LangSmith price map, once per process.
+
+    `st.cache_resource` makes this run a single time per server process (not on
+    every Streamlit rerun). Idempotent and non-raising: it only POSTs missing
+    entries, so a warm price map costs one GET. Without it, LangSmith shows token
+    counts but no USD cost for our custom Nebius model ids.
+    """
+    from scripts.register_model_prices import register_model_prices
+
+    return register_model_prices(verbose=True)
+
+
 def verify_telemetry_environment() -> None:
     """Verify LangSmith tracing config and surface a non-blocking status badge.
 
@@ -338,6 +352,18 @@ def verify_telemetry_environment() -> None:
 
         st.sidebar.success("📊 LangSmith Tracing Active")
         st.sidebar.caption(f"Project: {project}")
+
+        # One-time: make sure our custom Nebius model prices are in the LangSmith
+        # price map so the cost column populates. Never blocks/breaks the badge.
+        pricing = _ensure_model_prices_registered()
+        if pricing.get("error"):
+            st.sidebar.caption("💲 Model pricing: not registered (see logs)")
+        else:
+            n_created = len(pricing.get("created", []))
+            st.sidebar.caption(
+                f"💲 Model pricing: registered ({n_created} new)" if n_created
+                else "💲 Model pricing: up to date"
+            )
     except Exception as exc:  # never let telemetry checks break startup
         print(f"[telemetry] verification skipped: {exc}")
 

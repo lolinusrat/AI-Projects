@@ -91,3 +91,34 @@ def test_go_net_http_detected():
 def test_java_sql_detected():
     profile = compute_complexity_profile({"D.java": "import java.sql.Connection;\n"})
     assert profile["api_imports"] >= 1
+
+
+# --- word-boundary risk matching (no incidental-substring false positives) ---
+
+
+def test_incidental_sql_substring_not_flagged():
+    # "sql" inside mysql/postgresql/nosql must NOT trip the risk keyword.
+    code = "mysql_settings = {}\npostgresql_dsn = 'x'\nnosql_mode = False\n"
+    profile = compute_complexity_profile({"cfg.py": code})
+    assert profile["risk_hits"] == 0
+    assert profile["route"] == "light"
+
+
+def test_incidental_token_and_secret_substrings_not_flagged():
+    code = "class JsonTokenizer:\n    pass\nsecretary = 'Pat'\n"
+    profile = compute_complexity_profile({"a.py": code})
+    assert profile["risk_hits"] == 0
+    assert profile["route"] == "light"
+
+
+def test_real_sql_keyword_still_flagged():
+    # A standalone `sql` identifier and inline SELECT are still risks.
+    profile = compute_complexity_profile({"q.py": "sql = 'SELECT * FROM t'\n"})
+    assert profile["risk_hits"] >= 1
+    assert profile["route"] == "heavy"
+
+
+def test_real_token_keyword_still_flagged():
+    profile = compute_complexity_profile({"a.py": "token = fetch()\n"})
+    assert profile["risk_hits"] >= 1
+    assert profile["route"] == "heavy"

@@ -31,6 +31,8 @@ from typing import Any, Callable, Dict, Iterator, List, Optional
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from utils.tracing import trace_tool
+
 # Repo root = parent of this `utils/` package. The server is launched with this
 # as its cwd so its ``from utils.repo import ...`` reuse resolves.
 _REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -77,8 +79,17 @@ class _SyncMCPSession:
         self._call_fn = call_fn
 
     def call(self, name: str, arguments: Dict[str, Any]) -> Any:
-        """Invoke an MCP tool by name and return its unwrapped Python result."""
-        return self._call_fn(name, arguments)
+        """Invoke an MCP tool by name and return its unwrapped Python result.
+
+        Wrapped in a LangSmith ``tool`` span so every MCP call (git_clone,
+        read_file, list_directory) is visible as an intermediate step in the
+        trace — with its arguments, result, and latency — nested under the
+        calling node. No-op when tracing is disabled.
+        """
+        with trace_tool(f"mcp.{name}", {"arguments": arguments}) as set_output:
+            result = self._call_fn(name, arguments)
+            set_output(result)
+            return result
 
     # --- Convenience wrappers mirroring the server's three tools -----------
 

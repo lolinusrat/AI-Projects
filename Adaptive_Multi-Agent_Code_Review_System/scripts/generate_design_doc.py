@@ -338,7 +338,7 @@ def build() -> None:
         ["Client", "Model", "Used by"],
         [
             ["nebius_sub_client", "meta-llama/Llama-3.3-70B-Instruct", "accuser, security, tests"],
-            ["compiler_client", "deepseek-ai/DeepSeek-V3.2 (reasoning tier)", "defender, compiler, auto_patch"],
+            ["compiler_client", "deepseek-ai/DeepSeek-V4-Pro (reasoning tier)", "defender, compiler, auto_patch"],
             ["nebius_mini_client", "Qwen/Qwen3-30B-A3B-Instruct-2507 (fast MoE)", "quick_review (light path)"],
         ],
     )
@@ -809,7 +809,7 @@ def build() -> None:
             ["Orchestration", "LangGraph (StateGraph, conditional + cyclic edges, defer barrier, interrupt_after; SqliteSaver / MemorySaver via config)"],
             ["LLM abstraction", "LangChain (BaseChatModel)"],
             ["Sub-agent model", "Nebius meta-llama/Llama-3.3-70B-Instruct"],
-            ["Reasoning tier", "Nebius deepseek-ai/DeepSeek-V3.2 (defense / compile / patch)"],
+            ["Reasoning tier", "Nebius deepseek-ai/DeepSeek-V4-Pro (defense / compile / patch)"],
             ["Mini model", "Nebius Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
             ["Optional model routing", "LiteLLM proxy (OpenAI-compatible) for cross-provider fallback + load-balancing; opt-in via LITELLM_PROXY_URL, configured in litellm_config.yaml"],
             ["Agentic memory", "Mem0 (mem0ai) — long-term, per-repo curation memory; hosted (MEM0_API_KEY) or OSS on Nebius. Opt-in, graceful no-op when unset (Section 3.8)"],
@@ -881,7 +881,7 @@ def build() -> None:
             ["NEBIUS_API_KEY", "Yes", "—"],
             ["NEBIUS_BASE_URL", "No", "https://api.studio.nebius.com/v1/"],
             ["NEBIUS_MODEL", "No", "meta-llama/Llama-3.3-70B-Instruct (sub-agents)"],
-            ["COMPILER_MODEL", "No", "deepseek-ai/DeepSeek-V3.2 (reasoning tier)"],
+            ["COMPILER_MODEL", "No", "deepseek-ai/DeepSeek-V4-Pro (reasoning tier)"],
             ["NEBIUS_MINI_MODEL", "No", "Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
             ["ANALYTICS_DB_URL", "No", "sqlite:///code_review_history.db"],
             ["CHECKPOINTER_BACKEND", "No", "sqlite (default) or memory"],

@@ -60,7 +60,7 @@ design (incl. the architecture diagram).
 | Client | Model | Used by |
 |--------|-------|---------|
 | `nebius_sub_client` | `meta-llama/Llama-3.3-70B-Instruct` | accuser, security, tests |
-| `compiler_client` | `deepseek-ai/DeepSeek-V3.2` | defender, compiler, auto_patch |
+| `compiler_client` | `deepseek-ai/DeepSeek-V4-Pro` | defender, compiler, auto_patch |
 | `nebius_mini_client` | `Qwen/Qwen3-30B-A3B-Instruct-2507` | light path |
 
 By default each client calls Nebius directly. To route every tier through a
