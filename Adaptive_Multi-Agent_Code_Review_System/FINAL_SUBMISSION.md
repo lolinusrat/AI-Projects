@@ -10,7 +10,7 @@
 
 #### 1. EXECUTIVE SUMMARY & ONE-LINER PRIMER
 
-**One-liner:** A zero-LLM static complexity-formula router decides LIGHT vs. HEAVY review paths, and an isolated Filesystem/Git MCP server enforces sandbox ingestion boundaries — we evaluated both deterministically against 80 golden cases and drove routing accuracy from 96% to 100% while eliminating a 73× cost-amplifying misroute class.
+**One-liner:** A zero-LLM static complexity-formula router decides LIGHT vs. HEAVY review paths, and an isolated Filesystem/Git MCP server enforces sandbox ingestion boundaries — we evaluated both deterministically against 80 golden cases and drove routing accuracy from 96% to 100% while eliminating a ~70–80× cost-amplifying misroute class.
 
 - **Core objective:** Prove that the two deterministic, pre-LLM control-plane components — the Triage Router node and the MCP Ingestion Server — are accurate, security-compliant, fast, and cost-efficient *before* any expensive model reasoning runs downstream.
 - **Components under test:**
@@ -57,8 +57,8 @@ Both failures are *false-HEAVY* — a LIGHT case escalated to the HEAVY pipeline
 | LIGHT (Qwen-30B) | 1.0 | 371 | **$0.000046** | **1.09 s** | 2.13 s |
 | HEAVY (Llama-70B + DeepSeek-V4-Pro) | 6.0 | 5,314 | **$0.003354** | **32.22 s** | 365.92 s\* |
 
-- **73× cost multiplier:** `$0.003354 / $0.000046 ≈ 73×` per misroute.
-- **+31 s median latency penalty:** `32.22 s − 1.09 s ≈ 31.1 s` of user-facing latency added by each false-HEAVY.
+- **~70–80× cost multiplier:** `$0.003354 / $0.000046 ≈ 73×` for this batch; a later n=5 batch measured ~80× (`$0.0037 / $0.000046`). The **LIGHT path is the stable anchor (~$0.000046)**; the HEAVY side drifts run to run, so the multiplier is best stated as a **70–80×** range.
+- **Tens of seconds of added latency:** `32.22 s − 1.09 s ≈ 31 s` median for this batch; a later batch measured ~60 s median. Each false-HEAVY adds this user-facing penalty.
 - Scaled at the 4% baseline error rate: **~+$0.13 and ~20.7 minutes of cumulative excess latency per 1,000 reviews.**
 
 \* *Honesty caveats: n=5 is a small sample; the HEAVY p95 (366 s) is dominated by a single Nebius tail/retry outlier — the median (32 s) is representative. DeepSeek-V4-Pro is priced with a documented PROXY rate (see below).*
@@ -100,7 +100,7 @@ They differ only by 10 LOC (both under `HEAVY_LOC=800`); both carry a single ris
 | **p95 Routing Latency (zero-LLM node)** | < 10 ms | **< 10 ms** | maintained ≪ 50 ms bar |
 | **Wasted Token Allocation (per 50-case pass)** | 2 misroutes × ~4,943 excess tok ≈ **9,886 tok / ~$0.0066** | **0 tok / $0.00** | **−100%** |
 
-**Sign-off:** Both deterministic control-plane components meet every pass bar. The HEAVY path is restored and cost-instrumented, the 73× misroute class is eliminated, and the security guardrail is provably intact. Recommended for production promotion, with two tracked follow-ups: (1) replace the V4-Pro **proxy** price with the official rate when published; (2) add a startup model-availability check so a future provider deprecation fails fast instead of mid-review.
+**Sign-off:** Both deterministic control-plane components meet every pass bar. The HEAVY path is restored and cost-instrumented, the ~70–80× misroute cost class is eliminated, and the security guardrail is provably intact. Recommended for production promotion, with two tracked follow-ups: (1) replace the V4-Pro **proxy** price with the official rate when published; (2) add a startup model-availability check so a future provider deprecation fails fast instead of mid-review.
 
 ---
 
@@ -115,7 +115,7 @@ To ensure absolute adherence to the foundational evaluation rubric, the core par
 * **Pass Bar:** 100% sandbox containment isolation, 100% guardrail compliance, and 0 token waste across the routing control-plane.
 * **Instrumentation:** Full end-to-end trace mapping across parent nodes, sub-agent handoffs, execution costs, and tools in LangSmith.
 * **Baseline Run:** Triage Routing at 96.0% (48/50) and MCP Ingest at 100% (30/30) under experiment prefix `triage-formula-baseline`.
-* **Failure Analysis:** Mode A (Composite-score weak signal accumulation) costing an unnecessary 73× pricing multiplier and +31s user latency.
+* **Failure Analysis:** Mode A (Composite-score weak signal accumulation) costing an unnecessary ~70–80× pricing multiplier and tens of seconds of added user latency.
 * **Improvement Hypotheses:** (1) Raise heavy threshold cutoff; (2) Implement risk floor filters; (3) Resolve deprecation 404 infrastructure errors.
 * **Post-Improvement Run:** 100.0% Triage Accuracy (50/50) and 100% Guardrail Isolation under run `triage-formula-optimized-v1`.
 

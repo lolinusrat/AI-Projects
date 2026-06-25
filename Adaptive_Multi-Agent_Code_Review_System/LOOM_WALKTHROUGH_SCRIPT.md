@@ -16,7 +16,7 @@ Because both components are deterministic, we evaluate them with **code-based ex
 
 ---
 
-**[0:45–2:00] — Day 3: Baseline Testing & The 73× Cost Failure Discovery**
+**[0:45–2:00] — Day 3: Baseline Testing & The 70–80× Cost Failure Discovery**
 **[SHOW: the LangSmith experiment comparison grid for `triage-formula-baseline` — the 50-row dataset matrix with the two red/0-score rows visible.]**
 
 "On Day 3 we ran the baseline. The MCP server scored a clean one hundred percent — every path-traversal, symlink-escape, and byte-cap case passed. The triage router scored ninety-six percent: two failures, both the same shape — a *false-HEAVY*, where a cheap case was over-escalated to the expensive path.
@@ -31,7 +31,7 @@ Failure Mode B, on `TR-EC-04`, is a single-risk-keyword override — which, as y
 
 **[SHOW: the `measure_review_costs.py` terminal output table — LIGHT vs HEAVY tokens, cost, latency — then a LangSmith HEAVY run showing token count and USD cost.]**
 
-Then we quantified what a misroute actually *costs*, from live runs. A LIGHT review: one model call, about three hundred seventy tokens, forty-six **micro-dollars**. A HEAVY review: six calls, fifty-three hundred tokens, thirty-three **hundredths of a cent**. That's a **seventy-three-times cost multiplier** and a **thirty-one-second median latency penalty** for every single misroute.
+Then we quantified what a misroute actually *costs*, from live runs. A LIGHT review is one model call — about three hundred seventy tokens, forty-six **micro-dollars** — and it's stable across runs. A HEAVY review is six sequential calls — roughly fifty-five hundred to six thousand tokens, around a **third of a cent**. That's a **seventy-to-eighty-times cost multiplier**, and **tens of seconds of added latency** — on the order of thirty to sixty seconds — for every single misroute.
 
 **[SHOW: the terminal traceback of the `deepseek-ai/DeepSeek-V3.2` 404 error.]**
 
@@ -69,7 +69,7 @@ The correct engineering decision was to fix the *data*, not weaken the *guardrai
 
 **[SHOW: the Delta Scoreboard table from `DAY4_OPTIMIZATION_REPORT.md`.]**
 
-Most importantly, the seventy-three-times misroute cost class is **eliminated** — wasted token allocation on the optimized run is zero.
+Most importantly, the seventy-to-eighty-times misroute cost class is **eliminated** — wasted token allocation on the optimized run is zero.
 
 **[SHOW: green check / the PR #6 page on GitHub.]**
 
