@@ -181,11 +181,57 @@ Filter and compare runs by the attached metadata — `repository_url`,
 (`code-review`, `heavy`/`light`, language). Each LLM call reports its own tokens
 and latency, so you can see exactly what the debate vs. the compiler cost.
 
+**Tool use is traced too**, not just LLM calls: the MCP tools (`mcp.git_clone`,
+`mcp.read_file`, `mcp.list_directory`), the E2B sandbox check (`e2b.validate_files`),
+and the analytics write (`sqlite.write_review_history`) appear as `tool` spans via
+[utils/tracing.py](utils/tracing.py). Confirm an end-to-end trace (LLM call + tool
+span, with latency and token cost) with `uv run python scripts/verify_tracing.py`.
+
+**USD cost** populates only after the custom Nebius model ids are registered in the
+LangSmith price map — run `uv run python scripts/register_model_prices.py` once (it
+also auto-runs on app startup when tracing is enabled). Without it LangSmith shows
+token counts but no dollar cost.
+
 The project is created on the first traced run; only runs executed **after** the
 key is set are captured.
+
+## Evaluation (golden datasets + LangSmith)
+
+The deterministic ingestion and routing layers are evaluated against versioned
+golden datasets with **code-based exact-match** assertions — no LLM-as-judge, since
+these layers are deterministic.
+
+- **Golden datasets** live in [evals/Golden_dataset/](evals/Golden_dataset/):
+  `triage_router_dataset.csv` (50 LIGHT/HEAVY routing cases) and
+  `mcp_server_dataset.csv` (30 sandbox-boundary cases). Upload them to LangSmith as
+  key-value datasets (idempotent — safe to re-run):
+
+  ```bash
+  uv run python upload_datasets.py
+  ```
+
+- **Run the evals** (triage formula + MCP sandbox simulator), scored by
+  `routing_match` / `mcp_action_match`, creating LangSmith experiments:
+
+  ```bash
+  uv run python run_evals.py
+  ```
+
+- **Offline $0 gate** — [tests/test_triage_eval.py](tests/test_triage_eval.py) scores
+  the triage router against a seeded, generated golden set
+  ([evals/golden_dataset.py](evals/golden_dataset.py)) and asserts ≥98% accuracy,
+  sub-50ms latency, and zero token cost. Prototype threshold changes across both
+  golden sets with `python -m evals.prototype_levers`.
+
+- **Real cost/latency** — `scripts/measure_review_costs.py` runs live heavy-vs-light
+  reviews and reads measured token usage + p95 latency back from LangSmith.
+
+See [DAY3_FAILURE_ANALYSIS.md](DAY3_FAILURE_ANALYSIS.md) and
+[DAY4_OPTIMIZATION_REPORT.md](DAY4_OPTIMIZATION_REPORT.md) for the baseline→optimized
+delta (triage 96%→100%, MCP 100%).
 
 ## Tests
 
 ```bash
-uv run pytest          # 155 tests
+uv run pytest          # 167 tests
 ```
