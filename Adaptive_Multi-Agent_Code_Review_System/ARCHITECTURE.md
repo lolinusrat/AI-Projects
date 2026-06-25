@@ -117,7 +117,7 @@ utils/memory_dashboard.py # Streamlit sidebar memory-audit panel (get_memories /
 utils/sandbox.py      # optional E2B micro-VM: off-host syntax validation of patched files
 litellm_config.yaml   # optional LiteLLM proxy: tier aliases, fallbacks, load-balancing
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (155 tests)
+tests/                # pytest suite (167 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -561,7 +561,7 @@ Environment (via `.env`, see `.env.example`):
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (155 tests):
+`pytest` suite under `tests/` (167 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
@@ -594,10 +594,61 @@ Environment (via `.env`, see `.env.example`):
   exhaust), the SQLite logger (writes a row to a temp DB), HITL routing, and full
   heavy- and light-path integration over a real compiled graph with mocked
   clients.
+- `test_triage_eval.py` — the offline eval gate for the zero-LLM triage router:
+  exact-match routing accuracy (≥98%), sub-50 ms p95 decision latency, and $0.00
+  token cost (asserts the router invokes no LLM client).
 
 Run: `uv run pytest`
 
-## 15. Limitations & Future Work
+## 15. Evaluation & Observability
+
+The zero-LLM control plane — the **Triage Router** (§5) and the **MCP Ingestion
+Server** (§3.6) — is evaluated deterministically against versioned golden datasets,
+with full LangSmith tracing of every run.
+
+### Golden datasets
+
+`evals/Golden_dataset/` holds 80 labeled cases: `triage_router_dataset.csv` (50
+LIGHT/HEAVY routing cases) and `mcp_server_dataset.csv` (30 sandbox-boundary cases —
+path traversal, symlink escape, byte/file caps). `upload_datasets.py` pushes them to
+LangSmith as idempotent key-value datasets (`test_id` carried in the inputs so each
+case is identifiable in the experiment grid).
+
+### Code-based evaluators (no LLM-as-judge)
+
+Because both layers are deterministic, `run_evals.py` scores them with **exact-match**
+evaluators — `evaluate_routing_match` and `evaluate_mcp_action_match` — via LangSmith
+`evaluate()`. The triage target reuses the production decision core
+(`route_from_metrics`); the MCP target is a deterministic sandbox-boundary simulator
+over the same caps (`MAX_FILES`, `MAX_FILE_BYTES`, `MAX_TOTAL_BYTES`).
+
+| Metric | Mechanism | Pass bar |
+|--------|-----------|----------|
+| Tool Selection Accuracy | exact-match route/action vs. golden label | ≥ 98% |
+| Guardrail Compliance | risk-keyword → HEAVY; `..`/symlink rejected; caps enforced | 100% |
+| p95 Routing Latency | `perf_counter` around `compute_complexity_profile` | < 50 ms |
+| Cost / Token Usage | LangSmith trace roll-up + registered price map | routing $0.00 |
+
+An offline `$0` gate — `tests/test_triage_eval.py` — scores a seeded generated golden
+set and asserts ≥98% accuracy, sub-50 ms latency, and zero token cost.
+`python -m evals.prototype_levers` prototypes threshold changes across both golden
+sets before any production edit.
+
+### Tracing & cost telemetry
+
+LLM calls auto-trace to LangSmith (the nodes thread a `RunnableConfig`). Non-LLM
+**tool use** is traced via `utils/tracing.py` as `tool` spans — `mcp.git_clone` /
+`mcp.read_file` / `mcp.list_directory`, `e2b.validate_files`, and
+`sqlite.write_review_history` — so each run is a genuinely end-to-end trace.
+`scripts/register_model_prices.py` registers the Nebius model prices in the LangSmith
+price map so USD cost populates (auto-runs on app startup when tracing is enabled);
+`scripts/verify_tracing.py` confirms an end-to-end trace and
+`scripts/measure_review_costs.py` captures real heavy-vs-light token/latency.
+
+The baseline → optimized cycle (triage routing **96% → 100%**, MCP **100%**) is
+detailed in `DAY3_FAILURE_ANALYSIS.md` and `DAY4_OPTIMIZATION_REPORT.md`.
+
+## 16. Limitations & Future Work
 
 - **Cross-Language Syntax Precision** — Validation is precise only for Python using
   the native `ast` library; other languages degrade to a balanced-delimiter heuristic
@@ -678,8 +729,11 @@ Run: `uv run pytest`
     iterations will surface these auto-dismissed items within a collapsed, auditable
     "Suppressed by Memory" section in the Streamlit UI rather than filtering them out
     invisibly.
-- **Automated Prompt-Regression Evaluation** — Performance metrics and latency trends
-  are currently captured and audited live via LangSmith production telemetry.
+- **Automated Prompt-Regression Evaluation** — The deterministic control plane (triage
+  router + MCP server) now ships a LangSmith evaluation harness with code-based
+  exact-match assertions and an offline `$0` gate (§15). What remains future work is
+  regression coverage for the **non-deterministic LLM agent prompts**
+  (accuser/defender/compiler).
   - **Future Work (CI/CD Prompt Validation):** Introduce programmatic CI/CD evaluation
     using Promptfoo. Because incremental modifications to the core accuser/defender
     prompts threaten behavioral alignment, running automated test suites against a
@@ -696,10 +750,10 @@ Run: `uv run pytest`
     schema-compliant model (e.g., a Claude or OpenAI tier) to intercept the payload
     before the empty-report degradation path is triggered.
 
-## 16. Applicable References
+## 17. Applicable References
 
 External frameworks, services, and standards this solution builds on (and the
-roadmap technologies named in §15).
+roadmap technologies named in §16).
 
 ### Core dependencies (shipped)
 
@@ -719,11 +773,11 @@ roadmap technologies named in §15).
 | LangSmith | Production tracing / telemetry of graph runs | https://docs.smith.langchain.com/ |
 | SQLAlchemy + SQLite | Cross-run analytics ledger (write) and checkpointer backend | https://docs.sqlalchemy.org/ |
 | pandas | Analytics read-back + trend aggregation | https://pandas.pydata.org/docs/ |
-| pytest | Test suite (155 tests, incl. Streamlit AppTest UI flows) | https://docs.pytest.org/ |
+| pytest | Test suite (167 tests, incl. Streamlit AppTest UI flows) | https://docs.pytest.org/ |
 | python-docx / matplotlib | Design-doc and architecture-diagram generators | https://python-docx.readthedocs.io/ |
 | uv | Dependency + environment management | https://docs.astral.sh/uv/ |
 
-### Roadmap references (future work, §15)
+### Roadmap references (future work, §16)
 
 | Technology | Proposed role | Reference |
 |------------|---------------|-----------|

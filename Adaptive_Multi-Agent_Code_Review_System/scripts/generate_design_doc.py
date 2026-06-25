@@ -328,7 +328,7 @@ def build() -> None:
             ["utils/sandbox.py", "Optional E2B micro-VM: off-host syntax validation of patched files (Section 3.9)"],
             ["litellm_config.yaml", "Optional LiteLLM proxy config: tier aliases, cross-provider fallbacks, load-balancing (Section 3.7)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (155 tests)"],
+            ["tests/", "pytest suite (167 tests)"],
         ],
     )
 
@@ -904,7 +904,7 @@ def build() -> None:
 
     # 13. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (155 tests):")
+    doc.add_paragraph("pytest suite under tests/ (167 tests):")
     _bullets(
         doc,
         [
@@ -935,12 +935,60 @@ def build() -> None:
             "compiler, the self-correction loop (patch / validate / retry / exhaust), the SQLite "
             "logger, HITL routing, and full heavy- and light-path integration over a real "
             "compiled graph with mocked clients.",
+            "test_triage_eval.py — the offline eval gate for the zero-LLM triage router: "
+            "exact-match routing accuracy (>=98%), sub-50 ms p95 decision latency, and $0.00 "
+            "token cost (asserts the router invokes no LLM client).",
             "Run: uv run pytest.",
         ],
     )
 
-    # 14. Limitations
-    doc.add_heading("15. Limitations & Future Work", level=1)
+    # 15. Evaluation & Observability
+    doc.add_heading("15. Evaluation & Observability", level=1)
+    doc.add_paragraph(
+        "The zero-LLM control plane — the Triage Router (Section 5) and the MCP Ingestion "
+        "Server (Section 3.6) — is evaluated deterministically against versioned golden "
+        "datasets, with full LangSmith tracing of every run."
+    )
+    doc.add_heading("15.1 Golden Datasets & Code-Based Evaluators", level=2)
+    doc.add_paragraph(
+        "evals/Golden_dataset/ holds 80 labeled cases: triage_router_dataset.csv (50 "
+        "LIGHT/HEAVY routing cases) and mcp_server_dataset.csv (30 sandbox-boundary cases — "
+        "path traversal, symlink escape, byte/file caps). upload_datasets.py pushes them to "
+        "LangSmith as idempotent key-value datasets. Because both layers are deterministic, "
+        "run_evals.py scores them with exact-match evaluators (evaluate_routing_match, "
+        "evaluate_mcp_action_match) via LangSmith evaluate() — no LLM-as-judge. The triage "
+        "target reuses the production decision core (route_from_metrics); the MCP target "
+        "simulates the sandbox boundaries over the same caps (MAX_FILES, MAX_FILE_BYTES, "
+        "MAX_TOTAL_BYTES)."
+    )
+    _bullets(
+        doc,
+        [
+            "Tool Selection Accuracy — exact-match route/action vs. golden label; pass bar >= 98%.",
+            "Guardrail Compliance — risk-keyword forces HEAVY; '..'/symlink escapes rejected; "
+            "byte/file caps enforced; pass bar 100%.",
+            "p95 Routing Latency — perf_counter around compute_complexity_profile; pass bar < 50 ms.",
+            "Cost / Token Usage — LangSmith trace roll-up + registered price map; routing decision $0.00.",
+            "Offline $0 gate — tests/test_triage_eval.py asserts >=98% accuracy, sub-50 ms latency, "
+            "and zero token cost on a generated golden set; evals/prototype_levers.py prototypes "
+            "threshold changes across both golden sets before any production edit.",
+        ],
+    )
+    doc.add_heading("15.2 Tracing & Cost Telemetry", level=2)
+    doc.add_paragraph(
+        "LLM calls auto-trace to LangSmith (nodes thread a RunnableConfig). Non-LLM tool use is "
+        "traced via utils/tracing.py as 'tool' spans — mcp.git_clone / mcp.read_file / "
+        "mcp.list_directory, e2b.validate_files, and sqlite.write_review_history — so each run is "
+        "a genuinely end-to-end trace. scripts/register_model_prices.py registers the Nebius "
+        "model prices in the LangSmith price map so USD cost populates (auto-runs on app startup "
+        "when tracing is enabled); scripts/verify_tracing.py confirms an end-to-end trace and "
+        "scripts/measure_review_costs.py captures real heavy-vs-light token/latency. The baseline "
+        "-> optimized cycle (triage routing 96% -> 100%, MCP 100%) is detailed in "
+        "DAY3_FAILURE_ANALYSIS.md and DAY4_OPTIMIZATION_REPORT.md."
+    )
+
+    # 16. Limitations
+    doc.add_heading("16. Limitations & Future Work", level=1)
     _limitations(
         doc,
         [
@@ -1056,8 +1104,11 @@ def build() -> None:
                 ],
             },
             {
-                "main": "Automated Prompt-Regression Evaluation — Performance metrics and latency "
-                "trends are currently captured and audited live via LangSmith production telemetry.",
+                "main": "Automated Prompt-Regression Evaluation — The deterministic control plane "
+                "(triage router + MCP server) now ships a LangSmith evaluation harness with "
+                "code-based exact-match assertions and an offline $0 gate (Section 15). What "
+                "remains future work is regression coverage for the non-deterministic LLM agent "
+                "prompts (accuser/defender/compiler).",
                 "subs": [
                     ("Future Work (CI/CD Prompt Validation): ",
                      "Introduce programmatic CI/CD evaluation using Promptfoo. Because incremental "
@@ -1085,12 +1136,12 @@ def build() -> None:
         ],
     )
 
-    doc.add_heading("16. Applicable References", level=1)
+    doc.add_heading("17. Applicable References", level=1)
     doc.add_paragraph(
         "External frameworks, services, and standards this solution builds on (and "
-        "the roadmap technologies named in Section 15)."
+        "the roadmap technologies named in Section 16)."
     )
-    doc.add_heading("16.1 Core dependencies (shipped)", level=2)
+    doc.add_heading("17.1 Core dependencies (shipped)", level=2)
     _table(
         doc,
         ["Technology", "Role in the solution", "Reference"],
@@ -1114,7 +1165,7 @@ def build() -> None:
             ["uv", "Dependency + environment management", "https://docs.astral.sh/uv/"],
         ],
     )
-    doc.add_heading("16.2 Roadmap references (future work, Section 15)", level=2)
+    doc.add_heading("17.2 Roadmap references (future work, Section 16)", level=2)
     _table(
         doc,
         ["Technology", "Proposed role", "Reference"],
