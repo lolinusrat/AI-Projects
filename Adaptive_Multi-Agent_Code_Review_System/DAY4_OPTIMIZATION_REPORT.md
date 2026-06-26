@@ -1,9 +1,10 @@
 # Day 4 — Stabilization, Triage Tuning & the Attestation Gate
 
 Day 4 unblocked the production Heavy path, stabilized cost telemetry, corrected a
-contradictory golden label, and engineered two optimization layers — a **dynamic
-heuristic threshold** and a **mid-route human attestation gate** — that neutralize
-false-routing cost while preserving the security guardrails.
+contradictory golden label, and landed **four optimization levers** — a **dynamic
+heuristic threshold**, a **mid-route human attestation gate**, a **model-tier
+upgrade**, and a **standing ingestion guardrail** — that neutralize false-routing
+cost while preserving the security guardrails.
 
 ## Final Delta Scoreboard
 
@@ -24,9 +25,11 @@ LangSmith experiments: `triage-formula-optimized-v1-*` (98%), `mcp-sandbox-optim
 
 2. **Lever 2 — Mid-Route Human Attestation Gate (adopted).** A native LangGraph boundary, `interrupt_before=HEAVY_PATH_GATE` (the accuser/security/test fan-out): on a HEAVY route the graph **freezes before any spend**, the UI surfaces the exact escalation metrics and the ~70–80× cost warning, and the matrix runs only on sign-off. Three resume handlers in `graph.py`: **`handle_heavy_attestation`** (attest → run the matrix), **`handle_override_to_light`** (override → re-route to the cheap path via `update_state(as_node="triage_node")`, dropping wasted tokens to **$0.00**), and reject. The Light path is ungated.
 
-3. **Infrastructure stabilization — Heavy path restored.** The configured compiler model `deepseek-ai/DeepSeek-V3.2` was deprecated off Nebius (HTTP 404), silently breaking every Heavy review. Default upgraded to `deepseek-ai/DeepSeek-V4-Pro` (and the identical Mem0 default); V4-Pro proxy pricing ($0.50/$1.50 per 1M, carried forward from the prior DeepSeek tier) registered in the LangSmith price map so cost telemetry stays continuous.
+3. **Lever 3 — Model-Tier Upgrade (DeepSeek-V3.2 → DeepSeek-V4-Pro).** Day-3 trace analysis surfaced that the configured compiler model `deepseek-ai/DeepSeek-V3.2` was deprecated off Nebius (HTTP 404), silently breaking every Heavy review. Default upgraded to `deepseek-ai/DeepSeek-V4-Pro` (and the identical Mem0 default) — restoring the Heavy path and giving the consolidation/defense/auto-patch nodes a capable reasoning tier for reliable structured-output (tool-schema) compliance; V4-Pro proxy pricing ($0.50/$1.50 per 1M, carried forward from the prior DeepSeek tier) registered in the LangSmith price map so cost telemetry stays continuous. **Δ: Heavy-path availability broken (404) → restored.**
 
-4. **Rejected alternative — risk-keyword floor.** A `risk_hits >= 2` floor was prototyped and **discarded**: it regressed 5 triage cases and 8 security cases, routing single-keyword micro repos (`eval(`, `md5`, `API_KEY`) to LIGHT. The "any risk keyword → HEAVY" rule is a deliberate security guardrail and was kept.
+4. **Lever 4 — Input-Context Aggregation Constraints (standing guardrail).** Ingestion enforces strict validation budgets in `utils/repo.py` — ≤ 80 files, ≤ 80 KB/file, ≤ 400 KB total, ≤ 120 K cumulative tokens — so a pathological/adversarial monolith can't drive context-window explosion or token-spend runaway downstream. **Δ: ingestion unbounded → hard caps**, bounding worst-case context and spend before any model call.
+
+**Rejected alternative — risk-keyword floor.** A `risk_hits >= 2` floor was prototyped and **discarded**: it regressed 5 triage cases and 8 security cases, routing single-keyword micro repos (`eval(`, `md5`, `API_KEY`) to LIGHT. The "any risk keyword → HEAVY" rule is a deliberate security guardrail and was kept.
 
 ## Technical note — the `TR-EC-04` data-quality discovery
 

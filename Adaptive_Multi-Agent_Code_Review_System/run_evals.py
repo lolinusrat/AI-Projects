@@ -21,14 +21,24 @@ the script runs today and still works if the datasets are later renamed.
 
 from __future__ import annotations
 
+import csv
 import logging
 import sys
+import time
+from pathlib import Path
 
 from dotenv import load_dotenv
 from langsmith import Client, evaluate
 
 from utils.complexity import route_from_metrics
 from utils.repo import MAX_FILE_BYTES, MAX_FILES, MAX_TOTAL_BYTES
+
+# Tabular exports (CSV) land here alongside the LangSmith upload.
+RESULTS_DIR = Path(__file__).resolve().parent / "eval_results"
+CSV_COLUMNS = [
+    "Case_ID", "Ground_Truth_Route", "Model_Predicted_Route",
+    "PASS/FAIL", "Latency (ms)", "Failure_Category",
+]
 
 load_dotenv()
 
@@ -177,6 +187,63 @@ def evaluate_mcp_action_match(run, example) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Tabular export (rubric format)
+# ---------------------------------------------------------------------------
+
+
+def _failure_category(label: str, inputs: dict, predicted, expected) -> str:
+    """Human-readable failure bucket for the spreadsheet ('None' when the case passes)."""
+    if predicted == expected:
+        return "None"
+    if label == "TRIAGE":
+        ctx = inputs.get("input_context") or {}
+        if expected == "LIGHT" and predicted == "HEAVY":
+            # Over-escalation with no risk signal == weak-signal accumulation.
+            return ("Weak-Signal Accumulation" if int(ctx.get("risk_hits", 0) or 0) == 0
+                    else "Over-Routing")
+        if expected == "HEAVY" and predicted == "LIGHT":
+            return "Under-Routing (missed escalation)"
+        return "Routing Mismatch"
+    return "Sandbox Action Mismatch"
+
+
+def export_results_csv(client, label, dataset, target, predicted_key, csv_name) -> list[dict]:
+    """Score every dataset example locally and write the rubric-format CSV.
+
+    Columns: Case_ID, Ground_Truth_Route, Model_Predicted_Route, PASS/FAIL,
+    Latency (ms), Failure_Category. (For the MCP layer the *_Route columns carry the
+    sandbox action code.) Latency is the per-case zero-LLM target-call wall-time.
+    """
+    rows: list[dict] = []
+    for ex in client.list_examples(dataset_name=dataset):
+        inputs = ex.inputs or {}
+        expected = (ex.outputs or {}).get("expected_route")
+        case_id = (ex.metadata or {}).get("test_id") or inputs.get("test_id") or str(ex.id)[:8]
+        t0 = time.perf_counter()
+        predicted = target(inputs).get(predicted_key)
+        latency_ms = round((time.perf_counter() - t0) * 1000, 4)
+        rows.append({
+            "Case_ID": case_id,
+            "Ground_Truth_Route": expected,
+            "Model_Predicted_Route": predicted,
+            "PASS/FAIL": "PASS" if predicted == expected else "FAIL",
+            "Latency (ms)": latency_ms,
+            "Failure_Category": _failure_category(label, inputs, predicted, expected),
+        })
+    rows.sort(key=lambda r: str(r["Case_ID"]))
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = RESULTS_DIR / csv_name
+    with open(out_path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    n_pass = sum(1 for r in rows if r["PASS/FAIL"] == "PASS")
+    log.info("[%s] exported %d rows -> %s  (%d PASS / %d FAIL)",
+             label, len(rows), out_path, n_pass, len(rows) - n_pass)
+    return rows
+
+
+# ---------------------------------------------------------------------------
 # Runner
 # ---------------------------------------------------------------------------
 
@@ -193,8 +260,8 @@ def _resolve_dataset(client: Client, names: tuple[str, str]) -> str | None:
 
 
 def run_pipeline(client: Client, label: str, names: tuple[str, str],
-                 target, evaluator, prefix: str) -> bool:
-    """Resolve the dataset, run evaluate(), and log the outcome. Never raises."""
+                 target, evaluator, prefix: str, predicted_key: str, csv_name: str) -> bool:
+    """Resolve the dataset, run evaluate() (LangSmith) AND export the rubric CSV. Never raises."""
     log.info("[%s] resolving dataset (preferred=%r)...", label, names[0])
     dataset = _resolve_dataset(client, names)
     if dataset is None:
@@ -202,6 +269,7 @@ def run_pipeline(client: Client, label: str, names: tuple[str, str],
         return False
 
     log.info("[%s] running evaluate() on '%s' (prefix=%s)...", label, dataset, prefix)
+    ok = False
     try:
         results = evaluate(
             target,
@@ -211,11 +279,17 @@ def run_pipeline(client: Client, label: str, names: tuple[str, str],
             metadata={"layer": label, "deterministic": True},
         )
         name = getattr(results, "experiment_name", prefix)
-        log.info("[%s] ✅ done — experiment '%s'.", label, name)
-        return True
-    except Exception as exc:  # noqa: BLE001 — report and continue to the next pipeline
+        log.info("[%s] ✅ LangSmith experiment '%s'.", label, name)
+        ok = True
+    except Exception as exc:  # noqa: BLE001 — report and continue
         log.exception("[%s] ❌ evaluate() failed: %s", label, exc)
-        return False
+
+    # Tabular export (local compute over the same dataset; independent of the run).
+    try:
+        export_results_csv(client, label, dataset, target, predicted_key, csv_name)
+    except Exception as exc:  # noqa: BLE001 — export must not abort the run
+        log.exception("[%s] ❌ CSV export failed: %s", label, exc)
+    return ok
 
 
 def main() -> int:
@@ -225,10 +299,12 @@ def main() -> int:
     ok_triage = run_pipeline(
         client, "TRIAGE", TRIAGE_DATASETS,
         target_triage_router, evaluate_routing_match, "triage-formula-optimized-v1",
+        predicted_key="predicted_route", csv_name="triage_routing_results.csv",
     )
     ok_mcp = run_pipeline(
         client, "MCP", MCP_DATASETS,
         target_mcp_server, evaluate_mcp_action_match, "mcp-sandbox-optimized-v1",
+        predicted_key="predicted_action", csv_name="mcp_sandbox_results.csv",
     )
 
     log.info("Summary: triage=%s, mcp=%s",
