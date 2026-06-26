@@ -113,14 +113,15 @@ def build() -> None:
     _arrow(ax, (60, 76), (79, 71), color=AGENTIC)
     _text(ax, 82, 72, "LIGHT", size=8, color=AGENTIC, weight="bold")
 
-    # HEAVY branch — passes through a human ATTESTATION INTERRUPT before the matrix.
-    _text(ax, 7.5, 73.6, "HEAVY", size=8, color=AGENTIC, weight="bold")
-    _arrow(ax, (44, 73.2), (36, 72.6), color=AGENTIC)   # triage -> attestation gate
-    _box(ax, 5, 69.6, 64, 2.9, fc="#fdf3e2", ec=PAUSE, lw=1.7, radius=0.8, ls="--")
-    _text(ax, 37, 71.05,
-          "ATTEST INTERRUPT (HITL #1)  -  attest | override->light | reject  (before the ~70-80x heavy spend)",
-          size=6.3, color=PAUSE, weight="bold")
-    _arrow(ax, (16, 69.6), (13, 69), color=PAUSE)       # gate -> heavy specialists
+    # HEAVY branch — a human ATTESTATION INTERRUPT gates the matrix.
+    _text(ax, 6.5, 73.7, "HEAVY", size=8, color=AGENTIC, weight="bold")
+    _arrow(ax, (45, 73.2), (38, 72.9), color=AGENTIC)   # triage -> attestation gate
+    _box(ax, 12, 69.5, 52, 3.4, fc="#fdf3e2", ec=PAUSE, lw=1.7, radius=0.8, ls="--")
+    _text(ax, 38, 71.85, "HITL #1  ·  ATTEST GATE — pauses before the Heavy matrix",
+          size=7.2, color=PAUSE, weight="bold")
+    _text(ax, 38, 70.25, "attest  ·  override→light  ·  reject",
+          size=6.2, color=PAUSE, style="italic")
+    _arrow(ax, (22, 69.5), (15, 69), color=PAUSE)       # gate -> heavy specialists
 
     # Heavy path — four specialists in a clean row
     sy = 65.5
