@@ -672,6 +672,72 @@ def test_heavy_path_attests_before_matrix(tmp_path, monkeypatch):
     assert snap2.values["final_report"] is not None  # drafted without attestation
 
 
+def test_resolve_heavy_cutoff_precedence(monkeypatch):
+    from graph import _resolve_heavy_cutoff
+
+    monkeypatch.delenv("HEAVY_SCORE_CUTOFF", raising=False)
+    assert _resolve_heavy_cutoff(None) == graph_module.HEAVY_SCORE
+    assert _resolve_heavy_cutoff({"configurable": {"heavy_cutoff": 3}}) == 3
+    assert _resolve_heavy_cutoff({"configurable": {"heavy_cutoff": "bad"}}) == graph_module.HEAVY_SCORE
+    monkeypatch.setenv("HEAVY_SCORE_CUTOFF", "5")
+    assert _resolve_heavy_cutoff({"configurable": {}}) == 5            # env fallback
+    assert _resolve_heavy_cutoff({"configurable": {"heavy_cutoff": 2}}) == 2  # config wins over env
+
+
+def test_triage_node_respects_dynamic_cutoff(monkeypatch):
+    monkeypatch.delenv("HEAVY_SCORE_CUTOFF", raising=False)
+    state = {"source_files": {"a.py": "import requests\n"}}  # score 2, no direct trigger
+    light = graph_module.triage_node(state, {"configurable": {}})
+    assert light["route"] == "light"
+    assert light["complexity_profile"]["heavy_score"] == graph_module.HEAVY_SCORE
+    heavy = graph_module.triage_node(state, {"configurable": {"heavy_cutoff": 1}})
+    assert heavy["route"] == "heavy"
+    assert heavy["complexity_profile"]["heavy_score"] == 1
+
+
+def test_handle_override_to_light_reroutes(tmp_path, monkeypatch):
+    """Path B: overriding route->light at the attestation gate reroutes to the Light
+    path (quick_review) and skips the Heavy specialists entirely."""
+    monkeypatch.setenv("ANALYTICS_DB_URL", f"sqlite:///{tmp_path / 'o.db'}")
+    sub = _RecordingClient("SUB")
+    mini = _RecordingClient("LIGHT")
+    monkeypatch.setattr(graph_module, "nebius_sub_client", sub)
+    monkeypatch.setattr(graph_module, "nebius_mini_client", mini)
+    monkeypatch.setattr(graph_module, "compiler_client", _CompilerRoutingFake())
+
+    g = graph_module.build_graph()
+    cfg = {"configurable": {"thread_id": "override"}}
+    g.invoke(_state(risky=True), cfg)  # routes Heavy, pauses at the attestation gate
+    assert set(g.get_state(cfg).next) == set(graph_module.HEAVY_PATH_GATE)
+
+    graph_module.handle_override_to_light("override", g)  # reroute + resume
+
+    snap = g.get_state(cfg)
+    assert snap.values["route"] == "light"
+    assert mini.calls            # the Light reviewer ran
+    assert sub.calls == []       # accuser/security/test never executed
+    assert snap.values.get("final_report")  # produced a draft (now at curation gate)
+
+
+def test_handle_heavy_attestation_runs_matrix(tmp_path, monkeypatch):
+    """Path A: attesting resumes as-is and runs the Heavy matrix."""
+    monkeypatch.setenv("ANALYTICS_DB_URL", f"sqlite:///{tmp_path / 'h2.db'}")
+    sub = _RecordingClient("SUB")
+    monkeypatch.setattr(graph_module, "nebius_sub_client", sub)
+    monkeypatch.setattr(graph_module, "nebius_mini_client", _RecordingClient("LIGHT"))
+    monkeypatch.setattr(graph_module, "compiler_client", _CompilerRoutingFake())
+
+    g = graph_module.build_graph()
+    cfg = {"configurable": {"thread_id": "attest2"}}
+    g.invoke(_state(risky=True), cfg)
+    graph_module.handle_heavy_attestation("attest2", g)
+
+    snap = g.get_state(cfg)
+    assert snap.values["route"] == "heavy"
+    assert sub.calls            # the Heavy specialists ran
+    assert snap.values.get("debated_bug_findings")
+
+
 def test_approve_with_curation_records_audit_trail(tmp_path, monkeypatch):
     """End-to-end: rejecting + annotating a finding via update_state surfaces in
     the finalized report's audit trail (the real graph, not finalize_node alone)."""

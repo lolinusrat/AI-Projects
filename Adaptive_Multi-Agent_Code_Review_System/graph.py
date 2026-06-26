@@ -67,7 +67,7 @@ from schema.state import (
     StructuredFinding,
     new_finding,
 )
-from utils.complexity import compute_complexity_profile
+from utils.complexity import HEAVY_SCORE, compute_complexity_profile
 from utils.mcp_client import connect_mcp_server
 from utils.memory import recall_auto_reject_preferences, record_rejections
 from utils.patches import build_patch_diff
@@ -524,13 +524,36 @@ def _validate_syntax(files: Dict[str, str], language: str) -> Dict[str, bool]:
 # ---------------------------------------------------------------------------
 
 
-def triage_node(state: CodeReviewState) -> Dict[str, object]:
+def _resolve_heavy_cutoff(config: RunnableConfig = None) -> int:
+    """Resolve the composite-score cutoff for this run, most-specific first:
+
+    1. per-run `configurable.heavy_cutoff` (UI / runtime override),
+    2. `HEAVY_SCORE_CUTOFF` environment variable,
+    3. the `HEAVY_SCORE` default (8).
+
+    Lets a user tune routing per request without editing the constant; invalid
+    values fall back to the default rather than breaking the run.
+    """
+    configurable = (config or {}).get("configurable", {}) if config else {}
+    raw = configurable.get("heavy_cutoff", os.getenv("HEAVY_SCORE_CUTOFF", HEAVY_SCORE))
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return HEAVY_SCORE
+
+
+def triage_node(state: CodeReviewState, config: RunnableConfig = None) -> Dict[str, object]:
     """Deterministic complexity profile -> heavy/light route (no LLM).
 
     Ingestion lives here now. When a `repo_url` + `workspace_path` are present
     (the MCP path) and the repo hasn't been ingested yet, clone it through the
     Git/FS MCP server, capture the `file_manifest`, and infer the language — the
     live MCP session is confined to the `with` block and never enters state.
+
+    The composite-score cutoff is **dynamic**: `_resolve_heavy_cutoff(config)`
+    reads a per-run `configurable.heavy_cutoff` (or `HEAVY_SCORE_CUTOFF` env),
+    defaulting to `HEAVY_SCORE`. The resolved value is recorded on the profile as
+    `heavy_score` so the UI can show which cutoff was applied.
 
     Scoring is content-based, so triage transiently reads file contents via MCP.
     On the MCP path those contents are NOT persisted: only the serializable
@@ -563,7 +586,7 @@ def triage_node(state: CodeReviewState) -> Dict[str, object]:
     if not file_manifest:
         file_manifest = sorted(source_files)
 
-    profile = compute_complexity_profile(source_files)
+    profile = compute_complexity_profile(source_files, heavy_score=_resolve_heavy_cutoff(config))
     result: Dict[str, object] = {
         "complexity_profile": profile,
         "route": profile["route"],
@@ -917,6 +940,43 @@ def route_after_approval(state: CodeReviewState) -> str:
     return "finalize" if state.get("approved_by_user") else "halt"
 
 
+# ---------------------------------------------------------------------------
+# HITL attestation-gate resume handlers
+# ---------------------------------------------------------------------------
+# Two ways the caller can resume a thread paused at the pre-Heavy attestation
+# interrupt (`interrupt_before=HEAVY_PATH_GATE`). The state field is `route`
+# (LIGHT/HEAVY lives there, set by `triage_node`); there is no `routing_decision`.
+
+
+def handle_heavy_attestation(thread_id: str, compiled_graph=None) -> Dict[str, object]:
+    """Path A — Attest & Run Heavy Review.
+
+    Resume the thread *as-is* with a ``None`` payload: LangGraph picks up at the
+    interrupted Heavy fan-out (accuser/security/test) and runs the full matrix.
+    """
+    g = compiled_graph or graph
+    config = {"configurable": {"thread_id": thread_id}}
+    return g.invoke(None, config)
+
+
+def handle_override_to_light(thread_id: str, compiled_graph=None) -> Dict[str, object]:
+    """Path B — Override / Reject Run to Light (saves the ~70–80× Heavy cost).
+
+    A plain ``update_state({"route": "light"})`` is NOT enough: by the time we're
+    paused before the Heavy fan-out, the `route_by_complexity` conditional edge has
+    already fired and the graph's pending tasks are the Heavy nodes. Writing the new
+    route value with ``as_node="triage_node"`` re-applies it *at the triage branch
+    point* — discarding the pending Heavy tasks and re-evaluating the conditional
+    edge, which now returns `quick_review_node`. Resuming then runs the Light path
+    and skips the Heavy agents entirely. (triage_node is not re-executed, so the
+    repo is not re-cloned; only the branch is recomputed.)
+    """
+    g = compiled_graph or graph
+    config = {"configurable": {"thread_id": thread_id}}
+    g.update_state(config, {"route": "light"}, as_node="triage_node")
+    return g.invoke(None, config)
+
+
 _SELF_CORRECTION_MARKER = "\n\n---\n\n## 🔧 Self-Correction"
 
 
@@ -973,6 +1033,7 @@ def build_run_config(
     repo_url: str,
     source_files: Dict[str, str] | None = None,
     target_language: str | None = None,
+    heavy_cutoff: int | None = None,
 ) -> RunnableConfig:
     """Build the RunnableConfig for one review execution.
 
@@ -984,13 +1045,23 @@ def build_run_config(
     *inside* the graph (triage), so contents aren't available before the run. When
     they're omitted the triage score/path are simply not pre-computed here — the
     triage node still records them on state — and the run is tagged `pending`.
+
+    `heavy_cutoff` (optional) is threaded into `configurable` so `triage_node`
+    applies a user-tuned composite-score cutoff for this run (else it falls back to
+    `HEAVY_SCORE_CUTOFF` env / the `HEAVY_SCORE` default).
     """
     metadata: Dict[str, object] = {
         "repository_url": repo_url or "unknown",
         "target_language": target_language or "unknown",
     }
+    configurable: Dict[str, object] = {"thread_id": thread_id}
+    if heavy_cutoff is not None:
+        configurable["heavy_cutoff"] = int(heavy_cutoff)
     if source_files:
-        profile = compute_complexity_profile(source_files)
+        profile = compute_complexity_profile(
+            source_files,
+            heavy_score=int(heavy_cutoff) if heavy_cutoff is not None else HEAVY_SCORE,
+        )
         route = profile["route"]
         metadata["triage_score"] = float(profile["score"])
         metadata["execution_path"] = route
@@ -998,7 +1069,7 @@ def build_run_config(
         route = "pending"  # computed in-graph by triage_node
 
     return {
-        "configurable": {"thread_id": thread_id},
+        "configurable": configurable,
         "metadata": metadata,
         "run_name": f"code-review[{route}]",
         "tags": ["code-review", route, target_language or "unknown"],

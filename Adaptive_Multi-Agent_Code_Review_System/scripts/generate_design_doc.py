@@ -330,7 +330,7 @@ def build() -> None:
             ["utils/sandbox.py", "Optional E2B micro-VM: off-host syntax validation of patched files (Section 3.9)"],
             ["litellm_config.yaml", "Optional LiteLLM proxy config: tier aliases, cross-provider fallbacks, load-balancing (Section 3.7)"],
             ["scripts/", "design-doc + architecture-diagram generators"],
-            ["tests/", "pytest suite (167 tests)"],
+            ["tests/", "pytest suite (169 tests)"],
         ],
     )
 
@@ -899,6 +899,7 @@ def build() -> None:
             ["NEBIUS_MODEL", "No", "meta-llama/Llama-3.3-70B-Instruct (sub-agents)"],
             ["COMPILER_MODEL", "No", "deepseek-ai/DeepSeek-V4-Pro (reasoning tier)"],
             ["NEBIUS_MINI_MODEL", "No", "Qwen/Qwen3-30B-A3B-Instruct-2507 (light path)"],
+            ["HEAVY_SCORE_CUTOFF", "No", "composite-score cutoff for Heavy routing; default HEAVY_SCORE (8). Per-run override via configurable.heavy_cutoff"],
             ["ANALYTICS_DB_URL", "No", "sqlite:///code_review_history.db"],
             ["CHECKPOINTER_BACKEND", "No", "sqlite (default) or memory"],
             ["CHECKPOINT_DB_PATH", "No", "checkpoints.sqlite (used when backend is sqlite)"],
@@ -918,9 +919,27 @@ def build() -> None:
         ],
     )
 
-    # 13. Testing
+    doc.add_heading("13.1 Setup & Run", level=2)
+    doc.add_paragraph(
+        "Install dependencies and configure the environment (only NEBIUS_API_KEY is required):"
+    )
+    _mono(doc, "uv sync\ncp .env.example .env      # then set NEBIUS_API_KEY")
+    doc.add_paragraph(
+        "Launch the Streamlit UI (opens http://localhost:8501) — paste a public Git URL, "
+        "attest the Heavy path if the codebase is escalated (§9.1), curate findings, then "
+        "approve/export:"
+    )
+    _mono(doc, "uv run streamlit run app.py")
+    doc.add_paragraph(
+        "Or drive the graph directly: each invoke needs a thread_id; on the Heavy route the "
+        "graph pauses at the attestation interrupt, so resume with invoke(None, config) to run "
+        "the matrix, then again after the curation interrupt. Tests: 'uv run pytest'. Golden-set "
+        "evals (zero-LLM, free): 'uv run python run_evals.py'."
+    )
+
+    # 14. Testing
     doc.add_heading("14. Testing", level=1)
-    doc.add_paragraph("pytest suite under tests/ (167 tests):")
+    doc.add_paragraph("pytest suite under tests/ (169 tests):")
     _bullets(
         doc,
         [

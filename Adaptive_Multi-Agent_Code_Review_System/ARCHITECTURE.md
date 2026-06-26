@@ -117,7 +117,7 @@ utils/memory_dashboard.py # Streamlit sidebar memory-audit panel (get_memories /
 utils/sandbox.py      # optional E2B micro-VM: off-host syntax validation of patched files
 litellm_config.yaml   # optional LiteLLM proxy: tier aliases, fallbacks, load-balancing
 scripts/              # design-doc + architecture-diagram generators
-tests/                # pytest suite (167 tests)
+tests/                # pytest suite (169 tests)
 ```
 
 ### Compute configuration (model tiers)
@@ -420,6 +420,19 @@ keywords — alongside an **Attest & Run Heavy Review** button. Only on attestat
 This is the fix for "human can only approve after draft": the cost gate now runs
 *during* the control flow, before any spend on the Heavy path.
 
+Two resume handlers back the gate (in `graph.py`): **`handle_heavy_attestation`** (Path
+A — resume as-is, run the matrix) and **`handle_override_to_light`** (Path B — re-route
+to the Light path and skip the matrix, saving the ~70–80× cost). Path B is *not* a plain
+state mutation: by the pause the `route_by_complexity` conditional edge has already
+fired, so the handler writes `route="light"` with `update_state(..., as_node="triage_node")`
+to re-evaluate the branch (without re-cloning), then resumes.
+
+The composite-score cutoff is **dynamic**: `triage_node` reads a per-run
+`configurable.heavy_cutoff` (or the `HEAVY_SCORE_CUTOFF` env), defaulting to
+`HEAVY_SCORE` (8); the resolved cutoff is recorded on the profile (`heavy_score`) and a
+UI control exposes it. So a reviewer can tune routing eagerness per run without code
+changes — recall is the threshold's job, cost is the gate's.
+
 ### 9.2 Post-draft curation gate (`interrupt_after=["db_logger_node"]`)
 
 The curation gate uses **per-finding curation** rather than a single yes/no:
@@ -559,6 +572,7 @@ Environment (via `.env`, see `.env.example`):
 | `NEBIUS_MODEL` | optional | `meta-llama/Llama-3.3-70B-Instruct` (sub-agents) |
 | `COMPILER_MODEL` | optional | `deepseek-ai/DeepSeek-V4-Pro` (reasoning tier) |
 | `NEBIUS_MINI_MODEL` | optional | `Qwen/Qwen3-30B-A3B-Instruct-2507` (light path) |
+| `HEAVY_SCORE_CUTOFF` | optional | composite-score cutoff for Heavy routing; default `HEAVY_SCORE` (8). Per-run override via `configurable.heavy_cutoff` |
 | `ANALYTICS_DB_URL` | optional | `sqlite:///code_review_history.db` |
 | `CHECKPOINTER_BACKEND` | optional | `sqlite` (default) or `memory` |
 | `CHECKPOINT_DB_PATH` | optional | `checkpoints.sqlite` (used when backend is `sqlite`) |
@@ -578,7 +592,7 @@ Environment (via `.env`, see `.env.example`):
 
 ## 14. Testing
 
-`pytest` suite under `tests/` (167 tests):
+`pytest` suite under `tests/` (169 tests):
 
 - `test_repo.py` — URL parsing, language detection, and `clone_and_parse_repo`
   with a mocked `git clone` (skip dirs, size caps, binary skip, subfolder
@@ -797,7 +811,7 @@ roadmap technologies named in §16).
 | LangSmith | Production tracing / telemetry of graph runs | https://docs.smith.langchain.com/ |
 | SQLAlchemy + SQLite | Cross-run analytics ledger (write) and checkpointer backend | https://docs.sqlalchemy.org/ |
 | pandas | Analytics read-back + trend aggregation | https://pandas.pydata.org/docs/ |
-| pytest | Test suite (167 tests, incl. Streamlit AppTest UI flows) | https://docs.pytest.org/ |
+| pytest | Test suite (169 tests, incl. Streamlit AppTest UI flows) | https://docs.pytest.org/ |
 | python-docx / matplotlib | Design-doc and architecture-diagram generators | https://python-docx.readthedocs.io/ |
 | uv | Dependency + environment management | https://docs.astral.sh/uv/ |
 

@@ -233,5 +233,5 @@ delta (triage 96%→98%, MCP 100%) and the Heavy-path attestation gate.
 ## Tests
 
 ```bash
-uv run pytest          # 167 tests
+uv run pytest          # 169 tests
 ```

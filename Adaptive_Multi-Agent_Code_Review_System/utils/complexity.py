@@ -151,15 +151,25 @@ def _count_api_imports(content: str) -> int:
 
 
 def route_from_metrics(
-    total_loc: int, file_count: int, risk_hits: int, api_imports: int
+    total_loc: int,
+    file_count: int,
+    risk_hits: int,
+    api_imports: int,
+    *,
+    heavy_score: int = HEAVY_SCORE,
 ) -> Dict[str, Any]:
     """Apply the weighted-metric routing formula to already-computed metrics.
 
     This is the pure decision core shared by `compute_complexity_profile` (which
     derives the metrics from source) and any caller that already has the four
     metrics in hand (e.g. an eval harness scoring precomputed cases). Returns the
-    composite `score`, its `score_breakdown`, the human-readable `triggers`, and
-    the chosen `route` ("heavy" if any trigger fires, else "light").
+    composite `score`, its `score_breakdown`, the human-readable `triggers`, the
+    `heavy_score` cutoff actually applied, and the chosen `route` ("heavy" if any
+    trigger fires, else "light").
+
+    `heavy_score` is the composite-score cutoff; it defaults to the module
+    `HEAVY_SCORE` (8) but can be overridden per call so a runtime/UI configuration
+    can tune routing without touching the constant (see `graph.triage_node`).
     """
     # Composite score — a transparent weighted sum of the four categories.
     breakdown = {
@@ -180,22 +190,27 @@ def route_from_metrics(
         triggers.append(f"files={file_count}>{HEAVY_FILE_COUNT}")
     if api_imports >= HEAVY_API_IMPORTS:
         triggers.append(f"api_imports={api_imports}>={HEAVY_API_IMPORTS}")
-    if score >= HEAVY_SCORE:
-        triggers.append(f"score={score}>={HEAVY_SCORE}")
+    if score >= heavy_score:
+        triggers.append(f"score={score}>={heavy_score}")
 
     return {
         "score": score,
         "score_breakdown": breakdown,
         "triggers": triggers,
+        "heavy_score": heavy_score,  # the cutoff actually applied (active_cutoff_used)
         "route": "heavy" if triggers else "light",
     }
 
 
-def compute_complexity_profile(source_files: Dict[str, str]) -> Dict[str, Any]:
+def compute_complexity_profile(
+    source_files: Dict[str, str], *, heavy_score: int = HEAVY_SCORE
+) -> Dict[str, Any]:
     """Compute the deterministic complexity profile + routing decision.
 
     Returns a dict with the four metrics, a transparent score breakdown, the
-    composite score, the human-readable triggers, and the chosen `route`.
+    composite score, the human-readable triggers, the active `heavy_score` cutoff,
+    and the chosen `route`. `heavy_score` is the composite-score cutoff and can be
+    overridden per call (e.g. a runtime/UI configuration) — defaults to `HEAVY_SCORE`.
     """
     total_loc = 0
     risk_hits = 0
@@ -212,7 +227,9 @@ def compute_complexity_profile(source_files: Dict[str, str]) -> Dict[str, Any]:
     file_count = len(source_files)
 
     # (2) breadth is just the file count. Route via the shared decision core.
-    decision = route_from_metrics(total_loc, file_count, risk_hits, api_imports)
+    decision = route_from_metrics(
+        total_loc, file_count, risk_hits, api_imports, heavy_score=heavy_score
+    )
 
     return {
         "total_loc": total_loc,

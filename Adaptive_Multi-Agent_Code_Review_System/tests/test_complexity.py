@@ -1,6 +1,24 @@
 """Unit tests for utils.complexity (deterministic triage profiling)."""
 
-from utils.complexity import compute_complexity_profile
+from utils.complexity import HEAVY_SCORE, compute_complexity_profile, route_from_metrics
+
+
+def test_route_from_metrics_dynamic_cutoff():
+    # (400 loc, 10 files, 0 risk, 1 api) -> score 6, no direct trigger.
+    base = route_from_metrics(400, 10, 0, 1)            # default cutoff (8)
+    assert base["score"] == 6
+    assert base["route"] == "light"
+    assert base["heavy_score"] == HEAVY_SCORE
+    lowered = route_from_metrics(400, 10, 0, 1, heavy_score=6)
+    assert lowered["route"] == "heavy"                  # score 6 >= 6
+    assert lowered["heavy_score"] == 6
+
+
+def test_compute_profile_honors_heavy_score():
+    files = {"a.py": "import requests\n"}               # api=1 -> score 2, no direct trigger
+    assert compute_complexity_profile(files)["route"] == "light"
+    p = compute_complexity_profile(files, heavy_score=1)
+    assert p["route"] == "heavy" and p["heavy_score"] == 1
 
 
 def test_simple_code_routes_light():

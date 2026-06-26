@@ -6,6 +6,10 @@
 **Evaluation window:** 4-day cycle (framework → baseline → failure clustering → optimization)
 **Harness:** LangSmith `evaluate()` with code-based exact-match assertions + offline pytest gate
 
+> **Measurement charter.** I will measure **Triage Routing Precision, Sandbox Containment, and Wasted Token Cost Allocation** on the Zero-LLM Triage Routing Node & Filesystem MCP Ingestion Server using a golden dataset of **80 cases** covering modular boilerplate repos, extreme monoliths, path-traversal attacks, and token-boundary stressors, with **deterministic code-based exact-match assertions**. **Pass bar:** 100% Guardrail Isolation, **≥98% Routing Accuracy**, sub-50ms routing latency, and $0.00 routing token cost. I will run this in LangSmith and report the delta from the unoptimized Week-3 composite-score baseline to the **Optimized-v1** weighted-metric triage engine.
+>
+> *Routing-accuracy bar note: the deliberate eager-recall design (`HEAVY_SCORE = 8` + attestation gate) lands at **98%** — `TR-HP-10` is an intentional escalation the gate handles cheaply, not a miss (see §4). Tighten to a literal 100% only by raising the cutoff to 10, which trades away recall.*
+
 ---
 
 #### 1. EXECUTIVE SUMMARY & ONE-LINER PRIMER

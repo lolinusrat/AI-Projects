@@ -29,7 +29,14 @@ import uuid
 
 import streamlit as st
 
-from graph import HEAVY_PATH_GATE, build_run_config, graph, load_review_files
+from graph import (
+    HEAVY_PATH_GATE,
+    build_run_config,
+    graph,
+    handle_heavy_attestation,
+    handle_override_to_light,
+    load_review_files,
+)
 from utils.complexity import HEAVY_SCORE
 
 from utils.analytics import (
@@ -114,9 +121,10 @@ def render_triage_metrics(profile: dict | None, route: str | None) -> None:
     c3.metric("Risk-keyword hits", profile.get("risk_hits"))
     c4.metric("External API imports", profile.get("api_imports"))
 
+    cutoff = profile.get("heavy_score", HEAVY_SCORE)
     st.caption(
         f"Composite score **{score}** = risk {bd.get('risk', 0)} + api {bd.get('api', 0)} "
-        f"+ loc {bd.get('loc', 0)} + files {bd.get('files', 0)}  ·  Heavy cutoff ≥ {HEAVY_SCORE}"
+        f"+ loc {bd.get('loc', 0)} + files {bd.get('files', 0)}  ·  Heavy cutoff ≥ {cutoff}"
     )
 
     triggers = profile.get("triggers") or []
@@ -258,8 +266,12 @@ def run_analysis(repo_url: str) -> None:
     }
 
     with st.spinner("Cloning, triaging & reviewing repository…"):
-        # thread_id + LangSmith metadata; triage score is filled in-graph.
-        run_config = build_run_config(st.session_state.session_id, repo_url)
+        # thread_id + LangSmith metadata; triage score is filled in-graph. The
+        # user-tuned heavy_cutoff is threaded into configurable for triage_node.
+        run_config = build_run_config(
+            st.session_state.session_id, repo_url,
+            heavy_cutoff=int(st.session_state.heavy_cutoff),
+        )
         # Returns when the graph interrupts after the chosen review path.
         graph.invoke(initial_state, run_config)
 
@@ -290,15 +302,30 @@ def run_analysis(repo_url: str) -> None:
     st.session_state.phase = "awaiting_approval"
 
 
-def attest_heavy() -> None:
-    """Resume past the Heavy-path attestation gate and run to the draft report."""
-    config = _config()
-    with st.spinner("Attested — running the heavy adversarial review…"):
-        graph.invoke(None, config)  # resume from the pre-matrix interrupt
-    snapshot = graph.get_state(config)
+def _capture_draft(snapshot) -> None:
+    """Pull the drafted report/findings off state and move to the curation gate."""
     st.session_state.final_report = snapshot.values.get("final_report")
     st.session_state.structured_findings = snapshot.values.get("structured_findings") or []
+    st.session_state.route = snapshot.values.get("route")
+    st.session_state.complexity_profile = snapshot.values.get("complexity_profile")
     st.session_state.phase = "awaiting_approval"
+
+
+def attest_heavy() -> None:
+    """Path A — attest: resume past the gate and run the Heavy matrix to a draft."""
+    config = _config()
+    with st.spinner("Attested — running the heavy adversarial review…"):
+        handle_heavy_attestation(st.session_state.session_id)  # resume as-is
+    _capture_draft(graph.get_state(config))
+
+
+def override_to_light() -> None:
+    """Path B — override: re-route to the Light path (skips the Heavy matrix), saving
+    the ~70–80× cost, then run to a draft."""
+    config = _config()
+    with st.spinner("Overriding to the Light path…"):
+        handle_override_to_light(st.session_state.session_id)  # reroute + resume
+    _capture_draft(graph.get_state(config))
 
 
 def _curated_findings() -> list[dict]:
@@ -475,16 +502,22 @@ st.caption(
 
 # 1) Input + run
 with st.container(border=True):
+    busy = st.session_state.phase in ("awaiting_attestation", "awaiting_approval")
+    # Widget-managed key (kept OUT of _DEFAULTS so _reset_session never hard-writes
+    # it after the widget exists, which Streamlit forbids).
+    st.session_state.setdefault("heavy_cutoff", HEAVY_SCORE)
     repo_url = st.text_input(
         "Public Git repository URL",
         placeholder="https://github.com/owner/repo",
-        disabled=st.session_state.phase in ("awaiting_attestation", "awaiting_approval"),
+        disabled=busy,
     )
-    if st.button(
-        "🚀 Run Multi-Agent Analysis",
-        type="primary",
-        disabled=st.session_state.phase in ("awaiting_attestation", "awaiting_approval"),
-    ):
+    st.number_input(
+        "Heavy-route score cutoff",
+        min_value=1, max_value=50, step=1, key="heavy_cutoff", disabled=busy,
+        help="Composite-score threshold to escalate to the Heavy path. Lower = more "
+             "eager to escalate (recall); the attestation gate then controls cost.",
+    )
+    if st.button("🚀 Run Multi-Agent Analysis", type="primary", disabled=busy):
         if not repo_url.strip():
             st.error("Please enter a repository URL.")
         else:
@@ -534,12 +567,16 @@ if st.session_state.phase == "awaiting_attestation":
         )
         render_triage_metrics(st.session_state.complexity_profile, st.session_state.route)
 
-        attest_col, reject_col = st.columns(2)
+        attest_col, light_col, reject_col = st.columns(3)
         with attest_col:
             if st.button(
                 "✅ Attest & Run Heavy Review", type="primary", use_container_width=True
             ):
-                attest_heavy()  # resume past the gate -> run matrix -> draft
+                attest_heavy()  # Path A: resume as-is -> run matrix -> draft
+                st.rerun()
+        with light_col:
+            if st.button("⚡ Override → Run as Light", use_container_width=True):
+                override_to_light()  # Path B: re-route to light, skip the matrix
                 st.rerun()
         with reject_col:
             if st.button("❌ Reject Run", use_container_width=True, key="reject_attest"):
