@@ -107,24 +107,24 @@ def build() -> None:
           size=7.4, color=STATE, weight="bold", ha="left")
 
     # Triage (deterministic router) — also clones via MCP + builds the manifest
-    _node(ax, 50, 76, 32, 5.5, "triage_node", "MCP clone → manifest · score → heavy | light", "deterministic")
-    _text(ax, 50, 72.2, "route_by_complexity", size=7, color=MUTE, style="italic")
+    _node(ax, 50, 76.5, 32, 5.5, "triage_node", "MCP clone → manifest · score → heavy | light", "deterministic")
+    _text(ax, 50, 72.9, "route_by_complexity", size=7, color=MUTE, style="italic")
     # LIGHT branch — ungated, straight to quick_review.
-    _arrow(ax, (60, 76), (79, 71), color=AGENTIC)
-    _text(ax, 82, 72, "LIGHT", size=8, color=AGENTIC, weight="bold")
+    _arrow(ax, (61, 75.5), (80, 68.7), color=AGENTIC)
+    _text(ax, 84, 71, "LIGHT", size=8, color=AGENTIC, weight="bold")
 
-    # HEAVY branch — a human ATTESTATION INTERRUPT gates the matrix.
-    _text(ax, 6.5, 73.7, "HEAVY", size=8, color=AGENTIC, weight="bold")
-    _arrow(ax, (45, 73.2), (38, 72.9), color=AGENTIC)   # triage -> attestation gate
-    _box(ax, 12, 69.5, 52, 3.4, fc="#fdf3e2", ec=PAUSE, lw=1.7, radius=0.8, ls="--")
-    _text(ax, 38, 71.85, "HITL #1  ·  ATTEST GATE — pauses before the Heavy matrix",
-          size=7.2, color=PAUSE, weight="bold")
-    _text(ax, 38, 70.25, "attest  ·  override→light  ·  reject",
-          size=6.2, color=PAUSE, style="italic")
-    _arrow(ax, (22, 69.5), (15, 69), color=PAUSE)       # gate -> heavy specialists
+    # HEAVY branch — a human ATTESTATION INTERRUPT gates the matrix (own clear lane).
+    _text(ax, 6.5, 70.0, "HEAVY", size=8, color=AGENTIC, weight="bold")
+    _arrow(ax, (40, 73.6), (34, 71.9), color=AGENTIC)   # triage -> attestation gate
+    _box(ax, 12, 68.2, 52, 3.6, fc="#fdf3e2", ec=PAUSE, lw=1.7, radius=0.8, ls="--")
+    _text(ax, 38, 70.7, "HITL #1  ·  ATTEST GATE — pauses before the Heavy matrix",
+          size=7.4, color=PAUSE, weight="bold")
+    _text(ax, 38, 69.0, "attest  ·  override→light  ·  reject",
+          size=6.3, color=PAUSE, style="italic")
+    _arrow(ax, (20, 68.2), (15, 66.1), color=PAUSE)     # gate -> heavy specialists
 
-    # Heavy path — four specialists in a clean row
-    sy = 65.5
+    # Heavy path — four specialists in a clean row (dropped to clear the gate lane)
+    sy = 62.5
     _node(ax, 13, sy, 14, 7, "accuser", "nebius_sub", "agentic", number=1)
     _node(ax, 29, sy, 14, 7, "defender", "compiler tier", "agentic", number=2)
     _node(ax, 45, sy, 14, 7, "security", "nebius_sub", "agentic")
@@ -134,9 +134,9 @@ def build() -> None:
 
     # Compiler (barrier) — agentic, centred under the heavy cluster
     _node(ax, 33, 54, 32, 7, "compiler_node  (barrier)", "consolidate → findings + report", "agentic", number=3)
-    _arrow(ax, (29, 62), (28, 57.5), color=AGENTIC)   # defender
-    _arrow(ax, (45, 62), (34, 57.5), color=AGENTIC)   # security
-    _arrow(ax, (59, 62), (40, 57.5), color=AGENTIC)   # tests
+    _arrow(ax, (29, 59), (28, 57.5), color=AGENTIC)   # defender
+    _arrow(ax, (45, 59), (34, 57.5), color=AGENTIC)   # security
+    _arrow(ax, (59, 59), (40, 57.5), color=AGENTIC)   # tests
 
     # Light path — single agent
     _node(ax, 80, 64, 26, 9, "quick_review_node", "nebius_mini · single pass\n→ findings + report", "agentic", number=1)
@@ -158,7 +158,7 @@ def build() -> None:
     # Mem0 agentic memory (optional, per-repo) — left lane. Read feeds the
     # defender (auto-dismiss learned rejections); write is fed by HITL curation.
     _node(ax, 11, 46, 14, 6, "Mem0 memory", "per-repo curation · opt-in", "external")
-    _arrow(ax, (12, 49), (23, 62.5), color=EXT, rad=-0.15)   # recall -> defender
+    _arrow(ax, (12, 49), (23, 60.5), color=EXT, rad=-0.15)   # recall -> defender
     _text(ax, 8.5, 56, "recall:\nauto-reject", size=6, color=EXT, style="italic", ha="left")
     _arrow(ax, (9, 21.5), (9, 43), color=EXT, rad=0.0)       # curation -> learn
     _text(ax, 6.2, 32, "rejected\nfindings", size=6, color=EXT, style="italic", ha="left")
