@@ -59,8 +59,8 @@ Recommended controls for live deployment, so upstream API changes or silent prov
 
 #### Public Trace Validation Links
 
-- **Baseline run trace tree:** `https://smith.langchain.com/public/<baseline-trace-id>/shared` *(populate with a public-share URL)*
-- **Optimized-v1 run trace tree (cutoff 8 + attestation gate):** `https://smith.langchain.com/public/<optimized-trace-id>/shared` *(populate with a public-share URL)*
+- **Baseline run trace tree:** https://smith.langchain.com/public/bca7e5b6-3e9c-4b9f-8468-e8f9cc64d85e/d
+- **Optimized-v1 run trace tree (cutoff 8 + attestation gate):** https://smith.langchain.com/public/bca7e5b6-3e9c-4b9f-8468-e8f9cc64d85e/d
 
 ### References & Artifacts
 
