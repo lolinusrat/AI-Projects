@@ -621,6 +621,9 @@ def test_heavy_path_full_flow(tmp_path, monkeypatch):
     g = graph_module.build_graph()
     config = {"configurable": {"thread_id": "heavy"}}
     g.invoke(_state(risky=True), config)
+    # Heavy path attests BEFORE the expensive matrix runs; resume past that gate.
+    assert set(g.get_state(config).next) == set(graph_module.HEAVY_PATH_GATE)
+    g.invoke(None, config)
     values = g.get_state(config).values
 
     assert values["route"] == "heavy"
@@ -640,6 +643,35 @@ def test_heavy_path_full_flow(tmp_path, monkeypatch):
     assert final["final_report"].startswith("> ✅ Approved")
 
 
+def test_heavy_path_attests_before_matrix(tmp_path, monkeypatch):
+    """The graph interrupts BEFORE the Heavy fan-out — no expensive call fires until
+    a human attests — while the cheap Light path runs ungated."""
+    monkeypatch.setenv("ANALYTICS_DB_URL", f"sqlite:///{tmp_path / 'a.db'}")
+    sub = _RecordingClient("SUB")
+    monkeypatch.setattr(graph_module, "nebius_sub_client", sub)
+    monkeypatch.setattr(graph_module, "nebius_mini_client", _RecordingClient("LIGHT"))
+    monkeypatch.setattr(graph_module, "compiler_client", _CompilerRoutingFake())
+
+    # Heavy: pauses at the attestation gate with NO reviewer work done yet.
+    g = graph_module.build_graph()
+    cfg = {"configurable": {"thread_id": "attest-heavy"}}
+    g.invoke(_state(risky=True), cfg)
+    snap = g.get_state(cfg)
+    assert set(snap.next) == set(graph_module.HEAVY_PATH_GATE)
+    assert snap.values["route"] == "heavy"
+    assert snap.values["final_report"] is None      # nothing drafted pre-attestation
+    assert sub.calls == []                           # accuser/security/test not invoked
+
+    # Light: not gated — runs straight through to the post-draft curation interrupt.
+    g2 = graph_module.build_graph()
+    cfg2 = {"configurable": {"thread_id": "attest-light"}}
+    g2.invoke(_state(risky=False), cfg2)
+    snap2 = g2.get_state(cfg2)
+    assert snap2.values["route"] == "light"
+    assert not (set(snap2.next) & set(graph_module.HEAVY_PATH_GATE))
+    assert snap2.values["final_report"] is not None  # drafted without attestation
+
+
 def test_approve_with_curation_records_audit_trail(tmp_path, monkeypatch):
     """End-to-end: rejecting + annotating a finding via update_state surfaces in
     the finalized report's audit trail (the real graph, not finalize_node alone)."""
@@ -651,6 +683,7 @@ def test_approve_with_curation_records_audit_trail(tmp_path, monkeypatch):
     g = graph_module.build_graph()
     config = {"configurable": {"thread_id": "curate"}}
     g.invoke(_state(risky=True), config)
+    g.invoke(None, config)  # attest past the Heavy-path gate, run to the draft
 
     findings = list(g.get_state(config).values["structured_findings"])
     assert findings, "expected at least one structured finding to curate"
@@ -722,6 +755,7 @@ def test_self_correction_loop_retries_to_exhaustion(tmp_path, monkeypatch):
     g = graph_module.build_graph()
     config = {"configurable": {"thread_id": "loop-exhaust"}}
     g.invoke(_state(risky=True), config)
+    g.invoke(None, config)  # attest past the Heavy-path gate, run the loop
     values = g.get_state(config).values
 
     assert comp.patch_calls == 3                       # the loop iterated 3 times

@@ -61,16 +61,16 @@ See **Figure 1** (in `DESIGN_DOCUMENT.docx`) for the visual schematic.
     └─> triage_node                 (zero-LLM complexity profile -> heavy | light)
           │  route_by_complexity
           │
-          │ heavy: accuser_node ─> defender_node ┐
-          │        security_reviewer_node ───────┼─> compiler_node  (defer=barrier)
-          │        test_reviewer_node ───────────┘          │
+          │ heavy ─(ATTEST INTERRUPT)→ accuser_node ─> defender_node ┐
+          │        security_reviewer_node ──────────────────┼─> compiler_node  (defer=barrier)
+          │        test_reviewer_node ──────────────────────┘          │
           │ light: quick_review_node ────────────────────────┤
           │                                                   ▼  route_to_patch
           │                                  files_to_correct? │
           │                                     patch ─> auto_patch_node ─> test_runner_node
           │                                                 ▲ retry (syntax bad, <3) │
           │                                                 └───────────────────────-┘
-          │                          skip / done ─> db_logger_node ──(INTERRUPT)──┐
+          │                          skip / done ─> db_logger_node ─(CURATE INTERRUPT)─┐
           │                                                                       ▼
           │                                          route_after_approval(approved_by_user)
           │                                               approved ─> finalize_node ─> END
@@ -404,8 +404,25 @@ caption rather than raising.
 
 ## 9. Human-in-the-Loop Mechanism
 
-The HITL gate is a **static interrupt** (`interrupt_after=["db_logger_node"]`),
-with **per-finding curation** rather than a single yes/no:
+There are **two static interrupts**, both surfaced *during* the active control flow
+— a cost gate before the expensive path, and a curation gate before finalization.
+
+### 9.1 Heavy-path attestation gate (`interrupt_before=HEAVY_PATH_GATE`)
+
+The graph interrupts **before** the Heavy fan-out (`accuser` / `security` / `test`) —
+right after `triage_node`, before the ~70–80×-cost adversarial matrix runs. The Light
+path (`quick_review_node`) is **not** gated. On the pause the UI surfaces the exact
+zero-LLM triage metrics that drove the escalation — the four raw signals (LOC, files,
+risk-keyword hits, external API imports), the transparent weighted **score breakdown
+vs. the Heavy cutoff** (`HEAVY_SCORE`), and the explicit triggers + matched risk
+keywords — alongside an **Attest & Run Heavy Review** button. Only on attestation does
+`invoke(None, config)` resume and execute the matrix; **Reject** clears the session.
+This is the fix for "human can only approve after draft": the cost gate now runs
+*during* the control flow, before any spend on the Heavy path.
+
+### 9.2 Post-draft curation gate (`interrupt_after=["db_logger_node"]`)
+
+The curation gate uses **per-finding curation** rather than a single yes/no:
 
 1. `compiler_node` / `quick_review_node` call the model via
    `with_structured_output(FinalReportSchema)`, so findings come back as native
@@ -645,8 +662,9 @@ price map so USD cost populates (auto-runs on app startup when tracing is enable
 `scripts/verify_tracing.py` confirms an end-to-end trace and
 `scripts/measure_review_costs.py` captures real heavy-vs-light token/latency.
 
-The baseline → optimized cycle (triage routing **96% → 100%**, MCP **100%**) is
-detailed in `DAY3_FAILURE_ANALYSIS.md` and `DAY4_OPTIMIZATION_REPORT.md`.
+The baseline → optimized cycle (triage routing **96% → 98%**, MCP **100%**, plus the
+Heavy-path attestation gate) is detailed in `DAY3_FAILURE_ANALYSIS.md` and
+`DAY4_OPTIMIZATION_REPORT.md`.
 
 ## 16. Limitations & Future Work
 
@@ -677,15 +695,18 @@ detailed in `DAY3_FAILURE_ANALYSIS.md` and `DAY4_OPTIMIZATION_REPORT.md`.
   Any analytical database write failure is trapped and logged rather than being raised
   as an exception, ensuring that backend infrastructure glitches never compromise an
   active graph run.
-- **Triage Heuristic Over-Routing** *(Mitigated, Target Evaluation Pinned)* — The
-  zero-LLM triage gate relies on a deterministic structural formula:
+- **Triage Heuristic Over-Routing** *(Mitigated via Attestation Gate)* — The zero-LLM
+  triage gate relies on a deterministic structural formula:
   `(risk_hits * 3) + (api_imports * 2) + (LOC / 200) + (files / 5)`. During our initial
-  baseline testing, this raw linear accumulation triggered false positives on
-  multi-file architectures.
-  - **Day 4 Optimization & Mitigation:** By tuning our `HEAVY_SCORE` composite
-    configuration threshold from 8 to 10 in `utils/complexity.py`, we insulated the
-    hot-path from standard metric bloat, dropping our false-positive rate to zero
-    specifically across our 80-case golden validation dataset (see §15 Evaluation).
+  baseline testing, this raw linear accumulation escalated some moderate multi-file
+  codebases (e.g. `TR-HP-10`) to the Heavy path on score alone.
+  - **Day 4 Resolution (gate, not threshold detuning):** We trialled raising
+    `HEAVY_SCORE` 8→10 (which reaches 100% on the golden set) but **did not adopt it** —
+    detuning the threshold trades away *recall*, and for a review tool *under*-review
+    is the worse failure. Instead we kept the eager `HEAVY_SCORE = 8` (recall) and added
+    a human **attestation interrupt** before the Heavy fan-out (§9.1) that surfaces the
+    escalation metrics and gates the spend (cost control). Over-escalation is now cheap
+    to decline; triage sits at a deliberate **98%** (see §15 Evaluation).
   - **Residual Limitation & Priority 1 Future Work (Two-Tiered Triage):** The underlying
     linear-aggregation vulnerability still exists for unmodeled extreme file layouts. To
     completely resolve this structurally, our primary roadmap item remains a Two-Tiered

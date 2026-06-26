@@ -124,6 +124,41 @@ def test_run_shows_draft_and_curation(patched_app):
     assert at.checkbox[0].value is True
 
 
+def test_heavy_attestation_gate_shows_metrics(patched_app, monkeypatch):
+    """A Heavy route pauses at the attestation gate (no draft/curation yet) and
+    surfaces the escalation metrics + an Attest button instead."""
+    gate_vals = {
+        "final_report": None,
+        "complexity_profile": {
+            "total_loc": 2400, "file_count": 30, "risk_hits": 4, "api_imports": 8,
+            "score": 25, "score_breakdown": {"risk": 12, "api": 16, "loc": 12, "files": 6},
+            "triggers": ["risk_keywords=4", "score=25>=10"],
+            "matched_risk_keywords": ["password", "eval("],
+        },
+        "route": "heavy",
+        "structured_findings": [],
+        "target_language": "Python",
+        "file_manifest": ["a.py"],
+    }
+    monkeypatch.setattr(
+        graph_module.graph, "get_state",
+        lambda *a, **k: _Snap(gate_vals, nxt=tuple(graph_module.HEAVY_PATH_GATE)),
+        raising=False,
+    )
+    at = AppTest.from_file(APP_PATH).run()
+    at.text_input[0].set_value("https://github.com/o/r").run()
+    next(b for b in at.button if "Run" in b.label).click().run()
+
+    assert not at.exception
+    assert at.session_state.phase == "awaiting_attestation"
+    assert any("Heavy review requires attestation" in s.value for s in at.subheader)
+    # The escalation metrics rendered (st.metric for the four raw signals).
+    assert any("Risk-keyword hits" in m.label for m in at.metric)
+    # Attestation control present; the draft/curation panel is NOT shown yet.
+    assert any("Attest & Run Heavy Review" in b.label for b in at.button)
+    assert not any("Curate Findings" in s.value for s in at.subheader)
+
+
 def test_approve_finalizes(patched_app, monkeypatch):
     monkeypatch.setattr(
         graph_module.graph, "invoke",

@@ -29,7 +29,8 @@ import uuid
 
 import streamlit as st
 
-from graph import build_run_config, graph, load_review_files
+from graph import HEAVY_PATH_GATE, build_run_config, graph, load_review_files
+from utils.complexity import HEAVY_SCORE
 
 from utils.analytics import (
     findings_over_time,
@@ -48,7 +49,7 @@ CLONE_ROOT = ".tmp_repos"
 SANDBOX_MAX_AGE_HOURS = float(os.getenv("SANDBOX_MAX_AGE_HOURS", "24"))
 
 _DEFAULTS = {
-    "phase": "idle",          # idle | awaiting_approval | done
+    "phase": "idle",          # idle | awaiting_attestation | awaiting_approval | done
     "session_id": None,       # unique per browser session -> graph thread_id
     "final_report": None,
     "complexity_profile": None,
@@ -93,6 +94,41 @@ def _patched_dir() -> str:
 
 _FENCE_OPEN = re.compile(r"^```([\w+.-]*)\s*$")  # a line that *is* a fence delimiter
 _COLLAPSE_MIN_LINES = 12  # only collapse code blocks at least this long
+
+
+def render_triage_metrics(profile: dict | None, route: str | None) -> None:
+    """Render the exact zero-LLM triage metrics that drove the route decision.
+
+    Surfaces the four raw signals, the transparent weighted-score breakdown vs. the
+    Heavy cutoff, and the explicit human-readable triggers + matched risk keywords —
+    so a reviewer can see *why* a codebase was (or wasn't) escalated to the Heavy path.
+    """
+    if not profile:
+        return
+    bd = profile.get("score_breakdown") or {}
+    score = profile.get("score")
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Lines of code", profile.get("total_loc"))
+    c2.metric("Files", profile.get("file_count"))
+    c3.metric("Risk-keyword hits", profile.get("risk_hits"))
+    c4.metric("External API imports", profile.get("api_imports"))
+
+    st.caption(
+        f"Composite score **{score}** = risk {bd.get('risk', 0)} + api {bd.get('api', 0)} "
+        f"+ loc {bd.get('loc', 0)} + files {bd.get('files', 0)}  ·  Heavy cutoff ≥ {HEAVY_SCORE}"
+    )
+
+    triggers = profile.get("triggers") or []
+    if triggers:
+        st.markdown("**Escalation triggers:** " + "  ".join(f"`{t}`" for t in triggers))
+    elif route == "light":
+        st.caption("No Heavy trigger fired — routed Light.")
+
+    keywords = profile.get("matched_risk_keywords") or []
+    if keywords:
+        shown = ", ".join(keywords[:12]) + ("…" if len(keywords) > 12 else "")
+        st.caption(f"↳ Risk keywords matched: {shown}")
 
 
 def render_report(markdown: str) -> None:
@@ -235,13 +271,33 @@ def run_analysis(repo_url: str) -> None:
         _reset_session()
         return
 
-    st.session_state.final_report = snapshot.values.get("final_report")
     st.session_state.complexity_profile = snapshot.values.get("complexity_profile")
     st.session_state.route = snapshot.values.get("route")
-    st.session_state.structured_findings = snapshot.values.get("structured_findings") or []
     st.session_state.target_language = snapshot.values.get("target_language")
     st.session_state.repo_path = workspace_path
     st.session_state.repo_url = repo_url
+
+    # Heavy path: the graph pauses BEFORE the expensive adversarial matrix runs.
+    # Surface the escalation metrics and wait for explicit human attestation; the
+    # review work (and its token cost) only happens after `attest_heavy()` resumes.
+    if set(snapshot.next or ()) & set(HEAVY_PATH_GATE):
+        st.session_state.phase = "awaiting_attestation"
+        return
+
+    # Light path runs ungated, straight to the post-draft curation interrupt.
+    st.session_state.final_report = snapshot.values.get("final_report")
+    st.session_state.structured_findings = snapshot.values.get("structured_findings") or []
+    st.session_state.phase = "awaiting_approval"
+
+
+def attest_heavy() -> None:
+    """Resume past the Heavy-path attestation gate and run to the draft report."""
+    config = _config()
+    with st.spinner("Attested — running the heavy adversarial review…"):
+        graph.invoke(None, config)  # resume from the pre-matrix interrupt
+    snapshot = graph.get_state(config)
+    st.session_state.final_report = snapshot.values.get("final_report")
+    st.session_state.structured_findings = snapshot.values.get("structured_findings") or []
     st.session_state.phase = "awaiting_approval"
 
 
@@ -422,12 +478,12 @@ with st.container(border=True):
     repo_url = st.text_input(
         "Public Git repository URL",
         placeholder="https://github.com/owner/repo",
-        disabled=st.session_state.phase == "awaiting_approval",
+        disabled=st.session_state.phase in ("awaiting_attestation", "awaiting_approval"),
     )
     if st.button(
         "🚀 Run Multi-Agent Analysis",
         type="primary",
-        disabled=st.session_state.phase == "awaiting_approval",
+        disabled=st.session_state.phase in ("awaiting_attestation", "awaiting_approval"),
     ):
         if not repo_url.strip():
             st.error("Please enter a repository URL.")
@@ -448,34 +504,47 @@ if st.session_state.final_report and st.session_state.phase in ("awaiting_approv
     if st.session_state.target_language:
         st.caption(f"Target language: **{st.session_state.target_language}**")
 
-    # Show the complexity-router decision.
+    # Show the complexity-router decision + the exact metrics behind it.
     profile = st.session_state.complexity_profile
     route = st.session_state.route
     if route:
-        if route == "heavy":
-            label = "🔴 Heavy path — adversarial matrix (accuser/defender + specialists)"
-        else:
-            label = "🟢 Light path — single fast mini-model call"
-        detail = ""
-        if profile:
-            detail = (
-                f" · LOC {profile.get('total_loc')} · risk hits "
-                f"{profile.get('risk_hits')} · API imports "
-                f"{profile.get('api_imports')} · score {profile.get('score')}"
-            )
-        st.caption(f"Triage route: **{label}**{detail}")
-
-        # Explain *why* this route was chosen.
-        if profile:
-            triggers = profile.get("triggers") or []
-            if triggers:
-                st.caption("↳ Triggered by: " + " · ".join(f"`{t}`" for t in triggers))
-            keywords = profile.get("matched_risk_keywords") or []
-            if keywords:
-                shown = ", ".join(keywords[:8]) + ("…" if len(keywords) > 8 else "")
-                st.caption(f"↳ Risk keywords: {shown}")
+        label = (
+            "🔴 Heavy path — adversarial matrix (accuser/defender + specialists)"
+            if route == "heavy"
+            else "🟢 Light path — single fast mini-model call"
+        )
+        st.caption(f"Triage route: **{label}**")
+        with st.expander("🧮 Why this route? — zero-LLM triage metrics", expanded=False):
+            render_triage_metrics(profile, route)
 
     render_report(st.session_state.final_report)
+
+# 2b) Heavy-path attestation gate (active during the pre-matrix interrupt)
+if st.session_state.phase == "awaiting_attestation":
+    st.divider()
+    with st.container(border=True):
+        st.subheader("⚠️ Heavy review requires attestation")
+        if st.session_state.target_language:
+            st.caption(f"Target language: **{st.session_state.target_language}**")
+        st.write(
+            "The zero-LLM triage router escalated this codebase to the **Heavy path** — "
+            "the full adversarial matrix (accuser/defender + security + test specialists), "
+            "which is **~70–80× the cost** of the Light path. It has **not run yet**. "
+            "Review the exact metrics that triggered the escalation, then attest to proceed."
+        )
+        render_triage_metrics(st.session_state.complexity_profile, st.session_state.route)
+
+        attest_col, reject_col = st.columns(2)
+        with attest_col:
+            if st.button(
+                "✅ Attest & Run Heavy Review", type="primary", use_container_width=True
+            ):
+                attest_heavy()  # resume past the gate -> run matrix -> draft
+                st.rerun()
+        with reject_col:
+            if st.button("❌ Reject Run", use_container_width=True, key="reject_attest"):
+                reject_and_clear()
+                st.rerun()
 
 # 3) Human-in-the-loop curation panel (active during the post-logging interrupt)
 if st.session_state.phase == "awaiting_approval":

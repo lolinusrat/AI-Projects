@@ -87,11 +87,13 @@ FILES_PER_POINT = 5       # 1 point per this many files
 HEAVY_LOC = 800           # total non-blank lines of code
 HEAVY_FILE_COUNT = 15     # number of files
 HEAVY_API_IMPORTS = 3     # external/network/DB imports
-# Day-4 Lever 1: raised 8 -> 10. The old cutoff let a pile of *weak* signals
-# (moderate LOC + breadth + a couple imports, no strong/risk signal) trip "heavy"
-# on score alone. Validated against both golden sets: fixes the over-trigger with
-# zero regressions (no heavy-expected case routes via score alone).
-HEAVY_SCORE = 10          # composite score cutoff
+# Composite-score cutoff — kept deliberately eager. The threshold's job is *recall*
+# (surface anything that might warrant the Heavy matrix); the human **attestation
+# interrupt** (graph.py `HEAVY_PATH_GATE`) is the cost control, vetting each
+# escalation against these metrics before any spend. Day-4: we trialled raising this
+# 8 -> 10 to suppress score-only over-routing, then reverted to 8 once the
+# attestation gate made an over-escalation cheap to decline.
+HEAVY_SCORE = 8           # composite score cutoff
 
 
 # ---------------------------------------------------------------------------

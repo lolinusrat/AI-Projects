@@ -228,7 +228,7 @@ these layers are deterministic.
 
 See [DAY3_FAILURE_ANALYSIS.md](DAY3_FAILURE_ANALYSIS.md) and
 [DAY4_OPTIMIZATION_REPORT.md](DAY4_OPTIMIZATION_REPORT.md) for the baseline→optimized
-delta (triage 96%→100%, MCP 100%).
+delta (triage 96%→98%, MCP 100%) and the Heavy-path attestation gate.
 
 ## Tests
 

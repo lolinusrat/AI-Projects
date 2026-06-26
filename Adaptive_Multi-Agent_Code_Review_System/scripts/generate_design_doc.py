@@ -157,7 +157,7 @@ def build() -> None:
             ["Adversarial precision", "The accuser over-reports; the defender cross-examines and drops false positives."],
             ["Self-correction", "An auto-patch + syntax-validated retry loop (max 3) fixes critical bugs automatically."],
             ["Cross-run analytics", "A SQLite logger records repo/language/severity counts per run for historical trends."],
-            ["Human oversight", "A static interrupt after logging; the report is finalized only on approval."],
+            ["Human oversight", "Two interrupts: attestation before the Heavy matrix runs, then per-finding curation before the report is finalized."],
             ["Statefulness", "Config-swappable checkpointer (SqliteSaver by default <-> MemorySaver) + a per-session thread_id (UI)."],
             ["Provider flexibility", "LangChain BaseChatModel clients, tiered (sub / compiler / mini); an optional LiteLLM proxy (LITELLM_PROXY_URL) adds cross-provider fallback + load-balancing with no code changes (Section 3.7)."],
             ["Bounded cost / context", "Repo parsing caps file count, per-file size, and total bytes."],
@@ -407,7 +407,7 @@ def build() -> None:
             ["Model cascade / tiered routing", "three model tiers (nebius_sub / compiler reasoning / nebius_mini) matched to task difficulty."],
             ["Blackboard / shared state", "every node reads and writes one CodeReviewState (LangGraph channels), with disjoint keys to avoid write conflicts."],
             ["Barrier synchronization", "compiler_node is declared defer=True so it waits for all heavy branches before reducing."],
-            ["Human-in-the-loop (HITL) gate", "a static interrupt + per-finding curation step before finalization."],
+            ["Human-in-the-loop (HITL) gate", "two interrupts: a pre-Heavy attestation gate (cost control) + a per-finding curation step before finalization."],
         ],
     )
 
@@ -716,8 +716,19 @@ def build() -> None:
     # 9. HITL
     doc.add_heading("9. Human-in-the-Loop Mechanism", level=1)
     doc.add_paragraph(
-        "Static interrupt (interrupt_after=[\"db_logger_node\"]) with per-finding "
-        "curation rather than a single yes/no:"
+        "Two static interrupts, both surfaced during the active control flow. (9.1) "
+        "Heavy-path attestation gate (interrupt_before=HEAVY_PATH_GATE): the graph "
+        "interrupts BEFORE the Heavy fan-out (accuser/security/test) -- right after "
+        "triage, before the ~70-80x-cost matrix runs. The Light path is not gated. On the "
+        "pause the UI surfaces the exact zero-LLM triage metrics that drove the escalation "
+        "(LOC, files, risk hits, API imports, the weighted score vs. the HEAVY_SCORE "
+        "cutoff, and the triggers + matched risk keywords) plus an 'Attest & Run Heavy "
+        "Review' button; only on attestation does invoke(None, config) resume and run the "
+        "matrix. This makes the cost gate run during control flow, before any spend."
+    )
+    doc.add_paragraph(
+        "(9.2) Post-draft curation gate (interrupt_after=[\"db_logger_node\"]) with "
+        "per-finding curation rather than a single yes/no:"
     )
     _numbers(
         doc,
@@ -983,8 +994,9 @@ def build() -> None:
         "model prices in the LangSmith price map so USD cost populates (auto-runs on app startup "
         "when tracing is enabled); scripts/verify_tracing.py confirms an end-to-end trace and "
         "scripts/measure_review_costs.py captures real heavy-vs-light token/latency. The baseline "
-        "-> optimized cycle (triage routing 96% -> 100%, MCP 100%) is detailed in "
-        "DAY3_FAILURE_ANALYSIS.md and DAY4_OPTIMIZATION_REPORT.md."
+        "-> optimized cycle (triage routing 96% -> 98%, MCP 100%, plus the Heavy-path "
+        "attestation gate) is detailed in DAY3_FAILURE_ANALYSIS.md and "
+        "DAY4_OPTIMIZATION_REPORT.md."
     )
 
     # 16. Limitations
@@ -1032,17 +1044,20 @@ def build() -> None:
                 "compromise an active graph run.",
             },
             {
-                "main": "Triage Heuristic Over-Routing (Mitigated, Target Evaluation Pinned) — The "
+                "main": "Triage Heuristic Over-Routing (Mitigated via Attestation Gate) — The "
                 "zero-LLM triage gate relies on a deterministic structural formula: (risk_hits * 3) "
                 "+ (api_imports * 2) + (LOC / 200) + (files / 5). During our initial baseline "
-                "testing, this raw linear accumulation triggered false positives on multi-file "
-                "architectures.",
+                "testing, this raw linear accumulation escalated some moderate multi-file codebases "
+                "(e.g. TR-HP-10) to the Heavy path on score alone.",
                 "subs": [
-                    ("Day 4 Optimization & Mitigation: ",
-                     "By tuning our HEAVY_SCORE composite configuration threshold from 8 to 10 in "
-                     "utils/complexity.py, we insulated the hot-path from standard metric bloat, "
-                     "dropping our false-positive rate to zero specifically across our 80-case "
-                     "golden validation dataset (see Section 15 Evaluation)."),
+                    ("Day 4 Resolution (gate, not threshold detuning): ",
+                     "We trialled raising HEAVY_SCORE 8->10 (which reaches 100% on the golden set) "
+                     "but did NOT adopt it -- detuning the threshold trades away recall, and for a "
+                     "review tool under-review is the worse failure. Instead we kept the eager "
+                     "HEAVY_SCORE = 8 (recall) and added a human attestation interrupt before the "
+                     "Heavy fan-out (Section 9.1) that surfaces the escalation metrics and gates the "
+                     "spend (cost control). Over-escalation is now cheap to decline; triage sits at "
+                     "a deliberate 98% (see Section 15 Evaluation)."),
                     ("Residual Limitation & Priority 1 Future Work (Two-Tiered Triage): ",
                      "The underlying linear-aggregation vulnerability still exists for unmodeled "
                      "extreme file layouts. To completely resolve this structurally, our primary "

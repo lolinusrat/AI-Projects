@@ -44,9 +44,9 @@ And critically — measuring this is what *surfaced a production outage*. The co
 
 "On Day 4 we prototyped fixes against *both* golden sets before changing any production code.
 
-**[SHOW: the code diff in `utils/complexity.py` — `HEAVY_SCORE = 8` changed to `10`, with the Lever-1 comment.]**
+**[SHOW: the `interrupt_before=HEAVY_PATH_GATE` line in `graph.py`, then the attestation panel in the app UI showing the triage metrics.]**
 
-Lever 1 targets Mode A: we raised the composite-score cutoff from eight to ten. We verified no genuinely-HEAVY case relies on the score trigger alone, so this is a zero-regression change — it reclassifies `TR-HP-10` correctly and touches nothing else.
+Lever 1 targeted Mode A — raise the score cutoff from eight to ten — and on the golden set that hits a hundred percent. But we *didn't* adopt it. Detuning the threshold trades away recall, and for a review tool the dangerous failure is *under*-reviewing — a missed bug — not over-reviewing. So instead of a threshold, we changed the architecture: a human attestation gate. The graph now interrupts *before* the expensive matrix, surfaces the exact escalation metrics, and runs the heavy review only on sign-off. The threshold stays at the eager eight for recall; the gate is the cost control. `TR-HP-10` escalating is now acceptable by design — which is why we sit at a deliberate ninety-eight percent, not a tuned hundred.
 
 **[SHOW: the prototype table row for `L2_risk_floor(>=2)` — triage 44/50, security 42/50, regressions listed.]**
 
@@ -63,13 +63,13 @@ The correct engineering decision was to fix the *data*, not weaken the *guardrai
 ---
 
 **[3:30–End] — Delta Scoreboard & Production Sign-off**
-**[SHOW: the LangSmith Run Comparison view — `triage-formula-baseline` next to `triage-formula-optimized-v1`, the routing_match score moving 96% → 100%.]**
+**[SHOW: the LangSmith Run Comparison view — `triage-formula-baseline` next to `triage-formula-optimized-v1`, the routing_match score moving 96% → 98%.]**
 
-"Here's the final delta. Triage routing went from ninety-six to **one hundred percent** — two points from the Lever 1 formula change, two points from the `TR-EC-04` data correction. MCP sandbox held at one hundred percent. The zero-LLM routing decision stayed well under our fifty-millisecond bar at zero token cost.
+"Here's the final delta. Triage routing went from ninety-six to **ninety-eight percent** — the gain from the `TR-EC-04` data correction — meeting our ninety-eight-percent bar by design. MCP sandbox held at one hundred percent. The zero-LLM routing decision stayed well under our fifty-millisecond bar at zero token cost.
 
 **[SHOW: the Delta Scoreboard table from `DAY4_OPTIMIZATION_REPORT.md`.]**
 
-Most importantly, the seventy-to-eighty-times misroute cost class is **eliminated** — wasted token allocation on the optimized run is zero.
+And most importantly, the seventy-to-eighty-times Heavy path is now **human-gated** — it never runs without an attestation, so over-escalation costs a click, not a budget.
 
 **[SHOW: green check / the PR #6 page on GitHub.]**
 

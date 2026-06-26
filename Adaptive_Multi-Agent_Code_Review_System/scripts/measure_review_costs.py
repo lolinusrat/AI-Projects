@@ -82,7 +82,8 @@ def main() -> int:
 
     client = Client()
     project = os.getenv("LANGSMITH_PROJECT") or "default"
-    graph = build_graph()
+    # Batch measurement can't attest interactively — run Heavy end-to-end (one trace).
+    graph = build_graph(attest_heavy=False)
     batch = uuid.uuid4().hex[:8]
     batch_start = time.time()
 

@@ -29,8 +29,11 @@ Three advanced cycles:
      `test_runner_node` validates syntax and cycles back (max 3) on failure.
 
 Historical analytics are written by `db_logger_node` to a local SQLite DB.
-HITL: the graph interrupts after `db_logger_node`; the caller toggles
-`approved_by_user` and resumes with `invoke(None, config)`.
+HITL (two boundaries): the graph interrupts (1) *before* the Heavy fan-out
+(`HEAVY_PATH_GATE`) so a human attests before the expensive matrix runs — the
+caller resumes with `invoke(None, config)` — and (2) after `db_logger_node`,
+where the caller toggles `approved_by_user` and resumes again. The Light path is
+not gated by (1).
 
 LangSmith tracing: set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, and
 `LANGSMITH_PROJECT` in the environment; no code change is required to enable it.
@@ -79,6 +82,12 @@ MAX_CORRECTION_ATTEMPTS = 3
 # thread growth if that cap is ever raised.
 MAX_PATCH_CONCURRENCY = 4
 DEFAULT_ANALYTICS_DB_URL = "sqlite:///code_review_history.db"
+
+# The Heavy path's parallel fan-out (adversarial debate + specialist reviewers).
+# The graph interrupts *before* these nodes so a human must attest BEFORE the
+# expensive, 70–80×-cost Heavy matrix runs — the cheap Light path
+# (`quick_review_node`) is deliberately left ungated. See `build_graph`.
+HEAVY_PATH_GATE = ["accuser_node", "security_reviewer_node", "test_reviewer_node"]
 
 
 # ---------------------------------------------------------------------------
@@ -571,7 +580,7 @@ def triage_node(state: CodeReviewState) -> Dict[str, object]:
 def route_by_complexity(state: CodeReviewState) -> Union[str, List[str]]:
     if state.get("route") == "light":
         return "quick_review_node"
-    return ["accuser_node", "security_reviewer_node", "test_reviewer_node"]
+    return HEAVY_PATH_GATE
 
 
 # ---------------------------------------------------------------------------
@@ -1028,7 +1037,14 @@ def _make_checkpointer():
 # ---------------------------------------------------------------------------
 
 
-def build_graph(checkpointer=None):
+def build_graph(checkpointer=None, *, attest_heavy: bool = True):
+    """Compile the review graph.
+
+    `attest_heavy` (default True) installs the pre-Heavy human-attestation interrupt
+    (`HEAVY_PATH_GATE`). Non-interactive/batch callers that can't attest — e.g. the
+    cost-measurement harness or CI — pass ``attest_heavy=False`` to run the Heavy
+    path end-to-end in a single trace.
+    """
     builder = StateGraph(CodeReviewState)
 
     builder.add_node("triage_node", triage_node)
@@ -1051,7 +1067,7 @@ def build_graph(checkpointer=None):
     builder.add_conditional_edges(
         "triage_node",
         route_by_complexity,
-        ["accuser_node", "security_reviewer_node", "test_reviewer_node", "quick_review_node"],
+        HEAVY_PATH_GATE + ["quick_review_node"],
     )
 
     # Heavy path: adversarial debate + parallel specialists -> compiler.
@@ -1084,9 +1100,18 @@ def build_graph(checkpointer=None):
     )
     builder.add_edge("finalize_node", END)
 
-    # Interrupt AFTER analytics logging — pause for human approval.
+    # Two human-in-the-loop boundaries, both surfaced *during* the control flow:
+    #  • interrupt_before the Heavy fan-out (`HEAVY_PATH_GATE`) — a human attests
+    #    BEFORE the expensive 70–80×-cost adversarial matrix executes, so the Heavy
+    #    path never fires without sign-off. The Light path is ungated.
+    #  • interrupt_after `db_logger_node` — the existing post-draft curation gate,
+    #    where the human keeps/rejects findings before the report is finalized.
+    # Both are durable across the pause via the checkpointer (`_make_checkpointer`,
+    # MemorySaver by default; SqliteSaver when configured) so state survives the
+    # interruption and the caller resumes with `invoke(None, config)`.
     return builder.compile(
         checkpointer=checkpointer or _make_checkpointer(),
+        interrupt_before=HEAVY_PATH_GATE if attest_heavy else [],
         interrupt_after=["db_logger_node"],
     )
 
@@ -1121,9 +1146,18 @@ if __name__ == "__main__":
 
     graph.invoke(initial, config)
     paused = graph.get_state(config)
+
+    # (1) Heavy-path attestation gate: this demo routes Heavy (risk keyword), so the
+    # graph pauses BEFORE the expensive matrix. Attest, then resume to the draft.
+    if set(paused.next) & set(HEAVY_PATH_GATE):
+        print(f"=== Attestation: paused before Heavy matrix {paused.next} — attesting ===")
+        graph.invoke(None, config)
+        paused = graph.get_state(config)
+
     print(f"=== Route: {paused.values.get('route')} (paused before {paused.next}) ===\n")
     print(paused.values.get("final_report"))
 
+    # (2) Post-draft curation gate: approve and resume to the finalized report.
     graph.update_state(config, {"approved_by_user": True})
     final = graph.invoke(None, config)
     print("\n=== Final ===\n")
