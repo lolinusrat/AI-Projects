@@ -1,6 +1,6 @@
 ---
 
-### PART 1: FINAL EVALUATION REPORT
+### FINAL EVALUATION REPORT
 
 **Project:** Adaptive Multi-Agent Code Review System — Triage Router Agent & MCP Ingestion Server
 **Evaluation window:** 4-day cycle (framework → baseline → failure clustering → optimization)
@@ -133,6 +133,4 @@ If promoted to live environment traffic, the platform will trigger high-priority
 
 ---
 
-### PART 2: LOOM WALKTHROUGH SCRIPT
-
-The 3–5 minute Loom voiceover script (with on-screen / LangSmith visual cues) now lives in its own file: **[LOOM_WALKTHROUGH_SCRIPT.md](LOOM_WALKTHROUGH_SCRIPT.md)**.
+> The 3–5 minute Loom voiceover walkthrough script is maintained separately in [LOOM_WALKTHROUGH_SCRIPT.md](LOOM_WALKTHROUGH_SCRIPT.md).
