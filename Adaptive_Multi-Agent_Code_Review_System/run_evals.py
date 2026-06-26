@@ -243,6 +243,32 @@ def export_results_csv(client, label, dataset, target, predicted_key, csv_name) 
     return rows
 
 
+def export_workbook(sheets: dict[str, list[dict]], path: Path) -> None:
+    """Write one .xlsx workbook (a sheet per pipeline). Optional — no-ops with a
+    note if `openpyxl` isn't installed (the CSVs are always written regardless)."""
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Font
+    except ImportError:
+        log.info("xlsx export skipped — `pip install openpyxl` (CSVs already written).")
+        return
+    wb = Workbook()
+    wb.remove(wb.active)
+    for name, rows in sheets.items():
+        ws = wb.create_sheet(name[:31])
+        ws.append(CSV_COLUMNS)
+        for cell in ws[1]:
+            cell.font = Font(bold=True)
+        for r in rows:
+            ws.append([r.get(c) for c in CSV_COLUMNS])
+        ws.freeze_panes = "A2"
+    if not wb.sheetnames:
+        wb.create_sheet("results")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+    log.info("exported workbook -> %s  (%d sheet(s))", path, len(sheets))
+
+
 # ---------------------------------------------------------------------------
 # Runner
 # ---------------------------------------------------------------------------
@@ -266,7 +292,7 @@ def run_pipeline(client: Client, label: str, names: tuple[str, str],
     dataset = _resolve_dataset(client, names)
     if dataset is None:
         log.warning("[%s] no dataset found among %s — skipping.", label, names)
-        return False
+        return False, []
 
     log.info("[%s] running evaluate() on '%s' (prefix=%s)...", label, dataset, prefix)
     ok = False
@@ -285,26 +311,33 @@ def run_pipeline(client: Client, label: str, names: tuple[str, str],
         log.exception("[%s] ❌ evaluate() failed: %s", label, exc)
 
     # Tabular export (local compute over the same dataset; independent of the run).
+    rows: list[dict] = []
     try:
-        export_results_csv(client, label, dataset, target, predicted_key, csv_name)
+        rows = export_results_csv(client, label, dataset, target, predicted_key, csv_name)
     except Exception as exc:  # noqa: BLE001 — export must not abort the run
         log.exception("[%s] ❌ CSV export failed: %s", label, exc)
-    return ok
+    return ok, rows
 
 
 def main() -> int:
     client = Client()
     log.info("Starting deterministic evaluations (triage router + MCP server).")
 
-    ok_triage = run_pipeline(
+    ok_triage, triage_rows = run_pipeline(
         client, "TRIAGE", TRIAGE_DATASETS,
         target_triage_router, evaluate_routing_match, "triage-formula-optimized-v1",
         predicted_key="predicted_route", csv_name="triage_routing_results.csv",
     )
-    ok_mcp = run_pipeline(
+    ok_mcp, mcp_rows = run_pipeline(
         client, "MCP", MCP_DATASETS,
         target_mcp_server, evaluate_mcp_action_match, "mcp-sandbox-optimized-v1",
         predicted_key="predicted_action", csv_name="mcp_sandbox_results.csv",
+    )
+
+    # Combined .xlsx workbook (one sheet per layer) alongside the per-layer CSVs.
+    export_workbook(
+        {"Triage_Routing": triage_rows, "MCP_Sandbox": mcp_rows},
+        RESULTS_DIR / "eval_results.xlsx",
     )
 
     log.info("Summary: triage=%s, mcp=%s",

@@ -68,3 +68,4 @@ Recommended controls for live deployment, so upstream API changes or silent prov
 - **Day-by-day analysis:** DAY3_FAILURE_ANALYSIS.md, DAY4_OPTIMIZATION_REPORT.md
 - **Loom walkthrough script:** LOOM_WALKTHROUGH_SCRIPT.md
 - **Eval harness:** `run_evals.py`, `upload_datasets.py`, `evals/` (golden datasets + report); offline gate `tests/test_triage_eval.py`
+- **Exported scored results (rubric tabular format):** `eval_results/triage_routing_results.csv`, `eval_results/mcp_sandbox_results.csv`, and the combined `eval_results/eval_results.xlsx` — columns: `Case_ID · Ground_Truth_Route · Model_Predicted_Route · PASS/FAIL · Latency (ms) · Failure_Category`. (Distinct from the *input* golden datasets in `evals/Golden_dataset/` — these are the *scored predictions*.)
