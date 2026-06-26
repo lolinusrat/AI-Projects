@@ -109,10 +109,18 @@ def build() -> None:
     # Triage (deterministic router) — also clones via MCP + builds the manifest
     _node(ax, 50, 76, 32, 5.5, "triage_node", "MCP clone → manifest · score → heavy | light", "deterministic")
     _text(ax, 50, 72.2, "route_by_complexity", size=7, color=MUTE, style="italic")
-    _arrow(ax, (40, 76), (24, 71), color=AGENTIC)
+    # LIGHT branch — ungated, straight to quick_review.
     _arrow(ax, (60, 76), (79, 71), color=AGENTIC)
-    _text(ax, 20, 72, "HEAVY", size=8, color=AGENTIC, weight="bold")
     _text(ax, 82, 72, "LIGHT", size=8, color=AGENTIC, weight="bold")
+
+    # HEAVY branch — passes through a human ATTESTATION INTERRUPT before the matrix.
+    _text(ax, 7.5, 73.6, "HEAVY", size=8, color=AGENTIC, weight="bold")
+    _arrow(ax, (44, 73.2), (36, 72.6), color=AGENTIC)   # triage -> attestation gate
+    _box(ax, 5, 69.6, 64, 2.9, fc="#fdf3e2", ec=PAUSE, lw=1.7, radius=0.8, ls="--")
+    _text(ax, 37, 71.05,
+          "ATTEST INTERRUPT (HITL #1)  -  attest | override->light | reject  (before the ~70-80x heavy spend)",
+          size=6.3, color=PAUSE, weight="bold")
+    _arrow(ax, (16, 69.6), (13, 69), color=PAUSE)       # gate -> heavy specialists
 
     # Heavy path — four specialists in a clean row
     sy = 65.5
@@ -164,7 +172,7 @@ def build() -> None:
     # Interrupt — state pause boundary
     _arrow(ax, (50, 25.5), (50, 23), color=PAUSE, lw=2)
     _box(ax, 8, 18.3, 84, 4.4, fc="#fdf3e2", ec=PAUSE, lw=1.8, radius=0.9, ls="--")
-    _text(ax, 50, 20.5, "INTERRUPT  ·  state pause after db_logger  —  HITL curation (keep / reject findings + notes)",
+    _text(ax, 50, 20.5, "CURATE INTERRUPT (HITL #2)  ·  state pause after db_logger  —  keep / reject findings + notes",
           size=8, color=PAUSE, weight="bold")
 
     # Finalize (deterministic) on approve; reject halts the run

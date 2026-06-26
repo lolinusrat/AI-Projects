@@ -22,13 +22,13 @@ service, with no code changes between runs.
 ```
   START
     └─> triage_node            (MCP git_clone -> manifest; zero-LLM score -> heavy | light)
-          │ heavy: accuser -> defender ┐
-          │        security ───────────┼─> compiler (defer barrier)
-          │        tests ──────────────┘        │   (nodes lazily read files via MCP)
-          │ light: quick_review ─────────────────┤
+          │ heavy ─(ATTEST INTERRUPT: attest | override->light | reject)─> accuser -> defender ┐
+          │        security ───────────────────────────────────────────────┼─> compiler (defer barrier)
+          │        tests ──────────────────────────────────────────────────┘   │ (nodes lazily read via MCP)
+          │ light: quick_review ────────────────────────────────────────────────┤
           │                                       ▼  route_to_patch
           │            auto_patch <-> test_runner (max 3) -> db_logger
-          │                                              (INTERRUPT) -> approve/finalize | reject/halt
+          │                                              (CURATE INTERRUPT) -> approve/finalize | reject/halt
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) and `DESIGN_DOCUMENT.docx` for the full
@@ -40,7 +40,12 @@ design (incl. the architecture diagram).
   repo into a sandbox and serves `read_file` on demand, so the full codebase stays
   out of the checkpointed state and is loaded only when a node needs it.
 - **Complexity routing** — a zero-LLM triage scores LOC, file count, external API
-  imports, and safety-risk keywords to route heavy vs light.
+  imports, and safety-risk keywords to route heavy vs light, with a **dynamic
+  `heavy_cutoff`** tunable per run (UI slider / `RunnableConfig`).
+- **Heavy-path attestation gate (HITL #1)** — the graph interrupts *before* the
+  expensive adversarial matrix (`interrupt_before=HEAVY_PATH_GATE`) and surfaces the
+  exact escalation metrics, so a human can **Attest & Run Heavy**, **Override → Run
+  as Light** (skip the ~70–80× cost), or **Reject** — before any tokens are spent.
 - **Adversarial debate** — an accuser over-reports bugs; a defender filters false
   positives (recall → precision).
 - **Self-correction loop** — auto-patches critical bugs and validates syntax
@@ -48,9 +53,9 @@ design (incl. the architecture diagram).
 - **Historical analytics + trends dashboard** — every run is logged to SQLite via
   SQLAlchemy, and the UI reads it back into a **Cross-Run Analytics & Trends** panel
   (findings-over-time, runs-by-language, heavy-vs-light).
-- **Human-in-the-loop curation** — the graph interrupts after logging; you keep
-  or reject each finding individually and add notes, and the report is
-  re-compiled from only the findings you accept.
+- **Human-in-the-loop curation (HITL #2)** — the graph interrupts again after
+  logging; you keep or reject each finding individually and add notes, and the
+  report is re-compiled from only the findings you accept.
 - **Non-invasive remediation** — the system never writes to your repo; it exports
   a `git apply`-able diff + curated report you ship through your own branch/PR/CI.
   See [REMEDIATION_WORKFLOW.md](REMEDIATION_WORKFLOW.md).
@@ -122,9 +127,11 @@ model you pass a `repo_url` + an isolated `workspace_path`; triage clones via th
 MCP server and downstream nodes read files lazily:
 
 ```python
-from graph import build_run_config, graph
+from graph import (
+    build_run_config, graph, handle_heavy_attestation, handle_override_to_light,
+)
 
-config = build_run_config("run-1", "https://github.com/owner/repo")
+config = build_run_config("run-1", "https://github.com/owner/repo", heavy_cutoff=8)
 graph.invoke({
     "repo_url": "https://github.com/owner/repo",
     "workspace_path": ".tmp_repos/run-1",   # isolated sandbox; cloned into via MCP
@@ -133,7 +140,14 @@ graph.invoke({
     "approved_by_user": False,
 }, config)
 
-draft = graph.get_state(config).values["final_report"]   # paused at HITL interrupt
+# HITL #1 — Heavy routes pause BEFORE the matrix at the attestation gate.
+snap = graph.get_state(config)
+if "accuser_node" in (snap.next or ()):          # escalated to Heavy
+    handle_heavy_attestation("run-1")            # attest -> run the matrix
+    # ...or skip the ~70-80x cost: handle_override_to_light("run-1")
+
+# HITL #2 — curation gate after the draft is logged.
+draft = graph.get_state(config).values["final_report"]
 graph.update_state(config, {"approved_by_user": True})
 final = graph.invoke(None, config)["final_report"]
 ```

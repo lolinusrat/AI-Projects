@@ -37,7 +37,16 @@ from graph import (
     handle_override_to_light,
     load_review_files,
 )
-from utils.complexity import HEAVY_SCORE
+from utils.complexity import (
+    FILES_PER_POINT,
+    HEAVY_API_IMPORTS,
+    HEAVY_FILE_COUNT,
+    HEAVY_LOC,
+    HEAVY_SCORE,
+    LOC_PER_POINT,
+    WEIGHT_API,
+    WEIGHT_RISK,
+)
 
 from utils.analytics import (
     findings_over_time,
@@ -114,17 +123,31 @@ def render_triage_metrics(profile: dict | None, route: str | None) -> None:
         return
     bd = profile.get("score_breakdown") or {}
     score = profile.get("score")
+    loc = profile.get("total_loc", 0)
+    files = profile.get("file_count", 0)
+    risk = profile.get("risk_hits", 0)
+    api = profile.get("api_imports", 0)
+    cutoff = profile.get("heavy_score", HEAVY_SCORE)
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Lines of code", profile.get("total_loc"))
-    c2.metric("Files", profile.get("file_count"))
-    c3.metric("Risk-keyword hits", profile.get("risk_hits"))
-    c4.metric("External API imports", profile.get("api_imports"))
+    c1.metric("Lines of code", loc)
+    c2.metric("Files", files)
+    c3.metric("Risk-keyword hits", risk)
+    c4.metric("External API imports", api)
 
-    cutoff = profile.get("heavy_score", HEAVY_SCORE)
+    # Composite score, with the exact derivation of each weighted component.
+    st.markdown(
+        f"**Composite score {score}** = "
+        f"risk {bd.get('risk', 0)} ({risk}×{WEIGHT_RISK}) + "
+        f"api {bd.get('api', 0)} ({api}×{WEIGHT_API}) + "
+        f"loc {bd.get('loc', 0)} ({loc}//{LOC_PER_POINT}) + "
+        f"files {bd.get('files', 0)} ({files}//{FILES_PER_POINT})  ·  Heavy cutoff ≥ {cutoff}"
+    )
     st.caption(
-        f"Composite score **{score}** = risk {bd.get('risk', 0)} + api {bd.get('api', 0)} "
-        f"+ loc {bd.get('loc', 0)} + files {bd.get('files', 0)}  ·  Heavy cutoff ≥ {cutoff}"
+        f"How it's computed: `risk_hits×{WEIGHT_RISK} + api_imports×{WEIGHT_API} + "
+        f"LOC//{LOC_PER_POINT} + files//{FILES_PER_POINT}`. Routes **HEAVY** if the score "
+        f"reaches the cutoff (≥ {cutoff}) **or** any direct trigger fires — any risk keyword, "
+        f"LOC > {HEAVY_LOC}, files > {HEAVY_FILE_COUNT}, or API imports ≥ {HEAVY_API_IMPORTS}."
     )
 
     triggers = profile.get("triggers") or []
@@ -135,8 +158,11 @@ def render_triage_metrics(profile: dict | None, route: str | None) -> None:
 
     keywords = profile.get("matched_risk_keywords") or []
     if keywords:
-        shown = ", ".join(keywords[:12]) + ("…" if len(keywords) > 12 else "")
-        st.caption(f"↳ Risk keywords matched: {shown}")
+        # Render each matched pattern as inline code (cleanly handles trailing
+        # spaces / "(" in patterns like `select `, `query(`, `insert into`).
+        shown = " · ".join(f"`{k.strip()}`" for k in keywords[:12])
+        more = f"  (+{len(keywords) - 12} more)" if len(keywords) > 12 else ""
+        st.markdown(f"**Risk keywords matched:** {shown}{more}")
 
 
 def render_report(markdown: str) -> None:
