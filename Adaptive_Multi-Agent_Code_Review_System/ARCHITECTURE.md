@@ -453,7 +453,7 @@ The curation gate uses **per-finding curation** rather than a single yes/no:
 > the endpoint can't satisfy structured output the node degrades to an empty report
 > and `finalize_node` falls back to the prior report.
 
-### 9.1 Remediation & Deployment Workflow (non-invasive by design)
+### 9.3 Remediation & Deployment Workflow (non-invasive by design)
 
 The system is **advisory**: it emits artifacts and **never writes to, commits to,
 or pushes to the reviewed repository**. This preserves workspace trust and leaves

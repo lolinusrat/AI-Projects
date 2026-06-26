@@ -14,7 +14,7 @@ import datetime as _dt
 from pathlib import Path
 
 from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -72,32 +72,33 @@ def _numbers(doc: Document, items: list[str]) -> None:
         doc.add_paragraph(item, style="List Number")
 
 
-def _add_toc(doc: Document) -> None:
-    heading = doc.add_paragraph("Table of Contents")
-    heading.runs[0].bold = True
-    heading.runs[0].font.size = Pt(14)
-    p = doc.add_paragraph()
-    run = p.add_run()
-    begin = OxmlElement("w:fldChar")
-    begin.set(qn("w:fldCharType"), "begin")
-    instr = OxmlElement("w:instrText")
-    instr.set(qn("xml:space"), "preserve")
-    instr.text = 'TOC \\o "1-3" \\h \\z \\u'
-    sep = OxmlElement("w:fldChar")
-    sep.set(qn("w:fldCharType"), "separate")
-    placeholder = OxmlElement("w:t")
-    placeholder.text = "Right-click → Update Field (or press F9) to build the table of contents."
-    end = OxmlElement("w:fldChar")
-    end.set(qn("w:fldCharType"), "end")
-    for el in (begin, instr, sep, placeholder, end):
-        run._r.append(el)
+def _insert_static_toc(doc: Document) -> None:
+    """Insert a STATIC table of contents (renders in any viewer, no field update).
 
+    Built AFTER the body so it scans the real headings — every level-1 / level-2
+    section (their numbers are already in the heading text) — and inserts itself
+    right before "1. Overview", followed by a page break.
+    """
+    entries = [
+        (p.style.name, p.text)
+        for p in doc.paragraphs
+        if p.style.name in ("Heading 1", "Heading 2")
+    ]
+    first_h1 = next(p for p in doc.paragraphs if p.style.name == "Heading 1")
 
-def _set_update_fields_on_open(doc: Document) -> None:
-    settings = doc.settings.element
-    update = OxmlElement("w:updateFields")
-    update.set(qn("w:val"), "true")
-    settings.append(update)
+    title = first_h1.insert_paragraph_before("Table of Contents")
+    title.runs[0].bold = True
+    title.runs[0].font.size = Pt(16)
+
+    for style, text in entries:
+        is_sub = style == "Heading 2"
+        line = first_h1.insert_paragraph_before(("\t" if is_sub else "") + text)
+        run = line.runs[0]
+        run.font.size = Pt(10) if is_sub else Pt(11)
+        run.bold = not is_sub
+
+    pb = first_h1.insert_paragraph_before()
+    pb.add_run().add_break(WD_BREAK.PAGE)
 
 
 # --- document body ----------------------------------------------------------
@@ -116,9 +117,6 @@ def build() -> None:
     sub.runs[0].font.color.rgb = RGBColor(0x40, 0x40, 0x40)
     meta = doc.add_paragraph(f"Version 3.0  ·  {_dt.date.today():%B %d, %Y}")
     meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    doc.add_page_break()
-
-    _add_toc(doc)
     doc.add_page_break()
 
     # 1. Overview
@@ -255,9 +253,9 @@ def build() -> None:
         "triage_node ─ zero-LLM complexity profile → heavy | light\n"
         "  │ route_by_complexity\n"
         "  │\n"
-        "  ├─ HEAVY ─┬─ accuser_node ─► defender_node ─┐\n"
-        "  │         ├─ security_reviewer_node ────────┼─► compiler_node  (defer = barrier)\n"
-        "  │         └─ test_reviewer_node ────────────┘         │\n"
+        "  ├─ HEAVY ─(ATTEST INTERRUPT)─┬─ accuser_node ─► defender_node ─┐\n"
+        "  │                            ├─ security_reviewer_node ───────┼─► compiler_node  (defer = barrier)\n"
+        "  │                            └─ test_reviewer_node ───────────┘         │\n"
         "  │                                                     │\n"
         "  └─ LIGHT ──── quick_review_node ──────────────────────┤\n"
         "                                                        ▼\n"
@@ -304,8 +302,12 @@ def build() -> None:
             "files, auto_patch_node rewrites them and test_runner_node validates syntax (off-host "
             "in an E2B micro-VM when configured, §3.9); on failure it increments correction_attempts "
             "and cycles back (max 3). The patched code is appended to the report so the fix is visible.",
-            "Analytics + HITL — db_logger_node writes a SQLite row, then the graph interrupts; "
-            "on resume route_after_approval -> finalize_node (approve) or END (reject).",
+            "HITL gate #1 (cost) — on the HEAVY route the graph interrupts BEFORE the matrix "
+            "(interrupt_before=HEAVY_PATH_GATE); the UI shows the escalation metrics and runs the "
+            "expensive specialists only on human attestation. The LIGHT route is not gated.",
+            "Analytics + HITL gate #2 (curation) — db_logger_node writes a SQLite row, then the "
+            "graph interrupts again; on resume route_after_approval -> finalize_node (approve) or "
+            "END (reject).",
         ],
     )
 
@@ -550,6 +552,9 @@ def build() -> None:
             "clones via the MCP git_clone tool into the sandbox, records the file_manifest, and "
             "infers target_language from it.",
             "Triage — triage_node scores the (transiently read) files and sets route.",
+            "Attestation gate (heavy only) — the graph interrupts BEFORE the matrix; the UI shows "
+            "the escalation metrics and the expensive specialists run only after the human attests "
+            "(invoke(None, config)). The light route skips this gate.",
             "Review — heavy: accuser -> defender debate + security/tests, consolidated by "
             "compiler_node. light: one quick_review_node call.",
             "Self-correction — if files are designated, auto_patch_node <-> test_runner_node "
@@ -761,8 +766,8 @@ def build() -> None:
         "empty report and finalize_node falls back to the prior report."
     )
 
-    # 9.1 Remediation & deployment workflow
-    doc.add_heading("9.1 Remediation & Deployment Workflow", level=2)
+    # 9.3 Remediation & deployment workflow
+    doc.add_heading("9.3 Remediation & Deployment Workflow", level=2)
     doc.add_paragraph(
         "The system is advisory: it emits artifacts and never writes to, commits "
         "to, or pushes to the reviewed repository. This preserves workspace trust "
@@ -1199,7 +1204,7 @@ def build() -> None:
         ],
     )
 
-    _set_update_fields_on_open(doc)
+    _insert_static_toc(doc)  # built from the real headings, after the body
     doc.save(OUTPUT)
     print(f"Wrote {OUTPUT}")
 
