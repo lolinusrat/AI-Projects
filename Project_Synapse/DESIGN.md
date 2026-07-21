@@ -6,16 +6,27 @@
 > style guides, and executive decision logs — in a side-by-side Streamlit
 > comparison dashboard, targeting **95% faithfulness** and **90% relevance**.
 
+> **Distributable version:** [`Project_Synapse_Design.docx`](Project_Synapse_Design.docx)
+> is the primary, shareable form of this design document (~31 pages, with the
+> architecture diagram embedded). This markdown file is its source of truth —
+> regenerate the docx with **`python build_design_docx.py`** (converts the
+> mermaid diagrams to Word-readable ASCII, shrinks the code font so wide diagrams
+> fit, adds per-section page breaks, and keeps the table-of-contents links live).
+
 ---
 
 ## Table of Contents
 
+- [Executive Summary](#executive-summary)
 - [1. Overview](#1-overview)
   - [1.1 The problem](#11-the-problem)
   - [1.2 What Project Synapse is](#12-what-project-synapse-is)
 - [2. System Architecture](#2-system-architecture)
   - [2.1 Component map](#21-component-map)
   - [2.2 Technology stack](#22-technology-stack)
+  - [2.3 Architecture decisions (ADRs)](#23-architecture-decisions-adrs)
+  - [2.4 Operational architecture (request path)](#24-operational-architecture-request-path)
+  - [2.5 The AI engineering lifecycle](#25-the-ai-engineering-lifecycle)
 - [3. Data Model](#3-data-model)
   - [3.1 Entities (graph node kinds)](#31-entities-graph-node-kinds)
   - [3.2 Relationship schema (13 edge types, 75 edges)](#32-relationship-schema-13-edge-types-75-edges)
@@ -35,18 +46,71 @@
   - [7.7 Comparison Analysis — Vector RAG vs GraphRAG](#77-comparison-analysis--vector-rag-vs-graphrag)
   - [7.8 Adversarial evaluation & drift resistance](#78-adversarial-evaluation--drift-resistance)
   - [7.9 Tuning the LLM judge with LangSmith](#79-tuning-the-llm-judge-with-langsmith)
+  - [7.10 Testing strategy](#710-testing-strategy)
 - [8. Quality: Faithfulness & Relevance](#8-quality-faithfulness--relevance)
   - [8.1 The Refusal Path: Explicit "I Don't Know" Verification](#81-the-refusal-path-explicit-i-dont-know-verification)
 - [9. Performance Engineering](#9-performance-engineering)
+  - [9.1 Cost engineering](#91-cost-engineering)
 - [10. User Interface](#10-user-interface)
 - [11. Production Deployment (Pinecone + Neo4j + Gemini)](#11-production-deployment-pinecone--neo4j--gemini)
+  - [11.1 Production readiness scorecard](#111-production-readiness-scorecard)
+  - [11.2 Enterprise considerations](#112-enterprise-considerations)
 - [12. Limitations & Future Work](#12-limitations--future-work)
   - [12.1 Stateful UI Limitations: PyVis Temporary File Routing](#121-stateful-ui-limitations-pyvis-temporary-file-routing)
+  - [12.2 Roadmap](#122-roadmap)
 - [13. Techniques Compared — Capabilities & Trade-offs](#13-techniques-compared--capabilities--trade-offs)
   - [13.1 Retrieval / answering pipelines](#131-retrieval--answering-pipelines)
   - [13.2 Ingestion, evaluation & infrastructure techniques](#132-ingestion-evaluation--infrastructure-techniques)
   - [13.3 The honest bottom line](#133-the-honest-bottom-line)
-- [14. How to Run](#14-how-to-run)
+- [14. Lessons Learned](#14-lessons-learned)
+- [15. How to Run](#15-how-to-run)
+
+---
+
+## Executive Summary
+
+**Objective.** Design, evaluate and productionise a GraphRAG platform that answers
+complex multi-hop enterprise questions more accurately than conventional Vector
+RAG — while staying observable, measurable, and deployable on managed
+infrastructure.
+
+**What was built**
+
+| # | Contribution | Where |
+|---|---|---|
+| 1 | Three retrieval architectures on one corpus — Vector RAG, Metadata-Filtered, Stateful GraphRAG | §4, §6, §5 |
+| 2 | Two interchangeable engines behind one pipeline contract — in-memory (FAISS + NetworkX) and production (Pinecone + Neo4j + Gemini) | §2.1, §11 |
+| 3 | Evaluation harness: 7 scenarios, recall + token accounting, reproducible via one command | §7.1 |
+| 4 | AI evaluation pipeline: independent-family LLM judge, tuned against LangSmith traces | §7.9 |
+| 5 | Adversarial suite with a **drift-resistance** metric (false premise / false attribution / under-specified) | §7.8 |
+| 6 | Dynamic graph ingestion — LLM discovers typed edges from raw briefs, graded against curated ground truth | §5.1 |
+| 7 | Global GraphRAG — community detection → summaries → map-reduce for corpus-wide questions | §5.2 |
+| 8 | Interactive engineering dashboard with live PyVis reasoning-path rendering | §10 |
+
+**Results** — full 7-scenario suite at the deliberately tight `RETRIEVER_K = 2`,
+scored by an independent Qwen3-32B judge:
+
+| Metric | Vector RAG | Metadata-Filtered | GraphRAG |
+|---|---|---|---|
+| Recall | 83.3% | 92.9% | **100%** |
+| Faithfulness (0–100) | 99 | 99 | **100** |
+| Relevance (0–100) | 99 | 99 | **100** |
+| Drift resistance | 100% | 100% | 100% |
+| Token cost | **1×** (1,840) | ~2.4× (4,385) | ~4.3× (7,919) |
+| Explainability | opaque chunk list | filter + chunks | **explicit traversal path** |
+
+**Key learnings** (expanded in §14)
+
+- **GraphRAG is not universally better.** It wins on multi-hop, robustness and
+  auditability — and costs ~4× the tokens plus a graph to maintain.
+- **Retrieval budget is the dominant lever.** Raising `k` from 2 → 3 recovers
+  every locally-retrievable answer; hybrid and reranking are situational.
+- **Hybrid retrieval is a trade, not a free win** — it lifted one scenario and
+  demoted another at every budget tested.
+- **Evaluation is the product.** Without an independent judge and adversarial
+  cases, none of the above claims would be defensible.
+- **Explainability has operational value**, not just demo value: the visible
+  reasoning path is what makes an answer reviewable by a human.
 
 ---
 
@@ -179,6 +243,156 @@ stack and §5 for the GraphRAG state machine.
 > high-frequency call (3+ per question); embedding is one query per question.
 > Measured latency: Nebius generation **~1.5s**, Nebius embedding **~14.7s**.
 > So Nebius lands on generation, embeddings stay local — the fast combination.
+
+### 2.3 Architecture decisions (ADRs)
+
+§2.2 records *what* was chosen. This section records *why*, and what was rejected.
+Each decision is scoped to this system's constraints — a single-corpus,
+demo-to-production knowledge platform — not to a universal recommendation.
+
+**ADR-1 — Orchestration: LangGraph**
+
+| Option | Why not |
+|---|---|
+| Plain Python functions | No inspectable state; the refusal short-circuit and the extract→link→generate stages become implicit control flow that can't be traced or resumed |
+| CrewAI | Role/agent abstraction optimised for autonomous collaboration; this pipeline is a **deterministic 3-step graph**, not a negotiation between agents |
+| AutoGen | Conversation-centric multi-agent loops; adds non-determinism where the requirement is a fixed, auditable path |
+| Semantic Kernel | Strong planner + .NET-first ecosystem; weaker fit with the LangChain/LCEL chains and Pydantic structured output already in use |
+
+**Decision.** LangGraph. The retrieval path is a *state machine*, not an agent
+swarm: a typed `GraphRAGState` makes every intermediate (`extracted_entities`,
+`seed_nodes`, `graph_facts`) inspectable, which is what lets Node 3 apply a
+**deterministic refusal** when the traversal returns nothing (§8.1). It also
+composes natively with the LCEL chains and shares the LangSmith trace tree used
+to tune the judge (§7.9). Cost: more ceremony than a plain function.
+
+**ADR-2 — Graph store: NetworkX locally, Neo4j in production**
+
+| Option | Why not (as the *only* store) |
+|---|---|
+| Neo4j only | Requires a running database for every unit of local work — it would make the eval harness un-runnable on a laptop or in a cold checkout |
+| Memgraph | Cypher-compatible and faster in-memory, but adds an operational dependency without changing the traversal semantics this system needs |
+| RDF / SPARQL triplestore | Correct for open-world, schema-federated data; overweight for a 13-relation closed vocabulary, and the tooling burden isn't repaid |
+
+**Decision.** Both, behind one contract. NetworkX `MultiDiGraph` gives zero-setup
+typed directed edges for development and evaluation; Neo4j Aura provides native
+2-hop Cypher and durability in production. The traversal is the *only* thing that
+differs (Python BFS vs Cypher), and both engines return the same
+`{"answer", "retrieved_context"}` shape — so the UI and harness never learn which
+is behind them (§2.1). This is what made the production port a swap rather than a
+rewrite.
+
+**ADR-3 — Vector store: FAISS locally, Pinecone in production**
+
+| Option | Why not |
+|---|---|
+| pgvector | Attractive if Postgres were already in the stack (one datastore, transactional writes); it isn't here, so it means operating a database purely for vectors |
+| Weaviate | Comparable hybrid + filtering capability; self-hosting is real operational cost, and its managed tier offered no decisive advantage for this workload |
+| Chroma | Excellent for local dev, but overlaps entirely with what FAISS already does here — and its managed story is less mature than Pinecone's |
+
+**Decision.** FAISS in-memory with an on-disk index cache (§9) for development;
+Pinecone serverless for production, chosen for **metadata filtering** (the
+production form of §6) and zero cluster management. The dimension is derived from
+the embedder rather than hard-coded, and the index auto-recreates on mismatch
+(§11) — the failure mode this most needed to design out.
+
+**ADR-4 — Embeddings: local FastEmbed**
+
+| Option | Why not |
+|---|---|
+| OpenAI `text-embedding-3` | Strong quality, but adds a third provider, a per-query network hop, and billing on the highest-frequency path |
+| Nebius `Qwen3-Embedding-8B` | **Measured at ~14.7s/query** and 8+ minutes to embed the corpus — disqualifying (§9) |
+| Gemini `gemini-embedding-001` | Chosen *for production* (3072-dim, ~0.8s); locally it still requires a key and a network hop for every run of the harness |
+| `sentence-transformers` | **Measured ~41s of import weight** (torch + transformers) for no retrieval-quality gain at this corpus size (§9) |
+
+**Decision.** FastEmbed `BAAI/bge-small-en-v1.5` (ONNX, no torch) locally, Gemini
+in production, selected by `embeddings_factory.make_embeddings()` so seeding and
+serving can never drift apart. This is the decision with the largest measured
+payoff in the project: startup fell from ~60s to ~5s, and the local path needs no
+key and no network at all.
+
+**Cross-cutting principle.** Every one of these is a *two-implementation*
+decision behind a single interface. That is the actual architectural stance of
+the system: **swap stores, not logic** — which is what makes the local engine a
+faithful proxy for production rather than a separate toy.
+
+### 2.4 Operational architecture (request path)
+
+§2.1 maps the modules. This is the runtime path a single question takes, and the
+control points on it:
+
+```
+   Developer / analyst
+            │
+            ▼
+ ┌──────────────────────┐
+ │ UI (Streamlit)       │  scenario or free-text question; Local/Global toggle
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐
+ │ Pipeline contract    │  run_vector_* | run_graph_* | run_metadata_*
+ │ {answer, context}    │  ← the seam that hides in-memory vs production
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐
+ │ Retrieval            │  dense top-k  ·  [BM25 fuse] · [rerank] · [kind filter]
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐
+ │ Graph traversal      │  extract → link (fuzzy cascade) → 2-hop BFS / Cypher
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐
+ │ Guardrail gate       │  empty context ⇒ DETERMINISTIC REFUSAL (no LLM call)
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐
+ │ Generation (LLM)     │  Llama-3.3-70B · temperature 0 · grounding prompt
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐
+ │ Evaluation           │  recall · faithfulness · relevance · drift (Qwen3-32B)
+ └──────────┬───────────┘
+            ▼
+ ┌──────────────────────┐
+ │ Observability        │  LangSmith traces · token accounting per pipeline
+ └──────────┬───────────┘
+            ▼
+   Response + reasoning path (PyVis) + scoreboard
+```
+
+Two properties are worth naming. First, the **guardrail gate sits before
+generation**, not after it — refusal is a control-flow decision, not something
+the model is asked to volunteer. Second, **evaluation is on the request path**,
+not a batch job: clicking a scenario in the dashboard runs both pipelines *and*
+the judge, so every answer arrives already scored.
+
+### 2.5 The AI engineering lifecycle
+
+The sections of this document map onto a closed loop rather than a one-way
+pipeline:
+
+```
+  Knowledge  ─────────────►  Embedding  ─────────────►  Retrieval
+  (§3 corpus,               (§2.2 FastEmbed/Gemini,     (§4, §6, §7.5–7.6
+   §5.1 ingestion)           §9 cached index)            dense/hybrid/filter)
+                                                              │
+                                                              ▼
+  Continuous       ◄──── Feedback  ◄──── Observability ◄──── Context assembly
+  improvement            (§7.9 judge     (§7.9 LangSmith,     (§5 graph facts +
+  (§12.2 roadmap)         prompt fixes)   token accounting)    document prose)
+      │                                        ▲                    │
+      │                                        │                    ▼
+      └──────────────────────────────────► Evaluation  ◄──── Guardrails ◄─ Generation
+                                          (§7 harness,      (§8.1 refusal,   (§5 Node 3,
+                                           §7.8 adversarial)  §7.8 drift)     temp 0)
+```
+
+The loop closed at least once in practice: LangSmith traces showed the judge
+rubber-stamping every answer with 100, the judge prompt was tightened, and the
+resulting scores became discriminating (§7.9). That feedback edge — observability
+changing the evaluator, which changes what counts as a passing answer — is the
+part of the lifecycle that is usually asserted and rarely demonstrated.
 
 ---
 
@@ -693,6 +907,45 @@ AI-grading-AI tuning loop. This keeps the headline faithfulness/relevance
 numbers (§8) honest: the judge is demonstrably discriminating, and we have the
 traces to prove how it got there.
 
+### 7.10 Testing strategy
+
+Everything above measures *answer quality*. That is one layer of a testing
+strategy, not the whole of it. This is the full picture, stated honestly —
+what exists today versus what a production deployment would require.
+
+| Layer | What it covers | Status |
+|---|---|---|
+| **Golden dataset** | 7 scenarios with gold target entities — the fixed benchmark every change is measured against (§7.1) | ✅ `compare.py` |
+| **Benchmark suite** | Recall / faithfulness / relevance / tokens across all three pipelines, one command | ✅ `compare.py` |
+| **Adversarial testing** | False-premise, false-attribution, under-specified inputs scored for drift resistance (§7.8) | ✅ `compare.py` |
+| **Refusal / negative testing** | Out-of-bounds question must decline, verified deterministically (§8.1) | ✅ Scenario 4 |
+| **Pipeline (end-to-end)** | Full question → retrieval → traversal → generation path, both engines | ✅ `compare.py` / `compare_production.py` |
+| **Ingestion accuracy** | Discovered graph graded against curated ground truth (§5.1) | ✅ `graph_builder.py` |
+| **Production smoke** | Both live pipelines against Pinecone + Neo4j after a deploy or reseed | ✅ `app_production.py` |
+| **Unit** | Linker cascade (exact → substring → fuzzy → fallback), metadata filter construction, `JudgeScore` coercion | ❌ **Gap** — highest-value next test work |
+| **Integration** | Store adapters in isolation: FAISS/Pinecone round-trip, Neo4j Cypher traversal shape | ❌ Gap |
+| **Regression** | Metrics gated in CI so a prompt or `k` change can't silently reduce recall | ❌ Gap — needs CI first |
+| **Performance / load** | Concurrency behaviour, p95 latency under parallel sessions | ❌ Gap |
+| **Chaos** | Provider timeout, rate limit, and DB-unavailable injection | ❌ Gap |
+
+**The honest read.** Testing here is unusually strong at the *semantic* layer and
+weak at the *software* layer — the reverse of a typical service. That is a
+defensible order of operations for a research-to-production system (the semantic
+layer is where the risk actually lives, and it is the harder thing to build), but
+it is not a finished testing story.
+
+**The single most valuable addition** is unit coverage of the linker cascade in
+Node 2. It is pure Python, has no LLM dependency, and is the component whose
+silent failure mode is worst: a fuzzy-match cutoff regression would degrade
+recall gradually without ever raising an error. Everything downstream of it is
+already measured; it is the one thing that isn't.
+
+**The second is regression gating.** The benchmark already produces the numbers;
+what's missing is CI running `compare.py` on each change and failing the build
+when aggregate recall or drift resistance drops below the recorded baseline.
+That converts the harness from a thing you *run* into a thing that *protects*
+you — and it is a small amount of work, because the measurement already exists.
+
 ---
 
 ## 8. Quality: Faithfulness & Relevance
@@ -782,6 +1035,47 @@ cached in memory; `.env` is loaded with `override=True` so a stale shell key
 can't silently shadow the project key (this caused a real 401 during
 development).
 
+### 9.1 Cost engineering
+
+Latency and cost are the same conversation in an LLM system: both are driven by
+how many tokens cross a provider boundary, and how often. The measured token
+spread across pipelines is wide — **1× / 2.4× / 4.3×** for Vector /
+Metadata-Filtered / GraphRAG (§13.1) — so pipeline choice *is* a cost decision,
+which is precisely why the scoreboard reports tokens next to recall rather than
+burying it.
+
+**Implemented**
+
+| Lever | Effect |
+|---|---|
+| **Local embeddings** (FastEmbed) | Removes per-query embedding billing entirely; the highest-frequency external call becomes free (§2.2) |
+| **FAISS index cache** on disk | Corpus embedded once per content+model hash, not once per run (§9) |
+| **Graph extraction cache** | Dynamic ingestion is one LLM pass per corpus, not per session (§5.1) |
+| **Community summary cache** | Global search's expensive summarisation pays once per graph hash (§5.2) |
+| **Judge tokens excluded from pipeline totals** | Evaluation cost never masquerades as serving cost — the reported figures stay decision-useful |
+| **Temperature 0 + tight grounding prompts** | No retry loops from non-deterministic or rambling generations |
+| **`RETRIEVER_K` as an explicit dial** | Retrieval budget is a config value, not an accident (§7.3) |
+
+**Future**
+
+| Lever | Why it matters here |
+|---|---|
+| **Prompt caching** | The grounding prompts and community reports are long and near-identical across calls — the classic cacheable prefix |
+| **Semantic answer cache** | Scenario-style questions repeat heavily in a dashboard workload |
+| **Dynamic model routing** | Extraction (Node 1) is a structured-output task a much smaller model can do; only synthesis needs the 70B |
+| **Small-model-first with escalation** | Attempt cheap, escalate on low judge confidence — the harness already produces the confidence signal |
+| **Budget-aware routing** | Route by question type: single-hop → Vector, relational → GraphRAG, rather than running all three |
+| **Adaptive retrieval depth** | Start at k=2, widen only when the traversal or judge signals thin context |
+| **MAP-stage batching / parallelism** | Global search cost scales with community count (§12); batching is the direct fix |
+
+**The structural point.** The cheapest of these is not a technique but a routing
+decision: the dashboard deliberately runs *every* pipeline so they can be
+compared, which is the right behaviour for an evaluation workbench and the wrong
+behaviour for a production endpoint. In production the same contract lets you run
+exactly one — chosen per question — and the measured table in §13.1 is what tells
+you which. **The comparison harness is how you earn the right to route cheaply
+later.**
+
 ---
 
 ## 10. User Interface
@@ -859,6 +1153,69 @@ stores for managed services — identical two-pipeline contract and return shape
   refusal scenario) against the live Pinecone + Neo4j pipelines. The Streamlit
   `ui.py` still drives the in-memory backends.
 
+### 11.1 Production readiness scorecard
+
+"Production deployment" in §11 means the *data path* runs on managed services. It
+does not mean the system is enterprise-production-complete. This is the honest
+scorecard — what a reviewer would check, and where this project actually stands.
+
+| Capability | Status | Evidence / what's missing |
+|---|---|---|
+| **Evaluation harness** | ✅ | 7 scenarios, recall + judge + tokens, reproducible (§7.1) |
+| **Hallucination detection** | ✅ | Independent-family LLM judge scoring faithfulness (§7.1) |
+| **Guardrails** | ✅ | Deterministic refusal before generation + prompt-enforced grounding (§8.1) |
+| **Adversarial robustness** | ✅ | Drift-resistance metric, 100% across 3 planted-premise cases (§7.8) |
+| **Observability** | ✅ | LangSmith tracing over every chain + per-pipeline token accounting (§7.9) |
+| **Caching** | ✅ | Content-hashed FAISS / graph / community caches with correct invalidation (§9) |
+| **Managed-service deployment** | ✅ | Pinecone + Neo4j Aura + Gemini, same pipeline contract (§11) |
+| **Provider abstraction** | ✅ | `embeddings_factory` prevents seed/serve embedder drift |
+| **Secrets management** | ⚠️ Partial | `.env` with `override=True`; needs a real secret store (Vault / AWS Secrets Manager) and rotation |
+| **Monitoring & alerting** | ⚠️ Partial | Traces exist; no SLOs, dashboards, or paging on latency/error/quality regression |
+| **Error handling & retries** | ⚠️ Partial | Lazy DB handles and cache fallbacks; no systematic backoff or circuit breaking on provider failure |
+| **Concurrency safety** | ⚠️ Partial | Known PyVis temp-file race under multi-user (§12.1) |
+| **Unit / integration tests** | ❌ Future | Semantic layer well covered; software layer not (§7.10) |
+| **CI/CD** | ❌ Future | No pipeline; the highest-value first step is regression-gating `compare.py` (§7.10) |
+| **Authentication** | ❌ Future | Dashboard is unauthenticated; assumes a trusted local operator |
+| **RBAC / multi-tenancy** | ❌ Future | Single shared corpus and graph; no tenant or row-level scoping (§11.2) |
+| **Cost monitoring** | ❌ Future | Tokens measured per run, not tracked or budgeted over time (§9.1) |
+| **Load / performance testing** | ❌ Future | Single-user latency measured; no concurrency profile (§7.10) |
+| **Distributed / horizontal scale** | ❌ Future | Single-process Streamlit; MAP stage needs batching before large graphs (§12) |
+| **Audit logging** | ❌ Future | Traces are developer-facing, not tamper-evident compliance records (§11.2) |
+
+**Reading this table.** The ✅ column is deliberately weighted toward the things
+that are *hard to retrofit* — evaluation, guardrails, observability, and a clean
+store abstraction. The ❌ column is weighted toward things that are
+well-understood engineering with known solutions (auth, CI, RBAC, load testing).
+That is the intended order: a system with CI and auth but no evaluation harness
+cannot tell you whether it is correct, whereas this one can — and the remaining
+gaps are additive rather than architectural.
+
+### 11.2 Enterprise considerations
+
+What would change if this were deployed inside an enterprise, beyond the
+scorecard's individual line items. None of these are implemented; they are the
+design positions the current architecture would take.
+
+| Concern | Position |
+|---|---|
+| **Multi-tenancy** | Tenant becomes a partition key at both stores — Pinecone namespace per tenant, tenant label on every Neo4j node. The pipeline contract is unchanged; the retriever and traversal are scoped at construction, so tenant isolation can't be bypassed by prompt content |
+| **RBAC** | Authorisation must apply at **retrieval**, not generation: filter candidate chunks and prune graph edges by the caller's grants *before* context assembly. Post-hoc filtering of a generated answer is not a security control |
+| **Audit logging** | Every answer should persist an immutable record of question, retrieved context, traversal path, model + prompt version, and judge scores. The graph path is unusually good raw material here — it records *why* an answer was given, not just what |
+| **PII** | Detect and classify at ingestion (the graph-extraction pass in §5.1 is the natural interception point); redact or tokenise before embedding, since embeddings are difficult to un-publish once written |
+| **Data residency** | The two-implementation pattern (§2.3) already permits region-pinned or fully self-hosted stores; the constraint to watch is the hosted LLM, which is where data actually leaves the boundary |
+| **Encryption** | TLS in transit (default on all three managed services), encryption at rest at the store level; the caches (`.faiss_cache/`, `.graph_cache/`) are unencrypted local artifacts and would need to move to encrypted volumes |
+| **Prompt injection** | The corpus is trusted here; with real documents it is not. Injected instructions in an ingested brief could corrupt both the graph-extraction pass and the answer. Mitigations: treat retrieved text as data not instructions, constrain extraction to the typed schema (already true), and validate that generated claims trace to retrieved facts (the judge is a partial form of this) |
+| **Cost governance** | Per-tenant token budgets with enforcement at the router, not just measurement — the reporting foundation exists (§9.1) |
+| **Model routing** | Route by question type and sensitivity; a classified corpus may need a self-hosted model for the same question a public one sends to a hosted API |
+| **Versioning** | Prompts, graph schema, and the eval suite need to be versioned together — a metric only means something relative to a stated suite version and judge version |
+| **Human approval** | Low-confidence, adversarial-flagged, or high-stakes answers should route to review rather than auto-return. The reasoning path (§10) is what makes that review fast enough to be realistic — a reviewer can check a traversal in seconds and a chunk list in minutes |
+
+**The through-line.** Most of these land on **retrieval and ingestion**, not on
+generation. That is the useful enterprise insight from building this: the
+security, privacy, and governance boundaries of a RAG system are drawn where
+data enters the index and where context is assembled — by the time a prompt
+reaches the model, most of the decisions that mattered have already been made.
+
 ---
 
 ## 12. Limitations & Future Work
@@ -900,6 +1257,40 @@ stores for managed services — identical two-pipeline contract and return shape
   temporary file streams utilizing Python's built-in `tempfile` library, or
   injected directly as an in-memory base64-encoded HTML string asset into
   `st.components.v1.html`.
+
+### 12.2 Roadmap
+
+**v1 — shipped (this document).** Three retrieval pipelines on one corpus; two
+interchangeable engines (in-memory and managed); evaluation harness with an
+independent judge; adversarial drift testing; dynamic graph ingestion; global
+community search; interactive dashboard with visible reasoning paths.
+
+**v2 — production hardening.** The theme is *making the existing quality bar
+enforceable* rather than adding capability:
+
+1. **Unit coverage of the linker cascade** — the highest-risk untested component (§7.10).
+2. **CI with regression gating** — fail the build when suite recall or drift resistance drops below baseline. The measurement already exists; only the gate is missing.
+3. **Authentication + per-tenant scoping** at the retrieval layer (§11.2).
+4. **Secrets moved out of `.env`** into a managed store with rotation.
+5. **Fix the PyVis temp-file race** (§12.1) — required before any shared deployment.
+6. **Cost tracking over time**, not just per-run token counts (§9.1).
+7. **Expand the eval suite** from 7 to dozens of scenarios, add a second judge, report confidence intervals (§8).
+
+**v3 — capability.** Once v2 makes changes safe to ship:
+
+1. **Query routing** — classify the question and run *one* pipeline instead of all three; the §13.1 table is the evidence base for the routing policy.
+2. **Incremental graph updates** — today ingestion rebuilds; production needs edge-level upsert as documents change.
+3. **Entity resolution pass** — the specific blocker on dynamic extraction replacing curation (§5.1).
+4. **Streaming responses** — latency is dominated by generation; streaming changes perceived latency without changing cost.
+5. **Human-in-the-loop edge review** — a UI for accepting/rejecting discovered edges, which is what makes dynamic ingestion trustworthy.
+6. **Agent memory** — carry entity context across turns so follow-up questions traverse from where the last answer landed.
+7. **MCP tool exposure** — expose retrieval and traversal as tools so other agents can consume the graph.
+8. **Multi-agent decomposition** — split complex questions into sub-questions, traverse per sub-question, synthesise. Worth doing *after* routing, since it multiplies cost.
+9. **Enterprise connectors** — SharePoint / Drive / Confluence ingestion, which is what turns the synthetic corpus into a real one (§12).
+
+**Sequencing rationale.** v2 before v3 is deliberate: every v3 item increases the
+number of ways an answer can be wrong, and none of them should ship before there
+is a regression gate to catch it.
 
 ---
 
@@ -982,7 +1373,97 @@ let the independent judge + drift tests decide.
 
 ---
 
-## 14. How to Run
+## 14. Lessons Learned
+
+What building this changed my mind about — stated as conclusions, with the
+measurement that produced each one.
+
+**1. GraphRAG's real product is auditability, not accuracy.**
+The recall win is genuine (100% vs 83.3%) but it is *conditional* — it appears
+under a tight retrieval budget and mostly disappears at k=3 (§7.6). What does
+**not** disappear at any budget is the traversal path: an explicit
+`skill → person → campaign` chain a human can verify in seconds. I started this
+expecting to argue GraphRAG is more accurate. The defensible claim is that it is
+more *reviewable*, and that this is worth more in an enterprise setting than a
+few points of recall.
+
+**2. The retrieval budget dominates the retrieval technique.**
+Cross-encoder reranking produced **zero lift** (§7.5) — the cross-encoder simply
+agreed with the embedding order. Hybrid BM25 fusion lifted one scenario and
+demoted another at *every* budget tested (§7.6). Raising `k` from 2 to 3 fixed
+both. The general lesson: tune the cheap, boring dial before adding a stage, and
+be suspicious of technique benchmarks that don't sweep budget.
+
+**3. Hybrid retrieval is a trade, and the aggregate hides it.**
+Hybrid's headline gain at k=2 (83.3% → 93.8%) is real, but it is one large win
+paid for with a consistent regression on exact-title queries. An aggregate metric
+would have let me ship that as a clean improvement. Per-scenario reporting is
+what made the trade visible — which is an argument about *how* to report
+evaluation results, not just whether to run them.
+
+**4. Dynamic extraction is not a solved problem, and exact-match scoring lies about how unsolved it is.**
+LLM ingestion recovered **16%** of curated edges by exact triple match (§5.1) —
+a number that sounds like failure. Inspection showed most misses were
+semantically valid: reversed direction, paraphrased node ids. The graph was
+*functionally equivalent* — GraphRAG answered the flagship question correctly off
+it. But entity resolution remains the genuine blocker, and reporting 16% rather
+than a flattering functional-equivalence number is the honest choice. Extraction
+vs curation is a recall/precision trade, not a migration.
+
+**5. An AI evaluator needs evaluating.**
+The first judge scored **100 for everything** (§7.9). Nothing in the aggregate
+metrics would have revealed this — the numbers looked excellent. Only reading
+LangSmith traces exposed it. Tightening the rubric produced a judge that docks a
+real answer to 95, which is the property that makes every other number in this
+document meaningful. **A grading system that never disagrees is not measuring
+anything.**
+
+**6. Guardrails should be control flow, not instructions.**
+Two refusal mechanisms exist here: a prompt telling the model to admit
+insufficient context, and a deterministic branch that returns a fixed string
+**without calling the LLM at all** when traversal finds nothing (§8.1). The
+second cannot be talked out of refusing. Where a guarantee is needed, put it in
+the code path; use the prompt only where a guarantee isn't available.
+
+**7. Both pipelines resisted drift — and the reason was mundane.**
+100% drift resistance across false-premise and false-attribution attacks (§7.8)
+wasn't the graph doing the work; it was temperature 0 plus a grounding prompt
+that forbids asserting anything absent from context. Cheap, unglamorous
+mechanisms carried the robustness result. Worth knowing before attributing
+robustness to architecture.
+
+**8. Latency lived somewhere other than where I looked.**
+The bottleneck wasn't retrieval or generation — it was **~41 seconds of import
+weight** from `sentence-transformers`/torch, and a hosted embedding model
+measured at 14.7s per query (§9). Startup went from ~60s to ~5s by removing a
+dependency. The corollary: hosted-vs-local is a per-call-frequency decision, not
+a global one. Generation (~1.5s, 3 calls/question) belongs on a hosted API;
+embeddings do not.
+
+**9. Caching is a correctness problem wearing a performance costume.**
+Three caches ship here (FAISS index, extracted graph, community summaries), all
+keyed on a **content + model hash**. The keying is the entire design: a cache
+that doesn't invalidate when the corpus or the model changes doesn't make the
+system fast, it makes it quietly wrong.
+
+**10. One interface, two implementations, is what made production a swap.**
+Committing early to `{"answer", "retrieved_context"}` across both engines meant
+porting to Pinecone + Neo4j + Gemini changed the stores and nothing else — the
+UI and the entire eval harness were untouched, and `compare_production.py`
+reuses `compare.run_suite` verbatim (§11). The same seam is what will later
+allow per-question routing (§9.1). It was the cheapest architectural decision in
+the project and the one that paid back most.
+
+**11. The failures worth reporting are the ones that make the successes credible.**
+Reranking gave no lift. Hybrid traded one scenario for another. Extraction hit
+16%. The first judge rubber-stamped everything. Each of those is in this document
+with its measurement, and collectively they are the reason the positive results
+should be believed — a report where every technique worked is a report where
+nothing was actually tested.
+
+---
+
+## 15. How to Run
 
 **In-memory stack (no external DBs):**
 ```bash
