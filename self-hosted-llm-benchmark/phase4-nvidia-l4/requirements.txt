@@ -1,0 +1,10 @@
+# Phase 4 (NVIDIA L4 + vLLM) client-side benchmark dependencies.
+# Runs on the Brev L4 instance. vLLM itself runs in its official Docker container
+# (vllm/vllm-openai:latest) — it is NOT pip-installed here.
+#
+# NOTE: do NOT use the repo-root requirements.txt on the L4 — that is the Apple
+# MLX stack (mlx, mlx-lm) and will not install on Linux.
+#
+# Install:  python3 -m pip install -r requirements.txt
+
+httpx>=0.27
