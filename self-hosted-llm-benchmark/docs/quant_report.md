@@ -1,6 +1,6 @@
 # Enterprise LLM Quantization Benchmark
 
-**Quantization Performance Evaluation of Open-Weight LLMs**
+**Memory, Throughput and Accuracy Trade-offs for Open-Weight LLMs**
 
 *Meta-Llama-3.1-8B-Instruct · bf16 vs INT8 vs INT4 · Apple M5, 10-core GPU, 24GB unified memory, Metal 4 · 2026-07-24*
 

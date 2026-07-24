@@ -1,7 +1,7 @@
 """Shared narrative for the Enterprise LLM Quantization Benchmark (md + docx)."""
 
 TITLE = "Enterprise LLM Quantization Benchmark"
-SUBTITLE = "Quantization Performance Evaluation of Open-Weight LLMs"
+SUBTITLE = "Memory, Throughput and Accuracy Trade-offs for Open-Weight LLMs"
 
 BUSINESS_CONTEXT = (
     "Quantization is the primary lever for making open-weight LLMs affordable to "
