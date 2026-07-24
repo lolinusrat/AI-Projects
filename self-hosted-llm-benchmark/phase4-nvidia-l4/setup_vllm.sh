@@ -28,6 +28,12 @@ echo "== Docker can see the GPU? =="
 docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi \
   | grep -E "Driver Version|CUDA Version" || echo "  (GPU check ran; see above)"
 
+echo "== pre-pull vLLM image (keeps image download OUT of deployment-readiness timing) =="
+docker pull vllm/vllm-openai:latest
+echo "== record exact image digest for reproducibility =="
+docker image inspect vllm/vllm-openai:latest \
+  --format '{{index .RepoDigests 0}}' | tee vllm_image_digest.txt
+
 echo "== system_info.txt =="
 {
   echo "== uname =="; uname -a

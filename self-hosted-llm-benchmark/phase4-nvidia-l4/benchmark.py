@@ -26,9 +26,12 @@ DEVIATIONS FROM PHASE 2 (unavoidable, platform-specific, documented per the brie
   3. Concurrency reps: Phase 2 measured ONE batch per level; here we measure 3
      batches/level and report per-batch rows (batch=1 remains directly comparable).
      Justified: noise reduction, applied identically across levels.
-  4. Cold start: vLLM loads weights at container start, so model-load cold start is
-     captured by the runbook (docker run -> /v1/models healthy). The `cold` phase row
-     here is the first *inference* request (captures vLLM CUDA-graph warm-up).
+  4. Cold start -> logged as "first deployment readiness time": container start ->
+     /v1/models healthy, INCLUDING uncached model download on first use (the vLLM
+     image itself is pre-pulled in setup_vllm.sh, so image download is excluded).
+     Written as a `deployment_readiness` row with the weights cache state. Separately,
+     the `cold` phase row here is the first *inference* request (vLLM CUDA-graph
+     warm-up) — not the same thing as deployment readiness.
 
 Usage (run once per model, after its vLLM container is healthy):
   python benchmark.py --model-name qwen-vllm --model-label Qwen2.5-7B \
@@ -176,7 +179,10 @@ async def main():
     ap.add_argument("--gpu", default="NVIDIA L4")
     ap.add_argument("--platform", default="NVIDIA L4 vLLM")
     ap.add_argument("--cold-start-s", type=float, default=None,
-                    help="container-load cold start from the runbook (optional, logged)")
+                    help="First deployment readiness time (s): container start -> /v1/models "
+                         "healthy, incl. uncached model download on first use (logged).")
+    ap.add_argument("--cached", default="unknown",
+                    help="were the model weights already cached before deploy? yes/no/unknown")
     args = ap.parse_args()
 
     rows = []
@@ -236,7 +242,8 @@ async def main():
     if args.cold_start_s is not None:
         note = {k: "" for k in CSV_FIELDS}
         note.update({"platform": args.platform, "gpu": args.gpu, "model": args.model_label,
-                     "phase": "container_cold_start", "total_latency_s": args.cold_start_s,
+                     "phase": "deployment_readiness", "prompt_id": f"cached={args.cached}",
+                     "total_latency_s": args.cold_start_s,
                      "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
                      "success": True})
         rows.append(note)

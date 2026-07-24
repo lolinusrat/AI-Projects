@@ -21,11 +21,16 @@ run_one() {
     *) echo "unknown model '$key' (use: qwen | llama | mistral)"; return 1 ;;
   esac
 
-  if [ "$key" != "qwen" ] && [ -z "${HF_TOKEN:-}" ]; then
-    echo ">>> SKIP $LABEL — gated model. Run: export HF_TOKEN=hf_xxxxx  then retry."; return 0
+  # Only Llama-3.1 is gated on Hugging Face; Qwen2.5 and Mistral-7B-v0.3 are public.
+  if [ "$key" = "llama" ] && [ -z "${HF_TOKEN:-}" ]; then
+    echo ">>> SKIP $LABEL — gated model (Llama). Run: export HF_TOKEN=hf_xxxxx  then retry."; return 0
   fi
 
-  echo; echo ">>> [$LABEL] deploying vLLM ($HF)"
+  # Is this model already in the HF cache? (for the deployment-readiness cache label)
+  local CACHE_DIR="$HOME/.cache/huggingface/hub/models--${HF//\//--}"
+  local CACHED="no"; [ -d "$CACHE_DIR" ] && CACHED="yes"
+
+  echo; echo ">>> [$LABEL] deploying vLLM ($HF)  [weights cached: $CACHED]"
   docker rm -f vllm >/dev/null 2>&1 || true
   local START; START=$(date +%s)
   docker run -d --name vllm --gpus all --ipc=host -p 8000:8000 \
@@ -50,14 +55,27 @@ run_one() {
     docker rm -f vllm >/dev/null 2>&1 || true; return 1
   fi
 
+  # "First deployment readiness time": container start -> /v1/models healthy,
+  # INCLUDING uncached model download on first use (the vLLM image is pre-pulled
+  # in setup, so image download is excluded). Cache state recorded alongside.
   local COLD=$(( $(date +%s) - START ))
-  echo ">>> [$LABEL] healthy. cold_start_s=$COLD"
+  echo ">>> [$LABEL] healthy. deployment_readiness_s=$COLD (weights cached: $CACHED)"
+  echo "$LABEL deployment_readiness_s=$COLD cached=$CACHED" >> cold_start.txt
   docker exec vllm python -c "import vllm; print('vllm', vllm.__version__)" | tee vllm_version.txt
   curl -s http://localhost:8000/v1/models | python3 -m json.tool || true
 
   echo ">>> [$LABEL] running benchmark (frozen Phase 2 methodology)"
-  python3 benchmark.py --model-name "$NAME" --model-label "$LABEL" \
-    --csv "$CSV" --gpu "NVIDIA L4" --cold-start-s "$COLD"
+  if python3 benchmark.py \
+      --model-name "$NAME" --model-label "$LABEL" \
+      --csv "$CSV" --gpu "NVIDIA L4" --cold-start-s "$COLD" --cached "$CACHED"; then
+    echo ">>> [$LABEL] benchmark completed successfully."
+  else
+    local status=$?
+    echo ">>> [$LABEL] benchmark FAILED with exit code $status."
+    docker logs vllm 2>&1 | tail -80 > "vllm_${key}_failure.log"
+    docker rm -f vllm >/dev/null 2>&1 || true
+    return "$status"
+  fi
 
   docker rm -f vllm >/dev/null 2>&1 || true
   echo ">>> [$LABEL] done; container removed."
