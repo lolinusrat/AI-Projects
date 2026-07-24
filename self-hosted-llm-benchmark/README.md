@@ -1,187 +1,147 @@
-# MLX vs Ollama — Local LLM Serving Benchmark (Apple Silicon)
+# Self-Hosted LLM Benchmark — Apple Silicon
 
-Benchmarks a **vLLM-class, OpenAI-compatible inference server on Apple Silicon**
-and compares it head-to-head with **Ollama**, using an identical measurement
-harness and the same three prompts about *Project Synapse*.
+Enterprise evaluation of **self-hosted LLM inference** on Apple Silicon, in two
+phases: first *which local models* to run, then *which serving engine* to run
+them on. Both phases use the same measurement discipline (streaming TTFT,
+latency, throughput, memory, GPU) against *Project Synapse* prompts.
 
-> **TL;DR on vLLM:** mainline **vLLM does not run on the Apple GPU**. On macOS it
-> is CPU-only, must be built from source, and supports only FP16/FP32 (no int4).
-> The officially recommended high-performance Apple-Silicon path is **MLX**
-> (Apple's own ML framework), which ships an OpenAI-compatible server
-> (`mlx_lm.server`) that uses the **Metal GPU**. This project benchmarks MLX as
-> the vLLM-equivalent and explains the substitution. See
-> [Why MLX and not vLLM](#1-why-mlx-and-not-vllm).
+![Enterprise AI Platform](diagrams/enterprise_architecture.png)
 
----
-
-## Contents
-
-- [1. Why MLX and not vLLM](#1-why-mlx-and-not-vllm)
-- [2. Architecture](#2-architecture)
-- [3. Installation](#3-installation)
-- [4. Running the server + curl verification](#4-running-the-server--curl-verification)
-- [5. Benchmark methodology](#5-benchmark-methodology)
-- [6. How to run](#6-how-to-run)
-- [7. Files](#7-files)
-- [8. Results & report](#8-results--report)
-- [9. Limitations](#9-limitations)
+> A production AI platform serves both cloud-hosted and self-hosted models behind
+> a **Model Gateway**. This repo evaluates the **self-hosted branch** on Apple
+> Silicon — the foundation for later gateway routing and production decisions.
 
 ---
 
-## 1. Why MLX and not vLLM
+## Two documents, one engineering journey
 
-The task was "benchmark vLLM on Apple Silicon." After confirming the current
-state of support, that is **not the right tool on this hardware**, and forcing it
-would produce a misleading comparison. The reasoning:
+The work is deliberately split into two self-contained reports rather than one
+25–30 page document. Each answers a different question and builds on the last.
 
-| Option | GPU (Metal)? | Quantization | Install | Verdict on M-series |
-|---|---|---|---|---|
-| **Mainline vLLM** (macOS) | ❌ CPU-only | FP16 / FP32 only | Build from source (XCode, Clang ≥15) | 8B in FP16 ≈ 16 GB, on CPU — ~10–50× slower; **not comparable to Ollama** |
-| `vllm-metal` (community) | ⚠️ via MLX | int4 | Unofficial fork | Wraps MLX anyway; not upstream-supported |
-| **MLX / `mlx-lm`** ✅ | ✅ Metal GPU | int4 (and more) | `pip install mlx-lm` | Apple's official path; OpenAI-compatible server; **matches Ollama's int4+GPU** |
-
-vLLM's design (PagedAttention, continuous batching) targets **NVIDIA CUDA**. Its
-kernels have no Metal implementation, so on a Mac it falls back to a portable CPU
-backend. Benchmarking CPU-FP16 vLLM against GPU-int4 Ollama would compare two
-different machines, not two serving engines.
-
-**MLX is the honest apples-to-apples choice:** same quantization (int4), same
-compute device (Metal GPU), same API surface (OpenAI `/v1/chat/completions`).
-Where MLX's batched serving stands in for vLLM's continuous batching, that is
-called out explicitly.
-
-## 2. Architecture
+| | Phase 1 — Baseline | Phase 2 — Serving |
+|---|---|---|
+| **Document** | [`01_Enterprise_Local_LLM_Benchmark_Ollama`](docs/01_Enterprise_Local_LLM_Benchmark_Ollama.pdf) | [`02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama`](docs/02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama.pdf) |
+| **Question** | *Can you run and evaluate local LLMs?* | *How would you choose an inference engine?* |
+| **Focus** | Compare Llama 3.1, Qwen 2.5, Mistral on Ollama | Compare inference engines (MLX vs Ollama); serving architecture |
+| **Metrics** | TTFT, latency, throughput, memory, GPU | + concurrency, cold start, production recommendations |
+| **Engine** | Ollama | MLX (`mlx_lm.server`) vs Ollama |
 
 ```
-                 identical OpenAI-compatible client (bench_common.stream_chat, SSE)
-                 ┌───────────────────────────────────────────────────────────┐
-                 │                                                             │
-   benchmark.py ─┤  http://127.0.0.1:8081/v1   mlx_lm.server  ──► Metal GPU   │  (MLX, int4)
-                 │  http://localhost:11434/v1  ollama daemon  ──► Metal GPU   │  (Ollama, int4)
-                 └───────────────────────────────────────────────────────────┘
-concurrency_test.py ─► same two endpoints at 1/2/4/8 in-flight requests
+ Phase 1                         Phase 2
+ ───────                         ───────
+ Models                          Inference engine
+   │                                │
+ Llama · Qwen · Mistral          MLX  ·  Ollama
+   │                                │
+ Benchmark                        Concurrency
+   │                                │
+ Understand local inference       Serving architecture
+                                    │
+                                  Production recommendations
 ```
 
-- **One client, two servers.** Because Ollama *also* exposes an OpenAI-compatible
-  `/v1` endpoint, the exact same streaming client measures both engines. The
-  comparison is therefore controlled by construction — no per-engine code paths
-  in the measurement.
-- **MLX server** is launched per model by `benchmark.py` (so cold-start is
-  measured cleanly and only one model is resident at a time).
-- **Models** are int4 MLX conversions matching the Ollama trio:
-  `Meta-Llama-3.1-8B-Instruct-4bit`, `Qwen2.5-7B-Instruct-4bit`,
-  `Mistral-7B-Instruct-v0.3-4bit`.
+---
 
-## 3. Installation
+## Key result (Phase 2)
 
-Requires **macOS on Apple Silicon** (M1–M5). Isolated from any existing Ollama /
-Python setup — Ollama is a standalone daemon and is never modified.
+Mainline **vLLM does not run on the Apple GPU** (CPU-only, FP16, source build),
+so Phase 2 benchmarks **MLX** — Apple's Metal-native, OpenAI-compatible engine —
+as the vLLM-class option, against Ollama on identical int4 models and an
+identical harness.
+
+- **Single stream:** MLX ~27 tok/s vs Ollama ~25 tok/s; both sub-second TTFT.
+- **Concurrency (the decider):** MLX's batched server scales throughput **~4×**
+  (26 → 103 tok/s) from 1→8 in-flight while keeping TTFT ~0.45 s. Ollama
+  (default `OLLAMA_NUM_PARALLEL=1`) **serializes** — throughput stays flat
+  (~24 tok/s) and TTFT balloons to **~37 s** at 8 concurrent.
+
+Full tables, methodology, and production recommendations are in
+[`docs/report.md`](docs/report.md) and the Phase 2 PDF.
+
+---
+
+## Repository layout
+
+```
+self-hosted-llm-benchmark/
+├── README.md
+├── requirements.txt          # MLX stack; explains why vLLM is absent on macOS
+├── docs/                      # the two reports (PDF + DOCX) + markdown
+│   ├── 01_Enterprise_Local_LLM_Benchmark_Ollama.pdf / .docx
+│   ├── 02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama.pdf / .docx
+│   └── report.md
+├── results/                  # raw benchmark output
+│   ├── results.json
+│   └── concurrency_results.json
+├── scripts/                  # the benchmark harness
+│   ├── benchmark.py          # TTFT, latency, tok/s, memory, GPU, cold start
+│   ├── concurrency_test.py   # 1/2/4/8 in-flight; latency + throughput
+│   ├── bench_common.py       # shared OpenAI-compatible streaming client
+│   ├── make_report.py        # results.json -> report.md
+│   └── build_docx.py         # results.json -> Phase 2 .docx (with diagrams)
+└── diagrams/
+    ├── architecture.svg / .png            # MLX serving stack
+    └── enterprise_architecture.svg / .png # where this fits (Model Gateway)
+```
+
+---
+
+## Why MLX and not vLLM
+
+| Option | Metal GPU? | Quantization | Verdict on Apple Silicon |
+|---|---|---|---|
+| Mainline vLLM (macOS) | ❌ CPU only | FP16 / FP32 | Source build; 8B≈16 GB on CPU; ~10–50× slower — not comparable |
+| vllm-metal (community) | ⚠️ via MLX | int4 | Unofficial; wraps MLX anyway |
+| **MLX / `mlx-lm`** ✅ | ✅ Metal | int4 | Apple's official path; OpenAI server; matches Ollama int4+GPU |
+
+vLLM's PagedAttention / continuous-batching kernels are CUDA-only. Comparing
+CPU-FP16 vLLM to GPU-int4 Ollama would compare two different machines, so MLX is
+the honest apples-to-apples substitute (same int4 weights, same Metal GPU, same
+API). `vLLM on CUDA` is the right tool on NVIDIA hardware — see Future Work.
+
+## Reproduce
+
+Requires **macOS on Apple Silicon** (M1–M5). Ollama is never modified — it is a
+standalone daemon reached over its own `/v1` endpoint.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Pre-download the int4 models (keeps network time out of cold-start numbers)
+# int4 models matching the Ollama trio
 hf download mlx-community/Meta-Llama-3.1-8B-Instruct-4bit
 hf download mlx-community/Qwen2.5-7B-Instruct-4bit
 hf download mlx-community/Mistral-7B-Instruct-v0.3-4bit
-```
 
-## 4. Running the server + curl verification
-
-```bash
-# Launch the OpenAI-compatible MLX server (Metal GPU)
-mlx_lm.server --model mlx-community/Meta-Llama-3.1-8B-Instruct-4bit \
-              --port 8081 --host 127.0.0.1
-
-# Verify it (in another shell)
+# launch the OpenAI-compatible MLX server (Metal GPU) and verify
+mlx_lm.server --model mlx-community/Meta-Llama-3.1-8B-Instruct-4bit --port 8081 &
 curl -s http://127.0.0.1:8081/v1/models | python3 -m json.tool
 
-curl -s http://127.0.0.1:8081/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model":"mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
-       "messages":[{"role":"user","content":"Say hello in 5 words."}],
-       "max_tokens":32,"temperature":0}'
+# run the benchmarks (scripts resolve results/ and diagrams/ automatically)
+python scripts/benchmark.py            # -> results/results.json
+python scripts/concurrency_test.py     # -> results/concurrency_results.json
+python scripts/make_report.py          # -> docs/report.md
 ```
 
-## 5. Benchmark methodology
+## Methodology (shared by both phases)
 
-**Metrics** (per model, per prompt, mean of 3 reps after a warm-up):
+- **3 reps** per prompt after a **warm-up**; **streaming (SSE)** so TTFT is measured, not inferred.
+- **max_tokens = 512**, **temperature = 0** → equal, bounded work across engines.
+- **Decode tok/s** = `out_tokens / (total − ttft)` (decode-only, matching Ollama's `eval_count/eval_duration`).
+- **Memory** = peak process RSS (0.25 s sampling); **GPU memory** = MLX Metal peak; Ollama `100% GPU` via `ollama ps`.
+- Same three prompts, verbatim; a **performance** test — answer quality is not evaluated.
 
-| Metric | Definition |
-|---|---|
-| **TTFT** | wall-clock from request send → first streamed content token |
-| **Total completion time** | wall-clock from send → last token |
-| **Decode throughput (tok/s)** | `output_tokens / (total − ttft)` — decode only, matching Ollama's `eval_count/eval_duration` |
-| **Memory** | peak RSS of the serving process(es), sampled every 0.25 s |
-| **GPU memory** | MLX-native Metal peak (`mx.get_peak_memory()`); Ollama GPU/CPU split from `ollama ps` |
-| **Cold start** | process spawn / model-load → first token of the first request |
+## Future Work
 
-**Controls for a fair comparison:**
+- [ ] NVIDIA GPU benchmark
+- [ ] vLLM CUDA benchmark
+- [ ] Multi-node serving
+- [ ] LoRA adapters
+- [ ] Quantized model comparison
+- [ ] Model Gateway integration
+- [ ] Enterprise evaluation framework
 
-- **Same prompts**, verbatim (see below), as user messages, no injected context.
-- **`max_tokens = 512`** fixed on both engines → equal work, bounded runtime.
-- **`temperature = 0`** → deterministic-ish decoding.
-- **int4 + Metal GPU** on both engines.
-- **Warm-up request** before timed reps → excludes one-off kernel compilation.
-- **Streaming** on both → TTFT is a real measurement, not inferred.
+## Limitations
 
-**Prompts:**
-
-1. `Explain Project Synapse architecture.`
-2. `Summarize Project Synapse in five bullet points.`
-3. `Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.`
-
-> These measure **serving performance**, not answer quality — the models are not
-> given Synapse context, so outputs are illustrative. Speed/throughput/memory are
-> what's under test.
-
-**Concurrency** (`concurrency_test.py`): C ∈ {1,2,4,8} identical in-flight
-requests (`max_tokens=256`), reporting aggregate throughput
-(`Σ tokens / batch wall-time`), per-request latency (mean/p50/max), and TTFT
-under load. The MLX server is launched with `--decode-concurrency 8
---prompt-concurrency 8` to enable batched decode (the MLX analogue of vLLM
-continuous batching).
-
-## 6. How to run
-
-```bash
-source .venv/bin/activate
-python benchmark.py            # both engines, 3 models  -> results.json
-python concurrency_test.py     # both engines, llama3.1  -> concurrency_results.json
-python make_report.py          # -> report.md  (+ the .docx is built separately)
-```
-
-Flags: `python benchmark.py --engine mlx --models llama3.1:8b`.
-
-## 7. Files
-
-| File | Purpose |
-|---|---|
-| `benchmark.py` | Latency/throughput/memory/cold-start benchmark, both engines |
-| `concurrency_test.py` | 1/2/4/8 concurrency sweep, latency + aggregate throughput |
-| `bench_common.py` | Shared OpenAI-compatible streaming client + samplers |
-| `make_report.py` | Renders `report.md` from the JSON results |
-| `requirements.txt` | MLX stack (pinned); explains why vLLM is absent |
-| `results.json` | Raw latency benchmark results |
-| `concurrency_results.json` | Raw concurrency results |
-| `report.md` | Full written report (methodology, results, comparison, recommendations) |
-
-## 8. Results & report
-
-See **[report.md](report.md)** for the full write-up: methodology, per-model
-tables, MLX-vs-Ollama comparison, concurrency scaling, conclusions, and
-production recommendations. Raw numbers live in `results.json` /
-`concurrency_results.json`.
-
-## 9. Limitations
-
-- **Live GPU-utilisation %** (per-core Metal busy time) requires
-  `sudo powermetrics`, which needs a password; it was not collected. GPU
-  *memory* is reported instead (MLX-native peak), and both engines are confirmed
-  to execute on the Metal GPU (Ollama via `ollama ps` → `100% GPU`; MLX by
-  design).
-- **Single machine, single run set** (3 reps): figures are indicative of this
-  Apple M5 / 24 GB configuration, not a population.
-- **Answer quality is not evaluated** — this is a serving-performance benchmark.
+- Live GPU-utilisation % needs `sudo powermetrics` (password-gated) — not collected; GPU *memory* is reported instead, execution-on-GPU confirmed for both engines.
+- Single machine (Apple M5 / 24 GB), 3 reps — indicative, not a statistical population.

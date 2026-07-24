@@ -3,9 +3,24 @@
 import json, os, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = json.load(open(os.path.join(HERE, "results.json")))
+
+def _find(name):
+    """Locate an input file whether the layout is flat or docs/results/scripts/diagrams."""
+    cands = [HERE, os.path.join(HERE, "..", "results"), os.path.join(HERE, ".."),
+             os.getcwd(), os.path.join(os.getcwd(), "results")]
+    for d in cands:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return os.path.join(HERE, name)
+
+def _outdir():
+    docs = os.path.join(HERE, "..", "docs")
+    return os.path.abspath(docs) if os.path.isdir(docs) else HERE
+
+R = json.load(open(_find("results.json")))
 CC = None
-ccpath = os.path.join(HERE, "concurrency_results.json")
+ccpath = _find("concurrency_results.json")
 if os.path.exists(ccpath):
     CC = json.load(open(ccpath))
 
@@ -167,5 +182,6 @@ w("- 3 reps on one machine (Apple M5 / 24 GB): indicative, not a statistical pop
 w("- Serving performance only — answer quality is not evaluated.\n")
 
 report = "\n".join(out) + "\n"
-open(os.path.join(HERE, "report.md"), "w").write(report)
-print("Wrote report.md (%d lines)" % report.count("\n"))
+outpath = os.path.join(_outdir(), "report.md")
+open(outpath, "w").write(report)
+print("Wrote %s (%d lines)" % (outpath, report.count("\n")))

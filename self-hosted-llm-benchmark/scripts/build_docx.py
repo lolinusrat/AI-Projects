@@ -8,8 +8,19 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = json.load(open(os.path.join(HERE, "results.json")))
-CCp = os.path.join(HERE, "concurrency_results.json")
+
+def _find(name):
+    """Locate an input whether the layout is flat or docs/results/scripts/diagrams."""
+    cands = [HERE, os.path.join(HERE, "..", "results"), os.path.join(HERE, "..", "diagrams"),
+             os.path.join(HERE, ".."), os.getcwd()]
+    for d in cands:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return os.path.join(HERE, name)
+
+R = json.load(open(_find("results.json")))
+CCp = _find("concurrency_results.json")
 CC = json.load(open(CCp)) if os.path.exists(CCp) else None
 env = R["env"]
 MODELS = list(R["mlx"].keys())
@@ -47,12 +58,38 @@ def style_table(t, hdr=1):
 
 # ---- Title ----
 ti = doc.add_paragraph(); ti.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = ti.add_run("vLLM-class (MLX) vs Ollama — Local LLM Serving Benchmark"); r.bold = True; r.font.size = Pt(19); r.font.color.rgb = NAVY
+r = ti.add_run("Enterprise Local LLM Serving Benchmark"); r.bold = True; r.font.size = Pt(22); r.font.color.rgb = NAVY
 sub = doc.add_paragraph(); sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = sub.add_run(f"Apple M5 · 24 GB · Metal GPU · int4 · Project Synapse prompts\n{datetime.date.today().isoformat()}")
-r.font.size = Pt(11); r.font.color.rgb = GREY
+r = sub.add_run("MLX vs Ollama on Apple Silicon"); r.bold = True; r.font.size = Pt(15); r.font.color.rgb = ORANGE
+sub2 = doc.add_paragraph(); sub2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+r = sub2.add_run(f"Apple M5 · 24 GB · Metal GPU · int4 · Project Synapse prompts   ·   {datetime.date.today().isoformat()}")
+r.font.size = Pt(10.5); r.font.color.rgb = GREY
 
-# ---- Exec summary ----
+# ---- Business Context (Why this matters) ----
+h("Business Context", 14)
+body("Enterprise AI platforms increasingly require support for both cloud-hosted and "
+     "self-hosted LLMs. This benchmark evaluates two local inference engines on Apple "
+     "Silicon to understand their suitability for enterprise development workflows, "
+     "latency-sensitive applications, and future production architecture decisions.")
+
+# ---- Enterprise Architecture page (where this fits) ----
+doc.add_page_break()
+h("Enterprise Architecture — Where This Fits", 14)
+body("This benchmark is one component of a broader enterprise AI platform. A Model Gateway "
+     "in front of Synapse routes each request to a cloud-hosted or self-hosted backend based "
+     "on cost, latency, and privacy policy. This study evaluates the self-hosted branch — "
+     "specifically the MLX and Ollama inference engines on Apple Silicon.")
+epng = _find("enterprise_architecture.png")
+if os.path.exists(epng):
+    doc.add_picture(epng, width=Inches(6.3))
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+body("Two phases of the same engineering journey: Phase 1 evaluates local models "
+     "(Llama, Qwen, Mistral); Phase 2 (this document) chooses the serving engine and measures "
+     "concurrency. The cloud backends and the Model Gateway itself are future work.",
+     italic=True, c=GREY, s=9.5)
+doc.add_page_break()
+
+# ---- Executive Summary ----
 h("Executive Summary", 14)
 def allmean(store, field):
     v = [store[m]["tasks"][pk][field] for m in MODELS for pk in PKEYS]; return sum(v)/len(v)
@@ -68,7 +105,7 @@ body(f"Mainline vLLM does not run on the Apple GPU (CPU-only, FP16, source build
 
 # ---- Architecture diagram ----
 h("1. Architecture", 14)
-png = os.path.join(HERE, "architecture.png")
+png = _find("architecture.png")
 if os.path.exists(png):
     doc.add_picture(png, width=Inches(6.0))
     doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -170,10 +207,32 @@ bullet("Live GPU-utilisation % needs sudo powermetrics (password-gated) — not 
 bullet("3 reps on one machine (Apple M5 / 24 GB): indicative, not a statistical population.")
 bullet("Serving performance only — answer quality is not evaluated.")
 
+# ---- Future Work roadmap ----
+h("10. Future Work", 14)
+body("This benchmark establishes the self-hosted, Apple-Silicon baseline. The roadmap "
+     "extends it toward full enterprise production serving:")
+for item in [
+    "NVIDIA GPU benchmark",
+    "vLLM CUDA benchmark",
+    "Multi-node serving",
+    "LoRA adapters",
+    "Quantized model comparison",
+    "Model Gateway integration",
+    "Enterprise evaluation framework",
+]:
+    p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(2)
+    r = p.add_run("✓  "); r.bold = True; r.font.color.rgb = GREEN; r.font.size = Pt(11)
+    r2 = p.add_run(item); r2.font.size = Pt(10.5)
+
 foot = doc.add_paragraph(); foot.paragraph_format.space_before = Pt(12)
 r = foot.add_run(f"Generated from live MLX + Ollama runs. MLX {env.get('mlx_version','?')}. "
                  "Raw data: results.json, concurrency_results.json.")
 r.italic = True; r.font.size = Pt(8.5); r.font.color.rgb = GREY
 
-OUT = "/Users/nusrat/Desktop/AI Projects/Project_Synapse/MLX_vs_Ollama_Benchmark_Synapse.docx"
+# Write into ../docs when the organized repo layout exists; else the canonical path.
+_docs = os.path.join(HERE, "..", "docs")
+if os.path.isdir(_docs):
+    OUT = os.path.abspath(os.path.join(_docs, "02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama.docx"))
+else:
+    OUT = "/Users/nusrat/Desktop/AI Projects/Project_Synapse/MLX_vs_Ollama_Benchmark_Synapse.docx"
 doc.save(OUT); print("Saved", OUT)
