@@ -1,9 +1,9 @@
 # Self-Hosted LLM Benchmark — Apple Silicon
 
-Enterprise evaluation of **self-hosted LLM inference** on Apple Silicon, in two
-phases: first *which local models* to run, then *which serving engine* to run
-them on. Both phases use the same measurement discipline (streaming TTFT,
-latency, throughput, memory, GPU) against *Project Synapse* prompts.
+Enterprise evaluation of **self-hosted LLM inference** on Apple Silicon, in three
+phases: *which local models* to run, *which serving engine* to run them on, and
+*which quantization* to run them at. All phases share one measurement discipline
+(streaming TTFT, latency, throughput, memory, GPU) against *Project Synapse* prompts.
 
 ![Enterprise AI Platform](diagrams/enterprise_architecture.png)
 
@@ -13,50 +13,56 @@ latency, throughput, memory, GPU) against *Project Synapse* prompts.
 
 ---
 
-## Two documents, one engineering journey
+## Three documents, one engineering journey
 
-The work is deliberately split into two self-contained reports rather than one
-25–30 page document. Each answers a different question and builds on the last.
+The work is deliberately split into three self-contained reports rather than one
+long document. Each answers a different question and builds on the last.
 
-| | Phase 1 — Baseline | Phase 2 — Serving |
-|---|---|---|
-| **Document** | [`01_Enterprise_Local_LLM_Benchmark_Ollama`](docs/01_Enterprise_Local_LLM_Benchmark_Ollama.pdf) | [`02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama`](docs/02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama.pdf) |
-| **Question** | *Can you run and evaluate local LLMs?* | *How would you choose an inference engine?* |
-| **Focus** | Compare Llama 3.1, Qwen 2.5, Mistral on Ollama | Compare inference engines (MLX vs Ollama); serving architecture |
-| **Metrics** | TTFT, latency, throughput, memory, GPU | + concurrency, cold start, production recommendations |
-| **Engine** | Ollama | MLX (`mlx_lm.server`) vs Ollama |
+| Phase | Document | Question it answers | Focus |
+|---|---|---|---|
+| **1 — Baseline** | [`01_…_Ollama`](docs/01_Enterprise_Local_LLM_Benchmark_Ollama.pdf) | *Can you run and evaluate local LLMs?* | Llama 3.1 · Qwen 2.5 · Mistral on Ollama — TTFT, latency, throughput, memory, GPU |
+| **2 — Serving** | [`02_…_MLX_vs_Ollama`](docs/02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama.pdf) | *How would you choose an inference engine?* | MLX vs Ollama; concurrency, cold start, serving architecture |
+| **3 — Quantization** | [`03_…_Quantization`](docs/03_Enterprise_LLM_Quantization_Benchmark.pdf) | *Which quantization to run at?* | Llama-3.1-8B at bf16 vs INT8 vs INT4 — performance/accuracy trade-off |
 
 ```
- Phase 1                         Phase 2
- ───────                         ───────
- Models                          Inference engine
-   │                                │
- Llama · Qwen · Mistral          MLX  ·  Ollama
-   │                                │
- Benchmark                        Concurrency
-   │                                │
- Understand local inference       Serving architecture
-                                    │
-                                  Production recommendations
+ Phase 1                    Phase 2                     Phase 3
+ ───────                    ───────                     ───────
+ Models                     Inference engine            Quantization
+   │                          │                           │
+ Llama · Qwen · Mistral     MLX  ·  Ollama              bf16 · INT8 · INT4
+   │                          │                           │
+ Benchmark                  Concurrency                 Perplexity · agreement
+   │                          │                           │
+ Understand inference       Serving architecture        Perf/accuracy trade-off
+                              │
+                            Production recommendations
 ```
 
 ---
 
-## Key result (Phase 2)
+## Key results
 
-Mainline **vLLM does not run on the Apple GPU** (CPU-only, FP16, source build),
-so Phase 2 benchmarks **MLX** — Apple's Metal-native, OpenAI-compatible engine —
-as the vLLM-class option, against Ollama on identical int4 models and an
-identical harness.
+**Phase 2 — engine (serving).** Mainline **vLLM does not run on the Apple GPU**
+(CPU-only, FP16, source build), so Phase 2 benchmarks **MLX** — Apple's
+Metal-native, OpenAI-compatible engine — against Ollama on identical int4 models.
 
 - **Single stream:** MLX ~27 tok/s vs Ollama ~25 tok/s; both sub-second TTFT.
 - **Concurrency (the decider):** MLX's batched server scales throughput **~4×**
   (26 → 103 tok/s) from 1→8 in-flight while keeping TTFT ~0.45 s. Ollama
-  (default `OLLAMA_NUM_PARALLEL=1`) **serializes** — throughput stays flat
-  (~24 tok/s) and TTFT balloons to **~37 s** at 8 concurrent.
+  (default `OLLAMA_NUM_PARALLEL=1`) **serializes** — throughput flat (~24 tok/s),
+  TTFT balloons to **~37 s** at 8 concurrent.
 
-Full tables, methodology, and production recommendations are in
-[`docs/report.md`](docs/report.md) and the Phase 2 PDF.
+**Phase 3 — quantization (Llama-3.1-8B).** The classic size/speed/accuracy trade-off:
+
+| Precision | Weights | Throughput | Perplexity | Next-token agreement vs bf16 |
+|---|---|---|---|---|
+| bf16 | 16.1 GB | 7.7 tok/s | 48.3 | — (reference) |
+| INT8 | 8.5 GB | 15.3 tok/s | 48.0 | **98%** (near-lossless) |
+| INT4 | 4.5 GB | 27.5 tok/s | 51.5 | **80%** |
+
+INT4 is ~3.5× smaller and fastest for a modest quality cost; INT8 is near-lossless
+at half the memory. Full tables and the GGUF / Q4 / Q5 / Q8 explainer are in the
+Phase 2/3 reports ([`docs/report.md`](docs/report.md), [`docs/quant_report.md`](docs/quant_report.md)).
 
 ---
 
@@ -66,19 +72,23 @@ Full tables, methodology, and production recommendations are in
 self-hosted-llm-benchmark/
 ├── README.md
 ├── requirements.txt          # MLX stack; explains why vLLM is absent on macOS
-├── docs/                      # the two reports (PDF + DOCX) + markdown
+├── docs/                      # the three reports (PDF + DOCX) + markdown
 │   ├── 01_Enterprise_Local_LLM_Benchmark_Ollama.pdf / .docx
 │   ├── 02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama.pdf / .docx
-│   └── report.md
+│   ├── 03_Enterprise_LLM_Quantization_Benchmark.pdf / .docx
+│   ├── report.md              # Phase 2 markdown
+│   └── quant_report.md        # Phase 3 markdown
 ├── results/                  # raw benchmark output
-│   ├── results.json
-│   └── concurrency_results.json
+│   ├── results.json           # Phase 2 latency
+│   ├── concurrency_results.json
+│   └── quant_results.json     # Phase 3 quantization
 ├── scripts/                  # the benchmark harness
-│   ├── benchmark.py          # TTFT, latency, tok/s, memory, GPU, cold start
-│   ├── concurrency_test.py   # 1/2/4/8 in-flight; latency + throughput
+│   ├── benchmark.py          # P2: TTFT, latency, tok/s, memory, GPU, cold start
+│   ├── concurrency_test.py   # P2: 1/2/4/8 in-flight; latency + throughput
 │   ├── bench_common.py       # shared OpenAI-compatible streaming client
-│   ├── make_report.py        # results.json -> report.md
-│   └── build_docx.py         # results.json -> Phase 2 .docx (with diagrams)
+│   ├── make_report.py / build_docx.py     # P2 report + docx
+│   ├── quant_benchmark.py    # P3: bf16/INT8/INT4 — TTFT, tok/s, memory, perplexity, agreement
+│   └── quant_content.py / quant_make_report.py / quant_build_docx.py  # P3 report + docx
 └── diagrams/
     ├── architecture.svg / .png            # MLX serving stack
     └── enterprise_architecture.svg / .png # where this fits (Model Gateway)
@@ -137,7 +147,7 @@ python scripts/make_report.py          # -> docs/report.md
 - [ ] vLLM CUDA benchmark
 - [ ] Multi-node serving
 - [ ] LoRA adapters
-- [ ] Quantized model comparison
+- [x] Quantized model comparison — **done (Phase 3)**: bf16 vs INT8 vs INT4
 - [ ] Model Gateway integration
 - [ ] Enterprise evaluation framework
 

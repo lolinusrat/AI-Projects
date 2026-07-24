@@ -1,0 +1,68 @@
+{
+  "model_family": "Meta-Llama-3.1-8B-Instruct",
+  "hardware": "Apple M5, 10-core GPU, 24GB unified memory, Metal 4",
+  "mlx_version": "0.32.0",
+  "reps": 3,
+  "gen_tokens": 128,
+  "ppl_text_chars": 598,
+  "prompts": [
+    "Explain Project Synapse architecture.",
+    "Summarize Project Synapse in five bullet points.",
+    "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning."
+  ],
+  "quality_method": "perplexity + cascade-free teacher-forced next-token agreement vs bf16",
+  "note": "bf16 = native full precision (reference). INT8/INT4 = MLX affine quant.",
+  "precisions": {
+    "bf16": {
+      "repo": "mlx-community/Meta-Llama-3.1-8B-Instruct-bf16",
+      "bits": 16,
+      "load_s": 4.886633083980996,
+      "weights_gb": 16.06052404,
+      "peak_gb": 16.127541516,
+      "disk_gb": 16.077866556,
+      "ttft_mean": 0.4891485554528319,
+      "ttft_min": 0.457900499983225,
+      "tps_mean": 7.674218842212898,
+      "tps_min": 7.267570910540597,
+      "tps_max": 8.043828812138857,
+      "gen_tokens_mean": 89.33333333333333,
+      "perplexity": 48.25,
+      "ppl_tokens": 110,
+      "agreement_vs_bf16": null
+    },
+    "INT8": {
+      "repo": "mlx-community/Meta-Llama-3.1-8B-Instruct-8bit",
+      "bits": 8,
+      "load_s": 2.0029080000240356,
+      "weights_gb": 8.532404164,
+      "peak_gb": 8.655487748,
+      "disk_gb": 8.541708756,
+      "ttft_mean": 0.3238473104300081,
+      "ttft_min": 0.3173247499507852,
+      "tps_mean": 15.329072238758645,
+      "tps_min": 14.682782708880438,
+      "tps_max": 16.335426195855376,
+      "gen_tokens_mean": 89.33333333333333,
+      "perplexity": 48.0,
+      "ppl_tokens": 110,
+      "agreement_vs_bf16": 0.9818181818181818
+    },
+    "INT4": {
+      "repo": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "bits": 4,
+      "load_s": 1.3403886249870993,
+      "weights_gb": 4.51740666,
+      "peak_gb": 4.694459212,
+      "disk_gb": 4.526699562,
+      "ttft_mean": 0.25638782866816556,
+      "ttft_min": 0.24959545797901228,
+      "tps_mean": 27.468614335059247,
+      "tps_min": 27.11483511711954,
+      "tps_max": 27.98468054095468,
+      "gen_tokens_mean": 98.33333333333333,
+      "perplexity": 51.5,
+      "ppl_tokens": 110,
+      "agreement_vs_bf16": 0.8
+    }
+  }
+}
