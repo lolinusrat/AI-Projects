@@ -97,7 +97,7 @@ mlx_tps = allmean(R["mlx"], "decode_tps_mean"); oll_tps = allmean(R["ollama"], "
 mlx_ttft = allmean(R["mlx"], "ttft_mean"); oll_ttft = allmean(R["ollama"], "ttft_mean")
 body(f"Mainline vLLM does not run on the Apple GPU (CPU-only, FP16, source build), so this "
      f"study benchmarks MLX — Apple's Metal-native, OpenAI-compatible engine — as the "
-     f"vLLM-class option, head-to-head with Ollama on identical int4 models and an identical "
+     f"Metal-native, OpenAI-compatible option, head-to-head with Ollama on identical int4 models and an identical "
      f"harness. Across all models and prompts, MLX averaged {mlx_tps:.1f} tok/s vs Ollama "
      f"{oll_tps:.1f} tok/s ({(mlx_tps/oll_tps-1)*100:+.0f}%), with mean TTFT "
      f"{mlx_ttft*1000:.0f} ms vs {oll_ttft*1000:.0f} ms. Both are sub-second to first token "
@@ -193,7 +193,7 @@ h("7. Conclusions", 14)
 faster = "MLX" if mlx_tps > oll_tps else "Ollama"
 bullet(f"Single-stream: {faster} leads on this M5, but both are in the same class (~20–30 tok/s, int4, Metal).")
 bullet("TTFT is sub-second on both — both feel responsive interactively.")
-bullet("Concurrency is where a vLLM-class engine earns its keep — see §6 for MLX batched scaling vs Ollama.")
+bullet("Concurrency is where a batched serving engine earns its keep — see §6 for MLX batched scaling vs Ollama.")
 bullet("vLLM proper was correctly ruled out on Apple Silicon; MLX is the right Metal-native comparison.")
 
 h("8. Production Recommendations", 14)

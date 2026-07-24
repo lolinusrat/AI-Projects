@@ -1,6 +1,6 @@
-# MLX (vLLM-class) vs Ollama — Local LLM Serving Benchmark on Apple Silicon
+# MLX vs Ollama — Local LLM Serving Benchmark on Apple Silicon
 
-*Project Synapse · Apple M5 · generated 2026-07-23*
+*Project Synapse · Apple M5 · generated 2026-07-24*
 
 ---
 
@@ -133,7 +133,7 @@ Fixed `max_tokens=256`. Aggregate throughput = Σ tokens ÷ batch wall-time.
 | 4 | 24.3 | 26.40 | 42.08 | 15.949 |
 | 8 | 24.5 | 47.16 | 83.63 | 36.766 |
 
-**Interpretation.** MLX's batched server scales aggregate throughput ~4.0x from 1→8 in-flight (26→103 tok/s) while keeping TTFT low (453 ms at C=8). Ollama, single-stream by default (`OLLAMA_NUM_PARALLEL=1`), **serializes**: aggregate throughput stays flat (~24 tok/s) and requests queue — TTFT rises from 247 ms to 37 s and tail latency to 84 s at C=8. This is exactly the batching advantage a vLLM-class engine exists to provide. Ollama can raise `OLLAMA_NUM_PARALLEL`, but each parallel slot costs additional KV-cache memory.
+**Interpretation.** MLX's batched server scales aggregate throughput ~4.0x from 1→8 in-flight (26→103 tok/s) while keeping TTFT low (453 ms at C=8). Ollama, single-stream by default (`OLLAMA_NUM_PARALLEL=1`), **serializes**: aggregate throughput stays flat (~24 tok/s) and requests queue — TTFT rises from 247 ms to 37 s and tail latency to 84 s at C=8. This is exactly the batching advantage a batched serving engine exists to provide. Ollama can raise `OLLAMA_NUM_PARALLEL`, but each parallel slot costs additional KV-cache memory.
 
 
 ## 7. Conclusions
@@ -142,7 +142,7 @@ Fixed `max_tokens=256`. Aggregate throughput = Σ tokens ÷ batch wall-time.
 
 - **TTFT is sub-second on both** → both feel responsive interactively.
 
-- **Concurrency is where a vLLM-class engine earns its keep:** aggregate throughput should climb with in-flight requests while per-request latency degrades gracefully — see §6 for how MLX's batched server scales versus Ollama.
+- **Concurrency is where a batched serving engine earns its keep:** aggregate throughput should climb with in-flight requests while per-request latency degrades gracefully — see §6 for how MLX's batched server scales versus Ollama.
 
 - **vLLM proper was correctly ruled out** on Apple Silicon (CPU-only, FP16, source build); MLX is the right Metal-native substitute and the honest comparison to Ollama.
 

@@ -26,20 +26,21 @@
   <line x1="490" y1="160" x2="490" y2="196" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ar)"/>
 
   <!-- Model Gateway -->
-  <rect x="330" y="200" width="320" height="66" rx="12" fill="url(#gate)" stroke="#9c4315" stroke-width="2"/>
-  <text x="490" y="230" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Model Gateway</text>
-  <text x="490" y="250" text-anchor="middle" font-size="12" fill="#f3d9c9">routing · fallback · cost/latency policy  (future)</text>
+  <rect x="330" y="200" width="320" height="80" rx="12" fill="url(#gate)" stroke="#9c4315" stroke-width="2"/>
+  <text x="490" y="228" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Model Gateway  (future)</text>
+  <text x="490" y="250" text-anchor="middle" font-size="11.5" fill="#f3d9c9">Policy-based routing · Security</text>
+  <text x="490" y="267" text-anchor="middle" font-size="11.5" fill="#f3d9c9">Cost optimisation · Fallback</text>
 
   <!-- split lines -->
-  <line x1="490" y1="266" x2="490" y2="288" stroke="#1f3a5f" stroke-width="2.5"/>
+  <line x1="490" y1="280" x2="490" y2="288" stroke="#1f3a5f" stroke-width="2.5"/>
   <line x1="250" y1="288" x2="730" y2="288" stroke="#1f3a5f" stroke-width="2.5"/>
   <line x1="250" y1="288" x2="250" y2="322" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ar)"/>
   <line x1="730" y1="288" x2="730" y2="322" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#ar)"/>
 
   <!-- Cloud branch -->
   <rect x="90" y="326" width="320" height="60" rx="12" fill="url(#box)" stroke="#1f3a5f" stroke-width="2"/>
-  <text x="250" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">Cloud-hosted</text>
-  <text x="250" y="375" text-anchor="middle" font-size="12" fill="#55636f">managed API endpoints</text>
+  <text x="250" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">Managed LLM APIs</text>
+  <text x="250" y="375" text-anchor="middle" font-size="12" fill="#55636f">external provider endpoints</text>
 
   <g font-size="14" font-weight="600">
     <rect x="104" y="404" width="90" height="42" rx="9" fill="#ffffff" stroke="#9fb3c8" stroke-width="1.5"/>
@@ -52,8 +53,8 @@
 
   <!-- Self-hosted branch -->
   <rect x="570" y="326" width="320" height="60" rx="12" fill="url(#box)" stroke="#1e7a3c" stroke-width="2.5"/>
-  <text x="730" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#1e7a3c">Self-hosted</text>
-  <text x="730" y="375" text-anchor="middle" font-size="12" fill="#55636f">on-prem / on-device inference engines</text>
+  <text x="730" y="356" text-anchor="middle" font-size="18" font-weight="700" fill="#1e7a3c">Enterprise AI Runtime</text>
+  <text x="730" y="375" text-anchor="middle" font-size="12" fill="#55636f">self-hosted inference (on-prem / on-device)</text>
 
   <g font-size="14" font-weight="700">
     <!-- MLX + Ollama = benchmarked -->
@@ -63,8 +64,8 @@
     <text x="730" y="430" text-anchor="middle" fill="#1e7a3c">Ollama</text>
     <!-- vLLM future -->
     <rect x="786" y="404" width="90" height="42" rx="9" fill="#ffffff" stroke="#9fb3c8" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <text x="831" y="427" text-anchor="middle" fill="#8a94a0" font-weight="600">vLLM</text>
-    <text x="831" y="440" text-anchor="middle" fill="#8a94a0" font-size="9" font-weight="400">CUDA · future</text>
+    <text x="831" y="424" text-anchor="middle" fill="#8a94a0" font-weight="600">vLLM</text>
+    <text x="831" y="438" text-anchor="middle" fill="#8a94a0" font-size="8.5" font-weight="400">NVIDIA / CUDA</text>
   </g>
 
   <!-- benchmark callout -->

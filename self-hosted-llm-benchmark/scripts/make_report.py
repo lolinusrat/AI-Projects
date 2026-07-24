@@ -36,7 +36,7 @@ def f(x, n=2):
 out = []
 w = out.append
 
-w("# MLX (vLLM-class) vs Ollama — Local LLM Serving Benchmark on Apple Silicon\n")
+w("# MLX vs Ollama — Local LLM Serving Benchmark on Apple Silicon\n")
 w(f"*Project Synapse · Apple M5 · generated {datetime.date.today().isoformat()}*\n")
 w("---\n")
 
@@ -145,7 +145,7 @@ if CC:
           f"(~{o8['agg_throughput_tps']:.0f} tok/s) and requests queue — TTFT rises from "
           f"{o1['ttft_mean_s']*1000:.0f} ms to {o8['ttft_mean_s']:.0f} s and tail latency to "
           f"{o8['latency_max_s']:.0f} s at C=8. This is exactly the batching advantage a "
-          f"vLLM-class engine exists to provide. Ollama can raise `OLLAMA_NUM_PARALLEL`, but "
+          f"batched serving engine exists to provide. Ollama can raise `OLLAMA_NUM_PARALLEL`, but "
           f"each parallel slot costs additional KV-cache memory.\n")
     w("")
 
@@ -155,7 +155,7 @@ faster = "MLX" if mlx_tps > oll_tps else "Ollama"
 w(f"- On single-stream decode, **{faster}** is faster on this M5 (see §5), but the two are "
   "in the same class — both int4 on Metal, ~20–30 tok/s for 7–8B models.\n")
 w("- **TTFT is sub-second on both** → both feel responsive interactively.\n")
-w("- **Concurrency is where a vLLM-class engine earns its keep:** aggregate throughput "
+w("- **Concurrency is where a batched serving engine earns its keep:** aggregate throughput "
   "should climb with in-flight requests while per-request latency degrades gracefully — "
   "see §6 for how MLX's batched server scales versus Ollama.\n")
 w("- **vLLM proper was correctly ruled out** on Apple Silicon (CPU-only, FP16, source build); "
