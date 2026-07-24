@@ -1,0 +1,103 @@
+{
+  "levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "max_tokens": 256,
+  "prompt": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.",
+  "model": "llama3.1:8b (int4)",
+  "mlx": [
+    {
+      "concurrency": 1,
+      "wall_s": 10.025638541963417,
+      "agg_throughput_tps": 25.534533179954945,
+      "per_req_tps_mean": 26.15795874223605,
+      "latency_mean_s": 10.025144707993604,
+      "latency_p50_s": 10.025144707993604,
+      "latency_max_s": 10.025144707993604,
+      "ttft_mean_s": 0.23844833299517632,
+      "total_out_tokens": 256
+    },
+    {
+      "concurrency": 2,
+      "wall_s": 10.080795582965948,
+      "agg_throughput_tps": 50.789642125583164,
+      "per_req_tps_mean": 26.018334063611476,
+      "latency_mean_s": 10.080494166497374,
+      "latency_p50_s": 10.080641124979593,
+      "latency_max_s": 10.080641124979593,
+      "ttft_mean_s": 0.24127850000513718,
+      "total_out_tokens": 512
+    },
+    {
+      "concurrency": 4,
+      "wall_s": 10.490255207987502,
+      "agg_throughput_tps": 97.61440305287375,
+      "per_req_tps_mean": 25.001636860016923,
+      "latency_mean_s": 10.486535635500331,
+      "latency_p50_s": 10.487080999999307,
+      "latency_max_s": 10.489977292018011,
+      "ttft_mean_s": 0.24720569800410885,
+      "total_out_tokens": 1024
+    },
+    {
+      "concurrency": 8,
+      "wall_s": 19.893683000002056,
+      "agg_throughput_tps": 102.94725215033276,
+      "per_req_tps_mean": 13.17295726397646,
+      "latency_mean_s": 19.886362854122126,
+      "latency_p50_s": 19.888289832975715,
+      "latency_max_s": 19.892624333966523,
+      "ttft_mean_s": 0.45260849486658117,
+      "total_out_tokens": 2048
+    }
+  ],
+  "ollama": [
+    {
+      "concurrency": 1,
+      "wall_s": 10.687169291020837,
+      "agg_throughput_tps": 23.953957594279572,
+      "per_req_tps_mean": 24.52237329782812,
+      "latency_mean_s": 10.686608416959643,
+      "latency_p50_s": 10.686608416959643,
+      "latency_max_s": 10.686608416959643,
+      "ttft_mean_s": 0.2471620839787647,
+      "total_out_tokens": 256
+    },
+    {
+      "concurrency": 2,
+      "wall_s": 21.10104020795552,
+      "agg_throughput_tps": 24.26420664356469,
+      "per_req_tps_mean": 24.490006071258016,
+      "latency_mean_s": 15.868046812480316,
+      "latency_p50_s": 21.100553249998484,
+      "latency_max_s": 21.100553249998484,
+      "ttft_mean_s": 5.414716687984765,
+      "total_out_tokens": 512
+    },
+    {
+      "concurrency": 4,
+      "wall_s": 42.07674779102672,
+      "agg_throughput_tps": 24.33648163792683,
+      "per_req_tps_mean": 24.5047551176886,
+      "latency_mean_s": 26.396155166759854,
+      "latency_p50_s": 31.631265458010603,
+      "latency_max_s": 42.07571716699749,
+      "ttft_mean_s": 15.948943009992945,
+      "total_out_tokens": 1024
+    },
+    {
+      "concurrency": 8,
+      "wall_s": 83.63154554198263,
+      "agg_throughput_tps": 24.48836723903319,
+      "per_req_tps_mean": 24.63767072352998,
+      "latency_mean_s": 47.156819520751014,
+      "latency_p50_s": 52.346994457999244,
+      "latency_max_s": 83.62963891599793,
+      "ttft_mean_s": 36.76605730724259,
+      "total_out_tokens": 2048
+    }
+  ]
+}

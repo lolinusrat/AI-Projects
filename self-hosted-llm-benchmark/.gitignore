@@ -1,0 +1,7 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Local model cache (multi-GB, pulled via `hf download`)
+.cache/
+*.safetensors

@@ -1,0 +1,23 @@
+# MLX inference stack for Apple Silicon (Metal GPU).
+# vLLM is intentionally NOT listed: mainline vLLM on macOS is CPU-only, must be
+# built from source, and supports only FP16/FP32 (no int4) -- not comparable to
+# Ollama's int4+Metal setup. MLX is Apple's officially supported GPU path and
+# provides an OpenAI-compatible server (mlx_lm.server). See README.md.
+#
+# Install:  python -m venv .venv && source .venv/bin/activate
+#           pip install -r requirements.txt
+# Requires: macOS on Apple Silicon (M1-M5). Not installable on Linux/Windows.
+
+mlx==0.32.0
+mlx-lm==0.31.3
+transformers==5.14.1
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface-hub==1.24.0
+numpy==2.5.1
+sentencepiece==0.2.2
+protobuf==7.35.1
+
+# Benchmark clients use only the Python standard library (urllib, threading,
+# concurrent.futures) -- no requests/openai package needed. The Ollama side of
+# the comparison talks to an already-running Ollama daemon over its /v1 endpoint.
