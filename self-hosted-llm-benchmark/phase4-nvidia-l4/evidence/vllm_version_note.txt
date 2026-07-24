@@ -1,0 +1,6 @@
+The `docker exec vllm python -c 'import vllm; print(vllm.__version__)'` probe failed:
+  OCI runtime exec failed: exec: "python": executable file not found in $PATH
+The vLLM image exposes `python3`, not `python`. The version was instead recovered
+from the image label (ai.vllm.image.tag): vLLM v0.25.1.
+Image digest: sha256:e4f88a835143...766089
+(run_vllm.sh has since been fixed to read the image label directly.)

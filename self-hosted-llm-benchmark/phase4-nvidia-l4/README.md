@@ -2,8 +2,14 @@
 
 Extends the Apple-Silicon series (Phases 1–3) to a cloud **NVIDIA L4 (24 GB)** GPU
 running **vLLM**, so the same three models can be compared **Apple vs NVIDIA**.
-Feeds document **04 — Enterprise AI Inference Platform Benchmark: Apple Silicon
-(MLX & Ollama) vs NVIDIA L4 GPU (vLLM)**.
+Produces document **[04 — Enterprise AI Inference Platform Benchmark](../docs/04_Enterprise_AI_Inference_Platform_Benchmark_Apple_Silicon_vs_NVIDIA_L4_vLLM.pdf)**.
+
+> **Status: measured.** Qwen2.5-7B and Mistral-7B completed on a real Brev L4
+> (driver 595.71.05, CUDA 13.2, vLLM 0.25.1). **Llama-3.1-8B is pending** gated-repo
+> access (see the Evaluation Scope note in doc 04). Raw data in `results/`, system
+> evidence in `evidence/`. Key measured findings: single-stream fp16 ~17.8 tok/s;
+> vLLM continuous batching scales aggregate throughput ~7.6× to ~135 tok/s at C=8
+> with TTFT ~0.15 s.
 
 > **Methodology is frozen to Phase 2** — same prompts, token limits, warm-up,
 > concurrency levels, temperature, and metric definitions — so results are

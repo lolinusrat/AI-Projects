@@ -1,0 +1,250 @@
+{
+  "env": {
+    "gpu": "NVIDIA L4",
+    "vram_mib": 23034,
+    "driver": "595.71.05",
+    "cuda": "13.2",
+    "docker": "29.6.2",
+    "vllm": "0.25.1",
+    "vllm_image_digest": "sha256:e4f88a835143...766089",
+    "host": "Brev (GCP, Ubuntu 22.04, x86_64)",
+    "vllm_config": "dtype auto (fp16), max-model-len 4096, gpu-memory-utilization 0.80, port 8000",
+    "precision_note": "vLLM ran fp16 (dtype auto); the Apple runs were int4 \u2014 precision differs."
+  },
+  "deployment_readiness": {
+    "Qwen2.5-7B": {
+      "uncached_s": 271,
+      "cached_s": null
+    },
+    "Mistral-7B": {
+      "uncached_s": 283,
+      "cached_s": 192
+    }
+  },
+  "l4": {
+    "Qwen2.5-7B": {
+      "per_prompt": {
+        "P1": {
+          "ttft_mean": 0.0706,
+          "total_mean": 28.974,
+          "decode_tps_mean": 17.72,
+          "out_tokens": 512
+        },
+        "P2": {
+          "ttft_mean": 0.1033,
+          "total_mean": 7.909,
+          "decode_tps_mean": 17.81,
+          "out_tokens": 139
+        },
+        "P3": {
+          "ttft_mean": 0.087,
+          "total_mean": 28.988,
+          "decode_tps_mean": 17.72,
+          "out_tokens": 512
+        }
+      },
+      "decode_tps_mean": 17.75,
+      "ttft_min": 0.0692,
+      "ttft_max": 0.1209,
+      "cold_first_infer_s": 28.99,
+      "gpu_mem_mb": 18476,
+      "gpu_util_pct": 100,
+      "power_w_min": 72.2,
+      "power_w_max": 73.2,
+      "temp_c_min": 76,
+      "temp_c_max": 80,
+      "concurrency": [
+        {
+          "concurrency": 1,
+          "agg_tps": 17.7,
+          "lat_mean": 14.49,
+          "lat_max": 14.49,
+          "ttft_mean": 0.07
+        },
+        {
+          "concurrency": 2,
+          "agg_tps": 34.4,
+          "lat_mean": 14.84,
+          "lat_max": 14.87,
+          "ttft_mean": 0.105
+        },
+        {
+          "concurrency": 4,
+          "agg_tps": 68.6,
+          "lat_mean": 14.91,
+          "lat_max": 14.93,
+          "ttft_mean": 0.128
+        },
+        {
+          "concurrency": 8,
+          "agg_tps": 135.8,
+          "lat_mean": 15.07,
+          "lat_max": 15.08,
+          "ttft_mean": 0.146
+        }
+      ]
+    },
+    "Mistral-7B": {
+      "per_prompt": {
+        "P1": {
+          "ttft_mean": 0.1171,
+          "total_mean": 25.716,
+          "decode_tps_mean": 17.85,
+          "out_tokens": 457
+        },
+        "P2": {
+          "ttft_mean": 0.117,
+          "total_mean": 12.123,
+          "decode_tps_mean": 17.91,
+          "out_tokens": 215
+        },
+        "P3": {
+          "ttft_mean": 0.1189,
+          "total_mean": 24.652,
+          "decode_tps_mean": 17.85,
+          "out_tokens": 438
+        }
+      },
+      "decode_tps_mean": 17.87,
+      "ttft_min": 0.1164,
+      "ttft_max": 0.1217,
+      "cold_first_infer_s": 25.72,
+      "gpu_mem_mb": 18732,
+      "gpu_util_pct": 100,
+      "power_w_min": 72.0,
+      "power_w_max": 73.0,
+      "temp_c_min": 76,
+      "temp_c_max": 78,
+      "concurrency": [
+        {
+          "concurrency": 1,
+          "agg_tps": 17.8,
+          "lat_mean": 14.38,
+          "lat_max": 14.38,
+          "ttft_mean": 0.07
+        },
+        {
+          "concurrency": 2,
+          "agg_tps": 34.3,
+          "lat_mean": 14.91,
+          "lat_max": 14.93,
+          "ttft_mean": 0.102
+        },
+        {
+          "concurrency": 4,
+          "agg_tps": 68.1,
+          "lat_mean": 15.02,
+          "lat_max": 15.04,
+          "ttft_mean": 0.127
+        },
+        {
+          "concurrency": 8,
+          "agg_tps": 134.8,
+          "lat_mean": 15.18,
+          "lat_max": 15.19,
+          "ttft_mean": 0.146
+        }
+      ]
+    }
+  },
+  "apple": {
+    "latency": {
+      "mlx": {
+        "llama3.1:8b": {
+          "decode_tps_mean": 26.3,
+          "ttft_mean": 0.168,
+          "cold_start_s": 3.7,
+          "gpu_mem_mb": 4562
+        },
+        "qwen2.5:7b": {
+          "decode_tps_mean": 27.7,
+          "ttft_mean": 0.165,
+          "cold_start_s": 4.0,
+          "gpu_mem_mb": 4313
+        },
+        "mistral:7b": {
+          "decode_tps_mean": 27.8,
+          "ttft_mean": 0.171,
+          "cold_start_s": 3.8,
+          "gpu_mem_mb": 4125
+        }
+      },
+      "ollama": {
+        "llama3.1:8b": {
+          "decode_tps_mean": 24.3,
+          "ttft_mean": 0.182,
+          "cold_start_s": 8.3,
+          "gpu_mem_mb": null
+        },
+        "qwen2.5:7b": {
+          "decode_tps_mean": 25.4,
+          "ttft_mean": 0.16,
+          "cold_start_s": 2.4,
+          "gpu_mem_mb": null
+        },
+        "mistral:7b": {
+          "decode_tps_mean": 25.6,
+          "ttft_mean": 0.095,
+          "cold_start_s": 2.0,
+          "gpu_mem_mb": null
+        }
+      }
+    },
+    "concurrency": {
+      "mlx": [
+        {
+          "concurrency": 1,
+          "agg_tps": 25.5,
+          "ttft_mean": 0.238,
+          "lat_max": 10.03
+        },
+        {
+          "concurrency": 2,
+          "agg_tps": 50.8,
+          "ttft_mean": 0.241,
+          "lat_max": 10.08
+        },
+        {
+          "concurrency": 4,
+          "agg_tps": 97.6,
+          "ttft_mean": 0.247,
+          "lat_max": 10.49
+        },
+        {
+          "concurrency": 8,
+          "agg_tps": 102.9,
+          "ttft_mean": 0.453,
+          "lat_max": 19.89
+        }
+      ],
+      "ollama": [
+        {
+          "concurrency": 1,
+          "agg_tps": 24.0,
+          "ttft_mean": 0.247,
+          "lat_max": 10.69
+        },
+        {
+          "concurrency": 2,
+          "agg_tps": 24.3,
+          "ttft_mean": 5.415,
+          "lat_max": 21.1
+        },
+        {
+          "concurrency": 4,
+          "agg_tps": 24.3,
+          "ttft_mean": 15.949,
+          "lat_max": 42.08
+        },
+        {
+          "concurrency": 8,
+          "agg_tps": 24.5,
+          "ttft_mean": 36.766,
+          "lat_max": 83.63
+        }
+      ]
+    },
+    "concurrency_model": "llama3.1:8b (int4)"
+  },
+  "scope_note": "Meta-Llama-3.1-8B-Instruct benchmarking was initiated but could not be completed because access to the gated Hugging Face repository was still pending approval at the time of testing. The deployment framework, authentication, and vLLM serving pipeline were successfully validated using Qwen2.5-7B and Mistral-7B. The Llama benchmark will be added once repository access is approved."
+}

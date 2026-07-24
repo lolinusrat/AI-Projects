@@ -61,7 +61,9 @@ run_one() {
   local COLD=$(( $(date +%s) - START ))
   echo ">>> [$LABEL] healthy. deployment_readiness_s=$COLD (weights cached: $CACHED)"
   echo "$LABEL deployment_readiness_s=$COLD cached=$CACHED" >> cold_start.txt
-  docker exec vllm python -c "import vllm; print('vllm', vllm.__version__)" | tee vllm_version.txt
+  # vLLM version from the image label (the image ships python3, not python)
+  docker image inspect vllm/vllm-openai:latest \
+    --format '{{index .Config.Labels "ai.vllm.image.tag"}}' | tee vllm_version.txt
   curl -s http://localhost:8000/v1/models | python3 -m json.tool || true
 
   echo ">>> [$LABEL] running benchmark (frozen Phase 2 methodology)"

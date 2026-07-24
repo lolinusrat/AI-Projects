@@ -1,9 +1,10 @@
-# Self-Hosted LLM Benchmark — Apple Silicon
+# Enterprise Self-Hosted LLM Benchmark — Apple Silicon & NVIDIA
 
-Enterprise evaluation of **self-hosted LLM inference** on Apple Silicon, in three
-phases: *which local models* to run, *which serving engine* to run them on, and
-*which quantization* to run them at. All phases share one measurement discipline
-(streaming TTFT, latency, throughput, memory, GPU) against *Project Synapse* prompts.
+Enterprise evaluation of **self-hosted LLM inference**, in four phases: *which local
+models* to run, *which serving engine* to run them on, *which quantization* to run
+them at, and *how Apple Silicon compares to an NVIDIA GPU* running vLLM. All phases
+share one measurement discipline (streaming TTFT, latency, throughput, memory, GPU)
+against *Project Synapse* prompts.
 
 ![Enterprise AI Platform](diagrams/enterprise_architecture.png)
 
@@ -13,9 +14,9 @@ phases: *which local models* to run, *which serving engine* to run them on, and
 
 ---
 
-## Three documents, one engineering journey
+## Four documents, one engineering journey
 
-The work is deliberately split into three self-contained reports rather than one
+The work is deliberately split into four self-contained reports rather than one
 long document. Each answers a different question and builds on the last.
 
 | Phase | Document | Question it answers | Focus |
@@ -23,19 +24,18 @@ long document. Each answers a different question and builds on the last.
 | **1 — Baseline** | [`01_…_Ollama`](docs/01_Enterprise_Local_LLM_Benchmark_Ollama.pdf) | *Can you run and evaluate local LLMs?* | Llama 3.1 · Qwen 2.5 · Mistral on Ollama — TTFT, latency, throughput, memory, GPU |
 | **2 — Serving** | [`02_…_MLX_vs_Ollama`](docs/02_Enterprise_Local_LLM_Serving_Benchmark_MLX_vs_Ollama.pdf) | *How would you choose an inference engine?* | MLX vs Ollama; concurrency, cold start, serving architecture |
 | **3 — Quantization** | [`03_…_Quantization`](docs/03_Enterprise_LLM_Quantization_Benchmark.pdf) | *Which quantization to run at?* | Llama-3.1-8B at bf16 vs INT8 vs INT4 — performance/accuracy trade-off |
+| **4 — Platform** | [`04_…_Apple_vs_NVIDIA_L4_vLLM`](docs/04_Enterprise_AI_Inference_Platform_Benchmark_Apple_Silicon_vs_NVIDIA_L4_vLLM.pdf) | *Apple Silicon or an NVIDIA GPU?* | MLX/Ollama (Apple, int4) vs vLLM (NVIDIA L4, fp16) — trade-offs & measured metrics |
 
 ```
- Phase 1                    Phase 2                     Phase 3
- ───────                    ───────                     ───────
- Models                     Inference engine            Quantization
-   │                          │                           │
- Llama · Qwen · Mistral     MLX  ·  Ollama              bf16 · INT8 · INT4
-   │                          │                           │
- Benchmark                  Concurrency                 Perplexity · agreement
-   │                          │                           │
- Understand inference       Serving architecture        Perf/accuracy trade-off
-                              │
-                            Production recommendations
+ Phase 1                Phase 2               Phase 3                Phase 4
+ ───────                ───────               ───────                ───────
+ Models                 Inference engine      Quantization           Platform
+   │                      │                     │                      │
+ Llama·Qwen·Mistral     MLX · Ollama          bf16·INT8·INT4         Apple vs NVIDIA L4
+   │                      │                     │                      │
+ Benchmark              Concurrency           Perplexity·agreement    vLLM · batching
+   │                      │                     │                      │
+ Understand inference   Serving architecture  Perf/accuracy           Enterprise fit
 ```
 
 ---
@@ -63,6 +63,16 @@ Metal-native, OpenAI-compatible engine — against Ollama on identical int4 mode
 INT4 is ~3.5× smaller and fastest for a modest quality cost; INT8 is near-lossless
 at half the memory. Full tables and the GGUF / Q4 / Q5 / Q8 explainer are in the
 Phase 2/3 reports ([`docs/report.md`](docs/report.md), [`docs/quant_report.md`](docs/quant_report.md)).
+
+**Phase 4 — platform (Apple vs NVIDIA L4).** Measured on a real Brev L4 (vLLM 0.25.1,
+fp16). *Precision differs by platform: Apple int4 vs L4 fp16 — see doc 04.*
+
+- **Single stream:** Apple int4 leads (MLX ~27.7 tok/s) vs L4 fp16 ~17.8 tok/s — decode
+  is bandwidth-bound and fp16 moves ~4× the bytes of int4.
+- **Concurrency (the datacenter win):** vLLM continuous batching scales aggregate
+  throughput **~7.6×** (17.8 → ~135 tok/s) from 1→8 in-flight while holding TTFT ~0.15 s.
+- **Deployment readiness:** L4 vLLM ~271 s uncached / ~192 s cached vs Apple ~2–8 s —
+  heavier deploy, higher throughput ceiling. *(Llama-3.1 L4 run pending gated-repo access.)*
 
 ---
 
