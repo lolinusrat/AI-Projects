@@ -66,7 +66,7 @@ The SDK is one tier of a three-tier platform. Its correctness depends on what it
                                 │  HTTPS / mTLS
                                 │  POST /v1/chat, /v1/chat/stream
 ┌───────────────────────────────▼──────────────────────────────────────┐
-│  EXECUTION TIER                                                      │
+│  AI EXECUTION PLANE (DATA PLANE)                                     │
 │                                                                      │
 │   ┌──────────────────────────────────────────────────────────┐       │
 │   │  ENTERPRISE AI RUNTIME SERVICE                           │       │
@@ -90,14 +90,14 @@ The SDK is one tier of a three-tier platform. Its correctness depends on what it
                                                      (vLLM / Ollama)
 ```
 
-The execution tier holds no authoritative state of its own. Prompts, model
+The execution plane holds no authoritative state of its own. Prompts, model
 profiles, routing policy, guardrail policy and budgets are owned and versioned
 by a separate control plane, and published to the Runtime Service as approved
 configuration:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│  AI CONTROL PLANE / MANAGEMENT SERVICES        (authoritative state)  │
+│  AI CONTROL PLANE (MANAGEMENT PLANE)           (authoritative state)  │
 │                                                                      │
 │   prompt registry · model registry · routing-policy registry         │
 │   guardrail-policy registry · application and use-case registry      │
@@ -112,6 +112,13 @@ configuration:
                     ENTERPRISE AI RUNTIME SERVICE
                        consumes; does not own
 ```
+
+The split is the same one Kubernetes draws between its control plane and the
+kubelets that act on it, and the one Istio draws between istiod and the Envoy
+sidecars. Configuration is authored, approved and versioned in one place, and
+read from a cache by the components on the request path. Those components stay
+available while the management plane is being deployed to, and an operator can
+change behaviour without a release anywhere.
 
 This split matters operationally. If the Runtime Service were also the system of
 record, then approving a prompt, changing a routing policy and serving live
@@ -458,7 +465,27 @@ Explicitly the responsibility of other platform components, and deliberately not
 
 **Policy Service** — `PolicyEngine`, `RoutingPolicyResolver`, `BudgetPolicyResolver`, `ApprovalPolicyResolver`
 
-**Runtime Service** — `RequestOrchestrator`, `PromptResolutionClient`, `GuardrailClient`, `PolicyResolutionClient`, `EvaluationClient`, `BudgetEnforcementClient`, `ModelGatewayClient`, retrieval corpora, response cache, agent orchestration
+**Runtime Service** — `RequestOrchestrator`, `PromptResolver`, `ContextBuilder`, `GuardrailExecutor`, `PolicyResolver`, `BudgetEnforcer`, `ApprovalCoordinator`, `EvaluationExecutor`, `ResponseCache`, `ModelGatewayClient`, retrieval corpora, agent orchestration
+
+A note on that naming, because it encodes a real distinction. Components are
+named for the **role they play**, not for the fact that they collaborate with
+something:
+
+| Component | Collaborator | Why the name |
+|---|---|---|
+| `PromptResolver` | runtime config cache (in-process) | Resolves a prompt id to an approved version. No network hop; calling it a client would imply latency and a failure mode it does not have |
+| `PolicyResolver` | runtime config cache (in-process) | Same — routing and budget policy are read from published configuration |
+| `ContextBuilder` | retrieval store | Orchestrates retrieval and composes context; the store access is an implementation detail it owns |
+| `GuardrailExecutor` | guardrail-service | Executes the guardrail stage. It holds a thin remote client internally, but its role in the orchestration is execution |
+| `BudgetEnforcer` | usage store | Enforces a decision, rather than fetching one |
+| `ApprovalCoordinator` | approval workflow | Coordinates a human-in-the-loop pause and resume |
+| `EvaluationExecutor` | evaluation service | Runs the evaluation stage, asynchronously and off the response path |
+| `ModelGatewayClient` | **Model Gateway** | Genuinely a separate deployable on the other side of a network boundary. `Client` is retained here deliberately — it is the one place the suffix carries information |
+
+Naming every collaborator `*Client` would flatten that distinction and make an
+in-process cache lookup read like a remote call — which is precisely the
+confusion that leads to timeouts, retries and circuit breakers being wrapped
+around things that need none of them.
 
 The SDK's only contact with any of the above is through **references** on the
 request (`promptId`, `modelProfile`, `agentId`) and **typed outcomes** on the

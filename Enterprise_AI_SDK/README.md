@@ -30,7 +30,7 @@ That boundary is the whole design:
 
 | Concern | Owner | Why |
 |---|---|---|
-| Prompt registry, model registry, routing and guardrail policy, budgets, approval and audit | AI Control Plane | Authoritative, versioned, approvable state — changing it must not deploy anything on the request path |
+| Prompt registry, model registry, routing and guardrail policy, budgets, approval and audit | AI Control Plane (management plane) | Authoritative, versioned, approvable state — changing it must not deploy anything on the request path |
 | Prompt resolution, retrieval, guardrail execution, budget enforcement, evaluation, caching | Runtime Service | Executes against approved configuration; owns none of it |
 | Vendor API keys, wire formats, provider and model selection, failover, token accounting | Model Gateway | One rotation, one migration, one blast radius — not one per application |
 | Identity, authentication, retries, error mapping, streaming, structured binding, metrics | **This SDK** | Per-process concerns that can only live in the caller |
