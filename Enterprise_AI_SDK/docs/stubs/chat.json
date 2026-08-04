@@ -1,0 +1,51 @@
+{
+  "mappings": [
+    {
+      "name": "Blocking completion",
+      "request": {
+        "method": "POST",
+        "url": "/v1/chat"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "jsonBody": {
+          "content": "The account is in good standing. Two support tickets were raised this quarter, both resolved within SLA.",
+          "provider": "anthropic",
+          "model": "claude-opus-5",
+          "modelProfile": "enterprise-chat",
+          "promptVersion": "v3.1",
+          "finishReason": "STOP",
+          "cached": false,
+          "evaluationScore": 0.93,
+          "usage": {
+            "inputTokens": 1240,
+            "outputTokens": 180,
+            "cachedInputTokens": 900
+          },
+          "cost": {
+            "inputCost": "0.00170000",
+            "outputCost": "0.00450000",
+            "currency": "USD"
+          }
+        }
+      }
+    },
+    {
+      "name": "Streaming completion",
+      "request": {
+        "method": "POST",
+        "url": "/v1/chat/stream"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/event-stream"
+        },
+        "body": "data: {\"type\":\"delta\",\"text\":\"The account \"}\n\ndata: {\"type\":\"delta\",\"text\":\"is in good \"}\n\ndata: {\"type\":\"delta\",\"text\":\"standing.\"}\n\ndata: {\"type\":\"final\",\"finishReason\":\"STOP\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5\",\"usage\":{\"inputTokens\":1240,\"outputTokens\":180,\"cachedInputTokens\":900},\"cost\":{\"inputCost\":\"0.00170000\",\"outputCost\":\"0.00450000\",\"currency\":\"USD\"}}\n\ndata: [DONE]\n\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: customer-service
+
+# The entire AI integration. No provider names, no model names, no vendor keys —
+# those live behind the Model Gateway, which is the point of the architecture.
+enterprise-ai:
+  application:
+    id: retail-customer-service
+  use-case: customer-summary
+  environment: local
+  region: australia
+  model-profile: enterprise-chat
+
+  runtime-service:
+    url: ${ENTERPRISE_AI_RUNTIME_URL:http://localhost:8081}
+    connect-timeout: 5s
+    request-timeout: 60s
+    # Point this at an SSL bundle whose keystore holds a client certificate to
+    # authenticate with mTLS instead of, or alongside, a bearer credential.
+    # ssl-bundle: enterprise-ai-mtls
+
+  auth:
+    type: ${ENTERPRISE_AI_AUTH_TYPE:none}
+    api-key: ${ENTERPRISE_AI_API_KEY:}
+
+  resilience:
+    max-attempts: 3
+    initial-backoff: 250ms
+    backoff-multiplier: 2.0
+    circuit-breaker:
+      enabled: true
+      failure-rate-threshold: 50
+      wait-duration: 30s
+
+  rag:
+    enabled: false
+  evaluation:
+    enabled: true
+  observability:
+    enabled: true
+
+  tags:
+    business-unit: retail
+    cost-centre: cc-4417
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: retail-customer-service
+
+logging:
+  level:
+    com.enterprise.ai: DEBUG
