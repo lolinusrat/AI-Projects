@@ -66,7 +66,7 @@ The SDK is one tier of a three-tier platform. Its correctness depends on what it
                                 │  HTTPS / mTLS
                                 │  POST /v1/chat, /v1/chat/stream
 ┌───────────────────────────────▼──────────────────────────────────────┐
-│  EXECUTION TIER                                                      │
+│  AI EXECUTION PLANE (DATA PLANE)                                     │
 │                                                                      │
 │   ┌──────────────────────────────────────────────────────────┐       │
 │   │  ENTERPRISE AI RUNTIME SERVICE                           │       │
@@ -90,14 +90,14 @@ The SDK is one tier of a three-tier platform. Its correctness depends on what it
                                                      (vLLM / Ollama)
 ```
 
-The execution tier holds no authoritative state of its own. Prompts, model
+The execution plane holds no authoritative state of its own. Prompts, model
 profiles, routing policy, guardrail policy and budgets are owned and versioned
 by a separate control plane, and published to the Runtime Service as approved
 configuration:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│  AI CONTROL PLANE / MANAGEMENT SERVICES        (authoritative state)  │
+│  AI CONTROL PLANE (MANAGEMENT PLANE)           (authoritative state)  │
 │                                                                      │
 │   prompt registry · model registry · routing-policy registry         │
 │   guardrail-policy registry · application and use-case registry      │
@@ -112,6 +112,13 @@ configuration:
                     ENTERPRISE AI RUNTIME SERVICE
                        consumes; does not own
 ```
+
+The split is the same one Kubernetes draws between its control plane and the
+kubelets that act on it, and the one Istio draws between istiod and the Envoy
+sidecars. Configuration is authored, approved and versioned in one place, and
+read from a cache by the components on the request path. Those components stay
+available while the management plane is being deployed to, and an operator can
+change behaviour without a release anywhere.
 
 This split matters operationally. If the Runtime Service were also the system of
 record, then approving a prompt, changing a routing policy and serving live
@@ -199,13 +206,29 @@ The interface is intentionally small. Everything configurable is expressed on `C
 
 ### 4.2 `ChatRequest`
 
-An immutable builder-constructed value object. The only mandatory field is a prompt — either literal text or a registry key.
+An immutable builder-constructed value object.
+
+A request must carry an instruction the platform can act on: either a **prompt reference** (`promptId`) or **literal prompt text** (`prompt`), alongside any runtime variables and user input. In governed production use cases the application supplies a `promptId` plus variables and the end user's message; the Runtime Service resolves the approved prompt version and composes the final prompt. Literal text remains available for ad hoc and low-risk calls, and for teams migrating an existing integration before their prompts are onboarded to the registry.
+
+`prompt` and `promptId` are mutually exclusive, because they are two ways of saying the same thing — where the instruction comes from. **User input is not one of them.** It travels separately, as `variable(...)` values or as `Message` turns in `history`, so the governed shape composes naturally:
+
+```java
+ChatRequest.builder()
+        .promptId("customer-qa")             // approved template, resolved server-side
+        .variable("customerId", customerId)  // runtime variables
+        .addMessage(Message.user(question))  // end user input
+        .build();
+```
+
+That separation is what lets the platform treat the operator-authored template and the user-supplied content differently — which is a precondition for prompt-injection defence, not merely a modelling preference.
 
 Notably absent: any way to name a provider or a model. A caller selects a **model profile** (`enterprise-chat`, `cheap-batch`, `sovereign-only`), which is an operator-owned policy. This is what makes "switch the default model" a configuration change rather than a code change.
 
 ### 4.3 `ChatResponse`
 
 Carries the answer plus the governance metadata the platform recorded: provider, model, resolved prompt version, token usage, cost, cache status, evaluation score, latency and the full request context.
+
+`evaluationScore` is nullable by design. A response that carries no score has not necessarily gone unevaluated — safety-critical checks that run inline block a failing response before it reaches the caller at all, and expensive quality scoring is usually asynchronous or sampled. Callers read a score when one is present; they must not infer anything from its absence.
 
 Cost is `BigDecimal`, not `double`. These values aggregate into per-tenant chargeback; binary floating-point drift across millions of calls is not acceptable in a figure a finance team will act on.
 
@@ -458,7 +481,27 @@ Explicitly the responsibility of other platform components, and deliberately not
 
 **Policy Service** — `PolicyEngine`, `RoutingPolicyResolver`, `BudgetPolicyResolver`, `ApprovalPolicyResolver`
 
-**Runtime Service** — `RequestOrchestrator`, `PromptResolutionClient`, `GuardrailClient`, `PolicyResolutionClient`, `EvaluationClient`, `BudgetEnforcementClient`, `ModelGatewayClient`, retrieval corpora, response cache, agent orchestration
+**Runtime Service** — `RequestOrchestrator`, `PromptResolver`, `ContextBuilder`, `GuardrailExecutor`, `PolicyResolver`, `BudgetEnforcer`, `ApprovalCoordinator`, `EvaluationExecutor`, `ResponseCache`, `ModelGatewayClient`, retrieval corpora, agent orchestration
+
+A note on that naming, because it encodes a real distinction. Components are
+named for the **role they play**, not for the fact that they collaborate with
+something:
+
+| Component | Collaborator | Why the name |
+|---|---|---|
+| `PromptResolver` | runtime config cache (in-process) | Resolves a prompt id to an approved version. No network hop; calling it a client would imply latency and a failure mode it does not have |
+| `PolicyResolver` | runtime config cache (in-process) | Same — routing and budget policy are read from published configuration |
+| `ContextBuilder` | retrieval store | Orchestrates retrieval and composes context; the store access is an implementation detail it owns |
+| `GuardrailExecutor` | guardrail-service | Executes the guardrail stage. It holds a thin remote client internally, but its role in the orchestration is execution |
+| `BudgetEnforcer` | usage store | Enforces a decision, rather than fetching one |
+| `ApprovalCoordinator` | approval workflow | Coordinates a human-in-the-loop pause and resume |
+| `EvaluationExecutor` | evaluation service | Runs the evaluation stage according to policy: lightweight or safety-critical checks — schema and citation validation, deterministic business rules, groundedness gates on high-risk use cases — execute synchronously and can block a response; expensive quality scoring runs asynchronously or on a sample |
+| `ModelGatewayClient` | **Model Gateway** | Genuinely a separate deployable on the other side of a network boundary. `Client` is retained here deliberately — it is the one place the suffix carries information |
+
+Naming every collaborator `*Client` would flatten that distinction and make an
+in-process cache lookup read like a remote call — which is precisely the
+confusion that leads to timeouts, retries and circuit breakers being wrapped
+around things that need none of them.
 
 The SDK's only contact with any of the above is through **references** on the
 request (`promptId`, `modelProfile`, `agentId`) and **typed outcomes** on the
