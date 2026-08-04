@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# A new push to the same branch makes the in-flight run redundant.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+
+      # Unit and component tests. Integration tests are excluded by the surefire
+      # configuration so a failure here is unambiguously a code failure, not an
+      # environment one.
+      - name: Build and run unit tests
+        run: mvn -B verify
+
+      # Testcontainers needs a Docker daemon, which ubuntu-latest provides.
+      - name: Run integration tests
+        run: mvn -B -Pintegration-tests verify
+
+      - name: Publish test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: '**/target/*-reports/*.xml'
+          if-no-files-found: ignore
+
+  javadoc:
+    name: Javadoc
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+
+      # The SDK is a library consumed by other teams; broken Javadoc is a
+      # defect in the deliverable, not a cosmetic issue.
+      - name: Generate Javadoc
+        run: mvn -B -pl sdk-core,sdk-autoconfigure javadoc:javadoc

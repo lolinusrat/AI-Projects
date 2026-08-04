@@ -1,0 +1,50 @@
+# Local development stack for the example application.
+#
+# Note what is NOT here: no provider credentials, no vendor endpoints. The
+# example application talks only to the Runtime Service, which in a real
+# deployment fronts the Model Gateway. Here it is stubbed with WireMock so the
+# sample runs end to end with no accounts and no spend.
+
+services:
+  runtime-service:
+    image: wiremock/wiremock:3.9.1
+    command: ["--verbose", "--global-response-templating"]
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./docs/stubs:/home/wiremock/mappings:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/__admin/mappings"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  customer-service:
+    build:
+      context: .
+      dockerfile: examples/customer-service/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ENTERPRISE_AI_RUNTIME_URL: http://runtime-service:8080
+      ENTERPRISE_AI_AUTH_TYPE: none
+    depends_on:
+      runtime-service:
+        condition: service_healthy
+
+  # Traces emitted by the SDK land here; open http://localhost:16686 to see an
+  # AI call in the same waterfall as the request that triggered it.
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    ports:
+      - "16686:16686"
+      - "4318:4318"
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
