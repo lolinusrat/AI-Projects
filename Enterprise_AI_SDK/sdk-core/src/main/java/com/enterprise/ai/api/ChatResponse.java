@@ -94,7 +94,15 @@ public final class ChatResponse {
     public boolean fromCache() { return fromCache; }
     @Nullable public String promptVersion() { return promptVersion; }
 
-    /** Quality score from the evaluation service when inline evaluation is enabled. */
+    /**
+     * Quality score, present only when policy ran evaluation on the response path.
+     *
+     * <p>{@code null} is the normal case, not an error: expensive quality scoring
+     * typically runs asynchronously or on a sample, while safety-critical checks —
+     * schema and citation validation, groundedness gates on high-risk use cases —
+     * run inline and can block a response before it ever reaches this object.
+     * Callers must not treat a missing score as "unevaluated".
+     */
     @Nullable public Double evaluationScore() { return evaluationScore; }
 
     public Map<String, String> metadata() { return metadata; }

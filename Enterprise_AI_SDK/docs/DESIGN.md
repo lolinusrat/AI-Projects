@@ -206,13 +206,29 @@ The interface is intentionally small. Everything configurable is expressed on `C
 
 ### 4.2 `ChatRequest`
 
-An immutable builder-constructed value object. The only mandatory field is a prompt — either literal text or a registry key.
+An immutable builder-constructed value object.
+
+A request must carry an instruction the platform can act on: either a **prompt reference** (`promptId`) or **literal prompt text** (`prompt`), alongside any runtime variables and user input. In governed production use cases the application supplies a `promptId` plus variables and the end user's message; the Runtime Service resolves the approved prompt version and composes the final prompt. Literal text remains available for ad hoc and low-risk calls, and for teams migrating an existing integration before their prompts are onboarded to the registry.
+
+`prompt` and `promptId` are mutually exclusive, because they are two ways of saying the same thing — where the instruction comes from. **User input is not one of them.** It travels separately, as `variable(...)` values or as `Message` turns in `history`, so the governed shape composes naturally:
+
+```java
+ChatRequest.builder()
+        .promptId("customer-qa")             // approved template, resolved server-side
+        .variable("customerId", customerId)  // runtime variables
+        .addMessage(Message.user(question))  // end user input
+        .build();
+```
+
+That separation is what lets the platform treat the operator-authored template and the user-supplied content differently — which is a precondition for prompt-injection defence, not merely a modelling preference.
 
 Notably absent: any way to name a provider or a model. A caller selects a **model profile** (`enterprise-chat`, `cheap-batch`, `sovereign-only`), which is an operator-owned policy. This is what makes "switch the default model" a configuration change rather than a code change.
 
 ### 4.3 `ChatResponse`
 
 Carries the answer plus the governance metadata the platform recorded: provider, model, resolved prompt version, token usage, cost, cache status, evaluation score, latency and the full request context.
+
+`evaluationScore` is nullable by design. A response that carries no score has not necessarily gone unevaluated — safety-critical checks that run inline block a failing response before it reaches the caller at all, and expensive quality scoring is usually asynchronous or sampled. Callers read a score when one is present; they must not infer anything from its absence.
 
 Cost is `BigDecimal`, not `double`. These values aggregate into per-tenant chargeback; binary floating-point drift across millions of calls is not acceptable in a figure a finance team will act on.
 
@@ -479,7 +495,7 @@ something:
 | `GuardrailExecutor` | guardrail-service | Executes the guardrail stage. It holds a thin remote client internally, but its role in the orchestration is execution |
 | `BudgetEnforcer` | usage store | Enforces a decision, rather than fetching one |
 | `ApprovalCoordinator` | approval workflow | Coordinates a human-in-the-loop pause and resume |
-| `EvaluationExecutor` | evaluation service | Runs the evaluation stage, asynchronously and off the response path |
+| `EvaluationExecutor` | evaluation service | Runs the evaluation stage according to policy: lightweight or safety-critical checks — schema and citation validation, deterministic business rules, groundedness gates on high-risk use cases — execute synchronously and can block a response; expensive quality scoring runs asynchronously or on a sample |
 | `ModelGatewayClient` | **Model Gateway** | Genuinely a separate deployable on the other side of a network boundary. `Client` is retained here deliberately — it is the one place the suffix carries information |
 
 Naming every collaborator `*Client` would flatten that distinction and make an
