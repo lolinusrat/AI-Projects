@@ -90,10 +90,16 @@ The SDK is one tier of a three-tier platform. Its correctness depends on what it
                                                      (vLLM / Ollama)
 ```
 
-The execution plane holds no authoritative state of its own. Prompts, model
-profiles, routing policy, guardrail policy and budgets are owned and versioned
-by a separate control plane, and published to the Runtime Service as approved
-configuration:
+The execution plane holds no authoritative state of its own. **It is
+intentionally disposable: any instance can be replaced without loss of
+configuration, because all authoritative state resides in the Control Plane or
+in enterprise data stores.** Scaling out, rolling a deployment, losing a node or
+rebuilding a region is therefore a capacity event rather than a data-recovery
+one.
+
+Prompts, model profiles, routing policy, guardrail policy and budgets are owned
+and versioned by a separate control plane, and published to the Runtime Service
+as approved configuration:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -502,6 +508,14 @@ Naming every collaborator `*Client` would flatten that distinction and make an
 in-process cache lookup read like a remote call — which is precisely the
 confusion that leads to timeouts, retries and circuit breakers being wrapped
 around things that need none of them.
+
+> **Deferred to the Runtime Service design.** The orchestrator should not call
+> `ModelGatewayClient` directly. Fronting it with an `InferenceExecutor` gives
+> one seam behind which streaming, synchronous, asynchronous, batch, tool-calling
+> and agent inference can each be added without the orchestrator changing shape.
+> That decomposition belongs in the Runtime Service document; it is noted here
+> only so the boundary this SDK depends on — one protocol, one gateway — is not
+> mistaken for the whole of the runtime's internal structure.
 
 The SDK's only contact with any of the above is through **references** on the
 request (`promptId`, `modelProfile`, `agentId`) and **typed outcomes** on the
