@@ -1,0 +1,80 @@
+# Local development stack.
+#
+# Note what is NOT here: no provider credentials and no vendor endpoints. The
+# Runtime Service talks to one internal service — the Model Gateway — which is
+# stubbed here with WireMock. That is what makes the whole platform runnable on
+# a laptop with no accounts and no spend.
+
+services:
+  runtime-service:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      MODEL_GATEWAY_URL: http://model-gateway:8080
+      RUNTIME_SECURITY_MODE: NONE          # local only; logs a warning at startup
+      RUNTIME_CACHE_PROVIDER: caffeine
+      RUNTIME_ENVIRONMENT: local
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+      SPRING_DATA_REDIS_HOST: redis
+    depends_on:
+      model-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8081/v1/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  # Stands in for the Model Gateway. Stubs live in documentation/stubs.
+  model-gateway:
+    image: wiremock/wiremock:3.9.1
+    command: ["--verbose", "--global-response-templating"]
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./documentation/stubs:/home/wiremock/mappings:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/__admin/mappings"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Only used when RUNTIME_CACHE_PROVIDER=redis, and by a shared budget ledger.
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  # The durable usage ledger a production deployment must configure.
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ai_runtime
+      POSTGRES_USER: runtime
+      POSTGRES_PASSWORD: runtime
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runtime"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # One span per execution stage lands here; open http://localhost:16686 to see
+  # where a slow request actually spent its time.
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    ports:
+      - "16686:16686"
+      - "4318:4318"
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./documentation/prometheus.yml:/etc/prometheus/prometheus.yml:ro
