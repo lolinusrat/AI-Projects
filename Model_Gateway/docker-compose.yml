@@ -1,0 +1,59 @@
+# The gateway with the infrastructure it should have in production: Redis for
+# distributed rate limiting and PostgreSQL for the usage ledger. It runs without
+# either, but not correctly — see documentation/DEPLOYMENT.md.
+
+services:
+  gateway:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/gateway
+      SPRING_R2DBC_USERNAME: gateway
+      SPRING_R2DBC_PASSWORD: gateway
+      SPRING_FLYWAY_URL: jdbc:postgresql://postgres:5432/gateway
+      SPRING_FLYWAY_USER: gateway
+      SPRING_FLYWAY_PASSWORD: gateway
+
+      # No JWT issuer here, so require-auth is explicitly false. In a real
+      # deployment either configure an issuer or rely on mesh mTLS — the
+      # application refuses to start if it believes it is authenticating and is not.
+      GATEWAY_REQUIRE_AUTH: "false"
+
+      # Credential references in the catalog point at these. Absent keys are not
+      # a startup failure: that provider's routes fail with authentication_failed
+      # and the rest of the catalog keeps working.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gateway
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: gateway
+    volumes:
+      - gateway-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway -d gateway"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  gateway-db:

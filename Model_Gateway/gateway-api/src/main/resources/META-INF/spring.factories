@@ -1,0 +1,6 @@
+# Runs before the context is built, so it can switch off database
+# auto-configuration when no connection URL has been supplied. Without this the
+# gateway cannot start without PostgreSQL, even though its usage ledger is
+# explicitly optional.
+org.springframework.boot.env.EnvironmentPostProcessor=\
+com.enterprise.gateway.api.config.OptionalDatastoreEnvironmentPostProcessor

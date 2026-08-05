@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.enterprise.ai</groupId>
+    <artifactId>enterprise-model-gateway-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>provider-bedrock</artifactId>
+  <name>Model Gateway :: Bedrock</name>
+  <description>Amazon Bedrock Converse adapter, authenticated by IAM.</description>
+  <dependencies>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-provider</artifactId></dependency>
+    <dependency><groupId>software.amazon.awssdk</groupId><artifactId>bedrockruntime</artifactId></dependency>
+    <dependency><groupId>software.amazon.awssdk</groupId><artifactId>netty-nio-client</artifactId></dependency>
+  </dependencies>
+</project>

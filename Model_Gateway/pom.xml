@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.enterprise.ai</groupId>
+  <artifactId>enterprise-model-gateway-parent</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>Enterprise Model Gateway</name>
+  <description>
+    The single abstraction layer between the Enterprise AI Runtime Service and every
+    model provider. Owns vendor credentials, wire formats, routing, failover, rate
+    limiting, token accounting and the price catalog.
+  </description>
+
+  <properties>
+    <java.version>21</java.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <spring-boot.version>3.5.0</spring-boot.version>
+    <resilience4j.version>2.2.0</resilience4j.version>
+    <aws-sdk.version>2.31.16</aws-sdk.version>
+    <azure-identity.version>1.15.4</azure-identity.version>
+    <wiremock.version>3.9.2</wiremock.version>
+    <!--
+      Ahead of the version Spring Boot 3.5 manages. Docker Engine 29 raised its
+      minimum API version to 1.40; the older Testcontainers release negotiates
+      1.32 and cannot detect a valid Docker environment at all.
+    -->
+    <testcontainers.version>1.21.4</testcontainers.version>
+    <surefire.version>3.2.5</surefire.version>
+    <failsafe.version>3.2.5</failsafe.version>
+  </properties>
+
+  <modules>
+    <!-- Platform layers, in dependency order. -->
+    <module>gateway-common</module>
+    <module>gateway-capabilities</module>
+    <module>gateway-auth</module>
+    <module>gateway-provider</module>
+    <module>gateway-token</module>
+    <module>gateway-rate-limit</module>
+    <module>gateway-health</module>
+    <module>gateway-routing</module>
+    <module>gateway-observability</module>
+
+    <!-- Provider adapters. The only code in the platform that speaks a vendor wire format. -->
+    <module>provider-openai</module>
+    <module>provider-anthropic</module>
+    <module>provider-gemini</module>
+    <module>provider-bedrock</module>
+    <module>provider-azure-openai</module>
+    <module>provider-vllm</module>
+    <module>provider-ollama</module>
+
+    <!-- The deployable, and the tests that exercise it end to end. -->
+    <module>gateway-api</module>
+    <module>integration-tests</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <!--
+        Imported ahead of the Spring Boot BOM so it wins. Overriding
+        `testcontainers.version` alone would not work: property overrides do not
+        apply to an imported BOM, only to an inherited parent.
+      -->
+      <dependency>
+        <groupId>org.testcontainers</groupId>
+        <artifactId>testcontainers-bom</artifactId>
+        <version>${testcontainers.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.github.resilience4j</groupId>
+        <artifactId>resilience4j-bom</artifactId>
+        <version>${resilience4j.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>software.amazon.awssdk</groupId>
+        <artifactId>bom</artifactId>
+        <version>${aws-sdk.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>com.azure</groupId>
+        <artifactId>azure-identity</artifactId>
+        <version>${azure-identity.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.wiremock</groupId>
+        <artifactId>wiremock-standalone</artifactId>
+        <version>${wiremock.version}</version>
+      </dependency>
+
+      <!-- Reactor modules of this build. -->
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-common</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-capabilities</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-auth</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-provider</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-token</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-rate-limit</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-health</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-routing</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-observability</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>gateway-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>provider-openai</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>provider-anthropic</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>provider-gemini</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>provider-bedrock</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>provider-azure-openai</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>provider-vllm</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>provider-ollama</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- Every module gets the same test toolchain; none of them get a runtime dependency they did not ask for. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.projectreactor</groupId>
+      <artifactId>reactor-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${surefire.version}</version>
+          <configuration>
+            <excludedGroups>integration</excludedGroups>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>${failsafe.version}</version>
+          <configuration>
+            <groups>integration</groups>
+          </configuration>
+          <executions>
+            <execution>
+              <goals>
+                <goal>integration-test</goal>
+                <goal>verify</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring-boot.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <version>3.6.3</version>
+          <configuration>
+            <doclint>none</doclint>
+            <quiet>true</quiet>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>integration-tests</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>
