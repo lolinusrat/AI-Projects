@@ -1,0 +1,15 @@
+# Test profile: no Redis, no database, no outbound calls.
+#
+# The catalog is inherited from the shipped application.yml on purpose — the
+# context test asserts that what ships is coherent, which is only meaningful if
+# it is the real thing rather than a fixture written to pass.
+
+gateway:
+  require-auth: false
+  health:
+    # Nothing should reach out to a provider during a unit test run.
+    probe-enabled: false
+
+logging:
+  level:
+    com.enterprise.gateway: WARN

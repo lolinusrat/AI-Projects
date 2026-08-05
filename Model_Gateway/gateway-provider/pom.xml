@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.enterprise.ai</groupId>
+    <artifactId>enterprise-model-gateway-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>gateway-provider</artifactId>
+  <name>Model Gateway :: Provider SPI</name>
+  <description>The ModelProvider SPI, provider registry and shared HTTP/SSE transport for adapters.</description>
+  <dependencies>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-common</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-capabilities</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-auth</artifactId></dependency>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-webflux</artifactId></dependency>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-context</artifactId></dependency>
+    <dependency><groupId>io.projectreactor.netty</groupId><artifactId>reactor-netty-http</artifactId></dependency>
+    <!-- For SslBundles only. Core Boot, not a starter: adapters stay usable outside a Boot app. -->
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot</artifactId></dependency>
+  </dependencies>
+</project>

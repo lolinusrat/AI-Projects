@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.enterprise.ai</groupId>
+    <artifactId>enterprise-model-gateway-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>gateway-api</artifactId>
+  <name>Model Gateway :: API</name>
+  <description>
+    The deployable. Exposes the provider-neutral /internal API to the Runtime Service and
+    wires the routing, admission, rate-limit, accounting and provider layers together.
+  </description>
+
+  <dependencies>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-common</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-capabilities</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-auth</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-provider</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-token</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-rate-limit</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-health</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-routing</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>gateway-observability</artifactId></dependency>
+
+    <!--
+      Every adapter is on the classpath, but none is active until a deployment for it
+      appears in the catalog. Onboarding a provider is a catalog change, not a code change.
+    -->
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>provider-openai</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>provider-anthropic</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>provider-gemini</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>provider-bedrock</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>provider-azure-openai</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>provider-vllm</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>provider-ollama</artifactId></dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webflux</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <!-- JWT validation for the Runtime Service's bearer token. Inert when no issuer is configured. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-redis-reactive</artifactId>
+    </dependency>
+
+    <!-- Usage ledger and catalog projection. Reactive on the request path, JDBC for migrations only. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-r2dbc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>r2dbc-postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-database-postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-registry-prometheus</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-tracing-bridge-otel</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.opentelemetry</groupId>
+      <artifactId>opentelemetry-exporter-otlp</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-configuration-processor</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <dependency>
+      <groupId>org.wiremock</groupId>
+      <artifactId>wiremock-standalone</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.squareup.okhttp3</groupId>
+      <artifactId>mockwebserver</artifactId>
+      <version>4.12.0</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <!--
+            The executable jar takes the classifier, leaving the plain library jar as the
+            main artifact. integration-tests depends on this module as a library, and
+            classes under BOOT-INF are invisible to a normal classpath.
+          -->
+          <classifier>exec</classifier>
+        </configuration>
+        <executions>
+          <execution>
+            <goals><goal>repackage</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

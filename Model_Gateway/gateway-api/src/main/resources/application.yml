@@ -1,0 +1,283 @@
+spring:
+  application:
+    name: enterprise-model-gateway
+
+  # Absent by default. Redis is required for correct distributed rate limiting;
+  # without it the gateway falls back to per-instance limits and warns loudly.
+  # data:
+  #   redis:
+  #     host: redis
+  #     port: 6379
+
+  # Absent by default. Without a database the usage ledger is a no-op and the
+  # gateway keeps no per-request record — fine for development, not for an
+  # enterprise deployment that has to answer a chargeback question.
+  # r2dbc:
+  #   url: r2dbc:postgresql://postgres:5432/gateway
+  #   username: gateway
+  #   password: ${DB_PASSWORD}
+  # flyway:
+  #   url: jdbc:postgresql://postgres:5432/gateway
+  #   user: gateway
+  #   password: ${DB_PASSWORD}
+
+  codec:
+    # Vision requests carry base64 images and long-context prompts are large.
+    # Spring's 256 KB default rejects both with an opaque buffer error.
+    max-in-memory-size: 32MB
+
+server:
+  port: 8081
+  shutdown: graceful
+
+# A generation in flight can legitimately take a minute. Shutting down before it
+# finishes wastes a call the vendor has already charged for and loses a response
+# a user is waiting on, so the grace period is set above the longest sane
+# request rather than at the framework's 30-second default.
+lifecycle:
+  timeout-per-shutdown-phase: 150s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Deliberately narrow. `env` and `configprops` would expose the catalog,
+        # including credential references, to anything that can reach actuator.
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  tracing:
+    sampling:
+      # Every request is sampled. Traces are the only place per-request
+      # attribution lives, and a sampled-out request is one nobody can explain
+      # the cost of afterwards. Lower this only if trace volume becomes a problem.
+      probability: 1.0
+
+logging:
+  level:
+    com.enterprise.gateway: INFO
+
+gateway:
+  # Refuses to start if true while no JWT issuer is configured. Set false to
+  # declare that mTLS or a service mesh is the authentication boundary.
+  require-auth: false
+
+  ledger-enabled: true
+
+  limits:
+    max-messages: 500
+    max-tools: 64
+    max-attachments: 20
+    max-attachment-bytes: 33554432
+
+  health:
+    probe-interval: 60s
+    catalog-interval: 300s
+    probe-enabled: true
+
+  credentials:
+    azure-identity:
+      # Off by default: DefaultAzureCredential probes several sources on first
+      # use and costs a multi-second timeout on a host with none of them.
+      enabled: false
+
+  # Per-application throughput guards, keyed by quota scope (tenant:application,
+  # or just application when there is no tenant). Not budgets — spend against a
+  # financial limit is enforced by the Runtime Service before the gateway is called.
+  quotas: {}
+
+  # ---------------------------------------------------------------------------
+  # The catalog.
+  #
+  # In a full deployment this is authored, approved and versioned in the AI
+  # Control Plane and published here, with CatalogSource as the seam. Binding it
+  # from configuration keeps the gateway runnable standalone.
+  #
+  # Note that it contains no secrets: credentials are references such as
+  # env:OPENAI_API_KEY, resolved at request time.
+  # ---------------------------------------------------------------------------
+  catalog:
+    deployments:
+      - id: openai-prod
+        provider: openai
+        base-url: https://api.openai.com/v1
+        region: global
+        credential:
+          type: api-key
+          ref: env:OPENAI_API_KEY
+          header-name: Authorization
+        requests-per-minute: 500
+        tokens-per-minute: 800000
+        max-concurrent: 64
+        priority: 20
+
+      - id: anthropic-prod
+        provider: anthropic
+        base-url: https://api.anthropic.com
+        region: global
+        credential:
+          type: api-key
+          ref: env:ANTHROPIC_API_KEY
+          header-name: x-api-key
+        requests-per-minute: 400
+        tokens-per-minute: 600000
+        max-concurrent: 64
+        priority: 10
+
+      - id: gemini-prod
+        provider: gemini
+        base-url: https://generativelanguage.googleapis.com
+        region: global
+        credential:
+          type: api-key
+          ref: env:GEMINI_API_KEY
+          header-name: x-goog-api-key
+        requests-per-minute: 300
+        priority: 30
+
+      # No base URL: the AWS SDK derives the endpoint from the region.
+      - id: bedrock-apse2
+        provider: bedrock
+        region: australia
+        enabled: false
+        credential:
+          type: aws-iam
+          properties:
+            region: ap-southeast-2
+        priority: 40
+
+      - id: azure-openai-prod
+        provider: azure-openai
+        base-url: https://example.openai.azure.com
+        region: europe
+        enabled: false
+        credential:
+          type: api-key
+          ref: env:AZURE_OPENAI_API_KEY
+          header-name: api-key
+        properties:
+          apiVersion: "2024-10-21"
+        priority: 50
+
+      # Self-hosted. No credential: the mesh is the boundary.
+      - id: vllm-internal
+        provider: vllm
+        base-url: http://vllm.internal:8000/v1
+        region: on-premise
+        enabled: false
+        credential:
+          type: none
+        priority: 60
+
+      - id: ollama-local
+        provider: ollama
+        base-url: http://localhost:11434
+        region: on-premise
+        enabled: false
+        credential:
+          type: none
+        priority: 70
+
+    profiles:
+      # The general-purpose profile. Anthropic first by priority, OpenAI as the
+      # failover — the whole point being that an application asking for
+      # "enterprise-chat" never learns which of the two answered.
+      - name: enterprise-chat
+        description: General-purpose conversational model for interactive features
+        strategy: PRIORITY
+        failover: true
+        max-attempts: 3
+        routes:
+          - deployment: anthropic-prod
+            model: claude-sonnet-5
+            priority: 10
+            capabilities: [chat, streaming, tool_calling, parallel_tool_calls, json_schema,
+                           vision, prompt_caching, system_prompt, stop_sequences]
+            context-window: 200000
+            max-output-tokens: 64000
+            max-images: 20
+            max-image-bytes: 5242880
+            image-types: [image/png, image/jpeg, image/gif, image/webp]
+
+          - deployment: openai-prod
+            model: gpt-4.1
+            priority: 20
+            capabilities: [chat, streaming, tool_calling, parallel_tool_calls, json_mode,
+                           json_schema, vision, prompt_caching, system_prompt, stop_sequences, seed]
+            context-window: 1000000
+            max-output-tokens: 32768
+            max-images: 20
+            max-image-bytes: 20971520
+            image-types: [image/png, image/jpeg, image/gif, image/webp]
+
+      # A cost-optimised profile for batch work, where a second of latency is
+      # worth less than the price difference between model tiers.
+      - name: cheap-batch
+        description: Low-cost model for bulk and background processing
+        strategy: LOWEST_COST
+        failover: true
+        max-attempts: 2
+        routes:
+          - deployment: openai-prod
+            model: gpt-4.1-mini
+            capabilities: [chat, streaming, tool_calling, json_mode, json_schema,
+                           system_prompt, stop_sequences, seed]
+            context-window: 1000000
+            max-output-tokens: 32768
+
+          - deployment: anthropic-prod
+            model: claude-haiku-4-5-20251001
+            capabilities: [chat, streaming, tool_calling, json_schema, system_prompt, stop_sequences]
+            context-window: 200000
+            max-output-tokens: 32000
+
+      - name: enterprise-embed
+        description: Embedding model for retrieval
+        strategy: PRIORITY
+        failover: true
+        max-attempts: 2
+        routes:
+          - deployment: openai-prod
+            model: text-embedding-3-large
+            capabilities: [embeddings]
+            context-window: 8191
+            max-output-tokens: 1
+
+    # Rates are per million tokens, matching how every vendor publishes them so
+    # an operator can check this against a pricing page by eye.
+    prices:
+      - provider: anthropic
+        model: claude-sonnet-5
+        input: 3.00
+        output: 15.00
+        cached-input: 0.30
+        cache-write: 3.75
+
+      - provider: anthropic
+        model: claude-haiku-4-5-20251001
+        input: 1.00
+        output: 5.00
+        cached-input: 0.10
+        cache-write: 1.25
+
+      - provider: openai
+        model: gpt-4.1
+        input: 2.00
+        output: 8.00
+        cached-input: 0.50
+
+      - provider: openai
+        model: gpt-4.1-mini
+        input: 0.40
+        output: 1.60
+        cached-input: 0.10
+
+      - provider: openai
+        model: text-embedding-3-large
+        input: 0.13
+        output: 0.00
