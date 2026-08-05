@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.enterprise.ai</groupId>
+    <artifactId>enterprise-ai-guardrail-service-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>guardrail-api</artifactId>
+  <name>Guardrail Service :: API</name>
+  <description>The deployable: HTTP edge, wiring, schema migrations and configuration.</description>
+
+  <dependencies>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-common</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-policy</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-input</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-output</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-business</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-evidence</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-orchestrator</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-observability</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-security</artifactId></dependency>
+    <dependency><groupId>com.enterprise.ai</groupId><artifactId>guardrail-events</artifactId></dependency>
+
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webflux</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-validation</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-actuator</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-r2dbc</artifactId></dependency>
+
+    <!--
+      Flyway migrates over JDBC while the application reads over R2DBC. Both
+      drivers are present deliberately: Flyway has no R2DBC implementation, and
+      running migrations through a blocking driver at startup — before the
+      service accepts traffic — costs nothing and avoids inventing a migration
+      mechanism.
+    -->
+    <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-core</artifactId></dependency>
+    <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-database-postgresql</artifactId></dependency>
+    <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
+    <dependency><groupId>org.postgresql</groupId><artifactId>r2dbc-postgresql</artifactId><scope>runtime</scope></dependency>
+
+    <dependency><groupId>io.micrometer</groupId><artifactId>micrometer-registry-prometheus</artifactId></dependency>
+    <dependency><groupId>io.micrometer</groupId><artifactId>micrometer-tracing-bridge-otel</artifactId></dependency>
+    <dependency><groupId>io.opentelemetry</groupId><artifactId>opentelemetry-exporter-otlp</artifactId></dependency>
+
+    <dependency><groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webflux-ui</artifactId></dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-configuration-processor</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <!--
+            The plain jar stays on the classpath for integration-tests, which
+            needs the application's own classes; the executable jar is what ships.
+          -->
+          <classifier>exec</classifier>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>repackage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
