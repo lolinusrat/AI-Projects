@@ -1,0 +1,214 @@
+spring:
+  application:
+    name: enterprise-ai-runtime-service
+  jackson:
+    default-property-inclusion: non_null
+  threads:
+    virtual:
+      # Off deliberately. This service is reactive end to end; its request
+      # threads are event-loop threads that must never block, and virtual threads
+      # would only encourage blocking code onto them.
+      enabled: false
+
+server:
+  port: 8081
+  shutdown: graceful
+  netty:
+    # Long enough for a slow streamed answer to finish, short enough that an
+    # abandoned connection is eventually reclaimed. Streaming applies no read
+    # timeout of its own, so this is the only backstop.
+    idle-timeout: 5m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  tracing:
+    sampling:
+      # Every request is sampled by default. AI calls are low-volume and
+      # expensive relative to ordinary HTTP traffic, and the one request worth
+      # tracing is always the one that was not sampled.
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+
+runtime:
+  security:
+    # NONE is the local default and logs a warning at startup. Production uses
+    # OAUTH2; API_KEY exists for batch jobs and for teams migrating on.
+    mode: ${RUNTIME_SECURITY_MODE:NONE}
+
+  inference:
+    gateway-url: ${MODEL_GATEWAY_URL:http://localhost:8082}
+    connect-timeout: 5s
+    max-connections: 200
+
+  guardrails:
+    # Unset locally, so guardrails fall back to the development heuristic, which
+    # is not a security control. Production sets this.
+    url: ${GUARDRAIL_SERVICE_URL:}
+
+  cache:
+    provider: ${RUNTIME_CACHE_PROVIDER:caffeine}
+    maximum-entries: 10000
+
+  policy:
+    default-model-profile: enterprise-chat
+
+  retrieval:
+    default-top-k: 5
+    maximum-top-k: 20
+    fail-on-error: false
+
+  # ---------------------------------------------------------------------------
+  # Stands in for the AI Control Plane.
+  #
+  # In a real deployment this block is empty and the control plane publishes
+  # approved configuration to the runtime configuration cache. It is here so the
+  # service is runnable and testable without one, and so the shape of what the
+  # control plane publishes is written down somewhere executable.
+  # ---------------------------------------------------------------------------
+  configuration:
+    version: local-configuration
+    environment: ${RUNTIME_ENVIRONMENT:local}
+
+    model-profiles:
+      - name: enterprise-chat
+        max-output-tokens: 4096
+        context-window-tokens: 200000
+        default-temperature: 0.2
+        max-temperature: 1.0
+        structured-output-supported: true
+        streaming-supported: true
+
+      - name: cheap-batch
+        max-output-tokens: 1024
+        context-window-tokens: 128000
+        default-temperature: 0.0
+        max-temperature: 0.5
+        structured-output-supported: true
+        # Batch work is not interactive; forbidding streaming here is what makes
+        # the routing policy's streaming check observable.
+        streaming-supported: false
+
+      - name: sovereign-only
+        max-output-tokens: 2048
+        context-window-tokens: 128000
+        default-temperature: 0.2
+        structured-output-supported: false
+        streaming-supported: true
+        # Data residency, enforced before the prompt leaves this service.
+        allowed-regions:
+          - australia
+
+    prompts:
+      - id: customer-summary
+        version: v3.1
+        current: true
+        model-profile: enterprise-chat
+        system-template: >-
+          You are a customer service assistant for a retail bank.
+          Summarise the customer's standing factually and concisely.
+          Never speculate about information you were not given.
+        user-template: "Summarise the standing of customer {{customerId}}."
+        required-variables:
+          - customerId
+        allow-caller-system-prompt: false
+        max-context-tokens: 8000
+
+      - id: customer-summary
+        version: v3.0
+        model-profile: enterprise-chat
+        system-template: >-
+          You are a customer service assistant. Summarise the customer's standing.
+        user-template: "Summarise customer {{customerId}}."
+        required-variables:
+          - customerId
+
+      - id: policy-qa
+        version: v1.4
+        current: true
+        model-profile: enterprise-chat
+        system-template: >-
+          Answer strictly from the retrieved policy documents.
+          Cite every claim with its [source] label.
+          If the documents do not answer the question, say so.
+        allow-caller-system-prompt: false
+
+    policies:
+      # Platform-wide defaults. Every field a more specific binding does not set
+      # is inherited from here.
+      - guardrail:
+          input-checks: [PROMPT_INJECTION, JAILBREAK, PII]
+          output-checks: [CONTENT_SAFETY]
+          failure-mode: BLOCK
+          timeout: 2s
+          # Fail closed: a guardrail that stops applying when its service is
+          # unhealthy is not a control.
+          fail-open: false
+        budget:
+          enforced: true
+          limits:
+            - scope: REQUEST
+              period: REQUEST
+              max-tokens: 100000
+            - scope: TENANT
+              period: MONTHLY
+              max-cost: 5000.00
+              currency: USD
+        evaluation:
+          synchronous-checks: [SCHEMA_VALIDATION]
+          asynchronous-checks: [QUALITY_SCORE]
+          sample-rate: 0.1
+          timeout: 2s
+        approval:
+          mode: AUTOMATIC
+        routing:
+          request-timeout: 60s
+          max-attempts: 2
+          streaming-allowed: true
+        cache:
+          enabled: false
+
+      # A grounded, citation-required use case: retrieval failures are fatal and
+      # citations are validated inline.
+      - use-case: policy-qa
+        evaluation:
+          synchronous-checks: [CITATION_VALIDATION, GROUNDEDNESS]
+          asynchronous-checks: [LLM_AS_JUDGE]
+          sample-rate: 0.25
+          minimum-score: 0.25
+          block-below-minimum: false
+          timeout: 3s
+        cache:
+          enabled: true
+          ttl: 5m
+          cache-streamed-responses: false
+
+      # Batch work: cheaper profile, tighter cap, no human in the loop.
+      - model-profile: cheap-batch
+        routing:
+          request-timeout: 120s
+          max-attempts: 3
+          streaming-allowed: false
+        budget:
+          enforced: true
+          limits:
+            - scope: APPLICATION
+              period: DAILY
+              max-cost: 100.00
+              currency: USD
+
+logging:
+  level:
+    com.enterprise.ai.runtime: INFO
+  pattern:
+    # Trace and span ids on every line, so a log search and a trace search meet.
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"

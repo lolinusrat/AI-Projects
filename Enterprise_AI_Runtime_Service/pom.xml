@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.enterprise.ai</groupId>
+  <artifactId>enterprise-ai-runtime-parent</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>Enterprise AI Runtime Service</name>
+  <description>Execution engine of the Enterprise AI Platform: prompt resolution, retrieval,
+    guardrails, budget, approval, inference, evaluation and usage reporting</description>
+
+  <properties>
+    <java.version>21</java.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <spring-boot.version>3.5.0</spring-boot.version>
+    <resilience4j.version>2.2.0</resilience4j.version>
+    <!--
+      Ahead of the version Spring Boot 3.5 manages. Docker Engine 29 raised its
+      minimum API version to 1.40; the older Testcontainers release negotiates
+      1.32 and cannot detect a valid Docker environment at all. The SDK pins the
+      same version for the same reason.
+    -->
+    <testcontainers.version>1.21.4</testcontainers.version>
+    <wiremock.version>3.9.1</wiremock.version>
+
+    <surefire.version>3.2.5</surefire.version>
+    <failsafe.version>3.2.5</failsafe.version>
+    <jacoco.version>0.8.12</jacoco.version>
+  </properties>
+
+  <modules>
+    <!-- Shared kernel first: every other module reads its vocabulary from it. -->
+    <module>runtime-common</module>
+
+    <!-- Capability modules. Each implements ports declared in runtime-common. -->
+    <module>runtime-cache</module>
+    <module>runtime-prompt</module>
+    <module>runtime-policy</module>
+    <module>runtime-retrieval</module>
+    <module>runtime-guardrails</module>
+    <module>runtime-inference</module>
+    <module>runtime-evaluation</module>
+    <module>runtime-usage</module>
+    <module>runtime-events</module>
+    <module>runtime-observability</module>
+    <module>runtime-security</module>
+
+    <!-- Coordination, then the edge. -->
+    <module>runtime-orchestration</module>
+    <module>runtime-api</module>
+
+    <module>integration-tests</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <!--
+        Imported ahead of the Spring Boot BOM so it wins. Overriding
+        `testcontainers.version` alone would not work: property overrides do not
+        apply to an imported BOM, only to an inherited parent.
+      -->
+      <dependency>
+        <groupId>org.testcontainers</groupId>
+        <artifactId>testcontainers-bom</artifactId>
+        <version>${testcontainers.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.github.resilience4j</groupId>
+        <artifactId>resilience4j-bom</artifactId>
+        <version>${resilience4j.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.wiremock</groupId>
+        <artifactId>wiremock-standalone</artifactId>
+        <version>${wiremock.version}</version>
+        <scope>test</scope>
+      </dependency>
+
+      <!-- Reactor module versions come from the Spring Boot BOM. -->
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-common</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-cache</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-prompt</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-policy</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-retrieval</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-guardrails</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-inference</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-evaluation</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-usage</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-events</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-observability</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-security</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-orchestration</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.enterprise.ai</groupId>
+        <artifactId>runtime-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!--
+      The logging facade, in every module. A binding is chosen once, by the
+      deployable, so a library module never forces one on its consumers.
+    -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+    </dependency>
+
+    <!-- Every module tests with the same stack; declaring it once avoids drift. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.projectreactor</groupId>
+      <artifactId>reactor-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring-boot.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <version>3.6.3</version>
+          <configuration>
+            <doclint>none</doclint>
+            <quiet>true</quiet>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire.version}</version>
+        <configuration>
+          <excludedGroups>integration</excludedGroups>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>${failsafe.version}</version>
+        <configuration>
+          <groups>integration</groups>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>${jacoco.version}</version>
+        <configuration>
+          <excludes>
+            <!--
+              Declarative wiring and property holders. They contain no branches to
+              get wrong, and they are exercised end to end by ApplicationContextTest
+              and RuntimeGuardrailConfigurationTest — which assert the thing that
+              actually matters about them: that the right implementation is selected
+              and every port resolves. Unit-testing a setter would raise the number
+              without raising the confidence.
+            -->
+            <exclude>**/*Properties.class</exclude>
+            <exclude>**/*Configuration.class</exclude>
+            <exclude>**/*Configuration$*.class</exclude>
+            <exclude>**/RuntimeServiceApplication.class</exclude>
+            <!-- The wire protocol declarations: records with no behaviour. -->
+            <exclude>**/GatewayProtocol*.class</exclude>
+            <exclude>**/GuardrailProtocol*.class</exclude>
+            <exclude>**/wire/RuntimeProtocol*.class</exclude>
+          </excludes>
+        </configuration>
+        <executions>
+          <execution>
+            <id>prepare-agent</id>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>report</id>
+            <phase>test</phase>
+            <goals>
+              <goal>report</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
