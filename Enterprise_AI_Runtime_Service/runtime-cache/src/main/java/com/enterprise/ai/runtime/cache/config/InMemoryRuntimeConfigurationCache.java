@@ -8,6 +8,7 @@ import com.enterprise.ai.runtime.common.policy.ModelProfile;
 import com.enterprise.ai.runtime.common.policy.RoutingPolicy;
 import com.enterprise.ai.runtime.common.policy.RuntimePolicies;
 import com.enterprise.ai.runtime.common.prompt.PromptDefinition;
+import com.enterprise.ai.runtime.common.spi.ConfigurationSnapshot;
 import com.enterprise.ai.runtime.common.spi.RuntimeConfigurationCache;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -65,6 +66,18 @@ public class InMemoryRuntimeConfigurationCache implements RuntimeConfigurationCa
     /** The snapshot currently being served, for diagnostics and the readiness probe. */
     public RuntimeConfigurationSnapshot current() {
         return snapshot.get();
+    }
+
+    /**
+     * Pins the current configuration for one request.
+     *
+     * <p>A single volatile read, and then the returned view answers every
+     * question from that one version. Publications arriving afterwards are
+     * invisible to whoever holds this pin.
+     */
+    @Override
+    public ConfigurationSnapshot pin() {
+        return new PinnedSnapshot(snapshot.get(), environment);
     }
 
     @Override
@@ -131,5 +144,70 @@ public class InMemoryRuntimeConfigurationCache implements RuntimeConfigurationCa
      */
     private boolean matchesEnvironment(String requested) {
         return requested == null || requested.isBlank() || environment.equals(requested);
+    }
+
+    /**
+     * An immutable view of one configuration version.
+     *
+     * <p>Holds a direct reference to the snapshot rather than re-reading the
+     * {@link AtomicReference}, which is the entire point: a request that pins
+     * cannot observe a publication that lands while it executes.
+     */
+    private record PinnedSnapshot(RuntimeConfigurationSnapshot snapshot, String environment)
+            implements ConfigurationSnapshot {
+
+        @Override
+        public boolean isPopulated() {
+            return snapshot.isPopulated();
+        }
+
+        @Override
+        public String version() {
+            return snapshot.version();
+        }
+
+        @Override
+        public Optional<PromptDefinition> prompt(String promptId, String version, String requested) {
+            return matchesEnvironment(requested) ? snapshot.prompt(promptId, version) : Optional.empty();
+        }
+
+        @Override
+        public Optional<ModelProfile> modelProfile(String name, String requested) {
+            return matchesEnvironment(requested) ? snapshot.modelProfile(name) : Optional.empty();
+        }
+
+        @Override
+        public Optional<RoutingPolicy> routingPolicy(PolicySelector selector) {
+            return snapshot.resolvePolicy(selector, RuntimeConfigurationSnapshot.PolicyBinding::routing);
+        }
+
+        @Override
+        public Optional<BudgetPolicy> budgetPolicy(PolicySelector selector) {
+            return snapshot.resolvePolicy(selector, RuntimeConfigurationSnapshot.PolicyBinding::budget);
+        }
+
+        @Override
+        public Optional<GuardrailPolicy> guardrailPolicy(PolicySelector selector) {
+            return snapshot.resolvePolicy(selector, RuntimeConfigurationSnapshot.PolicyBinding::guardrail);
+        }
+
+        @Override
+        public Optional<EvaluationPolicy> evaluationPolicy(PolicySelector selector) {
+            return snapshot.resolvePolicy(selector, RuntimeConfigurationSnapshot.PolicyBinding::evaluation);
+        }
+
+        @Override
+        public Optional<ApprovalPolicy> approvalPolicy(PolicySelector selector) {
+            return snapshot.resolvePolicy(selector, RuntimeConfigurationSnapshot.PolicyBinding::approval);
+        }
+
+        @Override
+        public Optional<RuntimePolicies.CachePolicy> cachePolicy(PolicySelector selector) {
+            return snapshot.resolvePolicy(selector, RuntimeConfigurationSnapshot.PolicyBinding::cache);
+        }
+
+        private boolean matchesEnvironment(String requested) {
+            return requested == null || requested.isBlank() || environment.equals(requested);
+        }
     }
 }

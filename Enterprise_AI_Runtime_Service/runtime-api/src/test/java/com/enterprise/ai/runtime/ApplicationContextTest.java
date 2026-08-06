@@ -83,6 +83,7 @@ class ApplicationContextTest {
         // silently change what the service enforces.
         assertThat(pipeline.stages().stream().map(ExecutionStage::name).toList())
                 .containsExactly(
+                        "configuration_pin",
                         "prompt_resolution",
                         "policy_resolution",
                         "retrieval",

@@ -27,6 +27,12 @@ import reactor.core.publisher.Mono;
  */
 public interface ExecutionStage {
 
+    /**
+     * Pin the configuration version. First, so every later stage resolves against
+     * one version and a mid-request publication cannot be observed as a mixture.
+     */
+    int ORDER_CONFIGURATION_PIN = 50;
+
     /** Resolve the approved prompt version. Nothing can be decided before this. */
     int ORDER_PROMPT_RESOLUTION = 100;
 

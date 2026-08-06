@@ -11,6 +11,7 @@ import com.enterprise.ai.runtime.common.policy.ModelProfile;
 import com.enterprise.ai.runtime.common.policy.RoutingPolicy;
 import com.enterprise.ai.runtime.common.policy.RuntimePolicies;
 import com.enterprise.ai.runtime.common.prompt.PromptDefinition;
+import com.enterprise.ai.runtime.common.spi.ConfigurationSnapshot;
 import com.enterprise.ai.runtime.common.spi.PolicyResolver;
 import com.enterprise.ai.runtime.common.spi.RuntimeConfigurationCache;
 import reactor.core.publisher.Mono;
@@ -42,12 +43,17 @@ public class DefaultPolicyResolver implements PolicyResolver {
     }
 
     private RuntimePolicies resolveBlocking(ExecutionContext context) {
-        if (!configuration.isPopulated()) {
+        // One pinned version answers all nine lookups below. Reading the live
+        // cache for each would let a publication landing between them apply the
+        // old budget with the new guardrails to the same request.
+        ConfigurationSnapshot pinned = context.configuration().orElse(configuration);
+
+        if (!pinned.isPopulated()) {
             throw ConfigurationException.notPopulated();
         }
 
         String profileName = selectProfileName(context);
-        ModelProfile profile = configuration.modelProfile(profileName, context.environment())
+        ModelProfile profile = pinned.modelProfile(profileName, context.environment())
                 .orElseThrow(() -> PolicyViolationException.unknownModelProfile(profileName));
 
         // Data residency is checked here, before anything is spent and before the
@@ -62,7 +68,7 @@ public class DefaultPolicyResolver implements PolicyResolver {
                 context.tenant(), profileName,
                 context.prompt().map(PromptDefinition::promptId).orElse(null));
 
-        RoutingPolicy routing = configuration.routingPolicy(selector)
+        RoutingPolicy routing = pinned.routingPolicy(selector)
                 .orElseGet(() -> RoutingPolicy.defaultFor(profileName));
 
         if (context.isStreaming() && !(routing.streamingAllowed() && profile.streamingSupported())) {
@@ -72,12 +78,12 @@ public class DefaultPolicyResolver implements PolicyResolver {
         return new RuntimePolicies(
                 profile,
                 routing,
-                configuration.budgetPolicy(selector).orElse(BudgetPolicy.UNLIMITED),
-                configuration.guardrailPolicy(selector).orElse(GuardrailPolicy.DISABLED),
-                configuration.evaluationPolicy(selector).orElse(EvaluationPolicy.DISABLED),
-                configuration.approvalPolicy(selector).orElse(ApprovalPolicy.AUTOMATIC),
-                configuration.cachePolicy(selector).orElse(RuntimePolicies.CachePolicy.DISABLED),
-                configuration.version());
+                pinned.budgetPolicy(selector).orElse(BudgetPolicy.UNLIMITED),
+                pinned.guardrailPolicy(selector).orElse(GuardrailPolicy.DISABLED),
+                pinned.evaluationPolicy(selector).orElse(EvaluationPolicy.DISABLED),
+                pinned.approvalPolicy(selector).orElse(ApprovalPolicy.AUTOMATIC),
+                pinned.cachePolicy(selector).orElse(RuntimePolicies.CachePolicy.DISABLED),
+                pinned.version());
     }
 
     private String selectProfileName(ExecutionContext context) {

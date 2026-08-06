@@ -10,11 +10,13 @@ import com.enterprise.ai.runtime.common.spi.PolicyResolver;
 import com.enterprise.ai.runtime.common.spi.PromptComposer;
 import com.enterprise.ai.runtime.common.spi.PromptResolver;
 import com.enterprise.ai.runtime.common.spi.ResponseCache;
+import com.enterprise.ai.runtime.common.spi.RuntimeConfigurationCache;
 import com.enterprise.ai.runtime.common.spi.RuntimeEventPublisher;
 import com.enterprise.ai.runtime.common.spi.StageObserver;
 import com.enterprise.ai.runtime.common.spi.UsageReporter;
 import com.enterprise.ai.runtime.orchestration.stage.ApprovalStage;
 import com.enterprise.ai.runtime.orchestration.stage.BudgetStage;
+import com.enterprise.ai.runtime.orchestration.stage.ConfigurationPinStage;
 import com.enterprise.ai.runtime.orchestration.stage.InputGuardrailStage;
 import com.enterprise.ai.runtime.orchestration.stage.PolicyResolutionStage;
 import com.enterprise.ai.runtime.orchestration.stage.PromptCompositionStage;
@@ -44,6 +46,11 @@ public class RuntimeOrchestrationConfiguration {
     @ConditionalOnMissingBean
     public Clock runtimeClock() {
         return Clock.systemUTC();
+    }
+
+    @Bean
+    public ExecutionStage configurationPinStage(RuntimeConfigurationCache cache) {
+        return new ConfigurationPinStage(cache);
     }
 
     @Bean

@@ -24,49 +24,34 @@ import java.util.Optional;
  * their own approval and audit, and are published to this cache. Keeping the
  * request path a cache read is what lets the runtime keep serving while the
  * management plane is being deployed to.
+ *
+ * <h2>Refresh model</h2>
+ *
+ * <p>The cache is a live view: each call reads whatever configuration is current
+ * at that instant. That is fine for a one-shot lookup and <strong>not</strong>
+ * fine for a request, which performs a dozen of them.
+ *
+ * <p>{@link #pin()} takes an immutable snapshot. A request pins once, at the
+ * start of the pipeline, and every subsequent lookup goes through that pin — so
+ * a publication landing mid-request is invisible to it and becomes visible only
+ * to requests that start afterwards. Without pinning, a request could resolve
+ * its prompt from one configuration version and its budget from the next, which
+ * is exactly the mixed-configuration outcome the whole publish-a-whole-snapshot
+ * design exists to prevent.
+ *
+ * @see ConfigurationSnapshot
  */
-public interface RuntimeConfigurationCache {
+public interface RuntimeConfigurationCache extends ConfigurationSnapshot {
 
     /**
-     * Whether configuration has ever arrived.
+     * Pins the current configuration for the duration of one request.
      *
-     * <p>Drives the readiness probe. An instance with an empty cache is alive but
-     * must not receive traffic — it could only refuse every request.
-     */
-    boolean isPopulated();
-
-    /** The control-plane configuration version currently held, for audit. */
-    String version();
-
-    /**
-     * Resolves an approved prompt.
+     * <p>The returned snapshot is immutable and will not change underneath the
+     * caller, however many publications arrive while the request is in flight.
      *
-     * @param promptId    the reference the caller supplied
-     * @param version     a specific version to pin, or null for the current approved one
-     * @param environment the environment approval is scoped to
-     * @return the definition, or empty if there is no approved version to run
+     * @return an immutable view of the configuration current at this moment
      */
-    Optional<PromptDefinition> prompt(String promptId, String version, String environment);
-
-    /**
-     * Resolves a model profile.
-     *
-     * @param name        the profile the caller named
-     * @param environment the environment it must be published to
-     */
-    Optional<ModelProfile> modelProfile(String name, String environment);
-
-    Optional<RoutingPolicy> routingPolicy(PolicySelector selector);
-
-    Optional<BudgetPolicy> budgetPolicy(PolicySelector selector);
-
-    Optional<GuardrailPolicy> guardrailPolicy(PolicySelector selector);
-
-    Optional<EvaluationPolicy> evaluationPolicy(PolicySelector selector);
-
-    Optional<ApprovalPolicy> approvalPolicy(PolicySelector selector);
-
-    Optional<RuntimePolicies.CachePolicy> cachePolicy(PolicySelector selector);
+    ConfigurationSnapshot pin();
 
     /**
      * What a policy lookup is resolved against.
