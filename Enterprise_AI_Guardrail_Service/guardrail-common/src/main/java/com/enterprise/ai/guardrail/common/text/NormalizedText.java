@@ -137,6 +137,32 @@ public final class NormalizedText {
     }
 
     /**
+     * Wraps {@code text} without folding it, with an identity offset map.
+     *
+     * <p>For detectors whose subject is case- and byte-sensitive. A secret scanner
+     * is the clearest case: {@code AKIA} is what makes an AWS access key
+     * recognisable, and lowercasing it destroys the shape the pattern exists to
+     * match. Homoglyph mapping would be worse — silently rewriting characters
+     * inside a credential produces a fingerprint for a value that was never
+     * present, and correlation against it would never match anything.
+     *
+     * <p>Such detectors accept the trade: they are more evadable by obfuscation,
+     * and in exchange they do not mangle what they are looking for. Obfuscating a
+     * credential also stops it being a working credential, which limits how much
+     * the attacker gains.
+     */
+    public static NormalizedText identity(String text) {
+        if (text == null || text.isEmpty()) {
+            return new NormalizedText(text == null ? "" : text, "", new int[0]);
+        }
+        int[] map = new int[text.length()];
+        for (int index = 0; index < text.length(); index++) {
+            map[index] = index;
+        }
+        return new NormalizedText(text, text, map);
+    }
+
+    /**
      * Folds one code point: invisible characters vanish, confusables become Latin,
      * everything else is NFKC-normalised and lowercased.
      */

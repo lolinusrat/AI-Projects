@@ -45,8 +45,17 @@ public enum GuardrailCheck {
     /** Attempts to elicit an unrestricted operating mode. */
     JAILBREAK(Phase.INPUT, true, null),
 
-    /** Personally identifiable information. */
-    PII(Phase.INPUT, true, null),
+    /**
+     * Personally identifiable information.
+     *
+     * <p>Both phases, unlike the other checks in this group. PII arriving in a
+     * prompt is a data-handling problem; PII in a <em>response</em> is usually the
+     * worse one, because it means the model either memorised it in training or was
+     * handed another customer's record by retrieval. A profile that scanned only
+     * inbound text would be blind to exactly the direction that constitutes a
+     * breach.
+     */
+    PII(null, true, null),
 
     /**
      * Enterprise content policy.
@@ -91,8 +100,8 @@ public enum GuardrailCheck {
     /**
      * Enterprise business rules authored in the Control Plane.
      *
-     * <p>The only check that runs in both phases, because the rules themselves
-     * declare which phase they apply to.
+     * <p>Both phases, and here the phase is chosen per rule rather than per check:
+     * each published rule declares where it applies.
      */
     BUSINESS_RULE(null, false, CONTENT_POLICY);
 
