@@ -40,8 +40,9 @@ platform and a shared utility library.
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │  AI CONTROL PLANE (MANAGEMENT PLANE)          (authoritative state)  │
-│  prompt registry · model registry · routing policy · price catalog   │
-│  guardrail policy · budgets · approval · audit                       │
+│  authors, versions and publishes: prompt registry · model registry   │
+│  routing policy · price catalogue · guardrail policy · evaluation    │
+│  policy · budgets · approval · audit                                 │
 └───────────────────────────────┬──────────────────────────────────────┘
                                 │  approved, versioned configuration
                                 ▼
@@ -49,15 +50,24 @@ platform and a shared utility library.
 │  AI EXECUTION PLANE (DATA PLANE)                                     │
 │                                                                      │
 │   ┌──────────────────────────────────────────────────────────┐       │
-│   │  ENTERPRISE AI RUNTIME SERVICE                           │       │
-│   │  prompt resolution · retrieval · guardrails · budgets    │       │
-│   │  approval · evaluation · response cache                  │       │
-│   └───────────────────────────┬──────────────────────────────┘       │
-│                               │  POST /internal/chat                 │
-│   ┌───────────────────────────▼──────────────────────────────┐       │
+│   │  ENTERPRISE AI RUNTIME SERVICE          (orchestration)  │       │
+│   │  prompt resolution · retrieval · budgets · approval      │       │
+│   │  guardrail orchestration · evaluation orchestration      │       │
+│   │  response cache                                          │       │
+│   └────────┬───────────────────────┬────────────────┬────────┘       │
+│            │ detect                │ evaluate       │ POST           │
+│            ▼                       ▼                │ /internal/chat │
+│   ┌─────────────────┐   ┌─────────────────────┐     │                │
+│   │ GUARDRAIL       │   │ EVALUATION SERVICE  │     │                │
+│   │ SERVICE         │   │ advanced evaluation │     │                │
+│   │ detection and   │   │ execution           │     │                │
+│   │ execution       │   │                     │     │                │
+│   └─────────────────┘   └─────────────────────┘     │                │
+│   ┌─────────────────────────────────────────────────▼────────┐       │
 │   │  MODEL GATEWAY               ←── this component          │       │
 │   │  credentials · wire formats · routing · failover         │       │
-│   │  rate limiting · token accounting · price catalog        │       │
+│   │  rate limiting · token accounting · cost calculation     │       │
+│   │  consumes the published price catalogue                  │       │
 │   └───────────────────────────┬──────────────────────────────┘       │
 └───────────────────────────────┼──────────────────────────────────────┘
                                 │
@@ -72,11 +82,22 @@ platform and a shared utility library.
 | Concern | Owner | Why not here |
 |---|---|---|
 | Prompt registry and management | Control Plane / Runtime Service | Versioned, approvable state; changing it must not deploy the request path |
-| Guardrails | Runtime Service | Policy execution belongs where policy is resolved |
+| Guardrail policy | AI Control Plane | Authored, versioned and approved state, governed outside the request path |
+| Guardrail orchestration | Runtime Service | Sequencing belongs where policy is resolved and where the turn is owned |
+| Guardrail detection and execution | Guardrail Service | Detection models and corpora with their own scaling and failure profile |
 | Retrieval (RAG) | Runtime Service | Needs corpora and tenancy the gateway has no business seeing |
 | Budgets and approval | Runtime Service | Financial decisions precede model execution |
-| Evaluation | Runtime Service | Runs on the response, after governance |
+| Evaluation policy | AI Control Plane | Which evaluators run, and at what thresholds, is governed configuration |
+| Evaluation orchestration | Runtime Service | Runs on the response, after governance |
+| Advanced evaluation execution | Evaluation Service | Judge models and scoring pipelines do not belong on the invocation path |
+| Price catalogue authoring | AI Control Plane | The gateway executes pricing configuration; it must not govern it |
 | Agent orchestration | Runtime Service | Multi-step control flow, not model invocation |
+
+Pricing is the one entry worth stating in both directions, because the gateway
+does hold a cost component. The Control Plane **authors, versions and publishes**
+the price catalogue. The gateway **consumes the published catalogue**, owns
+`CostCalculator`, and calculates and reports the cost of a request. It executes
+pricing configuration; it does not author or govern it. See §7.2.
 
 The gateway enforces a *throughput* quota, which is not a budget. See §8.
 
@@ -90,7 +111,7 @@ enterprise-model-gateway
 ├── gateway-capabilities    capability vocabulary and negotiation
 ├── gateway-auth            pluggable vendor credentials
 ├── gateway-provider        ModelProvider SPI, registry, HTTP/SSE transport
-├── gateway-token           token normalisation, price catalog, cost
+├── gateway-token           token normalisation, published prices, cost
 ├── gateway-rate-limit      Redis token buckets, concurrency
 ├── gateway-health          health scoring, circuit breakers
 ├── gateway-routing         model resolution, routing, failover
@@ -324,8 +345,9 @@ payload has been uploaded, which looks like an outage.
 
 ### 7.2 Pricing
 
-`CostCalculator` is the only component that prices a token. The arithmetic is
-trivial; the conventions are not:
+`CostCalculator` is the only component that prices a token. It reads the price
+catalogue published by the Control Plane; it never authors or edits it. The
+arithmetic is trivial; the conventions are not:
 
 - Reasoning is **not** priced separately — it is already inside `outputTokens`
   and billed at the output rate. A separate line would double-charge every
@@ -334,8 +356,9 @@ trivial; the conventions are not:
 - Cache writes are **additive**, a real charge on top of input.
 - An unpriced model reports zero and is **counted**, never thrown. Failing a
   request a provider already served, and already charged for, because the
-  gateway's own catalog is incomplete would be a self-inflicted outage over a
-  bookkeeping gap.
+  published catalogue is incomplete would be a self-inflicted outage over a
+  bookkeeping gap — and the gap is the Control Plane's to close, not the
+  gateway's.
 
 ---
 

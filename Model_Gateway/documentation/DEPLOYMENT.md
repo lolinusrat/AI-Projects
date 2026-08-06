@@ -233,4 +233,5 @@ FROM gateway_usage_ledger ORDER BY id DESC LIMIT 5;
 ```
 
 A row with `total_cost = 0` and non-zero tokens means the model is missing from
-the price catalog — spend for it is being reported as zero.
+the published price catalogue — spend for it is being reported as zero. The fix
+is a catalogue entry in the Control Plane, not a gateway change.
