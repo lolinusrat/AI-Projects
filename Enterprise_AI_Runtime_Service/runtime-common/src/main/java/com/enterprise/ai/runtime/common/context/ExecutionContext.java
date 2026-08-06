@@ -12,6 +12,7 @@ import com.enterprise.ai.runtime.common.policy.RuntimePolicies;
 import com.enterprise.ai.runtime.common.prompt.ComposedPrompt;
 import com.enterprise.ai.runtime.common.prompt.PromptDefinition;
 import com.enterprise.ai.runtime.common.retrieval.RetrievedContext;
+import com.enterprise.ai.runtime.common.spi.ConfigurationSnapshot;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
@@ -62,6 +63,7 @@ public final class ExecutionContext {
     private final long startedNanos;
     private final Clock clock;
 
+    private final AtomicReference<ConfigurationSnapshot> configuration = new AtomicReference<>();
     private final AtomicReference<PromptDefinition> prompt = new AtomicReference<>();
     private final AtomicReference<RuntimePolicies> policies = new AtomicReference<>();
     private final AtomicReference<ComposedPrompt> composedPrompt = new AtomicReference<>();
@@ -156,6 +158,28 @@ public final class ExecutionContext {
     }
 
     // -------------------------------------------------------- stage output
+
+    /**
+     * The configuration version this request executes against.
+     *
+     * <p>Pinned once, at the start of the pipeline, and read by every stage that
+     * needs configuration. That is what makes "one request, one configuration
+     * version" true: without it, prompt resolution and policy resolution each
+     * read the live cache and a publication landing between them would be
+     * observed as a mixture.
+     */
+    public Optional<ConfigurationSnapshot> configuration() {
+        return Optional.ofNullable(configuration.get());
+    }
+
+    public ConfigurationSnapshot requireConfiguration() {
+        return require(configuration.get(), "configuration snapshot", "ConfigurationPinStage");
+    }
+
+    /** Pins the configuration. Called once; later calls are ignored. */
+    public void configuration(ConfigurationSnapshot pinned) {
+        configuration.compareAndSet(null, pinned);
+    }
 
     public Optional<PromptDefinition> prompt() {
         return Optional.ofNullable(prompt.get());
@@ -328,6 +352,8 @@ public final class ExecutionContext {
             attributes.put("ai.model_profile", resolved.modelProfile().name());
             attributes.put("ai.policy_version", resolved.version());
         });
+        configuration().ifPresent(pinned ->
+                attributes.put("ai.configuration_version", pinned.version()));
         attributes.put("ai.streaming", Boolean.toString(streaming));
         return Map.copyOf(attributes);
     }

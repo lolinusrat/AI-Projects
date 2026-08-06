@@ -15,6 +15,7 @@ import com.enterprise.ai.runtime.common.policy.ModelProfile;
 import com.enterprise.ai.runtime.common.policy.RoutingPolicy;
 import com.enterprise.ai.runtime.common.policy.RuntimePolicies;
 import com.enterprise.ai.runtime.common.prompt.PromptDefinition;
+import com.enterprise.ai.runtime.common.spi.ConfigurationSnapshot;
 import com.enterprise.ai.runtime.common.spi.RuntimeConfigurationCache;
 import com.enterprise.ai.runtime.common.testing.RuntimeFixtures;
 import java.util.Map;
@@ -29,6 +30,12 @@ class DefaultPromptResolverTest {
     /** A cache holding one approved prompt, or nothing at all. */
     private static RuntimeConfigurationCache cacheWith(PromptDefinition prompt, boolean populated) {
         return new RuntimeConfigurationCache() {
+            // This fake holds one fixed configuration, so pinning is the identity.
+            @Override
+            public ConfigurationSnapshot pin() {
+                return this;
+            }
+
             @Override
             public boolean isPopulated() {
                 return populated;

@@ -16,7 +16,7 @@ Application → Enterprise AI SDK → Runtime Service → Model Gateway → Open
 Every request runs the same pipeline:
 
 ```
-authenticate → validate → resolve prompt → resolve policy → retrieve → compose
+authenticate → validate → pin configuration → resolve prompt → resolve policy → retrieve → compose
    → cache lookup → input guardrails → budget → approval
    → INFERENCE
    → output guardrails → evaluation → cache store → settle budget → usage ledger

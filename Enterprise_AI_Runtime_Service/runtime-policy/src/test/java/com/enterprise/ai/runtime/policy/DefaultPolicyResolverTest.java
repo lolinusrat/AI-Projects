@@ -14,6 +14,7 @@ import com.enterprise.ai.runtime.common.policy.ModelProfile;
 import com.enterprise.ai.runtime.common.policy.RoutingPolicy;
 import com.enterprise.ai.runtime.common.policy.RuntimePolicies;
 import com.enterprise.ai.runtime.common.prompt.PromptDefinition;
+import com.enterprise.ai.runtime.common.spi.ConfigurationSnapshot;
 import com.enterprise.ai.runtime.common.spi.RuntimeConfigurationCache;
 import com.enterprise.ai.runtime.common.testing.RuntimeFixtures;
 import java.time.Duration;
@@ -30,6 +31,12 @@ class DefaultPolicyResolverTest {
     private static RuntimeConfigurationCache cacheWith(Map<String, ModelProfile> profiles,
                                                        RoutingPolicy routing, boolean populated) {
         return new RuntimeConfigurationCache() {
+            // This fake holds one fixed configuration, so pinning is the identity.
+            @Override
+            public ConfigurationSnapshot pin() {
+                return this;
+            }
+
             @Override
             public boolean isPopulated() {
                 return populated;

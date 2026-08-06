@@ -184,6 +184,7 @@ Pre-inference work is modelled as an ordered list of `ExecutionStage`s. Each has
 
 | Order | Stage | Why here |
 |---|---|---|
+| 50 | `configuration_pin` | Pins one configuration version, so nothing below can observe a mid-request publication |
 | 100 | `prompt_resolution` | Nothing can be decided before the approved version is known |
 | 200 | `policy_resolution` | Needs the prompt to know which profile applies |
 | 300 | `retrieval` | Before composition, because composition merges the result in |
@@ -215,6 +216,7 @@ Enterprise AI SDK ──── traceparent + X-Enterprise-AI-* + credential ─�
 │         │                                                                │
 │  RequestOrchestrator                                                     │
 │    4. ExecutionPipeline.run()   ── each stage timed + spanned            │
+│         ├── configuration_pin   → one snapshot version for this request  │
 │         ├── prompt_resolution   → PromptDefinition (approved version)    │
 │         ├── policy_resolution   → RuntimePolicies (one frozen set)       │
 │         ├── retrieval           → RetrievedContext (trimmed to window)   │
@@ -254,7 +256,32 @@ Each step can only run once the previous one has decided whether there is still 
 
 ## 5. Component design
 
-### 5.1 `ExecutionContext`
+### 5.1 Runtime Configuration Cache
+
+Every stage that needs a prompt, a profile or a policy reads it from here. The cache holds approved configuration published by the control plane; the runtime never writes to it.
+
+**Configuration is immutable and replaced wholesale.** A publication swaps one snapshot for another with a single atomic reference write. Individual registries are never mutated in place, and there is no partial update — a partial update can apply a new budget alongside an old guardrail policy and leave the runtime in a combination nobody approved and nobody can reproduce.
+
+**Every request executes against exactly one snapshot version.** This does not follow from the atomic swap on its own, and the distinction is worth being precise about:
+
+| Mechanism | Prevents |
+|---|---|
+| Publishing whole immutable snapshots | A torn read **within** one lookup |
+| Pinning a snapshot per request | A torn read **across** a request |
+
+A request performs roughly a dozen configuration lookups — prompt resolution alone does two, policy resolution does nine. If each read the live cache, a publication landing between two of them would be observed as a mixture: the prompt from one version and the budget from the next, with an audit record unable to say which configuration governed the call.
+
+So `ConfigurationPinStage` runs **first**, at order 50, and takes one immutable `ConfigurationSnapshot` onto the `ExecutionContext`. Every later stage resolves against that pin rather than the cache.
+
+**A publication arriving during request execution becomes visible only to subsequent requests.** The in-flight request continues against the version it started with; the next request to pin gets the new one. No request ever observes mixed configuration.
+
+The version that answered is recorded on the response, the span and the usage ledger, so "which configuration governed this request" has exactly one answer.
+
+> This guarantee was **not** originally implemented. The cache swapped snapshots atomically, which reads as sufficient and is not: the resolvers each held a reference to the live cache and read it a dozen times. A race harness reading the live cache observed a mixture after **22 reads** under continuous publication. With pinning, 40,000 pins across 8 threads under the same churn produced none. Both halves are now covered by `ConfigurationPinningTest`.
+
+The live view remains available and is the right thing for a readiness probe or operator tooling, which want "what is approved right now" rather than "what was approved when some request started". The two are separated in the type system: `RuntimeConfigurationCache` is the live view, `ConfigurationSnapshot` is a pinned version, and the cache extends the snapshot interface so a one-shot lookup stays a one-liner.
+
+### 5.2 `ExecutionContext`
 
 One instance per request, threaded through every stage. Identity and the validated invocation are immutable; everything a stage produces goes into a thread-safe slot.
 
@@ -264,7 +291,7 @@ One instance per request, threaded through every stage. Identity and the validat
 
 Accessors come in two forms: `prompt()` returns an `Optional`, and `requirePrompt()` throws naming the stage that should have run — so an ordering mistake fails immediately instead of surfacing as an NPE three stages later.
 
-### 5.2 `PromptResolver` and `PromptComposer`
+### 5.3 `PromptResolver` and `PromptComposer`
 
 Named for what they do, not what they talk to. They read the runtime configuration cache **in process**; calling either a `*Client` would imply a network hop, a timeout and a retry policy they do not have and must not acquire.
 
@@ -272,13 +299,13 @@ Composition has one invariant that everything else rests on: **user messages are
 
 `TemplateRenderer` substitutes `{{placeholders}}` in **one pass**. A recursive renderer would let a caller send `{"customerId": "{{systemSecret}}"}` and have the engine resolve it on the next pass — a template-injection primitive that reads any variable in scope.
 
-### 5.3 `PolicyResolver`
+### 5.4 `PolicyResolver`
 
-Resolves **every** policy at once, in one stage. Resolving piecemeal — each stage reading the policy it needs when it needs it — lets a control-plane publication land mid-request and apply the old budget with the new guardrails to the same call. It also leaves an audit record with no single answer to "which configuration version ran".
+Resolves **every** policy at once, in one stage, **against the pinned snapshot** from §5.1. Resolving piecemeal — each stage reading the policy it needs when it needs it — lets a control-plane publication land mid-request and apply the old budget with the new guardrails to the same call. Resolving them together but from the *live cache* has the same defect in miniature, since this stage alone performs nine lookups; the pin is what closes it.
 
 Profile precedence is: caller's choice → the prompt's approved profile → platform default. The caller wins, but only over the choice of an *operator-defined profile*. There is no rung on that ladder where an application can express a model, a provider or a limit of its own.
 
-### 5.4 `BudgetEnforcer` — and what it cannot guarantee
+### 5.5 `BudgetEnforcer` — and what it cannot guarantee
 
 A pre-inference budget check can only be approximate, and pretending otherwise would be the more dangerous design. **The runtime does not hold the price catalog** — the gateway does, because it knows which provider and model will serve the request. So this enforcer cannot price a request before it runs.
 
@@ -288,7 +315,7 @@ Counters are period-stamped (`tenant:acme:2026-08`) rather than reset on a sched
 
 `enforced: false` evaluates and records limits without refusing anything — which is how a platform team rolls out a new cap and watches what it *would* have blocked for a week before it blocks anyone's feature on a Friday.
 
-### 5.5 `ApprovalCoordinator`
+### 5.6 `ApprovalCoordinator`
 
 Three genuinely different operational shapes, not settings on a dial:
 
@@ -302,7 +329,7 @@ The wait is implemented with a `Sinks.One` per approval, not polling: a reviewer
 
 A caller may always ask for *more* scrutiny than policy requires, and never for less — `approval.required` can add a review but has no inverse.
 
-### 5.6 `ContextBuilder`
+### 5.7 `ContextBuilder`
 
 Retrieval strategy is a matter of which `Retriever` beans exist: none means no retrieval, one means single-strategy, several means hybrid. Adding GraphRAG to a deployment is a new bean, not a change to this class.
 
@@ -310,7 +337,7 @@ Hybrid merging uses **reciprocal rank fusion**, because the hard problem is not 
 
 The token budget matters as much as the retrieval. Handing the gateway more context than the profile's window buys a provider-side rejection at the very end of the pipeline, after every guardrail, policy check and approval has been paid for.
 
-### 5.7 `GuardrailExecutor`
+### 5.8 `GuardrailExecutor`
 
 Holds no detector logic and must never acquire any. Injection classifiers, PII models and content-policy engines are retrained on their own cadence; embedding one here means redeploying the service that serves live traffic every time a detector improves.
 
@@ -320,7 +347,7 @@ The executor returns a **decision**, not an exception, because what a violation 
 
 A `HeuristicGuardrailExecutor` exists for local development. It is a handful of regular expressions, it logs a warning at construction, and it is **not a security control**.
 
-### 5.8 `InferenceExecutor` and `ModelGatewayClient`
+### 5.9 `InferenceExecutor` and `ModelGatewayClient`
 
 The orchestrator never calls the gateway client directly. Fronting it with `InferenceExecutor` gives one seam behind which blocking, streaming, batch, tool-calling and agent inference can each be added without the orchestrator changing shape.
 
@@ -338,7 +365,7 @@ Breakers are scoped per operation because streaming failures must not open the b
 
 The gateway's `retryable` verdict is honoured rather than re-derived: only the gateway knows whether it already failed over.
 
-### 5.9 `EvaluationExecutor`
+### 5.10 `EvaluationExecutor`
 
 The split between synchronous and asynchronous is the whole design.
 
@@ -356,7 +383,7 @@ Sampling is **deterministic**, by hashing the request id rather than rolling a d
 
 `GroundednessChecker` is explicitly a *proxy*: lexical overlap, useful as an asynchronous signal and usually a mistake to configure as blocking. Real groundedness assessment is model-graded and belongs in the Evaluation Service.
 
-### 5.10 `ResponseCache`
+### 5.11 `ResponseCache`
 
 The value is obvious; the danger is the key. `ResponseCacheKeyFactory` is a separate, public, directly-tested class because cache-key bugs are the silent kind — every one produces a plausible answer to a question nobody asked, and no health check notices.
 
@@ -376,13 +403,13 @@ A cache hit **zeroes cost** but retains usage. Replaying the original cost would
 
 Input guardrails run *after* the cache lookup, which is a deliberate trade: the prompt that produced the cached answer was checked when it first executed. The cost is that a guardrail policy tightened after the entry was written does not apply until it expires — which is why cache TTLs are policy-configured and short, and why publishing a stricter guardrail policy is a documented cache-drain event.
 
-### 5.11 `UsageReporter`
+### 5.12 `UsageReporter`
 
 Records **every** request that got as far as having an outcome — successes, cache hits, guardrail blocks, budget refusals, gateway failures and cancelled streams. A ledger that only holds successes systematically understates what the platform did, and the missing rows are precisely the traffic worth investigating.
 
 It never fails a request. The caller already has their answer; refusing to return it because a ledger write failed converts an accounting problem into an availability one.
 
-### 5.12 Observability
+### 5.13 Observability
 
 `StageObserver` is a port in the shared kernel, so the orchestrator can be instrumented without knowing Micrometer or OpenTelemetry exist — and so a unit test of the pipeline needs no meter registry.
 
@@ -392,7 +419,7 @@ The rule: *metrics answer "is it healthy and how fast"; traces and the ledger an
 
 Meters: `runtime.request.duration` · `runtime.stage.duration` · `runtime.tokens` · `runtime.cost` · `runtime.cache.lookups` · `runtime.errors`.
 
-### 5.13 Security
+### 5.14 Security
 
 Identity arrives three times and they can disagree. Precedence is a security boundary:
 
@@ -484,6 +511,7 @@ Three real bugs were found by this suite and are now regression-tested:
 |---|---|---|
 | Runtime owns no authoritative state | Registries in the runtime | Approving a prompt and answering a customer must not share an outage |
 | All policies resolved in one stage | Each stage reads what it needs | A mid-request publication would mix old and new policy |
+| Configuration pinned per request | Read the live cache per lookup | Atomic swap alone leaves a race across a request's dozen lookups |
 | Orchestrator depends only on the kernel | Orchestrator wires implementations | The pipeline must be unit-testable without infrastructure |
 | Stage order declared as a number | Annotation or bean order | Order is correctness; it should fail a test, not drift |
 | Guardrails fail closed | Fail open under failure | Otherwise an outage is the cheapest bypass |

@@ -6,6 +6,7 @@ import com.enterprise.ai.runtime.common.exception.InvalidRequestException;
 import com.enterprise.ai.runtime.common.exception.PromptNotFoundException;
 import com.enterprise.ai.runtime.common.model.ChatInvocation;
 import com.enterprise.ai.runtime.common.prompt.PromptDefinition;
+import com.enterprise.ai.runtime.common.spi.ConfigurationSnapshot;
 import com.enterprise.ai.runtime.common.spi.PromptResolver;
 import com.enterprise.ai.runtime.common.spi.RuntimeConfigurationCache;
 import java.util.List;
@@ -44,16 +45,21 @@ public class DefaultPromptResolver implements PromptResolver {
             return PromptDefinition.inline(invocation.promptText(), invocation.modelProfile());
         }
 
+        // The version pinned for this request, not the live cache. Every lookup
+        // below answers from one configuration version, so a publication landing
+        // mid-request cannot be observed here.
+        ConfigurationSnapshot pinned = pinnedFor(context);
+
         // An unpopulated cache must not be reported as a missing prompt. The first
         // is "come back shortly", the second is "fix your code", and telling an
         // integrating team the wrong one costs them an afternoon.
-        if (!configuration.isPopulated()) {
+        if (!pinned.isPopulated()) {
             throw ConfigurationException.notPopulated();
         }
 
-        PromptDefinition definition = configuration
+        PromptDefinition definition = pinned
                 .prompt(invocation.promptId(), invocation.promptVersion(), context.environment())
-                .orElseThrow(() -> notFound(invocation, context.environment()));
+                .orElseThrow(() -> notFound(pinned, invocation, context.environment()));
 
         List<String> missing = definition.missingVariables(invocation.variables());
         if (!missing.isEmpty()) {
@@ -68,11 +74,23 @@ public class DefaultPromptResolver implements PromptResolver {
      * <p>Worth the extra lookup: "no such prompt" and "that version was never
      * approved for production" send an integrator to completely different places.
      */
-    private PromptNotFoundException notFound(ChatInvocation invocation, String environment) {
+    /**
+     * The pinned snapshot, falling back to the live cache.
+     *
+     * <p>The fallback exists for callers that drive this resolver directly — a
+     * test, or a future non-pipeline path. On the request path the pin stage has
+     * always run.
+     */
+    private ConfigurationSnapshot pinnedFor(ExecutionContext context) {
+        return context.configuration().orElse(configuration);
+    }
+
+    private PromptNotFoundException notFound(ConfigurationSnapshot pinned,
+                                             ChatInvocation invocation, String environment) {
         if (invocation.promptVersion() == null || invocation.promptVersion().isBlank()) {
             return PromptNotFoundException.unknownId(invocation.promptId());
         }
-        boolean idExists = configuration.prompt(invocation.promptId(), null, environment).isPresent();
+        boolean idExists = pinned.prompt(invocation.promptId(), null, environment).isPresent();
         return idExists
                 ? PromptNotFoundException.unknownVersion(invocation.promptId(), invocation.promptVersion())
                 : PromptNotFoundException.unknownId(invocation.promptId());
