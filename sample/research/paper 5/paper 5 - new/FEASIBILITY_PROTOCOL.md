@@ -341,6 +341,14 @@ and rationale. Sections 1-9 are not edited after freezing.
 | 2026-09-09 | §3 | **Kind-assignment rule added.** §3 names the language x kind strata but never defined how *kind* is assigned. Fixed deterministic rule, applied before drawing: match repository topics and description tokens against frozen keyword sets, precedence **developer tooling > application/service > library/framework** (library is the default). Keyword sets recorded in `draw.py` / `sample_manifest.json`. | Gap in the frozen protocol. A stratum cannot be sampled without an assignment rule, and defining it after seeing candidates would allow discretion. |
 | 2026-09-09 | §3 | **Amendment A1 — full-window coverage.** Frame requires `created_at <= window start`. | Enforces §2, which requires an *identical* calendar window across repositories. The first draw returned three repositories created inside the window (agentmemory 2026-02-25, agentic-awesome-skills 2026-01-14, page-agent 2025-09-23), which cannot supply it. |
 | 2026-09-09 | §3 | **Amendment A2 — source-project floor.** Frame requires the Rule K1 source root to contain >= 50 files with the primary language's extension. | §2's population is *source-changing* PRs. The first draw returned a catalog repository (`agentic-awesome-skills`: `CATALOG.md`, `LICENSE-CONTENT`, `data/`) whose PR traffic is content, not engineering. A2 also excluded `putyy/res-downloader` (24 Go files). |
+| 2026-09-09 | §3 | **Census instead of random PR sample.** §3 says "PRs are sampled at random within the window"; instead **all** merged PRs in the window are enumerated. | A census strictly dominates a random sample: it removes PR-level sampling error entirely and is the population §2 actually defines. The §3 clause existed only to prevent the dry run's recency bias, which a census also prevents. |
+| 2026-09-09 | §2 | **Paging boundary.** PRs *created* before 2024-08-01 are not paged. A PR created before that date but merged inside the window is missed. | GraphQL cannot order or filter by `mergedAt`. The boundary gives a >=12-month margin for stale PRs; the residual risk is a small number of very long-lived PRs, and it is recorded rather than hidden. |
+| 2026-09-09 | §7 | **P3 deferred at mining time.** Rule R1 requires two raters to map each repository's label set blind to outcomes. Mining records raw PR and linked-issue labels plus a label inventory; `change_type` is not computed. | Computing P3 with an unblinded automatic mapping would defeat Rule R. The Phase 1 GO decision on P3 therefore waits on the annotation step; P1 and P2 are unaffected. |
+| 2026-09-09 | Appendix A | **Implementation-conformance correction (not a protocol change).** The first miner derived the Rule K source root from *the changed-file list of a PR* rather than from the default-branch tree at window end, and because a `None` result was indistinguishable from an uncached key, the root could vary **between PRs inside one repository**. It also implemented only K1 steps 1-3, omitting step 4 (declared distribution/module name). Corrected to resolve the root **once per repository from the default-branch tree at the window-end commit**, implementing all five K1 steps, with the tree SHA and the step that fired recorded per repository in `source_roots.json`. Detected before any P1 value was inspected; all mined data discarded and re-mined. | The implementation did not match frozen Rule K. P1 is a confirmatory outcome, so a non-conformant component basis would have invalidated it. Concretely: `ManimCommunity/manim` resolves to root `manim` under K1 step 4 but would have fallen to repository root under the defective code. |
+| 2026-09-09 | §5 | **Raw `file_paths` now retained per PR.** | The first miner stored only derived component counts, so a Rule K defect could not be repaired without re-mining. Retaining raw paths makes Rule K recomputable from stored data. |
+| 2026-09-09 | §7, Appendix B | **Rule R superseded by Rule R' (Appendix D).** Label-derived `change_type` is confounded with criterion A2 (3.2% unlabelled with a linked issue vs 43.6% without; 5 of 10 repositories breach the R3 threshold), which would bias P3 toward the study's null. Replaced with stratified direct hand-labelling. | Discovered while preparing the annotation package, **before any rater effort and before any P3 value was computed**. Documented in `P3_BLOCKER.md`. Rule R retained in Appendix B, marked superseded. |
+| 2026-09-09 | §9 | **Phase 2 sized at 18 repositories** and drawn: two cells unused in Phase 1 plus six from a fresh shuffle of all twelve under seed+1; within a cell, continue the Phase 1 seeded language frame, skipping repositories already drawn. | §9's CONDITIONAL branch requires proceeding at the computed size but did not specify cell allocation beyond the first ten. The empirical bootstrap puts P1 inside the 0.20 gate at 16 repositories (half-width 0.195); 18 gives margin at 0.181. |
+| 2026-09-09 | §5 | `has_issues_enabled` added as a repository covariate. | The hibernate finding: repositories tracking issues outside GitHub fail A2 universally, so this must be observable in the analysis. |
 | 2026-09-09 | §3 | Draw repeated on the **same seed (20260908)** after A1/A2, **before any mining**. Both draws logged in full. | Reproducibility; and no outcome data existed at the time, so the re-draw cannot be outcome-dependent. |
 
 ---
@@ -405,6 +413,44 @@ between bounds, P3 is not reportable.
 **R4 — Accuracy.** Hand-label a random 100-PR subsample stratified by
 repository, blind to selection outcome, and report Rule R's accuracy against it
 alongside kappa. This is the classification-error estimate promised in §10.
+
+---
+
+## Appendix D — Rule R' : direct change-type labelling (supersedes Rule R)
+
+**Adopted 2026-09-09.** Rule R (Appendix B) derives `change_type` from labels.
+Phase 1 showed label coverage is confounded with criterion A2 — 3.2%
+unlabelled among PRs with a linked issue versus 43.6% without — so
+label-derived P3 is biased toward the null and 5 of 10 repositories breach
+R3's 30% threshold. See `P3_BLOCKER.md`. **No P3 value was computed under Rule
+R.** Rule R' replaces it; Rule R is retained in Appendix B as superseded.
+
+**R'1 — Sampling frame.** The locked dataset population (§2): non-bot,
+>= 1 component under Rule K.
+
+**R'2 — Strata.** Repository x selection status under the confirmatory
+selector A-attr, giving two cells per repository. Within each cell draw
+`min(cell size, 25)` PRs by seeded random sample. Cell sizes are known exactly
+from the census, so the estimator is design-based.
+
+**R'3 — Instrument.** Two raters independently assign `change_type` in
+{bugfix, feature, refactor, perf, test-only, chore, mixed} from the PR title,
+body and changed-file summary. Raters see **no selection information**: the
+worksheet is shuffled across repositories and carries no stratum, criterion or
+component column.
+
+**R'4 — Agreement.** Report Cohen's kappa. Disagreements go to a documented
+adjudication pass; items unresolved after adjudication are recorded as
+`ambiguous` and carried through the estimator as a bounded interval.
+
+**R'5 — Estimator.** P3 is the bugfix risk ratio, selected versus population,
+computed as a stratum-weighted estimate using the known cell sizes, with the
+repository-cluster bootstrap of §8. Because every stratum is sampled, coverage
+does not depend on project labelling practice and the A2 confound is removed.
+
+**R'6 — Rule R4 is subsumed.** The former 100-PR validation subsample is no
+longer a separate check: R' is direct labelling throughout, so the accuracy
+question it existed to answer does not arise.
 
 ---
 
