@@ -350,6 +350,7 @@ and rationale. Sections 1-9 are not edited after freezing.
 | 2026-09-09 | §9 | **Phase 2 sized at 18 repositories** and drawn: two cells unused in Phase 1 plus six from a fresh shuffle of all twelve under seed+1; within a cell, continue the Phase 1 seeded language frame, skipping repositories already drawn. | §9's CONDITIONAL branch requires proceeding at the computed size but did not specify cell allocation beyond the first ten. The empirical bootstrap puts P1 inside the 0.20 gate at 16 repositories (half-width 0.195); 18 gives margin at 0.181. |
 | 2026-09-09 | §5 | `has_issues_enabled` added as a repository covariate. | The hibernate finding: repositories tracking issues outside GitHub fail A2 universally, so this must be observable in the analysis. |
 | 2026-09-10 | Appendix D | **Calibration pilot added before R′ annotation.** 25 PRs drawn (seed 20260910) from PRs **not present in `rprime_worksheet.csv`** — verified zero overlap — split 12 selected / 13 not-selected. Both raters rate the pilot first. It is used **only** to check that the instructions are intelligible, to estimate time per item, and to see whether disagreement is far from expectation. Pilot ratings are **never pooled into P3**, and the frozen category set and estimator are not changed by it. If the instructions are revised after the pilot, the revision is recorded here and the whole worksheet is then rated under the revised instructions. | The instrument had never been used by a human. Drawing the pilot from disjoint PRs prevents practice effects on the measured items and keeps the worksheet single-pass under one set of instructions. |
+| 2026-09-10 | Appendix D §R'3 | **Human raters replaced by two frozen models (Rule R'', Appendix E).** The construct was always "what the supplied evidence supports" — raters were forbidden from repository investigation — so the classifier's species is not part of the construct. Adds mandatory de-identification (no repo, no PR number) because model contamination is a real risk where human recall is not. | Removes a 10-12 hour human dependency that was the sole remaining blocker, without changing what is measured. Human effort drops to a 25-item validation anchor. |
 | 2026-09-10 | §7 | **P1 and P2 frozen at the 18-repository values**, dataset lock `792304e0`. No further changes to source-root rule, transformation, SESOI, confidence level, repository set, or selection criteria. | Both cleared their precision gate. Re-running after seeing results would destroy the preregistration guarantee. |
 | 2026-09-09 | §3 | Draw repeated on the **same seed (20260908)** after A1/A2, **before any mining**. Both draws logged in full. | Reproducibility; and no outcome data existed at the time, so the re-draw cannot be outcome-dependent. |
 
@@ -453,6 +454,55 @@ does not depend on project labelling practice and the A2 confound is removed.
 **R'6 — Rule R4 is subsumed.** The former 100-PR validation subsample is no
 longer a separate check: R' is direct labelling throughout, so the accuracy
 question it existed to answer does not arise.
+
+---
+
+## Appendix E — Rule R'' : evidence-bounded automated classification
+## (supersedes Rule R' §R'3 only; strata, estimator and blinding unchanged)
+
+**Adopted 2026-09-10.** R'3 specified two human raters. The construct R' measures
+is *what can be inferred from the supplied evidence* — raters were already
+forbidden to open the PR, so repository investigation was never part of the
+construct. A frozen model classifying the same evidence measures the same thing.
+R'1, R'2 (strata), R'4 (agreement) and R'5 (estimator) are unchanged.
+
+**R''1 — De-identification (new, and stricter than the human instrument).**
+The classifier receives **only** the `title_and_body_first_400` text and the
+`changed_file_sample`. It never receives `repo`, `pr_number`, selection status,
+stratum, criterion vector, or any URL.
+
+Rationale: this study's own feasibility notes record that frontier models
+reproduce SWE-bench gold patches from the task identifier alone, and that
+32.67% of successful patches involved solution leakage. A human cannot recall
+`apache/superset#12345`; a model may — together with its labels and linked
+issue, which is exactly what R' blinds against. Identifier removal is therefore
+**required** for the automated instrument, and makes it cleaner on this axis
+than the human one.
+
+**R''2 — Frozen classifier.** Model, prompt, taxonomy, temperature (0) and
+decision rules are fixed before the worksheet is run, and recorded verbatim in
+`annotation/classifier/`. One pass over all items. **No post-hoc override of any
+classification**, and the model's rationale is not used to revise labels.
+
+**R''3 — Prompt calibration uses the disjoint pilot only.** The 25-item pilot
+(seed 20260910, zero overlap with the worksheet) is the only data on which the
+prompt may be adjusted. Once the worksheet is run, the prompt is closed.
+
+**R''4 — Two independent classifiers.** Two models from **different families**
+classify all items independently. Inter-classifier agreement (Cohen's kappa) is
+reported in place of inter-rater agreement. Disagreements are resolved to
+`ambiguous` and carried through R'5 as a bounded interval — never adjudicated by
+a third model, and never by inspecting the item.
+
+**R''5 — Human validation.** A human rates the 25-item pilot under
+`RATER_INSTRUCTIONS.md`, giving a human anchor for classifier agreement. This is
+a validation sample, never pooled into P3. If human-classifier agreement is
+poor, **P3 is reported as unreliable rather than adjusted.**
+
+**R''6 — Reporting.** The paper must state plainly that **P1 and P2 are
+programmatically measured while P3 is an evidence-bounded automated
+classification**, and must carry classifier identity, prompt, agreement
+statistics and the validation result as a limitation.
 
 ---
 
