@@ -1,0 +1,27 @@
+{
+ "stratum": "D",
+ "frame_size": 361,
+ "screened": 361,
+ "frame_exhausted": true,
+ "target": 8,
+ "floor": 6,
+ "included": 1,
+ "outcome": "SHORTFALL",
+ "frame_condition_satisfied": 152,
+ "frame_condition_not_satisfied": 209,
+ "exclusions_by_first_failing": {
+  "D-FRAME": 208,
+  "I3": 83,
+  "I1": 39,
+  "I2": 30
+ },
+ "inclusions": [
+  {
+   "artifact_id": "D-356",
+   "pos": 356,
+   "repo": "Fincept-Corporation/FinceptTerminal",
+   "url": "https://github.com/Fincept-Corporation/FinceptTerminal"
+  }
+ ],
+ "note": "Randomised frame exhausted at position 361 without reaching the floor of 6. Per \u00a78 the stratum is reported as a shortfall with the frame size and exclusion tally; it is never topped up from another stratum or by unsystematic search."
+}

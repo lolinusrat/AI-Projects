@@ -769,5 +769,3711 @@
   "first_failing": "I3",
   "reason": "Agent Worker Protocol: a genuine system architecture - service and worker processes, workers hosting agents and connecting to services. I1/I2/I4 pass. I3 FAILS: a multi-agent framework runtime protocol. It specifies how agents are hosted and communicate, not any outcome affecting a person, production state, or anything auditable.",
   "basis": "architecture document retrieved and read"
+ },
+ {
+  "pos": 61,
+  "repo": "eugeniughelbur/obsidian-second-brain",
+  "url": "https://github.com/eugeniughelbur/obsidian-second-brain",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "obsidian-second-brain: a cross-CLI AI skill compiling one command source to eight AI CLIs, reading and writing a user's Obsidian vault as markdown. I1 and I2 PASS. I3 FAILS: the represented outcome is a note written into the user's own vault - no effect on a person's rights, money, health, safety or access to a service, no production or infrastructure state change, and no externally reportable record."
+ },
+ {
+  "pos": 62,
+  "repo": "tt-a1i/archify",
+  "url": "https://github.com/tt-a1i/archify",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "DESIGN.md",
+   "docs/research-architecture-delta-pr-proof-2026-07-23.md",
+   "docs/research/skill-plugin-update-reminder-market-design.md",
+   "docs/skill-embedded-optional-update-notifier-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "archify Architecture Delta / PR Proof: generates a self-contained HTML diff between two validated architecture JSON documents. I1 and I2 PASS. I3 FAILS: the represented outcome is a generated HTML artefact for a reviewer to read; the document explicitly disclaims analysing code impact or asserting that any PR is safe."
+ },
+ {
+  "pos": 63,
+  "repo": "666ghj/BettaFish",
+  "url": "https://github.com/666ghj/BettaFish",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 64,
+  "repo": "whylabs/whylogs",
+  "url": "https://github.com/whylabs/whylogs",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 65,
+  "repo": "HKUDS/Vibe-Trading",
+  "url": "https://github.com/HKUDS/Vibe-Trading",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 66,
+  "repo": "pathwaycom/llm-app",
+  "url": "https://github.com/pathwaycom/llm-app",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 67,
+  "repo": "pycaret/pycaret",
+  "url": "https://github.com/pycaret/pycaret",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/revamp/ARCHITECTURE.md",
+   "docs/revamp/ARCHITECTURE_ENGINE.md",
+   "docs/revamp/PLATFORM_ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "PyCaret system architecture (engine, backend, UI, infrastructure). I1 and I2 PASS - an AutoML library and control plane. I3 FAILS: a training and experimentation architecture whose represented outcome is a trained model, the shape I3 excludes as pure training infrastructure with no decision path."
+ },
+ {
+  "pos": 68,
+  "repo": "infiniflow/ragflow",
+  "url": "https://github.com/infiniflow/ragflow",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 69,
+  "repo": "Hmbown/Codewhale",
+  "url": "https://github.com/Hmbown/Codewhale",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "DESIGN.md",
+   "docs/ARCHITECTURE.md",
+   "docs/RUNTIME_SIMPLIFICATION_DESIGN.md",
+   "docs/WORKROOM_ARCHITECTURE.md",
+   "docs/architecture/command-dispatch.md",
+   "docs/architecture/delegated-coordination.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Codewhale: a Rust coding-agent TUI runtime, tool execution loop, LSP hooks and sub-agent surface. I1 and I2 PASS. I3 FAILS: code-assist is named in I3's exclusion list and the represented outcome is an edit proposed in a developer's terminal."
+ },
+ {
+  "pos": 70,
+  "repo": "akuity/awesome-argo",
+  "url": "https://github.com/akuity/awesome-argo",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 71,
+  "repo": "upstash/context7",
+  "url": "https://github.com/upstash/context7",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Tree check matched 1 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction already recorded at POS 21 (kubeflow/katib), image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 72,
+  "repo": "higgsfield-ai/higgsfield",
+  "url": "https://github.com/higgsfield-ai/higgsfield",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Tree check matched 1 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction already recorded at POS 21 (kubeflow/katib), image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 73,
+  "repo": "pingcap/tidb",
+  "url": "https://github.com/pingcap/tidb",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/agents/architecture-index.md",
+   "docs/design/2018-07-01-refactor-aggregate-framework.md",
+   "docs/design/2018-07-19-row-format.md",
+   "docs/design/2018-07-22-enhance-propagations.md",
+   "docs/design/2018-08-10-restore-dropped-table.md",
+   "docs/design/2018-08-29-new-planner.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "TiDB Architecture Index for Agents. A navigation index mapping tasks to subsystem directories and test fixtures - explicitly 'a navigation index for quick subsystem discovery', not an architecture description of a system."
+ },
+ {
+  "pos": 74,
+  "repo": "jina-ai/serve",
+  "url": "https://github.com/jina-ai/serve",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 75,
+  "repo": "zenml-io/zenml",
+  "url": "https://github.com/zenml-io/zenml",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/book/getting-started/system-architectures.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ZenML system architecture: deployment variations of an MLOps platform (server, workspace, orchestrator, artifact store). I1 and I2 PASS. I3 FAILS: pipeline and metadata infrastructure with no represented decision path."
+ },
+ {
+  "pos": 76,
+  "repo": "data-infra/cube-studio",
+  "url": "https://github.com/data-infra/cube-studio",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 77,
+  "repo": "kepano/obsidian-skills",
+  "url": "https://github.com/kepano/obsidian-skills",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 78,
+  "repo": "plexe-ai/plexe",
+  "url": "https://github.com/plexe-ai/plexe",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Tree check matched 1 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction already recorded at POS 21 (kubeflow/katib), image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 79,
+  "repo": "google-ai-edge/mediapipe",
+  "url": "https://github.com/google-ai-edge/mediapipe",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 80,
+  "repo": "vercel-labs/agent-browser",
+  "url": "https://github.com/vercel-labs/agent-browser",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 81,
+  "repo": "lightgbm-org/LightGBM",
+  "url": "https://github.com/lightgbm-org/LightGBM",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 82,
+  "repo": "openinterpreter/openinterpreter",
+  "url": "https://github.com/openinterpreter/openinterpreter",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 83,
+  "repo": "sematic-ai/sematic",
+  "url": "https://github.com/sematic-ai/sematic",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 84,
+  "repo": "NannyML/nannyml",
+  "url": "https://github.com/NannyML/nannyml",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 85,
+  "repo": "AI4Finance-Foundation/FinRL-Trading",
+  "url": "https://github.com/AI4Finance-Foundation/FinRL-Trading",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 86,
+  "repo": "EthicalML/awesome-production-machine-learning",
+  "url": "https://github.com/EthicalML/awesome-production-machine-learning",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 87,
+  "repo": "anomalyco/opencode",
+  "url": "https://github.com/anomalyco/opencode",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "packages/llm/DESIGN.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "opencode AI Library Design: a discussion draft for an LLM SDK's run/turn model and domain boundaries. I1 and I2 PASS. I3 FAILS: the represented outcome is a model call result returned to a calling developer."
+ },
+ {
+  "pos": 88,
+  "repo": "OranAi-Ltd/oransim",
+  "url": "https://github.com/OranAi-Ltd/oransim",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/en/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "oransim architecture page. The bounded artifact is a stub - 'Status: Coming soon (v0.2). This page will document the full system architecture in depth' - carrying three design principles and no architecture description. Fails I1 on the artifact as it stands."
+ },
+ {
+  "pos": 89,
+  "repo": "milvus-io/milvus",
+  "url": "https://github.com/milvus-io/milvus",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/design-docs/README.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Milvus design documents. A README for the design-docs directory explaining what a Design Doc is and where files live; a directory index, not an architecture description of a system."
+ },
+ {
+  "pos": 90,
+  "repo": "Significant-Gravitas/AutoGPT",
+  "url": "https://github.com/Significant-Gravitas/AutoGPT",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "autogpt_platform/frontend/src/app/(platform)/build/components/FlowEditor/ARCHITECTURE_FLOW_EDITOR.md",
+   "docs/platform/workspace-media-architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "AutoGPT Workspace & Media File Architecture. Describes user file storage and an ephemeral media-processing pipeline - Prisma models, GCS/local persistence, per-execution scope. No AI/ML component appears in the described subsystem; the platform's agents are out of this artifact's boundary."
+ },
+ {
+  "pos": 91,
+  "repo": "tinyhumansai/openhuman",
+  "url": "https://github.com/tinyhumansai/openhuman",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".claude/agents/designguru.md",
+   "docs/specs/2026-07-23-pr-5125-review-fixes-design.md",
+   "docs/specs/2026-07-24-appimage-sharun-lib-path-design.md",
+   "docs/specs/2026-07-24-knip-cleanup-design.md",
+   "docs/specs/2026-07-24-macos-clippy-ci-design.md",
+   "docs/specs/2026-07-24-react-reuse-foundation-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "openhuman PR #5125 Review Fixes Design. A remediation plan for unresolved review threads on one pull request, organised as commit clusters. Not an architecture description of a system."
+ },
+ {
+  "pos": 92,
+  "repo": "wx-chevalier/Awesome-Books-Notes",
+  "url": "https://github.com/wx-chevalier/Awesome-Books-Notes",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 93,
+  "repo": "nomic-ai/gpt4all",
+  "url": "https://github.com/nomic-ai/gpt4all",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 94,
+  "repo": "logto-io/logto",
+  "url": "https://github.com/logto-io/logto",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 95,
+  "repo": "unclecode/crawl4ai",
+  "url": "https://github.com/unclecode/crawl4ai",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".github/workflows/docs/ARCHITECTURE.md",
+   "deploy/docker/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Crawl4AI Docker Server technical architecture: browser pool, real-time monitoring, API layer, memory management. The described server orchestrates headless browsers; no AI/ML/LLM component appears in the architecture itself."
+ },
+ {
+  "pos": 96,
+  "repo": "opendilab/LightZero",
+  "url": "https://github.com/opendilab/LightZero",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 97,
+  "repo": "argilla-io/argilla",
+  "url": "https://github.com/argilla-io/argilla",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 98,
+  "repo": "SillyTavern/SillyTavern",
+  "url": "https://github.com/SillyTavern/SillyTavern",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 99,
+  "repo": "Giskard-AI/giskard-oss",
+  "url": "https://github.com/Giskard-AI/giskard-oss",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "libs/giskard-llm/docs/design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Giskard Design Decisions. Type conventions for input and output classes in an LLM SDK (TypedDict versus Pydantic base classes). A coding-convention record, not an architecture description of a system."
+ },
+ {
+  "pos": 100,
+  "repo": "QuantumNous/new-api",
+  "url": "https://github.com/QuantumNous/new-api",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 101,
+  "repo": "farion1231/cc-switch",
+  "url": "https://github.com/farion1231/cc-switch",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 102,
+  "repo": "RLinf/RLinf",
+  "url": "https://github.com/RLinf/RLinf",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/source-en/rst_source/concepts/robotics_architecture.rst",
+   "docs/source-zh/rst_source/concepts/robotics_architecture.rst"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "RLinf Robotics Architecture. Explains how task-facing part paths map to hardware driver connections, shared sessions, placement and lifecycle. The bounded artifact describes connection and resource management; no AI/ML component whose output informs a decision appears in it."
+ },
+ {
+  "pos": 103,
+  "repo": "Lordog/dive-into-llms",
+  "url": "https://github.com/Lordog/dive-into-llms",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 104,
+  "repo": "danny-avila/LibreChat",
+  "url": "https://github.com/danny-avila/LibreChat",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".claude/skills/codebase-design/DESIGN-IT-TWICE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "LibreChat 'Design It Twice'. A parallel sub-agent process pattern for exploring alternative interfaces, following Ousterhout. A working-practice document, not an architecture description of a system."
+ },
+ {
+  "pos": 105,
+  "repo": "google-gemini/gemini-cli",
+  "url": "https://github.com/google-gemini/gemini-cli",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 106,
+  "repo": "ashleve/lightning-hydra-template",
+  "url": "https://github.com/ashleve/lightning-hydra-template",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 107,
+  "repo": "abhigyanpatwari/GitNexus",
+  "url": "https://github.com/abhigyanpatwari/GitNexus",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "GitNexus: CLI/MCP server plus browser UI over a code graph with embeddings and AI chat. I1 and I2 PASS. I3 FAILS: the represented outcome is code intelligence returned to a developer or coding agent - code-assist, named in I3's exclusions."
+ },
+ {
+  "pos": 108,
+  "repo": "open-webui/open-webui",
+  "url": "https://github.com/open-webui/open-webui",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 109,
+  "repo": "jeecgboot/JeecgBoot",
+  "url": "https://github.com/jeecgboot/JeecgBoot",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 110,
+  "repo": "Netflix/metaflow",
+  "url": "https://github.com/Netflix/metaflow",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 111,
+  "repo": "nottelabs/notte",
+  "url": "https://github.com/nottelabs/notte",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/src/snippets/guides/schema_design.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "notte schema_design.mdx. An auto-generated snippet file containing a Pydantic model code sample ('Do not edit!'). Not an architecture description."
+ },
+ {
+  "pos": 112,
+  "repo": "Avaiga/taipy",
+  "url": "https://github.com/Avaiga/taipy",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 113,
+  "repo": "superlinked/sie",
+  "url": "https://github.com/superlinked/sie",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "packages/sie_gateway/docs/architecture-guide.md",
+   "packages/sie_server_sidecar/docs/architecture-guide.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "SIE architecture: a Rust inference gateway plus Python configuration control plane, routing encode, score and extract requests through pool queues over NATS/JetStream. I1 and I2 PASS. I3 FAILS: serving infrastructure - the represented outcome is a routed inference response, with no downstream decision path."
+ },
+ {
+  "pos": 114,
+  "repo": "langchain-ai/langchain",
+  "url": "https://github.com/langchain-ai/langchain",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "openwiki/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "LangChain System Architecture: three-layer decomposition into langchain-core abstractions, orchestration and partner integrations. I1 and I2 PASS. I3 FAILS: a framework for building applications, with no represented decision or action of its own."
+ },
+ {
+  "pos": 115,
+  "repo": "tensorchord/envd",
+  "url": "https://github.com/tensorchord/envd",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 116,
+  "repo": "Mintplex-Labs/anything-llm",
+  "url": "https://github.com/Mintplex-Labs/anything-llm",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 117,
+  "repo": "paperclipai/paperclip",
+  "url": "https://github.com/paperclipai/paperclip",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "DESIGN.md",
+   "doc/architecture/durable-continuation-scheduler.md",
+   "doc/architecture/native-status-arbitration.md",
+   "doc/architecture/paperclip-runner-compatibility.md",
+   "doc/architecture/paperclip-runner-daytona-networking.md",
+   "doc/architecture/paperclip-runner.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Paperclip Design Principles. A design-language and token-governance document for the ui/ package, explicitly governing 'structure, not brand'. Not an architecture description of a software system."
+ },
+ {
+  "pos": 118,
+  "repo": "mlabonne/llm-course",
+  "url": "https://github.com/mlabonne/llm-course",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 119,
+  "repo": "chatchat-space/Langchain-Chatchat",
+  "url": "https://github.com/chatchat-space/Langchain-Chatchat",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 120,
+  "repo": "hesreallyhim/awesome-claude-code",
+  "url": "https://github.com/hesreallyhim/awesome-claude-code",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 121,
+  "repo": "coreyhaines31/marketingskills",
+  "url": "https://github.com/coreyhaines31/marketingskills",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 122,
+  "repo": "mvanhorn/last30days-skill",
+  "url": "https://github.com/mvanhorn/last30days-skill",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/solutions/architecture-patterns/discovery-checkpoint-protocol-design-conventions.md",
+   "docs/solutions/architecture-patterns/discovery-topic-queue-design-conventions.md",
+   "docs/solutions/architecture/search-quality-eval-manual-by-default-2026-05-10.md",
+   "docs/solutions/design-patterns/ranked-output-confidence-floor-honest-empty-state.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "last30days-skill: 'Checkpointed discovery protocol: five design conventions for host-side LLM judgment'. A reusable architecture-pattern write-up with applies-when conditions, not an architecture description of a particular system."
+ },
+ {
+  "pos": 123,
+  "repo": "headroomlabs-ai/headroom",
+  "url": "https://github.com/headroomlabs-ai/headroom",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/content/docs/architecture.mdx",
+   "wiki/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Headroom: a proxy between an application and an LLM provider that compresses redundant tokens in requests. I1 and I2 PASS. I3 FAILS: the represented outcome is an optimised upstream request and an unchanged provider response - token-efficiency infrastructure with no decision path."
+ },
+ {
+  "pos": 124,
+  "repo": "asgeirtj/system_prompts_leaks",
+  "url": "https://github.com/asgeirtj/system_prompts_leaks",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "n_files": null,
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 125,
+  "repo": "sgl-project/sglang",
+  "url": "https://github.com/sgl-project/sglang",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/docs/advanced_features/hicache_design.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "SGLang HiCache system design: HiRadixTree metadata, L1/L2/L3 KV-cache hierarchy, prefetch and write-back policies. I1 and I2 PASS. I3 FAILS: LLM serving infrastructure whose represented outcome is a cache hit."
+ },
+ {
+  "pos": 126,
+  "repo": "esengine/DeepSeek-Reasonix",
+  "url": "https://github.com/esengine/DeepSeek-Reasonix",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/SESSION_REFERENCE_ARCHITECTURE.md",
+   "docs/TRANSCRIPT_ARCHITECTURE.md",
+   "docs/TRANSCRIPT_ARCHITECTURE.zh-CN.md",
+   "docs/plans/read-evidence-redesign.md",
+   "docs/research/cache-aware-compaction-design.md",
+   "docs/superpowers/specs/2026-06-29-autoresearch-runtime-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "DeepSeek-Reasonix session-reference feature architecture. I1 and I2 PASS - component table, bridge interfaces and a described flow. I3 FAILS: the represented outcome is prior conversation content appended to a prompt - chat context, with no downstream effect."
+ },
+ {
+  "pos": 127,
+  "repo": "tirth8205/code-review-graph",
+  "url": "https://github.com/tirth8205/code-review-graph",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture.md",
+   "docs/superpowers/specs/2026-07-17-julia-parser-reconciliation-design.md",
+   "docs/superpowers/specs/2026-07-17-php-laravel-parser-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "code-review-graph: a local-first code intelligence graph exposed through a CLI and MCP server so AI coding tools can review changes with structural context. I1 and I2 PASS. I3 FAILS: code-assist; the outcome is context supplied to a coding client."
+ },
+ {
+  "pos": 128,
+  "repo": "zeroclaw-labs/zeroclaw",
+  "url": "https://github.com/zeroclaw-labs/zeroclaw",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/book/src/architecture/background-work-lifecycle.md",
+   "docs/book/src/architecture/channel-runtime-lifecycle.md",
+   "docs/book/src/architecture/config-lifecycle.md",
+   "docs/book/src/architecture/crates.md",
+   "docs/book/src/architecture/decisions/ADR-001-rust-first.md",
+   "docs/book/src/architecture/decisions/ADR-002-trait-driven-extensibility.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ZeroClaw background work lifecycle: cron jobs, SOP runs, delegated tasks and runtime-spawned subagents, and which subsystem owns each lifecycle. I1 and I2 PASS. I3 FAILS: agent-runtime scheduling machinery with no represented consequential outcome."
+ },
+ {
+  "pos": 129,
+  "repo": "robustmq/robustmq",
+  "url": "https://github.com/robustmq/robustmq",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/.design/logic/Integrate the metrics module.md",
+   "docs/.design/logic/flapping-detect.md",
+   "docs/.design/logic/pub-sub-cli.md",
+   "docs/.design/module/mqtt broker/GRPC.md",
+   "docs/.design/mq9/mq9-message-fork-design.md",
+   "docs/.design/observability/metrics.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "RobustMQ metrics integration design (Chinese). Selects Prometheus over OpenTelemetry for the metrics subsystem and describes the integration steps. Observability infrastructure; no AI/ML component."
+ },
+ {
+  "pos": 130,
+  "repo": "stanford-oval/storm",
+  "url": "https://github.com/stanford-oval/storm",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 131,
+  "repo": "thomvaill/log4brains",
+  "url": "https://github.com/thomvaill/log4brains",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/adr/20200925-multi-packages-architecture-in-a-monorepo-with-yarn-and-lerna.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "log4brains ADR: multi-package architecture in a monorepo with Yarn and Lerna. An architecture decision record for an ADR-management tool. No AI/ML component anywhere in the described system."
+ },
+ {
+  "pos": 132,
+  "repo": "fmind/mlops-python-package",
+  "url": "https://github.com/fmind/mlops-python-package",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 133,
+  "repo": "determined-ai/determined",
+  "url": "https://github.com/determined-ai/determined",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/get-started/architecture/_index.rst",
+   "docs/get-started/architecture/introduction.rst",
+   "docs/get-started/architecture/system-architecture.rst",
+   "docs/setup-cluster/slurm/hpc-launching-architecture.rst",
+   "master/internal/stream/DESIGN.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Determined: distributed training, hyperparameter tuning, experiment tracking and GPU scheduling. I1 and I2 PASS. I3 FAILS: pure training infrastructure whose represented outcome is a trained model and tracked experiment."
+ },
+ {
+  "pos": 134,
+  "repo": "instill-ai/instill-core",
+  "url": "https://github.com/instill-ai/instill-core",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 135,
+  "repo": "chriswhocodes/jitwatch",
+  "url": "https://github.com/chriswhocodes/jitwatch",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 136,
+  "repo": "BagelHole/DevOps-Security-Agent-Skills",
+  "url": "https://github.com/BagelHole/DevOps-Security-Agent-Skills",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 137,
+  "repo": "unslothai/unsloth",
+  "url": "https://github.com/unslothai/unsloth",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 138,
+  "repo": "HKUDS/nanobot",
+  "url": "https://github.com/HKUDS/nanobot",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agent/design.md",
+   "docs/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "nanobot architecture: Channel to MessageBus to AgentLoop to AgentRunner to provider/tool loop. I1 and I2 PASS. I3 FAILS: an agent runtime whose represented outcome is a reply on a chat channel."
+ },
+ {
+  "pos": 139,
+  "repo": "weaviate/weaviate",
+  "url": "https://github.com/weaviate/weaviate",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "usecases/export/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Weaviate export feature architecture: coordinated point-in-time collection snapshots to Parquet on S3/GCS/Azure using a 2PC-like Prepare/Commit protocol. Storage and coordination; no AI/ML component in the described subsystem."
+ },
+ {
+  "pos": 140,
+  "repo": "OpenBB-finance/OpenBB",
+  "url": "https://github.com/OpenBB-finance/OpenBB",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 141,
+  "repo": "loomio/loomio",
+  "url": "https://github.com/loomio/loomio",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/user_manual/changelog/2026-05-02_thread_sidebar_redesign.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Loomio thread sidebar redesign. A short release note describing a UI change to the in-thread sidebar. Not an architecture description of a system."
+ },
+ {
+  "pos": 142,
+  "repo": "apache/airflow",
+  "url": "https://github.com/apache/airflow",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "providers/edge3/docs/architecture.rst"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Apache Airflow architecture. Workflow scheduling and orchestration (scheduler, executor, workers, metadata database). No AI/ML component."
+ },
+ {
+  "pos": 143,
+  "repo": "ItzCrazyKns/Vane",
+  "url": "https://github.com/ItzCrazyKns/Vane",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture/README.md",
+   "docs/architecture/WORKING.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Vane: a Next.js application combining AI chat with search, agents and citations. I1 and I2 PASS. I3 FAILS: chat and search, both named in I3's exclusion list; the outcome is an answer with citations."
+ },
+ {
+  "pos": 144,
+  "repo": "janhq/jan",
+  "url": "https://github.com/janhq/jan",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 145,
+  "repo": "obra/superpowers",
+  "url": "https://github.com/obra/superpowers",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/plans/2025-11-22-opencode-support-design.md",
+   "docs/superpowers/plans/2026-07-15-sdd-fix-loop-redesign.md",
+   "docs/superpowers/specs/2026-01-22-document-review-system-design.md",
+   "docs/superpowers/specs/2026-02-19-visual-brainstorming-refactor-design.md",
+   "docs/superpowers/specs/2026-03-11-zero-dep-brainstorm-server-design.md",
+   "docs/superpowers/specs/2026-03-23-codex-app-compatibility-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "superpowers OpenCode Support Design: a native OpenCode plugin architecture sharing core functionality with the Codex implementation. I1 and I2 PASS. I3 FAILS: coding-agent tooling; the outcome is assistance in a developer's editor."
+ },
+ {
+  "pos": 146,
+  "repo": "tensorchord/Awesome-LLMOps",
+  "url": "https://github.com/tensorchord/Awesome-LLMOps",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 147,
+  "repo": "firecrawl/firecrawl",
+  "url": "https://github.com/firecrawl/firecrawl",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 148,
+  "repo": "songquanpeng/one-api",
+  "url": "https://github.com/songquanpeng/one-api",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 149,
+  "repo": "microsoft/MLOps",
+  "url": "https://github.com/microsoft/MLOps",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 150,
+  "repo": "kubeflow/pipelines",
+  "url": "https://github.com/kubeflow/pipelines",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/agents/architecture.md",
+   "docs/reference/architecture.md",
+   "docs/sdk/Architecture.md",
+   "proposals/12147-mlmd-removal/design-details.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Kubeflow Pipelines architecture and runtime: SDK compiles DSL to pipeline-spec IR, API server compiles to Argo Workflows, driver and launcher run pods. I1 and I2 PASS. I3 FAILS: ML pipeline orchestration infrastructure with no decision path."
+ },
+ {
+  "pos": 151,
+  "repo": "rasbt/LLMs-from-scratch",
+  "url": "https://github.com/rasbt/LLMs-from-scratch",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 152,
+  "repo": "daytonaio/daytona",
+  "url": "https://github.com/daytonaio/daytona",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 153,
+  "repo": "catboost/catboost",
+  "url": "https://github.com/catboost/catboost",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 154,
+  "repo": "zylos-ai/zylos-core",
+  "url": "https://github.com/zylos-ai/zylos-core",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 155,
+  "repo": "lupinemachines/lupine",
+  "url": "https://github.com/lupinemachines/lupine",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 156,
+  "repo": "bytedance/pasa",
+  "url": "https://github.com/bytedance/pasa",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 157,
+  "repo": "oobabooga/textgen",
+  "url": "https://github.com/oobabooga/textgen",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 158,
+  "repo": "microsoft/graphrag",
+  "url": "https://github.com/microsoft/graphrag",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/index/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Microsoft GraphRAG indexing architecture: the GraphRAG Knowledge Model and the core indexing pipeline workflows. I1 and I2 PASS. I3 FAILS: the represented outcome is a built index and knowledge model for later retrieval."
+ },
+ {
+  "pos": 159,
+  "repo": "bradAGI/awesome-cli-coding-agents",
+  "url": "https://github.com/bradAGI/awesome-cli-coding-agents",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 160,
+  "repo": "NateBJones-Projects/OB1",
+  "url": "https://github.com/NateBJones-Projects/OB1",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 161,
+  "repo": "aaif-goose/goose",
+  "url": "https://github.com/aaif-goose/goose",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 162,
+  "repo": "agno-agi/agno",
+  "url": "https://github.com/agno-agi/agno",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 163,
+  "repo": "flyteorg/flyte",
+  "url": "https://github.com/flyteorg/flyte",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 164,
+  "repo": "lemony-ai/cascadeflow",
+  "url": "https://github.com/lemony-ai/cascadeflow",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "cascadeflow: reduces LLM API cost through speculative execution and cascading model selection. I1 and I2 PASS. I3 FAILS: cost-optimisation infrastructure whose outcome is a cheaper completion."
+ },
+ {
+  "pos": 165,
+  "repo": "microsoft/nni",
+  "url": "https://github.com/microsoft/nni",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/source/notes/architecture_overview.rst"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Microsoft NNI architecture overview: hyperparameter tuning, neural architecture search and model compression. I1 and I2 PASS. I3 FAILS: training and tuning infrastructure terminating in a tuned model."
+ },
+ {
+  "pos": 166,
+  "repo": "firecrawl/pdf-inspector",
+  "url": "https://github.com/firecrawl/pdf-inspector",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 167,
+  "repo": "vllm-project/vllm",
+  "url": "https://github.com/vllm-project/vllm",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/design/arch_overview.md",
+   "docs/design/attention_backends.md",
+   "docs/design/cuda_graphs.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "vLLM architecture overview: entrypoints, LLM class, engine, scheduler and model executor. I1 and I2 PASS. I3 FAILS: LLM serving infrastructure, explicitly the shape I3 excludes."
+ },
+ {
+  "pos": 168,
+  "repo": "NVIDIA/cuopt",
+  "url": "https://github.com/NVIDIA/cuopt",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/cuopt/source/cuopt-grpc/grpc-server-architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "NVIDIA cuOpt gRPC server behaviour: main process front end plus GPU worker processes, job tracking and chunked streaming. The described artifact is a server process model for an operations-research solver; no AI/ML/LLM component appears in it."
+ },
+ {
+  "pos": 169,
+  "repo": "binary-husky/gpt_academic",
+  "url": "https://github.com/binary-husky/gpt_academic",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 170,
+  "repo": "NousResearch/hermes-agent",
+  "url": "https://github.com/NousResearch/hermes-agent",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "apps/desktop/DESIGN.md",
+   "docs/design/multiplexing-gateway.md",
+   "docs/design/profile-builder.md",
+   "docs/rfcs/2026-07-plugin-architecture-lessons-pi-opencode.md",
+   "optional-skills/software-development/code-wiki/templates/architecture.md",
+   "plugins/platforms/a2a/DESIGN.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Hermes Agent architecture: entry points, subsystems, execution paths and data flow. I1 and I2 PASS. I3 FAILS: an agent framework whose outcome is a completed agent turn."
+ },
+ {
+  "pos": 171,
+  "repo": "JuliusBrussee/caveman",
+  "url": "https://github.com/JuliusBrussee/caveman",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/technical/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Caveman: a local proxy routing provider requests through an engine with an SQLite store and MCP boundaries. I1 and I2 PASS. I3 FAILS: request-routing infrastructure with no represented consequential outcome."
+ },
+ {
+  "pos": 172,
+  "repo": "camunda/camunda-bpm-platform",
+  "url": "https://github.com/camunda/camunda-bpm-platform",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 173,
+  "repo": "repowise-dev/repowise",
+  "url": "https://github.com/repowise-dev/repowise",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture/ARCHITECTURE.md",
+   "docs/architecture/README.md",
+   "docs/architecture/chat.md",
+   "docs/architecture/code-health.md",
+   "docs/architecture/deep-dives.md",
+   "docs/architecture/editor-files.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "repowise: a self-hostable codebase documentation engine that generates a hierarchical wiki and serves it over MCP to AI coding assistants. I1 and I2 PASS. I3 FAILS: the outcome is generated documentation consumed as code-assist context."
+ },
+ {
+  "pos": 174,
+  "repo": "steel-dev/steel-browser",
+  "url": "https://github.com/steel-dev/steel-browser",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Steel Browser architecture: React frontend, Fastify backend, session management, CDP service and a plugin system. Browser-automation infrastructure that agents can drive; no AI/ML component within the described system."
+ },
+ {
+  "pos": 175,
+  "repo": "datawhalechina/self-llm",
+  "url": "https://github.com/datawhalechina/self-llm",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 176,
+  "repo": "decodingai-magazine/second-brain-ai-assistant-course",
+  "url": "https://github.com/decodingai-magazine/second-brain-ai-assistant-course",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 177,
+  "repo": "tensorzero/tensorzero",
+  "url": "https://github.com/tensorzero/tensorzero",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 178,
+  "repo": "thedaviddias/Front-End-Checklist",
+  "url": "https://github.com/thedaviddias/Front-End-Checklist",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/superpowers/specs/2026-03-11-code-rendering-design.md",
+   "docs/superpowers/specs/2026-04-04-next-safe-action-rollout-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Front-End-Checklist 'Shared Code Rendering Design'. A refactor plan routing inline code tokens and code blocks through shared React primitives. A component-level implementation note, not an architecture description of a system."
+ },
+ {
+  "pos": 179,
+  "repo": "lance-format/lance",
+  "url": "https://github.com/lance-format/lance",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 180,
+  "repo": "karpathy/autoresearch",
+  "url": "https://github.com/karpathy/autoresearch",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 181,
+  "repo": "4paradigm/OpenMLDB",
+  "url": "https://github.com/4paradigm/OpenMLDB",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 4 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 182,
+  "repo": "ansible/ansible",
+  "url": "https://github.com/ansible/ansible",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 183,
+  "repo": "lobehub/lobehub",
+  "url": "https://github.com/lobehub/lobehub",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agents/skills/agent-signal/references/architecture.md",
+   ".agents/skills/builtin-tool/references/architecture.md",
+   ".agents/skills/product-design/templates/design-spec.md",
+   ".agents/skills/ux/references/design-values.md",
+   "DESIGN.dark.md",
+   "DESIGN.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "LobeHub architecture design: an open-source AI Agent platform on Next.js covering frontend, backend, runtime and data storage. I1 and I2 PASS. I3 FAILS: natural-language interaction, tool use and knowledge-base management - chat, with no represented downstream effect."
+ },
+ {
+  "pos": 184,
+  "repo": "addyosmani/agent-skills",
+  "url": "https://github.com/addyosmani/agent-skills",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "evals/fixtures/frontend-ui-engineering/design-system.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "addyosmani/agent-skills menu component conventions. React/TypeScript conventions for a dropdown component (styling classes, keyboard and screen-reader behaviour). Not an architecture description of a system."
+ },
+ {
+  "pos": 185,
+  "repo": "bojieli/ai-agent-book",
+  "url": "https://github.com/bojieli/ai-agent-book",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "chapter4/active-tool-selection/ARCHITECTURE.md",
+   "chapter4/collaboration-tools/ARCHITECTURE.md",
+   "chapter4/perception-tools/ARCHITECTURE.md",
+   "chapter5/log-diagnosis/data/architecture.md",
+   "chapter5/log-diagnosis/validation/runs/exp5-8-live-http-mcp-20260730-053056/architecture.md",
+   "chapter5/log-diagnosis/validation/runs/exp5-8-live-http-mcp-20260730-053403/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ai-agent-book active tool selection architecture, inspired by MCP-Zero: semantic routing and active discovery of tools. I1 and I2 PASS. I3 FAILS: the represented outcome is a selected tool for an agent turn."
+ },
+ {
+  "pos": 186,
+  "repo": "vllm-project/vllm-ascend",
+  "url": "https://github.com/vllm-project/vllm-ascend",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "csrc/attention/chunk_kda_fwd/docs/design.md",
+   "docs/source/developer_guide/Design_Documents/ACL_Graph.md",
+   "docs/source/developer_guide/Design_Documents/KV_Cache_Pool_Guide.md",
+   "docs/source/developer_guide/Design_Documents/ModelRunner_prepare_inputs.md",
+   "docs/source/developer_guide/Design_Documents/add_custom_aclnn_op.md",
+   "docs/source/developer_guide/Design_Documents/balance_schedule_refactor.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "vllm-ascend ACL Graph: Ascend-specific static graph capture and replay for vLLM. I1 and I2 PASS. I3 FAILS: inference-serving infrastructure."
+ },
+ {
+  "pos": 187,
+  "repo": "huginn/huginn",
+  "url": "https://github.com/huginn/huginn",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 188,
+  "repo": "CopilotKit/CopilotKit",
+  "url": "https://github.com/CopilotKit/CopilotKit",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".claude/docs/architecture.md",
+   "dev-docs/architecture/ARCHITECTURE.md",
+   "examples/showcases/open-mcp-client/apps/mcp-use-server/.agent/skills/chatgpt-app-builder/references/architecture.md",
+   "examples/showcases/open-mcp-client/apps/mcp-use-server/.agent/skills/mcp-apps-builder/references/foundations/architecture.md",
+   "examples/showcases/open-mcp-client/apps/mcp-use-server/.agent/skills/mcp-builder/references/design-and-architecture.md",
+   "examples/showcases/reskinnable-demo/docs/DESIGN.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "CopilotKit architecture and packages: a three-layer frontend/runtime/agent split communicating over the AG-UI protocol. I1 and I2 PASS. I3 FAILS: a framework for embedding copilots, with no decision or action of its own."
+ },
+ {
+  "pos": 189,
+  "repo": "visenger/awesome-mlops",
+  "url": "https://github.com/visenger/awesome-mlops",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 190,
+  "repo": "adr/madr",
+  "url": "https://github.com/adr/madr",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 191,
+  "repo": "datachain-ai/datachain",
+  "url": "https://github.com/datachain-ai/datachain",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "DataChain architecture: versioned datasets, a Dataset DB and object storage, exposed as a Python library plus an MCP layer. I1 and I2 PASS. I3 FAILS: data and pipeline infrastructure whose outcome is a saved dataset version."
+ },
+ {
+  "pos": 192,
+  "repo": "deepseek-ai/open-infra-index",
+  "url": "https://github.com/deepseek-ai/open-infra-index",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 193,
+  "repo": "BerriAI/litellm",
+  "url": "https://github.com/BerriAI/litellm",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md",
+   "litellm-rust/crates/ai-gateway/ARCHITECTURE.md",
+   "litellm/integrations/websearch_interception/ARCHITECTURE.md",
+   "litellm/llms/anthropic/experimental_pass_through/architecture.md",
+   "litellm/proxy/hooks/mcp_semantic_filter/ARCHITECTURE.md",
+   "litellm/proxy/pass_through_endpoints/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "LiteLLM architecture: the AI Gateway proxy plus the SDK, adding authentication, rate limiting and provider routing in front of LLM APIs. I1 and I2 PASS. I3 FAILS: LLM serving and routing infrastructure."
+ },
+ {
+  "pos": 194,
+  "repo": "FlowiseAI/Flowise",
+  "url": "https://github.com/FlowiseAI/Flowise",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "packages/agentflow/ARCHITECTURE.md",
+   "packages/observe/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "@flowiseai/agentflow package architecture: a domain-driven modular split of UI primitives from business logic (atoms, providers, hooks) for the visual agent-flow builder. The bounded artifact describes a frontend package structure; no AI/ML component within it."
+ },
+ {
+  "pos": 195,
+  "repo": "npryce/adr-tools",
+  "url": "https://github.com/npryce/adr-tools",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "doc/adr/0001-record-architecture-decisions.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "adr-tools ADR 0001 'Record architecture decisions'. A ten-line Nygard-format decision record adopting ADRs. Not an architecture description of a system."
+ },
+ {
+  "pos": 196,
+  "repo": "hemansnation/AI-Engineer-Headquarters",
+  "url": "https://github.com/hemansnation/AI-Engineer-Headquarters",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 197,
+  "repo": "zubair-trabzada/ai-sales-team-claude",
+  "url": "https://github.com/zubair-trabzada/ai-sales-team-claude",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 198,
+  "repo": "feathr-ai/feathr",
+  "url": "https://github.com/feathr-ai/feathr",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/design_docs/feature_registry_abstraction.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Feathr Registry Abstraction Design Proposal: factory-pattern abstraction over heterogeneous feature-registry backends (Purview, SQL). Metadata-registry design; no AI/ML component whose output informs a decision."
+ },
+ {
+  "pos": 199,
+  "repo": "jingyaogong/minimind",
+  "url": "https://github.com/jingyaogong/minimind",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 200,
+  "repo": "appwrite/appwrite",
+  "url": "https://github.com/appwrite/appwrite",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 201,
+  "repo": "argoproj/argo-workflows",
+  "url": "https://github.com/argoproj/argo-workflows",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Argo Workflows architecture: Workflow Controller reconciliation and Argo Server API, on Kubernetes. Workflow orchestration; no AI/ML component."
+ },
+ {
+  "pos": 202,
+  "repo": "TauricResearch/TradingAgents",
+  "url": "https://github.com/TauricResearch/TradingAgents",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 203,
+  "repo": "StartupHakk/OpenMonoAgent.ai",
+  "url": "https://github.com/StartupHakk/OpenMonoAgent.ai",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "OpenMono: a .NET CLI running a local agentic loop against a llama.cpp or OpenAI-compatible endpoint, sandboxed in Docker over a bind-mounted workspace. I1 and I2 PASS. I3 FAILS: code-assist, named in I3's exclusions."
+ },
+ {
+  "pos": 204,
+  "repo": "chiphuyen/machine-learning-systems-design",
+  "url": "https://github.com/chiphuyen/machine-learning-systems-design",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "content/design-a-machine-learning-system.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "chiphuyen/machine-learning-systems-design 'Design a machine learning system'. An educational guide to the ML system design process (project setup, data pipeline, modelling, serving) with interview case studies. A tutorial and taxonomy, not an architecture description of a system."
+ },
+ {
+  "pos": 205,
+  "repo": "PostHog/posthog",
+  "url": "https://github.com/PostHog/posthog",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agents/skills/adding-product-alerting/references/architecture.md",
+   ".agents/skills/manage-dashboard-widgets/references/architecture.md",
+   ".agents/skills/modifying-taxonomic-filter/references/architecture.md",
+   "docs/internal/feature-flags/evaluation-threading-architecture.md",
+   "docs/superpowers/specs/2026-03-16-notification-event-architecture-design.md",
+   "products/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "PostHog modular architecture and isolated testing: Django monolith folder boundaries, frozen dataclasses as interfaces, facades and import-boundary enforcement. A code-organisation direction document; no AI/ML component."
+ },
+ {
+  "pos": 206,
+  "repo": "activeloopai/deeplake",
+  "url": "https://github.com/activeloopai/deeplake",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 207,
+  "repo": "MLReef/mlreef",
+  "url": "https://github.com/MLReef/mlreef",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/content/99-development/design-decisions.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "MLReef design decisions. A record of technology choices (Kotlin on the JVM for the custom backend) with evaluation criteria. A decision log, not an architecture description of a system."
+ },
+ {
+  "pos": 208,
+  "repo": "MemPalace/mempalace",
+  "url": "https://github.com/MemPalace/mempalace",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 209,
+  "repo": "DataTalksClub/mlops-zoomcamp",
+  "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 210,
+  "repo": "The-Vibe-Company/quivr",
+  "url": "https://github.com/The-Vibe-Company/quivr",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 211,
+  "repo": "Netflix/maestro",
+  "url": "https://github.com/Netflix/maestro",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 212,
+  "repo": "koala73/worldmonitor",
+  "url": "https://github.com/koala73/worldmonitor",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md",
+   "docs/Docs_To_Review/ARCHITECTURE.md",
+   "docs/architecture.mdx",
+   "docs/architecture/five-factor-scorecard-v1.md",
+   "docs/architecture/intel-history-untrusted-text.md",
+   "docs/architecture/pro-monetization.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "World Monitor architecture: a real-time global intelligence dashboard aggregating geopolitics, military activity, markets, cyber, climate, maritime and aviation feeds into a map and panels, across Vercel edge functions, a Railway AIS relay, seed bundles and a Tauri desktop sidecar. I1 PASSES. I2 FAILS: no AI/ML/LLM component appears in the architecture - the risk scores and the five-factor scorecard are computed from published indices (UCDP, GPSJAM and similar), and the only 'AI' occurrences are AI user-agent routing rules in middleware. Assessed against the root ARCHITECTURE.md rather than the design-philosophy page."
+ },
+ {
+  "pos": 213,
+  "repo": "OpenHands/OpenHands",
+  "url": "https://github.com/OpenHands/OpenHands",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "OpenHands Agent Canvas: a React and TypeScript frontend for running and monitoring OpenHands agents across local, remote and hosted backends. I1 and I2 PASS. I3 FAILS: the represented outcome is a rendered agent conversation and code-assist session."
+ },
+ {
+  "pos": 214,
+  "repo": "stablyai/orca",
+  "url": "https://github.com/stablyai/orca",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/site/content/docs/browser/design-mode.mdx",
+   "docs/site/content/docs/recipes/design-mode-fix.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Orca Design Mode: clicking a rendered UI element drops its DOM, computed styles and a screenshot into the agent chat as context. I1 and I2 PASS. I3 FAILS: the outcome is context supplied to a coding agent."
+ },
+ {
+  "pos": 215,
+  "repo": "microsoft/agent-lightning",
+  "url": "https://github.com/microsoft/agent-lightning",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 1 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 216,
+  "repo": "SeldonIO/seldon-core",
+  "url": "https://github.com/SeldonIO/seldon-core",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/source/contents/architecture/dataflow.md",
+   "docs/source/contents/architecture/index.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Seldon Core 2 data flow design paradigm: inference graphs recast as a dataflow of independent components over a streaming substrate. I1 and I2 PASS. I3 FAILS: model-serving infrastructure with no represented decision path."
+ },
+ {
+  "pos": 217,
+  "repo": "iusztinpaul/hands-on-llms",
+  "url": "https://github.com/iusztinpaul/hands-on-llms",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 218,
+  "repo": "cloudposse/atmos",
+  "url": "https://github.com/cloudposse/atmos",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/prd/auth-architecture-linter-rules.md",
+   "docs/prd/auth-realm-architecture.md",
+   "docs/prd/claude-agent-architecture.md",
+   "docs/prd/devcontainer-service-architecture.md",
+   "docs/prd/help-system-architecture.md",
+   "docs/proposals/scaffold-ui-interface-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Atmos Auth package architecture: an extensible authentication framework for cloud providers with identity chaining and credential management for Terraform. No AI/ML component."
+ },
+ {
+  "pos": 219,
+  "repo": "hsliuping/TradingAgents-CN",
+  "url": "https://github.com/hsliuping/TradingAgents-CN",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture/API_ARCHITECTURE_UPGRADE.md",
+   "docs/architecture/DATA_SOURCE_REFACTOR.md",
+   "docs/architecture/cache/CACHE_REFACTORING_SUMMARY.md",
+   "docs/architecture/cache/CACHE_SYSTEM_ANALYSIS.md",
+   "docs/architecture/cache/CACHE_SYSTEM_BUSINESS_ANALYSIS.md",
+   "docs/architecture/cache/CACHE_SYSTEM_CORRECT_ANALYSIS.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "TradingAgents-CN v0.1.16 API architecture upgrade: FastAPI backend, Redis priority queue with concurrency control and visibility timeout, MongoDB persistence, worker processes and SSE progress streaming, plus JWT/RBAC and rate limiting. I1 and I2 PASS - the workers run the project's multi-agent LLM stock analysis. I3 FAILS: the represented outcome is an analysis result persisted and streamed back to the requesting user for them to read. No order is placed and no position is changed by the system. Decided consistently with the Stratum C exclusion of POS 749 (Investment Analysis Using Amazon Bedrock), where an LLM analysis is likewise presented to a human analyst."
+ },
+ {
+  "pos": 220,
+  "repo": "ksimback/hermes-ecosystem",
+  "url": "https://github.com/ksimback/hermes-ecosystem",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "research/docs/developer-guide/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "hermes-ecosystem architecture page: a mirror of the Hermes Agent internals map (the document names its source as hermes-agent.nousresearch.com). I1 and I2 PASS. I3 FAILS: an agent framework whose outcome is a completed agent turn - the same basis as POS 170."
+ },
+ {
+  "pos": 221,
+  "repo": "run-llama/llama_index",
+  "url": "https://github.com/run-llama/llama_index",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 222,
+  "repo": "crewAIInc/crewAI",
+  "url": "https://github.com/crewAIInc/crewAI",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/edge/ar/concepts/production-architecture.mdx",
+   "docs/edge/en/concepts/production-architecture.mdx",
+   "docs/edge/ko/concepts/production-architecture.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "crewAI Production Architecture: 'best practices for building production-ready AI applications with CrewAI', recommending a Flow-first structure for state management. Guidance for users building their own applications, not an architecture description of a particular system."
+ },
+ {
+  "pos": 223,
+  "repo": "steedos/steedos-platform",
+  "url": "https://github.com/steedos/steedos-platform",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/CORE_ARCHITECTURE_EN.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Steedos Platform core architecture: a low-code platform's service architecture, core modules, data flow and extension mechanisms. No AI/ML component."
+ },
+ {
+  "pos": 224,
+  "repo": "Shubhamsaboo/awesome-llm-apps",
+  "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/chatgpt-app-builder/references/architecture.md",
+   "generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder/references/foundations/architecture.md",
+   "generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-builder/references/design-and-architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "awesome-llm-apps 'Architecture': how to design UX flows and API shape for a ChatGPT app, defining tools and widgets. Guidance for app builders, not an architecture description of a system."
+ },
+ {
+  "pos": 225,
+  "repo": "for-GET/http-decision-diagram",
+  "url": "https://github.com/for-GET/http-decision-diagram",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 226,
+  "repo": "apache/hamilton",
+  "url": "https://github.com/apache/hamilton",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 1 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 227,
+  "repo": "warpdotdev/warp",
+  "url": "https://github.com/warpdotdev/warp",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 228,
+  "repo": "langfuse/langfuse",
+  "url": "https://github.com/langfuse/langfuse",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agents/ARCHITECTURE_PRINCIPLES.md",
+   ".agents/skills/backend-dev-guidelines/references/architecture-overview.md",
+   "web/.agents/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md",
+   "web/.agents/skills/vercel-composition-patterns/rules/architecture-compound-components.md",
+   "web/src/features/in-app-agent/ARCHITECTURE.md",
+   "web/src/features/widgets/chart-library/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Langfuse in-app agent architecture: the agent drawer, durable worker execution, and one log with three derivations. I1 and I2 PASS. I3 FAILS: the represented outcome is a persisted conversation transcript in the product UI."
+ },
+ {
+  "pos": 229,
+  "repo": "kzl/decision-transformer",
+  "url": "https://github.com/kzl/decision-transformer",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 230,
+  "repo": "langchain-ai/langgraph",
+  "url": "https://github.com/langchain-ai/langgraph",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 231,
+  "repo": "2noise/ChatTTS",
+  "url": "https://github.com/2noise/ChatTTS",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 232,
+  "repo": "octelium/octelium",
+  "url": "https://github.com/octelium/octelium",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 233,
+  "repo": "chaterm/Chaterm",
+  "url": "https://github.com/chaterm/Chaterm",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 234,
+  "repo": "aws/amazon-sagemaker-examples",
+  "url": "https://github.com/aws/amazon-sagemaker-examples",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 235,
+  "repo": "datawhalechina/happy-llm",
+  "url": "https://github.com/datawhalechina/happy-llm",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 236,
+  "repo": "feast-dev/feast",
+  "url": "https://github.com/feast-dev/feast",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/getting-started/architecture/README.md",
+   "docs/getting-started/architecture/feature-transformation.md",
+   "docs/getting-started/architecture/language.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Feast 'Architecture' page. A GitBook content-ref index linking to overview, language, push-vs-pull and write-pattern pages; a table of contents, not an architecture description."
+ },
+ {
+  "pos": 237,
+  "repo": "parrt/dtreeviz",
+  "url": "https://github.com/parrt/dtreeviz",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 238,
+  "repo": "hiyouga/LlamaFactory",
+  "url": "https://github.com/hiyouga/LlamaFactory",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 239,
+  "repo": "dagster-io/dagster",
+  "url": "https://github.com/dagster-io/dagster",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/docs/deployment/dagster-plus/hybrid/architecture.md",
+   "docs/docs/deployment/oss/oss-deployment-architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Dagster+ Hybrid architecture overview: agents running user code in the customer environment against Dagster+ orchestration and metadata. Data-pipeline orchestration; no AI/ML component."
+ },
+ {
+  "pos": 240,
+  "repo": "modelfoxdotdev/modelfox",
+  "url": "https://github.com/modelfoxdotdev/modelfox",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 241,
+  "repo": "CherryHQ/cherry-studio",
+  "url": "https://github.com/CherryHQ/cherry-studio",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "DESIGN.md",
+   "docs/references/ai/core-architecture.md",
+   "docs/references/architecture/README.md",
+   "docs/references/architecture/main-process.md",
+   "docs/references/architecture/naming-conventions.md",
+   "docs/references/architecture/renderer.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Cherry Studio file module architecture: FileManager and DirectoryManager runtime capabilities, IPC handlers, shared types and renderer transports. A file-domain subsystem; no AI/ML component within it."
+ },
+ {
+  "pos": 242,
+  "repo": "ChromeDevTools/chrome-devtools-mcp",
+  "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/design-principles.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "chrome-devtools-mcp Design Principles. Rough guidelines for shipping MCP server features (agent-agnostic API, token-optimised responses, small deterministic tools). A principles list, not an architecture description."
+ },
+ {
+  "pos": 243,
+  "repo": "siyuan-note/siyuan",
+  "url": "https://github.com/siyuan-note/siyuan",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 244,
+  "repo": "zhayujie/CowAgent",
+  "url": "https://github.com/zhayujie/CowAgent",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/intro/architecture.mdx",
+   "docs/ja/intro/architecture.mdx",
+   "docs/zh/intro/architecture.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "CowAgent 2.0 system architecture: an agent harness with task planning, long-term memory, skill extensibility and multi-agent collaboration. I1 and I2 PASS. I3 FAILS: a general assistant framework whose represented outcome is a completed assistant turn."
+ },
+ {
+  "pos": 245,
+  "repo": "heygen-com/hyperframes",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "DESIGN.md",
+   "docs/guides/claude-design-hyperframes.md",
+   "docs/guides/claude-design-send-to-hyperframes.md",
+   "docs/guides/design-tools.mdx",
+   "docs/guides/open-design-hyperframes.md",
+   "docs/prompting/design-systems.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "HyperFrames Design System & Style Guide. Brand colour palette, typography and component styling tokens for configuring documentation platforms. Not an architecture description of a software system."
+ },
+ {
+  "pos": 246,
+  "repo": "shanraisshan/claude-code-best-practice",
+  "url": "https://github.com/shanraisshan/claude-code-best-practice",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 247,
+  "repo": "tencentmusic/cube-studio",
+  "url": "https://github.com/tencentmusic/cube-studio",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 248,
+  "repo": "evidentlyai/evidently",
+  "url": "https://github.com/evidentlyai/evidently",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 249,
+  "repo": "SemiAnalysisAI/InferenceX",
+  "url": "https://github.com/SemiAnalysisAI/InferenceX",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture.md",
+   "docs/architecture_zh.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "InferenceX pipeline architecture: how a declared benchmark becomes a validated job, a runtime result, a CI artifact and a row consumed by the app. I1 and I2 PASS. I3 FAILS: the represented outcome is a benchmark measurement."
+ },
+ {
+  "pos": 250,
+  "repo": "mudler/LocalAI",
+  "url": "https://github.com/mudler/LocalAI",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/content/reference/architecture.md",
+   "docs/design/realtime-state-machines.md",
+   "docs/superpowers/specs/2026-08-21-configurable-copy-buffer-design.md",
+   "docs/superpowers/specs/2026-08-21-distributed-model-config-revisions-design.md",
+   "docs/superpowers/specs/2026-08-21-distributed-staging-operations-design.md",
+   "docs/superpowers/specs/2026-08-21-scheduling-rule-editing-node-labels-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "LocalAI architecture: a Go OpenAI-compatible API shim over C++ inference backends. I1 and I2 PASS. I3 FAILS: model-serving infrastructure, the shape I3 excludes."
+ },
+ {
+  "pos": 251,
+  "repo": "blader/humanizer",
+  "url": "https://github.com/blader/humanizer",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 252,
+  "repo": "DietrichGebert/ponytail",
+  "url": "https://github.com/DietrichGebert/ponytail",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 253,
+  "repo": "microsoft/MLOpsPython",
+  "url": "https://github.com/microsoft/MLOpsPython",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 254,
+  "repo": "mattpocock/skills",
+  "url": "https://github.com/mattpocock/skills",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/engineering/codebase-design.md",
+   "docs/engineering/improve-codebase-architecture.md",
+   "skills/engineering/codebase-design/DESIGN-IT-TWICE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "mattpocock/skills codebase-design. A vocabulary reference fixing the meaning of module, interface, depth, seam, adapter, leverage and locality. Explicitly 'a reference, not a process'; not an architecture description."
+ },
+ {
+  "pos": 255,
+  "repo": "benedekrozemberczki/awesome-decision-tree-papers",
+  "url": "https://github.com/benedekrozemberczki/awesome-decision-tree-papers",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 256,
+  "repo": "PaddlePaddle/PaddleOCR",
+  "url": "https://github.com/PaddlePaddle/PaddleOCR",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "paddleocr-js/docs/architecture.md",
+   "paddleocr-js/docs/architecture_cn.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "PaddleOCR-js architecture: a browser OCR SDK (runtime setup, model wiring, platform input) plus a demo app. I1 and I2 PASS - PP-OCR recognition models run in the browser. I3 FAILS: the represented outcome is extracted text returned to the caller."
+ },
+ {
+  "pos": 257,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "skills/bulk-rnaseq/references/design-and-qc.md",
+   "skills/experimental-design/references/design_types.md",
+   "skills/infographics/references/design_principles.md",
+   "skills/markdown-mermaid-writing/references/diagrams/architecture.md",
+   "skills/open-notebook/references/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Open Notebook architecture: Next.js frontend, FastAPI backend and SurrealDB under Docker Compose for an AI research notebook. I1 and I2 PASS. I3 FAILS: the represented outcome is notes and generated research artefacts for the user to read."
+ },
+ {
+  "pos": 258,
+  "repo": "nexu-io/open-design",
+  "url": "https://github.com/nexu-io/open-design",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".claude/skills/od-contribute/references/design-system-anatomy.md",
+   "design-browser-task-handoff.md",
+   "design-systems/agentic/DESIGN.md",
+   "design-systems/airbnb/DESIGN-ar.md",
+   "design-systems/airbnb/DESIGN-de.md",
+   "design-systems/airbnb/DESIGN-es.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "open-design 'Design Browser Task Handoff'. A transcript of one chat session's feature requests and worktree state, generated as a handoff note. Not an architecture description of a system."
+ },
+ {
+  "pos": 259,
+  "repo": "novuhq/novu",
+  "url": "https://github.com/novuhq/novu",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".cursor/skills/ink-tui/references/ARCHITECTURE.md",
+   "docs/.mintlify/skills/design-workflow/SKILL.md",
+   "docs/.mintlify/skills/design-workflow/references/channel-selection.md",
+   "docs/.mintlify/skills/design-workflow/references/digest-defaults.md",
+   "docs/.mintlify/skills/design-workflow/references/severity-and-critical.md",
+   "docs/.mintlify/skills/design-workflow/references/step-conditions.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Novu TUI architecture: the rendered screen as a pure function of session state, store setters and a derived router. A terminal-UI state-management design; no AI/ML component."
+ },
+ {
+  "pos": 260,
+  "repo": "harry0703/MoneyPrinterTurbo",
+  "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 261,
+  "repo": "mnemox-ai/tradememory-protocol",
+  "url": "https://github.com/mnemox-ai/tradememory-protocol",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/ARCHITECTURE.md",
+   "docs/specs/2026-03-25-mcp-onboarding-design.md",
+   "docs/superpowers/specs/2026-04-05-readme-rewrite-design.md",
+   "docs/superpowers/specs/2026-07-14-policy-evolution-plane-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "TradeMemory Protocol architecture: module structure, SQLite schema and a three-layer memory model over MT5, Binance, Alpaca and manual inputs. I1 and I2 PASS. I3 FAILS: the system stores and retrieves trading memories for an agent to consult; no order is placed and no position is changed by the described architecture."
+ },
+ {
+  "pos": 262,
+  "repo": "affaan-m/ECC",
+  "url": "https://github.com/affaan-m/ECC",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/ARCHITECTURE-IMPROVEMENTS.md",
+   "docs/ECC-2.0-REFERENCE-ARCHITECTURE.md",
+   "docs/SELECTIVE-INSTALL-ARCHITECTURE.md",
+   "docs/SELECTIVE-INSTALL-DESIGN.md",
+   "docs/architecture/agentshield-enterprise-research-roadmap.md",
+   "docs/architecture/cross-harness.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Everything Claude Code 'Architecture Improvement Recommendations'. A list of architect-level maintainability recommendations and documentation-sync issues for the project. A recommendations memo, not an architecture description."
+ },
+ {
+  "pos": 263,
+  "repo": "ToolJet/ToolJet",
+  "url": "https://github.com/ToolJet/ToolJet",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agents/context/architecture-map.md",
+   "docs/docs/contributing-guide/setup/architecture.md",
+   "docs/versioned_docs/version-2.50.0-LTS/contributing-guide/setup/architecture.md",
+   "docs/versioned_docs/version-3.0.0-LTS/contributing-guide/setup/architecture.md",
+   "frontend/src/components/ui/Rocket/shadcn/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ToolJet architecture: ToolJet Server (Node.js API, authentication, query execution, credential storage) and ToolJet Client, with PostgreSQL and email dependencies. A low-code app builder; no AI/ML component."
+ },
+ {
+  "pos": 264,
+  "repo": "langflow-ai/langflow",
+  "url": "https://github.com/langflow-ai/langflow",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agents/skills/backend-code-review/references/architecture-rule.md",
+   "DESIGN.md",
+   "docs/agents/ARCHITECTURE.md",
+   "docs/docs/Deployment/deployment-architecture.mdx",
+   "docs/versioned_docs/version-1.10.0/Deployment/deployment-architecture.mdx",
+   "docs/versioned_docs/version-1.11.0/Deployment/deployment-architecture.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Langflow architecture boundaries: the one-way package dependency graph across the base application, the lfx executor, extensions and the frontend. I1 and I2 PASS. I3 FAILS: a visual builder and executor framework with no decision or action of its own."
+ },
+ {
+  "pos": 265,
+  "repo": "msitarzewski/agency-agents",
+  "url": "https://github.com/msitarzewski/agency-agents",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "design/design-brand-guardian.md",
+   "design/design-image-prompt-engineer.md",
+   "design/design-inclusive-visuals-specialist.md",
+   "design/design-persona-walkthrough.md",
+   "design/design-ui-designer.md",
+   "design/design-ui-finish-gate-reviewer.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "agency-agents 'Brand Guardian'. An agent persona definition (role, personality, expertise) in front-matter plus prose. A prompt asset, not an architecture description of a system."
+ },
+ {
+  "pos": 266,
+  "repo": "ory/oathkeeper",
+  "url": "https://github.com/ory/oathkeeper",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 267,
+  "repo": "skypilot-org/skypilot",
+  "url": "https://github.com/skypilot-org/skypilot",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/source/reference/architecture/internals.rst"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "SkyPilot internal architecture: API server state in ~/.sky, SQLite state databases, logs, locks and the cloud catalogue. Job and cluster orchestration across clouds; no AI/ML component whose output informs a decision."
+ },
+ {
+  "pos": 268,
+  "repo": "microsoft/onnxruntime",
+  "url": "https://github.com/microsoft/onnxruntime",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/CUDA_cuDNN_Optional_Design.md",
+   "docs/cuda_plugin_ep/arena_allocator_migration_design.md",
+   "docs/cuda_plugin_ep/cuda_plugin_ep_design.md",
+   "docs/design/Compiled_Model_Encryption.md",
+   "docs/design/Experimental_C_API.md",
+   "docs/design/GQA_Value_Tensor_Layout.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ONNX Runtime 'Making cuDNN Optional for the CUDA Execution Provider'. I1 and I2 PASS - a design proposal scoped to the CUDA execution provider and plugin EP. I3 FAILS: inference-runtime internals, with no represented decision path."
+ },
+ {
+  "pos": 269,
+  "repo": "FoundationAgents/MetaGPT",
+  "url": "https://github.com/FoundationAgents/MetaGPT",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 18 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 270,
+  "repo": "CaviraOSS/LongMemory",
+  "url": "https://github.com/CaviraOSS/LongMemory",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md",
+   "docs/architecture.md",
+   "docs/matrix-retrieval-redesign.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "LongMemory Hydrograph architecture: a memory system for LLM applications. I1 and I2 PASS. I3 FAILS: the represented outcome is stored and retrieved memory supplied back to a model."
+ },
+ {
+  "pos": 271,
+  "repo": "airweave-ai/airweave",
+  "url": "https://github.com/airweave-ai/airweave",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "backend/airweave/architecture-refactor.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Airweave backend architecture refactor v0: splitting 1900-line service god-objects into domains that own business logic and adapters that own infrastructure (Stripe, Temporal, Svix) so the backend becomes testable. A code-structure refactor; no AI/ML component in the described design."
+ },
+ {
+  "pos": 272,
+  "repo": "superduper-io/superduper",
+  "url": "https://github.com/superduper-io/superduper",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 273,
+  "repo": "ggml-org/llama.cpp",
+  "url": "https://github.com/ggml-org/llama.cpp",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 274,
+  "repo": "rohitg00/ai-engineering-from-scratch",
+  "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "certifications/claude/lessons/23-end-to-end-architecture-and-value-tradeoffs/outputs/architecture-decision.md",
+   "certifications/claude/lessons/30-developer-application-capstone/outputs/architecture.md",
+   "certifications/claude/lessons/31-architect-foundations-scenario-capstone/outputs/architecture-packet.md",
+   "certifications/claude/lessons/32-architect-professional-system-capstone/outputs/architecture-packet-template.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ai-engineering-from-scratch 'Order Status Assistant Architecture Record'. I1 and I2 PASS - an ADR for a bounded Claude-assisted workflow with an input validator, one read-only in-process tool, deterministic policy, output validation and explicit escalation. I3 FAILS: the tool is read-only and the represented outcome is a verified order-status answer returned to the user - a query result. The escalation path hands off to a human rather than acting."
+ },
+ {
+  "pos": 275,
+  "repo": "microsoft/BitNet",
+  "url": "https://github.com/microsoft/BitNet",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 276,
+  "repo": "kserve/kserve",
+  "url": "https://github.com/kserve/kserve",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "kernelcache/mcv/docs/design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "KServe Model Cache Vault design: packaging, validating and extracting prebuilt Triton or vLLM model caches as OCI images with GPU preflight checks. I1 and I2 PASS. I3 FAILS: model-serving infrastructure tooling."
+ },
+ {
+  "pos": 277,
+  "repo": "VoltAgent/awesome-design-md",
+  "url": "https://github.com/VoltAgent/awesome-design-md",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "design-md/airbnb/DESIGN.md",
+   "design-md/airtable/DESIGN.md",
+   "design-md/apple/DESIGN.md",
+   "design-md/binance/DESIGN.md",
+   "design-md/bmw-m/DESIGN.md",
+   "design-md/bmw/DESIGN.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "awesome-design-md Airbnb design analysis. A brand and visual-design analysis (palette, type scale, CTA treatment) captured as a reusable design-md document. Not an architecture description of a software system."
+ },
+ {
+  "pos": 278,
+  "repo": "pathwaycom/pathway",
+  "url": "https://github.com/pathwaycom/pathway",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/2.developers/4.user-guide/80.advanced/10.worker-architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Pathway Live Data Framework architecture. I1 and I2 PASS. I3 FAILS: a streaming data-pipeline framework whose represented outcome is a computed live table."
+ },
+ {
+  "pos": 279,
+  "repo": "golemcloud/golem",
+  "url": "https://github.com/golemcloud/golem",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 280,
+  "repo": "shareAI-lab/learn-claude-code",
+  "url": "https://github.com/shareAI-lab/learn-claude-code",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 281,
+  "repo": "bentoml/OpenLLM",
+  "url": "https://github.com/bentoml/OpenLLM",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 282,
+  "repo": "mem0ai/mem0",
+  "url": "https://github.com/mem0ai/mem0",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "skills/mem0/references/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Mem0 platform architecture: memory processing and retrieval pipelines, lifecycle, scoping and multi-tenancy. I1 and I2 PASS. I3 FAILS: the represented outcome is a stored or retrieved memory returned to a calling application."
+ },
+ {
+  "pos": 283,
+  "repo": "qdrant/qdrant",
+  "url": "https://github.com/qdrant/qdrant",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 284,
+  "repo": "Dicklesworthstone/agentic_coding_flywheel_setup",
+  "url": "https://github.com/Dicklesworthstone/agentic_coding_flywheel_setup",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/planning/TODO_GUIDE_REDESIGN.md",
+   "docs/planning/tui-wizard-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "agentic_coding_flywheel_setup 'TODO: Complete Guide Redesign'. A checklist of planned refactors to guide components and typography. Not an architecture description of a system."
+ },
+ {
+  "pos": 285,
+  "repo": "truefoundry/cognita",
+  "url": "https://github.com/truefoundry/cognita",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 1 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 286,
+  "repo": "wshobson/agents",
+  "url": "https://github.com/wshobson/agents",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md",
+   "docs/architecture.md",
+   "plugins/pptx-deck-creation/skills/pptx-deck-context/references/design-profiles.md",
+   "plugins/ui-design/agents/design-system-architect.md",
+   "plugins/ui-design/commands/design-review.md",
+   "plugins/ui-design/commands/design-system-setup.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "wshobson/agents 'Architecture & Design Principles'. A top-level index and principles statement for a plugin marketplace (single responsibility, composability, token economy), delegating detail to docs/architecture.md. Principles and an index, not an architecture description of a system."
+ },
+ {
+  "pos": 287,
+  "repo": "rtk-ai/rtk",
+  "url": "https://github.com/rtk-ai/rtk",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/contributing/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "rtk (Rust Token Killer) architecture: a CLI proxy that minimises LLM token consumption through output filtering and compression. I1 and I2 PASS. I3 FAILS: token-efficiency infrastructure whose outcome is a smaller payload."
+ },
+ {
+  "pos": 288,
+  "repo": "pytorch/serve",
+  "url": "https://github.com/pytorch/serve",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 289,
+  "repo": "cline/cline",
+  "url": "https://github.com/cline/cline",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "apps/examples/desktop-app/sidecar/ARCHITECTURE.md",
+   "docs/sdk/architecture/hub-spoke.mdx",
+   "docs/sdk/architecture/overview.mdx",
+   "evals/ARCHITECTURE.md",
+   "sdk/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Cline evals architecture: the layered evaluation framework and its scenarios. I1 and I2 PASS. I3 FAILS: the represented outcome is an evaluation score for a coding agent."
+ },
+ {
+  "pos": 290,
+  "repo": "polyaxon/polyaxon",
+  "url": "https://github.com/polyaxon/polyaxon",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 291,
+  "repo": "multica-ai/multica",
+  "url": "https://github.com/multica-ai/multica",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 292,
+  "repo": "OpenBMB/ChatDev",
+  "url": "https://github.com/OpenBMB/ChatDev",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 293,
+  "repo": "nocobase/nocobase",
+  "url": "https://github.com/nocobase/nocobase",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/docs/cn/nocobase-cli/cli-design/nb-app-design-intent.md",
+   "docs/docs/cn/nocobase-cli/cli-design/nb-proxy-design-intent.md",
+   "docs/docs/cn/solution/crm/design.md",
+   "docs/docs/cn/solution/ticket-system/design.md",
+   "docs/docs/cn/tutorials/v1/02-designing-system.md",
+   "docs/docs/de/nocobase-cli/cli-design/nb-app-design-intent.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "NocoBase 'nb app' design intent (Chinese): a CLI adaptation layer unifying Docker and PM2 process management behind one set of application commands. Process management; no AI/ML component."
+ },
+ {
+  "pos": 294,
+  "repo": "lyogavin/airllm",
+  "url": "https://github.com/lyogavin/airllm",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 295,
+  "repo": "Yeachan-Heo/oh-my-claudecode",
+  "url": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "agents/designer.md",
+   "docs/ARCHITECTURE.md",
+   "docs/design/CLAUDE_CODE_GOAL_ADAPTER.md",
+   "docs/design/CONSOLIDATION_PHASE3_ROADMAP.md",
+   "docs/design/ISSUE-3698-LIGHTWEIGHT-WORKFLOW-PLAN.md",
+   "docs/design/ISSUE-3703-WORKFLOW-REGISTRY.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "oh-my-claudecode architecture: hooks detect lifecycle events, skills inject behaviours, agents execute specialised work and state tracks progress across context resets. I1 and I2 PASS. I3 FAILS: code-assist orchestration, named in I3's exclusions."
+ },
+ {
+  "pos": 296,
+  "repo": "PacktPublishing/LLM-Engineers-Handbook",
+  "url": "https://github.com/PacktPublishing/LLM-Engineers-Handbook",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 297,
+  "repo": "NVIDIA/GenerativeAIExamples",
+  "url": "https://github.com/NVIDIA/GenerativeAIExamples",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/VFX/EnvironmentDesign/README.md",
+   "docs/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "NVIDIA GenerativeAIExamples architecture: TensorRT-LLM optimisation, NIM containers and a RAG inference pipeline. I1 and I2 PASS. I3 FAILS: an inference pipeline whose represented outcome is a generated answer."
+ },
+ {
+  "pos": 298,
+  "repo": "SkalskiP/courses",
+  "url": "https://github.com/SkalskiP/courses",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 299,
+  "repo": "kubeflow/trainer",
+  "url": "https://github.com/kubeflow/trainer",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/legacy-v1/reference/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Kubeflow Training Operator V1 architecture. I1 and I2 PASS. I3 FAILS: distributed-training infrastructure terminating in a trained model."
+ },
+ {
+  "pos": 300,
+  "repo": "deepchecks/deepchecks",
+  "url": "https://github.com/deepchecks/deepchecks",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 301,
+  "repo": "ploomber/ploomber",
+  "url": "https://github.com/ploomber/ploomber",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Ploomber architecture: DAG, Task and Product as the three core elements, with source-change tracking to skip unchanged tasks. A data-pipeline library; no AI/ML component whose output informs a decision."
+ },
+ {
+  "pos": 302,
+  "repo": "ollama/ollama",
+  "url": "https://github.com/ollama/ollama",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 303,
+  "repo": "karpathy/LLM101n",
+  "url": "https://github.com/karpathy/LLM101n",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 304,
+  "repo": "ballerine-io/ballerine",
+  "url": "https://github.com/ballerine-io/ballerine",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 305,
+  "repo": "tensorflow/tfx",
+  "url": "https://github.com/tensorflow/tfx",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 2 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 306,
+  "repo": "anthropics/claude-code",
+  "url": "https://github.com/anthropics/claude-code",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 307,
+  "repo": "ai-infra-curriculum/ai-infra-engineer-learning",
+  "url": "https://github.com/ai-infra-curriculum/ai-infra-engineer-learning",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "projects/project-101-basic-model-serving/docs/ARCHITECTURE.md",
+   "projects/project-102-mlops-pipeline/docs/ARCHITECTURE.md",
+   "projects/project-103-llm-deployment/docs/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ai-infra-curriculum 'Project 01: Basic Model Serving' architecture: REST API, containerisation, Kubernetes deployment, Prometheus and Grafana. I1 and I2 PASS. I3 FAILS: a model-serving system with monitoring and no represented decision path."
+ },
+ {
+  "pos": 308,
+  "repo": "earendil-works/pi",
+  "url": "https://github.com/earendil-works/pi",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 309,
+  "repo": "khoj-ai/khoj",
+  "url": "https://github.com/khoj-ai/khoj",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 310,
+  "repo": "microsoft/qlib",
+  "url": "https://github.com/microsoft/qlib",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 311,
+  "repo": "FedML-AI/FedML",
+  "url": "https://github.com/FedML-AI/FedML",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 312,
+  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+  "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 313,
+  "repo": "microsoft/ai-agents-for-beginners",
+  "url": "https://github.com/microsoft/ai-agents-for-beginners",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 314,
+  "repo": "iflytek/skillhub",
+  "url": "https://github.com/iflytek/skillhub",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/01-system-architecture.md",
+   "docs/03-authentication-design.md",
+   "docs/04-search-architecture.md",
+   "docs/06-api-design.md",
+   "docs/08-frontend-architecture.md",
+   "docs/2026-03-20-skill-label-system-design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "skillhub system architecture design (Chinese): a modular-monolith Spring Boot 3 / PostgreSQL / Redis skill marketplace with OAuth2 and object storage. The platform distributes skills; no AI/ML component in the described architecture."
+ },
+ {
+  "pos": 315,
+  "repo": "opendatalab/MinerU",
+  "url": "https://github.com/opendatalab/MinerU",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 316,
+  "repo": "paperless-ngx/paperless-ngx",
+  "url": "https://github.com/paperless-ngx/paperless-ngx",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 317,
+  "repo": "0xNyk/council-of-high-intelligence",
+  "url": "https://github.com/0xNyk/council-of-high-intelligence",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 318,
+  "repo": "yaojingang/yao-open-skills",
+  "url": "https://github.com/yaojingang/yao-open-skills",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/repository-design.md",
+   "skills/yao-gametheory-skill/reports/design-summary.md",
+   "skills/yao-kelly-skill/reports/design-summary.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "yao-open-skills repository design (Chinese). A statement of curation philosophy and asset-governance goals for a public skills collection, with naming conventions. Not an architecture description of a software system."
+ },
+ {
+  "pos": 319,
+  "repo": "GokuMohandas/Made-With-ML",
+  "url": "https://github.com/GokuMohandas/Made-With-ML",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 320,
+  "repo": "architecture-decision-record/architecture-decision-record",
+  "url": "https://github.com/architecture-decision-record/architecture-decision-record",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "architecture-decision-record.github.io/src/content/guide/architecture-diagrams-and-views-and-viewpoints.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "architecture-decision-record 'Architecture diagrams & views & viewpoints'. Educational material defining views, viewpoints and diagram types with examples. A taxonomy, not an architecture description of a system."
+ },
+ {
+  "pos": 321,
+  "repo": "patchy631/ai-engineering-hub",
+  "url": "https://github.com/patchy631/ai-engineering-hub",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 322,
+  "repo": "aiwithremy/claude-skills-llm-council",
+  "url": "https://github.com/aiwithremy/claude-skills-llm-council",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 323,
+  "repo": "calesthio/OpenMontage",
+  "url": "https://github.com/calesthio/OpenMontage",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agents/skills/hyperframes-creative/references/design-adherence.md",
+   ".agents/skills/hyperframes-creative/references/design-picker.md",
+   ".agents/skills/hyperframes-creative/references/design-spec.md",
+   ".agents/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md",
+   ".agents/skills/vercel-composition-patterns/rules/architecture-compound-components.md",
+   ".claude/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "OpenMontage architecture: an agent-orchestrated video production platform in which an LLM coding assistant is the control plane, reading pipeline manifests and calling Python tools with checkpointed state. I1 and I2 PASS. I3 FAILS: the represented outcome is a rendered video - a generated artefact."
+ },
+ {
+  "pos": 324,
+  "repo": "google-ai-edge/LiteRT",
+  "url": "https://github.com/google-ai-edge/LiteRT",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 325,
+  "repo": "alvinreal/awesome-opensource-ai",
+  "url": "https://github.com/alvinreal/awesome-opensource-ai",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 326,
+  "repo": "langgenius/dify",
+  "url": "https://github.com/langgenius/dify",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   ".agents/skills/backend-code-review/references/architecture-rule.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Dify 'Rule Catalog \u2014 Architecture'. A catalogue of layering rules (keep business logic out of controllers, dependency direction, responsibility placement) with categories and suggested fixes. A lint-rule catalogue, not an architecture description."
+ },
+ {
+  "pos": 327,
+  "repo": "mlrun/mlrun",
+  "url": "https://github.com/mlrun/mlrun",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "MLRun architecture: modular production pipelines from research to scalable deployment. I1 and I2 PASS. I3 FAILS: MLOps infrastructure with no represented decision path."
+ },
+ {
+  "pos": 328,
+  "repo": "ongridio/ongrid",
+  "url": "https://github.com/ongridio/ongrid",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/design/HLD-001-log-pipeline-backend-abstraction.md",
+   "docs/design/frontend-design-language.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ongrid HLD-001 (Chinese): decoupling log collection, storage and query, with Edge writing through an OTel Collector to built-in Loki or an external Elasticsearch. Observability infrastructure; no AI/ML component."
+ },
+ {
+  "pos": 329,
+  "repo": "HKUDS/LightRAG",
+  "url": "https://github.com/HKUDS/LightRAG",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/design/PipelineConcurrencyContract.md",
+   "docs/design/PurgeRecoveryContract.md",
+   "docs/design/WebUITestingGuide.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "LightRAG pipeline concurrency contract: how the document ingestion pipeline coordinates concurrent writers through a per-workspace shared status dict. I1 and I2 PASS. I3 FAILS: RAG ingestion infrastructure whose outcome is an updated index."
+ },
+ {
+  "pos": 330,
+  "repo": "stas00/ml-engineering",
+  "url": "https://github.com/stas00/ml-engineering",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 331,
+  "repo": "clearml/clearml",
+  "url": "https://github.com/clearml/clearml",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 332,
+  "repo": "mlflow/mlflow",
+  "url": "https://github.com/mlflow/mlflow",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/docs/self-hosting/architecture/artifact-store.mdx",
+   "docs/docs/self-hosting/architecture/backend-store.mdx",
+   "docs/docs/self-hosting/architecture/overview.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "MLflow architecture overview: client SDKs, tracking server, backend store and artifact store. I1 and I2 PASS. I3 FAILS: experiment-tracking and model-registry infrastructure."
+ },
+ {
+  "pos": 333,
+  "repo": "tldraw/tldraw",
+  "url": "https://github.com/tldraw/tldraw",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "packages/state/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "@tldraw/state architecture: a reactive signals state-management package, its directory structure and exports. No AI/ML component; the document is explicitly written to be machine-readable for agents, which is not the same as containing one."
+ },
+ {
+  "pos": 334,
+  "repo": "linshenkx/prompt-optimizer",
+  "url": "https://github.com/linshenkx/prompt-optimizer",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/architecture/function-mode.md",
+   "docs/architecture/image-model-edit-unified-design.md",
+   "docs/architecture/image-model-management-architecture.md",
+   "docs/architecture/import-export-interface-design.md",
+   "docs/architecture/llm-refactor.md",
+   "docs/architecture/preference-service-optimization.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "prompt-optimizer global Function Mode and context templates (Chinese): the mapping between basic/pro modes and six template types, with history and storage-key coupling. I1 and I2 PASS. I3 FAILS: the represented outcome is an optimised prompt - a generated artefact."
+ },
+ {
+  "pos": 335,
+  "repo": "google/langextract",
+  "url": "https://github.com/google/langextract",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 336,
+  "repo": "MLSysOps/MLE-agent",
+  "url": "https://github.com/MLSysOps/MLE-agent",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 337,
+  "repo": "aegra/aegra",
+  "url": "https://github.com/aegra/aegra",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/guides/worker-architecture.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Aegra worker architecture: agent runs dispatched through a Redis job queue to concurrent asyncio workers with lease-based crash recovery. I1 and I2 PASS. I3 FAILS: agent-execution infrastructure; the outcome is a completed run."
+ },
+ {
+  "pos": 338,
+  "repo": "iOfficeAI/AionUi",
+  "url": "https://github.com/iOfficeAI/AionUi",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/prds/teams/team-runtime-experience.design.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "AionUi team runtime experience technical design (Chinese): renderer-layer changes only, with localStorage persistence, explicitly not touching aioncore or the team data structures. A front-end feature design; no AI/ML component in the described change."
+ },
+ {
+  "pos": 339,
+  "repo": "kitops-ml/kitops",
+  "url": "https://github.com/kitops-ml/kitops",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 340,
+  "repo": "browser-use/browser-use",
+  "url": "https://github.com/browser-use/browser-use",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 341,
+  "repo": "bentoml/BentoML",
+  "url": "https://github.com/bentoml/BentoML",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 6 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 342,
+  "repo": "GoogleCloudPlatform/agent-starter-pack",
+  "url": "https://github.com/GoogleCloudPlatform/agent-starter-pack",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 2 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 343,
+  "repo": "Panniantong/Agent-Reach",
+  "url": "https://github.com/Panniantong/Agent-Reach",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 344,
+  "repo": "Paritok-official/paritok-4b-v1",
+  "url": "https://github.com/Paritok-official/paritok-4b-v1",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 345,
+  "repo": "Zafer-Liu/Data-Analysis-Agent",
+  "url": "https://github.com/Zafer-Liu/Data-Analysis-Agent",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 346,
+  "repo": "dickreuter/Poker",
+  "url": "https://github.com/dickreuter/Poker",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 347,
+  "repo": "cirosantilli/china-dictatorship",
+  "url": "https://github.com/cirosantilli/china-dictatorship",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 348,
+  "repo": "apache/burr",
+  "url": "https://github.com/apache/burr",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/contributing/architecture.rst"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Apache Burr architecture: state machines for applications that make decisions, with tracking and persistence. I1 and I2 PASS. I3 FAILS: a framework for building such applications, with no decision or action of its own."
+ },
+ {
+  "pos": 349,
+  "repo": "Graphify-Labs/graphify",
+  "url": "https://github.com/Graphify-Labs/graphify",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md",
+   "docs/superpowers/specs/2026-05-04-incremental-updates-dedup-design.md",
+   "worked/example/raw/architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "graphify architecture: a Claude Code skill backed by a Python library, running detect, extract, build, cluster, analyse and report stages. I1 and I2 PASS. I3 FAILS: the represented outcome is a generated report and exported graph."
+ },
+ {
+  "pos": 350,
+  "repo": "AstrBotDevs/AstrBot",
+  "url": "https://github.com/AstrBotDevs/AstrBot",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 351,
+  "repo": "rllm-org/rllm",
+  "url": "https://github.com/rllm-org/rllm",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Tree check matched 1 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied."
+ },
+ {
+  "pos": 352,
+  "repo": "ruvnet/ruflo",
+  "url": "https://github.com/ruvnet/ruflo",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ruflo/src/ruvocal/docs/source/developing/architecture.md",
+   "v3/@claude-flow/guidance/docs/guides/architecture-overview.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "ruflo Chat UI architecture: an interface connecting LLMs to external tools over MCP, on MongoDB and SvelteKit. I1 and I2 PASS. I3 FAILS: chat, named in I3's exclusion list."
+ },
+ {
+  "pos": 353,
+  "repo": "chroma-core/chroma",
+  "url": "https://github.com/chroma-core/chroma",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/mintlify/reference/architecture/distributed.mdx",
+   "docs/mintlify/reference/architecture/overview.mdx"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Chroma architecture overview: local, single-node and distributed deployment modes delegating to SQLite and object storage behind a consistent API. A vector database; embeddings are computed by callers, so no AI/ML component whose output informs a decision appears in the described system."
+ },
+ {
+  "pos": 354,
+  "repo": "multica-ai/andrej-karpathy-skills",
+  "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 355,
+  "repo": "reworkd/AgentGPT",
+  "url": "https://github.com/reworkd/AgentGPT",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 356,
+  "repo": "Fincept-Corporation/FinceptTerminal",
+  "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
+  "decision": "INCLUDE",
+  "first_failing": null,
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "artifact_id": "D-356",
+  "reason": "I1 PASS: 'Fincept Terminal \u2014 Architecture', a living architecture document with a layered diagram, bounded contexts, a CMake module dependency graph, three data-flow walkthroughs and a public-contract table. I2 PASS: an MCP layer with OpenAI, Anthropic and Gemini provider adapters, 40+ tool implementations, and an AgentService that runs hedge-fund agent tasks through a Python runner. I3 PASS on limb (a) and limb (c). Section 7.2 'Imperative command (MCP / agent path)' represents the full path explicitly: the LLM emits a tool call place_order(symbol='AAPL', qty=10, side='buy'), the ToolDispatcher routes it through McpService::execute_openai_function_async to UnifiedTrading::place_order, which dispatches to PaperTrading in paper mode or to BrokerAdapter::place_order live, against 16 equity/F&O brokers and 2 crypto exchanges; the resulting order is published on the DataHub topic broker:<id>:orders and refreshes subscribed screens. A model's output therefore places a live brokerage order committing a person's money, and the order becomes a recorded, auditable broker transaction. I4 PASS: DataHub, CacheManager, MarketDataProducer, ToolDispatcher, McpService, UnifiedTrading, PaperTrading, BrokerAdapter, AgentService, PythonRunner, SQLite agent_tasks and the subscribing screens, with named interactions. I5 PASS: living document, stated as reflecting the codebase as of 2026-05. I6, I7 PASS. X1-X3 PASS. Captured as D-356. NOTE: this is the ONLY inclusion in Stratum D across all 361 positions."
+ },
+ {
+  "pos": 357,
+  "repo": "NirDiamant/agents-towards-production",
+  "url": "https://github.com/NirDiamant/agents-towards-production",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 358,
+  "repo": "rcourtman/Pulse",
+  "url": "https://github.com/rcourtman/Pulse",
+  "decision": "EXCLUDE",
+  "first_failing": "I2",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "ARCHITECTURE.md",
+   "docs/ASSISTANT_ARCHITECTURE.md",
+   "docs/PATROL_ARCHITECTURE.md",
+   "docs/STORAGE_ARCHITECTURE.md",
+   "docs/architecture/v6-pricing-and-tiering.md",
+   "frontend-modern/DESIGN_SYSTEM.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "Pulse architecture: a real-time infrastructure monitoring platform for Proxmox, Docker, Kubernetes, TrueNAS and vSphere, as a single Go binary serving an embedded SolidJS frontend. Monitoring and alerting on polled metrics; no AI/ML component."
+ },
+ {
+  "pos": 359,
+  "repo": "m0n0x41d/haft",
+  "url": "https://github.com/m0n0x41d/haft",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "spec/enabling-system/ARCHITECTURE.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "haft software architecture reference: a layered project-harnessability system with host skills, an MCP server and a governance CLI. I1 and I2 PASS. I3 FAILS: developer-tooling layers whose outcome is a governed project specification."
+ },
+ {
+  "pos": 360,
+  "repo": "dotnet/machinelearning-samples",
+  "url": "https://github.com/dotnet/machinelearning-samples",
+  "decision": "EXCLUDE",
+  "first_failing": "D-FRAME",
+  "frame_condition": "NOT-SATISFIED",
+  "arch_docs": [],
+  "reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition."
+ },
+ {
+  "pos": 361,
+  "repo": "huggingface/transformers",
+  "url": "https://github.com/huggingface/transformers",
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "frame_condition": "SATISFIED",
+  "arch_docs": [
+   "docs/source/en/continuous_batching_architecture.md"
+  ],
+  "basis": "architecture document retrieved and read",
+  "reason": "HuggingFace Transformers continuous batching architecture. I1 and I2 PASS. I3 FAILS: inference-serving internals (batch scheduling, cache allocation), with no represented decision path."
  }
 ]

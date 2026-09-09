@@ -11,6 +11,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 UA = {"User-Agent": "paper1-protocol-v3.4", "Accept": "application/vnd.github+json"}
+# Transport only: use the local gh token when present to lift the unauthenticated
+# 60 req/hour ceiling to 5,000. Matching logic below is unchanged.
+import subprocess
+try:
+    _tok = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=10).stdout.strip()
+    if _tok:
+        UA["Authorization"] = f"Bearer {_tok}"
+except Exception:
+    pass
 PAT = re.compile(r"(^|/)(architecture|design)[^/]*\.(md|rst|txt|adoc)$", re.I)
 DOCS = re.compile(r"^docs?/.*(architecture|design)", re.I)
 

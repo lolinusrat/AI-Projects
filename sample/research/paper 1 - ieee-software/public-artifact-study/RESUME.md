@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 9 September 2026 (second session: Stratum C completed and frozen).** Read this first. Everything is reconstructable from files on
+**Last updated: 9 September 2026 (second session: Stratum C frozen; Stratum D exhausted with a shortfall).** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -23,19 +23,24 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 14 of 40 — **Stratum C COMPLETE (12/12), frozen**
+## 2. State: corpus 15 of 40 — **C complete (12/12); D exhausted, shortfall (1/8)**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
 | A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | 50 | **2** | 51 (**PAUSED**) |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 0 | 0 | 1 (not started) |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
-| D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | 60 | **0** | 61 |
+| D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
 
 All eight hashes were re-verified on 9 Sep 2026 and match.
 
 Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
 per A-8). Verify all eight hashes on resume before doing anything.
+
+**Stratum D shortfall record: `records/stratum-D-shortfall.json`.** The randomised frame is
+**exhausted** at 361 with **1** inclusion against a floor of 6. Per §8 this is reported as a
+shortfall with the frame size and exclusion tally, and is **never** topped up from another stratum
+or by unsystematic search. Do not reopen Stratum D.
 
 **Stratum C freeze record: `records/stratum-C-freeze.json`.** Stopping position **766**; 766
 positions screened; 754 exclusions (I1 420, I2 251, I3 68, I7 13, I5 2); **zero pending positions
@@ -85,26 +90,36 @@ provenance only:
 
 ## 4. Immediate next steps, in order
 
-1. ~~C: 8 → 12~~ **DONE 9 Sep 2026.** C is frozen at 12; see §2 and `records/stratum-C-freeze.json`.
-2. **D: 0 → 8.** Frame already enumerated. Expect a §8 **shortfall** — 60 consecutive exclusions so
-   far (D-FRAME 37, I3 14, I1 9). See the open decision in §5.
-3. **B: 0 → 8.** GOV.UK 8,146 + 288 HTML items already enumerated and frozen. Not started.
-4. **A: 2 → 12.** Paused; see §5. **Re-test the publisher-access assumption first** — see the
-   Microsoft Learn correction in §10, which showed a recorded access wall was not real.
+1. ~~C: 8 → 12~~ **DONE.** Frozen at 12; `records/stratum-C-freeze.json`.
+2. ~~D: 0 → 8~~ **DONE — frame exhausted, shortfall at 1.** `records/stratum-D-shortfall.json`.
+   Closed; §8 forbids topping it up.
+3. **B: 0 → 8.** GOV.UK 8,146 + 288 HTML items already enumerated and frozen. **Not started — this
+   is the next block of work.**
+4. **A: 2 → 12.** Paused; see §5. **Re-test the publisher-access assumption first** — the Microsoft
+   Learn correction in §10 showed a recorded access wall was not real, and Stratum A's seven
+   `I7-ACCESS` exclusions rest on the same kind of evidence.
 5. **Capture A-013 and A-033** into `corpus/` before any corpus freeze.
-6. **Freeze the 40-artifact corpus** → draw the 8 reconstruction artifacts (2/stratum) **before any
-   coding** → R1–R5 coding → reconstruction → analysis → JSS rewrite.
+6. **Freeze the corpus** (now 12 C + 1 D + whatever B and A yield, against a target of 40) → draw
+   the reconstruction artifacts **before any coding** → R1–R5 coding → reconstruction → analysis →
+   JSS rewrite. **§11a.1 draws 2 per stratum; Stratum D can supply only 1.** That needs an
+   explicit decision before the draw — see §5.
 
 ## 5. Open decisions needing the author
 
 1. **Stratum A publisher access.** Seven exclusions recorded `I7-ACCESS` are probably mislabelled:
    I7 permits "standard institutional access", so a paywalled IEEE/ACM/Elsevier paper may PASS I7
-   while being unacquirable here. Quantify how many have a legitimate equivalent copy (author
-   manuscript, institutional repository, accepted manuscript) before drafting any acquisition
-   amendment. **A is paused at position 50.**
-2. **Stratum D.** Continue its remaining 301 positions, or declare the §8 shortfall now? The
-   shortfall may itself be the finding: open-source AI repositories document frameworks and
-   infrastructure, not systems with consequential decision paths.
+   while being unacquirable here. **Re-test all seven by simple retry first** (§10). Quantify how
+   many have a legitimate equivalent copy (author manuscript, institutional repository, accepted
+   manuscript) before drafting any acquisition amendment. **A is paused at position 50.**
+2. ~~Stratum D: continue or declare the shortfall?~~ **Resolved by execution.** The frame was
+   screened to exhaustion; the shortfall is now a measured result, not a choice.
+3. **NEW — the §11a reconstruction draw versus the D shortfall.** §11a.1 draws 2 artifacts per
+   stratum. Stratum D has only 1. Either the D draw is 1 artifact, or the sub-study runs on three
+   strata and says so. This is a real design decision and it must be made **before** the draw,
+   because §18 freezes the corpus first. Nothing else is blocked on it.
+4. **NEW — corpus size.** With C at 12 and D at 1, the maximum achievable total is 12 + 1 + 8 + 12
+   = 33 against a target of 40 and a total floor of 30. B and A must both reach target for the
+   corpus to clear its floor comfortably. Worth knowing now rather than at freeze time.
 
 ## 6. Pending positions (blocked, not decided)
 
@@ -122,22 +137,40 @@ be an INCLUDE and displaced C-778 out of the corpus. See §10.
 ## 7. Cumulative exclusion profile (the emerging result — do NOT write it up yet)
 
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
-- **D (60):** D-FRAME 37, I3 14, I1 9
+- **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
 - **A (50):** I1 30, I7-ACCESS 7, A0-NOT-PEER-REVIEWED 5, A0-PEER-REVIEW-UNVERIFIED 3
+
+**The Stratum D result is the sharpest finding in the study so far, and it is a measured one.**
+Of 361 randomly ordered GitHub repositories meeting the §6.4 frame (≥1,000 stars, AI/agent/MLOps
+topic), **209 have no architecture document at all**. Of the **152 that do**, the exclusions fall:
+
+| first failing | n | what these are |
+|---|--:|---|
+| I3 | 83 | has an AI component, but the represented outcome is a response, an index, a trained model, a cheaper token bill or a generated artefact |
+| I1 | 38 | the "architecture document" is an ADR, a design-system palette, a principles list, a PR plan, a TODO or a tutorial |
+| I2 | 30 | a genuine architecture description with no AI component in it |
+| INCLUDE | 1 | D-356 |
+
+**Exactly one open-source repository in 361 documents a system in which an AI component's output
+reaches a consequential outcome** — Fincept Terminal, where an LLM tool call
+`place_order(symbol, qty, side)` routes through `UnifiedTrading` to `BrokerAdapter::place_order`
+against 16 live brokers. Everything else in the open-source AI ecosystem, at this star threshold,
+documents **frameworks, runtimes, serving infrastructure and developer tooling**.
 
 Recurring shapes worth remembering when coding: AI systems whose represented outcome is an
 **insight, a query result, a generated artefact, or a trained model** fail I3; and repeatedly a
 **consequential path contains no AI** (Perfect Order, SAP CAP events-to-business-actions, retail
-marketplace, SWIFT, and now the Temenos Payments Hub at POS 640) or **AI-adjacent framing conceals
-rule-based logic** (fraud detection by Timestream queries, threshold-based anomaly flagging, SAP
-ETD pattern analysis, and MHP FleetExecuter at POS 798, whose "unique combination of artificial
-intelligence" appears only in marketing prose while the six architecture steps name EKS, Aurora,
-EFS, IoT Core, PrivateLink and a bastion host).
+marketplace, SWIFT, the Temenos Payments Hub at C/640, World Monitor at D/212) or **AI-adjacent
+framing conceals rule-based logic** (fraud detection by Timestream queries, threshold-based anomaly
+flagging, SAP ETD pattern analysis, MHP FleetExecuter at C/798 whose "unique combination of
+artificial intelligence" appears only in marketing prose).
 
-The I3 exclusions that most sharpen the paper's claim are the **chat and RAG reference
-architectures**: POS 273 and 423 (Microsoft Foundry chat, baseline and basic), POS 717 (GraphRAG),
-POS 718 (RAG on Bedrock), POS 749 (investment analysis). These are the industry's most-published
-AI architectures and every one of them terminates at a response to a user.
+The I3 exclusions that most sharpen the paper's claim are the **chat, RAG and agent-framework
+reference architectures**: C/273 and C/423 (Microsoft Foundry chat), C/717 (GraphRAG), C/718 (RAG
+on Bedrock), C/749 (investment analysis), and in D the whole of LangChain, CrewAI, AutoGPT,
+LlamaIndex-adjacent tooling, vLLM, SGLang, LiteLLM, MLflow and Kubeflow. These are the industry's
+most-published AI architectures and essentially none of them represents what happens after the
+model answers.
 
 ## 8. Recorded consistency pairs — a reviewer may re-decide these together
 
