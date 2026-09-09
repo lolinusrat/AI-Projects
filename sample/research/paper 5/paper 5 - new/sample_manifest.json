@@ -1,0 +1,1175 @@
+{
+ "seed": 20260908,
+ "window": [
+  "2025-08-01",
+  "2026-07-31"
+ ],
+ "amendments": [
+  "A1 full-window coverage",
+  "A2 source-project floor"
+ ],
+ "target_cells": [
+  [
+   "Python",
+   "application/service"
+  ],
+  [
+   "TypeScript",
+   "library/framework"
+  ],
+  [
+   "Python",
+   "library/framework"
+  ],
+  [
+   "Java",
+   "application/service"
+  ],
+  [
+   "TypeScript",
+   "developer tooling"
+  ],
+  [
+   "TypeScript",
+   "application/service"
+  ],
+  [
+   "Go",
+   "library/framework"
+  ],
+  [
+   "Go",
+   "application/service"
+  ],
+  [
+   "Python",
+   "developer tooling"
+  ],
+  [
+   "Java",
+   "developer tooling"
+  ]
+ ],
+ "sample": [
+  {
+   "repo": "apache/superset",
+   "language": "Python",
+   "kind": "application/service",
+   "stars": 74689,
+   "license": "apache-2.0",
+   "created_at": "2015-07-21",
+   "merged_prs_in_window": 4541,
+   "default_branch": "master",
+   "source_root_note": "source_root=<repo root>, Python files=2659"
+  },
+  {
+   "repo": "BabylonJS/Babylon.js",
+   "language": "TypeScript",
+   "kind": "library/framework",
+   "stars": 26041,
+   "license": "apache-2.0",
+   "created_at": "2013-06-27",
+   "merged_prs_in_window": 1582,
+   "default_branch": "master",
+   "source_root_note": "source_root=<repo root>, TypeScript files=4563"
+  },
+  {
+   "repo": "ManimCommunity/manim",
+   "language": "Python",
+   "kind": "library/framework",
+   "stars": 40723,
+   "license": "mit",
+   "created_at": "2020-05-19",
+   "merged_prs_in_window": 200,
+   "default_branch": "main",
+   "source_root_note": "source_root=<repo root>, Python files=354"
+  },
+  {
+   "repo": "hibernate/hibernate-orm",
+   "language": "Java",
+   "kind": "application/service",
+   "stars": 6470,
+   "license": "apache-2.0",
+   "created_at": "2010-10-04",
+   "merged_prs_in_window": 2004,
+   "default_branch": "main",
+   "source_root_note": "source_root=<repo root>, Java files=18430"
+  },
+  {
+   "repo": "nrwl/nx",
+   "language": "TypeScript",
+   "kind": "developer tooling",
+   "stars": 29310,
+   "license": "mit",
+   "created_at": "2017-08-11",
+   "merged_prs_in_window": 2645,
+   "default_branch": "master",
+   "source_root_note": "source_root=<repo root>, TypeScript files=4708"
+  },
+  {
+   "repo": "TanStack/query",
+   "language": "TypeScript",
+   "kind": "application/service",
+   "stars": 50272,
+   "license": "mit",
+   "created_at": "2019-09-10",
+   "merged_prs_in_window": 890,
+   "default_branch": "main",
+   "source_root_note": "source_root=<repo root>, TypeScript files=626"
+  },
+  {
+   "repo": "juicedata/juicefs",
+   "language": "Go",
+   "kind": "library/framework",
+   "stars": 14407,
+   "license": "apache-2.0",
+   "created_at": "2021-01-08",
+   "merged_prs_in_window": 591,
+   "default_branch": "main",
+   "source_root_note": "source_root=pkg, Go files=246"
+  },
+  {
+   "repo": "kubernetes/minikube",
+   "language": "Go",
+   "kind": "application/service",
+   "stars": 32111,
+   "license": "apache-2.0",
+   "created_at": "2016-04-15",
+   "merged_prs_in_window": 953,
+   "default_branch": "master",
+   "source_root_note": "source_root=pkg, Go files=557"
+  },
+  {
+   "repo": "soxoj/maigret",
+   "language": "Python",
+   "kind": "developer tooling",
+   "stars": 37391,
+   "license": "mit",
+   "created_at": "2020-06-27",
+   "merged_prs_in_window": 432,
+   "default_branch": "main",
+   "source_root_note": "source_root=<repo root>, Python files=65"
+  },
+  {
+   "repo": "gocd/gocd",
+   "language": "Java",
+   "kind": "developer tooling",
+   "stars": 7434,
+   "license": "apache-2.0",
+   "created_at": "2013-12-13",
+   "merged_prs_in_window": 605,
+   "default_branch": "master",
+   "source_root_note": "source_root=<repo root>, Java files=3838"
+  }
+ ],
+ "log": [
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "calesthio/OpenMontage",
+   "outcome": "SKIP",
+   "reason": "licence agpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "The-Vibe-Company/quivr",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "sickn33/agentic-awesome-skills",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "9001/copyparty",
+   "outcome": "SKIP",
+   "reason": "merged PRs 159 < 200"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "datawhalechina/hello-agents",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "xtekky/gpt4free",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "ManimCommunity/manim",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "nicolargo/glances",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "kovidgoyal/calibre",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "chriskiehl/Gooey",
+   "outcome": "SKIP",
+   "reason": "merged PRs 1 < 200"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "harvard-edge/cs249r_book",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "hpcaitech/ColossalAI",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "hesreallyhim/awesome-claude-code",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "browser-use/video-use",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "Shubhamsaboo/awesome-llm-apps",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "OpenBB-finance/OpenBB",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "vectorize-io/hindsight",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "bytedance/deer-flow",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "scrapy/scrapy",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "TauricResearch/TradingAgents",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "soxoj/maigret",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "deepspeedai/DeepSpeed",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "srbhr/Resume-Matcher",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "Significant-Gravitas/AutoGPT",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "agno-agi/agno",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "saleor/saleor",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "python-telegram-bot/python-telegram-bot",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "1c7/chinese-independent-developer",
+   "outcome": "SKIP",
+   "reason": "licence none"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "josephmisiti/awesome-machine-learning",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "virattt/ai-hedge-fund",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "Lightning-AI/pytorch-lightning",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "harry0703/MoneyPrinterTurbo",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "jingyaogong/minimind",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "application/service",
+   "repo": "apache/superset",
+   "outcome": "DRAWN",
+   "reason": "licence apache-2.0, PRs 4541, stars 74689, created 2015-07-21, source_root=<repo root>, Python files=2659"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "library/framework",
+   "repo": "rohitg00/agentmemory",
+   "outcome": "SKIP",
+   "reason": "A1 created 2026-02-25 > window start 2025-08-01"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "library/framework",
+   "repo": "homebridge/homebridge",
+   "outcome": "SKIP",
+   "reason": "merged PRs 36 < 200"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "library/framework",
+   "repo": "slymnoyann/hey.xyz",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "library/framework",
+   "repo": "laurent22/joplin",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "library/framework",
+   "repo": "youzan/vant",
+   "outcome": "SKIP",
+   "reason": "merged PRs 138 < 200"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "library/framework",
+   "repo": "BabylonJS/Babylon.js",
+   "outcome": "DRAWN",
+   "reason": "licence apache-2.0, PRs 1582, stars 26041, created 2013-06-27, source_root=<repo root>, TypeScript files=4563"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "calesthio/OpenMontage",
+   "outcome": "SKIP",
+   "reason": "licence agpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "The-Vibe-Company/quivr",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "sickn33/agentic-awesome-skills",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "9001/copyparty",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "datawhalechina/hello-agents",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "xtekky/gpt4free",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "library/framework",
+   "repo": "ManimCommunity/manim",
+   "outcome": "DRAWN",
+   "reason": "licence mit, PRs 200, stars 40723, created 2020-05-19, source_root=<repo root>, Python files=354"
+  },
+  {
+   "lang": "Java",
+   "kind": "application/service",
+   "repo": "neo4j/neo4j",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "application/service",
+   "repo": "PBH-BTN/PeerBanHelper",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "application/service",
+   "repo": "rest-assured/rest-assured",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Java",
+   "kind": "application/service",
+   "repo": "hibernate/hibernate-orm",
+   "outcome": "DRAWN",
+   "reason": "licence apache-2.0, PRs 2004, stars 6470, created 2010-10-04, source_root=<repo root>, Java files=18430"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "rohitg00/agentmemory",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "homebridge/homebridge",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "slymnoyann/hey.xyz",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "laurent22/joplin",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "youzan/vant",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "alibaba/page-agent",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "TanStack/query",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "developer tooling",
+   "repo": "nrwl/nx",
+   "outcome": "DRAWN",
+   "reason": "licence mit, PRs 2645, stars 29310, created 2017-08-11, source_root=<repo root>, TypeScript files=4708"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "application/service",
+   "repo": "rohitg00/agentmemory",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "application/service",
+   "repo": "homebridge/homebridge",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "application/service",
+   "repo": "slymnoyann/hey.xyz",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "application/service",
+   "repo": "laurent22/joplin",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "application/service",
+   "repo": "youzan/vant",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "application/service",
+   "repo": "alibaba/page-agent",
+   "outcome": "SKIP",
+   "reason": "A1 created 2025-09-23 > window start 2025-08-01"
+  },
+  {
+   "lang": "TypeScript",
+   "kind": "application/service",
+   "repo": "TanStack/query",
+   "outcome": "DRAWN",
+   "reason": "licence mit, PRs 890, stars 50272, created 2019-09-10, source_root=<repo root>, TypeScript files=626"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "pocketbase/pocketbase",
+   "outcome": "SKIP",
+   "reason": "merged PRs 2 < 200"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "kataras/iris",
+   "outcome": "SKIP",
+   "reason": "merged PRs 0 < 200"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "nektos/act",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "kubernetes/minikube",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "etcd-io/etcd",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "kubernetes/kubernetes",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "putyy/res-downloader",
+   "outcome": "SKIP",
+   "reason": "A2 source_root=<repo root>, Go files=24 < 50"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "gotify/server",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Go",
+   "kind": "library/framework",
+   "repo": "juicedata/juicefs",
+   "outcome": "DRAWN",
+   "reason": "licence apache-2.0, PRs 591, stars 14407, created 2021-01-08, source_root=pkg, Go files=246"
+  },
+  {
+   "lang": "Go",
+   "kind": "application/service",
+   "repo": "pocketbase/pocketbase",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Go",
+   "kind": "application/service",
+   "repo": "kataras/iris",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Go",
+   "kind": "application/service",
+   "repo": "nektos/act",
+   "outcome": "SKIP",
+   "reason": "kind=developer tooling"
+  },
+  {
+   "lang": "Go",
+   "kind": "application/service",
+   "repo": "kubernetes/minikube",
+   "outcome": "DRAWN",
+   "reason": "licence apache-2.0, PRs 953, stars 32111, created 2016-04-15, source_root=pkg, Go files=557"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "calesthio/OpenMontage",
+   "outcome": "SKIP",
+   "reason": "licence agpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "The-Vibe-Company/quivr",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "sickn33/agentic-awesome-skills",
+   "outcome": "SKIP",
+   "reason": "A1 created 2026-01-14 > window start 2025-08-01"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+   "outcome": "SKIP",
+   "reason": "A1 created 2026-02-25 > window start 2025-08-01"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "9001/copyparty",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "datawhalechina/hello-agents",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "xtekky/gpt4free",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "nicolargo/glances",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "kovidgoyal/calibre",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "chriskiehl/Gooey",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "harvard-edge/cs249r_book",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "hpcaitech/ColossalAI",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "hesreallyhim/awesome-claude-code",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "browser-use/video-use",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "Shubhamsaboo/awesome-llm-apps",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "OpenBB-finance/OpenBB",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "vectorize-io/hindsight",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "bytedance/deer-flow",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "scrapy/scrapy",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "TauricResearch/TradingAgents",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Python",
+   "kind": "developer tooling",
+   "repo": "soxoj/maigret",
+   "outcome": "DRAWN",
+   "reason": "licence mit, PRs 432, stars 37391, created 2020-06-27, source_root=<repo root>, Python files=65"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "neo4j/neo4j",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "PBH-BTN/PeerBanHelper",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "rest-assured/rest-assured",
+   "outcome": "SKIP",
+   "reason": "merged PRs 17 < 200"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "spring-projects/spring-ai",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "Netflix/zuul",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "trinodb/trino",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "graphql-java/graphql-java",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "iBotPeaches/Apktool",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "javaparser/javaparser",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "rubenlagus/TelegramBots",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "alibaba/transmittable-thread-local",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "theonedev/onedev",
+   "outcome": "SKIP",
+   "reason": "merged PRs 0 < 200"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "junit-team/junit4",
+   "outcome": "SKIP",
+   "reason": "licence epl-1.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "quarkusio/quarkus",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "dmytrodanylyk/circular-progress-button",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "CaffeineMC/sodium",
+   "outcome": "SKIP",
+   "reason": "licence other"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "google/tsunami-security-scanner",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "zfile-dev/zfile",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "apache/hertzbeat",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "JSQLParser/JSqlParser",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "GoogleContainerTools/jib",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "tonikelope/megabasterd",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "TGX-Android/Telegram-X",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "Activiti/Activiti",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "apache/hudi",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "asLody/VirtualApp",
+   "outcome": "SKIP",
+   "reason": "licence none"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "pig-mesh/pig",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "vavr-io/vavr",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "flyway/flyway",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "agentscope-ai/agentscope-java",
+   "outcome": "SKIP",
+   "reason": "licence none"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "resilience4j/resilience4j",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "thingsboard/thingsboard",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "apache/dolphinscheduler",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "material-components/material-components-android",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "apache/incubator-kie",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "Alluxio/alluxio",
+   "outcome": "SKIP",
+   "reason": "kind=application/service"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "CellularPrivacy/Android-IMSI-Catcher-Detector",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "zhukunpenglinyutong/jetbrains-cc-gui",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "ikarus23/MifareClassicTool",
+   "outcome": "SKIP",
+   "reason": "licence gpl-3.0"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "codecentric/spring-boot-admin",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "apolloconfig/apollo",
+   "outcome": "SKIP",
+   "reason": "kind=library/framework"
+  },
+  {
+   "lang": "Java",
+   "kind": "developer tooling",
+   "repo": "gocd/gocd",
+   "outcome": "DRAWN",
+   "reason": "licence apache-2.0, PRs 605, stars 7434, created 2013-12-13, source_root=<repo root>, Java files=3838"
+  }
+ ]
+}

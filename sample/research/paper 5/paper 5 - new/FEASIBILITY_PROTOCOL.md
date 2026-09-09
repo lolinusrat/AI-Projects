@@ -338,7 +338,10 @@ and rationale. Sections 1-9 are not edited after freezing.
 
 | Date | Section | Deviation | Rationale |
 |---|---|---|---|
-| | | | |
+| 2026-09-09 | §3 | **Kind-assignment rule added.** §3 names the language x kind strata but never defined how *kind* is assigned. Fixed deterministic rule, applied before drawing: match repository topics and description tokens against frozen keyword sets, precedence **developer tooling > application/service > library/framework** (library is the default). Keyword sets recorded in `draw.py` / `sample_manifest.json`. | Gap in the frozen protocol. A stratum cannot be sampled without an assignment rule, and defining it after seeing candidates would allow discretion. |
+| 2026-09-09 | §3 | **Amendment A1 — full-window coverage.** Frame requires `created_at <= window start`. | Enforces §2, which requires an *identical* calendar window across repositories. The first draw returned three repositories created inside the window (agentmemory 2026-02-25, agentic-awesome-skills 2026-01-14, page-agent 2025-09-23), which cannot supply it. |
+| 2026-09-09 | §3 | **Amendment A2 — source-project floor.** Frame requires the Rule K1 source root to contain >= 50 files with the primary language's extension. | §2's population is *source-changing* PRs. The first draw returned a catalog repository (`agentic-awesome-skills`: `CATALOG.md`, `LICENSE-CONTENT`, `data/`) whose PR traffic is content, not engineering. A2 also excluded `putyy/res-downloader` (24 Go files). |
+| 2026-09-09 | §3 | Draw repeated on the **same seed (20260908)** after A1/A2, **before any mining**. Both draws logged in full. | Reproducibility; and no outcome data existed at the time, so the re-draw cannot be outcome-dependent. |
 
 ---
 
