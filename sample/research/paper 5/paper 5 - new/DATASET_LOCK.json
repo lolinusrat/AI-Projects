@@ -1,5 +1,5 @@
 {
- "locked_at": "2026-09-09T06:26:00Z",
+ "locked_at": "2026-09-09T23:17:14Z",
  "files": [
   {
    "file": "BabylonJS__Babylon.js.jsonl",
@@ -11,6 +11,17 @@
    "root_rule": "K1 step 5: repository root (declared name='root', topdirs=8)",
    "tree_sha": "fe4f1729c8a61f7f44c6d0e3805ad74120e7b53e",
    "pages": 61
+  },
+  {
+   "file": "HumanSignal__label-studio.jsonl",
+   "sha256": "b7b70f7329cec5b98733447ff5fbbe2e0308a33baeb0ce827f5dcfa9e3645ca0",
+   "rows": 1125,
+   "bytes": 1399519,
+   "status": "STOP_BOUNDARY",
+   "source_root": "label_studio",
+   "root_rule": "K1 step 4: declared name 'label_studio' matches top-level dir",
+   "tree_sha": "310050ea5adf8fc1e06643d7331bf3bba783fc75",
+   "pages": 91
   },
   {
    "file": "ManimCommunity__manim.jsonl",
@@ -46,6 +57,50 @@
    "pages": 145
   },
   {
+   "file": "backstage__backstage.jsonl",
+   "sha256": "7feaebd4c5ca7b367993ffb0106fa307d9d67b21db6c70b81e02143e038d2a4b",
+   "rows": 2653,
+   "bytes": 3773572,
+   "status": "STOP_BOUNDARY",
+   "source_root": null,
+   "root_rule": "K1 step 5: repository root (declared name='root', topdirs=19)",
+   "tree_sha": "9138f3422d62140580b282680eeb30a9bff4dc7e",
+   "pages": 234
+  },
+  {
+   "file": "bytedance__deer-flow.jsonl",
+   "sha256": "26a0fe988a5b6b9d1ad1ab49fb74a041ff6de8f81442cd964a0b9ac43cecb7f7",
+   "rows": 1522,
+   "bytes": 1920530,
+   "status": "COMPLETE",
+   "source_root": null,
+   "root_rule": "K1 step 5: repository root (declared name=None, topdirs=13)",
+   "tree_sha": "5b7ada0cac7afdcd44ddf0481bb3f1a681fd9504",
+   "pages": 79
+  },
+  {
+   "file": "crowdsecurity__crowdsec.jsonl",
+   "sha256": "2d9a9078fb17aaa4b16f10d69fbde11e96bd120f30747d33612c368141a9a362",
+   "rows": 497,
+   "bytes": 598073,
+   "status": "STOP_BOUNDARY",
+   "source_root": "pkg",
+   "root_rule": "K1 step 3: 'pkg/' present in tree@380bb2e",
+   "tree_sha": "380bb2ed48c187cdbbfc559a0353a2371db2d3db",
+   "pages": 36
+  },
+  {
+   "file": "enso-org__enso.jsonl",
+   "sha256": "1133329bd1502e2f4e9e51bbd059e2c84fa2ed356eaba0fe55cf606ef9c5a5e4",
+   "rows": 805,
+   "bytes": 1526851,
+   "status": "STOP_BOUNDARY",
+   "source_root": "lib",
+   "root_rule": "K1 step 2: 'lib/' present in tree@4135f92",
+   "tree_sha": "4135f929f1046ee4ab62d9d09c155377e8542a1f",
+   "pages": 99
+  },
+  {
    "file": "gocd__gocd.jsonl",
    "sha256": "003cc3497758534a3b3f1bf06fc4aadaae37de194e82e19123e8778a2026f8c5",
    "rows": 603,
@@ -57,6 +112,17 @@
    "pages": 27
   },
   {
+   "file": "graphql-java__graphql-java.jsonl",
+   "sha256": "c429c85619594d55c8ca82e7c2c10ba355ad7524697aeeb2473d90a5a9cd1a98",
+   "rows": 222,
+   "bytes": 282564,
+   "status": "STOP_BOUNDARY",
+   "source_root": "src",
+   "root_rule": "K1 step 1: 'src/' present in tree@f62c504",
+   "tree_sha": "f62c504d94505eb6ea9fb29d18f53fe05ebb0bb6",
+   "pages": 11
+  },
+  {
    "file": "hibernate__hibernate-orm.jsonl",
    "sha256": "79cf424cb9b55cb6b6bafd354112c3d23764dbae6032a8c3ebef08ed5c9c8f88",
    "rows": 2004,
@@ -66,6 +132,17 @@
    "root_rule": "K1 step 5: repository root (declared name=None, topdirs=37)",
    "tree_sha": "0ea5be202dcfb90638a082b54e59c8d7701a381e",
    "pages": 76
+  },
+  {
+   "file": "jesseduffield__lazygit.jsonl",
+   "sha256": "7c47c10699e4fb041906c2112ecc16657f7e5e5a2a49c39709496f129f390a03",
+   "rows": 347,
+   "bytes": 480302,
+   "status": "STOP_BOUNDARY",
+   "source_root": "pkg",
+   "root_rule": "K1 step 3: 'pkg/' present in tree@320d33a",
+   "tree_sha": "320d33a8ef1b7cd0eaf167d577e2b9bfcc733977",
+   "pages": 15
   },
   {
    "file": "juicedata__juicefs.jsonl",
@@ -110,13 +187,24 @@
    "root_rule": "K1 step 4: declared name 'maigret' matches top-level dir",
    "tree_sha": "b186b779744d6aa8808453db418facf583dcd58e",
    "pages": 14
+  },
+  {
+   "file": "trinodb__trino.jsonl",
+   "sha256": "68692da2656d809ce71ea31f41055fefb131a711a39b5c2f58b0111cb086fd1a",
+   "rows": 2428,
+   "bytes": 3581188,
+   "status": "STOP_BOUNDARY",
+   "source_root": "lib",
+   "root_rule": "K1 step 2: 'lib/' present in tree@a4b54e6",
+   "tree_sha": "a4b54e6f839faa112db4bbb6f8bea0f857ceee79",
+   "pages": 178
   }
  ],
  "totals": {
-  "files": 10,
-  "rows": 14425,
-  "files_truncated": 186,
-  "bot_authored": 2854
+  "files": 18,
+  "rows": 24024,
+  "files_truncated": 305,
+  "bot_authored": 4870
  },
- "dataset_sha256": "b37d96daf1c615ccf4a392b86fc86020464ac8ae212f80f93049dca213938051"
+ "dataset_sha256": "792304e0a514a3bf0d1f09ddd30201f9cfa81b500be6efb763c396c54d3483df"
 }

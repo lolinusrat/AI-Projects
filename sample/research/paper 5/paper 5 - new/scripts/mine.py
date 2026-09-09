@@ -69,10 +69,10 @@ def declared_name(full, sha, topfiles):
 def resolve_source_root(full, default_branch):
     """Rule K1, from the DEFAULT-BRANCH TREE AT WINDOW END. Once per repository."""
     c=gh("api",f"repos/{full}/commits?sha={default_branch}&until={W1}T23:59:59Z&per_page=1")
-    if not c: return None,"commit lookup failed",None
+    if not c: return "__UNRESOLVED__","MEASUREMENT_FAILURE_ROOT: commit lookup failed",None
     sha=c[0]["sha"]
     t=gh("api",f"repos/{full}/git/trees/{sha}?recursive=1")
-    if not t: return None,"tree fetch failed",sha
+    if not t: return "__UNRESOLVED__","MEASUREMENT_FAILURE_ROOT: tree fetch failed",sha
     paths=[e["path"] for e in t.get("tree",[]) if e["type"]=="blob"]
     topdirs={p.split("/")[0] for p in paths if "/" in p}
     topfiles={p for p in paths if "/" not in p}
@@ -162,6 +162,13 @@ for p in man["sample"]:
     root,note,sha=resolve_source_root(full,p["default_branch"])
     roots[full]={"source_root":root,"rule":note,"tree_sha":sha}
     print(f"ROOT {full:<28} {str(root):<12} {note}",flush=True)
+    if root=="__UNRESOLVED__":
+        # Rule K is undefined without a resolved root. Do NOT mine with root=None:
+        # that would silently coerce a measurement failure into K1 step 5.
+        open(f+".done","w").write(json.dumps({"status":"MEASUREMENT_FAILURE_ROOT_UNRESOLVED",
+            "pages":0,"rows":0,"source_root":None,"root_rule":note,"tree_sha":sha,"secs":0}))
+        print(f"SKIP  {full:<28} root unresolved -- not mined (measurement failure)",flush=True)
+        continue
     t0=time.time(); rows,status,pages=mine(full,root,note)
     with open(f,"w") as fh:
         for r in rows: fh.write(json.dumps(r)+"\n")

@@ -80,6 +80,17 @@ value was ever computed under Rule R. See `P3_BLOCKER.md`.
    engage. Fixed with a hard 120s per-call timeout.
 4. **Empty worksheet text column** — the R′ worksheet would have shipped to
    raters with nothing to classify from.
+5. **Silent root-resolution failure** (found 10 Sep, flagged by the paper-1
+   session). `resolve_source_root` returned `None` both for a legitimate **K1
+   step 5** outcome (repository root — e.g. `backstage`) and for a
+   **measurement failure** (`commit lookup failed` — `crowdsec`, `deer-flow`).
+   The two are indistinguishable in `source_roots.json`, and Rule K then treats
+   paths as repository-root-relative, which is silently wrong for any repo that
+   actually has `src/`, `lib/` or `pkg/`. A measurement failure was being
+   coerced into a valid Rule K outcome — precisely the confusion §6 exists to
+   prevent. Fixed: resolution failure now returns a distinct `__UNRESOLVED__`
+   sentinel and **blocks mining of that repository**, recording
+   `MEASUREMENT_FAILURE_ROOT_UNRESOLVED` rather than producing data.
 
 Also: the first Phase 1 draw returned three repositories created *inside* the
 observation window and one catalog repository, fixed by amendments A1/A2 and a
