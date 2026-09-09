@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="service-name" content="Solutions Library" />
+    <meta name="guide-name" content="Landing Page" />
+    <link rel='canonical' href='https://docs.aws.amazon.com/solutions/building-an-automotive-technician-with-multimodal-agentic-ai-on-aws/'/>
+    
+    <meta name="landing-page-locale" content="en_us">
+    <link rel="icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel="shortcut icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel='alternate' type='text/markdown' href='https://docs.aws.amazon.com/solutions/building-an-automotive-technician-with-multimodal-agentic-ai-on-aws/index.md'/>
+     <script defer src="/assets/r/awsdocs-landing-page.2.0.0.js"></script>
+
+    <script id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1', 'service':'solutions/building-an-automotive-technician-with-multimodal-agentic-ai-on-aws'}" defer></script>
+  </head>
+  <body class="awsdocs awsui awsui-visual-refresh landing-page">
+    <input type="text" id="landing-page-xml" style="display: none;" value="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Clanding-page%20version%3D%223.0%22%3E%0A%20%20%20%3Ctitle%3EGuidance%20for%20Building%20an%20Automotive%20Technician%20with%20Multimodal%20Agentic%20AI%20on%20AWS%3C%2Ftitle%3E%0A%20%20%20%3Ctitleabbrev%3EBuilding%20an%20Automotive%20Technician%20with%20Multimodal%20Agentic%20AI%3C%2Ftitleabbrev%3E%0A%20%20%20%3Csections%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22overview%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EOverview%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20demonstrates%20how%20a%20service%20technician%20assistant%20leverages%20advanced%20AI%20collaboration%20through%20AWS%20services%20to%20revolutionize%20vehicle%20and%20machine%20repairs.%20By%20integrating%20multiple%20AI%20agents%2C%20knowledge%20bases%2C%20and%20large%20language%20models%20%28LLMs%29%2C%20the%20system%20provides%20real-time%2C%20expert-level%20diagnostic%20support%20while%20continuously%20learning%20from%20successful%20repairs.%20The%20assistant%20seamlessly%20orchestrates%20internal%20and%20external%20data%20sources%2C%20enabling%20technicians%20of%20all%20experience%20levels%20to%20access%20comprehensive%20information%20about%20warranties%2C%20claims%2C%20parts%2C%20and%20service%20history.%20This%20unified%20approach%20enhances%20repair%20accuracy%2C%20boosts%20technician%20confidence%2C%20and%20streamlines%20related%20administrative%20processes%2C%20creating%20a%20more%20efficient%20service%20operation.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22benefits%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EBenefits%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22enhance-service-information-access%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EEnhance%20service%20information%20access%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EUnify%20technical%20documentation%2C%20service%20history%2C%20and%20parts%20data%20through%20an%20intelligent%20interface.%20Make%20informed%20repair%20decisions%20with%20comprehensive%20vehicle%20insights.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22streamline-technician-onboarding%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStreamline%20technician%20onboarding%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EProvide%20instant%20access%20to%20expert-level%20support%20and%20step-by-step%20repair%20strategies.%20Bridge%20the%20skills%20gap%20between%20entry-level%20and%20experienced%20technicians.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22accelerate-repair-diagnostics%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EAccelerate%20repair%20diagnostics%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EEnable%20technicians%20to%20quickly%20diagnose%20complex%20vehicle%20issues%20through%20AI-powered%20visual%20and%20voice%20assistance.%20Reduce%20repair%20wait%20times%20while%20improving%20diagnostic%20accuracy.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22how-it-works%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EHow%20it%20works%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThese%20technical%20details%20feature%20an%20architecture%20diagram%20to%20illustrate%20how%20to%20effectively%20use%20this%20solution.%20The%20architecture%20diagram%20shows%20the%20key%20components%20and%20their%20interactions%2C%20providing%20an%20overview%20of%20the%20architecture%27s%20structure%20and%20functionality%20step-by-step.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fonedam%2Fmarketing-channels%2Fwebsite%2Faws%2Fen_US%2Fsolutions%2Fapproved%2Fdocuments%2Farchitecture-diagrams%2Fbuilding-an-automotive-technician-with-multimodal-agentic-ai-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Architecture%20diagram%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fbuilding-an-automotive-technician-with-multimodal-agentic-ai-on-aws%2Fimages%2Fbuilding-an-automotive-technician-with-multimodal-agentic-ai-on-aws-1.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ETechnician%20interacts%20with%20the%20solution%20by%20text%20or%20voice%2C%20through%20React%20UI%2C%20hosted%20on%20AWS%20Amplify%2C%20a%20managed%20and%20scalable%20multi-system%20hosting%20service%2C%20alongside%20Amazon%20Cognito%20for%20user%20login%20and%20AWS%20WAF%20as%20public%20traffic%20firewall.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20Amazon%20Bedrock%20supervisor%20agent%20receives%20input%2C%20uses%20instructions%20to%20understand%20the%20input%2C%20and%20manages%20and%20delegates%20tasks%20required%20to%20the%20group%20of%20Amazon%20Bedrock%20collaborator%20agents.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EMultimodal%20data%20sources%2C%20such%20as%20OEM%20manuals%20and%20parts%20specification%2C%20that%20are%20used%20by%20the%20service%20technician%20are%20ingested%20using%20Amazon%20Bedrock%20Data%20Automation.%20Embeddings%20are%20stored%20in%20vector%20databases%2C%20provided%20by%20Amazon%20OpenSearch.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20group%20of%20Amazon%20Bedrock%20collaborator%20agents%2C%20including%20vehicle%20recall%20agent%2C%20service%20history%20agent%2C%20diagnostic%20agent%2C%20parts%20agent%2C%20service%20summary%20agent%2C%20and%20warranty%20claim%20agent%2C%20receive%20tasks%20from%20the%20supervisor%20agent%20in%20parallel%20and%20as%20supervisor%20agent%27s%20predictions%20require.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204a%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20group%20of%20collaborator%20agents%20invoke%20AWS%20Lambda%20actions%2C%20such%20as%20vehicle%20recall%20action%20Lambda%2C%20service%20history%20action%20Lambda%2C%20and%20parts%20action%20Lambda%2C%20as%20agents%27%20predictions%20require.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204b%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20group%20of%20collaborator%20agents%20invoke%20LLM%20models%2C%20such%20as%20Claude%20Sonnet%203.5%20and%20Amazon%20Nova%20%28Pro%20and%20Sonic%29%20as%20needed.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204c%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20group%20of%20collaborator%20agents%20query%20Amazon%20Bedrock%20Knowledge%20Bases%20for%20Automotive%2C%20based%20on%20agents%27%20predictions.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ECollaborator%20agents%20use%20Lambda%20actions%20to%20enable%20integrations%20with%20automotive%20data%20sources%20and%20perform%20reads%20and%20writes%20to%20data%20sources%20in%20realtime.%20These%20data%20sources%20include%20Amazon%20DynamoDB%20that%20provides%20vehicle%20and%20parts%20records%2C%20Amazon%20S3%20that%20stores%20service%20notes%2C%20and%20more.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EService%20supervisor%20accesses%20files%20uploaded%20through%20React%20UI%20using%20the%20web%20portal%20provided%20by%20AWS%20Transfer%20Family%20Web%20Apps%2C%20a%20no-code%2C%20fully%20managed%20app%20for%20file%20access%20to%20Amazon%20Simple%20Storage%20Service%20%28Amazon%20S3%29.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22disclaimer%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%2F%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fsolutions%2Fguidance-disclaimers%2F%22%3ERead%20usage%20guidelines%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%3C%2Fsections%3E%0A%3C%2Flanding-page%3E%0A" />
+    <div class="awsdocs-container">
+    <div style="display:none;">
+        <header class="awsdocs-page-header">
+            <h1 class="awsdocs-page-title">Guidance for Building an Automotive Technician with Multimodal Agentic AI on AWS</h1>
+        </header>
+        <main class="awsdocs-main">
+            <section class="awsdocs-section" aria-labelledby="overview">
+                <h2 class="awsdocs-section-title" id="overview">Overview</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>This Guidance demonstrates how a service technician assistant leverages advanced AI collaboration through AWS services to revolutionize vehicle and machine repairs. By integrating multiple AI agents, knowledge bases, and large language models (LLMs), the system provides real-time, expert-level diagnostic support while continuously learning from successful repairs. The assistant seamlessly orchestrates internal and external data sources, enabling technicians of all experience levels to access comprehensive information about warranties, claims, parts, and service history. This unified approach enhances repair accuracy, boosts technician confidence, and streamlines related administrative processes, creating a more efficient service operation.</p>
+                             
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="benefits">
+                <h2 class="awsdocs-section-title" id="benefits">Benefits</h2>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="enhance-service-information-access">
+                        <summary class="awsdocs-collapsible-title">Enhance service information access</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Unify technical documentation, service history, and parts data through an intelligent interface. Make informed repair decisions with comprehensive vehicle insights.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="streamline-technician-onboarding">
+                        <summary class="awsdocs-collapsible-title">Streamline technician onboarding</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Provide instant access to expert-level support and step-by-step repair strategies. Bridge the skills gap between entry-level and experienced technicians.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="accelerate-repair-diagnostics">
+                        <summary class="awsdocs-collapsible-title">Accelerate repair diagnostics</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Enable technicians to quickly diagnose complex vehicle issues through AI-powered visual and voice assistance. Reduce repair wait times while improving diagnostic accuracy.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="how-it-works">
+                <h2 class="awsdocs-section-title" id="how-it-works">How it works</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>These technical details feature an architecture diagram to illustrate how to effectively use this solution. The architecture diagram shows the key components and their interactions, providing an overview of the architecture's structure and functionality step-by-step.</p>
+                             
+                </div>
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/solutions/approved/documents/architecture-diagrams/building-an-automotive-technician-with-multimodal-agentic-ai-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                            <awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon>
+                                           </a>
+            
+                    </p>
+                             
+                </div>
+                            <img class="awsdocs-image" alt="Architecture diagram" src="/images/solutions/building-an-automotive-technician-with-multimodal-agentic-ai-on-aws/images/building-an-automotive-technician-with-multimodal-agentic-ai-on-aws-1.png" width="400" loading="lazy" data-magnifier="true">
+            
+               
+                  Step 1
+                  
+                <div class="awsdocs-description">Technician interacts with the solution by text or voice, through React UI, hosted on AWS Amplify, a managed and scalable multi-system hosting service, alongside Amazon Cognito for user login and AWS WAF as public traffic firewall.</div>
+                               
+               
+                  Step 2
+                  
+                <div class="awsdocs-description">The Amazon Bedrock supervisor agent receives input, uses instructions to understand the input, and manages and delegates tasks required to the group of Amazon Bedrock collaborator agents.</div>
+                               
+               
+                  Step 3
+                  
+                <div class="awsdocs-description">Multimodal data sources, such as OEM manuals and parts specification, that are used by the service technician are ingested using Amazon Bedrock Data Automation. Embeddings are stored in vector databases, provided by Amazon OpenSearch.</div>
+                               
+               
+                  Step 4
+                  
+                <div class="awsdocs-description">The group of Amazon Bedrock collaborator agents, including vehicle recall agent, service history agent, diagnostic agent, parts agent, service summary agent, and warranty claim agent, receive tasks from the supervisor agent in parallel and as supervisor agent's predictions require.</div>
+                               
+               
+                  Step 4a
+                  
+                <div class="awsdocs-description">The group of collaborator agents invoke AWS Lambda actions, such as vehicle recall action Lambda, service history action Lambda, and parts action Lambda, as agents' predictions require.</div>
+                               
+               
+                  Step 4b
+                  
+                <div class="awsdocs-description">The group of collaborator agents invoke LLM models, such as Claude Sonnet 3.5 and Amazon Nova (Pro and Sonic) as needed.</div>
+                               
+               
+                  Step 4c
+                  
+                <div class="awsdocs-description">The group of collaborator agents query Amazon Bedrock Knowledge Bases for Automotive, based on agents' predictions.</div>
+                               
+               
+                  Step 5
+                  
+                <div class="awsdocs-description">Collaborator agents use Lambda actions to enable integrations with automotive data sources and perform reads and writes to data sources in realtime. These data sources include Amazon DynamoDB that provides vehicle and parts records, Amazon S3 that stores service notes, and more.</div>
+                               
+               
+                  Step 6
+                  
+                <div class="awsdocs-description">Service supervisor accesses files uploaded through React UI using the web portal provided by AWS Transfer Family Web Apps, a no-code, fully managed app for file access to Amazon Simple Storage Service (Amazon S3).</div>
+                               
+            
+         
+            </section>
+            <section class="awsdocs-section" aria-labelledby="disclaimer">
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="/solutions/guidance-disclaimers/" class="awsdocs-link">Read usage guidelines</a>
+            
+                    </p>
+                             
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+  </body>
+</html>

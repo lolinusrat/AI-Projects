@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/tse\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"218.92"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4924",
+"@dc":"4924",
+"@oc":"4924",
+"@id":"58109270",
+"text":":facetid:stream:streams/journals/tse"
+}
+},
+"hits":{
+"@total":"4924",
+"@computed":"100",
+"@sent":"100",
+"@first":"0",
+"hit":[{
+"@score":"1",
+"@id":"154493",
+"info":{"authors":{"author":[{"@pid":"412/6732","text":"Waseem Akram 0007"},{"@pid":"57/4768","text":"Yanjie Jiang"},{"@pid":"233/3597","text":"Haris Ali Khan"},{"@pid":"436/7441","text":"Furqan Jalil"},{"@pid":"93/4010-3","text":"Hui Liu 0003"}]},"title":"A Cross-Language Approach to Recommending Method Names According to Functional Descriptions.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"5","pages":"1719-1738","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/AkramJKJL26","doi":"10.1109/TSE.2026.3679551","ee":"https://doi.org/10.1109/TSE.2026.3679551","url":"https://dblp.org/rec/journals/tse/AkramJKJL26"},
+"url":"URL#154493"
+},
+{
+"@score":"1",
+"@id":"154494",
+"info":{"authors":{"author":[{"@pid":"380/3739","text":"Yifan An"},{"@pid":"77/8814","text":"Yunlong Ma"},{"@pid":"14/3881-12","text":"Xiang Gao 0012"},{"@pid":"21/1509-1","text":"Hailong Sun 0001"}]},"title":"Scalable Large-Scale Multi-Granularity Code Clone Detection via Clustering Search and Pre-Trained Models.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"546-561","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/AnMGS26","doi":"10.1109/TSE.2025.3635158","ee":"https://doi.org/10.1109/TSE.2025.3635158","url":"https://dblp.org/rec/journals/tse/AnMGS26"},
+"url":"URL#154494"
+},
+{
+"@score":"1",
+"@id":"154495",
+"info":{"authors":{"author":[{"@pid":"148/1341","text":"Alejandrina M. Aranda"},{"@pid":"24/1437","text":"Oscar Dieste"},{"@pid":"97/5511","text":"José Ignacio Panach"},{"@pid":"35/4144","text":"Natalia Juristo"}]},"title":"Visibility of Domain Elements in the Elicitation Process Interviews: A Family of Empirical Studies.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1332-1351","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/ArandaDPJ26","doi":"10.1109/TSE.2026.3662599","ee":"https://doi.org/10.1109/TSE.2026.3662599","url":"https://dblp.org/rec/journals/tse/ArandaDPJ26"},
+"url":"URL#154495"
+},
+{
+"@score":"1",
+"@id":"154496",
+"info":{"authors":{"author":[{"@pid":"383/2717","text":"Soyeon Baek"},{"@pid":"21/1162","text":"Sungho Lee"}]},"title":"Deobfuscation of Control Flow Flattening Based on Abstract Interpretation.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1110-1124","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/BaekL26","doi":"10.1109/TSE.2026.3659437","ee":"https://doi.org/10.1109/TSE.2026.3659437","url":"https://dblp.org/rec/journals/tse/BaekL26"},
+"url":"URL#154496"
+},
+{
+"@score":"1",
+"@id":"154497",
+"info":{"authors":{"author":[{"@pid":"145/3950","text":"Sebastian Baltes"},{"@pid":"212/9227","text":"Timo Speith"},{"@pid":"405/4744","text":"Brenda Chiteri"},{"@pid":"405/4697","text":"Seyedmoein Mohsenimofidi"},{"@pid":"247/9750","text":"Shalini Chakraborty"},{"@pid":"136/4311","text":"Daniel Buschek"}]},"title":"On the Need to Rethink Trust in AI Assistants for Software Development: A Critical Review.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1265-1281","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/BaltesSCMCB26","doi":"10.1109/TSE.2026.3659804","ee":"https://doi.org/10.1109/TSE.2026.3659804","url":"https://dblp.org/rec/journals/tse/BaltesSCMCB26"},
+"url":"URL#154497"
+},
+{
+"@score":"1",
+"@id":"154498",
+"info":{"authors":{"author":[{"@pid":"336/3581","text":"Fraol Batole"},{"@pid":"249/7678","text":"Ruchira Manke"},{"@pid":"12/5469-1","text":"Robert Dyer 0001"},{"@pid":"56/6902","text":"Tien N. Nguyen"},{"@pid":"r/HrideshRajan","text":"Hridesh Rajan"}]},"title":"Typestate-Based Fault Localization of API Usage Violations in a Deep Learning Program.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1000-1014","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/BatoleMDNR26","doi":"10.1109/TSE.2026.3656464","ee":"https://doi.org/10.1109/TSE.2026.3656464","url":"https://dblp.org/rec/journals/tse/BatoleMDNR26"},
+"url":"URL#154498"
+},
+{
+"@score":"1",
+"@id":"154499",
+"info":{"authors":{"author":[{"@pid":"397/3704","text":"Nunzio Marco Bisceglia"},{"@pid":"411/7868","text":"Aurora Francesca Zanenga"},{"@pid":"185/2359","text":"Mehrnoosh Askarpour"},{"@pid":"136/7646","text":"Sahar Kokaly"},{"@pid":"r/SRamesh","text":"S. Ramesh 0002"},{"@pid":"c/MarshaChechik","text":"Marsha Chechik"},{"@pid":"121/2789","text":"Claudio Menghi"}]},"title":"Safety Analysis of Over-the-Air Updates for CPS: A Contract-Driven Approach.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"889-907","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/BiscegliaZAKRCM26","doi":"10.1109/TSE.2026.3654819","ee":"https://doi.org/10.1109/TSE.2026.3654819","url":"https://dblp.org/rec/journals/tse/BiscegliaZAKRCM26"},
+"url":"URL#154499"
+},
+{
+"@score":"1",
+"@id":"154500",
+"info":{"authors":{"author":[{"@pid":"342/4329","text":"Sofia Bobadilla"},{"@pid":"406/8384","text":"Monica Jin"},{"@pid":"62/5292","text":"Martin Monperrus"}]},"title":"Do Automated Fixes Truly Mitigate Smart Contract Exploits?","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"100-115","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/BobadillaJM26","doi":"10.1109/TSE.2025.3618123","ee":"https://doi.org/10.1109/TSE.2025.3618123","url":"https://dblp.org/rec/journals/tse/BobadillaJM26"},
+"url":"URL#154500"
+},
+{
+"@score":"1",
+"@id":"154501",
+"info":{"authors":{"author":[{"@pid":"297/3601","text":"Jianming Chang"},{"@pid":"05/3403-14","text":"Xin Zhou 0014"},{"@pid":"28/1751-1","text":"Lulu Wang 0001"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"l/BixinLi","text":"Bixin Li"}]},"title":"Bridging Bug Localization and Issue Fixing: A Hierarchical Localization Framework Leveraging Large Language Models.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1531-1548","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ChangZWLL26","doi":"10.1109/TSE.2026.3668601","ee":"https://doi.org/10.1109/TSE.2026.3668601","url":"https://dblp.org/rec/journals/tse/ChangZWLL26"},
+"url":"URL#154501"
+},
+{
+"@score":"1",
+"@id":"154502",
+"info":{"authors":{"author":[{"@pid":"63/713-2","text":"Chong Chen 0002"},{"@pid":"161/1073","text":"Lingfeng Bao"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"41/3458-1","text":"Yanlin Wang 0001"},{"@pid":"39/6336","text":"Zhenyu Shan"},{"@pid":"19/1766-2","text":"Ting Chen 0002"},{"@pid":"189/1362","text":"Guangqiang Yin"},{"@pid":"60/9376","text":"Jianxing Yu"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"},{"@pid":"181/3422","text":"Jiachi Chen"}]},"title":"Trace: Securing Smart Contract Repository Against Access Control Vulnerability.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1301-1314","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ChenBLWSCYYZC26","doi":"10.1109/TSE.2026.3660900","ee":"https://doi.org/10.1109/TSE.2026.3660900","url":"https://dblp.org/rec/journals/tse/ChenBLWSCYYZC26"},
+"url":"URL#154502"
+},
+{
+"@score":"1",
+"@id":"154503",
+"info":{"authors":{"author":[{"@pid":"145/7790","text":"Yuxuan Chen"},{"@pid":"136/5528-2","text":"Mingwei Liu 0002"},{"@pid":"391/4785","text":"Guangsheng Ou"},{"@pid":"368/8285-1","text":"Anji Li 0001"},{"@pid":"405/2796","text":"Dekun Dai"},{"@pid":"41/3458-1","text":"Yanlin Wang 0001"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"}]},"title":"Are Decoder-Only Large Language Models the Silver Bullet for Code Search?","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1215-1233","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ChenLOLDWZ26","doi":"10.1109/TSE.2026.3657353","ee":"https://doi.org/10.1109/TSE.2026.3657353","url":"https://dblp.org/rec/journals/tse/ChenLOLDWZ26"},
+"url":"URL#154503"
+},
+{
+"@score":"1",
+"@id":"154504",
+"info":{"authors":{"author":[{"@pid":"193/0362","text":"Yizhou Chen"},{"@pid":"136/9554-4","text":"Zeyu Sun 0004"},{"@pid":"17/356-4","text":"Guoqing Wang 0004"},{"@pid":"50/456","text":"Dan Hao 0001"}]},"title":"Improving Smart Contract Vulnerability Detection With Correlation-Driven Semi-Supervised Learning.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"754-769","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ChenSWH26","doi":"10.1109/TSE.2025.3647014","ee":"https://doi.org/10.1109/TSE.2025.3647014","url":"https://dblp.org/rec/journals/tse/ChenSWH26"},
+"url":"URL#154504"
+},
+{
+"@score":"1",
+"@id":"154505",
+"info":{"authors":{"author":[{"@pid":"285/1876","text":"Yiran Cheng"},{"@pid":"06/5919-11","text":"Ting Zhang 0011"},{"@pid":"53/8825","text":"Lwin Khin Shar"},{"@pid":"189/2409","text":"Shouguo Yang"},{"@pid":"337/2228","text":"Chaopeng Dong"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"176/7476","text":"Shichao Lv"},{"@pid":"19/6306","text":"Zhiqiang Shi"},{"@pid":"37/4705-1","text":"Limin Sun 0001"}]},"title":"Vercation: Precise Vulnerable Open-Source Software Version Identification Based on Static Analysis and LLM.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"376-394","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ChengZSYDLLSS26","doi":"10.1109/TSE.2025.3599581","ee":"https://doi.org/10.1109/TSE.2025.3599581","url":"https://dblp.org/rec/journals/tse/ChengZSYDLLSS26"},
+"url":"URL#154505"
+},
+{
+"@score":"1",
+"@id":"154506",
+"info":{"authors":{"author":[{"@pid":"393/0784","text":"Ryan Dancy"},{"@pid":"22/6670","text":"Nancy A. Day"},{"@pid":"393/2144","text":"Owen Zila"},{"@pid":"381/2148","text":"Khadija Tariq"},{"@pid":"260/0380","text":"Joseph Poremba"}]},"title":"Portus: Linking Alloy with SMT-based Finite Model Finding.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"488-508","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/DancyDZTP26","doi":"10.1109/TSE.2025.3631361","ee":"https://doi.org/10.1109/TSE.2025.3631361","url":"https://dblp.org/rec/journals/tse/DancyDZTP26"},
+"url":"URL#154506"
+},
+{
+"@score":"1",
+"@id":"154507",
+"info":{"authors":{"author":[{"@pid":"59/622","text":"Wei Ding"},{"@pid":"150/3125","text":"Ran Mo"},{"@pid":"303/5428","text":"Chaochao Wu"},{"@pid":"409/1547","text":"Haopeng Song"},{"@pid":"237/5032","text":"Hang Fu"},{"@pid":"425/3351","text":"Xinya Mu"}]},"title":"Exploring and Analyzing Software Architecture Refactoring in Practice.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"286-303","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/DingMWSFM26","doi":"10.1109/TSE.2025.3636150","ee":"https://doi.org/10.1109/TSE.2025.3636150","url":"https://dblp.org/rec/journals/tse/DingMWSFM26"},
+"url":"URL#154507"
+},
+{
+"@score":"1",
+"@id":"154508",
+"info":{"authors":{"author":[{"@pid":"326/3524","text":"Yanru Ding"},{"@pid":"20/5452","text":"Yanmei Zhang"},{"@pid":"150/0058","text":"Guan Yuan"},{"@pid":"78/1716","text":"Shujuan Jiang"},{"@pid":"76/2897-4","text":"Wei Dai 0004"},{"@pid":"b/LucianoBaresi","text":"Luciano Baresi"}]},"title":"DyCITO+: Scalable Deep Reinforcement Learning for Generating Class Integration Test Orders of Java Programs.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"5","pages":"1688-1703","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/DingZYJDB26","doi":"10.1109/TSE.2026.3680517","ee":"https://doi.org/10.1109/TSE.2026.3680517","url":"https://dblp.org/rec/journals/tse/DingZYJDB26"},
+"url":"URL#154508"
+},
+{
+"@score":"1",
+"@id":"154509",
+"info":{"authors":{"author":[{"@pid":"282/6213","text":"Shihan Dou"},{"@pid":"37/5215","text":"Yutao Hu"},{"@pid":"337/0846","text":"Siyue Feng"},{"@pid":"77/8060-1","text":"Yueming Wu 0001"},{"@pid":"z/DeqingZou","text":"Deqing Zou"}]},"title":"Eler: Ensemble Learning-Based Automated Verification of Code Clones.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"967-983","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/DouHFWZ26","doi":"10.1109/TSE.2026.3656384","ee":"https://doi.org/10.1109/TSE.2026.3656384","url":"https://dblp.org/rec/journals/tse/DouHFWZ26"},
+"url":"URL#154509"
+},
+{
+"@score":"1",
+"@id":"154510",
+"info":{"authors":{"author":[{"@pid":"365/7631","text":"Pengbo Du"},{"@pid":"68/10566","text":"Qiuping Yi"},{"@pid":"92/283","text":"Hongliang Liang"},{"@pid":"43/3366-1","text":"Guowei Yang 0001"}]},"title":"FENSE: Feedback-Driven Incremental Symbolic Execution for Redundant Path Elimination.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2188-2203","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/DuYLY26","doi":"10.1109/TSE.2026.3667998","ee":"https://doi.org/10.1109/TSE.2026.3667998","url":"https://dblp.org/rec/journals/tse/DuYLY26"},
+"url":"URL#154510"
+},
+{
+"@score":"1",
+"@id":"154511",
+"info":{"authors":{"author":[{"@pid":"273/3457-1","text":"Zihan Fang 0001"},{"@pid":"04/5346","text":"Robert Wallace"},{"@pid":"286/5225","text":"Zachary Karas"},{"@pid":"158/9197","text":"Toby Jia-Jun Li"},{"@pid":"78/7505","text":"Collin McMillan"},{"@pid":"39/6301-15","text":"Yu Huang 0015"}]},"title":"Investigating the Feasibility of Conducting Webcam-Based Eye-Tracking Studies in Code Comprehension.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"874-888","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/FangWKLMH26","doi":"10.1109/TSE.2026.3651615","ee":"https://doi.org/10.1109/TSE.2026.3651615","url":"https://dblp.org/rec/journals/tse/FangWKLMH26"},
+"url":"URL#154511"
+},
+{
+"@score":"1",
+"@id":"154512",
+"info":{"authors":{"author":[{"@pid":"377/6094","text":"Pouya Fathollahzadeh"},{"@pid":"195/6788","text":"Mariam El Mezouar"},{"@pid":"17/5705-94","text":"Hao Li 0094"},{"@pid":"55/3451-1","text":"Ying Zou 0001"},{"@pid":"h/AhmedEHassan","text":"Ahmed E. Hassan"}]},"title":"Towards Refining Developer Questions Using LLM-Based Named Entity Recognition for Developer Chatroom Conversations.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1391-1406","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/FathollahzadehMLZH26","doi":"10.1109/TSE.2026.3663599","ee":"https://doi.org/10.1109/TSE.2026.3663599","url":"https://dblp.org/rec/journals/tse/FathollahzadehMLZH26"},
+"url":"URL#154512"
+},
+{
+"@score":"1",
+"@id":"154513",
+"info":{"authors":{"author":[{"@pid":"46/2974-2","text":"Yu Gao 0002"},{"@pid":"40/3934-48","text":"Dong Wang 0048"},{"@pid":"167/8963","text":"Wensheng Dou"},{"@pid":"286/9882","text":"Wenhan Feng"},{"@pid":"65/1700","text":"Yu Liang"},{"@pid":"68/6546-1","text":"Jun Wei 0001"}]},"title":"Efficiently Testing Distributed Systems via Abstract State Space Prioritization.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"395-410","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/GaoWDFLW26","doi":"10.1109/TSE.2025.3618976","ee":"https://doi.org/10.1109/TSE.2025.3618976","url":"https://dblp.org/rec/journals/tse/GaoWDFLW26"},
+"url":"URL#154513"
+},
+{
+"@score":"1",
+"@id":"154514",
+"info":{"authors":{"author":[{"@pid":"14/9076","text":"Xinyu Gao"},{"@pid":"64/5749-14","text":"Zhijie Wang 0014"},{"@pid":"07/6095-3","text":"Yang Feng 0003"},{"@pid":"376/2271","text":"Chaolan Wang"},{"@pid":"213/9415","text":"Zhehua Zhou"},{"@pid":"01/6508-4","text":"Yuheng Huang 0004"},{"@pid":"20/6534-3","text":"Lei Ma 0003"},{"@pid":"86/541-1","text":"Zhenyu Chen 0001"},{"@pid":"46/5742","text":"Baowen Xu"}]},"title":"Drivence: Realistic Driving Sequence Synthesis for Testing Multi-Sensor Fusion Perception Systems.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1176-1197","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/GaoWFWZHMCX26","doi":"10.1109/TSE.2025.3650399","ee":"https://doi.org/10.1109/TSE.2025.3650399","url":"https://dblp.org/rec/journals/tse/GaoWFWZHMCX26"},
+"url":"URL#154514"
+},
+{
+"@score":"1",
+"@id":"154515",
+"info":{"authors":{"author":[{"@pid":"257/5485","text":"Shanquan Gao"},{"@pid":"30/7591","text":"Yihui Wang"},{"@pid":"239/2228","text":"Zhenwei Ou"}]},"title":"CVH-REC: A Novel Method for Web API Recommendation Based on Cross-View HGNNs.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1446-1461","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/GaoWO26","doi":"10.1109/TSE.2026.3666184","ee":"https://doi.org/10.1109/TSE.2026.3666184","url":"https://dblp.org/rec/journals/tse/GaoWO26"},
+"url":"URL#154515"
+},
+{
+"@score":"1",
+"@id":"154516",
+"info":{"authors":{"author":[{"@pid":"257/5485","text":"Shanquan Gao"},{"@pid":"30/7591","text":"Yihui Wang"},{"@pid":"309/2582","text":"Liyuan Tan"},{"@pid":"239/2228","text":"Zhenwei Ou"},{"@pid":"32/6533","text":"Xun Li"}]},"title":"AC2Next: A Novel Model That Can Predict the Next Animation API by Fusing the Animation API Context and the UI Animation Task.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"22-35","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/GaoWTOL26","doi":"10.1109/TSE.2025.3637777","ee":"https://doi.org/10.1109/TSE.2025.3637777","url":"https://dblp.org/rec/journals/tse/GaoWTOL26"},
+"url":"URL#154516"
+},
+{
+"@score":"1",
+"@id":"154517",
+"info":{"authors":{"author":[{"@pid":"203/0015","text":"Ariel Godio"},{"@pid":"203/0017","text":"Simón Gutiérrez Brida"},{"@pid":"33/4870","text":"Germán Regis"},{"@pid":"88/2247","text":"Hamid Bagheri"},{"@pid":"19/7057","text":"ThanhVu Nguyen"},{"@pid":"69/610","text":"Nazareno Aguirre"},{"@pid":"13/1323","text":"Marcelo F. Frias"}]},"title":"Iter-T: ITERative Test Suite Generation for Automated Program Repair.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"5","pages":"1739-1755","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/GodioBRBNAF26","doi":"10.1109/TSE.2026.3671416","ee":"https://doi.org/10.1109/TSE.2026.3671416","url":"https://dblp.org/rec/journals/tse/GodioBRBNAF26"},
+"url":"URL#154517"
+},
+{
+"@score":"1",
+"@id":"154518",
+"info":{"authors":{"author":[{"@pid":"14/1793","text":"Jing Gong"},{"@pid":"13/69","text":"Yanghui Wu"},{"@pid":"380/7776","text":"Linxi Liang"},{"@pid":"41/3458-1","text":"Yanlin Wang 0001"},{"@pid":"181/3422","text":"Jiachi Chen"},{"@pid":"136/5528-2","text":"Mingwei Liu 0002"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"}]},"title":"CoSQA+: Enhancing Code Search Evaluation With a Multi-Choice Benchmark and Test-Driven Agents.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"206-220","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/GongWLWCLZ26","doi":"10.1109/TSE.2025.3631886","ee":"https://doi.org/10.1109/TSE.2025.3631886","url":"https://dblp.org/rec/journals/tse/GongWLWCLZ26"},
+"url":"URL#154518"
+},
+{
+"@score":"1",
+"@id":"154519",
+"info":{"authors":{"author":[{"@pid":"211/4804-2","text":"An Guo 0002"},{"@pid":"164/1938","text":"Zhiwei Su"},{"@pid":"14/9076","text":"Xinyu Gao"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"402/5508","text":"Senrong Wang"},{"@pid":"329/9135-1","text":"Haoxiang Tian 0001"},{"@pid":"70/5228","text":"Wu Wen"},{"@pid":"20/6534-3","text":"Lei Ma 0003"},{"@pid":"86/541-1","text":"Zhenyu Chen 0001"}]},"title":"Spatial Semantic Fuzzing for LiDAR-Based Autonomous Driving Perception Systems.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"187-205","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/GuoSGFWTWMC26","doi":"10.1109/TSE.2025.3627580","ee":"https://doi.org/10.1109/TSE.2025.3627580","url":"https://dblp.org/rec/journals/tse/GuoSGFWTWMC26"},
+"url":"URL#154519"
+},
+{
+"@score":"1",
+"@id":"154520",
+"info":{"authors":{"author":[{"@pid":"250/2542","text":"Jiaxuan Han"},{"@pid":"83/5898-3","text":"Cheng Huang 0003"},{"@pid":"180/5604","text":"Jiayong Liu"},{"@pid":"77/7902-4","text":"Tianwei Zhang 0004"}]},"title":"δ-SCALPEL: Docker Image Slimming Based on Source Code Static Analysis.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"562-577","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/HanHLZ26","doi":"10.1109/TSE.2025.3640123","ee":"https://doi.org/10.1109/TSE.2025.3640123","url":"https://dblp.org/rec/journals/tse/HanHLZ26"},
+"url":"URL#154520"
+},
+{
+"@score":"1",
+"@id":"154521",
+"info":{"authors":{"author":[{"@pid":"225/2691","text":"Ruidong Han"},{"@pid":"323/9260-3","text":"Zhou Yang 0003"},{"@pid":"133/4489-1","text":"Chengyan Ma 0001"},{"@pid":"96/2615-12","text":"Ye Liu 0012"},{"@pid":"264/6579","text":"Yuqing Niu"},{"@pid":"130/5642-1","text":"Siqi Ma 0001"},{"@pid":"60/206","text":"Debin Gao"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"Automated TEE Adaptation With LLMs: Identifying, Transforming, and Porting Sensitive Functions in Programs.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"923-938","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/HanYMLNMGL26","doi":"10.1109/TSE.2026.3655766","ee":"https://doi.org/10.1109/TSE.2026.3655766","url":"https://dblp.org/rec/journals/tse/HanYMLNMGL26"},
+"url":"URL#154521"
+},
+{
+"@score":"1",
+"@id":"154522",
+"info":{"authors":{"author":[{"@pid":"261/1526","text":"Md Rashedul Hasan"},{"@pid":"12/3242-13","text":"Jiawei Li 0013"},{"@pid":"57/5553","text":"Iftekhar Ahmed 0001"},{"@pid":"88/2247","text":"Hamid Bagheri"}]},"title":"Automated Repair of Alloy Specifications in the Era of Large Language Models.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2064-2075","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/HasanLAB26","doi":"10.1109/TSE.2026.3682711","ee":"https://doi.org/10.1109/TSE.2026.3682711","url":"https://dblp.org/rec/journals/tse/HasanLAB26"},
+"url":"URL#154522"
+},
+{
+"@score":"1",
+"@id":"154523",
+"info":{"authors":{"author":[{"@pid":"12/4049-6","text":"Li Huang 0006"},{"@pid":"131/4289-1","text":"Meng Yan 0001"},{"@pid":"45/5164","text":"Tao Yin"},{"@pid":"88/6657-4","text":"Weifeng Sun 0004"},{"@pid":"15/3235-2","text":"Zhongxin Liu 0002"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"Steer Your Model: Secure Code Generation With Contrastive Decoding.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"809-834","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/HuangYYSLZL26","doi":"10.1109/TSE.2025.3650127","ee":"https://doi.org/10.1109/TSE.2025.3650127","url":"https://dblp.org/rec/journals/tse/HuangYYSLZL26"},
+"url":"URL#154523"
+},
+{
+"@score":"1",
+"@id":"154524",
+"info":{"authors":{"author":[{"@pid":"02/393","text":"Yuan Jiang"},{"@pid":"06/4186","text":"Shan Huang"},{"@pid":"29/1074","text":"Christoph Treude"},{"@pid":"98/1257","text":"Xiaohong Su"},{"@pid":"66/4971-1","text":"Tiantian Wang 0001"}]},"title":"Shield Broken: Black-Box Adversarial Attacks on LLM-Based Vulnerability Detectors.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"246-265","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/JiangHTSW26","doi":"10.1109/TSE.2025.3638998","ee":"https://doi.org/10.1109/TSE.2025.3638998","url":"https://dblp.org/rec/journals/tse/JiangHTSW26"},
+"url":"URL#154524"
+},
+{
+"@score":"1",
+"@id":"154525",
+"info":{"authors":{"author":[{"@pid":"05/7825","text":"Yuzhe Jin"},{"@pid":"264/3015","text":"Lanxin Yang"},{"@pid":"161/9602","text":"He Zhang 0001"},{"@pid":"344/9442","text":"Gongyuan Li"},{"@pid":"271/3096","text":"Jun Lyu"},{"@pid":"32/3191-3","text":"Bohan Liu 0003"},{"@pid":"05/3403-16","text":"Xin Zhou 0016"},{"@pid":"124/2236","text":"Hongyu Kuang"},{"@pid":"204/5556-1","text":"Liming Dong 0001"}]},"title":"UntCC: Untangling Composite Commits Using Structural and Semantic Information.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2282-2302","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/JinYZLLLZKD26","doi":"10.1109/TSE.2026.3692448","ee":"https://doi.org/10.1109/TSE.2026.3692448","url":"https://dblp.org/rec/journals/tse/JinYZLLLZKD26"},
+"url":"URL#154525"
+},
+{
+"@score":"1",
+"@id":"154526",
+"info":{"authors":{"author":[{"@pid":"336/3950","text":"Baharin Aliashrafi Jodat"},{"@pid":"237/9873","text":"Khouloud Gaaloul"},{"@pid":"25/6367","text":"Mehrdad Sabetzadeh"},{"@pid":"57/3937","text":"Shiva Nejati 0001"}]},"title":"Automated Test Validators for Flaky Cyber-Physical System Simulators: Approach and Evaluation.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2076-2094","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/JodatGSN26","doi":"10.1109/TSE.2026.3685556","ee":"https://doi.org/10.1109/TSE.2026.3685556","url":"https://dblp.org/rec/journals/tse/JodatGSN26"},
+"url":"URL#154526"
+},
+{
+"@score":"1",
+"@id":"154527",
+"info":{"authors":{"author":[{"@pid":"329/6518","text":"Paul Kobialka"},{"@pid":"271/9703","text":"Andrea Pferscher"},{"@pid":"a/BKAichernig","text":"Bernhard K. Aichernig"},{"@pid":"j/EinarBrochJohnsen","text":"Einar Broch Johnsen"},{"@pid":"46/3038","text":"Silvia Lizeth Tapia Tarifa"}]},"title":"Automata Learning Versus Process Mining: The Case for User Journeys.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"6","pages":"1858-1874","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/KobialkaPAJT26","doi":"10.1109/TSE.2026.3679253","ee":"https://doi.org/10.1109/TSE.2026.3679253","url":"https://dblp.org/rec/journals/tse/KobialkaPAJT26"},
+"url":"URL#154527"
+},
+{
+"@score":"1",
+"@id":"154528",
+"info":{"authors":{"author":[{"@pid":"437/8644","text":"Inase Kondo"},{"@pid":"191/9340","text":"Masanari Kondo"},{"@pid":"g/DanielMGerman","text":"Daniel M. Germán"},{"@pid":"88/3251","text":"Yasutaka Kamei"},{"@pid":"65/2343","text":"Yoshiki Higo"}]},"title":"MV-SZZ: An Empirical Study of a Majority Voting-Based SZZ Method.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"6","pages":"1911-1927","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/KondoKGKH26","doi":"10.1109/TSE.2026.3688089","ee":"https://doi.org/10.1109/TSE.2026.3688089","url":"https://dblp.org/rec/journals/tse/KondoKGKH26"},
+"url":"URL#154528"
+},
+{
+"@score":"1",
+"@id":"154529",
+"info":{"authors":{"author":[{"@pid":"386/0036","text":"Roham Koohestani"},{"@pid":"372/5080","text":"Philippe de Bekker"},{"@pid":"405/0308","text":"Begüm Koç"},{"@pid":"232/1977","text":"Maliheh Izadi"}]},"title":"Benchmarking AI Models in Software Engineering: A Review, Search Tool, and Unified Approach for Elevating Benchmark Quality.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"651-674","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/KoohestaniBKI26","doi":"10.1109/TSE.2025.3644183","ee":"https://doi.org/10.1109/TSE.2025.3644183","url":"https://dblp.org/rec/journals/tse/KoohestaniBKI26"},
+"url":"URL#154529"
+},
+{
+"@score":"1",
+"@id":"154530",
+"info":{"authors":{"author":[{"@pid":"311/8880","text":"Emna Ksontini"},{"@pid":"08/10067","text":"Thiago do Nascimento Ferreira"},{"@pid":"315/7464","text":"Rania Khalsi"},{"@pid":"54/10031","text":"Wael Kessentini"}]},"title":"Understanding Docker Refactorings: Expanded Taxonomy, Operational Trade-Offs, and Role-Aware Recommendations.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"786-808","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/KsontiniFKK26","doi":"10.1109/TSE.2025.3649731","ee":"https://doi.org/10.1109/TSE.2025.3649731","url":"https://dblp.org/rec/journals/tse/KsontiniFKK26"},
+"url":"URL#154530"
+},
+{
+"@score":"1",
+"@id":"154531",
+"info":{"authors":{"author":[{"@pid":"k/OrnaKupferman","text":"Orna Kupferman"},{"@pid":"272/6886","text":"Ofer Leshkowitz"}]},"title":"Synthesis With Guided Environments.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2013-2030","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/KupfermanL26","doi":"10.1109/TSE.2026.3686926","ee":"https://doi.org/10.1109/TSE.2026.3686926","url":"https://dblp.org/rec/journals/tse/KupfermanL26"},
+"url":"URL#154531"
+},
+{
+"@score":"1",
+"@id":"154532",
+"info":{"authors":{"author":[{"@pid":"337/0899","text":"Suwan Li"},{"@pid":"64/5155","text":"Lei Bu"},{"@pid":"207/8653","text":"Shangqing Liu"},{"@pid":"86/9673","text":"Guangdong Bai"},{"@pid":"312/7216","text":"Fuman Xie"},{"@pid":"c/KaiChen12","text":"Kai Chen 0012"},{"@pid":"303/6148","text":"Chang Yue"}]},"title":"When Voice Meets Touch: Conflict Analysis in Mobile Applications.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1015-1036","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiBLBXCY26","doi":"10.1109/TSE.2026.3656691","ee":"https://doi.org/10.1109/TSE.2026.3656691","url":"https://dblp.org/rec/journals/tse/LiBLBXCY26"},
+"url":"URL#154532"
+},
+{
+"@score":"1",
+"@id":"154533",
+"info":{"authors":{"author":[{"@pid":"135/9680","text":"Xiaochao Li"},{"@pid":"140/1938","text":"Aniruddha Bhattacharjya"},{"@pid":"31/2728","text":"Qianmu Li"},{"@pid":"73/1446","text":"MengChu Zhou"},{"@pid":"15/9858","text":"Remigiusz Wisniewski"},{"@pid":"154/7172","text":"Grzegorz Bazydlo"}]},"title":"A Novel Method for Vulnerability Detection Based on Fusion and Hyperbolic Neural Network Graphs.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"954-966","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiBLZWB26","doi":"10.1109/TSE.2026.3656129","ee":"https://doi.org/10.1109/TSE.2026.3656129","url":"https://dblp.org/rec/journals/tse/LiBLZWB26"},
+"url":"URL#154533"
+},
+{
+"@score":"1",
+"@id":"154534",
+"info":{"authors":{"author":[{"@pid":"125/9907-1","text":"Yuechen Li 0001"},{"@pid":"71/5252","text":"Kai-Yuan Cai"},{"@pid":"171/2320","text":"Beibei Yin"}]},"title":"A Dynamic Test Oracle for Quantum Programs With Separable Output States.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1568-1591","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiCY26","doi":"10.1109/TSE.2026.3670211","ee":"https://doi.org/10.1109/TSE.2026.3670211","url":"https://dblp.org/rec/journals/tse/LiCY26"},
+"url":"URL#154534"
+},
+{
+"@score":"1",
+"@id":"154535",
+"info":{"authors":{"author":[{"@pid":"48/9884-6","text":"Yiwei Li 0006"},{"@pid":"92/8473","text":"Jiaxin Liu"},{"@pid":"23/10811","text":"Liangze Yin"},{"@pid":"92/748-6","text":"Wei Dong 0006"},{"@pid":"66/5479-1","text":"Shanshan Li 0001"},{"@pid":"43/6657-18","text":"Jin Zhang 0018"}]},"title":"Hetrify+: Improving the Verification Efficiency of RISC-V Heterogeneous Programs via Memory Access Specialization.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2148-2172","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiLYDLZ26","doi":"10.1109/TSE.2026.3692469","ee":"https://doi.org/10.1109/TSE.2026.3692469","url":"https://dblp.org/rec/journals/tse/LiLYDLZ26"},
+"url":"URL#154535"
+},
+{
+"@score":"1",
+"@id":"154536",
+"info":{"authors":{"author":[{"@pid":"147/0516","text":"Wenke Li"},{"@pid":"163/6525","text":"Chengwei Liu"},{"@pid":"59/10222","text":"Yiran Zhang"},{"@pid":"426/3702","text":"Xuesen Lin"},{"@pid":"256/4032","text":"Suyuan Wang"},{"@pid":"25/3972-3","text":"Feng Wu 0003"},{"@pid":"74/6830","text":"Cai Fu"},{"@pid":"51/3710-3","text":"Yang Liu 0003"}]},"title":"CCMG: Enhancing Conventional Commit Message Generation With Hierarchical Context.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2303-2317","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiLZLWWFL26","doi":"10.1109/TSE.2026.3692869","ee":"https://doi.org/10.1109/TSE.2026.3692869","url":"https://dblp.org/rec/journals/tse/LiLZLWWFL26"},
+"url":"URL#154536"
+},
+{
+"@score":"1",
+"@id":"154537",
+"info":{"authors":{"author":[{"@pid":"351/8682","text":"Shuochuan Li"},{"@pid":"71/7089","text":"Zan Wang"},{"@pid":"97/6476-1","text":"Xiaoning Du 0001"},{"@pid":"28/1726","text":"Zhuo Wu"},{"@pid":"420/3310","text":"Jiuqiao Yu"},{"@pid":"04/4498-3","text":"Junjie Chen 0003"}]},"title":"Optimizing Knowledge Utilization for Multi-Intent Comment Generation With Large Language Models.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"6","pages":"1791-1804","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiWDWYC26","doi":"10.1109/TSE.2026.3687241","ee":"https://doi.org/10.1109/TSE.2026.3687241","url":"https://dblp.org/rec/journals/tse/LiWDWYC26"},
+"url":"URL#154537"
+},
+{
+"@score":"1",
+"@id":"154538",
+"info":{"authors":{"author":[{"@pid":"70/11398-6","text":"Qingyang Li 0006"},{"@pid":"138/0251","text":"Yibiao Yang"},{"@pid":"233/2019","text":"Maolin Sun"},{"@pid":"348/0991","text":"Jiangchang Wu"},{"@pid":"145/3943","text":"Qingkai Shi"},{"@pid":"06/3406","text":"Yuming Zhou"},{"@pid":"46/5742","text":"Baowen Xu"}]},"title":"Boosting Compiler Fault Localization: Getting the Best of Both Worlds by Fusing Dynamic and Historical Data.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1462-1477","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiYSWSZX26","doi":"10.1109/TSE.2026.3666208","ee":"https://doi.org/10.1109/TSE.2026.3666208","url":"https://dblp.org/rec/journals/tse/LiYSWSZX26"},
+"url":"URL#154538"
+},
+{
+"@score":"1",
+"@id":"154539",
+"info":{"authors":{"author":[{"@pid":"49/1510","text":"Xiaochen Li"},{"@pid":"238/7621","text":"Peiyu Zou"},{"@pid":"09/3214","text":"Hao Liu"},{"@pid":"186/6586","text":"Shikai Guo"},{"@pid":"85/6484","text":"Zhilei Ren"},{"@pid":"30/3790-1","text":"He Jiang 0001"}]},"title":"NSGen: A Template-Based Framework to Find Bugs in Computer-Aided Engineering Tools.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"6","pages":"1805-1822","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiZLGRJ26","doi":"10.1109/TSE.2026.3687867","ee":"https://doi.org/10.1109/TSE.2026.3687867","url":"https://dblp.org/rec/journals/tse/LiZLGRJ26"},
+"url":"URL#154539"
+},
+{
+"@score":"1",
+"@id":"154540",
+"info":{"authors":{"author":[{"@pid":"198/7764","text":"Yike Li"},{"@pid":"119/3246","text":"Yuxia Zhang"},{"@pid":"381/7105","text":"Qunhong Zeng"},{"@pid":"15/5412-6","text":"Lin Shi 0006"},{"@pid":"89/6413-3","text":"Xin Tan 0003"},{"@pid":"12/5838-6","text":"Tao Wang 0006"},{"@pid":"57/4768","text":"Yanjie Jiang"},{"@pid":"93/4010-3","text":"Hui Liu 0003"}]},"title":"An Empirical Study of Overlooked Code Review Comments in OSS Projects.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"5","pages":"1704-1718","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiZZSTWJL26","doi":"10.1109/TSE.2026.3681776","ee":"https://doi.org/10.1109/TSE.2026.3681776","url":"https://dblp.org/rec/journals/tse/LiZZSTWJL26"},
+"url":"URL#154540"
+},
+{
+"@score":"1",
+"@id":"154541",
+"info":{"authors":{"author":[{"@pid":"269/5198","text":"Wentao Liang"},{"@pid":"26/5329-1","text":"Xiang Ling 0001"},{"@pid":"81/3-24","text":"Chen Zhao 0024"},{"@pid":"96/10278","text":"Jingzheng Wu"},{"@pid":"168/9558","text":"Tianyue Luo"},{"@pid":"01/3269","text":"Yanjun Wu"}]},"title":"Detecting Malicious Packages in PyPI and NPM by Clustering Installation Scripts.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"36-53","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiangLZWLW26","doi":"10.1109/TSE.2025.3618952","ee":"https://doi.org/10.1109/TSE.2025.3618952","url":"https://dblp.org/rec/journals/tse/LiangLZWLW26"},
+"url":"URL#154541"
+},
+{
+"@score":"1",
+"@id":"154542",
+"info":{"authors":{"author":[{"@pid":"97/339-11","text":"Bo Lin 0011"},{"@pid":"219/1645","text":"Shangwen Wang"},{"@pid":"77/303","text":"Liqian Chen"},{"@pid":"81/8725","text":"Xiaoguang Mao"}]},"title":"Exploring the Security Threats of Knowledge Base Poisoning in Retrieval-Augmented Code Generation.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2250-2267","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LinWCM26","doi":"10.1109/TSE.2026.3689066","ee":"https://doi.org/10.1109/TSE.2026.3689066","url":"https://dblp.org/rec/journals/tse/LinWCM26"},
+"url":"URL#154542"
+},
+{
+"@score":"1",
+"@id":"154543",
+"info":{"authors":{"author":[{"@pid":"357/5293","text":"Yuchen Ling"},{"@pid":"243/7123","text":"Shengcheng Yu"},{"@pid":"15/7102","text":"Shuguang Chen"},{"@pid":"310/6167","text":"Liuming Wang"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"40/1902","text":"Wenbin Guo"},{"@pid":"49/1245-15","text":"Jia Liu 0015"},{"@pid":"86/541-1","text":"Zhenyu Chen 0001"}]},"title":"Human Cognitive Pattern Simulation for Crowdsourced Test Report Consistency Detection.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1094-1109","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LingYCWFGLC26","doi":"10.1109/TSE.2026.3659293","ee":"https://doi.org/10.1109/TSE.2026.3659293","url":"https://dblp.org/rec/journals/tse/LingYCWFGLC26"},
+"url":"URL#154543"
+},
+{
+"@score":"1",
+"@id":"154544",
+"info":{"authors":{"author":[{"@pid":"27/1902","text":"Changshu Liu"},{"@pid":"48/4792-59","text":"Yang Chen 0059"},{"@pid":"18/10505","text":"Reyhaneh Jabbarvand"}]},"title":"CodeMind: Evaluating Large Language Models for Implicit and Explicit Code Execution Reasoning.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2031-2046","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiuCJ26","doi":"10.1109/TSE.2026.3691250","ee":"https://doi.org/10.1109/TSE.2026.3691250","url":"https://dblp.org/rec/journals/tse/LiuCJ26"},
+"url":"URL#154544"
+},
+{
+"@score":"1",
+"@id":"154545",
+"info":{"authors":{"author":[{"@pid":"37/8541","text":"Xiaoxia Liu"},{"@pid":"00/9301","text":"Peng Di"},{"@pid":"74/3487-3","text":"Cong Li 0003"},{"@pid":"s/JunSun1","text":"Jun Sun 0001"},{"@pid":"18/3178-4","text":"Jingyi Wang 0004"}]},"title":"Efficient Function Orchestration for Large Language Models.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"411-427","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiuDLSW26","doi":"10.1109/TSE.2025.3619112","ee":"https://doi.org/10.1109/TSE.2025.3619112","url":"https://dblp.org/rec/journals/tse/LiuDLSW26"},
+"url":"URL#154545"
+},
+{
+"@score":"1",
+"@id":"154546",
+"info":{"authors":{"author":[{"@pid":"07/6773-20","text":"Shuo Liu 0020"},{"@pid":"86/7853","text":"Jacky Keung"},{"@pid":"22/3510-1","text":"Zhi Jin 0001"},{"@pid":"70/2539-22","text":"Zhen Yang 0022"},{"@pid":"67/5807-32","text":"Fang Liu 0032"},{"@pid":"55/2270-145","text":"Hao Zhang 0145"}]},"title":"An Empirical Study of Parameter-Efficient Fine-Tuning in Code Change Learning and Beyond.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"3-21","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiuKJYLZ26","doi":"10.1109/TSE.2025.3637335","ee":"https://doi.org/10.1109/TSE.2025.3637335","url":"https://dblp.org/rec/journals/tse/LiuKJYLZ26"},
+"url":"URL#154546"
+},
+{
+"@score":"1",
+"@id":"154547",
+"info":{"authors":{"author":[{"@pid":"67/5807-32","text":"Fang Liu 0032"},{"@pid":"51/3710-3","text":"Yang Liu 0003"},{"@pid":"15/5412-6","text":"Lin Shi 0006"},{"@pid":"70/2539-22","text":"Zhen Yang 0022"},{"@pid":"89/5992-29","text":"Li Zhang 0029"},{"@pid":"157/0413","text":"Xiaoli Lian"},{"@pid":"357/8216","text":"Zhongqi Li"},{"@pid":"21/11039","text":"Yuchi Ma"}]},"title":"Beyond Functional Correctness: Exploring Hallucinations in LLM-Generated Code.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1037-1055","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiuLSYZLLM26","doi":"10.1109/TSE.2026.3657432","ee":"https://doi.org/10.1109/TSE.2026.3657432","url":"https://dblp.org/rec/journals/tse/LiuLSYZLLM26"},
+"url":"URL#154547"
+},
+{
+"@score":"1",
+"@id":"154548",
+"info":{"authors":{"author":[{"@pid":"96/2615-12","text":"Ye Liu 0012"},{"@pid":"264/6579","text":"Yuqing Niu"},{"@pid":"133/4489-1","text":"Chengyan Ma 0001"},{"@pid":"225/2691","text":"Ruidong Han"},{"@pid":"32/32-14","text":"Wei Ma 0014"},{"@pid":"59/871-8","text":"Yi Li 0008"},{"@pid":"60/206","text":"Debin Gao"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"Towards Secure Program Partitioning for Smart Contracts With LLM&apos;s In-Context Learning.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1549-1567","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiuNMHMLGL26","doi":"10.1109/TSE.2026.3668858","ee":"https://doi.org/10.1109/TSE.2026.3668858","url":"https://dblp.org/rec/journals/tse/LiuNMHMLGL26"},
+"url":"URL#154548"
+},
+{
+"@score":"1",
+"@id":"154549",
+"info":{"authors":{"author":[{"@pid":"97/2274-130","text":"Yu Liu 0130"},{"@pid":"156/1172","text":"Yahui Song"},{"@pid":"351/7622","text":"Martin Mirchev"},{"@pid":"04/5884","text":"Abhik Roychoudhury"}]},"title":"Computation Tree Logic Guided Program Repair.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"321-337","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/LiuSMR26","doi":"10.1109/TSE.2025.3625772","ee":"https://doi.org/10.1109/TSE.2025.3625772","url":"https://dblp.org/rec/journals/tse/LiuSMR26"},
+"url":"URL#154549"
+},
+{
+"@score":"1",
+"@id":"154550",
+"info":{"authors":{"author":[{"@pid":"46/9231","text":"Zihan Liu"},{"@pid":"391/1922","text":"Ruinan Zeng"},{"@pid":"52/645-2","text":"Dongxia Wang 0002"},{"@pid":"391/3845","text":"Gengyun Peng"},{"@pid":"37/8541","text":"Xiaoxia Liu"},{"@pid":"61/3234","text":"Qiang Liu"},{"@pid":"85/670-3","text":"Peiyu Liu 0003"},{"@pid":"122/3593","text":"Wenhai Wang"},{"@pid":"18/3178-4","text":"Jingyi Wang 0004"}]},"title":"Agents4PLC: Automating Closed-Loop PLC Code Generation and Verification in Industrial Control Systems Using LLM-Based Agents.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"5","pages":"1672-1687","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiuZWPLLLWW26","doi":"10.1109/TSE.2026.3667895","ee":"https://doi.org/10.1109/TSE.2026.3667895","url":"https://dblp.org/rec/journals/tse/LiuZWPLLLWW26"},
+"url":"URL#154550"
+},
+{
+"@score":"1",
+"@id":"154551",
+"info":{"authors":{"author":[{"@pid":"35/2899-12","text":"Han Liu 0012"},{"@pid":"07/314-87","text":"Jian Zhang 0087"},{"@pid":"200/7275","text":"Cen Zhang"},{"@pid":"96/6053","text":"Xiaohan Zhang"},{"@pid":"219/9925-2","text":"Kaixuan Li 0002"},{"@pid":"180/8218-1","text":"Sen Chen 0001"},{"@pid":"55/4730-1","text":"Shang-Wei Lin 0001"},{"@pid":"11/1917","text":"Yixiang Chen 0001"},{"@pid":"72/3476-1","text":"Xinghua Li 0001"},{"@pid":"51/3710-3","text":"Yang Liu 0003"}]},"title":"DeepFWI: Identifying Bug-Sensitive Warnings With Multi-Modal Code-Warning Semantics.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"5","pages":"1756-1772","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LiuZZZLCLCLL26","doi":"10.1109/TSE.2026.3678424","ee":"https://doi.org/10.1109/TSE.2026.3678424","url":"https://dblp.org/rec/journals/tse/LiuZZZLCLCLL26"},
+"url":"URL#154551"
+},
+{
+"@score":"1",
+"@id":"154552",
+"info":{"authors":{"author":[{"@pid":"397/5365","text":"Zhangbo Long"},{"@pid":"184/0402","text":"Letian Sha"},{"@pid":"27/586-3","text":"Yan Lin 0003"},{"@pid":"222/1261","text":"Peijie Sun"},{"@pid":"22/6402","text":"Haiping Huang"},{"@pid":"91/8079-1","text":"Fu Xiao 0001"},{"@pid":"139/4288","text":"Zhiquan Liu 0001"}]},"title":"MalElves: Reinforcement Learning-Driven Adversarial Example Generation for Evading Cross-Platform ELF Malware Detection.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2318-2334","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/LongSLSHXL26","doi":"10.1109/TSE.2026.3693254","ee":"https://doi.org/10.1109/TSE.2026.3693254","url":"https://dblp.org/rec/journals/tse/LongSLSHXL26"},
+"url":"URL#154552"
+},
+{
+"@score":"1",
+"@id":"154553",
+"info":{"authors":{"author":[{"@pid":"430/8568","text":"Chandra Maddila"},{"@pid":"367/9567","text":"Adam Tait"},{"@pid":"56/947","text":"Claire Chang"},{"@pid":"20/2560","text":"Daniel Cheng"},{"@pid":"296/2632","text":"Nauman Ahmad"},{"@pid":"65/7449","text":"Vijayaraghavan Murali"},{"@pid":"205/2375","text":"Marshall Roch"},{"@pid":"413/4461","text":"Arnaud Avondet"},{"@pid":"413/4252","text":"Aaron Meltzer"},{"@pid":"413/4599","text":"Victor Montalvao"},{"@pid":"413/4460","text":"Michael Hopko"},{"@pid":"176/5549","text":"Chris Waterson"},{"@pid":"220/5515","text":"Parth Thakkar"},{"@pid":"348/0453","text":"Renuka Fernandez"},{"@pid":"309/6398","text":"Kristian Kristensen"},{"@pid":"413/4183","text":"Sivan Barzily"},{"@pid":"170/8048","text":"Sherry Chen"},{"@pid":"00/6243","text":"Rui Abreu 0001"},{"@pid":"91/1758","text":"Nachiappan Nagappan"},{"@pid":"413/4688","text":"Payam Shodjai"},{"@pid":"280/9728","text":"Killian Murphy"},{"@pid":"413/4771","text":"James Everingham"},{"@pid":"413/4609","text":"Aparna Ramani"},{"@pid":"20/1971","text":"Peter C. Rigby"}]},"title":"Agentic Program Repair From Test Failures at Scale: A Neuro-Symbolic Approach With Static Analysis and Test Execution Feedback.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2446-2462","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/MaddilaTCCAMRAMMHWTFKBC26","doi":"10.1109/TSE.2026.3696849","ee":"https://doi.org/10.1109/TSE.2026.3696849","url":"https://dblp.org/rec/journals/tse/MaddilaTCCAMRAMMHWTFKBC26"},
+"url":"URL#154553"
+},
+{
+"@score":"1",
+"@id":"154554",
+"info":{"authors":{"author":[{"@pid":"292/8347","text":"Tarek Mahmud"},{"@pid":"67/2554-4","text":"Bin Duan 0004"},{"@pid":"28/6889","text":"Meiru Che"},{"@pid":"353/0646","text":"Awatif Yasmin"},{"@pid":"n/AnneHHNgu","text":"Anne H. H. Ngu"},{"@pid":"43/3366-1","text":"Guowei Yang 0001"}]},"title":"Automated Update of Android Deprecated API Usages With Large Language Models.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"70-85","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/MahmudDCYNY26","doi":"10.1109/TSE.2025.3627897","ee":"https://doi.org/10.1109/TSE.2025.3627897","url":"https://dblp.org/rec/journals/tse/MahmudDCYNY26"},
+"url":"URL#154554"
+},
+{
+"@score":"1",
+"@id":"154555",
+"info":{"authors":{"author":[{"@pid":"400/6504","text":"Md Afif Al Mamun"},{"@pid":"49/4012","text":"Gias Uddin 0001"},{"@pid":"145/3657","text":"Lan Xia"},{"@pid":"165/2420","text":"Longyu Zhang"}]},"title":"TriagerX: Dual Transformers for Bug Triaging Tasks With Content and Interaction Based Rankings.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"6","pages":"1842-1857","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/MamunUXZ26","doi":"10.1109/TSE.2026.3685573","ee":"https://doi.org/10.1109/TSE.2026.3685573","url":"https://dblp.org/rec/journals/tse/MamunUXZ26"},
+"url":"URL#154555"
+},
+{
+"@score":"1",
+"@id":"154556",
+"info":{"authors":{"author":[{"@pid":"247/7315","text":"Alberto Martin-Lopez"},{"@pid":"283/4819","text":"Rosalia Tufano"},{"@pid":"318/1211","text":"Emanuela Guglielmi"},{"@pid":"139/5712","text":"Ana Belén Sánchez"},{"@pid":"297/3474","text":"Ana Lourdes Sanz"},{"@pid":"183/2560","text":"Simone Scalabrino"},{"@pid":"18/6986","text":"Rocco Oliveto"},{"@pid":"97/1263","text":"Sergio Segura"},{"@pid":"09/8523","text":"Gabriele Bavota"}]},"title":"More Code, Less Understanding? On the Impact of AI Assistants on Developers&apos; Productivity and Code Ownership.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2173-2187","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/MartinLopezTGSSSOSB26","doi":"10.1109/TSE.2026.3679627","ee":"https://doi.org/10.1109/TSE.2026.3679627","url":"https://dblp.org/rec/journals/tse/MartinLopezTGSSSOSB26"},
+"url":"URL#154556"
+},
+{
+"@score":"1",
+"@id":"154557",
+"info":{"authors":{"author":[{"@pid":"246/5331","text":"Ruijie Meng"},{"@pid":"74/3123","text":"Gregory J. Duck"},{"@pid":"04/5884","text":"Abhik Roychoudhury"}]},"title":"Large Language Model Assisted Hybrid Fuzzing.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2367-2382","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/MengDR26","doi":"10.1109/TSE.2026.3694408","ee":"https://doi.org/10.1109/TSE.2026.3694408","url":"https://dblp.org/rec/journals/tse/MengDR26"},
+"url":"URL#154557"
+},
+{
+"@score":"1",
+"@id":"154558",
+"info":{"authors":{"author":[{"@pid":"218/5770","text":"Mark Huasong Meng"},{"@pid":"122/7526","text":"Chuan Yan"},{"@pid":"405/4651","text":"Qing Zhang 0023"},{"@pid":"132/7882","text":"Zeyu Wang"},{"@pid":"171/1258","text":"Kailong Wang 0001"},{"@pid":"71/11239","text":"Sin G. Teo"},{"@pid":"86/9673","text":"Guangdong Bai"},{"@pid":"64/7695-1","text":"Jin Song Dong 0001"}]},"title":"Assessing Privacy Disclosure Compliance of Android Third-Party SDKs.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"1995-2012","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/MengYZWWTBD26","doi":"10.1109/TSE.2026.3676979","ee":"https://doi.org/10.1109/TSE.2026.3676979","url":"https://dblp.org/rec/journals/tse/MengYZWWTBD26"},
+"url":"URL#154558"
+},
+{
+"@score":"1",
+"@id":"154559",
+"info":{"authors":{"author":[{"@pid":"247/6369","text":"Yanzhou Mu"},{"@pid":"66/4610","text":"Rong Wang"},{"@pid":"154/5678","text":"Juan Zhai"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"64/3062-5","text":"Xiang Chen 0005"},{"@pid":"335/2682","text":"Peiran Yang"},{"@pid":"356/8697","text":"Zhixiang Cao"},{"@pid":"269/8075","text":"Ruixiang Qian"},{"@pid":"72/792-2","text":"Shaoyu Yang 0002"},{"@pid":"86/541-1","text":"Zhenyu Chen 0001"}]},"title":"Deep Learning Framework Testing via Model Mutation: How Far Are We?","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"835-854","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/MuWZFCYCQYC26","doi":"10.1109/TSE.2026.3651022","ee":"https://doi.org/10.1109/TSE.2026.3651022","url":"https://dblp.org/rec/journals/tse/MuWZFCYCQYC26"},
+"url":"URL#154559"
+},
+{
+"@score":"1",
+"@id":"154560",
+"info":{"authors":{"author":[{"@pid":"304/7006","text":"Meetesh Nevendra"},{"@pid":"38/6594","text":"Rahul Shrivastava"}]},"title":"Federated and Privacy-Preserving Cross-Project Defect Prediction With Heterogeneous Features.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2268-2281","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/NevendraS26","doi":"10.1109/TSE.2026.3692541","ee":"https://doi.org/10.1109/TSE.2026.3692541","url":"https://dblp.org/rec/journals/tse/NevendraS26"},
+"url":"URL#154560"
+},
+{
+"@score":"1",
+"@id":"154561",
+"info":{"authors":{"author":[{"@pid":"225/5752","text":"Kaiwen Ning"},{"@pid":"181/3422","text":"Jiachi Chen"},{"@pid":"11/2983","text":"Jingwen Zhang"},{"@pid":"64/6025-121","text":"Wei Li 0121"},{"@pid":"278/4418","text":"Zexu Wang"},{"@pid":"13/10217-2","text":"Yuming Feng 0002"},{"@pid":"z/WeizheZhang","text":"Weizhe Zhang"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"}]},"title":"Defining and Detecting the Defects of Large Language Model-Based Autonomous Agents.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1074-1093","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/NingCZLWFZZ26","doi":"10.1109/TSE.2026.3658554","ee":"https://doi.org/10.1109/TSE.2026.3658554","url":"https://dblp.org/rec/journals/tse/NingCZLWFZZ26"},
+"url":"URL#154561"
+},
+{
+"@score":"1",
+"@id":"154562",
+"info":{"authors":{"author":[{"@pid":"252/5277","text":"Vikram Nitin"},{"@pid":"138/9821","text":"Rahul Krishna"},{"@pid":"398/1283","text":"Luiz Lemos do Valle"},{"@pid":"74/1969","text":"Baishakhi Ray"}]},"title":"C2SaferRust: Transforming C Projects Into Safer Rust With NeuroSymbolic Techniques.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"618-630","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/NitinKVR26","doi":"10.1109/TSE.2025.3641486","ee":"https://doi.org/10.1109/TSE.2025.3641486","url":"https://dblp.org/rec/journals/tse/NitinKVR26"},
+"url":"URL#154562"
+},
+{
+"@score":"1",
+"@id":"154563",
+"info":{"authors":{"author":[{"@pid":"168/6291","text":"Bridget Nyirongo"},{"@pid":"57/4768","text":"Yanjie Jiang"},{"@pid":"119/3246","text":"Yuxia Zhang"},{"@pid":"93/4010-3","text":"Hui Liu 0003"}]},"title":"Extracting Conditional Expressions as Local Variables: Frequency, Motivation, and Automated Recommendation.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2507-2527","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/NyirongoJZL26","doi":"10.1109/TSE.2026.3700827","ee":"https://doi.org/10.1109/TSE.2026.3700827","url":"https://dblp.org/rec/journals/tse/NyirongoJZL26"},
+"url":"URL#154563"
+},
+{
+"@score":"1",
+"@id":"154564",
+"info":{"authors":{"author":[{"@pid":"420/0521","text":"Shiwen Ou"},{"@pid":"156/2830-2","text":"Yuwei Li 0002"},{"@pid":"04/1781","text":"Lu Yu"},{"@pid":"264/6729","text":"Chengkun Wei"},{"@pid":"334/1572","text":"Tingke Wen"},{"@pid":"243/5138","text":"Qiangpu Chen"},{"@pid":"87/1254-53","text":"Yu Chen 0053"},{"@pid":"420/0267","text":"Haizhi Tang"},{"@pid":"270/5744","text":"Zulie Pan"}]},"title":"MirrorFuzz: Leveraging LLM and Shared Bugs for Deep Learning Framework APIs Fuzzing.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"360-375","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/OuLYWWCCTP26","doi":"10.1109/TSE.2025.3619966","ee":"https://doi.org/10.1109/TSE.2025.3619966","url":"https://dblp.org/rec/journals/tse/OuLYWWCCTP26"},
+"url":"URL#154564"
+},
+{
+"@score":"1",
+"@id":"154565",
+"info":{"authors":{"author":[{"@pid":"273/7478","text":"Zhongqiang Pan"},{"@pid":"142/1532","text":"Chuanyi Li"},{"@pid":"314/6736","text":"Wenkang Zhong"},{"@pid":"36/4256-3","text":"Bin Luo 0003"},{"@pid":"67/3142","text":"Vincent Ng 0001"}]},"title":"P-NPR: Practical Neural Program Repair via Learning to Ensemble.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"1980-1994","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/PanLZLN26","doi":"10.1109/TSE.2026.3687916","ee":"https://doi.org/10.1109/TSE.2026.3687916","url":"https://dblp.org/rec/journals/tse/PanLZLN26"},
+"url":"URL#154565"
+},
+{
+"@score":"1",
+"@id":"154566",
+"info":{"authors":{"author":[{"@pid":"201/1655","text":"Mahsa Panahandeh"},{"@pid":"54/10412","text":"Naser Ezzati-Jivan"},{"@pid":"70/2136","text":"Abdelwahab Hamou-Lhadj"},{"@pid":"44/7043-1","text":"James Miller 0001"}]},"title":"CARE: Context Aware Root Cause Identification Using Distributed Traces and Profiling Metrics.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"691-715","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/PanahandehEHM26","doi":"10.1109/TSE.2025.3645143","ee":"https://doi.org/10.1109/TSE.2025.3645143","url":"https://dblp.org/rec/journals/tse/PanahandehEHM26"},
+"url":"URL#154566"
+},
+{
+"@score":"1",
+"@id":"154567",
+"info":{"authors":{"author":{"@pid":"98/6514","text":"Mauro Pezzè"}},"title":"A Journal for the Second Quarter of the Century.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"1-2","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/Pezze26","doi":"10.1109/TSE.2025.3645834","ee":"https://doi.org/10.1109/TSE.2025.3645834","url":"https://dblp.org/rec/journals/tse/Pezze26"},
+"url":"URL#154567"
+},
+{
+"@score":"1",
+"@id":"154568",
+"info":{"authors":{"author":[{"@pid":"156/1967","text":"Ivens Da Silva Portugal"},{"@pid":"a/PauloSCAlencar","text":"Paulo Alencar 0001"},{"@pid":"c/DonaldDCowan","text":"Donald D. Cowan"}]},"title":"Agentic Recommender Systems: A Systematic Literature Review.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1234-1264","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/PortugalAC26","doi":"10.1109/TSE.2026.3657900","ee":"https://doi.org/10.1109/TSE.2026.3657900","url":"https://dblp.org/rec/journals/tse/PortugalAC26"},
+"url":"URL#154568"
+},
+{
+"@score":"1",
+"@id":"154569",
+"info":{"authors":{"author":[{"@pid":"150/6029","text":"Giovanni Quattrocchi"},{"@pid":"75/2365","text":"Liliana Pasquale"},{"@pid":"92/1332","text":"Paola Spoletini"},{"@pid":"b/LucianoBaresi","text":"Luciano Baresi"}]},"title":"Can LLMs Generate User Stories and Assess Their Quality?","venue":"IEEE Trans. Software Eng.","volume":"52","number":"5","pages":"1773-1790","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/QuattrocchiPSB26","doi":"10.1109/TSE.2026.3670612","ee":"https://doi.org/10.1109/TSE.2026.3670612","url":"https://dblp.org/rec/journals/tse/QuattrocchiPSB26"},
+"url":"URL#154569"
+},
+{
+"@score":"1",
+"@id":"154570",
+"info":{"authors":{"author":[{"@pid":"431/2819","text":"Yijie Ruan"},{"@pid":"25/2165-2","text":"Zhipeng Gao 0002"},{"@pid":"181/3422","text":"Jiachi Chen"},{"@pid":"161/1073","text":"Lingfeng Bao"},{"@pid":"95/6761","text":"Xiaohu Yang 0001"}]},"title":"Improving Gas Efficiency in Smart Contracts: Data-Driven Insights and LLM-Assisted Remediation.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1056-1073","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/RuanGCBY26","doi":"10.1109/TSE.2026.3658163","ee":"https://doi.org/10.1109/TSE.2026.3658163","url":"https://dblp.org/rec/journals/tse/RuanGCBY26"},
+"url":"URL#154570"
+},
+{
+"@score":"1",
+"@id":"154571",
+"info":{"authors":{"author":[{"@pid":"419/6415","text":"Marie Salomon"},{"@pid":"322/9409","text":"Ekaterina Koshchenko"},{"@pid":"340/4158","text":"Agnia Sergeyuk"},{"@pid":"18/1889","text":"Reid Holmes"},{"@pid":"95/712","text":"Gail C. Murphy"},{"@pid":"67/6766-1","text":"Thomas Fritz 0001"}]},"title":"From Disruptions to Discussions: How GenAI Impacts Human Interactions in Software Development.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2095-2110","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SalomonKSHMF26","doi":"10.1109/TSE.2026.3655626","ee":"https://doi.org/10.1109/TSE.2026.3655626","url":"https://dblp.org/rec/journals/tse/SalomonKSHMF26"},
+"url":"URL#154571"
+},
+{
+"@score":"1",
+"@id":"154572",
+"info":{"authors":{"author":[{"@pid":"211/6908-1","text":"Aman Sharma 0001"},{"@pid":"57/3320","text":"Benoit Baudry"},{"@pid":"62/5292","text":"Martin Monperrus"}]},"title":"Causes and Canonicalization of Unreproducible Builds in Java.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"54-69","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/SharmaBM26","doi":"10.1109/TSE.2025.3627891","ee":"https://doi.org/10.1109/TSE.2025.3627891","url":"https://dblp.org/rec/journals/tse/SharmaBM26"},
+"url":"URL#154572"
+},
+{
+"@score":"1",
+"@id":"154573",
+"info":{"authors":{"author":[{"@pid":"363/4842","text":"Ziyue Shi"},{"@pid":"14/1915-7","text":"Junjie Wang 0007"},{"@pid":"151/4762","text":"Yuejun Guo 0001"},{"@pid":"127/0713","text":"Xiaofei Xie"},{"@pid":"93/5629","text":"Qiang Hu"},{"@pid":"73/10839","text":"Maxime Cordy"},{"@pid":"180/8218-1","text":"Sen Chen 0001"},{"@pid":"00/7677","text":"Mike Papadakis"},{"@pid":"95/5206","text":"Yves Le Traon"},{"@pid":"43/6243","text":"Yongqiang Lyu 0001"}]},"title":"CodeS+: Towards Assessing the Generalization Ability of Code Models Under Distribution Shift.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1515-1530","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ShiWGXHCCPTL26","doi":"10.1109/TSE.2026.3668096","ee":"https://doi.org/10.1109/TSE.2026.3668096","url":"https://dblp.org/rec/journals/tse/ShiWGXHCCPTL26"},
+"url":"URL#154573"
+},
+{
+"@score":"1",
+"@id":"154574",
+"info":{"authors":{"author":[{"@pid":"37/6330","text":"Tatsuya Shirai"},{"@pid":"39/11368","text":"Olivier Nourry"},{"@pid":"155/4339","text":"Yutaro Kashiwa"},{"@pid":"124/2899","text":"Kenji Fujiwara"},{"@pid":"88/3251","text":"Yasutaka Kamei"},{"@pid":"44/6147","text":"Hajimu Iida"}]},"title":"Large-Scale Empirical Analysis of Continuous Fuzzing: Insights From 1 Million Fuzzing Sessions.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2047-2063","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ShiraiNKFKI26","doi":"10.1109/TSE.2026.3683879","ee":"https://doi.org/10.1109/TSE.2026.3683879","url":"https://dblp.org/rec/journals/tse/ShiraiNKFKI26"},
+"url":"URL#154574"
+},
+{
+"@score":"1",
+"@id":"154575",
+"info":{"authors":{"author":[{"@pid":"431/2953","text":"Minyu Shu"},{"@pid":"28/6694","text":"Meng Fan"},{"@pid":"119/3246","text":"Yuxia Zhang"},{"@pid":"12/5838-6","text":"Tao Wang 0006"},{"@pid":"93/4010-3","text":"Hui Liu 0003"}]},"title":"A Deep Dive Into Deprecation Declarations in the Rust Package Ecosystem.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"1145-1161","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/ShuFZWL26","doi":"10.1109/TSE.2026.3660015","ee":"https://doi.org/10.1109/TSE.2026.3660015","url":"https://dblp.org/rec/journals/tse/ShuFZWL26"},
+"url":"URL#154575"
+},
+{
+"@score":"1",
+"@id":"154576",
+"info":{"authors":{"author":[{"@pid":"427/2819","text":"Dipender Singh"},{"@pid":"06/5441-4","text":"Sandeep Kumar 0004"}]},"title":"Adaptive Spectral Clustering and Structural Alignment for Cross-Project Defect Prediction.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1478-1494","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SinghK26","doi":"10.1109/TSE.2026.3667334","ee":"https://doi.org/10.1109/TSE.2026.3667334","url":"https://dblp.org/rec/journals/tse/SinghK26"},
+"url":"URL#154576"
+},
+{
+"@score":"1",
+"@id":"154577",
+"info":{"authors":{"author":[{"@pid":"23/1961","text":"Hao Song"},{"@pid":"181/6493","text":"Yiming Shen"},{"@pid":"392/2941","text":"Wenxuan Luo"},{"@pid":"409/8011","text":"Leixin Guo"},{"@pid":"19/1766-2","text":"Ting Chen 0002"},{"@pid":"301/5814","text":"Jiashui Wang"},{"@pid":"45/2422-2","text":"Beibei Li 0002"},{"@pid":"26/3075-1","text":"Xiaosong Zhang 0001"},{"@pid":"181/3422","text":"Jiachi Chen"}]},"title":"Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol (MCP) Ecosystem.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2410-2426","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SongSLGCWLZC26","doi":"10.1109/TSE.2026.3694876","ee":"https://doi.org/10.1109/TSE.2026.3694876","url":"https://dblp.org/rec/journals/tse/SongSLGCWLZC26"},
+"url":"URL#154577"
+},
+{
+"@score":"1",
+"@id":"154578",
+"info":{"authors":{"author":[{"@pid":"312/9461","text":"Shiwen Song"},{"@pid":"127/0713","text":"Xiaofei Xie"},{"@pid":"39/10651","text":"Ruitao Feng"},{"@pid":"67/398","text":"Qi Guo"},{"@pid":"180/8218-1","text":"Sen Chen 0001"}]},"title":"FCGHunter: Towards Evaluating Robustness of Graph-Based Android Malware Detection.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"428-448","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SongXFGC26","doi":"10.1109/TSE.2025.3626788","ee":"https://doi.org/10.1109/TSE.2025.3626788","url":"https://dblp.org/rec/journals/tse/SongXFGC26"},
+"url":"URL#154578"
+},
+{
+"@score":"1",
+"@id":"154579",
+"info":{"authors":{"author":[{"@pid":"257/7965","text":"Juliana Gonçalves de Souza"},{"@pid":"431/2881","text":"Remy Egloff"},{"@pid":"67/6766-1","text":"Thomas Fritz 0001"},{"@pid":"153/5417","text":"André N. Meyer"}]},"title":"TaskSnap: One Task at a Time With Snapshots.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"3","pages":"984-999","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SouzaEFM26","doi":"10.1109/TSE.2026.3656405","ee":"https://doi.org/10.1109/TSE.2026.3656405","url":"https://dblp.org/rec/journals/tse/SouzaEFM26"},
+"url":"URL#154579"
+},
+{
+"@score":"1",
+"@id":"154580",
+"info":{"authors":{"author":[{"@pid":"08/7091","text":"Klaas-Jan Stol"},{"@pid":"78/9660","text":"Viktoria Stray"},{"@pid":"26/6303","text":"Nils Brede Moe"},{"@pid":"287/9576","text":"Tor Sporsem"}]},"title":"Onboarding Software Professionals in a Hybrid World.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2383-2409","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/StolSMS26","doi":"10.1109/TSE.2026.3694572","ee":"https://doi.org/10.1109/TSE.2026.3694572","url":"https://dblp.org/rec/journals/tse/StolSMS26"},
+"url":"URL#154580"
+},
+{
+"@score":"1",
+"@id":"154581",
+"info":{"authors":{"author":[{"@pid":"377/3520","text":"Cristina Stratan"},{"@pid":"232/2668","text":"Claudio Mandrioli"},{"@pid":"b/DomenicoBianculli","text":"Domenico Bianculli"}]},"title":"Diagnosing Violations of State-Based Specifications in iCFTL.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1495-1514","year":"2026","type":"Journal Articles","access":"open","key":"journals/tse/StratanMB26","doi":"10.1109/TSE.2026.3667445","ee":"https://doi.org/10.1109/TSE.2026.3667445","url":"https://dblp.org/rec/journals/tse/StratanMB26"},
+"url":"URL#154581"
+},
+{
+"@score":"1",
+"@id":"154582",
+"info":{"authors":{"author":[{"@pid":"246/6651","text":"Baicai Sun"},{"@pid":"04/10049","text":"Lina Gong"},{"@pid":"196/5083-1","text":"Yinan Guo 0001"},{"@pid":"15/394","text":"Dunwei Gong"},{"@pid":"135/5425","text":"Gaige Wang"}]},"title":"Low-Cost Testing for Path Coverage of MPI Programs Using Surrogate-Assisted Changeable Multi-Objective Optimization.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"116-136","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SunGGGW26","doi":"10.1109/TSE.2025.3635120","ee":"https://doi.org/10.1109/TSE.2025.3635120","url":"https://dblp.org/rec/journals/tse/SunGGGW26"},
+"url":"URL#154582"
+},
+{
+"@score":"1",
+"@id":"154583",
+"info":{"authors":{"author":[{"@pid":"88/6657-4","text":"Weifeng Sun 0004"},{"@pid":"401/9272","text":"Naiqi Huang"},{"@pid":"131/4289-1","text":"Meng Yan 0001"},{"@pid":"12/4049-6","text":"Li Huang 0006"},{"@pid":"15/3235-2","text":"Zhongxin Liu 0002"},{"@pid":"82/1364-4","text":"Xiao Liu 0004"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"Cost-Effective Adversarial Attacks Against Code LLM With Model Attention.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1371-1390","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SunHYHLLL26","doi":"10.1109/TSE.2026.3663143","ee":"https://doi.org/10.1109/TSE.2026.3663143","url":"https://dblp.org/rec/journals/tse/SunHYHLLL26"},
+"url":"URL#154583"
+},
+{
+"@score":"1",
+"@id":"154584",
+"info":{"authors":{"author":[{"@pid":"34/7346","text":"Kexin Sun"},{"@pid":"124/2236","text":"Hongyu Kuang"},{"@pid":"145/3950","text":"Sebastian Baltes"},{"@pid":"05/3403-16","text":"Xin Zhou 0016"},{"@pid":"161/9602","text":"He Zhang 0001"},{"@pid":"67/3058","text":"Xiaoxing Ma"},{"@pid":"07/9106","text":"Guoping Rong"},{"@pid":"29/6082","text":"Dong Shao"},{"@pid":"29/1074","text":"Christoph Treude"}]},"title":"Does AI Code Review Lead to Code Changes? A Case Study of GitHub Actions.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"7","pages":"2111-2126","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SunKBZZMRST26","doi":"10.1109/TSE.2026.3688237","ee":"https://doi.org/10.1109/TSE.2026.3688237","url":"https://dblp.org/rec/journals/tse/SunKBZZMRST26"},
+"url":"URL#154584"
+},
+{
+"@score":"1",
+"@id":"154585",
+"info":{"authors":{"author":[{"@pid":"130/4618","text":"Simin Sun"},{"@pid":"16/5647","text":"Miroslaw Staron"}]},"title":"Literate Programming With LLMs? - A Study on Rosetta Code and CodeNet.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"2","pages":"468-487","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SunS26","doi":"10.1109/TSE.2025.3629828","ee":"https://doi.org/10.1109/TSE.2025.3629828","url":"https://dblp.org/rec/journals/tse/SunS26"},
+"url":"URL#154585"
+},
+{
+"@score":"1",
+"@id":"154586",
+"info":{"authors":{"author":[{"@pid":"257/9837","text":"Chico Sundermann"},{"@pid":"355/1314","text":"Stefan Vill"},{"@pid":"226/7719","text":"Elias Kuiter"},{"@pid":"157/3757","text":"Sebastian Krieter"},{"@pid":"04/7056","text":"Thomas Thüm"},{"@pid":"52/733","text":"Matthias Tichy"}]},"title":"Tackling Expressive Feature-Modeling Constructs With Pseudo-Boolean d-DNNF Compilation.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2427-2445","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/SundermannVKKTT26","doi":"10.1109/TSE.2026.3696093","ee":"https://doi.org/10.1109/TSE.2026.3696093","url":"https://dblp.org/rec/journals/tse/SundermannVKKTT26"},
+"url":"URL#154586"
+},
+{
+"@score":"1",
+"@id":"154587",
+"info":{"authors":{"author":[{"@pid":"337/0469","text":"Hamed Taherkhani"},{"@pid":"254/4026","text":"Jiho Shin"},{"@pid":"435/1343","text":"Muhammad Ammar Tahir"},{"@pid":"215/7735","text":"Md Rakib Hossain Misu"},{"@pid":"176/7951","text":"Vineet Sunil Gattani"},{"@pid":"92/4860","text":"Hadi Hemmati"}]},"title":"Toward Automated Validation of Language Model Synthesized Test Cases Using Semantic Entropy.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1426-1445","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/TaherkhaniSTMGH26","doi":"10.1109/TSE.2026.3664287","ee":"https://doi.org/10.1109/TSE.2026.3664287","url":"https://dblp.org/rec/journals/tse/TaherkhaniSTMGH26"},
+"url":"URL#154587"
+},
+{
+"@score":"1",
+"@id":"154588",
+"info":{"authors":{"author":[{"@pid":"89/6413-3","text":"Xin Tan 0003"},{"@pid":"29/5175","text":"Bo Hou"},{"@pid":"17/7047","text":"Xianjun Ni"},{"@pid":"119/3246","text":"Yuxia Zhang"},{"@pid":"68/1974-5","text":"Jing Jiang 0005"},{"@pid":"07/4732-1","text":"Minghui Zhou 0001"},{"@pid":"89/5992-29","text":"Li Zhang 0029"}]},"title":"Facilitating Wise Decision-Making for Bounty Backers in Open Source Software Communities.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"266-285","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/TanHNZJZZ26","doi":"10.1109/TSE.2025.3633310","ee":"https://doi.org/10.1109/TSE.2025.3633310","url":"https://dblp.org/rec/journals/tse/TanHNZJZZ26"},
+"url":"URL#154588"
+},
+{
+"@score":"1",
+"@id":"154589",
+"info":{"authors":{"author":[{"@pid":"237/7970-1","text":"Wenbing Tang 0001"},{"@pid":"241/6053","text":"Mingfei Cheng"},{"@pid":"152/2466","text":"Renzhi Wang"},{"@pid":"40/7018-5","text":"Yuan Zhou 0005"},{"@pid":"163/6525","text":"Chengwei Liu"},{"@pid":"51/3710-3","text":"Yang Liu 0003"},{"@pid":"75/157","text":"Zuohua Ding"}]},"title":"Causality-Aware Safety Testing for Autonomous Driving Systems.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1407-1425","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/TangCWZLLD26","doi":"10.1109/TSE.2026.3663874","ee":"https://doi.org/10.1109/TSE.2026.3663874","url":"https://dblp.org/rec/journals/tse/TangCWZLLD26"},
+"url":"URL#154589"
+},
+{
+"@score":"1",
+"@id":"154590",
+"info":{"authors":{"author":[{"@pid":"306/0533","text":"Anh-Duy Tran"},{"@pid":"252/6373","text":"Stef Verreydt"},{"@pid":"54/5694","text":"Koen Yskout"},{"@pid":"13/86","text":"Wouter Joosen"}]},"title":"A Multivocal Literature Review on the Effectiveness of Security Threat Modeling.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"4","pages":"1352-1370","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/TranVYJ26","doi":"10.1109/TSE.2026.3662996","ee":"https://doi.org/10.1109/TSE.2026.3662996","url":"https://dblp.org/rec/journals/tse/TranVYJ26"},
+"url":"URL#154590"
+},
+{
+"@score":"1",
+"@id":"154591",
+"info":{"authors":{"author":[{"@pid":"316/1426","text":"Lam Nguyen Tung"},{"@pid":"97/6476-1","text":"Xiaoning Du 0001"},{"@pid":"117/8038","text":"Neelofar"},{"@pid":"61/7634","text":"Aldeida Aleti"}]},"title":"UntrustVul: Automated Untrustworthy Alert Identification in Vulnerability Detection Models.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"8","pages":"2335-2353","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/TungDNA26","doi":"10.1109/TSE.2026.3693636","ee":"https://doi.org/10.1109/TSE.2026.3693636","url":"https://dblp.org/rec/journals/tse/TungDNA26"},
+"url":"URL#154591"
+},
+{
+"@score":"1",
+"@id":"154592",
+"info":{"authors":{"author":[{"@pid":"405/1171","text":"Guangzhan Wang"},{"@pid":"316/0428","text":"Diwei Chen"},{"@pid":"71/4467-2","text":"Xiaodong Gu 0002"},{"@pid":"21/6510-1","text":"Yuting Chen 0001"},{"@pid":"83/2622","text":"Beijun Shen"}]},"title":"Synthetic Malware at Scale: Malicious Code Generation With Code Transplanting.","venue":"IEEE Trans. Software Eng.","volume":"52","number":"1","pages":"171-186","year":"2026","type":"Journal Articles","access":"closed","key":"journals/tse/WangCGCS26","doi":"10.1109/TSE.2025.3633280","ee":"https://doi.org/10.1109/TSE.2025.3633280","url":"https://dblp.org/rec/journals/tse/WangCGCS26"},
+"url":"URL#154592"
+}
+]
+}
+}
+}

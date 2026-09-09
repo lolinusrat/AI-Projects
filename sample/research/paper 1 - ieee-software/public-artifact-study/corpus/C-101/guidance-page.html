@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="service-name" content="Solutions Library" />
+    <meta name="guide-name" content="Landing Page" />
+    <link rel='canonical' href='https://docs.aws.amazon.com/solutions/improving-workforce-health-and-safety-on-aws/'/>
+    
+    <meta name="landing-page-locale" content="en_us">
+    <link rel="icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel="shortcut icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel='alternate' type='text/markdown' href='https://docs.aws.amazon.com/solutions/improving-workforce-health-and-safety-on-aws/index.md'/>
+     <script defer src="/assets/r/awsdocs-landing-page.2.0.0.js"></script>
+
+    <script id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1', 'service':'solutions/improving-workforce-health-and-safety-on-aws'}" defer></script>
+  </head>
+  <body class="awsdocs awsui awsui-visual-refresh landing-page">
+    <input type="text" id="landing-page-xml" style="display: none;" value="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Clanding-page%20version%3D%223.0%22%3E%0A%20%20%20%3Ctitle%3EGuidance%20for%20Improving%20Workforce%20Health%20%26amp%3B%20Safety%20on%20AWS%3C%2Ftitle%3E%0A%20%20%20%3Ctitleabbrev%3EImproving%20Workforce%20Health%20%26amp%3B%20Safety%3C%2Ftitleabbrev%3E%0A%20%20%20%3Csections%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22overview%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EOverview%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20This%20Guidance%20shows%20how%20to%20use%20AWS%20services%20to%20address%20workforce%20health%20and%20safety%20concerns%20in%20high-risk%20industrial%20environments.%20It%20enables%20virtual%20training%20of%20new%20and%20existing%20employees%20on%20standard%20operating%20procedures%2C%20reducing%20onboarding%20risks%20and%20associated%20hazards.%20It%20can%20also%20help%20prevent%20accidents%20through%20real-time%20monitoring%2C%20breach%20detection%2C%20and%20instant%20alerting.%20Computer%20vision%20and%20artificial%20intelligence%20models%20can%20be%20configured%20to%20ensure%20adherence%20to%20environmental%2C%20health%2C%20and%20safety%20protocols%20by%20identifying%20violations%20like%20improper%20protective%20gear%20usage%20or%20access%20to%20restricted%20areas.%20Interactive%20dashboards%20and%203D%20visualizations%20provide%20insights%20into%20risk%20patterns%2C%20historical%20trends%2C%20and%20compliance%20metrics.%20Additionally%2C%20natural%20language%20processing%20capabilities%20can%20summarize%20relevant%20information%20and%20recommend%20training%20based%20on%20the%20identified%20hazards.%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cbr%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22how-it-works%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EHow%20it%20works%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Ctablist%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctablistentry%20id%3D%22diagram-1%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabname%3EOverview%3C%2Ftabname%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20architecture%20diagram%20consists%20of%20three%20integrated%20modules%20that%20address%20key%20stages%20of%20workforce%20safety%20and%20compliance.%20This%20diagram%20provides%20a%20conceptual%20overview%20of%20each%20module%20and%20its%20interdependencies.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fonedam%2Fmarketing-channels%2Fwebsite%2Faws%2Fen_US%2Fsolutions%2Fapproved%2Fdocuments%2Farchitecture-diagrams%2Fimproving-workforce-health-and-safety-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Overview%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fimproving-workforce-health-and-safety-on-aws%2Fimages%2Fimproving-workforce-health-and-safety-on-aws-1.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20edge%20location%20represents%20the%20on-premises%20or%20operational%20site%20where%20data%20is%20collected%20from%20various%20sources%2C%20such%20as%20Internet%20of%20Things%20%28IoT%29%20devices%20%28gas%20leak%20detectors%29%2C%20video%20streams%20%28entrance%20monitoring%20cameras%29%2C%20Programmable%20Logic%20Controllers%20%28PLCs%29%2C%20and%20on-site%20documents%20%28health%20and%20safety%20observations%29.%20This%20location%20also%20provides%20edge%20computing%20capabilities%2C%20including%20machine%20learning%20models%20for%20computer%20vision%20to%20detect%20health%20and%20safety%20hazards%20from%20video%20feeds.%20Additionally%2C%20it%20facilitates%20the%20management%20and%20control%20of%20on-site%20robotic%20systems%20used%20for%20inspection%20and%20monitoring%20tasks.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20data%20stream%20module%20ingests%20real-time%20data%20from%20industrial%20equipment%2C%20on-site%20video%20streams%2C%20and%20IoT%20device%20shadows.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20data%20lake%20establishes%20a%20centralized%2C%20secure%20data%20repository%20for%20storing%20and%20curating%20all%20workforce%20health%20and%20safety%20data.%20It%20acts%20as%20a%20scalable%20and%20durable%20storage%20solution%2C%20enabling%20efficient%20data%20preparation%20and%20analysis%20within%20days.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20metrics%20and%20data%20visualization%20module%20presents%20workforce%20health%20and%20safety%20metrics%2C%20including%20safety%20violations%20and%20risk%20mapping%2C%20through%20dashboards%20and%203D%20visualizations.%20It%20enables%20direct%20analysis%20of%20data%20from%20the%20centralized%20data%20lake.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20artificial%20intelligence%20and%20machine%20learning%20%28AI%2FML%29%20module%20utilizes%20computer%20vision%20models%20for%20video%20analysis.%20It%20also%20develops%20risk%20prediction%20and%20inference%20models%20from%20IoT%20and%20document%20data%20using%20foundation%20models%2C%20uses%20large%20language%20models%20%28LLMs%29%20to%20summarize%20content%2C%20and%20provides%20training%20recommendations%20for%20improving%20workforce%20health%20and%20safety.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EEnd%20users%20interact%20with%20this%20solution%20through%20a%20conversational%20chatbot%20interface.%20They%20also%20receive%20notifications%20and%20alerts%20across%20various%20devices.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftablistentry%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctablistentry%20id%3D%22diagram-2%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabname%3EData%20ingestion%3C%2Ftabname%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20architecture%20diagram%20displays%20an%20edge%20location%20component%20that%20represents%20the%20on-site%20operational%20environment.%20It%20enables%20data%20ingestion%20from%20IoT%20devices%2C%20video%20streams%2C%20PLCs%2C%20and%20documents.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fonedam%2Fmarketing-channels%2Fwebsite%2Faws%2Fen_US%2Fsolutions%2Fapproved%2Fdocuments%2Farchitecture-diagrams%2Fimproving-workforce-health-and-safety-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Data%20ingestion%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fimproving-workforce-health-and-safety-on-aws%2Fimages%2Fimproving-workforce-health-and-safety-on-aws-2.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAt%20the%20edge%20location%2C%20various%20telemetry%20data%20and%20video%20streams%20are%20collected%20from%20on-site%20sensors%20and%20cameras.%20This%20includes%20equipment%20status%20data%2C%20entrance%20surveillance%20videos%2C%20video%20feeds%20for%20personal%20protective%20equipment%20%28PPE%29%20detection%2C%20vehicle%20collision%20detection%2C%20and%20data%20for%20controlling%20robotic%20systems.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EUse%20AWS%20IoT%20Greengrass%20Core%20to%20establish%20secure%20connectivity%20and%20facilitate%20data%20exchange%20with%20IoT%20devices%20running%20on%20FreeRTOS%20and%20other%20operating%20systems.%20It%20uses%20the%20open-standard%20message%20queuing%20telemetry%20transport%20%28MQTT%29%20protocol%20for%20publishing%20and%20subscribing%20to%20telemetry%20data%20streams%20from%20these%20devices.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EIoT%20Greengrass%20facilitates%20machine%20learning%20inferences%20locally%20on%20devices%20using%20models%20that%20are%20created%2C%20trained%2C%20and%20optimized%20in%20the%20cloud%2C%20enabling%20health%20and%20safety%20risk%20prediction.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EWith%20the%20Amazon%20Kinesis%20Video%20Streams%20Edge%20Agent%2C%20you%20can%20locally%20record%20and%20store%20video%20from%20the%20cameras.%20You%20can%20also%20stream%20videos%20to%20the%20cloud%20on%20a%20customer-defined%20schedule%20for%20long-term%20storage%2C%20playback%2C%20and%20analytical%20processing.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAWS%20IoT%20SiteWise%20Edge%20allows%20you%20to%20collect%2C%20organize%2C%20process%2C%20and%20monitor%20equipment%20data%20on-premises.%20Local%20applications%20that%20use%20data%20from%20SiteWise%20Edge%20will%20continue%20to%20work%20even%20during%20intermittent%20cloud%20connectivity.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ELocal%20documents%2C%20such%20as%20health%20and%20safety%20records%2C%20are%20stored%20on%20edge%20servers%20and%20streamed%20to%20the%20cloud%20for%20further%20processing%20and%20analysis.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftablistentry%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctablistentry%20id%3D%22diagram-3%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabname%3EData%20streaming%20%26amp%3B%20processing%3C%2Ftabname%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20architecture%20diagram%20displays%20how%20data%20from%20the%20edge%20location%20is%20processed%20and%20ingested%20to%20a%20data%20lake.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fonedam%2Fmarketing-channels%2Fwebsite%2Faws%2Fen_US%2Fsolutions%2Fapproved%2Fdocuments%2Farchitecture-diagrams%2Fimproving-workforce-health-and-safety-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Data%20streaming%20%26amp%3B%20processing%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fimproving-workforce-health-and-safety-on-aws%2Fimages%2Fimproving-workforce-health-and-safety-on-aws-3.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EUse%20AWS%20IoT%20Core%20to%20maintain%20device%20shadows%20%28digital%20twins%29%20for%20all%20connected%20IoT%20devices%2C%20enabling%20secure%20cloud%20connectivity%2C%20device%20management%2C%20over-the-air%20%28OTA%29%20updates%2C%20and%20robust%20security%20for%20the%20device%20fleet.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EUse%20AWS%20IoT%20SiteWise%20to%20unlock%20real-time%20data%20from%20industrial%20equipment%2C%20delivering%20an%20organized%20view%20of%20live%20and%20historical%20health%20and%20safety%20insights.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EUse%20Amazon%20Kinesis%20Data%20Streams%20and%20Amazon%20Kinesis%20Data%20Firehose%20to%20stream%20health%20and%20safety%20data%20to%20capture%2C%20process%2C%20and%20store%20data%20streams%20at%20any%20scale.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20Kinesis%20Video%20Streams%20securely%20ingests%20video%20feeds%20from%20edge%20devices%20using%20the%20Kinesis%20Video%20Stream%20Edge%20Agent%2C%20enabling%20video%20analytics%2C%20machine%20learning%2C%20and%20processing%20for%20health%20and%20safety%20monitoring.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20Textract%2C%20a%20machine%20learning%20service%2C%20is%20utilized%20to%20automatically%20extract%20text%2C%20handwriting%2C%20layout%20elements%2C%20and%20data%20from%20scanned%20on-site%20documents%2C%20such%20as%20health%20and%20safety%20observation%20reports.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EA%20health%20and%20safety%20data%20lake%20is%20built%20in%20Amazon%20Simple%20Storage%20Service%20%28Amazon%20S3%29%20to%20store%20raw%20data.%20It%20also%20stores%20curated%2C%20processed%20datasets%2C%20enabling%20efficient%20storage%20and%20access%20for%20analysis%20and%20reporting.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%207%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAWS%20Glue%20and%20AWS%20Lake%20Formation%20are%20utilized%20for%20data%20discovery%2C%20governance%2C%20and%20management%20within%20the%20Amazon%20S3%20data%20lake.%20AWS%20Glue%20enables%20data%20transformation%20and%20enrichment%20tasks%2C%20ensuring%20the%20data%20is%20properly%20prepared%20for%20analysis%20and%20reporting%20purposes.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%208%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ECurated%20and%20processed%20datasets%20are%20created%20and%20stored%20in%20Amazon%20S3%2C%20enabling%20centralized%20access%20to%20the%20refined%20health%20and%20safety%20data%20for%20downstream%20analysis%20and%20reporting%20tasks.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%209%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20S3%20Glacier%20Deep%20Archive%20provides%20secure%2C%20cost-effective%20long-term%20archival%20storage%20for%20large%20volumes%20of%20infrequently%20accessed%20raw%20health%20and%20safety%20data.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2010%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20SageMaker%20Ground%20Truth%20enables%20building%20accurate%20training%20datasets%20by%20guiding%20you%20through%20structured%20workflows%20for%20labeling%20images%2C%20audio%2C%20text%2C%20and%20other%20data%20types.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2011%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20SageMaker%20is%20utilized%20to%20build%2C%20train%2C%20and%20deploy%20risk%20prediction%20and%20inference%20models%20based%20on%20IoT%20data%20and%20document%20repositories.%20These%20models%20can%20optionally%20be%20deployed%20at%20the%20edge%20on%20IoT%20Greengrass%20Core%20devices%20for%20localized%20inference%20and%20decision-making.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2012%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20Rekognition%20can%20detect%20the%20presence%20and%20usage%20of%20PPE%20in%20images%20and%20video%20feeds%20from%20the%20operational%20environment.%20This%20enables%20monitoring%20and%20enforcing%20proper%20PPE%20practices.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2013%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ELLMs%20on%20Amazon%20Bedrock%20summarize%20and%20query%20health%20and%20safety%20content%2C%20enabling%20natural%20language%20information%20retrieval.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2014%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20OpenSearch%20Service%20and%20Amazon%20Kendra%20serve%20as%20the%20backend%20for%20Retrieval%20Augmented%20Generation%20%28RAG%29%2C%20enabling%20efficient%20retrieval%20and%20integration%20of%20relevant%20information%20from%20health%20and%20safety%20data%20repositories.%20This%20enhances%20the%20responses%20and%20outputs%20generated%20by%20the%20LLMs.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftablistentry%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctablistentry%20id%3D%22diagram-4%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabname%3EData%20visualization%20%26amp%3B%20notifications%3C%2Ftabname%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20architecture%20diagram%20shows%20how%20data%20is%20ingested%20and%20used%20for%20dashboards%2C%203D%20visualizations%2C%20and%20risk%20mapping.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fonedam%2Fmarketing-channels%2Fwebsite%2Faws%2Fen_US%2Fsolutions%2Fapproved%2Fdocuments%2Farchitecture-diagrams%2Fimproving-workforce-health-and-safety-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Data%20visualization%20%26amp%3B%20notifications%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fimproving-workforce-health-and-safety-on-aws%2Fimages%2Fimproving-workforce-health-and-safety-on-aws-4.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EUse%20Amazon%20Athena%20and%20Amazon%20QuickSight%20for%20analytics.%20For%20one-time%20requirements%2C%20publish%20the%20data%20catalog%20and%20use%20Athena%20for%20direct%20analysis%20using%20the%20data%20lake.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EUse%20AWS%20IoT%20TwinMaker%20to%20create%20digital%20twins%2C%20which%20are%20virtual%20representations%20of%20the%20physical%20operational%20environment.%20This%20enables%20mapping%20risk%20levels%20and%20other%20health%20and%20safety%20metrics%20to%203D%20asset%20models%2C%20providing%20an%20immersive%20and%20intuitive%20visualization%20of%20potential%20hazards%20and%20areas%20of%20concern.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EUse%20Amazon%20Managed%20Grafana%20to%20create%20a%20dashboard%20for%20the%20visualization%20of%20the%20digital%20twin.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EBuild%20a%20real-time%20health%20and%20safety%20dashboard%20using%20microservices%20and%20AWS%20AppSync.%20Deliver%20alerts%20to%20multiple%20channels%20using%20Amazon%20Pinpoint.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftabcontent%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftablistentry%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Ftablist%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22well-architected-pillars%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EWell-Architected%20Pillars%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThe%20architecture%20diagram%20above%20is%20an%20example%20of%20a%20Solution%20created%20with%20Well-Architected%20best%20practices%20in%20mind.%20To%20be%20fully%20Well-Architected%2C%20you%20should%20follow%20as%20many%20Well-Architected%20best%20practices%20as%20possible.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22operational-excellence%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EOperational%20Excellence%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAWS%20IoT%20Core%20enables%20seamless%20onboarding%20of%20devices%20through%20just-in-time%20provisioning%2C%20registration%2C%20and%20multi-account%20support.%20This%20service%20empowers%20efficient%20changes%2C%20impacts%20forecasting%20before%20implementation%2C%20and%20maintains%20operational%20excellence%20throughout%20the%20workforce%20health%20and%20safety%20lifecycle.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EDevices%20can%20be%20associated%20with%20metadata%20using%20the%20device%20registry%20and%20the%20AWS%20IoT%20Device%20Shadow%20service.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3ELastly%2C%20integration%20with%20Amazon%20CloudWatch%20allows%20for%20monitoring%20of%20incoming%20data%20streams%20and%20alerting%20on%20potential%20issues.%20By%20understanding%20service%20metrics%2C%20you%20can%20optimize%20event%20workflows%20and%20ensure%20scalability.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Foperational-excellence-pillar%2Fwelcome.html%22%3ERead%20the%20Operational%20Excellence%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22security%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESecurity%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EBy%20using%20AWS%20Identity%20and%20Access%20Management%20%28IAM%29%20and%20AWS%20IoT%20Core%20policies%2C%20this%20Guidance%20prioritizes%20data%20protection%2C%20system%20security%2C%20and%20asset%20integrity%2C%20aligning%20with%20best%20practices%20and%20improving%20your%20overall%20security%20posture.%20These%20policies%20enable%20granular%20access%20control%2C%20limiting%20permissions%20to%20only%20the%20necessary%20level.%20Specifically%2C%20AWS%20IoT%20Core%20policies%20regulate%20which%20devices%20can%20send%20data%20to%20specific%20MQTT%20topics%20and%20how%20they%20can%20interact%20with%20the%20cloud.%20This%20approach%20prevents%20unauthorized%20access%2C%20mitigating%20potential%20security%20risks%20such%20as%20accruing%20unintended%20charges%20or%20devices%20being%20compromised%20to%20send%20malicious%20commands.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EWe%20recommend%20enabling%20encryption%20at%20rest%20for%20all%20data%20destinations%20in%20the%20cloud%2C%20a%20feature%20supported%20by%20both%20Amazon%20S3%20and%20AWS%20IoT%20SiteWise%2C%20to%20further%20safeguard%20sensitive%20information.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsecurity-pillar%2Fwelcome.html%22%3ERead%20the%20Security%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22reliability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EReliability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThrough%20multi-Availability%20Zone%20%28multi-AZ%29%20deployments%2C%20throttling%20limits%2C%20and%20managed%20services%20like%20Amazon%20Managed%20Grafana%2C%20this%20Guidance%20helps%20to%20ensure%20continuous%20operation%20and%20minimal%20downtime%20for%20critical%20workloads.%20Specifically%2C%20AWS%20IoT%20SiteWise%20and%20AWS%20IoT%20TwinMaker%20implement%20throttling%20limits%20for%20data%20ingress%20and%20egress%2C%20ensuring%20continued%20operation%20even%20during%20periods%20of%20high%20traffic%20or%20load.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EFurthermore%2C%20the%20Amazon%20Managed%20Grafana%20console%20provides%20a%20reliable%20workspace%20for%20visualizing%20and%20analyzing%20metrics%2C%20logs%2C%20and%20traces%20without%20the%20need%20for%20hardware%20or%20infrastructure%20management.%20It%20automatically%20provisions%2C%20configures%2C%20and%20manages%20the%20workspace%20while%20handling%20automatic%20version%20upgrades%20and%20auto-scaling%20to%20meet%20dynamic%20usage%20demands.%20This%20auto-scaling%20capability%20is%20crucial%20for%20handling%20peak%20usage%20during%20site%20operations%20or%20shift%20changes%20in%20industrial%20environments.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Freliability-pillar%2Fwelcome.html%22%3ERead%20the%20Reliability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22performance-efficiency%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EPerformance%20Efficiency%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EBy%20utilizing%20the%20capabilities%20of%20AWS%20IoT%20SiteWise%20to%20manage%20throttling%2C%20as%20well%20as%20the%20automatic%20scaling%20of%20both%20AWS%20IoT%20SiteWise%20and%20Amazon%20S3%2C%20this%20Guidance%20can%20ingest%2C%20process%2C%20and%20store%20data%20efficiently%2C%20even%20during%20periods%20of%20high%20data%20influx.%20This%20automatic%20scaling%20eliminates%20the%20need%20for%20manual%20capacity%20planning%20and%20resource%20provisioning%2C%20enabling%20optimal%20performance%20while%20minimizing%20operational%20overhead.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fperformance-efficiency-pillar%2Fwelcome.html%22%3ERead%20the%20Performance%20Efficiency%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22cost-optimization%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ECost%20Optimization%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3ECost%20savings%20for%20this%20Guidance%20are%20primarily%20realized%20through%20reduced%20on-site%20operational%20efforts%2C%20regulatory%20compliance%20costs%2C%20and%20human%20resource%20expenses.%20AWS%20IoT%20SiteWise%20and%20AWS%20IoT%20TwinMaker%20are%20cost-optimized%2C%20managed%20services%20that%20provide%20digital%20twin%20capabilities%20at%20a%20low%20price%20point.%20Their%20pay-as-you-go%20pricing%20model%20ensures%20you%20are%20only%20charged%20for%20the%20data%20ingested%2C%20stored%2C%20and%20queried.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAWS%20IoT%20SiteWise%20also%20offers%20optimized%20storage%20settings%2C%20enabling%20data%20to%20be%20moved%20from%20a%20hot%20tier%20to%20a%20cold%20tier%20in%20Amazon%20S3%2C%20further%20reducing%20storage%20costs.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fcost-optimization-pillar%2Fwelcome.html%22%3ERead%20the%20Cost%20Optimization%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22sustainability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESustainability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThe%20services%20in%20this%20Guidance%20use%20the%20elastic%20and%20scalable%20infrastructure%20of%20AWS%2C%20which%20scales%20compute%20resources%20up%20and%20down%20based%20on%20usage%20demands.%20This%20prevents%20overprovisioning%20and%20minimizes%20excess%20compute%20capacity%2C%20reducing%20unintended%20carbon%20emissions.%20You%20can%20monitor%20your%20CO2%20emissions%20using%20the%20Customer%20Carbon%20Footprint%20Tool.%20Additionally%2C%20the%20agility%20provided%20by%20technologies%20like%20digital%20twins%20%28AWS%20IoT%20TwinMaker%29%2C%20event-based%20automation%2C%20and%20AI%2FML-based%20insights%20empowers%20engineering%20teams%20to%20optimize%20on-site%20operations%2C%20increasing%20efficiency%20and%20minimizing%20emissions%20from%20industrial%20processes.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20also%20promotes%20efficient%20data%20storage%20by%20utilizing%20the%20Apache%20Parquet%20format%20in%20the%20AWS%20IoT%20SiteWise%20cold%20tier%20on%20Amazon%20S3%2C%20an%20open-source%2C%20column-oriented%20data%20file%20format%20designed%20for%20efficient%20data%20storage%20and%20retrieval%2C%20reducing%20storage%20overhead%20and%20associated%20emissions.%20Furthermore%2C%20by%20using%20data%20visualization%20and%20natural%20language%20processing%20generative%20AI%20through%20Amazon%20Bedrock%2C%20this%20Guidance%20can%20identify%20unknown%20areas%20of%20risk%20based%20on%20collected%20historical%20data%2C%20allowing%20you%20to%20assess%20the%20effectiveness%20of%20interventions%20and%20further%20optimize%20on-site%20operations%20for%20increased%20efficiency%20and%20reduced%20emissions.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsustainability-pillar%2Fsustainability-pillar.html%22%3ERead%20the%20Sustainability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22disclaimer%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%2F%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fsolutions%2Fguidance-disclaimers%2F%22%3ERead%20usage%20guidelines%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%3C%2Fsections%3E%0A%3C%2Flanding-page%3E%0A" />
+    <div class="awsdocs-container">
+    <div style="display:none;">
+        <header class="awsdocs-page-header">
+            <h1 class="awsdocs-page-title">Guidance for Improving Workforce Health &amp; Safety on AWS</h1>
+        </header>
+        <main class="awsdocs-main">
+            <section class="awsdocs-section" aria-labelledby="overview">
+                <h2 class="awsdocs-section-title" id="overview">Overview</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>
+                                    This Guidance shows how to use AWS services to address workforce health and safety concerns in high-risk industrial environments. It enables virtual training of new and existing employees on standard operating procedures, reducing onboarding risks and associated hazards. It can also help prevent accidents through real-time monitoring, breach detection, and instant alerting. Computer vision and artificial intelligence models can be configured to ensure adherence to environmental, health, and safety protocols by identifying violations like improper protective gear usage or access to restricted areas. Interactive dashboards and 3D visualizations provide insights into risk patterns, historical trends, and compliance metrics. Additionally, natural language processing capabilities can summarize relevant information and recommend training based on the identified hazards.
+            
+                        <br>
+                                    
+                    </p>
+                             
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="how-it-works">
+                <h2 class="awsdocs-section-title" id="how-it-works">How it works</h2>
+                <div class="awsdocs-tabs" data-component="Tabs">
+                    <div class="awsdocs-tab-item" data-tab-id="diagram-1">
+                        <div class="awsdocs-tab-label">Overview</div>
+                        <div class="awsdocs-tab-content">
+                                              
+                            <p>This architecture diagram consists of three integrated modules that address key stages of workforce safety and compliance. This diagram provides a conceptual overview of each module and its interdependencies.</p>
+                                              <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/solutions/approved/documents/architecture-diagrams/improving-workforce-health-and-safety-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                  </a>
+                  
+                     <img class="awsdocs-image" alt="Overview" src="/images/solutions/improving-workforce-health-and-safety-on-aws/images/improving-workforce-health-and-safety-on-aws-1.png" width="400" loading="lazy" data-magnifier="true">
+                     
+                        
+                           Step 1
+                           
+                            <div class="awsdocs-description">The edge location represents the on-premises or operational site where data is collected from various sources, such as Internet of Things (IoT) devices (gas leak detectors), video streams (entrance monitoring cameras), Programmable Logic Controllers (PLCs), and on-site documents (health and safety observations). This location also provides edge computing capabilities, including machine learning models for computer vision to detect health and safety hazards from video feeds. Additionally, it facilitates the management and control of on-site robotic systems used for inspection and monitoring tasks.</div>
+                                                    
+                        
+                           Step 2
+                           
+                            <div class="awsdocs-description">The data stream module ingests real-time data from industrial equipment, on-site video streams, and IoT device shadows.</div>
+                                                    
+                        
+                           Step 3
+                           
+                            <div class="awsdocs-description">The data lake establishes a centralized, secure data repository for storing and curating all workforce health and safety data. It acts as a scalable and durable storage solution, enabling efficient data preparation and analysis within days.</div>
+                                                    
+                        
+                           Step 4
+                           
+                            <div class="awsdocs-description">The metrics and data visualization module presents workforce health and safety metrics, including safety violations and risk mapping, through dashboards and 3D visualizations. It enables direct analysis of data from the centralized data lake.</div>
+                                                    
+                        
+                           Step 5
+                           
+                            <div class="awsdocs-description">The artificial intelligence and machine learning (AI/ML) module utilizes computer vision models for video analysis. It also develops risk prediction and inference models from IoT and document data using foundation models, uses large language models (LLMs) to summarize content, and provides training recommendations for improving workforce health and safety.</div>
+                                                    
+                        
+                           Step 6
+                           
+                            <div class="awsdocs-description">End users interact with this solution through a conversational chatbot interface. They also receive notifications and alerts across various devices.</div>
+                                                    
+                     
+                  
+               
+                        </div>
+                    </div>
+                    <div class="awsdocs-tab-item" data-tab-id="diagram-2">
+                        <div class="awsdocs-tab-label">Data ingestion</div>
+                        <div class="awsdocs-tab-content">
+                                              
+                            <p>This architecture diagram displays an edge location component that represents the on-site operational environment. It enables data ingestion from IoT devices, video streams, PLCs, and documents.</p>
+                                              <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/solutions/approved/documents/architecture-diagrams/improving-workforce-health-and-safety-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                  </a>
+                  
+                     <img class="awsdocs-image" alt="Data ingestion" src="/images/solutions/improving-workforce-health-and-safety-on-aws/images/improving-workforce-health-and-safety-on-aws-2.png" width="400" loading="lazy" data-magnifier="true">
+                     
+                        
+                           Step 1
+                           
+                            <div class="awsdocs-description">At the edge location, various telemetry data and video streams are collected from on-site sensors and cameras. This includes equipment status data, entrance surveillance videos, video feeds for personal protective equipment (PPE) detection, vehicle collision detection, and data for controlling robotic systems.</div>
+                                                    
+                        
+                           Step 2
+                           
+                            <div class="awsdocs-description">Use AWS IoT Greengrass Core to establish secure connectivity and facilitate data exchange with IoT devices running on FreeRTOS and other operating systems. It uses the open-standard message queuing telemetry transport (MQTT) protocol for publishing and subscribing to telemetry data streams from these devices.</div>
+                                                    
+                        
+                           Step 3
+                           
+                            <div class="awsdocs-description">IoT Greengrass facilitates machine learning inferences locally on devices using models that are created, trained, and optimized in the cloud, enabling health and safety risk prediction.</div>
+                                                    
+                        
+                           Step 4
+                           
+                            <div class="awsdocs-description">With the Amazon Kinesis Video Streams Edge Agent, you can locally record and store video from the cameras. You can also stream videos to the cloud on a customer-defined schedule for long-term storage, playback, and analytical processing.</div>
+                                                    
+                        
+                           Step 5
+                           
+                            <div class="awsdocs-description">AWS IoT SiteWise Edge allows you to collect, organize, process, and monitor equipment data on-premises. Local applications that use data from SiteWise Edge will continue to work even during intermittent cloud connectivity.</div>
+                                                    
+                        
+                           Step 6
+                           
+                            <div class="awsdocs-description">Local documents, such as health and safety records, are stored on edge servers and streamed to the cloud for further processing and analysis.</div>
+                                                    
+                     
+                  
+               
+                        </div>
+                    </div>
+                    <div class="awsdocs-tab-item" data-tab-id="diagram-3">
+                        <div class="awsdocs-tab-label">Data streaming &amp; processing</div>
+                        <div class="awsdocs-tab-content">
+                                              
+                            <p>This architecture diagram displays how data from the edge location is processed and ingested to a data lake.</p>
+                                              <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/solutions/approved/documents/architecture-diagrams/improving-workforce-health-and-safety-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                  </a>
+                  
+                     <img class="awsdocs-image" alt="Data streaming &amp; processing" src="/images/solutions/improving-workforce-health-and-safety-on-aws/images/improving-workforce-health-and-safety-on-aws-3.png" width="400" loading="lazy" data-magnifier="true">
+                     
+                        
+                           Step 1
+                           
+                            <div class="awsdocs-description">Use AWS IoT Core to maintain device shadows (digital twins) for all connected IoT devices, enabling secure cloud connectivity, device management, over-the-air (OTA) updates, and robust security for the device fleet.</div>
+                                                    
+                        
+                           Step 2
+                           
+                            <div class="awsdocs-description">Use AWS IoT SiteWise to unlock real-time data from industrial equipment, delivering an organized view of live and historical health and safety insights.</div>
+                                                    
+                        
+                           Step 3
+                           
+                            <div class="awsdocs-description">Use Amazon Kinesis Data Streams and Amazon Kinesis Data Firehose to stream health and safety data to capture, process, and store data streams at any scale.</div>
+                                                    
+                        
+                           Step 4
+                           
+                            <div class="awsdocs-description">Amazon Kinesis Video Streams securely ingests video feeds from edge devices using the Kinesis Video Stream Edge Agent, enabling video analytics, machine learning, and processing for health and safety monitoring.</div>
+                                                    
+                        
+                           Step 5
+                           
+                            <div class="awsdocs-description">Amazon Textract, a machine learning service, is utilized to automatically extract text, handwriting, layout elements, and data from scanned on-site documents, such as health and safety observation reports.</div>
+                                                    
+                        
+                           Step 6
+                           
+                            <div class="awsdocs-description">A health and safety data lake is built in Amazon Simple Storage Service (Amazon S3) to store raw data. It also stores curated, processed datasets, enabling efficient storage and access for analysis and reporting.</div>
+                                                    
+                        
+                           Step 7
+                           
+                            <div class="awsdocs-description">AWS Glue and AWS Lake Formation are utilized for data discovery, governance, and management within the Amazon S3 data lake. AWS Glue enables data transformation and enrichment tasks, ensuring the data is properly prepared for analysis and reporting purposes.</div>
+                                                    
+                        
+                           Step 8
+                           
+                            <div class="awsdocs-description">Curated and processed datasets are created and stored in Amazon S3, enabling centralized access to the refined health and safety data for downstream analysis and reporting tasks.</div>
+                                                    
+                        
+                           Step 9
+                           
+                            <div class="awsdocs-description">Amazon S3 Glacier Deep Archive provides secure, cost-effective long-term archival storage for large volumes of infrequently accessed raw health and safety data.</div>
+                                                    
+                        
+                           Step 10
+                           
+                            <div class="awsdocs-description">Amazon SageMaker Ground Truth enables building accurate training datasets by guiding you through structured workflows for labeling images, audio, text, and other data types.</div>
+                                                    
+                        
+                           Step 11
+                           
+                            <div class="awsdocs-description">Amazon SageMaker is utilized to build, train, and deploy risk prediction and inference models based on IoT data and document repositories. These models can optionally be deployed at the edge on IoT Greengrass Core devices for localized inference and decision-making.</div>
+                                                    
+                        
+                           Step 12
+                           
+                            <div class="awsdocs-description">Amazon Rekognition can detect the presence and usage of PPE in images and video feeds from the operational environment. This enables monitoring and enforcing proper PPE practices.</div>
+                                                    
+                        
+                           Step 13
+                           
+                            <div class="awsdocs-description">LLMs on Amazon Bedrock summarize and query health and safety content, enabling natural language information retrieval.</div>
+                                                    
+                        
+                           Step 14
+                           
+                            <div class="awsdocs-description">Amazon OpenSearch Service and Amazon Kendra serve as the backend for Retrieval Augmented Generation (RAG), enabling efficient retrieval and integration of relevant information from health and safety data repositories. This enhances the responses and outputs generated by the LLMs.</div>
+                                                    
+                     
+                  
+               
+                        </div>
+                    </div>
+                    <div class="awsdocs-tab-item" data-tab-id="diagram-4">
+                        <div class="awsdocs-tab-label">Data visualization &amp; notifications</div>
+                        <div class="awsdocs-tab-content">
+                                              
+                            <p>This architecture diagram shows how data is ingested and used for dashboards, 3D visualizations, and risk mapping.</p>
+                                              <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/solutions/approved/documents/architecture-diagrams/improving-workforce-health-and-safety-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                  </a>
+                  
+                     <img class="awsdocs-image" alt="Data visualization &amp; notifications" src="/images/solutions/improving-workforce-health-and-safety-on-aws/images/improving-workforce-health-and-safety-on-aws-4.png" width="400" loading="lazy" data-magnifier="true">
+                     
+                        
+                           Step 1
+                           
+                            <div class="awsdocs-description">Use Amazon Athena and Amazon QuickSight for analytics. For one-time requirements, publish the data catalog and use Athena for direct analysis using the data lake.</div>
+                                                    
+                        
+                           Step 2
+                           
+                            <div class="awsdocs-description">Use AWS IoT TwinMaker to create digital twins, which are virtual representations of the physical operational environment. This enables mapping risk levels and other health and safety metrics to 3D asset models, providing an immersive and intuitive visualization of potential hazards and areas of concern.</div>
+                                                    
+                        
+                           Step 3
+                           
+                            <div class="awsdocs-description">Use Amazon Managed Grafana to create a dashboard for the visualization of the digital twin.</div>
+                                                    
+                        
+                           Step 4
+                           
+                            <div class="awsdocs-description">Build a real-time health and safety dashboard using microservices and AWS AppSync. Deliver alerts to multiple channels using Amazon Pinpoint.</div>
+                                                    
+                     
+                  
+               
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="well-architected-pillars">
+                <h2 class="awsdocs-section-title" id="well-architected-pillars">Well-Architected Pillars</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>The architecture diagram above is an example of a Solution created with Well-Architected best practices in mind. To be fully Well-Architected, you should follow as many Well-Architected best practices as possible.</p>
+                             
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="operational-excellence">
+                        <summary class="awsdocs-collapsible-title">Operational Excellence</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>AWS IoT Core enables seamless onboarding of devices through just-in-time provisioning, registration, and multi-account support. This service empowers efficient changes, impacts forecasting before implementation, and maintains operational excellence throughout the workforce health and safety lifecycle.</p>
+                                                             
+                                        <p>Devices can be associated with metadata using the device registry and the AWS IoT Device Shadow service.</p>
+                                                             
+                                        <p>Lastly, integration with Amazon CloudWatch allows for monitoring of incoming data streams and alerting on potential issues. By understanding service metrics, you can optimize event workflows and ensure scalability.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/operational-excellence-pillar/welcome.html" class="awsdocs-link">Read the Operational Excellence whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="security">
+                        <summary class="awsdocs-collapsible-title">Security</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>By using AWS Identity and Access Management (IAM) and AWS IoT Core policies, this Guidance prioritizes data protection, system security, and asset integrity, aligning with best practices and improving your overall security posture. These policies enable granular access control, limiting permissions to only the necessary level. Specifically, AWS IoT Core policies regulate which devices can send data to specific MQTT topics and how they can interact with the cloud. This approach prevents unauthorized access, mitigating potential security risks such as accruing unintended charges or devices being compromised to send malicious commands.</p>
+                                                             
+                                        <p>We recommend enabling encryption at rest for all data destinations in the cloud, a feature supported by both Amazon S3 and AWS IoT SiteWise, to further safeguard sensitive information.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/security-pillar/welcome.html" class="awsdocs-link">Read the Security whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="reliability">
+                        <summary class="awsdocs-collapsible-title">Reliability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Through multi-Availability Zone (multi-AZ) deployments, throttling limits, and managed services like Amazon Managed Grafana, this Guidance helps to ensure continuous operation and minimal downtime for critical workloads. Specifically, AWS IoT SiteWise and AWS IoT TwinMaker implement throttling limits for data ingress and egress, ensuring continued operation even during periods of high traffic or load.</p>
+                                                             
+                                        <p>Furthermore, the Amazon Managed Grafana console provides a reliable workspace for visualizing and analyzing metrics, logs, and traces without the need for hardware or infrastructure management. It automatically provisions, configures, and manages the workspace while handling automatic version upgrades and auto-scaling to meet dynamic usage demands. This auto-scaling capability is crucial for handling peak usage during site operations or shift changes in industrial environments.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/reliability-pillar/welcome.html" class="awsdocs-link">Read the Reliability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="performance-efficiency">
+                        <summary class="awsdocs-collapsible-title">Performance Efficiency</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>By utilizing the capabilities of AWS IoT SiteWise to manage throttling, as well as the automatic scaling of both AWS IoT SiteWise and Amazon S3, this Guidance can ingest, process, and store data efficiently, even during periods of high data influx. This automatic scaling eliminates the need for manual capacity planning and resource provisioning, enabling optimal performance while minimizing operational overhead.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/performance-efficiency-pillar/welcome.html" class="awsdocs-link">Read the Performance Efficiency whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="cost-optimization">
+                        <summary class="awsdocs-collapsible-title">Cost Optimization</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Cost savings for this Guidance are primarily realized through reduced on-site operational efforts, regulatory compliance costs, and human resource expenses. AWS IoT SiteWise and AWS IoT TwinMaker are cost-optimized, managed services that provide digital twin capabilities at a low price point. Their pay-as-you-go pricing model ensures you are only charged for the data ingested, stored, and queried.</p>
+                                                             
+                                        <p>AWS IoT SiteWise also offers optimized storage settings, enabling data to be moved from a hot tier to a cold tier in Amazon S3, further reducing storage costs.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/cost-optimization-pillar/welcome.html" class="awsdocs-link">Read the Cost Optimization whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="sustainability">
+                        <summary class="awsdocs-collapsible-title">Sustainability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>The services in this Guidance use the elastic and scalable infrastructure of AWS, which scales compute resources up and down based on usage demands. This prevents overprovisioning and minimizes excess compute capacity, reducing unintended carbon emissions. You can monitor your CO2 emissions using the Customer Carbon Footprint Tool. Additionally, the agility provided by technologies like digital twins (AWS IoT TwinMaker), event-based automation, and AI/ML-based insights empowers engineering teams to optimize on-site operations, increasing efficiency and minimizing emissions from industrial processes.</p>
+                                                             
+                                        <p>This Guidance also promotes efficient data storage by utilizing the Apache Parquet format in the AWS IoT SiteWise cold tier on Amazon S3, an open-source, column-oriented data file format designed for efficient data storage and retrieval, reducing storage overhead and associated emissions. Furthermore, by using data visualization and natural language processing generative AI through Amazon Bedrock, this Guidance can identify unknown areas of risk based on collected historical data, allowing you to assess the effectiveness of interventions and further optimize on-site operations for increased efficiency and reduced emissions.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html" class="awsdocs-link">Read the Sustainability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="disclaimer">
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="/solutions/guidance-disclaimers/" class="awsdocs-link">Read usage guidelines</a>
+            
+                    </p>
+                             
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+  </body>
+</html>

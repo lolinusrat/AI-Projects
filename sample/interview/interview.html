@@ -1,0 +1,2923 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Preparation &mdash; Executive Technology Leadership</title>
+<style>
+  :root {
+    --bg: #101114; --surface: #16181e; --surface-2: #1b1f27;
+    --border: #262c38; --border-2: #333b4a;
+    --ink: #e8edf4; --ink-2: #a9b4c4; --ink-3: #798495;
+    --accent: #3fa7f0; --accent-2: #6fd2fa;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff; --surface: #f7f9fc; --surface-2: #eef2f8;
+      --border: #dde4ee; --border-2: #c6d1e0;
+      --ink: #0b1736; --ink-2: #46536b; --ink-3: #6b7789;
+      --accent: #1d6fe0; --accent-2: #2563eb;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 var(--sans); padding-bottom: 80px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 50;
+    background: var(--accent); color: #fff; padding: 10px 16px;
+    border-radius: 0 0 8px 0; font: 600 13px/1 var(--sans); text-decoration: none;
+  }
+  .skip:focus { left: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 44px 0 30px;
+  }
+  h1 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+  .sub { color: var(--ink); font-size: clamp(15px, 2vw, 18px); margin: 12px 0 0; max-width: 68ch; font-weight: 600; }
+  .ver { color: var(--ink-3); font: 600 12px/1.4 var(--mono); letter-spacing: .04em; margin: 14px 0 0; text-transform: uppercase; }
+
+  .tabbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  .tablist { display: flex; gap: 2px; overflow-x: auto; max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .tablist button {
+    flex: none; appearance: none; border: none; background: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-3); font: 600 13.5px/1 var(--sans);
+    padding: 15px 14px; cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+  .tablist button:hover { color: var(--ink); }
+  .tablist button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .panel { display: none; padding-top: 38px; }
+  .panel.is-active { display: block; }
+
+  h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; }
+  h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-3); margin: 40px 0 14px; font-weight: 700;
+  }
+  h4 { font-size: 15.5px; margin: 0 0 6px; font-weight: 650; }
+  p { margin: 0 0 14px; max-width: 78ch; color: var(--ink-2); }
+  p.lead { color: var(--ink); font-size: 16.5px; }
+  strong, b { color: var(--ink); font-weight: 650; }
+  ul { margin: 10px 0 0; padding-left: 20px; }
+  li { color: var(--ink-2); margin-bottom: 5px; }
+
+  .q {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px; margin: 0 0 16px;
+  }
+  .q .tag {
+    font: 600 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 10px;
+  }
+  .q p { color: var(--ink); font-size: 16px; margin: 0; max-width: none; }
+  .note { color: var(--ink-3); font-size: 13.5px; margin-top: 10px; }
+
+  figure { margin: 0 0 26px; }
+  p + figure, div + figure, ul + figure { margin-top: 30px; }
+  figcaption {
+    font: 600 11.5px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px;
+  }
+  .fig { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  ol.stack { list-style: none; padding: 0; margin: 0 auto; max-width: 480px; }
+  ol.stack li {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 13px; text-align: center;
+    font-size: 13.5px; color: var(--ink); margin: 0; position: relative;
+  }
+  ol.stack li + li { margin-top: 22px; }
+  ol.stack li + li::before {
+    content: "\2193"; position: absolute; top: -19px; left: 50%;
+    transform: translateX(-50%); color: var(--accent); font-size: 14px; line-height: 1;
+  }
+  ol.stack li.hi { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+  ol.stack li span { display: block; font-size: 12px; color: var(--ink-3); }
+  .branch {
+    display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    max-width: 480px; margin: 22px auto 0; position: relative;
+  }
+  .branch::before {
+    content: "\2193"; position: absolute; top: -19px; left: 50%;
+    transform: translateX(-50%); color: var(--accent); font-size: 14px; line-height: 1;
+  }
+  .branch div {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; font-size: 13px; color: var(--ink); text-align: center;
+  }
+  .cols { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .chal { font-size: 15.5px; color: var(--ink); margin: 34px 0 8px; font-weight: 650; }
+  .chal span { color: var(--accent); font: 650 11px/1 var(--mono); letter-spacing: .06em; display: block; margin-bottom: 5px; text-transform: uppercase; }
+  .inline { color: var(--ink-2); }
+  .inline b { color: var(--ink); }
+  .listbox { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; }
+  .listbox h4 { color: var(--ink-3); font: 600 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 11px; }
+  .listbox ul { margin: 0; padding-left: 18px; }
+  .listbox.new { border-left: 3px solid var(--accent); }
+
+  .draft {
+    background: color-mix(in srgb, #dcaf52 12%, transparent);
+    border: 1px solid color-mix(in srgb, #dcaf52 40%, transparent);
+    border-radius: var(--radius); padding: 13px 16px; margin: 0 0 22px;
+  }
+  .draft p { color: var(--ink-2); margin: 0; font-size: 14px; }
+  .draft b { color: var(--ink); }
+
+  footer { border-top: 1px solid var(--border); margin-top: 52px; padding-top: 22px; color: var(--ink-3); font-size: 13px; }
+  footer p { font-style: italic; color: var(--ink-3); font-size: 13px; max-width: 78ch; margin: 0; }
+
+  @media print {
+    :root {
+      --bg: #fff; --surface: #fff; --surface-2: #f7f7f7;
+      --border: #bbb; --border-2: #999;
+      --ink: #000; --ink-2: #222; --ink-3: #555; --accent: #000; --accent-2: #000;
+    }
+    .tabbar { display: none; }
+    .panel { display: block !important; }
+    .panel + .panel { break-before: page; }
+    body { background: #fff; color: #000; padding-bottom: 0; }
+    header { background: none; }
+    .tblwrap { overflow-x: auto; margin: 0 0 22px; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 440px; font-size: 14px; }
+  table.cmp th, table.cmp td { text-align: left; padding: 9px 14px; border: 1px solid var(--border);
+    color: var(--ink-2); vertical-align: top; }
+  table.cmp thead th { background: var(--surface-2); color: var(--ink);
+    font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  details.drill { border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); margin: 0 0 10px; break-inside: avoid; }
+  details.drill > summary { cursor: pointer; padding: 12px 16px; font-size: 14px; font-weight: 600;
+    color: var(--ink); list-style: none; }
+  details.drill > summary::-webkit-details-marker { display: none; }
+  details.drill > summary::before { content: "\25b8"; color: var(--accent); margin-right: 9px; }
+  details.drill[open] > summary { border-bottom: 1px solid var(--border); }
+  details.drill[open] > summary::before { content: "\25be"; }
+  details.drill > .inner { padding: 16px 16px 2px; }
+  details.drill > .inner > h3:first-child { margin-top: 0; }
+  .q, .listbox, .draft { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Interview Preparation</h1>
+    <p class="sub">Executive technology leadership &mdash; question bank and prepared answers</p>
+    <p class="ver">Working notes &mdash; Nusrat Loli</p>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tablist" role="tablist" aria-label="Interview preparation sections">
+    <button role="tab" id="tab-intro" aria-controls="p-intro" aria-selected="true">Intro</button>
+    <button role="tab" id="tab-priorities" aria-controls="p-priorities" aria-selected="false" tabindex="-1">Priorities</button>
+    <button role="tab" id="tab-usecases" aria-controls="p-usecases" aria-selected="false" tabindex="-1">Use Cases</button>
+    <button role="tab" id="tab-selfhosted" aria-controls="p-selfhosted" aria-selected="false" tabindex="-1">Self-Hosted LLM</button>
+    <button role="tab" id="tab-challenges" aria-controls="p-challenges" aria-selected="false" tabindex="-1">Challenges</button>
+    <button role="tab" id="tab-models" aria-controls="p-models" aria-selected="false" tabindex="-1">Model Selection</button>
+    <button role="tab" id="tab-fundamentals" aria-controls="p-fundamentals" aria-selected="false" tabindex="-1">Fundamentals</button>
+    <button role="tab" id="tab-techqa" aria-controls="p-techqa" aria-selected="false" tabindex="-1">Tech Q&amp;A</button>
+    <button role="tab" id="tab-platform" aria-controls="p-platform" aria-selected="false" tabindex="-1">Platform Architecture</button>
+    <button role="tab" id="tab-rag" aria-controls="p-rag" aria-selected="false" tabindex="-1">RAG &amp; Knowledge</button>
+    <button role="tab" id="tab-agents" aria-controls="p-agents" aria-selected="false" tabindex="-1">Agents</button>
+    <button role="tab" id="tab-observability" aria-controls="p-observability" aria-selected="false" tabindex="-1">Observability</button>
+    <button role="tab" id="tab-llmops" aria-controls="p-llmops" aria-selected="false" tabindex="-1">LLMOps</button>
+    <button role="tab" id="tab-aileadership" aria-controls="p-aileadership" aria-selected="false" tabindex="-1">AI Leadership</button>
+    <button role="tab" id="tab-leadership" aria-controls="p-leadership" aria-selected="false" tabindex="-1">Leadership</button>
+    <button role="tab" id="tab-askthem" aria-controls="p-askthem" aria-selected="false" tabindex="-1">Questions to Ask</button>
+  </div>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+
+<section class="panel is-active" id="p-intro" role="tabpanel" aria-labelledby="tab-intro" tabindex="0">
+
+  <div class="q">
+    <span class="tag">Q1</span>
+    <p>Tell me about yourself.</p>
+  </div>
+
+  <p>I&rsquo;m a Technology and Engineering Leader with over 19 years of experience leading
+  enterprise platform engineering, software engineering, AI transformation and technology strategy
+  across telecommunications, government and enterprise organisations.</p>
+
+  <p>My career has evolved from software engineering into leadership roles spanning engineering,
+  architecture, product and platform strategy. I&rsquo;ve built and led engineering organisations of
+  more than 70 architects, engineers and delivery professionals, and managed technology investments
+  exceeding $20 million while delivering enterprise platforms ranging from greenfield development to
+  large-scale modernisation programmes.</p>
+
+  <p>More recently, my focus has been on Enterprise AI Platforms &mdash; designing AI architecture,
+  evaluating self-hosted and cloud AI deployments, building reusable AI platform capabilities, and
+  helping organisations adopt AI securely and at scale.</p>
+
+  <p>What excites me most is building engineering capabilities from the ground up &mdash; defining
+  the strategy, architecture and standards, remaining hands-on in the early stages, and then growing
+  high-performing teams that deliver long-term business value through technology.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>Why are you leaving Intellivetrix?</p>
+  </div>
+
+  <p>I&rsquo;ve really enjoyed my time at Intellivetrix. It&rsquo;s given me the opportunity to
+  build AI platforms from the ground up and stay very hands-on with emerging AI technologies. Because
+  it&rsquo;s a smaller company, I&rsquo;ve been involved across strategy, architecture, engineering
+  and product, which has been a fantastic learning experience.</p>
+
+  <p>Most of my career, though, has been in large enterprise organisations like Telstra, Ericsson and
+  Motorola. I&rsquo;m now looking to bring those two experiences together &mdash; combining my
+  enterprise platform leadership with the hands-on AI platform experience I&rsquo;ve gained &mdash; to
+  help a larger organisation scale AI across the business.</p>
+
+  <div class="q">
+    <span class="tag">Q20</span>
+    <p>Why do you want this role?</p>
+  </div>
+
+  <p>The combination of hands-on AI infrastructure and strategic engineering leadership is what
+  attracted me to this opportunity. It combines exactly what I enjoy most &mdash; building enterprise
+  AI platforms rather than isolated AI applications. I like defining reusable platform capabilities,
+  engineering standards and governance that enable multiple product teams to build AI solutions
+  consistently.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How would AI help Venture Global?</p>
+  </div>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Knowledge and documents</h4>
+      <ul>
+        <li><b>Engineering knowledge assistant</b> &mdash; answers grounded in the engineering estate</li>
+        <li><b>Technical document search</b> &mdash; specifications, drawings, standards, vendor manuals</li>
+        <li><b>Safety procedures</b> &mdash; the correct procedure, with its source, at the point of need</li>
+      </ul>
+    </div>
+    <div class="listbox new"><h4>Operations</h4>
+      <ul>
+        <li><b>Maintenance assistant</b> &mdash; history, fault patterns, next steps</li>
+        <li><b>Predictive maintenance</b> &mdash; act before failure, not after</li>
+        <li><b>Operations copilots</b> &mdash; support the people running the plant</li>
+        <li><b>Executive reporting</b> &mdash; summarise operational reality for decisions</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>My focus would be building a reusable AI platform first, and then enabling multiple business use
+  cases &mdash; rather than developing isolated AI applications.</p>
+
+  <h3>Product and engineering accountability</h3>
+  <div class="draft">
+    <p><b>Don&rsquo;t say &ldquo;I came from engineering.&rdquo;</b> The accurate description is that
+    your leadership has been at the <b>intersection of product, engineering and platform
+    strategy</b> &mdash; which is why you are credible for senior product <em>and</em> senior
+    engineering roles.</p>
+  </div>
+
+  <div class="q">
+    <p>My leadership experience has been at the intersection of product, engineering and platform
+    strategy. At Telstra I was accountable for both product direction and engineering delivery across
+    multiple enterprise platforms.</p>
+  </div>
+
+  <p><b>The fuller version, when describing the Telstra role:</b></p>
+  <div class="q">
+    <p>At Telstra I led both the product and engineering strategy for several strategic enterprise
+    platforms &mdash; the Enterprise Inventory Platform, the Enterprise Workflow Orchestration
+    Platform, the Internal Developer Platform and the Enterprise AI Platform. I worked closely with
+    Product Owners and executive stakeholders to define the product roadmap, while leading the
+    engineering organisation responsible for delivery.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>Have you led Product Managers?</p>
+  </div>
+  <p>At Telstra my role combined product and engineering leadership. I worked with Product Owners to
+  define product strategy, roadmap, investment priorities and customer outcomes, while also leading the
+  engineering organisation responsible for delivery. My current role at Intellivetrix has continued
+  that, combining product strategy with AI platform engineering.</p>
+  <div class="listbox new">
+    <h4>Note the claim being made</h4>
+    <p style="margin:0">Not &ldquo;I was a Product Manager&rdquo; &mdash; <b>&ldquo;I had
+    accountability for both product and engineering.&rdquo;</b> That is stronger, and it is what
+    actually happened.</p>
+  </div>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Why you fit a product role</h4><ul>
+      <li>Product strategy</li><li>Roadmaps</li><li>Working with Product Owners</li>
+      <li>Platform vision</li><li>Investment decisions</li></ul></div>
+    <div class="listbox new"><h4>Why you fit an engineering role</h4><ul>
+      <li>Engineering leadership</li><li>Architecture</li><li>Delivery</li>
+      <li>People leadership</li><li>Engineering governance</li></ul></div>
+  </div>
+  <p>That combination is uncommon, and it is worth naming as a strength rather than leaving the
+  interviewer to work out which one you are.</p>
+
+  <div class="q">
+    <span class="tag">Why you?</span>
+    <p>Why should we hire you?</p>
+  </div>
+
+  <p>I bring a combination that is relatively uncommon. I have led large enterprise platform
+  engineering organisations while also gaining hands-on experience with modern AI platform
+  technologies. I understand enterprise architecture, engineering leadership and governance, but I
+  also enjoy working closely with emerging AI technologies and translating them into production-ready
+  enterprise platforms.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>What differentiates you from other candidates?</p>
+  </div>
+
+  <p>The combination of enterprise platform leadership and hands-on AI engineering. I have spent most
+  of my career leading large engineering organisations and delivering platforms at enterprise scale.
+  More recently I have stayed hands-on, building and evaluating AI platform capabilities &mdash;
+  self-hosted LLMs, model serving, RAG and AI governance. That combination lets me connect strategy
+  with practical implementation, and help an organisation build an AI platform that is both
+  technically sound and aligned to business outcomes.</p>
+
+</section>
+
+<section class="panel" id="p-priorities" role="tabpanel" aria-labelledby="tab-priorities" tabindex="0" hidden>
+
+  <div class="listbox new">
+    <h4>Preparation order</h4>
+    <ul>
+      <li>Building the greenfield AI engineering function</li>
+      <li>GPU capacity planning and procurement</li>
+      <li>On-premises GPU and Kubernetes / OpenShift architecture</li>
+      <li>OT and safety-critical AI governance</li>
+      <li>Ontology and semantic modelling</li>
+      <li>Databricks architecture</li>
+      <li>Traditional AI/ML versus LLM use-case selection</li>
+    </ul>
+  </div>
+
+  <h3>1 &mdash; Building the function from zero</h3>
+  <p>They are really asking <b>&ldquo;how would you build the capability?&rdquo;</b> &mdash; not
+  &ldquo;draw me an org chart&rdquo;.</p>
+  <div class="q">
+    <p>I&rsquo;d build the capability in phases, rather than trying to build a large organisation on
+    day one.</p>
+    <p style="margin-top:10px">The first step would be to understand the business priorities, the AI
+    use cases, the existing data, infrastructure and security requirements. From there I&rsquo;d
+    define the AI strategy, the reference architecture, the engineering standards and an initial
+    roadmap.</p>
+    <p style="margin-top:10px">Since this is a greenfield initiative, I&rsquo;d remain very hands-on
+    initially. Working closely with the Principal AI Engineer, we&rsquo;d build the core Enterprise AI
+    Platform, establish reusable platform capabilities, and deliver the first production AI use
+    cases.</p>
+    <p style="margin-top:10px">Once the platform is established and adoption grows, I&rsquo;d scale
+    the organisation by adding the engineering capabilities needed to support demand.</p>
+  </div>
+
+  <div class="draft">
+    <p><b>&ldquo;I&rsquo;d focus on building the capability before building the organisation &mdash;
+    define the strategy, build the platform, prove the value, and then scale the team as adoption
+    grows.&rdquo;</b></p>
+  </div>
+
+  <p><b>If they ask about the first 90 days:</b></p>
+  <div class="cols">
+    <div class="listbox new"><h4>First 30 days</h4><ul>
+      <li>Understand the business and the AI opportunities</li>
+      <li>Meet stakeholders</li>
+      <li>Assess existing data, infrastructure and security</li>
+      <li>Define the AI vision</li></ul></div>
+    <div class="listbox new"><h4>30&ndash;60 days</h4><ul>
+      <li>Define the Enterprise AI Platform architecture</li>
+      <li>Select the technology stack</li>
+      <li>Establish engineering standards and governance</li>
+      <li>Work with the Principal AI Engineer on the platform foundation</li></ul></div>
+    <div class="listbox new"><h4>60&ndash;90 days</h4><ul>
+      <li>Deliver the first production AI capability</li>
+      <li>Validate the architecture</li>
+      <li>Establish the hiring roadmap</li>
+      <li>Begin scaling the engineering function</li></ul></div>
+  </div>
+
+  <h3>2 &mdash; Capacity planning and procurement</h3>
+  <p>Explicitly required, and the largest gap. Could take 10&ndash;15 minutes of the interview.</p>
+  <figure>
+    <figcaption>Capacity planning &mdash; demand first, hardware last</figcaption>
+    <div class="fig">
+      <ol class="stack">
+        <li>Use cases</li><li>Models</li><li>Precision</li><li>Context and concurrency</li>
+        <li>Performance targets</li><li class="hi">GPU memory and compute</li>
+        <li>Resilience and growth</li><li>Procurement decision</li>
+      </ol>
+    </div>
+  </figure>
+  <div class="q">
+    <p>I wouldn&rsquo;t start by choosing GPUs. I&rsquo;d first understand the business use cases and
+    the expected workload. Once I know what we&rsquo;re trying to build, I&rsquo;d benchmark those
+    workloads on a few candidate GPU configurations, validate the performance, and then make the
+    procurement decision based on measured results. I&rsquo;d start with the capacity we need, monitor
+    utilisation, and expand as adoption grows.</p>
+  </div>
+
+  <div class="listbox new">
+    <h4>How to benchmark before buying</h4>
+    <p style="margin:0">Test in the cloud or a vendor lab, compare real workloads, then validate on a
+    small on-premises pilot before buying at scale.</p>
+  </div>
+  <div class="listbox new">
+    <h4>Procurement factors</h4>
+    <ul>
+      <li>Business use cases and workload</li>
+      <li>GPU performance and VRAM</li>
+      <li>Cost and total cost of ownership</li>
+      <li>Scalability and future growth</li>
+      <li>Infrastructure requirements &mdash; power, cooling, networking</li>
+      <li>Vendor support and delivery timelines</li>
+      <li>Reliability and disaster recovery</li>
+    </ul>
+  </div>
+
+  <h3>3 &mdash; On-premises GPU architecture</h3>
+  <p>The guide is stronger on AWS and EKS than on-premises. The role asks for both.</p>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>Enterprise applications</li>
+        <li class="hi">API gateway / AI gateway</li>
+        <li>OpenShift or Kubernetes</li>
+        <li>vLLM / Triton containers</li>
+        <li>NVIDIA GPU servers</li>
+        <li>Enterprise storage and network</li>
+      </ol>
+      <p style="margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--ink-3)">Across all of
+      it: identity &middot; security &middot; observability &middot; evaluation &middot; audit
+      &middot; governance</p>
+    </div>
+  </figure>
+  <div class="q">
+    <p>For on-premises I would generally use enterprise Kubernetes or OpenShift on GPU-enabled
+    bare-metal servers. The serving runtime &mdash; vLLM or Triton &mdash; runs in containers, with GPU
+    scheduling handled by Kubernetes and the NVIDIA GPU Operator. Models are exposed through an
+    enterprise AI gateway and integrated with corporate identity, logging, monitoring, secrets
+    management and policy controls.</p>
+    <p style="margin-top:10px">The overall architecture is very similar to a cloud deployment. The
+    additional considerations are hardware procurement, power and cooling, cluster capacity, GPU
+    scheduling, high availability and redundancy, lifecycle management, and disaster recovery.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>What do you mean by redundancy?</p>
+  </div>
+  <p>I&rsquo;d avoid single points of failure by designing for redundancy at multiple layers &mdash;
+  multiple GPU servers, redundant Kubernetes control plane nodes, redundant networking and storage,
+  and the ability to fail workloads over if a server or GPU becomes unavailable.</p>
+  <div class="cols">
+    <div class="listbox new"><h4>Bare metal or VMware?</h4>
+      <p style="margin:0">For demanding GPU inference, bare metal usually gives the most predictable
+      performance and avoids virtualisation overhead. VMware can still make sense where operational
+      standardisation and workload isolation matter more &mdash; but validate GPU passthrough,
+      performance and licensing first.</p></div>
+    <div class="listbox new"><h4>Cloud or on-premises?</h4>
+      <p style="margin:0">On-premises suits predictable utilisation, sensitive data, low-latency
+      industrial integration and data sovereignty. Cloud suits elasticity, rapid experimentation and
+      avoiding capital expenditure. For many enterprises hybrid is the most practical.</p></div>
+  </div>
+
+  <h3>4 &mdash; OT and safety-critical AI</h3>
+  <div class="draft">
+    <p><b>Information and recommendation &ne; direct control of industrial equipment.</b> That
+    distinction is the whole answer.</p>
+  </div>
+  <div class="q">
+    <p>In an OT or safety-critical environment I would separate decision support from direct
+    operational control. AI can retrieve procedures, summarise equipment history, detect patterns and
+    recommend actions &mdash; but it should not change plant settings or execute safety-critical
+    actions without deterministic controls and authorised human approval.</p>
+    <p style="margin-top:10px">The platform must integrate with OT systems through controlled
+    interfaces, enforce least privilege, maintain complete auditability and fail safely.
+    Safety-critical decisions remain within validated control systems and established operational
+    procedures.</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>Principles</h4><ul>
+      <li>Human approval before consequential action</li>
+      <li>Read-only access by default</li>
+      <li>No direct LLM-to-PLC or control-system access</li>
+      <li>Network segmentation between IT and OT</li>
+      <li>Approved APIs or intermediary services</li>
+      <li>Deterministic safety systems remain authoritative</li></ul></div>
+    <div class="listbox new"><h4>Controls</h4><ul>
+      <li>Complete audit trail</li>
+      <li>Model and prompt versioning</li>
+      <li>Offline evaluation before deployment</li>
+      <li>Rollback and kill switch &middot; safe failure mode</li>
+      <li>Cybersecurity review</li>
+      <li>Change-management approval</li></ul></div>
+  </div>
+  <div class="q">
+    <span class="tag">Likely question</span>
+    <p>Would you allow an AI agent to create a maintenance work order?</p>
+  </div>
+  <p>It could prepare a <b>draft</b> work order, populate the supporting evidence and recommend
+  priority. A qualified engineer or supervisor should approve it before it is committed &mdash;
+  particularly where the action could affect production or safety. The compressor A example in the
+  Agents tab already ends this way.</p>
+
+  <h3>5 &mdash; Ontology and semantic modelling</h3>
+  <p>You know GraphRAG and knowledge graphs; they may ask specifically about <b>ontology</b>.</p>
+  <div class="q">
+    <p>An ontology defines the meaning of business concepts and the relationships between them. It
+    creates a shared semantic model, so systems and AI applications understand that a compressor is a
+    type of equipment, belongs to a plant, has components, is maintained through work orders, and may
+    be affected by particular failure modes.</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>The example</h4><ul>
+      <li>Plant &rarr; <b>contains</b> &rarr; compressor</li>
+      <li>Compressor &rarr; <b>has component</b> &rarr; bearing</li>
+      <li>Compressor &rarr; <b>supplied by</b> &rarr; vendor</li>
+      <li>Compressor &rarr; <b>governed by</b> &rarr; maintenance procedure</li>
+      <li>Compressor &rarr; <b>has event</b> &rarr; failure</li>
+      <li>Failure &rarr; <b>linked to</b> &rarr; work order</li></ul></div>
+    <div class="listbox new"><h4>Ontology or knowledge graph?</h4>
+      <p style="margin:0 0 8px">The <b>ontology</b> defines the structure and meaning &mdash; classes,
+      relationships and rules. The <b>knowledge graph</b> holds the actual instances.</p>
+      <p style="margin:0">The ontology says compressors have components; the graph records that
+      compressor A has bearing B.</p></div>
+  </div>
+  <p>Why it matters for AI: consistent terminology, integration across systems, entity resolution,
+  better GraphRAG, relationship-based reasoning, explainability, data governance and reusable
+  enterprise semantics.</p>
+  <div class="q">
+    <p>Ontology and semantic modelling become particularly valuable when information is spread across
+    engineering systems, maintenance platforms, document repositories and operational databases. A
+    common semantic layer lets AI applications connect those sources consistently and reason over
+    relationships, rather than relying only on text similarity.</p>
+  </div>
+
+  <h3>6 &mdash; Databricks</h3>
+  <p>No need to be a specialist. Know where it fits.</p>
+  <div class="q">
+    <p>Databricks can provide the enterprise data and ML foundation underneath the AI platform &mdash;
+    data engineering, model development, experiment tracking, model governance, vector search and
+    production pipelines. I would integrate it with the Enterprise AI Platform rather than treat it as
+    the complete AI platform.</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>The platform provides</h4><ul>
+      <li>Model gateway</li><li>Knowledge Platform</li><li>Agent Platform</li>
+      <li>Evaluation</li><li>Governance</li></ul></div>
+    <div class="listbox new"><h4>Databricks underneath</h4><ul>
+      <li>Data engineering &middot; Delta Lake / lakehouse</li>
+      <li>MLflow &middot; model registry</li>
+      <li>Feature engineering &middot; vector search</li>
+      <li>Model training and evaluation</li>
+      <li>Unity Catalog &middot; governance and lineage</li></ul></div>
+  </div>
+  <div class="q">
+    <span class="tag">Likely question</span>
+    <p>Would Databricks replace vLLM or Triton?</p>
+  </div>
+  <p>Not necessarily. Databricks can support model development, governance and managed serving, while
+  vLLM or Triton may be used for specialised self-hosted inference. The right design depends on
+  whether the organisation wants a managed Databricks-centric environment or a more independent
+  serving platform.</p>
+
+  <h3>Other questions this role could trigger</h3>
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How hands-on will you remain?</p>
+  </div>
+  <p>Early on, directly involved in architecture, technology evaluation, prototypes, code reviews and
+  critical implementation decisions. As the team grows, technically close while delegating component
+  ownership to strong engineering leads. <b>Do not claim you will personally write all production
+  code.</b></p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How would you hire the team?</p>
+  </div>
+  <p>Against the capability roadmap, not generic AI titles. The first hires need broad platform skills
+  and the ability to operate in a greenfield environment &mdash; strong software engineering
+  foundations, production AI experience, cloud or infrastructure knowledge, and good judgement around
+  security and reliability.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>What would you build first?</p>
+  </div>
+  <p>Not a large platform programme. One or two high-value use cases, and the minimum reusable
+  platform capabilities needed to deliver them safely &mdash; measurable value while establishing the
+  foundation for what follows.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>What engineering standards would you establish?</p>
+  </div>
+  <div class="listbox new">
+    <ul>
+      <li>Reference architectures &middot; approved model catalogue</li>
+      <li>Model and prompt versioning &middot; API standards</li>
+      <li>Security by default &middot; evaluation gates</li>
+      <li>Observability standards &middot; CI/CD &middot; infrastructure as code</li>
+      <li>Model deployment and rollback &middot; data and knowledge access controls</li>
+      <li>Responsible AI reviews &middot; SLOs and support model</li>
+    </ul>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How would you decide between classic ML and generative AI?</p>
+  </div>
+  <p>The role says <b>AI/ML</b>, not only LLMs &mdash; and this guide is heavily LLM-oriented, so be
+  ready for it.</p>
+  <div class="q">
+    <p>I would use the simplest technology that solves the business problem. Predictive maintenance
+    may need time-series or anomaly-detection models. Document assistants need RAG and LLMs. Vision
+    inspection needs computer vision. I would not use generative AI where a deterministic rule or a
+    traditional ML model is more reliable and economical.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-usecases" role="tabpanel" aria-labelledby="tab-usecases" tabindex="0" hidden>
+
+  <p class="lead">The platform doesn&rsquo;t change between industries. Only the <strong>data and the
+  users</strong> change &mdash; which is the whole argument for building a platform rather than
+  applications.</p>
+
+  <h3>Venture Global &mdash; LNG</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>1 &mdash; Engineering knowledge assistant</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Engineers</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Why did compressor A fail?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Maintenance manuals &middot; P&amp;IDs &middot; vendor documentation &middot; maintenance history &middot; SAP work orders</p></div>
+    <div class="listbox new"><h4>2 &mdash; Operations copilot</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Control room operators</p>
+      <p style="margin:0 0 8px"><b>&ldquo;What should I do if LNG tank 4 pressure exceeds limits?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Operating procedures &middot; safety documentation &middot; previous incidents</p></div>
+    <div class="listbox new"><h4>3 &mdash; Maintenance assistant</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Maintenance planners</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Which compressors are due for maintenance next month?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">SAP PM &middot; equipment hierarchy &middot; maintenance schedules</p></div>
+    <div class="listbox new"><h4>4 &mdash; Predictive maintenance</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Reliability engineers</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Bearing likely to fail within two weeks.&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Sensor data &mdash; temperature, pressure, vibration. Mostly traditional ML, sometimes with generative AI for the explanation.</p></div>
+    <div class="listbox new"><h4>5 &mdash; Safety assistant</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Operators and maintenance crews</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Can maintenance be performed while pump B is online?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Lockout/tagout procedures &middot; safety manuals &middot; operating procedures</p></div>
+    <div class="listbox new"><h4>6 &mdash; Shift handover assistant</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Shift supervisors</p>
+      <p style="margin:0 0 8px"><b>&ldquo;What happened on the last shift?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Summarises alarms, maintenance completed, equipment offline and outstanding issues</p></div>
+    <div class="listbox new"><h4>7 &mdash; Executive operations assistant</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Plant and executive leadership</p>
+      <p style="margin:0 0 8px"><b>&ldquo;How did the plant run today?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Production &middot; downtime &middot; safety incidents &middot; maintenance &middot; risks</p></div>
+  </div>
+
+  <h3>Telecommunications &mdash; the same pattern, already proven</h3>
+  <p>Worth having ready as evidence you have done this before, in a different industry.</p>
+  <div class="cols">
+    <div class="listbox new"><h4>1 &mdash; Engineering knowledge assistant</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Network engineers, operations, field</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Why is this 5G cell site down?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Network topology &middot; configuration &middot; incident history &middot; vendor manuals &middot; previous outages</p></div>
+    <div class="listbox new"><h4>2 &mdash; Network operations copilot</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Operations engineers</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Show all customers affected by this fibre outage.&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Network inventory &middot; alarm correlation &middot; GIS &middot; customer impact</p></div>
+    <div class="listbox new"><h4>3 &mdash; Field technician assistant</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Technicians on site</p>
+      <p style="margin:0 0 8px"><b>&ldquo;What do I need to know before I start?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Site drawings &middot; equipment manuals &middot; previous maintenance &middot; safety procedures &middot; configuration</p></div>
+    <div class="listbox new"><h4>4 &mdash; Customer service copilot</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Service agents</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Why is my internet slow?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Customer profile &middot; network health &middot; faults &middot; previous tickets</p></div>
+    <div class="listbox new"><h4>5 &mdash; Network planning</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Planners</p>
+      <p style="margin:0 0 8px"><b>&ldquo;Which fibre links are reaching capacity?&rdquo;</b></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-2)">Inventory &middot; traffic &middot; forecasts</p></div>
+  </div>
+
+  <h3>What changes, and what doesn&rsquo;t</h3>
+  <div class="cols">
+    <div class="listbox"><h4>Telecommunications</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Knowledge sources</p>
+      <p style="margin:0 0 10px">Network inventory &middot; OSS/BSS &middot; service assurance
+      &middot; GIS &middot; CRM &middot; tickets &middot; engineering documents</p>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Applications</p>
+      <p style="margin:0">Network copilot &middot; customer copilot &middot; field assistant</p></div>
+    <div class="listbox"><h4>Venture Global</h4>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Knowledge sources</p>
+      <p style="margin:0 0 10px">SAP &middot; maintenance systems &middot; sensor data &middot;
+      engineering documents &middot; safety manuals &middot; operating procedures</p>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--ink-3)">Applications</p>
+      <p style="margin:0">Maintenance assistant &middot; operations copilot &middot; safety assistant
+      &middot; executive assistant</p></div>
+    <div class="listbox new"><h4>The platform &mdash; unchanged</h4>
+      <p style="margin:0">Model gateway &middot; Enterprise AI SDK &middot; RAG &middot; agents
+      &middot; Knowledge Platform &middot; observability &middot; governance &middot; LLMOps.</p>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--ink-3)">Telecom reasons about networks,
+      customers and services. LNG reasons about equipment, plants, safety and maintenance. Only the
+      enterprise data sources change.</p></div>
+  </div>
+
+  <h3>The question they will probably ask</h3>
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How would AI help Venture Global?</p>
+  </div>
+  <div class="q">
+    <p>I&rsquo;d start with engineering and operations rather than customer-facing AI. The high-value
+    use cases are an engineering knowledge assistant, an operations copilot, a maintenance assistant,
+    a safety assistant and executive operations reporting.</p>
+    <p style="margin-top:10px">These all rely on the same Enterprise AI Platform, but connect to
+    different enterprise data sources &mdash; SAP, maintenance systems, engineering documents,
+    operational procedures and, where appropriate, live operational data.</p>
+    <p style="margin-top:10px">My focus would be to build reusable AI platform capabilities that let
+    the business deliver multiple AI use cases consistently, securely and at enterprise scale.</p>
+  </div>
+  <p>Starting with engineering and operations rather than customer-facing AI is the part that shows
+  you understand the business &mdash; an LNG terminal has few customers and a great deal of
+  equipment.</p>
+
+</section>
+
+<section class="panel" id="p-selfhosted" role="tabpanel" aria-labelledby="tab-selfhosted" tabindex="0" hidden>
+
+  <div class="q">
+    <span class="tag">Q2</span>
+    <p>Tell me about your self-hosted LLM experience.</p>
+  </div>
+
+  <p>My experience is centred on designing enterprise AI platforms that enable multiple teams to
+  safely and efficiently consume AI capabilities. A self-hosted LLM is one component of that
+  platform. The overall solution includes model serving, governance, security, observability, model
+  lifecycle management, evaluation, and integration with enterprise systems.</p>
+
+  <p>Before the infrastructure, I separate the platform into two concerns: the <b>control plane</b>,
+  which governs AI usage, and the <b>data plane</b>, which executes AI requests.</p>
+
+  <p>In a typical enterprise deployment &mdash; for example on AWS &mdash; I would deploy models on
+  GPU-backed infrastructure such as Amazon EKS or ECS with NVIDIA GPUs, expose them through an
+  enterprise model gateway using an OpenAI-compatible API, and integrate them with enterprise
+  identity, monitoring, logging, and governance capabilities. The platform would support RAG, agentic
+  workflows, enterprise tools, and business applications while enforcing authentication,
+  authorization, audit logging, guardrails, and policy controls.</p>
+
+  <p>I don&rsquo;t believe there is a single model that fits every workload. Model selection should be
+  driven by the use case, latency requirements, accuracy expectations, cost, privacy requirements,
+  and concurrency.</p>
+
+  <p>For example:</p>
+  <div class="listbox new">
+    <ul>
+      <li><b>Small models</b> are well suited for classification, summarization, routing, structured
+      extraction, and many internal copilots where low latency and cost are important.</li>
+      <li><b>Medium models</b> provide a good balance for enterprise assistants, RAG, engineering
+      productivity, and most business workflows.</li>
+      <li><b>Larger models</b> are appropriate for complex reasoning, multi-step planning,
+      sophisticated coding assistance, or high-value decision-support scenarios where quality is more
+      important than infrastructure cost.</li>
+    </ul>
+  </div>
+
+  <p>My recent hands-on work has complemented this architecture perspective by implementing and
+  benchmarking self-hosted inference platforms using MLX, Ollama, and vLLM across Apple Silicon and
+  NVIDIA GPU infrastructure. That gave me practical insight into deployment patterns, performance
+  characteristics, and production serving considerations, which I can apply when designing enterprise
+  AI platforms.</p>
+
+  <h3>If they ask: &ldquo;How would you deploy this?&rdquo;</h3>
+  <p>Answer this way and it works whether they are cloud, hybrid or on-premises:</p>
+  <div class="q">
+    <p>The deployment depends on the organisation&rsquo;s infrastructure. If it&rsquo;s cloud, I&rsquo;d
+    typically use Kubernetes services such as Amazon EKS or Azure AKS. If it&rsquo;s on-premises,
+    I&rsquo;d deploy on an enterprise Kubernetes platform like OpenShift or VMware-based Kubernetes
+    with NVIDIA GPU servers.</p>
+    <p style="margin-top:10px">Regardless of where it&rsquo;s deployed, the architecture remains the
+    same: an enterprise AI gateway providing governed access to the models, integrated with enterprise
+    identity, security, observability and governance. The platform would support RAG, agents and
+    enterprise applications while enforcing authentication, authorisation, guardrails and audit.</p>
+  </div>
+  <p>Then, if they want it concrete, draw the AWS version:</p>
+
+  <figure>
+    <figcaption>Reference deployment &mdash; enterprise model gateway over GPU-backed EKS</figcaption>
+    <div class="fig">
+      <ol class="stack">
+        <li>Users / Applications</li>
+        <li>API Gateway / ALB</li>
+        <li class="hi">Enterprise Model Gateway<span>authentication, authorization, routing</span></li>
+        <li>Amazon EKS</li>
+      </ol>
+      <div class="branch">
+        <div>vLLM<span>container</span></div>
+        <div>Small model<span>container</span></div>
+        <div>Large model<span>container</span></div>
+      </div>
+      <ol class="stack" style="margin-top:22px">
+        <li>GPU Node Group<span>NVIDIA L4 / L40S / A100 / H100</span></li>
+        <li>RAG / Vector DB / Enterprise APIs</li>
+        <li>Monitoring &middot; Logging &middot; Evaluation &middot; Audit</li>
+      </ol>
+    </div>
+  </figure>
+
+  <div class="q">
+    <span class="tag">Land on this</span>
+    <p>&ldquo;I know how to build an enterprise AI platform, choose the right models for different
+    workloads, govern them, and operate them in production. My hands-on implementation work validates
+    those architectural decisions.&rdquo;</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-challenges" role="tabpanel" aria-labelledby="tab-challenges" tabindex="0" hidden>
+
+  <div class="q">
+    <span class="tag">The question</span>
+    <p>What challenges did you face while implementing self-hosted LLM infrastructure?</p>
+  </div>
+
+  <p class="lead">There were several technical and architectural challenges. The implementation
+  itself wasn&rsquo;t particularly difficult &mdash; the bigger challenge was understanding how to
+  build something that could realistically operate as an enterprise AI platform rather than just
+  getting a model running.</p>
+
+  <p class="chal"><span>Challenge 1</span>Selecting the right model</p>
+  <p class="inline">Llama, Qwen, Mistral, Gemma, DeepSeek, Phi &mdash; each differs in reasoning
+  capability, multilingual support, coding performance, memory requirements, licensing and
+  throughput.</p>
+  <div class="listbox new">
+    <h4>Solution</h4>
+    <p style="margin:0 0 8px">Design the platform to support multiple models rather than choosing one
+    for every workload, and route each request to the most appropriate one.</p>
+    <ul>
+      <li><b>Small</b> &mdash; classification, summarisation, routing</li>
+      <li><b>Medium</b> &mdash; enterprise assistants, RAG, engineering copilots</li>
+      <li><b>Large</b> &mdash; complex reasoning and high-value use cases</li>
+    </ul>
+  </div>
+  <p class="chal"><span>Challenge 2</span>Choosing the serving runtime</p>
+  <p class="inline">Running a model is different from serving it efficiently. Ollama, MLX,
+  llama.cpp, vLLM and Triton each optimise for different use cases.</p>
+  <div class="listbox new">
+    <h4>Solution</h4>
+    <ul>
+      <li><b>MLX</b> &mdash; excellent for Apple Silicon development and local experimentation</li>
+      <li><b>Ollama</b> &mdash; simple to install; ideal for developer productivity and local testing</li>
+      <li><b>llama.cpp</b> &mdash; lightweight runtime for CPU and edge deployments where GPU
+      resources are limited</li>
+      <li><b>vLLM</b> &mdash; high-performance LLM serving with continuous batching and efficient GPU
+      memory management; ideal for production LLM workloads</li>
+      <li><b>Triton</b> &mdash; enterprise inference server for serving multiple AI model types
+      &mdash; LLMs, vision, speech, recommendation &mdash; from a common platform</li>
+    </ul>
+    <p style="margin:10px 0 0">The goal wasn&rsquo;t to find one &ldquo;best&rdquo; runtime, but to
+    understand which suits a particular workload and stage of the AI lifecycle. For enterprise LLM
+    serving I&rsquo;d typically evaluate vLLM first, while Triton becomes attractive when the
+    organisation wants a unified inference platform supporting multiple AI model types.</p>
+  </div>
+  <p class="chal"><span>Challenge 3</span>Infrastructure sizing</p>
+  <p class="inline">Which GPU? How much VRAM? How many concurrent users? What context window,
+  throughput target and cost?</p>
+  <div class="listbox new">
+    <h4>Solution &mdash; benchmark rather than assume</h4>
+    <p style="margin:0">Deployment readiness, latency, TTFT, throughput, concurrency, GPU utilisation
+    and memory usage. That provides evidence for infrastructure decisions instead of relying on
+    assumptions.</p>
+  </div>
+  <p class="chal"><span>Challenge 4</span>Performance versus quality</p>
+  <div class="cols">
+    <div class="listbox"><h4>Higher quality</h4>
+      <p style="margin:0">More memory &rarr; higher cost</p></div>
+    <div class="listbox"><h4>Lower memory</h4>
+      <p style="margin:0">Higher throughput &rarr; possible quality degradation</p></div>
+  </div>
+  <div class="listbox new" style="margin-top:14px">
+    <h4>Solution</h4>
+    <p style="margin:0">I evaluated BF16, INT8 and INT4 to understand the trade-offs. Rather than
+    assuming INT4 is always better because it is smaller, the right choice depends on the workload:
+    mission-critical reasoning may justify higher precision, while summarisation or routing may work
+    well with quantised models.</p>
+  </div>
+  <p class="chal"><span>Challenge 5</span>Production architecture</p>
+  <p class="inline">A model by itself isn&rsquo;t an enterprise platform. You also need
+  authentication, authorisation, a model gateway, RAG, evaluation, monitoring, audit and policy
+  enforcement.</p>
+  <div class="listbox new">
+    <h4>Solution</h4>
+    <p style="margin:0">Design around reusable services rather than allowing every application to
+    talk directly to the model. That creates consistency, governance and operational simplicity.</p>
+  </div>
+  <p class="chal"><span>Challenge 6</span>Enterprise governance</p>
+  <p class="inline">Generative AI introduces new risks: hallucination, prompt injection, exposure of
+  sensitive information and unauthorised tool access.</p>
+  <div class="listbox new">
+    <h4>Solution &mdash; governance as a platform capability</h4>
+    <p style="margin:0">Guardrails, evaluation, logging, human approval, policy enforcement and
+    auditability &mdash; built once in the platform rather than reimplemented by each application.</p>
+  </div>
+  <p class="chal"><span>Challenge 7</span>Fair benchmarking</p>
+  <p class="inline">Comparisons have to be meaningful. Apple Silicon ran INT4 and NVIDIA ran FP16 —
+  those aren&rsquo;t directly comparable.</p>
+  <div class="listbox new">
+    <h4>Solution</h4>
+    <p style="margin:0">Rather than claiming one platform was universally faster, I focused on
+    architecture, serving behaviour, concurrency scaling and deployment characteristics, with
+    conclusions based on measured evidence and documented assumptions.</p>
+  </div>
+  <div class="draft">
+    <p><b>Don&rsquo;t volunteer this one.</b> Raising it unprompted invites scrutiny of the benchmark
+    methodology rather than the architecture. Keep it in reserve &mdash; use it only if they ask how
+    you compared the platforms, and then it works in your favour.</p>
+  </div>
+  <p class="chal"><span>Challenge 8</span>Model lifecycle</p>
+  <p class="inline">Models evolve rapidly. Which version, which licence, how to upgrade, how to roll
+  back, and how to evaluate new versions?</p>
+  <div class="listbox new">
+    <h4>Solution &mdash; lifecycle as a platform capability</h4>
+    <p style="margin:0">Every model should have versioning, evaluation, approval, deployment
+    automation, rollback capability and observability.</p>
+  </div>
+  <p class="chal"><span>Challenge 9</span>Cost optimisation</p>
+  <p class="inline">One model for every request is rarely economical.</p>
+  <div class="branch" style="margin-top:14px">
+    <div>Simple FAQ<span>small model</span></div>
+    <div>Enterprise RAG<span>medium model</span></div>
+    <div>Complex reasoning<span>large model</span></div>
+  </div>
+  <div class="listbox new" style="margin-top:16px">
+    <h4>Solution</h4>
+    <p style="margin:0">A multi-model strategy improves latency, infrastructure cost and GPU
+    utilisation without sacrificing quality where it matters.</p>
+  </div>
+  <p class="chal"><span>Challenge 10</span>Moving from prototype to production</p>
+  <p class="inline">The biggest difference isn&rsquo;t the model &mdash; it&rsquo;s operational
+  readiness: scalability, resilience, monitoring, governance, security, automation and disaster
+  recovery.</p>
+  <div class="listbox new">
+    <h4>Solution</h4>
+    <p style="margin:0">Think about the complete operating model &mdash; platform engineering,
+    DevSecOps, observability, governance and reusable platform capabilities &mdash; rather than
+    treating the LLM as an isolated component.</p>
+  </div>
+
+  <h3>Finish with this</h3>
+  <div class="q">
+    <span class="tag">Closing statement</span>
+    <p>&ldquo;The biggest lesson for me was that deploying a model is relatively straightforward.
+    Building an enterprise AI platform that multiple teams can trust, operate and scale securely is a
+    much broader engineering challenge. That&rsquo;s where my background in platform engineering and
+    enterprise architecture adds the most value.&rdquo;</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-models" role="tabpanel" aria-labelledby="tab-models" tabindex="0" hidden>
+
+  <div class="q">
+    <span class="tag">Q1</span>
+    <p>Which models would you recommend?</p>
+  </div>
+
+  <p class="lead">I wouldn&rsquo;t standardise on a single model across the enterprise, because no
+  one model is best for every use case. I&rsquo;d build a multi-model platform that selects the most
+  appropriate model based on the business problem, quality expectations, latency, cost, privacy and
+  scale. That way application teams don&rsquo;t have to worry about model selection &mdash; they
+  simply consume the platform, while the platform makes those decisions consistently and
+  transparently.</p>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Small &mdash; 3B&ndash;8B</h4>
+      <p style="margin:0 0 8px">Chatbots, FAQ, summarisation, classification, routing, entity
+      extraction, simple coding assistance, enterprise copilots.</p>
+      <p style="margin:0"><b>Why:</b> lower cost and latency, less GPU memory, higher concurrency.<br>
+      <span style="color:var(--ink-3)">Llama 3.2 3B &middot; Qwen 2.5 7B &middot; Mistral 7B &middot; Gemma</span></p>
+    </div>
+    <div class="listbox new"><h4>Medium &mdash; 8B&ndash;30B</h4>
+      <p style="margin:0 0 8px">Enterprise RAG, technical documentation, engineering copilots,
+      business assistants, workflow automation, multi-step reasoning.</p>
+      <p style="margin:0"><b>Why:</b> better reasoning, coding and instruction following.</p>
+    </div>
+    <div class="listbox new"><h4>Large &mdash; 70B+</h4>
+      <p style="margin:0 0 8px">Complex reasoning, research, strategic analysis, long planning,
+      sophisticated coding, high-value business decisions.</p>
+      <p style="margin:0"><b>Cost:</b> expensive, higher latency, more GPUs, lower concurrency.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:18px">Rather than forcing every request to the largest model, I&rsquo;d let the
+  platform route requests to the <b>smallest model that can achieve the required quality</b>.</p>
+
+  <div class="q">
+    <span class="tag">Q2</span>
+    <p>How do you choose a model?</p>
+  </div>
+
+  <p>I evaluate model selection across both business and engineering criteria.</p>
+
+  <div class="cols">
+    <div class="listbox"><h4>1 &mdash; Business use case</h4>
+      <p style="margin:0">Customer support, coding, document search, network operations, legal review,
+      financial analysis. Different workloads need different capabilities.</p></div>
+    <div class="listbox"><h4>2 &mdash; Quality requirements</h4>
+      <p style="margin:0">Basic summarisation, advanced reasoning, coding, mathematical reasoning or
+      structured output. Not every task needs GPT-level reasoning.</p></div>
+    <div class="listbox"><h4>3 &mdash; Cost</h4>
+      <p style="margin:0">Cost per token, GPU infrastructure, expected utilisation, number of users.
+      Sometimes a smaller model is the better business decision.</p></div>
+    <div class="listbox"><h4>4 &mdash; Latency</h4>
+      <p style="margin:0">An interactive chatbot needs low latency; batch document analysis does
+      not.</p></div>
+    <div class="listbox"><h4>5 &mdash; Concurrency</h4>
+      <p style="margin:0">Ten users is a small deployment. Five hundred concurrent users needs an
+      efficient serving architecture.</p></div>
+    <div class="listbox"><h4>6 &mdash; Memory</h4>
+      <p style="margin:0">Does the model fit? GPU &rarr; VRAM &rarr; context &rarr; KV cache &rarr;
+      concurrency all affect deployment.</p></div>
+    <div class="listbox"><h4>7 &mdash; Privacy</h4>
+      <p style="margin:0">Customer data, network topology, internal documents, source code or PII may
+      make self-hosting preferable.</p></div>
+    <div class="listbox"><h4>8 &mdash; Evaluation</h4>
+      <p style="margin:0">Not benchmark rankings &mdash; benchmark against our own use cases for
+      accuracy, hallucination, faithfulness, latency, cost and throughput.</p></div>
+  </div>
+
+  <h3>Finish with this</h3>
+  <p>In practice, I see model selection as a <b>platform capability rather than an application
+  decision</b>. Product teams shouldn&rsquo;t have to decide which model to call. They should consume
+  a common enterprise AI platform, and the platform should route requests to the most appropriate
+  model based on business policies, workload characteristics, quality requirements and cost
+  objectives.</p>
+
+  <h3>If they ask: which model would you choose today?</h3>
+  <p>For most enterprise AI assistants today, I&rsquo;d start with a strong 7B&ndash;8B open-weight
+  model such as Qwen2.5 or Llama 3.1, because they provide an excellent balance between quality,
+  latency and infrastructure cost. For specialised reasoning or complex planning tasks, I&rsquo;d
+  evaluate larger models where the additional quality justifies the higher operational cost. Rather
+  than standardising on one model, I&rsquo;d design the platform to support multiple models and allow
+  routing based on the specific use case.</p>
+
+  <div class="q">
+    <span class="tag">One sentence to remember</span>
+    <p>&ldquo;I don&rsquo;t choose models based on popularity &mdash; I choose them based on the
+    business problem, required quality, latency, cost, privacy, and operational characteristics. The
+    enterprise AI platform should make those decisions transparent to application teams.&rdquo;</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-fundamentals" role="tabpanel" aria-labelledby="tab-fundamentals" tabindex="0" hidden>
+
+  <div class="draft">
+    <p>Good interviewers do this: they let you explain RAG or vLLM, then stop you &mdash;
+    <b>&ldquo;what exactly do you mean by context?&rdquo;</b> They are checking whether you understand
+    the fundamentals or are repeating terminology. Each of these should take 20&ndash;30 seconds, in
+    plain English.</p>
+  </div>
+
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Concept</th><th>Likelihood</th><th>Depth needed</th></tr></thead>
+      <tbody>
+        <tr><td>Token</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Context / context window</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Prompt</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Embedding</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Chunk</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Quantisation</td><td>&#9733;&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Weight &middot; parameter &middot; vector</td><td>&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Temperature</td><td>&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Fine-tuning</td><td>&#9733;&#9733;&#9733;&#9733;</td><td>Solid</td></tr>
+        <tr><td>Attention &middot; KV cache &middot; tensor</td><td>&#9733;&#9733;&#9733;</td><td>Basic</td></tr>
+        <tr><td>Top-k / top-p</td><td>&#9733;&#9733;&#9733;</td><td>Basic</td></tr>
+        <tr><td>Logits</td><td>&#9733;&#9733;</td><td>Nice to know</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The request</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>Token</h4>
+      <p style="margin:0">The smallest unit an LLM processes. Not always a whole word &mdash; it might be a word, part of a word, punctuation or whitespace. The model reads and generates tokens one at a time, which is why cost and latency are measured in tokens rather than words.</p></div>
+    <div class="listbox new"><h4>Context</h4>
+      <p style="margin:0">Everything provided to the model for this request: the system prompt, the conversation history, the retrieved RAG documents and the user&rsquo;s question. The model can only reason over the information provided in its context for the current request.</p></div>
+    <div class="listbox new"><h4>Context window</h4>
+      <p style="margin:0">The maximum number of tokens the model can consider in a single request. Exceed it and older information has to be truncated or summarised &mdash; which is why context assembly and token budgeting are platform capabilities, not application concerns.</p></div>
+    <div class="listbox new"><h4>Prompt</h4>
+      <p style="margin:0">The instruction and input sent to the model. In an enterprise platform it is not written by hand per request &mdash; it is assembled from approved layers: system instructions, policy, retrieved context and the user&rsquo;s question.</p></div>
+    <div class="listbox new"><h4>System prompt</h4>
+      <p style="margin:0">Defines the model&rsquo;s role, behaviour and constraints. Unlike the user prompt, it is controlled by the application or the platform &mdash; response style, safety rules, enterprise policy. In an enterprise AI platform, system prompts are managed centrally rather than embedded in individual applications.</p></div>
+  </div>
+
+  <h3>The knowledge side</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>Chunk</h4>
+      <p style="margin:0">A section of a document, split into a manageable piece for indexing and retrieval. RAG retrieves the most relevant chunks rather than whole documents &mdash; which is why how you chunk decides what the model actually sees.</p></div>
+    <div class="listbox new"><h4>Embedding</h4>
+      <p style="margin:0">A numerical vector representation of text that captures semantic meaning, so similar text sits close together in vector space. It is what makes semantic search possible &mdash; matching on meaning rather than on keywords.</p></div>
+    <div class="listbox new"><h4>Vector</h4>
+      <p style="margin:0">An ordered list of numbers describing a point in many-dimensional space. An embedding is a vector; similarity between two pieces of text becomes distance between two points, which a vector database can search at scale.</p></div>
+  </div>
+
+  <h3>Inside the model</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>Weight</h4>
+      <p style="margin:0">A learned numerical value inside the neural network. During training, optimisation algorithms adjust billions of weights so the model learns patterns from the training data.</p></div>
+    <div class="listbox new"><h4>Parameter</h4>
+      <p style="margin:0">One of those learned values. &ldquo;A 70 billion parameter model&rdquo; means roughly 70 billion learned values define its behaviour &mdash; which is also what determines how much memory it needs to serve.</p></div>
+    <div class="listbox new"><h4>Tensor</h4>
+      <p style="margin:0">A multi-dimensional array of numbers &mdash; the data structure all model computation runs on. Frameworks like PyTorch operate on tensors, and GPUs are fast because they do tensor arithmetic massively in parallel.</p></div>
+    <div class="listbox new"><h4>Attention</h4>
+      <p style="margin:0">The mechanism that lets the model weigh which earlier tokens matter most when producing the next one. It is what allows a model to connect information across a long passage &mdash; and its cost grows with sequence length, which is why long contexts are expensive.</p></div>
+    <div class="listbox new"><h4>Logits</h4>
+      <p style="margin:0">The raw scores the model produces for every possible next token, before they are turned into probabilities. Sampling settings act on these.</p></div>
+  </div>
+
+  <h3>Generation and serving</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>Inference</h4>
+      <p style="margin:0">Using a trained model to generate a prediction or a response. Training teaches the model by adjusting its parameters; inference uses those learned parameters to answer a question, classify data or generate text. An AI platform exists primarily to optimise inference.</p></div>
+    <div class="listbox new"><h4>Temperature</h4>
+      <p style="margin:0">Controls how random the sampling is. Low temperature gives repeatable, conservative answers; high gives varied, creative ones. For enterprise answers grounded in retrieved documents, you want it low.</p></div>
+    <div class="listbox new"><h4>Top-k / top-p</h4>
+      <p style="margin:0">Both restrict which candidate tokens may be sampled. Top-k limits it to the k most likely; top-p (nucleus sampling) limits it to the smallest set whose probabilities add up to p. Both trade diversity against reliability.</p></div>
+    <div class="listbox new"><h4>KV cache</h4>
+      <p style="margin:0">During generation the model reuses the keys and values already computed for previous tokens rather than recomputing them. It is what makes generation fast &mdash; and it consumes GPU memory in proportion to context length and concurrency, which is the practical reason long contexts drive VRAM.</p></div>
+    <div class="listbox new"><h4>VRAM</h4>
+      <p style="margin:0">GPU memory, holding the model weights, the KV cache and the working tensors during inference. How much you have determines which models can be served at all, and how many concurrent requests a single GPU can handle.</p></div>
+  </div>
+
+  <h3>Changing the model</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>Fine-tuning</h4>
+      <p style="margin:0">Further training a base model on your own data to change how it behaves. Worth contrasting with RAG: retrieval changes what the model <b>knows</b> at request time, fine-tuning changes how it <b>behaves</b>. Fine-tuned models also have to be maintained, so I would reach for prompting and RAG first.</p></div>
+    <div class="listbox new"><h4>Quantisation</h4>
+      <p style="margin:0">Reducing the numeric precision of the weights so the model uses less memory and runs more efficiently. BF16 highest quality, INT8 usually very close at roughly half the memory, INT4 the largest saving but needs evaluation. Full answer in the Tech Q&amp;A tab.</p></div>
+  </div>
+
+  <h3>The distinction they like to ask</h3>
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>What is the difference between a parameter and a weight?</p>
+  </div>
+  <p>In practice the terms are used interchangeably. More precisely: a parameter is any trainable
+  value in the model, and most of those parameters are the weights connecting neurons.</p>
+
+  <h3>Where to stop</h3>
+  <p>If they go deeper &mdash; softmax, rotary positional embeddings, RMSNorm, FlashAttention,
+  mixture-of-experts internals &mdash; there is a good answer, and it is not to improvise:</p>
+  <div class="q">
+    <p>I&rsquo;m familiar with the concept, but as a platform leader my focus is on selecting,
+    deploying and operating these technologies rather than implementing the underlying model
+    architectures.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-techqa" role="tabpanel" aria-labelledby="tab-techqa" tabindex="0" hidden>
+
+  <p class="lead">A 30&ndash;45 minute screening will not cover twenty questions. These are the ones most likely to come up, with answers pitched at the level an executive would give them &mdash; the decision and the reasoning, not the implementation detail.</p>
+  <div class="q">
+    <span class="tag">Q1</span>
+    <p>Why NVIDIA?</p>
+  </div>
+  <p>NVIDIA has the most mature AI ecosystem. It is not just the GPU &mdash; it is CUDA, vLLM, TensorRT, Triton, monitoring and cloud support. That makes it the lowest-risk choice for an enterprise AI platform.</p>
+  <div class="q">
+    <span class="tag">Q2</span>
+    <p>Why the NVIDIA L4?</p>
+  </div>
+  <p>I chose the L4 because it is designed for inference workloads. It gives a good balance of GPU memory, performance, power efficiency and cost for 7B&ndash;8B models. For much larger models or significantly higher throughput I would evaluate the L40S, A100 or H100.</p>
+  <div class="q">
+    <span class="tag">Q3</span>
+    <p>Why not CPU?</p>
+  </div>
+  <p>CPUs are fine for smaller or low-volume workloads, but LLM inference is highly parallel and memory-intensive. GPUs give much lower latency and much higher throughput for interactive enterprise applications.</p>
+  <div class="q">
+    <span class="tag">Q4</span>
+    <p>How do you size GPU infrastructure?</p>
+  </div>
+  <p>I start with the business workload rather than the hardware &mdash; model size, expected users, latency targets, concurrency and context length. Then I benchmark a few configurations and choose the one that meets the performance and cost objectives.</p>
+  <div class="q">
+    <span class="tag">Q5</span>
+    <p>What is inference optimisation?</p>
+  </div>
+  <p>Improving latency, throughput, GPU utilisation and infrastructure cost while keeping model quality acceptable. In practice that means quantisation, an efficient serving runtime such as vLLM, continuous batching, and choosing the right model size in the first place.</p>
+  <div class="q">
+    <span class="tag">Q6</span>
+    <p>What is quantisation?</p>
+  </div>
+  <p>Reducing the precision of model weights so the model uses less memory and runs more efficiently.
+  Answer it at this level &mdash; precision levels are not the whole quantisation landscape:</p>
+  <div class="q">
+    <p>I evaluated different quantisation strategies to understand the trade-offs between model
+    quality, memory consumption and inference performance &mdash; higher-precision formats like BF16
+    as well as lower-precision formats such as INT8 and INT4. Rather than assuming a smaller model is
+    always better, the right choice depends on the workload. Mission-critical reasoning may justify
+    higher precision, while summarisation, classification or routing often perform well with more
+    aggressively quantised models. The decision should be based on benchmarking the actual enterprise
+    use case, not on theoretical performance alone.</p>
+  </div>
+  <div class="listbox new">
+    <h4>The precision levels, if they ask what you looked at</h4>
+    <ul>
+      <li><b>BF16</b> &mdash; higher precision, highest quality, most memory</li>
+      <li><b>FP16</b> &mdash; also commonly used for inference</li>
+      <li><b>INT8</b> &mdash; a good balance of quality and efficiency</li>
+      <li><b>INT4</b> &mdash; maximum memory saving; needs careful evaluation</li>
+    </ul>
+  </div>
+  <div class="listbox new">
+    <h4>If they go deeper still</h4>
+    <p style="margin:0">&ldquo;There are also different quantisation techniques &mdash; post-training
+    quantisation and quantisation-aware training. My focus has been on evaluating inference-ready
+    models and selecting the appropriate precision for production workloads, rather than training or
+    quantising models myself.&rdquo;</p>
+  </div>
+  <div class="q">
+    <span class="tag">Q7</span>
+    <p>Why does INT8 still hold its quality?</p>
+  </div>
+  <p>INT8 works well because large language models are surprisingly tolerant of small numerical
+  approximations. The intelligence of the model is not stored in one or two weights &mdash; it is
+  distributed across billions of parameters.</p>
+  <p>When we quantise from BF16 to INT8 we reduce the precision of each weight, but we do not change
+  the architecture or what the model has learned. Each weight is approximated only slightly, and the
+  collective behaviour of billions of weights stays very similar.</p>
+  <p>So INT8 usually delivers quality very close to BF16 while using roughly half the memory. That
+  improves memory efficiency and often increases inference throughput, with minimal impact on
+  accuracy. The impact does depend on the workload, so I always validate a quantised model against
+  the actual enterprise use cases before it goes to production.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>Why not INT4, then?</p>
+  </div>
+  <p>INT4 is much more aggressive compression than INT8. It saves more memory and can improve
+  throughput further, but it introduces larger approximation errors. For some workloads &mdash;
+  summarisation, routing &mdash; that is perfectly acceptable. For complex reasoning or high-value
+  business decisions the quality impact is more noticeable. The right precision depends on the use
+  case.</p>
+
+  <div class="listbox new">
+    <h4>If they want the intuitive version</h4>
+    <p style="margin:0">Think of a high-resolution photograph. Compress it slightly and it still looks
+    almost identical, because the eye does not notice tiny changes in every pixel. INT8 slightly
+    approximates billions of model weights, and the overall behaviour stays very close to the
+    original BF16 model.</p>
+  </div>
+
+  <div class="listbox new">
+    <h4>The one sentence to memorise</h4>
+    <p style="margin:0">&ldquo;INT8 works because LLMs are robust to small numerical approximations.
+    The model&rsquo;s intelligence is distributed across billions of weights, so slightly
+    approximating each weight usually has very little impact on the overall output, while
+    significantly reducing memory requirements.&rdquo;</p>
+  </div>
+  <div class="q">
+    <span class="tag">Q8</span>
+    <p>Why vLLM?</p>
+  </div>
+  <p>vLLM is built for production inference. It supports continuous batching, efficient GPU memory management through PagedAttention and high concurrency, and it exposes an OpenAI-compatible API &mdash; which makes it straightforward to put an enterprise gateway in front of it.</p>
+  <div class="q">
+    <span class="tag">Q9</span>
+    <p>What is continuous batching?</p>
+  </div>
+  <p>Rather than processing requests one at a time, vLLM dynamically batches requests together and admits new ones as others finish. That raises GPU utilisation and overall throughput while keeping response times good.</p>
+  <div class="q">
+    <span class="tag">Q10</span>
+    <p>How would you deploy AI into production?</p>
+  </div>
+  <p>I would build a layered architecture rather than let every application
+  connect straight to a model:</p>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>API gateway <span>the enterprise front door &mdash; routing, rate limits, quotas</span></li>
+        <li class="hi">Enterprise model gateway <span>one governed API across models and providers</span></li>
+        <li>Authentication and authorisation <span>identity on every call; entitlement on every document</span></li>
+        <li>Model serving <span>vLLM &mdash; continuous batching, high concurrency</span></li>
+        <li>RAG and enterprise systems <span>retrieval and tools, permission-filtered</span></li>
+        <li>Monitoring, evaluation and audit <span>traces, quality gates, a record of every decision</span></li>
+      </ol>
+    </div>
+  </figure>
+  <p>The goal is a secure, reusable AI platform &mdash; so security, cost control and evaluation are
+  solved once rather than re-implemented by every team.</p>
+  <div class="q">
+    <span class="tag">Q11</span>
+    <p>How do you monitor AI?</p>
+  </div>
+  <p>Four areas:</p>
+  <div class="cols">
+    <div class="listbox new"><h4>Infrastructure</h4><ul>
+      <li>GPU utilisation and memory</li><li>Availability and saturation</li></ul></div>
+    <div class="listbox new"><h4>Inference</h4><ul>
+      <li>Time to first token</li><li>Latency and throughput</li></ul></div>
+    <div class="listbox new"><h4>Quality</h4><ul>
+      <li>Hallucination and faithfulness</li><li>Relevance and refusal rates</li></ul></div>
+    <div class="listbox new"><h4>Business</h4><ul>
+      <li>Adoption and productivity</li><li>Cost per request and per team</li></ul></div>
+  </div>
+  <div class="q">
+    <span class="tag">Q12</span>
+    <p>How do you upgrade models?</p>
+  </div>
+  <p>Models should be versioned, evaluated against a fixed dataset, deployed gradually through canary releases, monitored, and rolled back if the numbers move the wrong way. Model lifecycle management belongs in the platform &mdash; not repeated by every application team.</p>
+  <div class="q">
+    <span class="tag">Q13</span>
+    <p>How do you reduce AI cost?</p>
+  </div>
+  <p>Choose the smallest model that meets the quality bar, route requests so that the expensive model is used only when it is needed, improve GPU utilisation, and pick the right deployment model &mdash; self-hosted, managed or hybrid &mdash; for each workload.</p>
+
+  <h3>The stack &mdash; who does what</h3>
+  <p>These are not competitors. They live at different layers, and knowing which layer each one
+  occupies is worth more in an interview than knowing any of them deeply.</p>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>AI application</li>
+        <li class="hi">vLLM or Triton <span>inference serving</span></li>
+        <li>PyTorch or TensorFlow <span>AI framework</span></li>
+        <li>CUDA <span>GPU runtime</span></li>
+        <li>NVIDIA driver</li>
+        <li>GPU hardware</li>
+      </ol>
+    </div>
+  </figure>
+
+  <div class="cols">
+    <div class="listbox new"><h4>PyTorch</h4>
+      <p style="margin:0">A deep learning framework &mdash; build, train, load and run models. Handles
+      tensors, matrix operations, gradients and GPU execution through CUDA. Most modern open-source
+      LLMs are built with it.</p></div>
+    <div class="listbox new"><h4>TensorFlow</h4>
+      <p style="margin:0">Google&rsquo;s framework, and the same job. Historically dominant in
+      enterprise ML while PyTorch dominated research. Still widely used for computer vision,
+      recommendation and existing enterprise workloads &mdash; but for LLMs today, you meet PyTorch.</p></div>
+    <div class="listbox new"><h4>vLLM</h4>
+      <p style="margin:0">Not a framework &mdash; an <b>LLM inference engine</b>. Applications call an
+      API rather than the model. It loads the model, batches requests, manages GPU memory and
+      generates tokens at high concurrency.</p></div>
+    <div class="listbox new"><h4>Triton</h4>
+      <p style="margin:0">An <b>inference server</b>, not limited to LLMs. Serves vision, speech,
+      recommendation and language models across PyTorch, TensorFlow, ONNX and TensorRT &mdash; one
+      enterprise AI server.</p></div>
+  </div>
+
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Component</th><th>Purpose</th><th>Runs on</th><th>Typical user</th></tr></thead>
+      <tbody>
+        <tr><td><b>PyTorch</b></td><td>Build and run AI models</td><td>CPU or GPU</td><td>AI/ML engineers, researchers</td></tr>
+        <tr><td><b>TensorFlow</b></td><td>Build and run AI models</td><td>CPU or GPU</td><td>ML engineers, data scientists</td></tr>
+        <tr><td><b>vLLM</b></td><td>Serve LLMs efficiently</td><td>GPU</td><td>AI platform engineers</td></tr>
+        <tr><td><b>Triton</b></td><td>Serve many types of AI models</td><td>CPU or GPU</td><td>Enterprise AI platform teams</td></tr>
+        <tr><td><b>CUDA</b></td><td>Execute computation on NVIDIA GPUs</td><td>NVIDIA GPU only</td><td>Used by all of the above</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>That last column answers a question they sometimes ask &mdash; <b>&ldquo;can Triton run without
+  CUDA?&rdquo;</b> Yes: Triton can serve CPU models. vLLM is effectively designed for GPU-backed LLM
+  inference, and CUDA is only needed when running on NVIDIA GPUs.</p>
+
+  <div class="listbox new">
+    <h4>The analogy, if it helps</h4>
+    <p style="margin:0">Spring Boot &rarr; Tomcat &rarr; JVM maps to PyTorch &rarr; vLLM &rarr; CUDA.
+    In production it composes as: assistant &rarr; Enterprise AI Platform &rarr; vLLM &rarr; PyTorch
+    &rarr; CUDA &rarr; L4 GPU &rarr; the model generates the response. Swap vLLM for Triton and the
+    same server also hosts the vision and speech models.</p>
+  </div>
+
+  <div class="draft">
+    <p><b>The four sentences to give.</b> <b>PyTorch and TensorFlow</b> are AI development frameworks,
+    used to build and run models. <b>vLLM</b> is an LLM inference runtime, optimised for serving
+    language models at scale. <b>Triton</b> is an enterprise inference server that hosts many
+    different model types. <b>CUDA</b> is the GPU computing platform that lets all of them execute
+    efficiently on NVIDIA hardware. No implementation detail required.</p>
+  </div>
+
+  <h3>Triton &mdash; the follow-up to expect</h3>
+  <div class="draft">
+    <p>The recruiter named <b>&ldquo;vLLM/Triton&rdquo;</b>, so expect at least one Triton question.
+    At Director level they are not testing Triton expertise &mdash; they are testing whether you know
+    <b>where Triton fits</b> in an enterprise AI platform.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">T1</span>
+    <p>What is NVIDIA Triton?</p>
+  </div>
+  <p>An enterprise inference server for deploying and managing machine learning models in production.
+  It supports multiple model frameworks and provides model versioning, concurrent request handling,
+  dynamic batching and monitoring &mdash; all behind a common serving interface.</p>
+
+  <div class="q">
+    <span class="tag">T2</span>
+    <p>What is the difference between vLLM and Triton?</p>
+  </div>
+  <p>The most likely Triton question. The short answer is enough:</p>
+  <div class="listbox new">
+    <p style="margin:0"><b>vLLM is designed specifically for serving large language models. Triton is
+    an enterprise inference server that can serve many different types of AI model from a single
+    platform.</b></p>
+  </div>
+  <p>If they want more: if an organisation is mainly building LLM applications &mdash; chatbots,
+  copilots, RAG solutions &mdash; I&rsquo;d typically choose vLLM, because it is optimised for
+  high-performance LLM inference. If the organisation also serves computer vision, speech recognition
+  or recommendation models, Triton provides a single enterprise platform to manage all of those
+  together.</p>
+
+  <div class="q">
+    <span class="tag">T3</span>
+    <p>Would you choose Triton or vLLM?</p>
+  </div>
+  <p>It depends on the organisation&rsquo;s AI portfolio. If the platform is primarily serving LLMs,
+  I&rsquo;d evaluate vLLM first, because it is purpose-built for LLM inference. If the organisation
+  needs a unified platform to serve LLMs alongside vision, speech or other machine learning models,
+  I&rsquo;d evaluate Triton. The choice should be driven by the platform requirements, not by the
+  technology itself.</p>
+  <div class="draft">
+    <p><b>vLLM is the specialist for LLM serving. Triton is the enterprise platform for serving
+    multiple AI model types.</b></p>
+  </div>
+
+  <div class="q">
+    <span class="tag">T4</span>
+    <p>Have you used Triton?</p>
+  </div>
+  <p>I&rsquo;ve worked hands-on with vLLM. I understand Triton&rsquo;s role in an enterprise AI
+  platform, but I haven&rsquo;t implemented a production Triton deployment yet.</p>
+
+  <div class="q">
+    <span class="tag">T5</span>
+    <p>Why didn&rsquo;t you benchmark Triton?</p>
+  </div>
+  <p>The focus of my benchmark was LLM serving, rather than comparing inference platforms. Since vLLM
+  is purpose-built for LLM inference, I chose that for the evaluation. Comparing it with Triton would
+  be a natural next step for assessing enterprise deployment options.</p>
+
+  <h3>The one sentence to fall back on</h3>
+  <div class="listbox new">
+    <p style="margin:0">&ldquo;My hands-on experience is with vLLM. I understand Triton as an
+    enterprise inference server for managing and serving multiple AI model types, whereas vLLM is
+    specifically optimised for high-performance LLM inference. The appropriate choice depends on the
+    organisation&rsquo;s platform strategy and workload.&rdquo;</p>
+  </div>
+  <p>Accurate, shows architectural understanding, and does not overstate the experience &mdash; use it
+  for any Triton question you are unsure of.</p>
+
+  <h3>If you memorise only five</h3>
+  <div class="draft">
+    <p><b>Why NVIDIA</b> &middot; <b>Why vLLM</b> &middot; <b>What is quantisation</b> &middot;
+    <b>How do you size GPU infrastructure</b> &middot; <b>How would you deploy an enterprise AI
+    platform</b>. These five align most closely with what the recruiter highlighted, and are the
+    ones to expect first.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-platform" role="tabpanel" aria-labelledby="tab-platform" tabindex="0" hidden>
+
+  <div class="draft">
+    <p>At Director level, do not explain the platform component by component. Start with the
+    <b>purpose</b>, then the <b>layers</b>, then walk through <b>one request</b>. In that order.</p>
+  </div>
+
+  <h3>Opening &mdash; 30 seconds</h3>
+  <div class="q">
+    <p>I think of an enterprise AI platform as the equivalent of an Internal Developer Platform, but
+    for AI. Rather than every team building its own AI solution, the platform provides reusable
+    capabilities &mdash; model access, security, governance, knowledge retrieval, observability and
+    evaluation &mdash; so teams can build AI applications consistently and securely.</p>
+  </div>
+  <p>That sets the context. Then explain the three core capabilities, and the controls that
+  operate across them.</p>
+
+  <h3>The core answer &mdash; 90 seconds</h3>
+  <p>This is the answer to practise. It is <b>deliberately incomplete</b>, but complete enough to show
+  the architecture &mdash; then let the interviewer choose where to go deeper.</p>
+  <div class="q">
+    <p>I would design it as a reusable internal platform, rather than allowing every team to build its
+    own AI stack.</p>
+    <p style="margin-top:10px">At the top are the enterprise applications &mdash; chatbots,
+    assistants, copilots, APIs and agents. They consume the platform through common APIs and SDKs
+    rather than connecting directly to models or enterprise systems.</p>
+    <p style="margin-top:10px">The platform is responsible for three things. The first is <b>model
+    access</b>: one governed way to use self-hosted and managed models, with routing, failover and
+    cost control. The second is <b>enterprise knowledge</b>: connecting AI to authorised company
+    information, and supporting patterns such as RAG and GraphRAG. The third is <b>governed
+    actions</b>: giving agents controlled access to enterprise tools and systems, where a use case
+    needs more than question answering.</p>
+    <p style="margin-top:10px">Across all of that, I would provide security, guardrails, evaluation,
+    observability and audit. Operationally, I&rsquo;d manage it through LLMOps.</p>
+    <p style="margin-top:10px">The business value is reuse and consistency. Ultimately, the platform
+    should make AI easy to consume, so product teams spend their time solving business problems rather
+    than building AI infrastructure.</p>
+  </div>
+
+  <p>Then stop, and hand the floor back:</p>
+  <div class="q">
+    <p>That&rsquo;s how I&rsquo;d structure the platform. Happy to go deeper into the model layer, the
+    Knowledge Platform, governance or LLMOps if that&rsquo;s helpful.</p>
+  </div>
+  <p>That invites them to steer, shows confidence, and stops you volunteering the detail that belongs
+  in the drill-downs below.</p>
+
+  <div class="draft">
+    <p><b>Models, knowledge and actions &mdash; secured, evaluated and operated centrally.</b> That
+    one line reconstructs the whole answer if you lose your place.</p>
+  </div>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Practise only this</h4><ul>
+      <li><b>Purpose</b> &mdash; a reusable internal AI platform</li>
+      <li><b>Consumers</b> &mdash; applications, copilots, agents</li>
+      <li><b>Core capabilities</b> &mdash; models, knowledge, governed actions</li>
+      <li><b>Controls</b> &mdash; security, evaluation, observability, governance</li>
+      <li><b>Outcome</b> &mdash; reuse, speed, safety, scale</li></ul></div>
+    <div class="listbox new"><h4>Then the request flow</h4><ul>
+      <li>Understand</li><li>Retrieve</li><li>Choose</li><li>Validate</li><li>Return</li></ul></div>
+  </div>
+
+  <h3>The diagram to draw</h3>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>Enterprise applications <span>chatbots &middot; assistants &middot; copilots &middot;
+          APIs &middot; agents</span></li>
+        <li class="hi">Enterprise AI Platform
+          <span>Model access</span>
+          <span>Enterprise knowledge</span>
+          <span>Governed actions</span>
+          <span style="border-top:1px solid var(--border);margin-top:7px;padding-top:7px">Security
+          &middot; governance &middot; evaluation &middot; observability</span></li>
+        <li>Models, enterprise knowledge and systems</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Draw exactly what you are saying &mdash; the same three responsibilities, with the controls
+  running underneath them. People remember a picture that matches the words. And on enterprise
+  knowledge, three verbs are enough: it <b>connects</b> to enterprise data, <b>retrieves</b> the most
+  relevant authorised information, and <b>governs</b> its lifecycle and access.</p>
+
+  <h3>One request &mdash; 60 seconds</h3>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>Understand and authorise</li>
+        <li>Retrieve company knowledge</li>
+        <li>Choose the model or tool</li>
+        <li>Generate and validate</li>
+        <li>Return, trace and improve</li>
+      </ol>
+    </div>
+  </figure>
+  <div class="q">
+    <p>Imagine a maintenance engineer asks why a compressor failed. First, the platform identifies the
+    user, checks their permissions and understands the request. Second, it retrieves relevant company
+    information &mdash; maintenance history, operating procedures, SAP records. Third, it selects the
+    appropriate model, and determines whether it only needs to answer the question or also needs to
+    invoke an authorised enterprise tool. Fourth, the model
+    generates an answer using that evidence, and the platform applies safety, policy and quality
+    checks. Finally, the engineer receives a grounded answer with references, while the whole
+    interaction is traced for audit, monitoring and continuous improvement.</p>
+  </div>
+
+  <h3>Two sentences to have ready &mdash; then stop</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>If they ask about operations</h4>
+      <p style="margin:0">&ldquo;The platform is operated through LLMOps, covering lifecycle,
+      deployment, evaluation, monitoring and continuous improvement.&rdquo; Then stop &mdash; the
+      detail is a drill-down.</p></div>
+    <div class="listbox new"><h4>If they ask about agents</h4>
+      <p style="margin:0">&ldquo;Agents are one type of application that consumes the platform,
+      particularly where the use case requires planning and tool execution.&rdquo; Then move on.</p></div>
+  </div>
+
+  <div class="draft">
+    <p><b>Do not volunteer these.</b> Connector lists (SharePoint, Confluence, SAP) &middot; OCR and
+    parsing detail &middot; store lists (object, vector, graph, SQL, NoSQL) &middot; all nine request
+    steps &middot; every SDK responsibility &middot; every observability metric &middot; the full
+    LLMOps lifecycle &middot; detailed agent architecture. They are follow-up answers.</p>
+  </div>
+
+  <h3>Finish with why it matters</h3>
+  <p>Probably the most important part of the answer.</p>
+  <div class="q">
+    <p>The value of the platform is not that it serves models. The value is that every team in the
+    organisation can consume AI consistently, without each one having to solve security, governance,
+    model management, observability and evaluation for itself.</p>
+    <p style="margin-top:10px">That&rsquo;s the difference between building an AI application and
+    building an enterprise AI platform. My focus has always been on creating reusable capabilities
+    that enable many teams and many use cases, rather than solving a single problem.</p>
+  </div>
+
+
+  <h3>The one sentence to memorise</h3>
+  <div class="draft">
+    <p>&ldquo;I don&rsquo;t see an Enterprise AI Platform as a collection of models. I see it as a
+    reusable platform that provides secure access to models, enterprise knowledge and governed
+    actions, so product teams can focus on solving business problems rather than AI
+    infrastructure.&rdquo;</p>
+    <p style="margin-top:9px;font-size:13.5px">Use it if they interrupt at 30 or 40 seconds &mdash;
+    it is the whole answer in one sentence.</p>
+  </div>
+
+  <h3>Drill-downs &mdash; only when asked</h3>
+  <details class="drill"><summary>The four layers, in full</summary>
+    <div class="inner">
+
+  <div class="listbox new">
+    <h4>Layer 1 &mdash; Consumers</h4>
+    <p style="margin:0 0 8px">Enterprise applications &middot; AI assistants &middot; engineering
+    copilots &middot; business workflows &middot; AI agents.</p>
+    <p style="margin:0;color:var(--ink-3);font-size:13px">None of them call models directly.</p>
+  </div>
+
+  <div class="listbox new">
+    <h4>Layer 2 &mdash; Enterprise AI platform</h4>
+    <p style="margin:0 0 10px">The heart of it. Six capability areas &mdash; each solved once here,
+    rather than by every application team:</p>
+    <ul style="margin:0 0 10px">
+      <li><b>Developer experience</b> &mdash; Enterprise AI SDK, golden paths, templates, documentation</li>
+      <li><b>AI gateway</b> &mdash; one API, model abstraction, routing, rate limiting, authentication, authorisation</li>
+      <li><b>Prompt platform</b> &mdash; prompt management, versioning, templates</li>
+      <li><b>Governance</b> &mdash; guardrails, policies, human approval, compliance</li>
+      <li><b>Evaluation</b> &mdash; golden datasets, regression testing, hallucination testing, quality gates</li>
+      <li><b>Observability</b> &mdash; tracing, cost, latency, quality, audit</li>
+    </ul>
+    <p style="margin:0;color:var(--ink-3);font-size:13px">The control point for every AI request.</p>
+  </div>
+
+  <div class="listbox new">
+    <h4>Layer 3 &mdash; AI runtime</h4>
+    <p style="margin:0 0 8px">vLLM &middot; Azure OpenAI &middot; Bedrock &middot; Ollama &middot;
+    MLX.</p>
+    <p style="margin:0;color:var(--ink-3);font-size:13px">The platform decides which runtime or model
+    handles the request. Applications do not need to know.</p>
+  </div>
+
+  <div class="listbox new">
+    <h4>Layer 4 &mdash; Knowledge Platform</h4>
+    <p style="margin:0 0 8px">Connectors, ingestion and document processing &middot; chunking and
+    embedding services &middot; vector and graph stores &middot; permission-aware retrieval &middot;
+    reranking &middot; citations &middot; knowledge lifecycle.</p>
+    <p style="margin:0 0 8px">Six stages: <b>ingestion</b> (SharePoint, Confluence, SAP, file
+    systems, APIs) &rarr; <b>preparation</b> (OCR, parsing, chunking, embeddings) &rarr;
+    <b>stores</b> (object, vector, graph, SQL, NoSQL) &rarr; <b>retrieval</b> (hybrid search, metadata
+    filtering, permission-aware, reranking) &rarr; <b>context assembly</b> (prompt composition,
+    citations, token optimisation) &rarr; <b>governance</b> (lifecycle, permissions, versioning,
+    evaluation).</p>
+    <p style="margin:0;color:var(--ink-3);font-size:13px">The model needs business context. RAG and
+    GraphRAG are the retrieval patterns this layer enables &mdash; not components in their own
+    right.</p>
+  </div>
+
+    </div>
+  </details>
+  <details class="drill"><summary>The nine-step request walkthrough</summary>
+    <div class="inner">
+  <p>Do not narrate this like an engineer &mdash; &ldquo;then the API gateway calls&hellip;&rdquo;.
+  Tell it as a business story that introduces the architecture along the way.</p>
+  <div class="q">
+    <p>A maintenance engineer asks: &ldquo;why did compressor A fail yesterday?&rdquo;</p>
+  </div>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Step 1 &mdash; The request enters the platform</h4>
+      <p style="margin:0">The engineer asks through an enterprise application &mdash; a maintenance portal or an AI assistant. The application never talks to a model directly. Every request goes through the Enterprise AI Platform, which is the single governed entry point.</p></div>
+    <div class="listbox new"><h4>Step 2 &mdash; Verify the user</h4>
+      <p style="margin:0">The platform identifies who the user is and what they may access. If the engineer can only see equipment at one plant, that is enforced <b>before</b> anything is retrieved.</p>
+      <p style="margin:8px 0 0;color:var(--ink-3);font-size:13px">&ldquo;Before AI answers anything, it makes sure the user is allowed to see the information.&rdquo;</p></div>
+    <div class="listbox new"><h4>Step 3 &mdash; Understand the question</h4>
+      <p style="margin:0">The platform reads the intent &mdash; investigating a compressor failure &mdash; and determines this cannot be answered from training data. It needs current enterprise information.</p>
+      <p style="margin:8px 0 0;color:var(--ink-3);font-size:13px">&ldquo;The platform realises this answer has to come from company data, not the model&rsquo;s general knowledge.&rdquo;</p></div>
+    <div class="listbox new"><h4>Step 4 &mdash; Retrieve business knowledge</h4>
+      <p style="margin:0">It searches maintenance history, equipment manuals, SAP work orders, operating procedures and previous incidents &mdash; returning only what this engineer is authorised to see.</p>
+      <p style="margin:8px 0 0;color:var(--ink-3);font-size:13px">&ldquo;Instead of guessing, the platform gathers the relevant company information first.&rdquo;</p></div>
+    <div class="listbox new"><h4>Step 5 &mdash; Build the context</h4>
+      <p style="margin:0">Not every document goes to the model. The platform selects the most relevant material, strips what is unnecessary, assembles the context and attaches citations.</p>
+      <p style="margin:8px 0 0;color:var(--ink-3);font-size:13px">&ldquo;The platform prepares the best evidence before asking the model.&rdquo;</p></div>
+    <div class="listbox new"><h4>Step 6 &mdash; Choose the right model</h4>
+      <p style="margin:0">A simple FAQ might go to a smaller model; a complex engineering investigation to a larger reasoning model. The application does not know which was used.</p>
+      <p style="margin:8px 0 0;color:var(--ink-3);font-size:13px">&ldquo;The platform chooses the right model for the job.&rdquo;</p></div>
+    <div class="listbox new"><h4>Step 7 &mdash; Generate the answer</h4>
+      <p style="margin:0">The model receives the question, the retrieved business knowledge, the guardrails and the system instructions &mdash; and generates a grounded response rather than relying on memory.</p>
+      <p style="margin:8px 0 0;color:var(--ink-3);font-size:13px">&ldquo;The model answers using company knowledge, not just what it learned during training.&rdquo;</p></div>
+    <div class="listbox new"><h4>Step 8 &mdash; Apply governance</h4>
+      <p style="margin:0">Before the answer is returned: sensitive information removed, safety policies enforced, citations included, the whole exchange logged.</p>
+      <p style="margin:8px 0 0;color:var(--ink-3);font-size:13px">&ldquo;The platform makes sure the response is safe, compliant and traceable.&rdquo;</p></div>
+    <div class="listbox new"><h4>Step 9 &mdash; Return the answer</h4>
+      <p style="margin:0">&ldquo;Compressor A most likely failed because bearing temperatures exceeded operating limits. Similar failures occurred twice in the last six months. The manual recommends replacing the bearing assembly and inspecting the lubrication system.&rdquo; &mdash; with links to the maintenance history, the SAP work order, the manual and the operating procedure.</p></div>
+  </div>
+
+  <figure>
+    <figcaption>The one-page version to memorise</figcaption>
+    <div class="fig">
+      <ol class="stack">
+        <li>Engineer asks a question</li>
+        <li>Platform authenticates the user</li>
+        <li>Platform retrieves company knowledge</li>
+        <li>Platform selects the relevant information</li>
+        <li class="hi">Platform chooses the best model</li>
+        <li>Model answers using company knowledge</li>
+        <li>Platform applies guardrails and audit</li>
+        <li>Engineer receives a grounded answer with references</li>
+      </ol>
+    </div>
+  </figure>
+
+  <p>Then close on the Director message &mdash; the most important part:</p>
+  <div class="q">
+    <p>That&rsquo;s why I think of an Enterprise AI Platform as much more than an LLM. The model is
+    only one component. The real value comes from the reusable capabilities around it &mdash;
+    security, knowledge retrieval, model routing, governance, observability and evaluation &mdash; so
+    every application gets them without building them independently.</p>
+  </div>
+
+    </div>
+  </details>
+  <details class="drill"><summary>Why each piece exists</summary>
+    <div class="inner">
+  <div class="cols">
+    <div class="listbox new"><h4>Enterprise AI SDK</h4><ul>
+      <li>Common API</li><li>Authentication</li><li>Tracing</li><li>Retries</li></ul></div>
+    <div class="listbox new"><h4>Model gateway</h4><ul>
+      <li>Routing</li><li>Model abstraction</li><li>Governance</li><li>Cost control</li></ul></div>
+    <div class="listbox new"><h4>Knowledge Platform</h4><ul>
+      <li>Connectors</li><li>Retrieval</li><li>Vector search</li><li>Graph retrieval</li>
+      <li>Permission-aware access</li><li>Citations</li></ul></div>
+    <div class="listbox new"><h4>Runtime</h4><ul>
+      <li>Executes inference</li></ul></div>
+    <div class="listbox new"><h4>Observability</h4><ul>
+      <li>Prompts</li><li>Latency and TTFT</li><li>Cost</li><li>Evaluation and audit</li></ul></div>
+  </div>
+
+    </div>
+  </details>
+  <details class="drill"><summary>The operating model &mdash; LLMOps</summary>
+    <div class="inner">
+  <p>At Director level, do not stop at the architecture.</p>
+  <div class="q">
+    <p>Building the platform is only part of the challenge. It also needs an operating model.</p>
+  </div>
+  <p>That is <b>LLMOps</b> &mdash; prompt lifecycle, model lifecycle, deployment, monitoring,
+  evaluation, cost and continuous improvement. The platform provides the capabilities; LLMOps runs the
+  platform. Detail is in the LLMOps tab.</p>
+
+    </div>
+  </details>
+  <details class="drill"><summary>Where agents fit</summary>
+    <div class="inner">
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>Applications</li>
+        <li class="hi">AI platform</li>
+        <li>Model gateway</li>
+        <li>Agents <span>optional</span></li>
+        <li>Tools</li>
+        <li>Enterprise systems</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Agents are <b>not</b> the platform &mdash; they are <b>consumers of</b> the platform. The
+  platform provides models, security, memory, tools and governance; agents use those capabilities.</p>
+
+    </div>
+  </details>
+
+</section>
+
+<section class="panel" id="p-rag" role="tabpanel" aria-labelledby="tab-rag" tabindex="0" hidden>
+
+  <div class="draft">
+    <p>For a Director of AI Platform role these are <b>more likely than questions about ML
+    algorithms</b>. The interviewer is probing whether you understand enterprise AI architecture, not
+    just LLM deployment.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">R1 &middot; 80&ndash;90% likely</span>
+    <p>What is RAG?</p>
+  </div>
+  <p>Retrieval-Augmented Generation combines an LLM with enterprise knowledge. Instead of relying only
+  on what the model learned during training, the application retrieves relevant information from
+  enterprise data sources and includes that context in the prompt. That improves accuracy, keeps
+  responses current, and lets the model answer questions about company-specific information.</p>
+
+  <div class="q">
+    <span class="tag">R2</span>
+    <p>Walk me through RAG.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>User question</li>
+        <li>Embedding</li>
+        <li class="hi">Vector search</li>
+        <li>Top relevant documents</li>
+        <li>Prompt augmentation</li>
+        <li>LLM</li>
+        <li>Grounded response</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Said simply: we retrieve the relevant documents first, inject them into the prompt, and ask the
+  model to answer using that context.</p>
+
+  <h3>GraphRAG</h3>
+
+  <div class="q">
+    <span class="tag">R3</span>
+    <p>What is GraphRAG?</p>
+  </div>
+  <p>GraphRAG extends traditional RAG by combining vector retrieval with a knowledge graph. Instead of
+  retrieving only similar text chunks, it understands the relationships between entities &mdash;
+  people, equipment, locations, applications, services. That makes it much better for complex
+  reasoning across connected enterprise data.</p>
+  <div class="listbox new">
+    <h4>The example that lands</h4>
+    <p style="margin:0 0 8px">Traditional RAG handles &ldquo;show me the compressor
+    documents&rdquo;.</p>
+    <p style="margin:0">GraphRAG handles &ldquo;<b>which compressors supplied by Vendor A have failed
+    after firmware version X?</b>&rdquo; &mdash; because it traverses the relationships. Traditional
+    RAG does not do that well.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">R4</span>
+    <p>What is the difference between RAG and GraphRAG? When would you use each?</p>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>RAG</th><th>GraphRAG</th></tr></thead>
+      <tbody>
+        <tr><td>Semantic similarity</td><td>Semantic similarity <b>and</b> relationships</td></tr>
+        <tr><td>Retrieves documents</td><td>Retrieves connected knowledge</td></tr>
+        <tr><td>Vector database</td><td>Graph plus vector</td></tr>
+        <tr><td>Great for search</td><td>Great for reasoning</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So: RAG when the answer sits in a document. GraphRAG when the answer sits in the relationships
+  between things &mdash; and it costs more to build, because someone has to model and maintain the
+  graph. I would not start there.</p>
+
+  <h3>Hallucination &mdash; almost guaranteed to come up</h3>
+
+  <div class="q">
+    <span class="tag">R5</span>
+    <p>How do you handle hallucinations?</p>
+  </div>
+  <p>There is no single solution. I treat hallucination as an enterprise platform problem rather than
+  an application problem, and reduce it through layers &mdash; each of which belongs in the platform,
+  not in every application.</p>
+  <div class="cols">
+    <div class="listbox new"><h4>1 &mdash; Ground the model</h4>
+      <p style="margin:0">RAG, GraphRAG and enterprise APIs, instead of relying on model memory.</p></div>
+    <div class="listbox new"><h4>2 &mdash; Prompt engineering</h4>
+      <p style="margin:0">System prompt, role and constraints. &ldquo;If you don&rsquo;t know the
+      answer, say you don&rsquo;t know.&rdquo;</p></div>
+    <div class="listbox new"><h4>3 &mdash; Response validation</h4>
+      <p style="margin:0">Structured outputs, schema validation, confidence thresholds.</p></div>
+    <div class="listbox new"><h4>4 &mdash; Evaluation</h4>
+      <p style="margin:0">Continuously test faithfulness, factual accuracy and regression.</p></div>
+    <div class="listbox new"><h4>5 &mdash; Human approval</h4>
+      <p style="margin:0">Financial, legal, medical and industrial safety decisions. Don&rsquo;t
+      automate everything.</p></div>
+    <div class="listbox new"><h4>6 &mdash; Monitoring</h4>
+      <p style="margin:0">Hallucination rate, user feedback, failed answers, corrections.</p></div>
+  </div>
+
+  <div class="q">
+    <span class="tag">R6</span>
+    <p>Can hallucinations be eliminated?</p>
+  </div>
+  <div class="draft">
+    <p><b>Never say yes.</b> &ldquo;No. Hallucinations can be reduced significantly, but not
+    eliminated completely. The goal is to minimise them through grounding, evaluation, governance and
+    human oversight where appropriate.&rdquo;</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">R7</span>
+    <p>What if the retrieved documents are wrong?</p>
+  </div>
+  <p>RAG improves the quality of the information available to the model, but it cannot compensate for
+  inaccurate or outdated source data. That is why data quality, document governance, versioning and
+  access control matter just as much as the retrieval mechanism itself.</p>
+
+  <h3>The mechanics, if they go deeper</h3>
+
+  <div class="q">
+    <span class="tag">R8</span>
+    <p>What platform capabilities support RAG and GraphRAG?</p>
+  </div>
+  <p>I would provide these through an <b>Enterprise Knowledge Platform</b>, rather than have every
+  application build its own RAG pipeline. The platform provides connectors to enterprise systems,
+  document ingestion and processing, chunking, embedding generation, vector storage, metadata and
+  permission management, hybrid retrieval, reranking, prompt composition, citations, evaluation and
+  knowledge lifecycle management.</p>
+  <p>For GraphRAG I would extend those capabilities with entity extraction, relationship extraction,
+  knowledge graph construction, graph traversal and graph-aware retrieval. Applications consume all of
+  it through reusable APIs or an SDK, so security, retrieval quality, governance and lifecycle
+  management are solved once, at platform level.</p>
+
+  <div class="cols">
+    <div class="listbox new"><h4>1 &mdash; Knowledge ingestion</h4><ul>
+      <li>Enterprise connectors</li><li>Document ingestion</li><li>Parsing and OCR</li>
+      <li>Cleaning and metadata extraction</li>
+      <li>Change detection and incremental indexing</li></ul></div>
+    <div class="listbox new"><h4>2 &mdash; Knowledge preparation</h4><ul>
+      <li>Chunking</li><li>Embedding service</li><li>Entity extraction</li>
+      <li>Relationship extraction</li><li>Indexing and reindexing</li></ul></div>
+    <div class="listbox new"><h4>3 &mdash; Knowledge stores</h4><ul>
+      <li>Object / document store</li><li>Vector database</li><li>Keyword search index</li>
+      <li>Knowledge graph</li><li>Operational databases (SQL / NoSQL)</li>
+      <li>Metadata catalogue</li></ul></div>
+    <div class="listbox new"><h4>4 &mdash; Retrieval</h4><ul>
+      <li>Vector, keyword and hybrid search</li><li>Metadata filtering</li>
+      <li>Permission-aware retrieval</li><li>Graph traversal</li>
+      <li>Reranking and query rewriting</li></ul></div>
+    <div class="listbox new"><h4>5 &mdash; Context assembly</h4><ul>
+      <li>Context selection</li><li>Context compression</li><li>Token budgeting</li>
+      <li>Prompt composition</li><li>Citation generation</li></ul></div>
+    <div class="listbox new"><h4>6 &mdash; Quality and governance</h4><ul>
+      <li>Retrieval and faithfulness evaluation</li><li>Golden datasets</li>
+      <li>Access control and document versioning</li><li>Audit and observability</li>
+      <li>Retention and deletion</li></ul></div>
+  </div>
+
+  <div class="draft">
+    <p><b>Memorise the six groups, not the capabilities.</b> <b>Ingest</b> &mdash; connectors, OCR,
+    parsing. <b>Prepare</b> &mdash; chunking, embeddings, entities. <b>Store</b> &mdash; vector,
+    graph, metadata. <b>Retrieve</b> &mdash; hybrid search, filtering, reranking. <b>Assemble</b>
+    &mdash; context, prompts, citations. <b>Govern</b> &mdash; permissions, evaluation, lifecycle.
+    Asked &ldquo;tell me about your Knowledge Platform&rdquo;, walk those six in about two minutes
+    &mdash; structured, and never a list of technologies.</p>
+  </div>
+
+  <div class="listbox new">
+    <h4>The distinction to hold on to</h4>
+    <ul>
+      <li><b>RAG</b> &mdash; a runtime pattern that retrieves relevant knowledge before generation</li>
+      <li><b>GraphRAG</b> &mdash; a richer retrieval pattern that also uses entities and relationships</li>
+      <li><b>Knowledge Platform</b> &mdash; the reusable enterprise capability that enables both</li>
+    </ul>
+  </div>
+  <div class="draft">
+    <p>&ldquo;RAG and GraphRAG are not standalone platform components. They are retrieval patterns
+    enabled by the Enterprise Knowledge Platform, which provides ingestion, indexing, vector and graph
+    retrieval, permissions, context assembly, citations, evaluation and lifecycle
+    management.&rdquo;</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">R9</span>
+    <p>What is LlamaIndex?</p>
+  </div>
+  <p>An orchestration framework for enterprise knowledge retrieval. It provides connectors, document
+  parsing, chunking, embedding generation, indexing, retrieval, query orchestration, reranking and
+  response synthesis. It does not replace databases or LLMs &mdash; it sits between enterprise data
+  sources and the model, helping applications build RAG and GraphRAG solutions more efficiently.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>When would you use it?</p>
+  </div>
+  <p>When the application needs sophisticated retrieval and orchestration across enterprise data. It
+  can accelerate document ingestion, indexing, vector and graph retrieval, query decomposition,
+  reranking and response synthesis.</p>
+  <p>I would treat it as an <b>implementation framework inside the Enterprise Knowledge Platform, not
+  as the platform itself</b>. For a simple single-source RAG pipeline it may be unnecessary, but it
+  becomes valuable as retrieval complexity and the number of enterprise data sources increase.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>Would you build your Knowledge Platform using LlamaIndex?</p>
+  </div>
+  <p>Potentially, yes. LlamaIndex is a good framework for implementing retrieval, indexing and query
+  orchestration, particularly for RAG and GraphRAG. But I would not define the architecture around a
+  specific framework.</p>
+  <p>The Knowledge Platform is the enterprise capability that provides ingestion, indexing, retrieval,
+  permissions, governance and lifecycle management. LlamaIndex is one possible implementation choice
+  within it &mdash; and if a better framework emerged, I should be able to replace it without changing
+  the platform&rsquo;s external APIs or capabilities.</p>
+
+  <div class="q">
+    <span class="tag">R10</span>
+    <p>How do you approach chunking?</p>
+  </div>
+  <p>Chunking decides what the model actually sees. Too small and context is lost; too large and the
+  signal is diluted and tokens wasted. I would split on document structure &mdash; sections,
+  procedures, tables &mdash; rather than fixed character counts, with modest overlap, and carry
+  metadata on every chunk: document, section, version, effective date, permissions. For technical
+  documentation, one procedure or one equipment section per chunk usually beats any fixed size. Then
+  tune from retrieval evaluation rather than intuition.</p>
+
+  <div class="q">
+    <span class="tag">R11</span>
+    <p>How do you choose an embedding model?</p>
+  </div>
+  <p>An embedding turns text into a vector so that similar meaning sits close together. I look at
+  domain fit, multilingual need, dimension &mdash; which drives cost and latency &mdash; context
+  length, and whether it can be self-hosted for data residency. Two rules: the same embedding model and
+  compatible preprocessing must be used for indexing and for querying, and changing the model means
+  reindexing the entire corpus. So it is a
+  versioned platform decision, not a per-application one.</p>
+
+  <div class="q">
+    <span class="tag">R12</span>
+    <p>How do you choose a vector database?</p>
+  </div>
+  <p>First, when it is the right tool at all: I would use a vector database primarily for semantic
+  search over unstructured or semi-structured content &mdash; documents, manuals, emails, tickets,
+  knowledge articles. I would not use it as a replacement for a relational database for exact
+  structured queries, or for a graph database for relationship-heavy reasoning.</p>
+
+  <p>It stores embeddings and does approximate nearest-neighbour search at scale. What I actually
+  evaluate is filtered search &mdash; permission and metadata filters applied <b>during</b> the search
+  rather than after it &mdash; hybrid search, update and delete semantics, latency at the expected
+  corpus size, and operational fit: managed or self-hosted, backup, high availability. In an
+  enterprise, permission-aware filtering is usually the deciding factor.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>Can RAG work without a vector database?</p>
+  </div>
+  <p>Yes. RAG is a <b>retrieval</b> architecture, not a vector database architecture. A vector
+  database is one retrieval mechanism, primarily for semantic search over unstructured content.</p>
+  <p>Enterprise RAG often combines several &mdash; SQL databases for structured data, graph databases
+  for relationships, search indexes for keyword lookup, enterprise APIs for live operational data, and
+  vector databases for semantic retrieval. The Knowledge Platform orchestrates those sources and
+  assembles the final context for the model.</p>
+
+  <div class="q">
+    <span class="tag">R13</span>
+    <p>What retrieval strategies would you use?</p>
+  </div>
+  <p>Plain top-k similarity is the baseline, not the answer. <b>Hybrid search</b> &mdash; vector plus
+  keyword &mdash; for part numbers, tag numbers and error codes, where exact match matters.
+  <b>Metadata filtering</b> to narrow to the right site, equipment or document type.
+  <b>Reranking</b> to reorder candidates before they reach the model. <b>Query rewriting</b> for
+  follow-up questions that depend on the previous turn. And retrieve broadly, rerank, then inject a
+  small high-quality set &mdash; retrieving more is not the same as injecting more.</p>
+
+  <div class="q">
+    <span class="tag">R14</span>
+    <p>How do you evaluate RAG quality? What do you monitor?</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>Retrieval</h4><ul>
+      <li>Recall@k and precision@k</li><li>MRR / nDCG &mdash; is the right document near the top</li></ul></div>
+    <div class="listbox new"><h4>Generation</h4><ul>
+      <li>Faithfulness to the retrieved context</li><li>Answer relevance</li><li>Citation correctness</li></ul></div>
+    <div class="listbox new"><h4>System</h4><ul>
+      <li>Latency and time to first token</li><li>Cost per query</li><li>&ldquo;I don&rsquo;t know&rdquo; rate</li></ul></div>
+    <div class="listbox new"><h4>Business</h4><ul>
+      <li>Task success</li><li>User feedback</li><li>Correction rate</li></ul></div>
+  </div>
+  <p>The point worth making out loud: <b>measure retrieval separately from generation</b>. Most RAG
+  failures are retrieval failures, and if you only score the final answer you cannot tell whether the
+  model hallucinated or was simply never given the answer. All of it runs against a golden dataset
+  with expected answers and expected source documents, in CI &mdash; so a chunking, embedding or
+  prompt change is a regression test rather than a hope.</p>
+
+  <h3>Practise to length</h3>
+  <div class="listbox new">
+    <ul>
+      <li><b>RAG</b> &mdash; 60&ndash;90 seconds</li>
+      <li><b>GraphRAG</b> &mdash; 60 seconds</li>
+      <li><b>Hallucination</b> &mdash; 90 seconds</li>
+      <li><b>Vector database</b> &mdash; 45&ndash;60 seconds</li>
+      <li><b>RAG evaluation</b> &mdash; 90 seconds</li>
+    </ul>
+  </div>
+
+  <h3>The list to expect</h3>
+  <div class="listbox new">
+    <ul>
+      <li>Explain RAG &middot; explain GraphRAG &middot; when would you use GraphRAG</li>
+      <li>How do you reduce hallucinations &middot; can they be eliminated</li>
+      <li>How do you evaluate RAG quality &middot; what metrics do you monitor</li>
+      <li>Chunking strategies &middot; embeddings &middot; vector databases</li>
+    </ul>
+  </div>
+
+</section>
+
+<section class="panel" id="p-agents" role="tabpanel" aria-labelledby="tab-agents" tabindex="0" hidden>
+
+  <div class="draft">
+    <p>The recruiter named <b>agentic AI</b>, so expect this. They are unlikely to ask &ldquo;what is
+    an AI agent?&rdquo; on its own &mdash; the questions will be about <b>architecture and
+    governance</b>.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">A1 &middot; 30 seconds</span>
+    <p>What is an AI agent?</p>
+  </div>
+  <p class="lead">A goal-oriented AI application that can reason, plan, use tools and adapt its
+  actions to complete multi-step tasks &mdash; rather than simply generating a single response.</p>
+
+  <p>If they want more: it reasons about a goal, decides what actions are needed, invokes tools or
+  enterprise systems, maintains state across multiple steps, and adapts its plan based on the results.
+  Unlike a chatbot, which responds to prompts, an agent executes a multi-step task to achieve an
+  objective.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>How is that different from a chatbot?</p>
+  </div>
+  <p>A chatbot is turn-by-turn: it responds. An agent is goal-directed: it plans, acts on enterprise
+  systems, observes what happened and decides the next step. The difference is not conversational
+  quality &mdash; it is whether the system can <b>do</b> something.</p>
+
+  <div class="q">
+    <span class="tag">A2 &middot; most likely</span>
+    <p>How is an agent different from RAG?</p>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>RAG</th><th>Agent</th></tr></thead>
+      <tbody>
+        <tr><td>Retrieves information</td><td>Takes actions</td></tr>
+        <tr><td>Answers questions</td><td>Completes tasks</td></tr>
+        <tr><td>Single inference</td><td>Multi-step reasoning</td></tr>
+        <tr><td>Uses knowledge</td><td>Uses knowledge <b>and</b> tools</td></tr>
+        <tr><td>Read-only</td><td>Can read and act</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="listbox new">
+    <h4>The example</h4>
+    <p style="margin:0 0 8px"><b>RAG</b> &mdash; &ldquo;show me the maintenance manual.&rdquo;</p>
+    <p style="margin:0"><b>Agent</b> &mdash; &ldquo;find the maintenance manual, check whether spare
+    parts are available, create a work order, notify the maintenance supervisor and schedule the
+    repair.&rdquo;</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">A3</span>
+    <p>What is the difference between an agent and a workflow?</p>
+  </div>
+  <div class="cols">
+    <figure style="margin:0">
+      <figcaption>Workflow</figcaption>
+      <div class="fig">
+        <ol class="stack" style="max-width:none">
+          <li>Step A</li><li>Step B</li><li>Step C</li><li>Done</li>
+        </ol>
+      </div>
+    </figure>
+    <figure style="margin:0">
+      <figcaption>Agent</figcaption>
+      <div class="fig">
+        <ol class="stack" style="max-width:none">
+          <li>Goal</li><li class="hi">Think</li><li>Choose a tool</li><li>Observe</li>
+          <li class="hi">Think again</li><li>Choose the next action</li><li>Goal achieved</li>
+        </ol>
+      </div>
+    </figure>
+  </div>
+  <p>The workflow follows predefined steps. The agent decides the next step from the current state
+  &mdash; which is exactly why it needs governance that a workflow does not.</p>
+
+  <div class="q">
+    <span class="tag">A4</span>
+    <p>Where do agents fit in the platform?</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>Applications</li>
+        <li class="hi">Enterprise AI platform</li>
+        <li>Model gateway</li>
+        <li>Agent runtime</li>
+      </ol>
+    </div>
+  </figure>
+  <p>The agent runtime then draws on two things:</p>
+  <div class="cols">
+    <div class="listbox new"><h4>Knowledge Platform</h4>
+      <p style="margin:0">Retrieval, permissions, citations.</p></div>
+    <div class="listbox new"><h4>Enterprise tools</h4>
+      <p style="margin:0">SAP, Maximo, enterprise APIs &mdash; governed, never touched directly.</p></div>
+  </div>
+  <div class="draft">
+    <p><b>Agents are consumers of the Enterprise AI Platform, not the platform itself.</b></p>
+  </div>
+
+  <div class="q">
+    <span class="tag">A5</span>
+    <p>What capabilities should an Agent Platform provide?</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>Planning</h4>
+      <p style="margin:0">Decompose a goal into steps, and revise as results arrive.</p></div>
+    <div class="listbox new"><h4>Memory</h4>
+      <p style="margin:0">State across steps, and across sessions where it is needed.</p></div>
+    <div class="listbox new"><h4>Tool execution</h4>
+      <p style="margin:0">Governed access to enterprise systems, with permissions per tool.</p></div>
+    <div class="listbox new"><h4>Knowledge retrieval</h4>
+      <p style="margin:0">The Knowledge Platform, consumed rather than rebuilt.</p></div>
+    <div class="listbox new"><h4>Guardrails</h4>
+      <p style="margin:0">What the agent may and may not do, enforced outside the prompt.</p></div>
+    <div class="listbox new"><h4>Human approval</h4>
+      <p style="margin:0">A checkpoint before consequential actions are committed.</p></div>
+    <div class="listbox new"><h4>Observability</h4>
+      <p style="margin:0">Every step, tool call and decision traced and auditable.</p></div>
+    <div class="listbox new"><h4>Recovery</h4>
+      <p style="margin:0">Retry, timeout, compensation &mdash; steps fail, and that is normal.</p></div>
+  </div>
+
+  <h3>Memory &mdash; the likely follow-up</h3>
+  <p>Expect questions about how agents remember. Not about specific frameworks &mdash; that is
+  hands-on application engineering, not platform leadership.</p>
+
+  <div class="q">
+    <span class="tag">M1</span>
+    <p>What is AI memory?</p>
+  </div>
+  <p>It lets an application or agent retain useful information across interactions, instead of
+  treating every request as completely independent. The context window holds only what is needed for
+  the current request; memory persists what may be useful in future ones.</p>
+
+  <div class="q">
+    <span class="tag">M2 &middot; the one to expect</span>
+    <p>What is the difference between context and memory?</p>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Context</th><th>Memory</th></tr></thead>
+      <tbody>
+        <tr><td>Lives only for the current request</td><td>Persists across requests</td></tr>
+        <tr><td>Limited by the model&rsquo;s context window</td><td>Stored externally</td></tr>
+        <tr><td>Sent to the LLM on every call</td><td>Retrieved when needed</td></tr>
+        <tr><td>Temporary</td><td>Long-term</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="draft">
+    <p><b>Context is what the model sees now. Memory is what the application remembers over
+    time.</b></p>
+  </div>
+
+  <p>Three kinds, and no need to go deeper than this:</p>
+  <div class="cols">
+    <div class="listbox new"><h4>Short-term</h4>
+      <p style="margin:0">Conversation history. &ldquo;Book me a flight&rdquo; &hellip; later
+      &ldquo;make it business class&rdquo; &mdash; the model follows the current conversation.</p></div>
+    <div class="listbox new"><h4>Long-term</h4>
+      <p style="margin:0">Persistent user preferences &mdash; favourite airline, preferred language,
+      dietary requirements. Stored outside the LLM.</p></div>
+    <div class="listbox new"><h4>Working</h4>
+      <p style="margin:0">Temporary state while an agent performs a task &mdash; planning, research,
+      SAP and reporting agents sharing intermediate results.</p></div>
+  </div>
+
+  <p>And where it sits: <b>memory is simply another platform capability</b>, alongside models, the
+  Knowledge Platform, tools and governance &mdash; not something each agent builds for itself.</p>
+
+  <div class="listbox new">
+    <h4>If they name Mem0</h4>
+    <p style="margin:0">&ldquo;Mem0 is an open-source framework that helps AI applications manage
+    persistent memory &mdash; deciding what should be remembered and retrieving it in future
+    interactions. I see it as one possible implementation choice rather than an architectural
+    requirement.&rdquo; That is enough.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">A6</span>
+    <p>Would every application be an agent?</p>
+  </div>
+  <p><b>No.</b> Use an agent only when the problem genuinely requires planning, multiple decisions,
+  multiple tools or a long-running workflow. For question answering, summarisation or classification,
+  a plain LLM or RAG application is simpler, cheaper and more reliable &mdash; and most enterprise
+  work is that.</p>
+
+  <div class="q">
+    <span class="tag">A7</span>
+    <p>How do multiple agents work together?</p>
+  </div>
+  <p>For a complex business process I prefer <b>specialised agents over one general-purpose
+  agent</b>. A planning agent coordinates the work, a retrieval agent accesses enterprise knowledge,
+  an SAP agent interacts with ERP, a reporting agent prepares the final response.</p>
+  <p>An orchestrator coordinates them, while the Enterprise AI Platform provides the shared
+  capabilities underneath &mdash; authentication, model access, knowledge retrieval, observability and
+  governance. Each agent does not rebuild those.</p>
+
+  <div class="q">
+    <span class="tag">A8</span>
+    <p>How do you govern AI agents?</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>Access</h4><ul>
+      <li>Authentication</li><li>Authorisation</li><li>Tool-level permissions</li></ul></div>
+    <div class="listbox new"><h4>Control</h4><ul>
+      <li>Approval workflows</li><li>Human in the loop</li><li>Policy enforcement</li></ul></div>
+    <div class="listbox new"><h4>Limits</h4><ul>
+      <li>Rate limiting</li><li>Budget limits</li></ul></div>
+    <div class="listbox new"><h4>Assurance</h4><ul>
+      <li>Audit logging</li><li>Evaluation</li></ul></div>
+  </div>
+  <p>The agent acts on behalf of a user, so it must never exceed that user&rsquo;s permissions
+  &mdash; entitlement is enforced at the tool, not assumed by the model.</p>
+
+  <div class="q">
+    <span class="tag">A9</span>
+    <p>Give an industrial example.</p>
+  </div>
+  <p>A maintenance engineer says: &ldquo;investigate why compressor A failed.&rdquo; The agent:</p>
+  <div class="listbox new">
+    <ul>
+      <li>Searches the manuals</li>
+      <li>Retrieves the maintenance history</li>
+      <li>Checks SAP work orders</li>
+      <li>Looks for similar failures</li>
+      <li>Recommends next steps</li>
+      <li>Creates a <b>draft</b> maintenance order</li>
+      <li>Requests supervisor approval</li>
+      <li>Schedules the work</li>
+    </ul>
+  </div>
+  <p>The point to make explicitly: the agent is <b>not making autonomous maintenance decisions</b>. It
+  assists the engineer, and operates inside enterprise governance &mdash; which is the difference
+  between an agent an industrial company would deploy and one it would not.</p>
+
+</section>
+
+<section class="panel" id="p-observability" role="tabpanel" aria-labelledby="tab-observability" tabindex="0" hidden>
+
+  <div class="draft">
+    <p>Expect at least one question &mdash; but not at the level of OpenTelemetry APIs or Prometheus
+    configuration. Four answers are enough.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">O1</span>
+    <p>What is AI observability?</p>
+  </div>
+  <p class="lead">The ability to understand, monitor and troubleshoot every stage of an AI request
+  &mdash; from the incoming prompt, through retrieval, model inference and tool execution, to the
+  final response.</p>
+  <p>Unlike traditional application monitoring, AI observability also measures response quality,
+  retrieval effectiveness, hallucinations, agent behaviour and business outcomes.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>So how do you observe an AI platform?</p>
+  </div>
+  <p>I treat observability as a <b>platform capability, not an application concern</b>. Every AI
+  request should be traceable from the user request through retrieval, model inference, tool execution
+  and the final response. I monitor infrastructure, inference performance, retrieval quality, agent
+  execution and business outcomes &mdash; so we understand not just whether the platform is healthy,
+  but whether it is delivering value.</p>
+
+  <div class="q">
+    <span class="tag">O2</span>
+    <p>What do you monitor?</p>
+  </div>
+  <p>Five pillars &mdash; far easier to hold than dozens of individual metrics.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>Pillar</th><th>Metrics</th></tr></thead>
+      <tbody>
+        <tr><td>Infrastructure</td><td>GPU utilisation, VRAM, CPU, memory</td></tr>
+        <tr><td>Model inference</td><td>Time to first token, latency, throughput, tokens per second</td></tr>
+        <tr><td>Knowledge / RAG</td><td>Retrieval accuracy, citations, reranking effectiveness</td></tr>
+        <tr><td>Agents</td><td>Tool calls, planning steps, failures, retries</td></tr>
+        <tr><td>Business</td><td>Adoption, productivity, cost per request</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="q">
+    <span class="tag">O3</span>
+    <p>How do you observe AI agents?</p>
+  </div>
+  <p>Goal &middot; plan &middot; tool calls &middot; tool latency &middot; tool failures &middot;
+  memory usage &middot; human approvals &middot; final outcome. Every step logged &mdash; because with
+  an agent, the interesting failure is almost never the last step.</p>
+  <figure>
+    <figcaption>An agent trace</figcaption>
+    <div class="fig">
+      <ol class="stack">
+        <li>User goal</li>
+        <li>Plan generated</li>
+        <li>Search knowledge</li>
+        <li>Call SAP</li>
+        <li>Retrieve result</li>
+        <li class="hi">Approval required</li>
+        <li>Completed</li>
+      </ol>
+    </div>
+  </figure>
+
+  <div class="q">
+    <span class="tag">O4</span>
+    <p>Why is observability important?</p>
+  </div>
+  <p>Without it, you do not know whether a poor response was caused by retrieval, the model, the
+  prompt, an external API or an agent failure. Observability shortens troubleshooting, supports
+  governance, and is what makes continuous improvement possible at all.</p>
+
+  <div class="q">
+    <span class="tag">Follow-up</span>
+    <p>What observability tools have you used?</p>
+  </div>
+  <p>The capability matters more than the product. What I look for is distributed tracing, prompt and
+  response logging, retrieval metrics, evaluation results, cost attribution and end-to-end request
+  tracing. Different organisations implement that with different observability stacks.</p>
+  <div class="draft">
+    <p>That is the answer to give if they name Langfuse, Arize or Phoenix and you have not used them.
+    It moves the conversation to <b>what the platform must provide</b> rather than which product
+    provides it.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-llmops" role="tabpanel" aria-labelledby="tab-llmops" tabindex="0" hidden>
+
+  <div class="draft">
+    <p>At Director level this is discussed at the <b>architectural and operational</b> level, not the
+    implementation level. Four questions cover it.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">L1</span>
+    <p>What is LLMOps?</p>
+  </div>
+  <p class="lead">The operational discipline for enterprise generative AI. It manages the lifecycle of
+  LLM-powered applications &mdash; from prompt development, model selection and knowledge retrieval
+  through deployment, monitoring, evaluation, governance and continuous improvement.</p>
+  <p>The goal is to make AI applications reliable, secure, observable and scalable in production.</p>
+
+  <div class="q">
+    <span class="tag">L2</span>
+    <p>How is LLMOps different from MLOps?</p>
+  </div>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>MLOps</th><th>LLMOps</th></tr></thead>
+      <tbody>
+        <tr><td>Machine learning models</td><td>Large language models</td></tr>
+        <tr><td>Feature engineering</td><td>Prompt engineering</td></tr>
+        <tr><td>Model training</td><td>Foundation model selection</td></tr>
+        <tr><td>Training pipelines</td><td>Prompt and retrieval pipelines</td></tr>
+        <tr><td>Model deployment</td><td>Model serving &mdash; vLLM, Triton, APIs</td></tr>
+        <tr><td>Model monitoring</td><td>Prompt, RAG and agent monitoring</td></tr>
+        <tr><td>Data drift</td><td>Prompt drift, knowledge drift, model drift</td></tr>
+        <tr><td>Model registry</td><td>Prompt, model and evaluation registry</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>MLOps is the discipline of operationalising traditional machine learning models across their
+  lifecycle &mdash; data preparation, training, deployment, monitoring and retraining. LLMOps extends
+  those principles to large language models, with prompt management, model routing, RAG, evaluation,
+  agent orchestration, governance and the operational management of foundation models.</p>
+  <div class="draft">
+    <p><b>Never say &ldquo;LLMOps replaces MLOps&rdquo;.</b> Say: LLMOps <b>builds on</b> MLOps
+    principles, but addresses the additional challenges of foundation models, prompt engineering,
+    retrieval, agents, model routing, evaluation and AI governance. That distinction is what the
+    question is testing.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">L3</span>
+    <p>What capabilities belong in LLMOps?</p>
+  </div>
+  <p>Think of it as a lifecycle:</p>
+  <figure>
+    <div class="fig">
+      <ol class="stack">
+        <li>Development</li>
+        <li>Prompt engineering</li>
+        <li>Evaluation</li>
+        <li>Model selection</li>
+        <li>Deployment</li>
+        <li>Monitoring</li>
+        <li>Governance</li>
+        <li class="hi">Continuous improvement</li>
+      </ol>
+    </div>
+  </figure>
+  <div class="cols">
+    <div class="listbox new"><h4>Development</h4><ul>
+      <li>Prompt templates and versioning</li><li>SDKs</li><li>Local testing</li></ul></div>
+    <div class="listbox new"><h4>Model management</h4><ul>
+      <li>GPT, Llama, Qwen, Claude, Gemini</li><li>Routing and fallback</li><li>Versioning</li>
+      <li>A/B testing and canary rollout</li></ul></div>
+    <div class="listbox new"><h4>Knowledge</h4><ul>
+      <li>RAG / GraphRAG</li><li>Embeddings</li><li>Retrieval pipelines</li>
+      <li>Knowledge Platform integration</li></ul></div>
+    <div class="listbox new"><h4>Deployment</h4><ul>
+      <li>vLLM, Triton</li><li>Azure OpenAI, Bedrock</li><li>Ollama</li></ul></div>
+    <div class="listbox new"><h4>Evaluation</h4><ul>
+      <li>Faithfulness and hallucination</li><li>Relevance</li><li>Citation quality and latency</li></ul></div>
+    <div class="listbox new"><h4>Monitoring</h4><ul>
+      <li>Tokens, cost, latency, TTFT</li><li>Tool failures</li><li>Agent failures</li></ul></div>
+    <div class="listbox new"><h4>Governance</h4><ul>
+      <li>Authentication and authorisation</li><li>Guardrails</li><li>Human approval and audit</li></ul></div>
+    <div class="listbox new"><h4>Agents</h4><ul>
+      <li>Agent deployment</li><li>Tool management</li><li>Memory, planning, recovery</li></ul></div>
+  </div>
+
+  <div class="q">
+    <span class="tag">L4</span>
+    <p>How would you operationalise an enterprise AI platform?</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>The platform provides</h4><ul>
+      <li>Model Platform</li><li>Knowledge Platform</li><li>Agent Platform</li>
+      <li>Observability</li><li>Evaluation</li><li>Governance</li></ul></div>
+    <div class="listbox new"><h4>LLMOps runs it</h4><ul>
+      <li>Prompt management</li><li>Model lifecycle</li><li>Deployment</li><li>Monitoring</li>
+      <li>Evaluation</li><li>Cost management</li><li>Continuous improvement</li></ul></div>
+  </div>
+  <div class="draft">
+    <p><b>LLMOps is not another platform.</b> It is the operating model that manages how the AI
+    platform is built, deployed and run.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-aileadership" role="tabpanel" aria-labelledby="tab-aileadership" tabindex="0" hidden>
+
+  <div class="draft"><p><b>Beyond the technical questions.</b> Whenever a technical answer lands,
+  close on the business outcome &mdash; vLLM &rarr; throughput and infrastructure cost under
+  concurrent load; model selection &rarr; smallest model that meets required quality; governance
+  &rarr; safe adoption across business units.</p></div>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>If you joined us, what would your first 90 days look like?</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>First 30 days &mdash; understand</h4>
+      <ul>
+        <li>Business priorities</li>
+        <li>Engineering and business stakeholders</li>
+        <li>Existing AI capabilities</li>
+        <li>Data landscape</li>
+        <li>Cloud and GPU infrastructure</li>
+        <li>Governance and security</li>
+      </ul>
+    </div>
+    <div class="listbox new"><h4>30&ndash;60 days &mdash; define</h4>
+      <ul>
+        <li>High-value AI use cases</li>
+        <li>AI platform reference architecture</li>
+        <li>Prioritised roadmap</li>
+        <li>Initial model selection</li>
+        <li>Evaluation framework</li>
+        <li>Governance model</li>
+      </ul>
+    </div>
+    <div class="listbox new"><h4>60&ndash;90 days &mdash; deliver</h4>
+      <ul>
+        <li>First production AI capability</li>
+        <li>Reusable platform services</li>
+        <li>Engineering standards</li>
+        <li>Platform metrics</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>If you were building an enterprise AI platform from scratch, what capabilities would it
+    include?</p>
+  </div>
+  <div class="cols">
+    <div class="listbox new"><h4>01 &mdash; Build</h4>
+      <p style="margin:0 0 8px;color:var(--ink-3);font-size:13px">What teams use to build.</p>
+      <ul>
+        <li><b>Developer experience</b> &mdash; portal, golden paths, reference implementations</li>
+        <li><b>Enterprise AI SDK</b> &mdash; auth, tracing, retries and cost attribution for free</li>
+        <li><b>Runtime service</b> &mdash; executes every request through the governed pipeline</li>
+        <li><b>Architecture advisor</b> &mdash; steers teams to the simplest sufficient pattern</li>
+        <li><b>Prompt management</b> &mdash; prompts versioned and reviewed as software assets</li>
+      </ul>
+    </div>
+    <div class="listbox new"><h4>02 &mdash; Runtime</h4>
+      <p style="margin:0 0 8px;color:var(--ink-3);font-size:13px">What executes on every request.</p>
+      <ul>
+        <li><b>Model platform</b> &mdash; one governed API, routing, failover, token budgets</li>
+        <li><b>Knowledge platform</b> &mdash; connectors, ingestion, retrieval with permission filtering</li>
+        <li><b>Context platform</b> &mdash; ranking, compression, memory, token budgeting</li>
+        <li><b>Prompt composition</b> &mdash; assembles the final prompt from approved layers</li>
+        <li><b>Agent platform</b> &mdash; planning, state and recovery, only where needed</li>
+        <li><b>Tool platform</b> &mdash; governed MCP access; agents never touch systems directly</li>
+      </ul>
+    </div>
+    <div class="listbox new"><h4>03 &mdash; Quality &amp; governance</h4>
+      <p style="margin:0 0 8px;color:var(--ink-3);font-size:13px">What keeps AI safe and correct.</p>
+      <ul>
+        <li><b>AI control plane</b> &mdash; who may use AI, which models and policies are approved</li>
+        <li><b>Evaluation</b> &mdash; golden datasets, regression and quality gates</li>
+        <li><b>Guardrails</b> &mdash; input and output controls developers cannot bypass</li>
+        <li><b>Observability</b> &mdash; traces, prompts, models, agents, cost and quality</li>
+      </ul>
+    </div>
+    <div class="listbox new"><h4>04 &mdash; Operations</h4>
+      <p style="margin:0 0 8px;color:var(--ink-3);font-size:13px">Running the platform as a product.</p>
+      <ul>
+        <li><b>Lifecycle management</b> &mdash; releases, canary, deprecation, SDK distribution</li>
+        <li><b>Configuration service</b> &mdash; propagates policy and config to the runtime</li>
+        <li><b>AI FinOps</b> &mdash; budgets, attribution and cost control</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:16px;font-size:13.5px;color:var(--ink-3)">The control plane governs; the model
+  gateway executes that policy at request time.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How would you ensure AI is used responsibly?</p>
+  </div>
+  <div class="listbox new">
+    <p style="margin:0">Human approval &middot; prompt filtering &middot; PII protection &middot;
+    evaluation &middot; bias testing &middot; audit &middot; model versioning &middot; explainability
+    &middot; policy enforcement &mdash; built into the platform, not left to each application.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How would you explain AI investment to the CIO?</p>
+  </div>
+  <p>Not &ldquo;we need GPUs&rdquo;. Instead: <b>the platform reduces duplicated AI implementations,
+  accelerates engineering productivity, improves governance, enables reuse, and creates a secure
+  enterprise foundation for AI adoption.</b></p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>How do you measure AI success?</p>
+  </div>
+  <div class="cols">
+    <div class="listbox"><h4>Technical</h4>
+      <p style="margin:0">Latency &middot; TTFT &middot; availability &middot; throughput</p></div>
+    <div class="listbox"><h4>Business</h4>
+      <p style="margin:0">Productivity &middot; time saved &middot; adoption &middot; cost reduction
+      &middot; user satisfaction</p></div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>Would you build or buy?</p>
+  </div>
+  <p>It depends. <b>Buy</b> commodity capabilities. <b>Build</b> where there is strategic
+  differentiation. <b>Integrate</b> best-of-breed services.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>Why shouldn&rsquo;t every team build their own AI solution?</p>
+  </div>
+  <p>Because centralising governance, security, evaluation, SDKs, monitoring, cost optimisation and
+  model lifecycle avoids duplication and accelerates delivery.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>Tell me about a difficult project.</p>
+  </div>
+  <p>Use the <b>Telstra Enterprise Inventory Platform</b>: the challenge, the stakeholder landscape,
+  the legacy estate, the architecture, and the outcome &mdash; service delivery reduced from 18 months
+  to 2&ndash;3 months, order processing improved by 30%, 99.999% availability.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>What if the business wants to deploy AI tomorrow?</p>
+  </div>
+  <p>Balance business value against security, governance and delivery speed &mdash; and say which
+  controls are non-negotiable and which can follow.</p>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>Where do you think enterprise AI is going?</p>
+  </div>
+  <p>Multi-model platforms &middot; agents &middot; smaller specialised models &middot; model routing
+  &middot; AI governance &middot; enterprise AI platforms &middot; hybrid cloud.</p>
+
+  <h3>Two diagrams worth having ready</h3>
+  <div class="cols">
+    <figure style="margin:0">
+      <figcaption>Enterprise AI platform</figcaption>
+      <div class="fig">
+        <ol class="stack" style="max-width:none">
+          <li>Applications</li>
+          <li>API gateway</li>
+          <li class="hi">Model gateway<span>authentication &middot; routing</span></li>
+          <li>Models</li>
+          <li>RAG &middot; enterprise APIs</li>
+          <li>Monitoring</li>
+        </ol>
+      </div>
+    </figure>
+    <figure style="margin:0">
+      <figcaption>AI SDLC</figcaption>
+      <div class="fig">
+        <ol class="stack" style="max-width:none">
+          <li>Idea</li>
+          <li>Prototype</li>
+          <li>Evaluation</li>
+          <li>Security</li>
+          <li>Deployment</li>
+          <li>Monitoring</li>
+          <li>Feedback &rarr; improvement</li>
+        </ol>
+      </div>
+    </figure>
+  </div>
+
+</section>
+
+<section class="panel" id="p-leadership" role="tabpanel" aria-labelledby="tab-leadership" tabindex="0" hidden>
+
+  <div class="q">
+    <span class="tag">Q</span>
+    <p>Tell me about your leadership style.</p>
+  </div>
+  <p>I believe leadership starts with creating a clear vision and aligning everyone around the
+  business outcomes we&rsquo;re trying to achieve. My role is to provide strategic direction, remove
+  obstacles, and empower the team to make good technical decisions rather than being involved in
+  every implementation detail.</p>
+  <p>I focus on building high-performing, cross-functional teams where product managers, architects,
+  engineers, designers, and operations work together with shared ownership. I encourage engineering
+  autonomy while ensuring we have consistent architecture standards, engineering practices and
+  governance across teams.</p>
+  <p>I also spend a significant amount of time working with executive stakeholders to balance
+  business priorities, technology strategy, investment decisions and delivery roadmaps. For me,
+  success is measured not just by delivering projects, but by building reusable platform
+  capabilities that enable multiple teams to deliver faster and more consistently.</p>
+
+  <h3>If they ask: &ldquo;How do you manage large teams?&rdquo;</h3>
+  <p>I&rsquo;ve led organisations of more than 70 architects, engineers, DevOps engineers, solution
+  designers, and delivery professionals. Rather than managing every individual directly, I build a
+  leadership structure with clear ownership, regular communication, measurable objectives and
+  engineering metrics.</p>
+  <p>I believe in empowering technical leaders to make day-to-day decisions while I focus on platform
+  strategy, stakeholder alignment, investment priorities and ensuring the organisation is moving
+  toward a common vision.</p>
+
+  <h3>If they ask: &ldquo;How do you deal with disagreements?&rdquo;</h3>
+  <p>In engineering, different opinions are expected. I encourage healthy technical discussions
+  backed by data, customer needs and long-term architectural goals. Once we&rsquo;ve evaluated the
+  options, I ensure we make a decision, align as a team, and move forward together. It&rsquo;s
+  important that decisions are transparent and that everyone understands the rationale.</p>
+
+  <h3>If they ask: &ldquo;How do you prioritise?&rdquo;</h3>
+  <p>I prioritise based on business value, customer impact, technical risk, strategic alignment and
+  engineering effort. I work closely with business stakeholders and engineering leaders to ensure
+  we&rsquo;re investing in capabilities that deliver long-term value, not just short-term feature
+  requests.</p>
+
+  <h3>If they ask: &ldquo;Tell me about a failure.&rdquo;</h3>
+  <p>Early in my career I sometimes focused too much on designing the perfect technical solution
+  before fully understanding the business problem. That taught me an important lesson: technology
+  should support the business outcome, not the other way around.</p>
+  <p>Since then I have led the delivery of multiple enterprise platforms, and my approach has changed.
+  Today I start by understanding the business objectives, align stakeholders early, deliver
+  incrementally, and let the architecture evolve as we learn. That approach has helped me successfully
+  deliver multiple large-scale enterprise platforms.</p>
+
+  <h3>If they ask: &ldquo;How do you influence without authority?&rdquo;</h3>
+  <p>Building the Internal Developer Platform at Telstra required alignment across multiple
+  engineering teams who did not report to me. I worked closely with architects, engineering managers
+  and business stakeholders, built consensus around a shared platform vision, demonstrated value
+  through early wins, and established reusable engineering standards. Adoption followed because teams
+  could see the benefit &mdash; not because they were mandated to use it.</p>
+
+  <h3>A strong closing statement</h3>
+  <div class="q">
+    <p>Ultimately, I see my role as building the environment where engineering teams can succeed
+    &mdash; providing clear direction, establishing the right platform capabilities and engineering
+    standards, mentoring leaders, and ensuring technology investments deliver measurable business
+    outcomes.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-askthem" role="tabpanel" aria-labelledby="tab-askthem" tabindex="0" hidden>
+
+  <div class="draft">
+    <p>Never close with <b>&ldquo;no questions&rdquo;</b>. Have four or five ready &mdash; at this
+    level the questions you ask are read as evidence of how you think, not as curiosity.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Ask 1</span>
+    <p>What are the biggest AI initiatives currently underway?</p>
+  </div>
+  <p>Tells you what is already funded and in flight, and gives you something concrete to speak
+  to for the rest of the conversation.</p>
+
+  <div class="q">
+    <span class="tag">Ask 2</span>
+    <p>Are you primarily using self-hosted models, managed cloud models, or a hybrid approach?</p>
+  </div>
+  <p>Establishes the technical ground. It also opens the door to your own benchmark work &mdash;
+  self-hosted serving, vLLM, quantisation &mdash; without you having to force it in.</p>
+
+  <div class="q">
+    <span class="tag">Ask 3</span>
+    <p>Is the goal to build a central enterprise AI platform, or to support individual business teams?</p>
+  </div>
+  <p>The most important of the five. Central platform and embedded enablement are different jobs
+  with different operating models, and the answer tells you which one you are being hired for.</p>
+
+  <div class="q">
+    <span class="tag">Ask 4</span>
+    <p>What would success look like in the first six months for this role?</p>
+  </div>
+  <p>Surfaces the real expectation, which is often narrower than the job description. If the
+  answer is vague, that is useful information too.</p>
+
+  <div class="q">
+    <span class="tag">Ask 5</span>
+    <p>What are the biggest technical or organisational challenges you are hoping this person will solve?</p>
+  </div>
+  <p>Almost always the most revealing answer of the interview &mdash; and often organisational
+  rather than technical. Listen for it.</p>
+
+  <h3>How to close</h3>
+  <div class="q">
+    <p>If time runs short, ask three &mdash; the platform question, the first-six-months question and
+    the challenges question. Those three tell you whether the role is the one you want.</p>
+  </div>
+
+</section>
+
+  <footer>
+    <p>Personal preparation notes. Not for distribution.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+  function select(i, focus) {
+    tabs.forEach(function (tab, j) {
+      var on = i === j;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle('is-active', on);
+      if (on) { panels[j].removeAttribute('hidden'); } else { panels[j].setAttribute('hidden', ''); }
+    });
+    if (focus) { tabs[i].focus(); }
+    if (history.replaceState) { history.replaceState(null, '', '#' + tabs[i].id.replace(/^tab-/, '')); }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) { return; }
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+  });
+
+  function indexForHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    return tabs.findIndex(function (t) { return t.id === 'tab-' + hash; });
+  }
+  window.addEventListener('hashchange', function () {
+    var i = indexForHash();
+    if (i > -1) { select(i, false); window.scrollTo({ top: 0 }); }
+  });
+  var start = indexForHash();
+  select(start > -1 ? start : 0, false);
+})();
+</script>
+
+</body>
+</html>

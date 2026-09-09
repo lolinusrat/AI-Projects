@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/software\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"244.98"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4384",
+"@dc":"4384",
+"@oc":"4384",
+"@id":"58109092",
+"text":":facetid:stream:streams/journals/software"
+}
+},
+"hits":{
+"@total":"4384",
+"@computed":"4100",
+"@sent":"100",
+"@first":"4000",
+"hit":[{
+"@score":"1",
+"@id":"8487369",
+"info":{"authors":{"author":[{"@pid":"77/385","text":"Raymond T. Yeh"},{"@pid":"39/2319","text":"David A. Naumann"},{"@pid":"m/RolandMittermeir","text":"Roland T. Mittermeir"},{"@pid":"54/5652","text":"Reinhard A. Schlemmer"},{"@pid":"01/2504","text":"William S. Gilmore"},{"@pid":"22/2123","text":"George E. Sumrall"},{"@pid":"01/6901","text":"John T. Lebaron"}]},"title":"A Commonsense Management Model.","venue":"IEEE Softw.","volume":"8","number":"6","pages":"23-33","year":"1991","type":"Journal Articles","access":"closed","key":"journals/software/YehNMSGSL91","doi":"10.1109/52.103574","ee":"https://doi.org/10.1109/52.103574","url":"https://dblp.org/rec/journals/software/YehNMSGSL91"},
+"url":"URL#8487369"
+},
+{
+"@score":"1",
+"@id":"8487370",
+"info":{"authors":{"author":[{"@pid":"256/5042","text":"Bertrand Y. Zavidovique"},{"@pid":"36/5187","text":"Véronique Serfaty"},{"@pid":"51/336","text":"Christian Fortunel"}]},"title":"Mechanisms to Capture and Communicate Image-Processing Expertise.","venue":"IEEE Softw.","volume":"8","number":"6","pages":"37-50","year":"1991","type":"Journal Articles","access":"closed","key":"journals/software/ZavidoviqueSF91","doi":"10.1109/52.103576","ee":"https://doi.org/10.1109/52.103576","url":"https://dblp.org/rec/journals/software/ZavidoviqueSF91"},
+"url":"URL#8487370"
+},
+{
+"@score":"1",
+"@id":"8517384",
+"info":{"authors":{"author":{"@pid":"16/2449","text":"Tarek K. Abdel-Hamid"}},"title":"Investigating the Cost/Schedule Trade-Off in Software Development.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"97-105","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Abdel-Hamid90","doi":"10.1109/52.43055","ee":"https://doi.org/10.1109/52.43055","url":"https://dblp.org/rec/journals/software/Abdel-Hamid90"},
+"url":"URL#8517384"
+},
+{
+"@score":"1",
+"@id":"8517385",
+"info":{"authors":{"author":{"@pid":"b/VRBasili","text":"Victor R. Basili"}},"title":"Viewing Maintenance as Reuse-Oriented Software Development.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"19-25","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Basili90","doi":"10.1109/52.43045","ee":"https://doi.org/10.1109/52.43045","url":"https://dblp.org/rec/journals/software/Basili90"},
+"url":"URL#8517385"
+},
+{
+"@score":"1",
+"@id":"8517386",
+"info":{"authors":{"author":{"@pid":"14/1038","text":"Bob Beck"}},"title":"Shared-Memory Parallel Programming in C++.","venue":"IEEE Softw.","volume":"7","number":"4","pages":"38-48","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Beck90","doi":"10.1109/52.56449","ee":"https://doi.org/10.1109/52.56449","url":"https://dblp.org/rec/journals/software/Beck90"},
+"url":"URL#8517386"
+},
+{
+"@score":"1",
+"@id":"8517387",
+"info":{"authors":{"author":[{"@pid":"94/662","text":"Valdis Berzins"},{"@pid":"l/Luqi","text":"Luqi"}]},"title":"An Introduction to the Specification Language Spec.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"74-84","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/BerzinsL90","doi":"10.1109/52.50776","ee":"https://doi.org/10.1109/52.50776","url":"https://dblp.org/rec/journals/software/BerzinsL90"},
+"url":"URL#8517387"
+},
+{
+"@score":"1",
+"@id":"8517388",
+"info":{"authors":{"author":[{"@pid":"86/6176","text":"David Blyth"},{"@pid":"68/1268","text":"Cornelia Boldyreff"},{"@pid":"08/4605","text":"Clive Ruggles"},{"@pid":"49/4688","text":"Nik Tetteh-Lartey"}]},"title":"The Case for Formal Methods in Standards.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"65-67","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/BlythBRT90","doi":"10.1109/52.57893","ee":"https://doi.org/10.1109/52.57893","url":"https://dblp.org/rec/journals/software/BlythBRT90"},
+"url":"URL#8517388"
+},
+{
+"@score":"1",
+"@id":"8517389",
+"info":{"authors":{"author":[{"@pid":"c/StefanoCeri","text":"Stefano Ceri"},{"@pid":"c/SCrespiReghizzi","text":"Stefano Crespi-Reghizzi"},{"@pid":"z/RZicari","text":"Roberto V. Zicari"},{"@pid":"48/4023","text":"Gianfranco Lamperti"},{"@pid":"23/1696","text":"Luigi Lavazza"}]},"title":"Algres: An Advanced System for Complex Applications.","venue":"IEEE Softw.","volume":"7","number":"4","pages":"68-78","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/CeriCZLL90","doi":"10.1109/52.56451","ee":"https://doi.org/10.1109/52.56451","url":"https://dblp.org/rec/journals/software/CeriCZLL90"},
+"url":"URL#8517389"
+},
+{
+"@score":"1",
+"@id":"8517390",
+"info":{"authors":{"author":[{"@pid":"c/CarlKChang","text":"Carl K. Chang"},{"@pid":"64/3265","text":"George B. Trubow"}]},"title":"Joint Software Research Between Industry and Academia.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"71-77","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/ChangT90","doi":"10.1109/52.60591","ee":"https://doi.org/10.1109/52.60591","url":"https://dblp.org/rec/journals/software/ChangT90"},
+"url":"URL#8517390"
+},
+{
+"@score":"1",
+"@id":"8517391",
+"info":{"authors":{"author":[{"@pid":"81/3803","text":"Wing Hong Cheung"},{"@pid":"79/2669","text":"James P. Black"},{"@pid":"m/EricGManning","text":"Eric G. Manning"}]},"title":"A Framework for Distributed Debugging.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"106-115","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/CheungBM90","doi":"10.1109/52.43056","ee":"https://doi.org/10.1109/52.43056","url":"https://dblp.org/rec/journals/software/CheungBM90"},
+"url":"URL#8517391"
+},
+{
+"@score":"1",
+"@id":"8517392",
+"info":{"authors":{"author":[{"@pid":"92/1177","text":"Elliot J. Chikofsky"},{"@pid":"c/JamesHCross","text":"James H. Cross II"}]},"title":"Reverse Engineering and Design Recovery: A Taxonomy.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"13-17","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/ChikofskyC90","doi":"10.1109/52.43044","ee":"https://doi.org/10.1109/52.43044","url":"https://dblp.org/rec/journals/software/ChikofskyC90"},
+"url":"URL#8517392"
+},
+{
+"@score":"1",
+"@id":"8517393",
+"info":{"authors":{"author":[{"@pid":"23/1143","text":"Song C. Choi"},{"@pid":"s/WaltScacchi","text":"Walt Scacchi"}]},"title":"Extracting and Restructuring the Design of Large Systems.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"66-71","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/ChoiS90","doi":"10.1109/52.43051","ee":"https://doi.org/10.1109/52.43051","url":"https://dblp.org/rec/journals/software/ChoiS90"},
+"url":"URL#8517393"
+},
+{
+"@score":"1",
+"@id":"8517394",
+"info":{"authors":{"author":[{"@pid":"79/4359","text":"Richard H. Cobb"},{"@pid":"95/5254","text":"Harlan D. Mills"}]},"title":"Engineering Software under Statistical Quality Control.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"44-54","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/CobbM90","doi":"10.1109/52.60601","ee":"https://doi.org/10.1109/52.60601","url":"https://dblp.org/rec/journals/software/CobbM90"},
+"url":"URL#8517394"
+},
+{
+"@score":"1",
+"@id":"8517395",
+"info":{"authors":{"author":{"@pid":"74/5073","text":"Brad J. Cox"}},"title":"Planning the Software Industrial Revolution.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"25-33","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Cox90","doi":"10.1109/52.60587","ee":"https://doi.org/10.1109/52.60587","url":"https://dblp.org/rec/journals/software/Cox90"},
+"url":"URL#8517395"
+},
+{
+"@score":"1",
+"@id":"8517396",
+"info":{"authors":{"author":{"@pid":"66/5399","text":"Tom DeMarco"}},"title":"Making a Difference in the Schools.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"78-82","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/DeMarco90","doi":"10.1109/52.60592","ee":"https://doi.org/10.1109/52.60592","url":"https://dblp.org/rec/journals/software/DeMarco90"},
+"url":"URL#8517396"
+},
+{
+"@score":"1",
+"@id":"8517397",
+"info":{"authors":{"author":[{"@pid":"99/550","text":"Norman M. Delisle"},{"@pid":"01/2201","text":"David Garlan"}]},"title":"A Formal Specification of an Oscilloscope.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"29-36","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/DeliseG90","doi":"10.1109/52.57890","ee":"https://doi.org/10.1109/52.57890","url":"https://dblp.org/rec/journals/software/DeliseG90"},
+"url":"URL#8517397"
+},
+{
+"@score":"1",
+"@id":"8517398",
+"info":{"authors":{"author":[{"@pid":"d/JackDongarra","text":"Jack J. Dongarra"},{"@pid":"36/4757","text":"Alan H. Karp"},{"@pid":"59/1867","text":"David J. Kuck"}]},"title":"1989 Gordon Bell Prize.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"100-104, 110","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/DongarraKK90","doi":"10.1109/MS.1990.10021","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1990.10021","url":"https://dblp.org/rec/journals/software/DongarraKK90"},
+"url":"URL#8517398"
+},
+{
+"@score":"1",
+"@id":"8517399",
+"info":{"authors":{"author":[{"@pid":"43/6984","text":"Weichang Du"},{"@pid":"w/WilliamWWadge","text":"William W. Wadge"}]},"title":"A 3D Spreadsheet Based on Intensional Logic.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"78-89","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/DuW90","doi":"10.1109/52.55232","ee":"https://doi.org/10.1109/52.55232","url":"https://dblp.org/rec/journals/software/DuW90"},
+"url":"URL#8517399"
+},
+{
+"@score":"1",
+"@id":"8517400",
+"info":{"authors":{"author":[{"@pid":"80/328","text":"Willa K. Ehrlich"},{"@pid":"26/1385","text":"S. Keith Lee"},{"@pid":"12/5820","text":"Rex H. Molisani"}]},"title":"Applying Reliability Measurement: A Case Study.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"56-64","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/EhrlichLM90","doi":"10.1109/52.50774","ee":"https://doi.org/10.1109/52.50774","url":"https://dblp.org/rec/journals/software/EhrlichLM90"},
+"url":"URL#8517400"
+},
+{
+"@score":"1",
+"@id":"8517401",
+"info":{"authors":{"author":{"@pid":"18/6576","text":"Stewart Fenick"}},"title":"Implementing Management Metrics: An Army Program.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"65-72","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Fenick90","doi":"10.1109/52.50775","ee":"https://doi.org/10.1109/52.50775","url":"https://dblp.org/rec/journals/software/Fenick90"},
+"url":"URL#8517401"
+},
+{
+"@score":"1",
+"@id":"8517402",
+"info":{"authors":{"author":[{"@pid":"47/1483","text":"Pankaj K. Garg"},{"@pid":"s/WaltScacchi","text":"Walt Scacchi"}]},"title":"A Hypertext System to Manage Software Life-Cycle Documents.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"90-98","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/GargS90","doi":"10.1109/52.55233","ee":"https://doi.org/10.1109/52.55233","url":"https://dblp.org/rec/journals/software/GargS90"},
+"url":"URL#8517402"
+},
+{
+"@score":"1",
+"@id":"8517403",
+"info":{"authors":{"author":[{"@pid":"95/956","text":"T. V. Geetha"},{"@pid":"78/3262","text":"R. K. Subramanian"}]},"title":"Representing Natural Language with Prolog.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"85-92","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/GeethaS90","doi":"10.1109/52.50777","ee":"https://doi.org/10.1109/52.50777","url":"https://dblp.org/rec/journals/software/GeethaS90"},
+"url":"URL#8517403"
+},
+{
+"@score":"1",
+"@id":"8517404",
+"info":{"authors":{"author":{"@pid":"96/1719","text":"Susan L. Gerhart"}},"title":"Applications of Formal Methods: Develoment Virtuoso Software - Guest Editor&apos;s Introduction.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"6-10","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Gerhart90","doi":"10.1109/MS.1990.10038","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1990.10038","url":"https://dblp.org/rec/journals/software/Gerhart90"},
+"url":"URL#8517404"
+},
+{
+"@score":"1",
+"@id":"8517405",
+"info":{"authors":{"author":{"@pid":"61/2325","text":"Robert B. Grady"}},"title":"Work-Product Analysis: The Philosopher&apos;s Stone of Software?","venue":"IEEE Softw.","volume":"7","number":"2","pages":"26-34","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Grady90","doi":"10.1109/52.50771","ee":"https://doi.org/10.1109/52.50771","url":"https://dblp.org/rec/journals/software/Grady90"},
+"url":"URL#8517405"
+},
+{
+"@score":"1",
+"@id":"8517406",
+"info":{"authors":{"author":{"@pid":"21/3097","text":"Anthony Hall"}},"title":"Seven Myths of Formal Methods.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"11-19","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Hall90","doi":"10.1109/52.57887","ee":"https://doi.org/10.1109/52.57887","url":"https://dblp.org/rec/journals/software/Hall90"},
+"url":"URL#8517406"
+},
+{
+"@score":"1",
+"@id":"8517407",
+"info":{"authors":{"author":[{"@pid":"h/MehdiTHarandi","text":"Mehdi T. Harandi"},{"@pid":"00/6230","text":"Jim Q. Ning"}]},"title":"Knowledge-Based Program Analysis.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"74-81","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/HarandiN90","doi":"10.1109/52.43052","ee":"https://doi.org/10.1109/52.43052","url":"https://dblp.org/rec/journals/software/HarandiN90"},
+"url":"URL#8517407"
+},
+{
+"@score":"1",
+"@id":"8517408",
+"info":{"authors":{"author":[{"@pid":"20/1750","text":"Andrew Harbert"},{"@pid":"l/WilliamLively","text":"William Lively"},{"@pid":"22/427","text":"Sallie V. Sheppard"}]},"title":"A Graphical Specification System for User-Interface Design.","venue":"IEEE Softw.","volume":"7","number":"4","pages":"12-20","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/HarbertLS90","doi":"10.1109/52.56446","ee":"https://doi.org/10.1109/52.56446","url":"https://dblp.org/rec/journals/software/HarbertLS90"},
+"url":"URL#8517408"
+},
+{
+"@score":"1",
+"@id":"8517409",
+"info":{"authors":{"author":{"@pid":"h/WarrenHarrison","text":"Warren Harrison"}},"title":"Tools for Multiple-CPU Environments.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"45-51","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Harrison90","doi":"10.1109/52.55227","ee":"https://doi.org/10.1109/52.55227","url":"https://dblp.org/rec/journals/software/Harrison90"},
+"url":"URL#8517409"
+},
+{
+"@score":"1",
+"@id":"8517410",
+"info":{"authors":{"author":[{"@pid":"187/1405","text":"Jean Zoren Werner Hartmann"},{"@pid":"05/6238","text":"David J. Robson"}]},"title":"Techniques for Selective Revalidation.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"31-36","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/HartmannR90","doi":"10.1109/52.43047","ee":"https://doi.org/10.1109/52.43047","url":"https://dblp.org/rec/journals/software/HartmannR90"},
+"url":"URL#8517410"
+},
+{
+"@score":"1",
+"@id":"8517411",
+"info":{"authors":{"author":[{"@pid":"64/732","text":"Philip A. Hausler"},{"@pid":"87/2300","text":"Mark G. Pleszkoch"},{"@pid":"49/1435","text":"Richard C. Linger"},{"@pid":"71/1004","text":"Alan R. Hevner"}]},"title":"Using Function Abstraction to Understand Program Behavior.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"55-63","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/HauslerPLH90","doi":"10.1109/52.43050","ee":"https://doi.org/10.1109/52.43050","url":"https://dblp.org/rec/journals/software/HauslerPLH90"},
+"url":"URL#8517411"
+},
+{
+"@score":"1",
+"@id":"8517412",
+"info":{"authors":{"author":[{"@pid":"50/3310","text":"Sallie M. Henry"},{"@pid":"75/5682","text":"Calvin Selig"}]},"title":"Predicting Source-Code Complexity at the Design Stage.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"36-44","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/HenryS90","doi":"10.1109/52.50772","ee":"https://doi.org/10.1109/52.50772","url":"https://dblp.org/rec/journals/software/HenryS90"},
+"url":"URL#8517412"
+},
+{
+"@score":"1",
+"@id":"8517413",
+"info":{"authors":{"author":{"@pid":"06/6752","text":"Deborah Hix"}},"title":"Generations of User-Interface Management Systems.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"77-87","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Hix90","doi":"10.1109/52.57895","ee":"https://doi.org/10.1109/52.57895","url":"https://dblp.org/rec/journals/software/Hix90"},
+"url":"URL#8517413"
+},
+{
+"@score":"1",
+"@id":"8517414",
+"info":{"authors":{"author":[{"@pid":"34/2019","text":"Tadao Ichikawa"},{"@pid":"86/5070","text":"Masahito Hirakawa"}]},"title":"Iconic Programming: Where to Go?","venue":"IEEE Softw.","volume":"7","number":"6","pages":"63-68","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/IchikawaH90","doi":"10.1109/52.60590","ee":"https://doi.org/10.1109/52.60590","url":"https://dblp.org/rec/journals/software/IchikawaH90"},
+"url":"URL#8517414"
+},
+{
+"@score":"1",
+"@id":"8517415",
+"info":{"authors":{"author":{"@pid":"k/RAKemmerer","text":"Richard A. Kemmerer"}},"title":"Integrating Formal Methods into the Development Process.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"37-50","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Kemmerer90","doi":"10.1109/52.57891","ee":"https://doi.org/10.1109/52.57891","url":"https://dblp.org/rec/journals/software/Kemmerer90"},
+"url":"URL#8517415"
+},
+{
+"@score":"1",
+"@id":"8517416",
+"info":{"authors":{"author":{"@pid":"15/1601","text":"Ed Lee"}},"title":"User-Interface Development Tools.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"31-36","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Lee90","doi":"10.1109/52.55225","ee":"https://doi.org/10.1109/52.55225","url":"https://dblp.org/rec/journals/software/Lee90"},
+"url":"URL#8517416"
+},
+{
+"@score":"1",
+"@id":"8517417",
+"info":{"authors":{"author":{"@pid":"l/NGLeveson","text":"Nancy G. Leveson"}},"title":"The Challenge of Building Process-Control Software.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"55-62","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Leveson90","doi":"10.1109/52.60589","ee":"https://doi.org/10.1109/52.60589","url":"https://dblp.org/rec/journals/software/Leveson90"},
+"url":"URL#8517417"
+},
+{
+"@score":"1",
+"@id":"8517418",
+"info":{"authors":{"author":{"@pid":"06/346","text":"Ted G. Lewis"}},"title":"Code generators.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"67-70","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Lewis90","doi":"10.1109/52.55230","ee":"https://doi.org/10.1109/52.55230","url":"https://dblp.org/rec/journals/software/Lewis90"},
+"url":"URL#8517418"
+},
+{
+"@score":"1",
+"@id":"8517419",
+"info":{"authors":{"author":[{"@pid":"06/346","text":"Ted G. Lewis"},{"@pid":"72/1827","text":"Paul W. Oman"}]},"title":"The Challenge of Software Development - Guest Editors&apos; Introduction.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"9-12","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/LewisO90","doi":"10.1109/MS.1990.10057","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1990.10057","url":"https://dblp.org/rec/journals/software/LewisO90"},
+"url":"URL#8517419"
+},
+{
+"@score":"1",
+"@id":"8517420",
+"info":{"authors":{"author":{"@pid":"05/4538","text":"Michael J. Lutz"}},"title":"Testing Tools.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"53-57","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Lutz90","doi":"10.1109/52.55228","ee":"https://doi.org/10.1109/52.55228","url":"https://dblp.org/rec/journals/software/Lutz90"},
+"url":"URL#8517420"
+},
+{
+"@score":"1",
+"@id":"8517421",
+"info":{"authors":{"author":{"@pid":"17/6305","text":"Peter M. Maurer"}},"title":"Generating Test Data with Enhanced Context-Free Grammars.","venue":"IEEE Softw.","volume":"7","number":"4","pages":"50-55","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Maurer90","doi":"10.1109/52.56422","ee":"https://doi.org/10.1109/52.56422","url":"https://dblp.org/rec/journals/software/Maurer90"},
+"url":"URL#8517421"
+},
+{
+"@score":"1",
+"@id":"8517422",
+"info":{"authors":{"author":[{"@pid":"95/5254","text":"Harlan D. Mills"},{"@pid":"14/2626","text":"Peter B. Dyson"}]},"title":"Using Metrics to Quantify Development - Guest Editors&apos; Introduction.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"14-16","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/MillsD90","doi":"10.1109/MS.1990.10016","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1990.10016","url":"https://dblp.org/rec/journals/software/MillsD90"},
+"url":"URL#8517422"
+},
+{
+"@score":"1",
+"@id":"8517423",
+"info":{"authors":{"author":{"@pid":"88/2022","text":"Sven Moen"}},"title":"Drawing Dynamic Trees.","venue":"IEEE Softw.","volume":"7","number":"4","pages":"21-28","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Moen90","doi":"10.1109/52.56447","ee":"https://doi.org/10.1109/52.56447","url":"https://dblp.org/rec/journals/software/Moen90"},
+"url":"URL#8517423"
+},
+{
+"@score":"1",
+"@id":"8517424",
+"info":{"authors":{"author":[{"@pid":"97/803","text":"John D. Musa"},{"@pid":"54/4226","text":"William W. Everett"}]},"title":"Software-Reliability Engineering: Technology for the 1990s.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"36-43","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/MusaE90","doi":"10.1109/52.60588","ee":"https://doi.org/10.1109/52.60588","url":"https://dblp.org/rec/journals/software/MusaE90"},
+"url":"URL#8517424"
+},
+{
+"@score":"1",
+"@id":"8517425",
+"info":{"authors":{"author":{"@pid":"07/2861","text":"Kathleen M. Nichols"}},"title":"Performance Tools.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"21-30","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Nichols90","doi":"10.1109/52.55223","ee":"https://doi.org/10.1109/52.55223","url":"https://dblp.org/rec/journals/software/Nichols90"},
+"url":"URL#8517425"
+},
+{
+"@score":"1",
+"@id":"8517426",
+"info":{"authors":{"author":{"@pid":"72/1827","text":"Paul W. Oman"}},"title":"CASE Analysis and Design Tools.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"37-43","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Oman90","doi":"10.1109/52.55226","ee":"https://doi.org/10.1109/52.55226","url":"https://dblp.org/rec/journals/software/Oman90"},
+"url":"URL#8517426"
+},
+{
+"@score":"1",
+"@id":"8517427",
+"info":{"authors":{"author":{"@pid":"72/1827","text":"Paul W. Oman"}},"title":"Maintenance Tools.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"59-65","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Oman90a","doi":"10.1109/52.55229","ee":"https://doi.org/10.1109/52.55229","url":"https://dblp.org/rec/journals/software/Oman90a"},
+"url":"URL#8517427"
+},
+{
+"@score":"1",
+"@id":"8517428",
+"info":{"authors":{"author":[{"@pid":"72/1827","text":"Paul W. Oman"},{"@pid":"c/CurtisRCook","text":"Curtis R. Cook"}]},"title":"The Book Paradigm for Improved Maintenance.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"39-45","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/OmanC90","doi":"10.1109/52.43048","ee":"https://doi.org/10.1109/52.43048","url":"https://dblp.org/rec/journals/software/OmanC90"},
+"url":"URL#8517428"
+},
+{
+"@score":"1",
+"@id":"8517429",
+"info":{"authors":{"author":[{"@pid":"44/6257","text":"Wilma M. Osborne"},{"@pid":"92/1177","text":"Elliot J. Chikofsky"}]},"title":"Fitting Pieces to the Maintenance Puzzle - Guest Editors&apos; Introduction.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"11-12","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/OsborneC90","doi":"10.1109/MS.1990.10000","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1990.10000","url":"https://dblp.org/rec/journals/software/OsborneC90"},
+"url":"URL#8517429"
+},
+{
+"@score":"1",
+"@id":"8517430",
+"info":{"authors":{"author":[{"@pid":"p/AdamAPorter","text":"Adam A. Porter"},{"@pid":"47/3137","text":"Richard W. Selby"}]},"title":"Empirically Guided Software Development Using Metric-Based Classification Trees.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"46-54","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/PorterS90","doi":"10.1109/52.50773","ee":"https://doi.org/10.1109/52.50773","url":"https://dblp.org/rec/journals/software/PorterS90"},
+"url":"URL#8517430"
+},
+{
+"@score":"1",
+"@id":"8517431",
+"info":{"authors":{"author":[{"@pid":"22/6140","text":"Michael J. Quinn"},{"@pid":"h/PhilipJHatcher","text":"Philip J. Hatcher"}]},"title":"Data-Parallel Programming on Multicomputers.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"69-76","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/QuinnH90","doi":"10.1109/52.57894","ee":"https://doi.org/10.1109/52.57894","url":"https://dblp.org/rec/journals/software/QuinnH90"},
+"url":"URL#8517431"
+},
+{
+"@score":"1",
+"@id":"8517432",
+"info":{"authors":{"author":{"@pid":"60/1826","text":"Sorel Reisman"}},"title":"Management and Integrated Tools.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"71-77","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Reisman90","doi":"10.1109/52.55231","ee":"https://doi.org/10.1109/52.55231","url":"https://dblp.org/rec/journals/software/Reisman90"},
+"url":"URL#8517432"
+},
+{
+"@score":"1",
+"@id":"8517433",
+"info":{"authors":{"author":{"@pid":"r/StevenPReiss","text":"Steven P. Reiss"}},"title":"Connecting Tools Using Message Passing in the Field Environment.","venue":"IEEE Softw.","volume":"7","number":"4","pages":"57-66","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Reiss90","doi":"10.1109/52.56450","ee":"https://doi.org/10.1109/52.56450","url":"https://dblp.org/rec/journals/software/Reiss90"},
+"url":"URL#8517433"
+},
+{
+"@score":"1",
+"@id":"8517434",
+"info":{"authors":{"author":[{"@pid":"56/4349","text":"Charles Rich"},{"@pid":"95/4762","text":"Linda M. Wills"}]},"title":"Recognizing a Program&apos;s Design: A Graph-Parsing Approach.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"82-89","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/RichW90","doi":"10.1109/52.43053","ee":"https://doi.org/10.1109/52.43053","url":"https://dblp.org/rec/journals/software/RichW90"},
+"url":"URL#8517434"
+},
+{
+"@score":"1",
+"@id":"8517435",
+"info":{"authors":{"author":{"@pid":"r/HDRombach","text":"H. Dieter Rombach"}},"title":"Design Measurement: Some Lessons Learned.","venue":"IEEE Softw.","volume":"7","number":"2","pages":"17-25","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Rombach90","doi":"10.1109/52.50770","ee":"https://doi.org/10.1109/52.50770","url":"https://dblp.org/rec/journals/software/Rombach90"},
+"url":"URL#8517435"
+},
+{
+"@score":"1",
+"@id":"8517436",
+"info":{"authors":{"author":[{"@pid":"75/4670","text":"Spencer Rugaber"},{"@pid":"17/250","text":"Stephen B. Ornburn"},{"@pid":"l/RJLeBlanc","text":"Richard J. LeBlanc"}]},"title":"Recognizing Design Decisions in Programs.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"46-54","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/RugaberOL90","doi":"10.1109/52.43049","ee":"https://doi.org/10.1109/52.43049","url":"https://dblp.org/rec/journals/software/RugaberOL90"},
+"url":"URL#8517436"
+},
+{
+"@score":"1",
+"@id":"8517437",
+"info":{"authors":{"author":{"@pid":"s/PamelaSamuelson","text":"Pamela Samuelson"}},"title":"Reverse-Engineering Someone Else&apos;s Software: Is It Legal?","venue":"IEEE Softw.","volume":"7","number":"1","pages":"90-96","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Samuelson90","doi":"10.1109/52.43054","ee":"https://doi.org/10.1109/52.43054","url":"https://dblp.org/rec/journals/software/Samuelson90"},
+"url":"URL#8517437"
+},
+{
+"@score":"1",
+"@id":"8517438",
+"info":{"authors":{"author":{"@pid":"93/5634","text":"Mary Shaw"}},"title":"Prospects for an Engineering Discipline of Software.","venue":"IEEE Softw.","volume":"7","number":"6","pages":"15-24","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Shaw90","doi":"10.1109/52.60586","ee":"https://doi.org/10.1109/52.60586","url":"https://dblp.org/rec/journals/software/Shaw90"},
+"url":"URL#8517438"
+},
+{
+"@score":"1",
+"@id":"8517439",
+"info":{"authors":{"author":[{"@pid":"81/5366","text":"Dennis B. Smith"},{"@pid":"72/1827","text":"Paul W. Oman"}]},"title":"Software Tools in Context.","venue":"IEEE Softw.","volume":"7","number":"3","pages":"14-19","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/SmithO90","doi":"10.1109/52.55222","ee":"https://doi.org/10.1109/52.55222","url":"https://dblp.org/rec/journals/software/SmithO90"},
+"url":"URL#8517439"
+},
+{
+"@score":"1",
+"@id":"8517440",
+"info":{"authors":{"author":{"@pid":"s/JMichaelSpivey","text":"J. Michael Spivey"}},"title":"Specifying a Real-Time Kernel.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"21-28","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Spivey90","doi":"10.1109/52.57889","ee":"https://doi.org/10.1109/52.57889","url":"https://dblp.org/rec/journals/software/Spivey90"},
+"url":"URL#8517440"
+},
+{
+"@score":"1",
+"@id":"8517441",
+"info":{"authors":{"author":[{"@pid":"50/1962","text":"Mandayam K. Srivas"},{"@pid":"10/1927","text":"Mark Bickford"}]},"title":"Formal Verification of a Pipelined Microprocessor.","venue":"IEEE Softw.","volume":"7","number":"5","pages":"52-64","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/SrivasB90","doi":"10.1109/52.57892","ee":"https://doi.org/10.1109/52.57892","url":"https://dblp.org/rec/journals/software/SrivasB90"},
+"url":"URL#8517441"
+},
+{
+"@score":"1",
+"@id":"8517442",
+"info":{"authors":{"author":{"@pid":"27/5515","text":"Kiem-Phong Vo"}},"title":"IFS: A Tool to Build Application Systems.","venue":"IEEE Softw.","volume":"7","number":"4","pages":"29-36","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Vo90","doi":"10.1109/52.56448","ee":"https://doi.org/10.1109/52.56448","url":"https://dblp.org/rec/journals/software/Vo90"},
+"url":"URL#8517442"
+},
+{
+"@score":"1",
+"@id":"8517443",
+"info":{"authors":{"author":{"@pid":"18/4271","text":"Carol Withrow"}},"title":"Error Desnsity and Size in Ada Software.","venue":"IEEE Softw.","volume":"7","number":"1","pages":"26-30","year":"1990","type":"Journal Articles","access":"closed","key":"journals/software/Withrow90","doi":"10.1109/52.43046","ee":"https://doi.org/10.1109/52.43046","url":"https://dblp.org/rec/journals/software/Withrow90"},
+"url":"URL#8517443"
+},
+{
+"@score":"1",
+"@id":"8545037",
+"info":{"authors":{"author":[{"@pid":"00/1043","text":"A. Frank Ackerman"},{"@pid":"25/6889","text":"Lynne S. Buchwald"},{"@pid":"00/2991","text":"Frank H. Lewski"}]},"title":"Software Inspections: An Effective Verification Process.","venue":"IEEE Softw.","volume":"6","number":"3","pages":"31-36","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/AckermanBL89","doi":"10.1109/52.28121","ee":"https://doi.org/10.1109/52.28121","url":"https://dblp.org/rec/journals/software/AckermanBL89"},
+"url":"URL#8545037"
+},
+{
+"@score":"1",
+"@id":"8545038",
+"info":{"authors":{"author":[{"@pid":"44/3503","text":"Noboru Akima"},{"@pid":"52/5227","text":"Fusatake Ooi"}]},"title":"Industrializing Software Development: A Japanese Approach.","venue":"IEEE Softw.","volume":"6","number":"2","pages":"13-21","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/AkimaO89","doi":"10.1109/52.23125","ee":"https://doi.org/10.1109/52.23125","url":"https://dblp.org/rec/journals/software/AkimaO89"},
+"url":"URL#8545038"
+},
+{
+"@score":"1",
+"@id":"8545039",
+"info":{"title":"Project Survey: Software Research in ESPRIT&apos;s Second Phase.","venue":"IEEE Softw.","volume":"6","number":"6","pages":"54-57","year":"1989","type":"Journal Articles","access":"unavailable","key":"journals/software/Anonymous89","url":"https://dblp.org/rec/journals/software/Anonymous89"},
+"url":"URL#8545039"
+},
+{
+"@score":"1",
+"@id":"8545040",
+"info":{"authors":{"author":[{"@pid":"30/2082","text":"Mikio Aoyama"},{"@pid":"19/5604","text":"Kazuyasu Miyamoto"},{"@pid":"19/2193","text":"Noritoshi Murakami"},{"@pid":"13/4851","text":"Hironobu Nagano"},{"@pid":"57/536","text":"Yoshihiro Oki"}]},"title":"Design Specification in Japan: Tree-Structured Charts.","venue":"IEEE Softw.","volume":"6","number":"2","pages":"31-37","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/AoyamaMMNO89","doi":"10.1109/52.23127","ee":"https://doi.org/10.1109/52.23127","url":"https://dblp.org/rec/journals/software/AoyamaMMNO89"},
+"url":"URL#8545040"
+},
+{
+"@score":"1",
+"@id":"8545041",
+"info":{"authors":{"author":[{"@pid":"39/6804","text":"William F. Appelbe"},{"@pid":"07/4241-2","text":"Kevin Smith 0002"},{"@pid":"m/CharlesMMcDowell","text":"Charles E. McDowell"}]},"title":"Start/Pat: A Parallel-Programming Toolkit.","venue":"IEEE Softw.","volume":"6","number":"4","pages":"29-38","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/AppelbeSM89","doi":"10.1109/52.31650","ee":"https://doi.org/10.1109/52.31650","url":"https://dblp.org/rec/journals/software/AppelbeSM89"},
+"url":"URL#8545041"
+},
+{
+"@score":"1",
+"@id":"8545042",
+"info":{"authors":{"author":{"@pid":"82/4321","text":"Doug Baldwin"}},"title":"Consult: A Parallel Constraint Language.","venue":"IEEE Softw.","volume":"6","number":"4","pages":"62-69","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Baldwin89","doi":"10.1109/52.31653","ee":"https://doi.org/10.1109/52.31653","url":"https://dblp.org/rec/journals/software/Baldwin89"},
+"url":"URL#8545042"
+},
+{
+"@score":"1",
+"@id":"8545043",
+"info":{"authors":{"author":[{"@pid":"14/1038","text":"Bob Beck"},{"@pid":"97/4319","text":"Dave Olien"}]},"title":"A Parallel-Programming Process Model.","venue":"IEEE Softw.","volume":"6","number":"3","pages":"63-72","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/BeckO89","doi":"10.1109/52.28125","ee":"https://doi.org/10.1109/52.28125","url":"https://dblp.org/rec/journals/software/BeckO89"},
+"url":"URL#8545043"
+},
+{
+"@score":"1",
+"@id":"8545044",
+"info":{"authors":{"author":[{"@pid":"58/2115","text":"Anne F. Beetem"},{"@pid":"97/2955","text":"John F. Beetem"}]},"title":"Introduction to the Galaxy Language.","venue":"IEEE Softw.","volume":"6","number":"3","pages":"55-62","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/BeetemB89","doi":"10.1109/52.28124","ee":"https://doi.org/10.1109/52.28124","url":"https://dblp.org/rec/journals/software/BeetemB89"},
+"url":"URL#8545044"
+},
+{
+"@score":"1",
+"@id":"8545045",
+"info":{"authors":{"author":[{"@pid":"13/1022","text":"James C. Browne"},{"@pid":"41/4201","text":"Muhammad Azam"},{"@pid":"15/6982","text":"Stephen Sobeck"}]},"title":"CODE: A Unified Approach to Parallel Programming.","venue":"IEEE Softw.","volume":"6","number":"4","pages":"10-18","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/BrowneAS89","doi":"10.1109/52.31648","ee":"https://doi.org/10.1109/52.31648","url":"https://dblp.org/rec/journals/software/BrowneAS89"},
+"url":"URL#8545045"
+},
+{
+"@score":"1",
+"@id":"8545046",
+"info":{"authors":{"author":[{"@pid":"13/1022","text":"James C. Browne"},{"@pid":"d/JackDongarra","text":"Jack J. Dongarra"},{"@pid":"36/4757","text":"Alan H. Karp"},{"@pid":"k/KenKennedy","text":"Ken Kennedy"},{"@pid":"59/1867","text":"David J. Kuck"}]},"title":"1988 Gordon Bell Prize.","venue":"IEEE Softw.","volume":"6","number":"3","pages":"78-85","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/BrowneDKKK89","doi":"10.1109/52.28127","ee":"https://doi.org/10.1109/52.28127","url":"https://dblp.org/rec/journals/software/BrowneDKKK89"},
+"url":"URL#8545046"
+},
+{
+"@score":"1",
+"@id":"8545047",
+"info":{"authors":{"author":[{"@pid":"b/FWBurton","text":"F. Warren Burton"},{"@pid":"37/326","text":"John G. Kollias"}]},"title":"Functional Programming with Quadtrees.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"90-97","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/BurtonK89","doi":"10.1109/52.16906","ee":"https://doi.org/10.1109/52.16906","url":"https://dblp.org/rec/journals/software/BurtonK89"},
+"url":"URL#8545047"
+},
+{
+"@score":"1",
+"@id":"8545048",
+"info":{"authors":{"author":[{"@pid":"c/CarlKChang","text":"Carl K. Chang"},{"@pid":"30/2082","text":"Mikio Aoyama"}]},"title":"Software inthe Far East - Guest Editors&apos; Introduction.","venue":"IEEE Softw.","volume":"6","number":"2","pages":"10-12","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/ChangA89","doi":"10.1109/MS.1989.10021","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1989.10021","url":"https://dblp.org/rec/journals/software/ChangA89"},
+"url":"URL#8545048"
+},
+{
+"@score":"1",
+"@id":"8545049",
+"info":{"authors":{"author":[{"@pid":"c/CarlKChang","text":"Carl K. Chang"},{"@pid":"07/3821","text":"Young-Fu Chang"},{"@pid":"20/2970","text":"Lin Yang"},{"@pid":"96/4910","text":"Ching-Roung Chou"},{"@pid":"86/6381","text":"Jong-Jeng Chen"}]},"title":"Modeling a Real-Time Multitasking System in a Timed PQ Net.","venue":"IEEE Softw.","volume":"6","number":"2","pages":"46-51","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/ChangCYCC89","doi":"10.1109/52.23129","ee":"https://doi.org/10.1109/52.23129","url":"https://dblp.org/rec/journals/software/ChangCYCC89"},
+"url":"URL#8545049"
+},
+{
+"@score":"1",
+"@id":"8545050",
+"info":{"authors":{"author":[{"@pid":"09/906","text":"Alessandra Cherubini"},{"@pid":"48/5818","text":"Laura Fanti"},{"@pid":"01/6628","text":"Piero Torrigiani"},{"@pid":"01/3265","text":"Massimo Zallocco"}]},"title":"An Integrated Expert-System Builder.","venue":"IEEE Softw.","volume":"6","number":"6","pages":"44-52","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/CherubiniFTZ89","doi":"10.1109/52.41648","ee":"https://doi.org/10.1109/52.41648","url":"https://dblp.org/rec/journals/software/CherubiniFTZ89"},
+"url":"URL#8545050"
+},
+{
+"@score":"1",
+"@id":"8545051",
+"info":{"authors":{"author":[{"@pid":"20/5632","text":"Tahn Joo Chin"},{"@pid":"53/1177","text":"Kai Yuen Wang"}]},"title":"Software Technology Development in Singapore.","venue":"IEEE Softw.","volume":"6","number":"2","pages":"61-65","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/ChinW89","doi":"10.1109/52.23132","ee":"https://doi.org/10.1109/52.23132","url":"https://dblp.org/rec/journals/software/ChinW89"},
+"url":"URL#8545051"
+},
+{
+"@score":"1",
+"@id":"8545052",
+"info":{"authors":{"author":{"@pid":"78/4538","text":"Michael A. Cusumano"}},"title":"The Software Factory: A Historical Interpretation.","venue":"IEEE Softw.","volume":"6","number":"2","pages":"23-30","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Cusumano89","doi":"10.1109/MS.1989.1430446","ee":"https://doi.org/10.1109/MS.1989.1430446","url":"https://dblp.org/rec/journals/software/Cusumano89"},
+"url":"URL#8545052"
+},
+{
+"@score":"1",
+"@id":"8545053",
+"info":{"authors":{"author":[{"@pid":"50/404","text":"Michael Diaz"},{"@pid":"92/6312","text":"Chris A. Vissers"}]},"title":"SEDOS: Designing Open Distributed Systems.","venue":"IEEE Softw.","volume":"6","number":"6","pages":"24-33","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/DiazV89","doi":"10.1109/52.41647","ee":"https://doi.org/10.1109/52.41647","url":"https://dblp.org/rec/journals/software/DiazV89"},
+"url":"URL#8545053"
+},
+{
+"@score":"1",
+"@id":"8545054",
+"info":{"authors":{"author":{"@pid":"40/4096","text":"Eugene L. Duke"}},"title":"V&amp;V of Flight and Mission-Critical Software.","venue":"IEEE Softw.","volume":"6","number":"3","pages":"39-45","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Duke89","doi":"10.1109/52.28122","ee":"https://doi.org/10.1109/52.28122","url":"https://dblp.org/rec/journals/software/Duke89"},
+"url":"URL#8545054"
+},
+{
+"@score":"1",
+"@id":"8545055",
+"info":{"authors":{"author":{"@pid":"12/5993","text":"Janet R. Dunham"}},"title":"V&amp;V in the Next Decade.","venue":"IEEE Softw.","volume":"6","number":"3","pages":"47-53","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Dunham89","doi":"10.1109/52.28123","ee":"https://doi.org/10.1109/52.28123","url":"https://dblp.org/rec/journals/software/Dunham89"},
+"url":"URL#8545055"
+},
+{
+"@score":"1",
+"@id":"8545056",
+"info":{"authors":{"author":{"@pid":"f/GerhardFischer","text":"Gerhard Fischer"}},"title":"Human-Computer Interaction Software: Lessons Learned, Challenges Ahead.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"44-52","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Fischer89","doi":"10.1109/52.16901","ee":"https://doi.org/10.1109/52.16901","url":"https://dblp.org/rec/journals/software/Fischer89"},
+"url":"URL#8545056"
+},
+{
+"@score":"1",
+"@id":"8545057",
+"info":{"authors":{"author":[{"@pid":"f/JamesDFoley","text":"James D. Foley"},{"@pid":"74/1413","text":"Won Chul Kim"},{"@pid":"64/4123","text":"Srdjan Kovacevic"},{"@pid":"97/451-4","text":"Kevin Murray 0004"}]},"title":"Defining Interfaces at a High Level of Abstraction.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"25-32","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/FoleyKKM89","doi":"10.1109/52.16899","ee":"https://doi.org/10.1109/52.16899","url":"https://dblp.org/rec/journals/software/FoleyKKM89"},
+"url":"URL#8545057"
+},
+{
+"@score":"1",
+"@id":"8545058",
+"info":{"authors":{"author":[{"@pid":"g/RonGoldman1","text":"Ron Goldman 0001"},{"@pid":"g/RichardPGabriel","text":"Richard P. Gabriel"}]},"title":"Qlisp: Parallel Processing in Lisp.","venue":"IEEE Softw.","volume":"6","number":"4","pages":"51-59","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/GoldmanG89","doi":"10.1109/52.31652","ee":"https://doi.org/10.1109/52.31652","url":"https://dblp.org/rec/journals/software/GoldmanG89"},
+"url":"URL#8545058"
+},
+{
+"@score":"1",
+"@id":"8545059",
+"info":{"authors":{"author":[{"@pid":"65/3072","text":"Vincent A. Guarna Jr."},{"@pid":"g/DennisGannon","text":"Dennis Gannon"},{"@pid":"40/1736","text":"David Jablonowski"},{"@pid":"35/4761","text":"Allen D. Malony"},{"@pid":"09/4013","text":"Yogesh Gaur"}]},"title":"Faust: An Integrated Environment for Parallel Programming.","venue":"IEEE Softw.","volume":"6","number":"4","pages":"20-27","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/GuarnaGJMG89","doi":"10.1109/52.31649","ee":"https://doi.org/10.1109/52.31649","url":"https://dblp.org/rec/journals/software/GuarnaGJMG89"},
+"url":"URL#8545059"
+},
+{
+"@score":"1",
+"@id":"8545060",
+"info":{"authors":{"author":{"@pid":"13/854","text":"Rex Harton"}},"title":"User-Interface Management Control and Communication.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"62-70","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Harton89","doi":"10.1109/52.16903","ee":"https://doi.org/10.1109/52.16903","url":"https://dblp.org/rec/journals/software/Harton89"},
+"url":"URL#8545060"
+},
+{
+"@score":"1",
+"@id":"8545061",
+"info":{"authors":{"author":{"@pid":"06/6752","text":"Deborah Hix"}},"title":"User Interfaces: Opening a Window on the Computer - Guest Editor&apos;s Introduction.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"8-10","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Hix89","doi":"10.1109/MS.1989.10004","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1989.10004","url":"https://dblp.org/rec/journals/software/Hix89"},
+"url":"URL#8545061"
+},
+{
+"@score":"1",
+"@id":"8545062",
+"info":{"authors":{"author":{"@pid":"64/2728","text":"Irving T. Ho"}},"title":"Software Technology in Taiwan.","venue":"IEEE Softw.","volume":"6","number":"2","pages":"68-73","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Ho89","doi":"10.1109/52.23133","ee":"https://doi.org/10.1109/52.23133","url":"https://dblp.org/rec/journals/software/Ho89"},
+"url":"URL#8545062"
+},
+{
+"@score":"1",
+"@id":"8545063",
+"info":{"authors":{"author":[{"@pid":"60/6710","text":"Matthew E. Hodges"},{"@pid":"81/6405","text":"Russell Sasnett"},{"@pid":"a/MSAckerman","text":"Mark S. Ackerman"}]},"title":"A Construction Set for Multimedia Applications.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"37-43","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/HodgesSA89","doi":"10.1109/52.16900","ee":"https://doi.org/10.1109/52.16900","url":"https://dblp.org/rec/journals/software/HodgesSA89"},
+"url":"URL#8545063"
+},
+{
+"@score":"1",
+"@id":"8545064",
+"info":{"authors":{"author":[{"@pid":"03/4964","text":"William D. Hurley"},{"@pid":"70/906","text":"John L. Sibert"}]},"title":"Modeling User Interface-Application Interactions.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"71-77","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/HurleyS89","doi":"10.1109/52.16904","ee":"https://doi.org/10.1109/52.16904","url":"https://dblp.org/rec/journals/software/HurleyS89"},
+"url":"URL#8545064"
+},
+{
+"@score":"1",
+"@id":"8545065",
+"info":{"authors":{"author":{"@pid":"65/4344","text":"Paul J. Jalics"}},"title":"Realizing the Performance Potential of Cobol.","venue":"IEEE Softw.","volume":"6","number":"5","pages":"70-79","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Jalics89","doi":"10.1109/52.35591","ee":"https://doi.org/10.1109/52.35591","url":"https://dblp.org/rec/journals/software/Jalics89"},
+"url":"URL#8545065"
+},
+{
+"@score":"1",
+"@id":"8545066",
+"info":{"authors":{"author":[{"@pid":"32/2190","text":"David J. Kasik"},{"@pid":"98/5090","text":"Michelle A. Lund"},{"@pid":"08/1499","text":"Henry W. Ramsey"}]},"title":"Reflections on Using a UIMS for Complex Applications.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"54-61","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/KasikLR89","doi":"10.1109/52.16902","ee":"https://doi.org/10.1109/52.16902","url":"https://dblp.org/rec/journals/software/KasikLR89"},
+"url":"URL#8545066"
+},
+{
+"@score":"1",
+"@id":"8545067",
+"info":{"authors":{"author":[{"@pid":"k/BJKramer","text":"Bernd J. Krämer"},{"@pid":"s/HeinzWSchmidt","text":"Heinz W. Schmidt"}]},"title":"Developing Integrated Environments with ASDL.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"98-107","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/KramerS89","doi":"10.1109/52.16907","ee":"https://doi.org/10.1109/52.16907","url":"https://dblp.org/rec/journals/software/KramerS89"},
+"url":"URL#8545067"
+},
+{
+"@score":"1",
+"@id":"8545068",
+"info":{"authors":{"author":{"@pid":"c/AnnieCombelles","text":"Annie Kuntzmann-Combelles"}},"title":"ESPRIT: Key Results of the First Phase - Guest Editor&apos;s Introduction.","venue":"IEEE Softw.","volume":"6","number":"6","pages":"10-12","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Kuntzmann-Combelles89","doi":"10.1109/MS.1989.10064","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1989.10064","url":"https://dblp.org/rec/journals/software/Kuntzmann-Combelles89"},
+"url":"URL#8545068"
+},
+{
+"@score":"1",
+"@id":"8545069",
+"info":{"authors":{"author":[{"@pid":"l/KJLieberherr","text":"Karl J. Lieberherr"},{"@pid":"59/4778","text":"Ian M. Holland"}]},"title":"Assuring Good Style for Object-Oriented Programs.","venue":"IEEE Softw.","volume":"6","number":"5","pages":"38-48","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/LieberherrH89","doi":"10.1109/52.35588","ee":"https://doi.org/10.1109/52.35588","url":"https://dblp.org/rec/journals/software/LieberherrH89"},
+"url":"URL#8545069"
+},
+{
+"@score":"1",
+"@id":"8545070",
+"info":{"authors":{"author":[{"@pid":"63/5329","text":"Stefano Mannucci"},{"@pid":"06/946","text":"Bruno Mojana"},{"@pid":"78/2568","text":"Maria Cristina Navazio"},{"@pid":"55/812","text":"Valerio Romano"},{"@pid":"32/866","text":"Maria Carla Terzi"},{"@pid":"01/6628","text":"Piero Torrigiani"}]},"title":"Graspin: A Structured Development Environment for Analysis and Design.","venue":"IEEE Softw.","volume":"6","number":"6","pages":"35-43","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/MannucciMNRTT89","doi":"10.1109/52.41645","ee":"https://doi.org/10.1109/52.41645","url":"https://dblp.org/rec/journals/software/MannucciMNRTT89"},
+"url":"URL#8545070"
+},
+{
+"@score":"1",
+"@id":"8545071",
+"info":{"authors":{"author":[{"@pid":"97/803","text":"John D. Musa"},{"@pid":"00/1043","text":"A. Frank Ackerman"}]},"title":"Quantifying Software Validation: When to Stop Testing?","venue":"IEEE Softw.","volume":"6","number":"3","pages":"19-27","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/MusaA89","doi":"10.1109/52.28120","ee":"https://doi.org/10.1109/52.28120","url":"https://dblp.org/rec/journals/software/MusaA89"},
+"url":"URL#8545071"
+},
+{
+"@score":"1",
+"@id":"8545072",
+"info":{"authors":{"author":{"@pid":"54/1970","text":"Brad A. Myers"}},"title":"User-Interface Tools: Introduction and Survey.","venue":"IEEE Softw.","volume":"6","number":"1","pages":"15-23","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Myers89","doi":"10.1109/52.16898","ee":"https://doi.org/10.1109/52.16898","url":"https://dblp.org/rec/journals/software/Myers89"},
+"url":"URL#8545072"
+},
+{
+"@score":"1",
+"@id":"8545073",
+"info":{"authors":{"author":{"@pid":"38/6276","text":"Ware Myers"}},"title":"Allow Plenty of Time for Large-Scale Software.","venue":"IEEE Softw.","volume":"6","number":"4","pages":"92-99","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/Myers89a","doi":"10.1109/52.31656","ee":"https://doi.org/10.1109/52.31656","url":"https://dblp.org/rec/journals/software/Myers89a"},
+"url":"URL#8545073"
+},
+{
+"@score":"1",
+"@id":"8545074",
+"info":{"authors":{"author":[{"@pid":"n/JakobNielsen","text":"Jakob Nielsen"},{"@pid":"25/2931","text":"John T. Richards"}]},"title":"The Experience of Learning and Using Smalltalk.","venue":"IEEE Softw.","volume":"6","number":"3","pages":"73-77","year":"1989","type":"Journal Articles","access":"closed","key":"journals/software/NielsenR89","doi":"10.1109/52.28126","ee":"https://doi.org/10.1109/52.28126","url":"https://dblp.org/rec/journals/software/NielsenR89"},
+"url":"URL#8545074"
+}
+]
+}
+}
+}

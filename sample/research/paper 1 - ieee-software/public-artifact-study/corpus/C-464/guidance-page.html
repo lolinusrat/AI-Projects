@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="service-name" content="Solutions Library" />
+    <meta name="guide-name" content="Landing Page" />
+    <link rel='canonical' href='https://docs.aws.amazon.com/solutions/building-physical-ai-enabled-smart-machines-on-aws/'/>
+    
+    <meta name="landing-page-locale" content="en_us">
+    <link rel="icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel="shortcut icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel='alternate' type='text/markdown' href='https://docs.aws.amazon.com/solutions/building-physical-ai-enabled-smart-machines-on-aws/index.md'/>
+     <script defer src="/assets/r/awsdocs-landing-page.2.0.0.js"></script>
+
+    <script id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1', 'service':'solutions/building-physical-ai-enabled-smart-machines-on-aws'}" defer></script>
+  </head>
+  <body class="awsdocs awsui awsui-visual-refresh landing-page">
+    <input type="text" id="landing-page-xml" style="display: none;" value="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Clanding-page%20version%3D%223.0%22%3E%0A%20%20%20%3Ctitle%3EGuidance%20for%20Building%20Physical%20AI%20Enabled%20Smart%20Machines%20on%20AWS%3C%2Ftitle%3E%0A%20%20%20%3Ctitleabbrev%3EBuilding%20Physical%20AI%20Enabled%20Smart%20Machines%3C%2Ftitleabbrev%3E%0A%20%20%20%3Csections%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22overview%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EOverview%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20demonstrates%20how%20manufacturers%20of%20industrial%20equipment%2C%20autonomous%20machines%2C%20and%20robotic%20systems%20can%20embed%20Physical%20AI%20capabilities%20into%20their%20products%20with%20AWS%20services.%20The%20architecture%20progresses%20through%20four%20solution%20areas%20forming%20a%20continuous%20flywheel%3A%20Data%20%28secure%20multimodal%20collection%20at%20the%20edge%2C%20bidirectional%20cloud%20communication%2C%20and%20centralized%20data%20lake%20curation%29%2C%20Model%20%28automated%20Machine%20Learning%20workflows%2C%20cloud%20simulation%2C%20and%20reinforcement%20learning%29%2C%20Optimize%20%28validation%2C%20model%20compression%2C%20and%20versioned%20packaging%20for%20deployment%29%2C%20and%20Edge%20%28over-the-air%20deployment%2C%20real-time%20inference%2C%20and%20autonomous%20decision-making%20at%20the%20point%20of%20action%29.%20Fleet%20Orchestration%20encompasses%20the%20scale%20layer%20-%20provisioning%2C%20managing%2C%20and%20securing%20a%20global%20fleet%20of%20machines%20-%20while%20Agentic%20AI%2C%20powered%20by%20the%20Strand%20Agents%20framework%2C%20enables%20assisted%20maintenance%2C%20remote%20servicing%2C%20and%20intelligent%20automation%20across%20the%20fleet.%20The%20core%20principle%20is%20that%20machines%20sense%20their%20environment%20through%20multimodal%20perception%2C%20reason%20using%20cloud-trained%20models%2C%20and%20act%20autonomously%20at%20the%20edge%2C%20while%20operational%20data%20flows%20back%20to%20retrain%20and%20improve%20those%20models%20over%20time.%20AWS%20services%20-%20including%20AWS%20IoT%20Core%2C%20Amazon%20SageMaker%2C%20Amazon%20Bedrock%20AgentCore%2C%20Strand%20Agents%2C%20Amazon%20Kinesis%20Video%20Streams%2C%20AWS%20IoT%20Greengrass%2C%20and%20AWS%20IoT%20Device%20Management%20-%20form%20the%20backbone%2C%20enabling%20manufacturers%20to%20shift%20from%20fixed-capability%20hardware%20to%20self-optimizing%2C%20software-defined%20machines%20that%20become%20more%20capable%20with%20every%20deployment%2C%20creating%20compounding%20competitive%20advantage.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22benefits%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EBenefits%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22embed-physical-ai-capabilities%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EEmbed%20Physical%20AI%20capabilities%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EDeploy%20a%20phased%20architecture%20organized%20around%20four%20solution%20areas%20-%20Data%2C%20Model%2C%20Optimize%2C%20and%20Edge%20-%20that%20form%20a%20continuous%20improvement%20flywheel%2C%20making%20your%20machines%20smarter%20with%20every%20deployment.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22scale-edge-operations%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EScale%20edge%20operations%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3ETrain%20models%20in%20the%20cloud%20using%20Amazon%20SageMaker%2C%20then%20deploy%20optimized%20versions%20over-the-air%20to%20thousands%20of%20autonomous%20machines%20through%20AWS%20IoT%20Greengrass%20for%20autonomous%20decision-making%20without%20continuous%20cloud%20connectivity.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22orchestrate-fleet-intelligence%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EOrchestrate%20fleet%20intelligence%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3ECombine%20Agentic%20AI%20and%20Amazon%20Connect%20with%20machine%20data%20for%20assisted%20maintenance%20and%20remote%20servicing%2C%20while%20Fleet%20Orchestration%20provisions%2C%20secures%2C%20and%20manages%20autonomous%20machines%20at%20global%20scale%20using%20AWS%20IoT%20managed%20services.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22how-it-works%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EHow%20it%20works%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20architecture%20diagram%20showcases%20a%20high-level%20overview%20of%20the%20Physical%20AI%20enabled%20Smart%20Machines%20guidance.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22downloads%2Fphysical-ai-enabled-smart-machines.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Architecture%20diagram%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fbuilding-physical-ai-enabled-smart-machines-on-aws%2Fimages%2Fphysical-ai-enabled-smart-machines.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EEdge%20Operations%20and%20Data%20Collection%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20IoT%20Greengrass%20is%20an%20edge%20runtime%20that%20operates%20local%20software%20and%20provides%20secure%20multimodal%20data%20collection%20from%20cameras%2C%20force%20sensors%2C%20inertial%20measurement%20units%20%28IMUs%29%2C%20and%20environmental%20monitors.%20Greengrass%20components%20preprocess%20data%20locally%20to%20optimize%20data%20ingestion.%20Prebuilt%20Greengrass%20components%20offer%20capabilities%20such%20as%20stream%20management%20and%20local%20MQTT%20brokers%20for%20machine-to-machine%20communication.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EEdge%20to%20Cloud%20Communication%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20IoT%20Core%20establishes%20bidirectional%20MQTT%20connectivity%20and%20message%20routing%20for%20near-real-time%20data.%20The%20AWS%20IoT%20Core%20Rules%20Engine%20routes%20messages%20based%20on%20content%2C%20priority%2C%20and%20data%20type%20to%20appropriate%20cloud%20destinations.%20AWS%20IoT%20Core%20Commands%20enable%20operators%20to%20send%20discrete%20control%20actions%20to%20devices.%20AWS%20IoT%20Device%20Shadows%20maintain%20a%20synchronized%20view%20of%20desired%20and%20reported%20machine%20state.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EReal-World%20Stream%20Capture%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Amazon%20Kinesis%20Video%20Streams%20captures%20camera%20feeds%2C%20operational%20footage%2C%20lidar%2C%20radar%2C%20and%20visual%20data%20for%20training%20collection%2C%20quality%20verification%2C%20and%20remote%20assistance.%20Equipment%20streams%20video%20when%20connectivity%20permits%20with%20configurable%20retention%20periods.%20Real-world%20operational%20data%20from%20deployed%20machines%20feeds%20the%20continuous%20improvement%20loop%2C%20enabling%20model%20calibration%20and%20refinement.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EIndustrial%20Data%20Management%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20IoT%20SiteWise%20models%20equipment%20as%20hierarchical%20assets%20enabling%20fleet-wide%20analytics%20and%20contextualization.%20SiteWise%20ingests%20operational%20data%2C%20computes%20performance%20metrics%2C%20stores%20time-series%20data%20across%20three%20storage%20tiers%2C%20and%20provides%20flexible%20access%20through%20APIs%20and%20SQL-like%20interfaces.%20AWS%20IoT%20Device%20Management%20handles%20provisioning%20while%20AWS%20IoT%20Device%20Defender%20monitors%20security%20continuously.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EOperational%20Data%20Lake%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20Lake%20Formation%20provides%20centralized%20governance%2C%20security%2C%20and%20management%20for%20the%20device%20fleet%20data%20stored%20in%20the%20data%20lake.%20Amazon%20Simple%20Storage%20Service%20%28Amazon%20S3%29%20aggregates%20machine%20telemetry%2C%20industrial%20metrics%2C%20and%20operational%20databases%20and%20data%20from%20third-party%20systems%20into%20a%20unified%20fleet%20knowledge%20store.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3ESemantic%20Intelligence%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Amazon%20OpenSearch%20Service%20provides%20vector%20database%20capabilities%2C%20enabling%20semantic%20search%20across%20fleet%20history%2C%20equipment%20documentation%2C%20and%20maintenance%20logs.%20Amazon%20Bedrock%20agents%20use%20OpenSearch%20as%20a%20knowledge%20base%20to%20reason%20contextually%20over%20accumulated%20operational%20knowledge.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%207%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EApplication%20and%20Integration%20Layer%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Amazon%20API%20Gateway%20enables%20operational%20dashboards%2C%20frontend%20applications%2C%20and%20third-party%20system%20integration%20for%20human-in-the-loop%20workflows.%20Operators%20use%20the%20API%20for%20approvals%2C%20remediation%20actions%2C%20and%20configuration%20changes%20across%20distributed%20machine%20fleets.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%208%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EContact%20Center%20Intelligence%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Amazon%20Connect%20Customer%20integrates%20with%20Amazon%20Bedrock%20to%20surface%20near-real-time%20diagnostics%2C%20maintenance%20history%2C%20and%20AI-generated%20recommendations.%20Support%20staff%20use%20this%20contextualized%20intelligence%20to%20proactively%20resolve%20fleet%20issues.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%209%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3ECloud%20Simulation%20Environment%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20Batch%20orchestrates%20headless%20simulations%20at%20scale%20across%20elastic%20GPU%20clusters%2C%20automatically%20provisioning%20EC2%20instances%20with%20appropriate%20configurations.%20Simulation%20environments%20model%20equipment%20dynamics%20and%20environmental%20interactions.%20Synthetic%20data%20generation%20through%20generative%20AI%20creates%20diverse%20training%20scenarios%2C%20reducing%20real-world%20data%20collection%20requirements%20significantly.%20Developers%20access%20simulations%20through%20Amazon%20DCV%20sessions%20and%20terminal%20access.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2010%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EModel%20Training%20and%20Optimization%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Amazon%20SageMaker%20trains%20models%20on%20simulation%20and%20operational%20data%20using%20distributed%20training%20across%20GPU%20clusters.%20Hyperparameter%20tuning%20optimizes%20configurations%20while%20validation%20tests%20performance%20across%20scenario%20sets.%20Resource-constrained%20edge%20devices%20use%20hardware-optimized%20models%20for%20efficient%20inference.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2011%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EModel%20Registration%20and%20Versioning%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Amazon%20Elastic%20Container%20Registry%20%28Amazon%20ECR%29%20stores%20optimized%20models%20with%20version%20management%20enabling%20progressive%20deployment%20strategies%20and%20rollback%20capability.%20A%20model%20package%20consists%20of%20a%20model%2C%20dependencies%2C%20configuration%2C%20and%20metadata.%20Version%20control%20tracks%20model%20evolution%20while%20deployment%20history%20maintains%20audit%20trails.%20This%20repository%20enables%20consistent%20model%20distribution%20across%20thousands%20of%20deployed%20edge%20devices.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2012%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EEdge%20Model%20Deployment%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20IoT%20Greengrass%20cloud%20service%20handles%20OTA%20model%20updates%20with%20automatic%20version%20management.%20Field%20performance%20monitoring%20collects%20inference%20metrics%20streaming%20through%20AWS%20IoT%20Core%20for%20continuous%20improvement.%20Deployment%20strategies%20include%20canary%20releases%2C%20A%2FB%20testing%2C%20and%20automated%20rollback%20protection.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2013%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EFleet%20Management%20and%20Security%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20IoT%20Device%20Management%20handles%20provisioning%2C%20fleet%20indexing%20for%20fleet-wide%20state%20queries%2C%20and%20bulk%20operations%20across%20large%20machine%20populations.%20AWS%20IoT%20Secure%20Tunneling%20provides%20remote%20access%20to%20devices%20behind%20firewalls%20for%20diagnostics%20and%20maintenance%20without%20inbound%20ports.%20AWS%20IoT%20Device%20Defender%20continuously%20audits%20device%20configurations%20and%20monitors%20runtime%20behavior%20to%20detect%20anomalies%20and%20enforce%20security%20policies%20across%20the%20fleet.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2014%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EEdge%20Inference%20and%20Intelligence%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Deployed%20models%20enable%20autonomous%20decision-making%20through%20multimodal%20perception%20fusing%20vision%2C%20force%20sensing%2C%20and%20motion%20data.%20Strands%20Agents%20framework%20orchestrates%20cascading%20multi-agent%20loops%2C%20optimizing%20inference%20and%20tool%20execution%20across%20the%20edge-to-cloud-to-edge%20for%20complex%20reasoning%20and%20task%20workflows.%20Amazon%20SageMaker%20trains%20the%20models%2C%20and%20AWS%20IoT%20Greengrass%20deploys%20them%20to%20the%20edge.%20Amazon%20Bedrock%20AgentCore%20provides%20agentic%20orchestration%20with%20foundation%20models%20in%20the%20cloud.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2015%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EEdge%20Gateway%20and%20Local%20Fleet%20Operations%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20The%20edge%20gateway%20enables%20machine-to-machine%20messaging%2C%20local%20task%20coordination%2C%20and%20maintains%20fleet%20edge%20operations%20autonomously.%20AWS%20IoT%20Device%20Management%20provides%20the%20fleet%20identity%2C%20provisioning%2C%20and%20firmware%20lifecycle%20foundation%20to%20the%20edge%20gateway.%20AWS%20IoT%20Greengrass%20enables%20OEMs%20to%20manage%20machine%20software%20and%20edge%20coordination%20as%20deployable%20components%20by%20using%20AWS%20IoT%20Device%20Management%20foundations.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2016%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EPerformance%20Monitoring%20and%20Debugging%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20AWS%20IoT%20Core%20and%20downstream%20services%20publish%20performance%20metrics%20to%20Amazon%20CloudWatch.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2017%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cb%3EContinuous%20Improvement%20Loop%3C%2Fb%3E%20-%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Smart%20machines%20and%20connected%20systems%20continuously%20process%20data%20by%20using%20local%20models%20and%20stream%20it%20to%20the%20cloud.%20The%20streamed%20data%20triggers%20automated%20training%20jobs%20and%20model%20update%20loops.%20This%20enables%20smart%20machines%20to%20improve%20over%20time%20with%20new%20skills%20and%20capabilities.%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22disclaimer%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%2F%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fsolutions%2Fguidance-disclaimers%2F%22%3ERead%20usage%20guidelines%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%3C%2Fsections%3E%0A%3C%2Flanding-page%3E%0A" />
+    <div class="awsdocs-container">
+    <div style="display:none;">
+        <header class="awsdocs-page-header">
+            <h1 class="awsdocs-page-title">Guidance for Building Physical AI Enabled Smart Machines on AWS</h1>
+        </header>
+        <main class="awsdocs-main">
+            <section class="awsdocs-section" aria-labelledby="overview">
+                <h2 class="awsdocs-section-title" id="overview">Overview</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>This Guidance demonstrates how manufacturers of industrial equipment, autonomous machines, and robotic systems can embed Physical AI capabilities into their products with AWS services. The architecture progresses through four solution areas forming a continuous flywheel: Data (secure multimodal collection at the edge, bidirectional cloud communication, and centralized data lake curation), Model (automated Machine Learning workflows, cloud simulation, and reinforcement learning), Optimize (validation, model compression, and versioned packaging for deployment), and Edge (over-the-air deployment, real-time inference, and autonomous decision-making at the point of action). Fleet Orchestration encompasses the scale layer - provisioning, managing, and securing a global fleet of machines - while Agentic AI, powered by the Strand Agents framework, enables assisted maintenance, remote servicing, and intelligent automation across the fleet. The core principle is that machines sense their environment through multimodal perception, reason using cloud-trained models, and act autonomously at the edge, while operational data flows back to retrain and improve those models over time. AWS services - including AWS IoT Core, Amazon SageMaker, Amazon Bedrock AgentCore, Strand Agents, Amazon Kinesis Video Streams, AWS IoT Greengrass, and AWS IoT Device Management - form the backbone, enabling manufacturers to shift from fixed-capability hardware to self-optimizing, software-defined machines that become more capable with every deployment, creating compounding competitive advantage.</p>
+                             
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="benefits">
+                <h2 class="awsdocs-section-title" id="benefits">Benefits</h2>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="embed-physical-ai-capabilities">
+                        <summary class="awsdocs-collapsible-title">Embed Physical AI capabilities</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Deploy a phased architecture organized around four solution areas - Data, Model, Optimize, and Edge - that form a continuous improvement flywheel, making your machines smarter with every deployment.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="scale-edge-operations">
+                        <summary class="awsdocs-collapsible-title">Scale edge operations</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Train models in the cloud using Amazon SageMaker, then deploy optimized versions over-the-air to thousands of autonomous machines through AWS IoT Greengrass for autonomous decision-making without continuous cloud connectivity.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="orchestrate-fleet-intelligence">
+                        <summary class="awsdocs-collapsible-title">Orchestrate fleet intelligence</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Combine Agentic AI and Amazon Connect with machine data for assisted maintenance and remote servicing, while Fleet Orchestration provisions, secures, and manages autonomous machines at global scale using AWS IoT managed services.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="how-it-works">
+                <h2 class="awsdocs-section-title" id="how-it-works">How it works</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>This architecture diagram showcases a high-level overview of the Physical AI enabled Smart Machines guidance.</p>
+                             
+                </div>
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="downloads/physical-ai-enabled-smart-machines.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                            <awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon>
+                                           </a>
+            
+                    </p>
+                             
+                </div>
+                            <img class="awsdocs-image" alt="Architecture diagram" src="/images/solutions/building-physical-ai-enabled-smart-machines-on-aws/images/physical-ai-enabled-smart-machines.png" width="400" loading="lazy" data-magnifier="true">
+            
+               
+                  Step 1
+                  
+                <div class="awsdocs-description">
+                                         <b>Edge Operations and Data Collection</b> - 
+                 AWS IoT Greengrass is an edge runtime that operates local software and provides secure multimodal data collection from cameras, force sensors, inertial measurement units (IMUs), and environmental monitors. Greengrass components preprocess data locally to optimize data ingestion. Prebuilt Greengrass components offer capabilities such as stream management and local MQTT brokers for machine-to-machine communication.
+              
+                </div>
+                               
+               
+                  Step 2
+                  
+                <div class="awsdocs-description">
+                                         <b>Edge to Cloud Communication</b> - 
+                 AWS IoT Core establishes bidirectional MQTT connectivity and message routing for near-real-time data. The AWS IoT Core Rules Engine routes messages based on content, priority, and data type to appropriate cloud destinations. AWS IoT Core Commands enable operators to send discrete control actions to devices. AWS IoT Device Shadows maintain a synchronized view of desired and reported machine state.
+              
+                </div>
+                               
+               
+                  Step 3
+                  
+                <div class="awsdocs-description">
+                                         <b>Real-World Stream Capture</b> - 
+                 Amazon Kinesis Video Streams captures camera feeds, operational footage, lidar, radar, and visual data for training collection, quality verification, and remote assistance. Equipment streams video when connectivity permits with configurable retention periods. Real-world operational data from deployed machines feeds the continuous improvement loop, enabling model calibration and refinement.
+              
+                </div>
+                               
+               
+                  Step 4
+                  
+                <div class="awsdocs-description">
+                                         <b>Industrial Data Management</b> - 
+                 AWS IoT SiteWise models equipment as hierarchical assets enabling fleet-wide analytics and contextualization. SiteWise ingests operational data, computes performance metrics, stores time-series data across three storage tiers, and provides flexible access through APIs and SQL-like interfaces. AWS IoT Device Management handles provisioning while AWS IoT Device Defender monitors security continuously.
+              
+                </div>
+                               
+               
+                  Step 5
+                  
+                <div class="awsdocs-description">
+                                         <b>Operational Data Lake</b> - 
+                 AWS Lake Formation provides centralized governance, security, and management for the device fleet data stored in the data lake. Amazon Simple Storage Service (Amazon S3) aggregates machine telemetry, industrial metrics, and operational databases and data from third-party systems into a unified fleet knowledge store.
+              
+                </div>
+                               
+               
+                  Step 6
+                  
+                <div class="awsdocs-description">
+                                         <b>Semantic Intelligence</b> - 
+                 Amazon OpenSearch Service provides vector database capabilities, enabling semantic search across fleet history, equipment documentation, and maintenance logs. Amazon Bedrock agents use OpenSearch as a knowledge base to reason contextually over accumulated operational knowledge.
+              
+                </div>
+                               
+               
+                  Step 7
+                  
+                <div class="awsdocs-description">
+                                         <b>Application and Integration Layer</b> - 
+                 Amazon API Gateway enables operational dashboards, frontend applications, and third-party system integration for human-in-the-loop workflows. Operators use the API for approvals, remediation actions, and configuration changes across distributed machine fleets.
+              
+                </div>
+                               
+               
+                  Step 8
+                  
+                <div class="awsdocs-description">
+                                         <b>Contact Center Intelligence</b> - 
+                 Amazon Connect Customer integrates with Amazon Bedrock to surface near-real-time diagnostics, maintenance history, and AI-generated recommendations. Support staff use this contextualized intelligence to proactively resolve fleet issues.
+              
+                </div>
+                               
+               
+                  Step 9
+                  
+                <div class="awsdocs-description">
+                                         <b>Cloud Simulation Environment</b> - 
+                 AWS Batch orchestrates headless simulations at scale across elastic GPU clusters, automatically provisioning EC2 instances with appropriate configurations. Simulation environments model equipment dynamics and environmental interactions. Synthetic data generation through generative AI creates diverse training scenarios, reducing real-world data collection requirements significantly. Developers access simulations through Amazon DCV sessions and terminal access.
+              
+                </div>
+                               
+               
+                  Step 10
+                  
+                <div class="awsdocs-description">
+                                         <b>Model Training and Optimization</b> - 
+                 Amazon SageMaker trains models on simulation and operational data using distributed training across GPU clusters. Hyperparameter tuning optimizes configurations while validation tests performance across scenario sets. Resource-constrained edge devices use hardware-optimized models for efficient inference.
+              
+                </div>
+                               
+               
+                  Step 11
+                  
+                <div class="awsdocs-description">
+                                         <b>Model Registration and Versioning</b> - 
+                 Amazon Elastic Container Registry (Amazon ECR) stores optimized models with version management enabling progressive deployment strategies and rollback capability. A model package consists of a model, dependencies, configuration, and metadata. Version control tracks model evolution while deployment history maintains audit trails. This repository enables consistent model distribution across thousands of deployed edge devices.
+              
+                </div>
+                               
+               
+                  Step 12
+                  
+                <div class="awsdocs-description">
+                                         <b>Edge Model Deployment</b> - 
+                 AWS IoT Greengrass cloud service handles OTA model updates with automatic version management. Field performance monitoring collects inference metrics streaming through AWS IoT Core for continuous improvement. Deployment strategies include canary releases, A/B testing, and automated rollback protection.
+              
+                </div>
+                               
+               
+                  Step 13
+                  
+                <div class="awsdocs-description">
+                                         <b>Fleet Management and Security</b> - 
+                 AWS IoT Device Management handles provisioning, fleet indexing for fleet-wide state queries, and bulk operations across large machine populations. AWS IoT Secure Tunneling provides remote access to devices behind firewalls for diagnostics and maintenance without inbound ports. AWS IoT Device Defender continuously audits device configurations and monitors runtime behavior to detect anomalies and enforce security policies across the fleet.
+              
+                </div>
+                               
+               
+                  Step 14
+                  
+                <div class="awsdocs-description">
+                                         <b>Edge Inference and Intelligence</b> - 
+                 Deployed models enable autonomous decision-making through multimodal perception fusing vision, force sensing, and motion data. Strands Agents framework orchestrates cascading multi-agent loops, optimizing inference and tool execution across the edge-to-cloud-to-edge for complex reasoning and task workflows. Amazon SageMaker trains the models, and AWS IoT Greengrass deploys them to the edge. Amazon Bedrock AgentCore provides agentic orchestration with foundation models in the cloud.
+              
+                </div>
+                               
+               
+                  Step 15
+                  
+                <div class="awsdocs-description">
+                                         <b>Edge Gateway and Local Fleet Operations</b> - 
+                 The edge gateway enables machine-to-machine messaging, local task coordination, and maintains fleet edge operations autonomously. AWS IoT Device Management provides the fleet identity, provisioning, and firmware lifecycle foundation to the edge gateway. AWS IoT Greengrass enables OEMs to manage machine software and edge coordination as deployable components by using AWS IoT Device Management foundations.
+              
+                </div>
+                               
+               
+                  Step 16
+                  
+                <div class="awsdocs-description">
+                                         <b>Performance Monitoring and Debugging</b> - 
+                 AWS IoT Core and downstream services publish performance metrics to Amazon CloudWatch.
+              
+                </div>
+                               
+               
+                  Step 17
+                  
+                <div class="awsdocs-description">
+                                         <b>Continuous Improvement Loop</b> - 
+                 Smart machines and connected systems continuously process data by using local models and stream it to the cloud. The streamed data triggers automated training jobs and model update loops. This enables smart machines to improve over time with new skills and capabilities.
+              
+                </div>
+                               
+            
+         
+            </section>
+            <section class="awsdocs-section" aria-labelledby="disclaimer">
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="/solutions/guidance-disclaimers/" class="awsdocs-link">Read usage guidelines</a>
+            
+                    </p>
+                             
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+  </body>
+</html>

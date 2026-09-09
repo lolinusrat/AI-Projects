@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/conf/icse\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"189.57"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"7894",
+"@dc":"7894",
+"@oc":"7894",
+"@id":"58103789",
+"text":":facetid:stream:streams/conf/icse"
+}
+},
+"hits":{
+"@total":"7894",
+"@computed":"2800",
+"@sent":"100",
+"@first":"2700",
+"hit":[{
+"@score":"1",
+"@id":"4147180",
+"info":{"authors":{"author":[{"@pid":"221/0774","text":"Joseph Hejderup"},{"@pid":"d/ArievanDeursen","text":"Arie van Deursen"},{"@pid":"73/311","text":"Georgios Gousios"}]},"title":"Software ecosystem call graph for dependency management.","venue":"ICSE","pages":"101-104","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HejderupDG18","doi":"10.1145/3183399.3183417","ee":"https://doi.org/10.1145/3183399.3183417","url":"https://dblp.org/rec/conf/icse/HejderupDG18"},
+"url":"URL#4147180"
+},
+{
+"@score":"1",
+"@id":"4147181",
+"info":{"authors":{"author":[{"@pid":"180/8197","text":"Brian Hempel"},{"@pid":"222/5885","text":"Justin Lubin"},{"@pid":"164/5916","text":"Grace Lu"},{"@pid":"54/4184","text":"Ravi Chugh"}]},"title":"Deuce: a lightweight user interface for structured editing.","venue":"ICSE","pages":"654-664","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HempelLLC18","doi":"10.1145/3180155.3180165","ee":"https://doi.org/10.1145/3180155.3180165","url":"https://dblp.org/rec/conf/icse/HempelLLC18"},
+"url":"URL#4147181"
+},
+{
+"@score":"1",
+"@id":"4147184",
+"info":{"authors":{"author":[{"@pid":"62/10102","text":"Steffen Herbold"},{"@pid":"203/6855","text":"Alexander Trautsch"},{"@pid":"g/JensGrabowski","text":"Jens Grabowski"}]},"title":"A comparative study to benchmark cross-project defect prediction approaches.","venue":"ICSE","pages":"1063","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HerboldTG18","doi":"10.1145/3180155.3182542","ee":"https://doi.org/10.1145/3180155.3182542","url":"https://dblp.org/rec/conf/icse/HerboldTG18"},
+"url":"URL#4147184"
+},
+{
+"@score":"1",
+"@id":"4147186",
+"info":{"authors":{"author":[{"@pid":"61/2397","text":"Andrew Hill"},{"@pid":"03/4368","text":"Corina S. Pasareanu"},{"@pid":"26/694","text":"Kathryn T. Stolee"}]},"title":"Automated program repair with canonical constraints.","venue":"ICSE","pages":"339-341","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HillPS18","doi":"10.1145/3183440.3194999","ee":"https://doi.org/10.1145/3183440.3194999","url":"https://dblp.org/rec/conf/icse/HillPS18"},
+"url":"URL#4147186"
+},
+{
+"@score":"1",
+"@id":"4147188",
+"info":{"authors":{"author":[{"@pid":"65/9529","text":"Benjamin Holland"},{"@pid":"191/8065","text":"Payas Awadhutkar"},{"@pid":"k/SureshCKothari","text":"Suresh C. Kothari"},{"@pid":"77/9102","text":"Ahmed Tamrawi"},{"@pid":"145/4005","text":"Jon Mathews"}]},"title":"COMB: computing relevant program behaviors.","venue":"ICSE","pages":"109-112","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HollandAKTM18","doi":"10.1145/3183440.3183476","ee":"https://doi.org/10.1145/3183440.3183476","url":"https://dblp.org/rec/conf/icse/HollandAKTM18"},
+"url":"URL#4147188"
+},
+{
+"@score":"1",
+"@id":"4147191",
+"info":{"authors":{"author":[{"@pid":"221/1659","text":"Sebastian Hönel"},{"@pid":"11/565","text":"Morgan Ericsson"},{"@pid":"l/WelfLowe","text":"Welf Löwe"},{"@pid":"55/7247","text":"Anna Wingkvist"}]},"title":"A changeset-based approach to assess source code density and developer efficacy.","venue":"ICSE","pages":"220-221","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HonelELW18","doi":"10.1145/3183440.3195105","ee":"https://doi.org/10.1145/3183440.3195105","url":"https://dblp.org/rec/conf/icse/HonelELW18"},
+"url":"URL#4147191"
+},
+{
+"@score":"1",
+"@id":"4147192",
+"info":{"authors":{"author":[{"@pid":"54/7440","text":"André C. Hora"},{"@pid":"18/3689-2","text":"Danilo Silva 0002"},{"@pid":"o/MarcoTuliodeOliveiraValente","text":"Marco Túlio Valente"},{"@pid":"43/5822","text":"Romain Robbes"}]},"title":"Assessing the threat of untracked changes in software evolution.","venue":"ICSE","pages":"1102-1113","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HoraSVR18","doi":"10.1145/3180155.3180212","ee":"https://doi.org/10.1145/3180155.3180212","url":"https://dblp.org/rec/conf/icse/HoraSVR18"},
+"url":"URL#4147192"
+},
+{
+"@score":"1",
+"@id":"4147193",
+"info":{"authors":{"author":[{"@pid":"151/8636-5","text":"Gábor Horváth 0005"},{"@pid":"221/1505","text":"Péter Szécsi"},{"@pid":"46/7549","text":"Zoltán Gera"},{"@pid":"131/1769","text":"Dániel Krupp"},{"@pid":"71/7055","text":"Norbert Pataki"}]},"title":"Implementation and evaluation of cross translation unit symbolic execution for C family languages.","venue":"ICSE","pages":"428","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HorvathSGKP18","doi":"10.1145/3183440.3195041","ee":"https://doi.org/10.1145/3183440.3195041","url":"https://dblp.org/rec/conf/icse/HorvathSGKP18"},
+"url":"URL#4147193"
+},
+{
+"@score":"1",
+"@id":"4147194",
+"info":{"authors":{"author":[{"@pid":"191/1101","text":"Sofija Hotomski"},{"@pid":"g/MartinGlinz","text":"Martin Glinz"}]},"title":"GuideGen: a tool for keeping requirements and acceptance tests aligned.","venue":"ICSE","pages":"49-52","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HotomskiG18","doi":"10.1145/3183440.3183484","ee":"https://doi.org/10.1145/3183440.3183484","url":"https://dblp.org/rec/conf/icse/HotomskiG18"},
+"url":"URL#4147194"
+},
+{
+"@score":"1",
+"@id":"4147195",
+"info":{"authors":{"author":[{"@pid":"33/8173","text":"Shaohan Hu"},{"@pid":"21/6121-10","text":"Peng Liu 0010"},{"@pid":"48/915","text":"Chun-Fu (Richard) Chen"},{"@pid":"p/MarcoPistoia","text":"Marco Pistoia"}]},"title":"Automatically solving NP-complete problems on a quantum computer.","venue":"ICSE","pages":"258-259","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Hu0CP18","doi":"10.1145/3183440.3194959","ee":"https://doi.org/10.1145/3183440.3194959","url":"https://dblp.org/rec/conf/icse/Hu0CP18"},
+"url":"URL#4147195"
+},
+{
+"@score":"1",
+"@id":"4147197",
+"info":{"authors":{"author":[{"@pid":"187/1596","text":"Jinru Hua"},{"@pid":"202/8452","text":"Mengshi Zhang"},{"@pid":"193/4231","text":"Kaiyuan Wang"},{"@pid":"k/SarfrazKhurshid","text":"Sarfraz Khurshid"}]},"title":"Towards practical program repair with on-demand candidate generation.","venue":"ICSE","pages":"12-23","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuaZWK18","doi":"10.1145/3180155.3180245","ee":"https://doi.org/10.1145/3180155.3180245","url":"https://dblp.org/rec/conf/icse/HuaZWK18"},
+"url":"URL#4147197"
+},
+{
+"@score":"1",
+"@id":"4147198",
+"info":{"authors":{"author":[{"@pid":"15/8391-2","text":"Yuan Huang 0002"},{"@pid":"127/4825","text":"Nan Jia"},{"@pid":"43/3182","text":"Qiang Zhou"},{"@pid":"45/2913","text":"Xiangping Chen"},{"@pid":"82/2673","text":"Yingfei Xiong 0001"},{"@pid":"24/7032","text":"Xiaonan Luo"}]},"title":"Guiding developers to make informative commenting decisions in source code.","venue":"ICSE","pages":"260-261","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuangJZCXL18","doi":"10.1145/3183440.3194960","ee":"https://doi.org/10.1145/3183440.3194960","url":"https://dblp.org/rec/conf/icse/HuangJZCXL18"},
+"url":"URL#4147198"
+},
+{
+"@score":"1",
+"@id":"4147199",
+"info":{"authors":{"author":[{"@pid":"121/2885","text":"Rubing Huang"},{"@pid":"184/8174","text":"Yunan Zhou"},{"@pid":"40/3836","text":"Dave Towey"},{"@pid":"88/612","text":"Tsong Yueh Chen"},{"@pid":"54/4698-1","text":"Jinfu Chen 0001"}]},"title":"An experimental analysis of fault detection capabilities of covering array constructors.","venue":"ICSE","pages":"246-247","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuangZTCC18","doi":"10.1145/3183440.3194953","ee":"https://doi.org/10.1145/3183440.3194953","url":"https://dblp.org/rec/conf/icse/HuangZTCC18"},
+"url":"URL#4147199"
+},
+{
+"@score":"1",
+"@id":"4147200",
+"info":{"authors":{"author":[{"@pid":"98/5766-19","text":"Xin Huang 0019"},{"@pid":"161/9602","text":"He Zhang 0001"},{"@pid":"05/3403-16","text":"Xin Zhou 0016"},{"@pid":"03/1909","text":"Muhammad Ali Babar 0001"},{"@pid":"64/2155-1","text":"Song Yang 0001"}]},"title":"Synthesizing qualitative research in software engineering: a critical review.","venue":"ICSE","pages":"1207-1218","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuangZZBY18","doi":"10.1145/3180155.3180235","ee":"https://doi.org/10.1145/3180155.3180235","url":"https://dblp.org/rec/conf/icse/HuangZZBY18"},
+"url":"URL#4147200"
+},
+{
+"@score":"1",
+"@id":"4147206",
+"info":{"authors":{"author":[{"@pid":"89/4816-1","text":"Vladimir Ivanov 0001"},{"@pid":"34/1274","text":"Alan Rogers"},{"@pid":"17/5631","text":"Giancarlo Succi"},{"@pid":"121/2697","text":"Jooyong Yi"},{"@pid":"204/3678","text":"Vasilii Zorin"}]},"title":"Precooked developer dashboards: what to show and how to use.","venue":"ICSE","pages":"402-403","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/IvanovRSYZ18","doi":"10.1145/3183440.3195028","ee":"https://doi.org/10.1145/3183440.3195028","url":"https://dblp.org/rec/conf/icse/IvanovRSYZ18"},
+"url":"URL#4147206"
+},
+{
+"@score":"1",
+"@id":"4147207",
+"info":{"authors":{"author":[{"@pid":"60/7083","text":"Javier Luis Cánovas Izquierdo"},{"@pid":"18/948","text":"Jordi Cabot"}]},"title":"The role of foundations in open source projects.","venue":"ICSE-SEIS","pages":"3-12","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/IzquierdoC18","doi":"10.1145/3183428.3183438","ee":"https://doi.org/10.1145/3183428.3183438","url":"https://dblp.org/rec/conf/icse/IzquierdoC18"},
+"url":"URL#4147207"
+},
+{
+"@score":"1",
+"@id":"4147212",
+"info":{"authors":{"author":[{"@pid":"221/1689","text":"Serin Jeong"},{"@pid":"221/1667","text":"Heetae Cho"},{"@pid":"l/SeonahLee","text":"Seonah Lee 0001"}]},"title":"Agile requirement traceability matrix.","venue":"ICSE","pages":"187-188","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JeongCL18","doi":"10.1145/3183440.3195089","ee":"https://doi.org/10.1145/3183440.3195089","url":"https://dblp.org/rec/conf/icse/JeongCL18"},
+"url":"URL#4147212"
+},
+{
+"@score":"1",
+"@id":"4147216",
+"info":{"authors":{"author":[{"@pid":"200/7611","text":"Katharina Juhnke"},{"@pid":"52/733","text":"Matthias Tichy"},{"@pid":"46/1813","text":"Frank Houdek"}]},"title":"Challenges with automotive test case specifications.","venue":"ICSE","pages":"131-132","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JuhnkeTH18","doi":"10.1145/3183440.3195070","ee":"https://doi.org/10.1145/3183440.3195070","url":"https://dblp.org/rec/conf/icse/JuhnkeTH18"},
+"url":"URL#4147216"
+},
+{
+"@score":"1",
+"@id":"4147217",
+"info":{"authors":{"author":[{"@pid":"221/1661","text":"Yan de Lima Justino"},{"@pid":"78/7056","text":"Carlos Eduardo da Silva"}]},"title":"Reengineering legacy systems for supporting SOA: a case study on the brazilian&apos;s secretary of state for taxation.","venue":"ICSE","pages":"125-126","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JustinoS18","doi":"10.1145/3183440.3195067","ee":"https://doi.org/10.1145/3183440.3195067","url":"https://dblp.org/rec/conf/icse/JustinoS18"},
+"url":"URL#4147217"
+},
+{
+"@score":"1",
+"@id":"4147218",
+"info":{"authors":{"author":[{"@pid":"165/5149","text":"Verena Käfer"},{"@pid":"130/4033","text":"Daniel Graziotin"},{"@pid":"162/3137","text":"Ivan Bogicevic"},{"@pid":"w/StefanWagner1","text":"Stefan Wagner 0001"},{"@pid":"128/4639","text":"Jasmin Ramadani"}]},"title":"Communication in open-source projects-end of the e-mail era?","venue":"ICSE","pages":"242-243","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KaferGB0R18","doi":"10.1145/3183440.3194951","ee":"https://doi.org/10.1145/3183440.3194951","url":"https://dblp.org/rec/conf/icse/KaferGB0R18"},
+"url":"URL#4147218"
+},
+{
+"@score":"1",
+"@id":"4147219",
+"info":{"authors":{"author":{"@pid":"141/4442","text":"Nafiseh Kahani"}},"title":"AutoModel: a domain-specific language for automatic modeling of real-time embedded systems.","venue":"ICSE","pages":"515-517","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Kahani18","doi":"10.1145/3183440.3190333","ee":"https://doi.org/10.1145/3183440.3190333","url":"https://dblp.org/rec/conf/icse/Kahani18"},
+"url":"URL#4147219"
+},
+{
+"@score":"1",
+"@id":"4147220",
+"info":{"authors":{"author":[{"@pid":"27/1557","text":"Eirini Kalliamvakou"},{"@pid":"b/ChristianBird","text":"Christian Bird"},{"@pid":"19/3622-1","text":"Thomas Zimmermann 0001"},{"@pid":"68/0","text":"Andrew Begel"},{"@pid":"d/RobertDeLine","text":"Robert DeLine"},{"@pid":"g/DanielMGerman","text":"Daniel M. Germán"}]},"title":"What makes a great manager of software engineers?","venue":"ICSE","pages":"701","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KalliamvakouB0B18","doi":"10.1145/3180155.3182525","ee":"https://doi.org/10.1145/3180155.3182525","url":"https://dblp.org/rec/conf/icse/KalliamvakouB0B18"},
+"url":"URL#4147220"
+},
+{
+"@score":"1",
+"@id":"4147221",
+"info":{"authors":{"author":[{"@pid":"51/7805","text":"Thomas Karcher"},{"@pid":"50/6418","text":"Mathias Landhäußer"}]},"title":"Autotuning PostgreSQL: a blueprint for successful autotuning of real-world applications.","venue":"ICSE","pages":"436-437","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KarcherL18","doi":"10.1145/3183440.3195045","ee":"https://doi.org/10.1145/3183440.3195045","url":"https://dblp.org/rec/conf/icse/KarcherL18"},
+"url":"URL#4147221"
+},
+{
+"@score":"1",
+"@id":"4147227",
+"info":{"authors":{"author":[{"@pid":"56/5320","text":"Miryung Kim"},{"@pid":"19/3622-1","text":"Thomas Zimmermann 0001"},{"@pid":"d/RobertDeLine","text":"Robert DeLine"},{"@pid":"68/0","text":"Andrew Begel"}]},"title":"Data scientists in software teams: state of the art and challenges.","venue":"ICSE","pages":"585","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Kim0DB18","doi":"10.1145/3180155.3182515","ee":"https://doi.org/10.1145/3180155.3182515","url":"https://dblp.org/rec/conf/icse/Kim0DB18"},
+"url":"URL#4147227"
+},
+{
+"@score":"1",
+"@id":"4147228",
+"info":{"authors":{"author":[{"@pid":"76/5961","text":"Yunho Kim"},{"@pid":"63/3195","text":"Yunja Choi"},{"@pid":"11/6551","text":"Moonzoo Kim"}]},"title":"Precise concolic unit testing of C programs using extended units and symbolic alarm filtering.","venue":"ICSE","pages":"315-326","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimCK18","doi":"10.1145/3180155.3180253","ee":"https://doi.org/10.1145/3180155.3180253","url":"https://dblp.org/rec/conf/icse/KimCK18"},
+"url":"URL#4147228"
+},
+{
+"@score":"1",
+"@id":"4147229",
+"info":{"authors":{"author":[{"@pid":"88/6832","text":"Jungho Kim"},{"@pid":"06/4939","text":"Sungwon Kang"},{"@pid":"65/10404","text":"Hwi Ahn"},{"@pid":"14/725","text":"ChangSup Keum"},{"@pid":"44/6526","text":"Chan-Gun Lee"}]},"title":"Architecture reconstruction and evaluation of blockchain open source platform.","venue":"ICSE","pages":"185-186","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimKAKL18","doi":"10.1145/3183440.3195088","ee":"https://doi.org/10.1145/3183440.3195088","url":"https://dblp.org/rec/conf/icse/KimKAKL18"},
+"url":"URL#4147229"
+},
+{
+"@score":"1",
+"@id":"4147230",
+"info":{"authors":{"author":[{"@pid":"216/3065","text":"Kisub Kim"},{"@pid":"10/2501-1","text":"Dongsun Kim 0001"},{"@pid":"00/8006","text":"Tegawendé F. Bissyandé"},{"@pid":"21/10488","text":"Eunjong Choi"},{"@pid":"53/2189-29","text":"Li Li 0029"},{"@pid":"k/JacquesKlein","text":"Jacques Klein"},{"@pid":"95/5206","text":"Yves Le Traon"}]},"title":"FaCoY: a code-to-code search engine.","venue":"ICSE","pages":"946-957","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimKBC0KT18","doi":"10.1145/3180155.3180187","ee":"https://doi.org/10.1145/3180155.3180187","url":"https://dblp.org/rec/conf/icse/KimKBC0KT18"},
+"url":"URL#4147230"
+},
+{
+"@score":"1",
+"@id":"4147231",
+"info":{"authors":{"author":[{"@pid":"00/10823-5","text":"Jeongho Kim 0005"},{"@pid":"59/1495-1","text":"Jindae Kim 0001"},{"@pid":"16/3590-1","text":"Eunseok Lee 0001"}]},"title":"A novel variable-centric fault localization technique.","venue":"ICSE","pages":"252-253","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimKL18","doi":"10.1145/3183440.3194956","ee":"https://doi.org/10.1145/3183440.3194956","url":"https://dblp.org/rec/conf/icse/KimKL18"},
+"url":"URL#4147231"
+},
+{
+"@score":"1",
+"@id":"4147233",
+"info":{"authors":{"author":[{"@pid":"221/1657","text":"Misoo Kim"},{"@pid":"16/3590-1","text":"Eunseok Lee 0001"}]},"title":"Are information retrieval-based bug localization techniques trustworthy?","venue":"ICSE","pages":"248-249","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimL18","doi":"10.1145/3183440.3194954","ee":"https://doi.org/10.1145/3183440.3194954","url":"https://dblp.org/rec/conf/icse/KimL18"},
+"url":"URL#4147233"
+},
+{
+"@score":"1",
+"@id":"4147235",
+"info":{"authors":{"author":[{"@pid":"26/3929","text":"Styliani Kleanthous"},{"@pid":"84/5025","text":"Georgia M. Kapitsaki"}]},"title":"Analyzing the transactive memory in teaching software engineering.","venue":"ICSE","pages":"145-146","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KleanthousK18","doi":"10.1145/3183440.3195056","ee":"https://doi.org/10.1145/3183440.3195056","url":"https://dblp.org/rec/conf/icse/KleanthousK18"},
+"url":"URL#4147235"
+},
+{
+"@score":"1",
+"@id":"4147239",
+"info":{"authors":{"author":[{"@pid":"191/9338","text":"Patrick W. Koch"},{"@pid":"188/5759","text":"Konstantin Schekotihin"},{"@pid":"j/DietmarJannach","text":"Dietmar Jannach"},{"@pid":"90/8164","text":"Birgit Hofer"},{"@pid":"w/FranzWotawa","text":"Franz Wotawa"},{"@pid":"57/4292-2","text":"Thomas Schmitz 0002"}]},"title":"Combining spreadsheet smells for improved fault prediction.","venue":"ICSE","pages":"25-28","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KochSJHWS18","doi":"10.1145/3183399.3183402","ee":"https://doi.org/10.1145/3183399.3183402","url":"https://dblp.org/rec/conf/icse/KochSJHWS18"},
+"url":"URL#4147239"
+},
+{
+"@score":"1",
+"@id":"4147240",
+"info":{"authors":{"author":[{"@pid":"128/5691","text":"Pavneet Singh Kochhar"},{"@pid":"146/4625","text":"Stanislaw Swierc"},{"@pid":"166/4946","text":"Trevor Carnahan"},{"@pid":"77/10504","text":"Hitesh Sajnani"},{"@pid":"27/2828","text":"Meiyappan Nagappan"}]},"title":"Understanding the role of reporting in work item tracking systems for software development: an industrial case study.","venue":"ICSE","pages":"133-134","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KochharSCSN18","doi":"10.1145/3183440.3195071","ee":"https://doi.org/10.1145/3183440.3195071","url":"https://dblp.org/rec/conf/icse/KochharSCSN18"},
+"url":"URL#4147240"
+},
+{
+"@score":"1",
+"@id":"4147245",
+"info":{"authors":{"author":[{"@pid":"176/7596","text":"Wilhelm Koop"},{"@pid":"43/2691","text":"Tobias Brückmann"},{"@pid":"35/10459","text":"Marian Benner-Wickner"},{"@pid":"221/1524","text":"Markus Kleinschmidt"},{"@pid":"g/VolkerGruhn","text":"Volker Gruhn"}]},"title":"Situation-based e-learning in software engineering: using software engineering-related metadata to improve self-empowered learning.","venue":"ICSE","pages":"159-160","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KoopBBKG18","doi":"10.1145/3183440.3195063","ee":"https://doi.org/10.1145/3183440.3195063","url":"https://dblp.org/rec/conf/icse/KoopBBKG18"},
+"url":"URL#4147245"
+},
+{
+"@score":"1",
+"@id":"4147246",
+"info":{"authors":{"author":[{"@pid":"202/9479","text":"Wieslaw Kopec"},{"@pid":"154/0383","text":"Bartlomiej Balcerzak"},{"@pid":"05/764","text":"Radoslaw Nielek"},{"@pid":"145/7238","text":"Grzegorz Kowalik"},{"@pid":"76/6170","text":"Adam Wierzbicki"},{"@pid":"c/FabioCasati","text":"Fabio Casati"}]},"title":"Older adults and hackathons: a qualitative study.","venue":"ICSE","pages":"702-703","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KopecBNKWC18","doi":"10.1145/3180155.3182547","ee":"https://doi.org/10.1145/3180155.3182547","url":"https://dblp.org/rec/conf/icse/KopecBNKWC18"},
+"url":"URL#4147246"
+},
+{
+"@score":"1",
+"@id":"4147248",
+"info":{"authors":{"author":{"@pid":"11/3427","text":"Suraj C. Kothari"}},"title":"Demystifying cyber-physical malware.","venue":"ICSE","pages":"544-545","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Kothari18","doi":"10.1145/3183440.3183459","ee":"https://doi.org/10.1145/3183440.3183459","url":"https://dblp.org/rec/conf/icse/Kothari18"},
+"url":"URL#4147248"
+},
+{
+"@score":"1",
+"@id":"4147250",
+"info":{"authors":{"author":[{"@pid":"00/2588","text":"Roland Kretschmer"},{"@pid":"163/0131","text":"Djamel Eddine Khelladi"},{"@pid":"20/5529","text":"Alexander Egyed"}]},"title":"An automated and instant discovery of concrete repairs for model inconsistencies.","venue":"ICSE","pages":"298-299","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KretschmerKE18","doi":"10.1145/3183440.3194979","ee":"https://doi.org/10.1145/3183440.3194979","url":"https://dblp.org/rec/conf/icse/KretschmerKE18"},
+"url":"URL#4147250"
+},
+{
+"@score":"1",
+"@id":"4147252",
+"info":{"authors":{"author":[{"@pid":"157/3757","text":"Sebastian Krieter"},{"@pid":"186/2756","text":"Jacob Krüger"},{"@pid":"185/6233","text":"Nico Weichbrodt"},{"@pid":"151/4092","text":"Vasily A. Sartakov"},{"@pid":"27/2697","text":"Rüdiger Kapitza"},{"@pid":"00/3032","text":"Thomas Leich"}]},"title":"Towards secure dynamic product lines in the cloud.","venue":"ICSE","pages":"5-8","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KrieterKWSKL18","doi":"10.1145/3183399.3183425","ee":"https://doi.org/10.1145/3183399.3183425","url":"https://dblp.org/rec/conf/icse/KrieterKWSKL18"},
+"url":"URL#4147252"
+},
+{
+"@score":"1",
+"@id":"4147253",
+"info":{"authors":{"author":[{"@pid":"157/3757","text":"Sebastian Krieter"},{"@pid":"04/7056","text":"Thomas Thüm"},{"@pid":"92/6653","text":"Sandro Schulze"},{"@pid":"59/9655","text":"Reimar Schröter"},{"@pid":"s/GunterSaake","text":"Gunter Saake"}]},"title":"Propagating configuration decisions with modal implication graphs.","venue":"ICSE","pages":"898-909","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KrieterTSSS18","doi":"10.1145/3180155.3180159","ee":"https://doi.org/10.1145/3180155.3180159","url":"https://dblp.org/rec/conf/icse/KrieterTSSS18"},
+"url":"URL#4147253"
+},
+{
+"@score":"1",
+"@id":"4147256",
+"info":{"authors":{"author":[{"@pid":"77/9989","text":"Christian Kröher"},{"@pid":"61/9359","text":"Sascha El-Sharkawy"},{"@pid":"29/310","text":"Klaus Schmid"}]},"title":"KernelHaven: an experimentation workbench for analyzing software product lines.","venue":"ICSE","pages":"73-76","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KroherES18","doi":"10.1145/3183440.3183480","ee":"https://doi.org/10.1145/3183440.3183480","url":"https://dblp.org/rec/conf/icse/KroherES18"},
+"url":"URL#4147256"
+},
+{
+"@score":"1",
+"@id":"4147257",
+"info":{"authors":{"author":{"@pid":"186/2756","text":"Jacob Krüger"}},"title":"When to extract features: towards a recommender system.","venue":"ICSE","pages":"518-520","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Kruger18","doi":"10.1145/3183440.3190328","ee":"https://doi.org/10.1145/3183440.3190328","url":"https://dblp.org/rec/conf/icse/Kruger18"},
+"url":"URL#4147257"
+},
+{
+"@score":"1",
+"@id":"4147258",
+"info":{"authors":{"author":[{"@pid":"186/2756","text":"Jacob Krüger"},{"@pid":"222/5894","text":"Jens Wiemann"},{"@pid":"139/5668","text":"Wolfram Fenske"},{"@pid":"s/GunterSaake","text":"Gunter Saake"},{"@pid":"00/3032","text":"Thomas Leich"}]},"title":"Do you remember this source code?","venue":"ICSE","pages":"764-775","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KrugerWFSL18","doi":"10.1145/3180155.3180215","ee":"https://doi.org/10.1145/3180155.3180215","url":"https://dblp.org/rec/conf/icse/KrugerWFSL18"},
+"url":"URL#4147258"
+},
+{
+"@score":"1",
+"@id":"4147259",
+"info":{"authors":{"author":[{"@pid":"156/9598","text":"Juraj Kubelka"},{"@pid":"43/5822","text":"Romain Robbes"},{"@pid":"89/3322","text":"Alexandre Bergel"}]},"title":"The road to live programming: insights from the practice.","venue":"ICSE","pages":"1090-1101","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KubelkaRB18","doi":"10.1145/3180155.3180200","ee":"https://doi.org/10.1145/3180155.3180200","url":"https://dblp.org/rec/conf/icse/KubelkaRB18"},
+"url":"URL#4147259"
+},
+{
+"@score":"1",
+"@id":"4147260",
+"info":{"authors":{"author":[{"@pid":"89/2666-1","text":"Thomas Kuhn 0001"},{"@pid":"51/9989","text":"Pablo Oliveira Antonino"},{"@pid":"49/955","text":"Markus Damm"},{"@pid":"m/AndreasMorgenstern","text":"Andreas Morgenstern"},{"@pid":"35/1634-2","text":"Dirk Schulz 0002"},{"@pid":"221/1682","text":"Constantin Ziesche"},{"@pid":"00/5447-3","text":"Thorsten Müller 0003"}]},"title":"Industrie 4.0 virtual automation bus.","venue":"ICSE","pages":"121-122","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KuhnADMSZM18","doi":"10.1145/3183440.3195065","ee":"https://doi.org/10.1145/3183440.3195065","url":"https://dblp.org/rec/conf/icse/KuhnADMSZM18"},
+"url":"URL#4147260"
+},
+{
+"@score":"1",
+"@id":"4147264",
+"info":{"authors":{"author":[{"@pid":"161/7734","text":"Jung-Hyun Kwon"},{"@pid":"02/4002","text":"In-Young Ko"},{"@pid":"25/6796","text":"Gregg Rothermel"}]},"title":"Prioritizing browser environments for web application test execution.","venue":"ICSE","pages":"468-479","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KwonKR18","doi":"10.1145/3180155.3180244","ee":"https://doi.org/10.1145/3180155.3180244","url":"https://dblp.org/rec/conf/icse/KwonKR18"},
+"url":"URL#4147264"
+},
+{
+"@score":"1",
+"@id":"4147265",
+"info":{"authors":{"author":[{"@pid":"139/6939","text":"Katsiaryna Labunets"},{"@pid":"59/6145","text":"Fabio Massacci"},{"@pid":"18/3134","text":"Federica Paci"},{"@pid":"05/6533","text":"Sabrina Marczak"},{"@pid":"26/361","text":"Flávio Moreira de Oliveira"}]},"title":"Model comprehension for security risk assessment: an empirical comparison of tabular vs. graphical representations.","venue":"ICSE","pages":"395","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LabunetsMPMO18","doi":"10.1145/3180155.3182511","ee":"https://doi.org/10.1145/3180155.3182511","url":"https://dblp.org/rec/conf/icse/LabunetsMPMO18"},
+"url":"URL#4147265"
+},
+{
+"@score":"1",
+"@id":"4147266",
+"info":{"authors":{"author":[{"@pid":"169/3139","text":"Gulsher Laghari"},{"@pid":"d/SDemeyer","text":"Serge Demeyer"}]},"title":"Unit tests and component tests do make a difference on fault localisation effectiveness.","venue":"ICSE","pages":"280-281","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LaghariD18","doi":"10.1145/3183440.3194970","ee":"https://doi.org/10.1145/3183440.3194970","url":"https://dblp.org/rec/conf/icse/LaghariD18"},
+"url":"URL#4147266"
+},
+{
+"@score":"1",
+"@id":"4147267",
+"info":{"authors":{"author":[{"@pid":"20/472","text":"Leen Lambers"},{"@pid":"46/11388-1","text":"Daniel Strüber 0001"},{"@pid":"t/GabrieleTaentzer","text":"Gabriele Taentzer"},{"@pid":"160/7672","text":"Kristopher Born"},{"@pid":"222/5857","text":"Jevgenij Huebert"}]},"title":"Multi-granular conflict and dependency analysis in software engineering based on graph transformation.","venue":"ICSE","pages":"716-727","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Lambers0TBH18","doi":"10.1145/3180155.3180258","ee":"https://doi.org/10.1145/3180155.3180258","url":"https://dblp.org/rec/conf/icse/Lambers0TBH18"},
+"url":"URL#4147267"
+},
+{
+"@score":"1",
+"@id":"4147269",
+"info":{"authors":{"author":[{"@pid":"96/7159","text":"Julien Lange"},{"@pid":"44/9716","text":"Nicholas Ng"},{"@pid":"46/9220","text":"Bernardo Toninho"},{"@pid":"29/3650","text":"Nobuko Yoshida"}]},"title":"A static verification framework for message passing in Go using behavioural types.","venue":"ICSE","pages":"1137-1148","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LangeNTY18","doi":"10.1145/3180155.3180157","ee":"https://doi.org/10.1145/3180155.3180157","url":"https://dblp.org/rec/conf/icse/LangeNTY18"},
+"url":"URL#4147269"
+},
+{
+"@score":"1",
+"@id":"4147270",
+"info":{"authors":{"author":[{"@pid":"32/10683","text":"Melanie Langermeier"},{"@pid":"b/BernhardBauer","text":"Bernhard Bauer 0001"}]},"title":"Evaluating project compliance during EA planning: a model-based semi automatic method for enterprise architecture planning.","venue":"ICSE","pages":"374-375","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LangermeierB18","doi":"10.1145/3183440.3195016","ee":"https://doi.org/10.1145/3183440.3195016","url":"https://dblp.org/rec/conf/icse/LangermeierB18"},
+"url":"URL#4147270"
+},
+{
+"@score":"1",
+"@id":"4147271",
+"info":{"authors":{"author":[{"@pid":"l/JuandeLara","text":"Juan de Lara"},{"@pid":"75/4962","text":"Esther Guerra"}]},"title":"A posteriori typing for model-driven engineering: concepts, analysis, and applications.","venue":"ICSE","pages":"1136","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LaraG18","doi":"10.1145/3180155.3182545","ee":"https://doi.org/10.1145/3180155.3182545","url":"https://dblp.org/rec/conf/icse/LaraG18"},
+"url":"URL#4147271"
+},
+{
+"@score":"1",
+"@id":"4147274",
+"info":{"authors":{"author":[{"@pid":"304/2501-1","text":"Xuan-Bach Dinh Le 0001"},{"@pid":"07/10158","text":"Ferdian Thung"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"93/4573","text":"Claire Le Goues"}]},"title":"Overfitting in semantics-based automated program repair.","venue":"ICSE","pages":"163","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LeTLG18","doi":"10.1145/3180155.3182536","ee":"https://doi.org/10.1145/3180155.3182536","url":"https://dblp.org/rec/conf/icse/LeTLG18"},
+"url":"URL#4147274"
+},
+{
+"@score":"1",
+"@id":"4147277",
+"info":{"authors":{"author":[{"@pid":"186/1126-1","text":"Seongmin Lee 0001"},{"@pid":"b/DavidBinkley","text":"David W. Binkley"},{"@pid":"g/NicolasGold","text":"Nicolas Gold"},{"@pid":"70/5271","text":"Syed S. Islam"},{"@pid":"k/JensKrinke","text":"Jens Krinke"},{"@pid":"06/1626","text":"Shin Yoo"}]},"title":"MOBS: multi-operator observation-based slicing using lexical approximation of program dependence.","venue":"ICSE","pages":"302-303","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LeeBGIKY18","doi":"10.1145/3183440.3194981","ee":"https://doi.org/10.1145/3183440.3194981","url":"https://dblp.org/rec/conf/icse/LeeBGIKY18"},
+"url":"URL#4147277"
+},
+{
+"@score":"1",
+"@id":"4147280",
+"info":{"authors":{"author":[{"@pid":"05/3393","text":"Miqing Li"},{"@pid":"69/510-1","text":"Tao Chen 0001"},{"@pid":"26/3646","text":"Xin Yao 0001"}]},"title":"A critical review of: &quot;a practical guide to select quality indicators for assessing pareto-based search algorithms in search-based software engineering&quot;: essay on quality indicator selection for SBSE.","venue":"ICSE","pages":"17-20","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Li0Y18","doi":"10.1145/3183399.3183405","ee":"https://doi.org/10.1145/3183399.3183405","url":"https://dblp.org/rec/conf/icse/Li0Y18"},
+"url":"URL#4147280"
+},
+{
+"@score":"1",
+"@id":"4147282",
+"info":{"authors":{"author":[{"@pid":"91/10658","text":"Zonghui Li"},{"@pid":"54/977","text":"Hai Wan"},{"@pid":"90/5987","text":"Yangdong Deng"},{"@pid":"202/8476","text":"Qinghan Yu"},{"@pid":"221/1504","text":"Tianchi Li"},{"@pid":"221/1612","text":"Kang Wei"},{"@pid":"76/2502-1","text":"Ming Gu 0001"}]},"title":"Model-based adaptation to extreme physical environments: a case study on mixed-criticality industrial ethernet.","venue":"ICSE","pages":"327-328","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiWDYLW018","doi":"10.1145/3183440.3194993","ee":"https://doi.org/10.1145/3183440.3194993","url":"https://dblp.org/rec/conf/icse/LiWDYLW018"},
+"url":"URL#4147282"
+},
+{
+"@score":"1",
+"@id":"4147283",
+"info":{"authors":{"author":[{"@pid":"59/871-8","text":"Yi Li 0008"},{"@pid":"48/7536-2","text":"Chenguang Zhu 0002"},{"@pid":"26/4417","text":"Julia Rubin"},{"@pid":"c/MarshaChechik","text":"Marsha Chechik"}]},"title":"CSlicerCloud: a web-based semantic history slicing framework.","venue":"ICSE","pages":"57-60","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiZRC18","doi":"10.1145/3183440.3183491","ee":"https://doi.org/10.1145/3183440.3183491","url":"https://dblp.org/rec/conf/icse/LiZRC18"},
+"url":"URL#4147283"
+},
+{
+"@score":"1",
+"@id":"4147284",
+"info":{"authors":{"author":[{"@pid":"87/9032-1","text":"Xiangyu Li 0001"},{"@pid":"159/8704-1","text":"Shaowei Zhu 0001"},{"@pid":"16/608","text":"Marcelo d&apos;Amorim"},{"@pid":"35/805","text":"Alessandro Orso"}]},"title":"Enlightened debugging.","venue":"ICSE","pages":"82-92","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiZdO18","doi":"10.1145/3180155.3180242","ee":"https://doi.org/10.1145/3180155.3180242","url":"https://dblp.org/rec/conf/icse/LiZdO18"},
+"url":"URL#4147284"
+},
+{
+"@score":"1",
+"@id":"4147285",
+"info":{"authors":{"author":[{"@pid":"183/7357","text":"Jingjing Liang"},{"@pid":"e/SebastianGElbaum","text":"Sebastian G. Elbaum"},{"@pid":"25/6796","text":"Gregg Rothermel"}]},"title":"Redefining prioritization: continuous prioritization for continuous integration.","venue":"ICSE","pages":"688-698","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiangER18","doi":"10.1145/3180155.3180213","ee":"https://doi.org/10.1145/3180155.3180213","url":"https://dblp.org/rec/conf/icse/LiangER18"},
+"url":"URL#4147285"
+},
+{
+"@score":"1",
+"@id":"4147286",
+"info":{"authors":{"author":[{"@pid":"92/283","text":"Hongliang Liang"},{"@pid":"174/4602","text":"Wenying Hu"},{"@pid":"178/6413","text":"Yini Zhang"},{"@pid":"03/7067-2","text":"Lin Jiang 0002"},{"@pid":"69/2154","text":"Wuwei Shen"}]},"title":"USE: unified and split execution for exposing divergences between versions.","venue":"ICSE","pages":"386-387","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiangHZJS18","doi":"10.1145/3183440.3195020","ee":"https://doi.org/10.1145/3183440.3195020","url":"https://dblp.org/rec/conf/icse/LiangHZJS18"},
+"url":"URL#4147286"
+},
+{
+"@score":"1",
+"@id":"4147287",
+"info":{"authors":{"author":{"@pid":"11/1186-8","text":"Bin Lin 0008"}},"title":"Crowdsourced software development and maintenance.","venue":"ICSE","pages":"492-495","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Lin18","doi":"10.1145/3183440.3183447","ee":"https://doi.org/10.1145/3183440.3183447","url":"https://dblp.org/rec/conf/icse/Lin18"},
+"url":"URL#4147287"
+},
+{
+"@score":"1",
+"@id":"4147288",
+"info":{"authors":{"author":[{"@pid":"187/9420","text":"Dayi Lin"},{"@pid":"95/7251","text":"Cor-Paul Bezemer"},{"@pid":"h/AhmedEHassan","text":"Ahmed E. Hassan"}]},"title":"An empirical study of early access games on the steam platform.","venue":"ICSE","pages":"480","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LinBH18","doi":"10.1145/3180155.3182512","ee":"https://doi.org/10.1145/3180155.3182512","url":"https://dblp.org/rec/conf/icse/LinBH18"},
+"url":"URL#4147288"
+},
+{
+"@score":"1",
+"@id":"4147289",
+"info":{"authors":{"author":[{"@pid":"87/5404","text":"Jun-Wei Lin"},{"@pid":"18/10505","text":"Reyhaneh Jabbarvand"},{"@pid":"06/6932","text":"Joshua Garcia"},{"@pid":"88/4685","text":"Sam Malek"}]},"title":"Nemo: multi-criteria test-suite minimization with integer nonlinear programming.","venue":"ICSE","pages":"1039-1049","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LinJGM18","doi":"10.1145/3180155.3180174","ee":"https://doi.org/10.1145/3180155.3180174","url":"https://dblp.org/rec/conf/icse/LinJGM18"},
+"url":"URL#4147289"
+},
+{
+"@score":"1",
+"@id":"4147290",
+"info":{"authors":{"author":[{"@pid":"159/0761","text":"Chung-Ling Lin"},{"@pid":"69/2154","text":"Wuwei Shen"},{"@pid":"117/9668-1","text":"Steven Drager 0001"},{"@pid":"93/2440","text":"Betty H. C. Cheng"}]},"title":"Measure confidence of assurance cases in safety-critical domains.","venue":"ICSE","pages":"13-16","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LinSDC18","doi":"10.1145/3183399.3183419","ee":"https://doi.org/10.1145/3183399.3183419","url":"https://dblp.org/rec/conf/icse/LinSDC18"},
+"url":"URL#4147290"
+},
+{
+"@score":"1",
+"@id":"4147292",
+"info":{"authors":{"author":[{"@pid":"45/3289","text":"Huan Lin"},{"@pid":"11/7449","text":"Yawen Wang"},{"@pid":"83/6569","text":"Yunzhan Gong"}]},"title":"Subsuming mutation operators.","venue":"ICSE","pages":"236-237","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LinWG18","doi":"10.1145/3183440.3194948","ee":"https://doi.org/10.1145/3183440.3194948","url":"https://dblp.org/rec/conf/icse/LinWG18"},
+"url":"URL#4147292"
+},
+{
+"@score":"1",
+"@id":"4147293",
+"info":{"authors":{"author":[{"@pid":"20/1319","text":"Chun-Han Lin"},{"@pid":"44/3505-1","text":"Fang Yu 0001"},{"@pid":"13/2622","text":"Jie-Hong Roland Jiang"},{"@pid":"07/3368","text":"Tevfik Bultan"}]},"title":"Static detection of API call vulnerabilities in iOS executables.","venue":"ICSE","pages":"394-395","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LinYJB18","doi":"10.1145/3183440.3195024","ee":"https://doi.org/10.1145/3183440.3195024","url":"https://dblp.org/rec/conf/icse/LinYJB18"},
+"url":"URL#4147293"
+},
+{
+"@score":"1",
+"@id":"4147295",
+"info":{"authors":{"author":[{"@pid":"15/5923-14","text":"Chao Liu 0014"},{"@pid":"43/3014-1","text":"Dan Yang 0001"},{"@pid":"91/2989-2","text":"Xiaohong Zhang 0002"},{"@pid":"90/5236-2","text":"Haibo Hu 0002"},{"@pid":"217/2226","text":"Jed Barson"},{"@pid":"74/1969","text":"Baishakhi Ray"}]},"title":"A recommender system for developer onboarding.","venue":"ICSE","pages":"319-320","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Liu0ZHBR18","doi":"10.1145/3183440.3194989","ee":"https://doi.org/10.1145/3183440.3194989","url":"https://dblp.org/rec/conf/icse/Liu0ZHBR18"},
+"url":"URL#4147295"
+},
+{
+"@score":"1",
+"@id":"4147296",
+"info":{"authors":{"author":[{"@pid":"41/3457","text":"Yijun Liu"},{"@pid":"02/4907-1","text":"Zhenbang Chen 0001"},{"@pid":"92/748-6","text":"Wei Dong 0006"},{"@pid":"221/1648","text":"Chendong Feng"}]},"title":"MC/DC coverage-oriented compiler optimization for symbolic execution.","venue":"ICSE","pages":"214-215","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiuC0F18","doi":"10.1145/3183440.3195102","ee":"https://doi.org/10.1145/3183440.3195102","url":"https://dblp.org/rec/conf/icse/LiuC0F18"},
+"url":"URL#4147296"
+},
+{
+"@score":"1",
+"@id":"4147297",
+"info":{"authors":{"author":[{"@pid":"95/6404-12","text":"Cong Liu 0012"},{"@pid":"68/5409","text":"Boudewijn F. van Dongen"},{"@pid":"139/2238","text":"Nour Assy"},{"@pid":"a/WilMPvanderAalst","text":"Wil M. P. van der Aalst"}]},"title":"A general framework to detect behavioral design patterns.","venue":"ICSE","pages":"234-235","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiuDAA18","doi":"10.1145/3183440.3194947","ee":"https://doi.org/10.1145/3183440.3194947","url":"https://dblp.org/rec/conf/icse/LiuDAA18"},
+"url":"URL#4147297"
+},
+{
+"@score":"1",
+"@id":"4147298",
+"info":{"authors":{"author":[{"@pid":"15/3235-2","text":"Zhongxin Liu 0002"},{"@pid":"51/6049","text":"Qiao Huang"},{"@pid":"06/2072-1","text":"Xin Xia 0001"},{"@pid":"05/5996","text":"Emad Shihab"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"35/1103","text":"Shanping Li"}]},"title":"SATD detector: a text-mining-based self-admitted technical debt detection tool.","venue":"ICSE","pages":"9-12","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiuHXSLL18","doi":"10.1145/3183440.3183478","ee":"https://doi.org/10.1145/3183440.3183478","url":"https://dblp.org/rec/conf/icse/LiuHXSLL18"},
+"url":"URL#4147298"
+},
+{
+"@score":"1",
+"@id":"4147299",
+"info":{"authors":{"author":[{"@pid":"15/5923-32","text":"Chao Liu 0032"},{"@pid":"35/2899-10","text":"Han Liu 0010"},{"@pid":"69/8078","text":"Zhao Cao"},{"@pid":"70/2509-1","text":"Zhong Chen 0001"},{"@pid":"60/9687","text":"Bangdao Chen"},{"@pid":"r/AWRoscoe","text":"Bill Roscoe"}]},"title":"ReGuard: finding reentrancy bugs in smart contracts.","venue":"ICSE","pages":"65-68","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiuLCCCR18","doi":"10.1145/3183440.3183495","ee":"https://doi.org/10.1145/3183440.3183495","url":"https://dblp.org/rec/conf/icse/LiuLCCCR18"},
+"url":"URL#4147299"
+},
+{
+"@score":"1",
+"@id":"4147300",
+"info":{"authors":{"author":{"@pid":"208/0742","text":"Giovanni Liva"}},"title":"Automatic verification of time behavior of programs.","venue":"ICSE","pages":"468-471","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Liva18","doi":"10.1145/3183440.3183443","ee":"https://doi.org/10.1145/3183440.3183443","url":"https://dblp.org/rec/conf/icse/Liva18"},
+"url":"URL#4147300"
+},
+{
+"@score":"1",
+"@id":"4147302",
+"info":{"authors":{"author":[{"@pid":"190/9960","text":"Lucrecia Llerena"},{"@pid":"191/0030-4","text":"Nancy Rodríguez 0004"},{"@pid":"180/8286","text":"Pablo Gómez-Abajo"},{"@pid":"38/241","text":"John W. Castro"},{"@pid":"72/693","text":"Silvia Teresita Acuña"}]},"title":"&quot;Adoption of the visual brainstorming technique in the open source software development process&quot;.","venue":"ICSE","pages":"232-233","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LlerenaRGCA18","doi":"10.1145/3183440.3194946","ee":"https://doi.org/10.1145/3183440.3194946","url":"https://dblp.org/rec/conf/icse/LlerenaRGCA18"},
+"url":"URL#4147302"
+},
+{
+"@score":"1",
+"@id":"4147303",
+"info":{"authors":{"author":[{"@pid":"162/0487","text":"Calvin Loncaric"},{"@pid":"e/MDErnst","text":"Michael D. Ernst"},{"@pid":"55/1457","text":"Emina Torlak"}]},"title":"Generalized data structure synthesis.","venue":"ICSE","pages":"958-968","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LoncaricET18","doi":"10.1145/3180155.3180211","ee":"https://doi.org/10.1145/3180155.3180211","url":"https://dblp.org/rec/conf/icse/LoncaricET18"},
+"url":"URL#4147303"
+},
+{
+"@score":"1",
+"@id":"4147305",
+"info":{"authors":{"author":[{"@pid":"97/10577","text":"Yanxin Lu"},{"@pid":"37/6100","text":"Swarat Chaudhuri"},{"@pid":"j/ChrisJermaine","text":"Chris Jermaine"},{"@pid":"97/6582","text":"David Melski"}]},"title":"Program splicing.","venue":"ICSE","pages":"338-349","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LuCJM18","doi":"10.1145/3180155.3180190","ee":"https://doi.org/10.1145/3180155.3180190","url":"https://dblp.org/rec/conf/icse/LuCJM18"},
+"url":"URL#4147305"
+},
+{
+"@score":"1",
+"@id":"4147306",
+"info":{"authors":{"author":[{"@pid":"47/2341-5","text":"Hong Lu 0005"},{"@pid":"42/1503-1","text":"Shuai Wang 0001"},{"@pid":"40/7423-2","text":"Tao Yue 0002"},{"@pid":"25/5352-1","text":"Shaukat Ali 0001"},{"@pid":"154/4319","text":"Jan F. Nygård"}]},"title":"Automated refactoring of OCL constraints with search.","venue":"ICSE","pages":"1243","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LuWY0N18","doi":"10.1145/3180155.3182546","ee":"https://doi.org/10.1145/3180155.3182546","url":"https://dblp.org/rec/conf/icse/LuWY0N18"},
+"url":"URL#4147306"
+},
+{
+"@score":"1",
+"@id":"4147307",
+"info":{"authors":{"author":[{"@pid":"181/9717","text":"Dmitry V. Luciv"},{"@pid":"04/6787","text":"Dmitrij V. Koznov"},{"@pid":"64/2756","text":"George A. Chernishev"},{"@pid":"49/1293","text":"Hamid Abdul Basit"},{"@pid":"46/5413","text":"Konstantin Yu. Romanovsky"},{"@pid":"98/2298","text":"Andrey N. Terekhov"}]},"title":"Duplicate finder toolkit.","venue":"ICSE","pages":"171-172","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LucivKCBRT18","doi":"10.1145/3183440.3195081","ee":"https://doi.org/10.1145/3183440.3195081","url":"https://dblp.org/rec/conf/icse/LucivKCBRT18"},
+"url":"URL#4147307"
+},
+{
+"@score":"1",
+"@id":"4147308",
+"info":{"authors":{"author":[{"@pid":"196/2261","text":"Christoph Luckeneder"},{"@pid":"k/HermannKaindl","text":"Hermann Kaindl"}]},"title":"Systematic top-down design of cyber-physical models with integrated validation and formal verification.","venue":"ICSE","pages":"274-275","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LuckenederK18","doi":"10.1145/3183440.3194967","ee":"https://doi.org/10.1145/3183440.3194967","url":"https://dblp.org/rec/conf/icse/LuckenederK18"},
+"url":"URL#4147308"
+},
+{
+"@score":"1",
+"@id":"4147311",
+"info":{"authors":{"author":[{"@pid":"130/7516","text":"Yaping Luo"},{"@pid":"201/9306","text":"Egbert Touw"}]},"title":"Results from multi-faceted software reliability assessment studies.","venue":"ICSE","pages":"127-128","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LuoT18","doi":"10.1145/3183440.3195068","ee":"https://doi.org/10.1145/3183440.3195068","url":"https://dblp.org/rec/conf/icse/LuoT18"},
+"url":"URL#4147311"
+},
+{
+"@score":"1",
+"@id":"4147313",
+"info":{"authors":{"author":{"@pid":"189/6194","text":"Yuxing Ma"}},"title":"Constructing supply chains in open source software.","venue":"ICSE","pages":"458-459","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Ma18","doi":"10.1145/3183440.3183454","ee":"https://doi.org/10.1145/3183440.3183454","url":"https://dblp.org/rec/conf/icse/Ma18"},
+"url":"URL#4147313"
+},
+{
+"@score":"1",
+"@id":"4147316",
+"info":{"authors":{"author":[{"@pid":"207/3938","text":"Kaushik Madala"},{"@pid":"93/2585","text":"Hyunsook Do"},{"@pid":"11/9106","text":"Daniel Aceituna"}]},"title":"A combinatorial approach for exposing off-nominal behaviors.","venue":"ICSE","pages":"910-920","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MadalaDA18","doi":"10.1145/3180155.3180204","ee":"https://doi.org/10.1145/3180155.3180204","url":"https://dblp.org/rec/conf/icse/MadalaDA18"},
+"url":"URL#4147316"
+},
+{
+"@score":"1",
+"@id":"4147317",
+"info":{"authors":{"author":[{"@pid":"74/4587","text":"Lech Madeyski"},{"@pid":"k/BarbaraAKitchenham","text":"Barbara A. Kitchenham"}]},"title":"Effect sizes and their variance for AB/BA crossover design studies.","venue":"ICSE","pages":"420","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MadeyskiK18","doi":"10.1145/3180155.3182556","ee":"https://doi.org/10.1145/3180155.3182556","url":"https://dblp.org/rec/conf/icse/MadeyskiK18"},
+"url":"URL#4147317"
+},
+{
+"@score":"1",
+"@id":"4147320",
+"info":{"authors":{"author":[{"@pid":"146/4908","text":"Sonal Mahajan"},{"@pid":"222/5865","text":"Negarsadat Abolhassani"},{"@pid":"33/13","text":"Phil McMinn"},{"@pid":"04/4583","text":"William G. J. Halfond"}]},"title":"Automated repair of mobile friendly problems in web pages.","venue":"ICSE","pages":"140-150","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MahajanAMH18","doi":"10.1145/3180155.3180262","ee":"https://doi.org/10.1145/3180155.3180262","url":"https://dblp.org/rec/conf/icse/MahajanAMH18"},
+"url":"URL#4147320"
+},
+{
+"@score":"1",
+"@id":"4147321",
+"info":{"authors":{"author":[{"@pid":"145/4105","text":"Erina Makihara"},{"@pid":"43/3953","text":"Hiroshi Igaki"},{"@pid":"85/877","text":"Norihiro Yoshida"},{"@pid":"124/2899","text":"Kenji Fujiwara"},{"@pid":"158/9965","text":"Naoki Kawashima"},{"@pid":"44/6147","text":"Hajimu Iida"}]},"title":"A multi-year analysis of students&apos; build errors in agile software development educational projects.","venue":"ICSE","pages":"161-162","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MakiharaIYFKI18","doi":"10.1145/3183440.3195064","ee":"https://doi.org/10.1145/3183440.3195064","url":"https://dblp.org/rec/conf/icse/MakiharaIYFKI18"},
+"url":"URL#4147321"
+},
+{
+"@score":"1",
+"@id":"4147325",
+"info":{"authors":{"author":[{"@pid":"m/ShaharMaoz","text":"Shahar Maoz"},{"@pid":"04/7076","text":"Jan Oliver Ringert"}]},"title":"On the software engineering challenges of applying reactive synthesis to robotics.","venue":"RoSE@ICSE","pages":"17-22","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MaozR18","doi":"10.1145/3196558.3196561","ee":"https://doi.org/10.1145/3196558.3196561","url":"https://dblp.org/rec/conf/icse/MaozR18"},
+"url":"URL#4147325"
+},
+{
+"@score":"1",
+"@id":"4147326",
+"info":{"authors":{"author":{"@pid":"147/2958","text":"Jakeline Marcos-Abed"}},"title":"A matrix for analyzing projects in software engineering courses.","venue":"ICSE","pages":"139-140","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Marcos-Abed18","doi":"10.1145/3183440.3195053","ee":"https://doi.org/10.1145/3183440.3195053","url":"https://dblp.org/rec/conf/icse/Marcos-Abed18"},
+"url":"URL#4147326"
+},
+{
+"@score":"1",
+"@id":"4147327",
+"info":{"authors":{"author":[{"@pid":"09/9883","text":"Michaël Marcozzi"},{"@pid":"b/SebastienBardin","text":"Sébastien Bardin"},{"@pid":"98/3847","text":"Nikolai Kosmatov"},{"@pid":"00/7677","text":"Mike Papadakis"},{"@pid":"05/1744","text":"Virgile Prevosto"},{"@pid":"60/882","text":"Loïc Correnson"}]},"title":"Time to clean your test objectives.","venue":"ICSE","pages":"456-467","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MarcozziBKPPC18","doi":"10.1145/3180155.3180191","ee":"https://doi.org/10.1145/3180155.3180191","url":"https://dblp.org/rec/conf/icse/MarcozziBKPPC18"},
+"url":"URL#4147327"
+},
+{
+"@score":"1",
+"@id":"4147328",
+"info":{"authors":{"author":[{"@pid":"27/2914","text":"Leonardo Mariani"},{"@pid":"98/6514","text":"Mauro Pezzè"},{"@pid":"150/8959","text":"Daniele Zuddas"}]},"title":"Augusto: exploiting popular functionalities for the generation of semantic GUI tests with Oracles.","venue":"ICSE","pages":"280-290","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MarianiPZ18","doi":"10.1145/3180155.3180162","ee":"https://doi.org/10.1145/3180155.3180162","url":"https://dblp.org/rec/conf/icse/MarianiPZ18"},
+"url":"URL#4147328"
+},
+{
+"@score":"1",
+"@id":"4147339",
+"info":{"authors":{"author":[{"@pid":"68/7033","text":"Christoph Mayr-Dorn"},{"@pid":"20/5529","text":"Alexander Egyed"}]},"title":"Does the propagation of artifact changes across tasks reflect work dependencies?","venue":"ICSE","pages":"397-407","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Mayr-DornE18","doi":"10.1145/3180155.3180185","ee":"https://doi.org/10.1145/3180155.3180185","url":"https://dblp.org/rec/conf/icse/Mayr-DornE18"},
+"url":"URL#4147339"
+},
+{
+"@score":"1",
+"@id":"4147342",
+"info":{"authors":{"author":[{"@pid":"31/8127","text":"Shane McIntosh"},{"@pid":"88/3251","text":"Yasutaka Kamei"}]},"title":"Are fix-inducing changes a moving target?: a longitudinal case study of just-in-time defect prediction.","venue":"ICSE","pages":"560","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/McIntoshK18","doi":"10.1145/3180155.3182514","ee":"https://doi.org/10.1145/3180155.3182514","url":"https://dblp.org/rec/conf/icse/McIntoshK18"},
+"url":"URL#4147342"
+},
+{
+"@score":"1",
+"@id":"4147343",
+"info":{"authors":{"author":[{"@pid":"167/0202","text":"Sergey Mechtaev"},{"@pid":"207/6583","text":"Manh-Dung Nguyen"},{"@pid":"214/0370","text":"Yannic Noller"},{"@pid":"55/4092","text":"Lars Grunske"},{"@pid":"04/5884","text":"Abhik Roychoudhury"}]},"title":"Semantic program repair using a reference implementation.","venue":"ICSE","pages":"129-139","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MechtaevNNGR18","doi":"10.1145/3180155.3180247","ee":"https://doi.org/10.1145/3180155.3180247","url":"https://dblp.org/rec/conf/icse/MechtaevNNGR18"},
+"url":"URL#4147343"
+},
+{
+"@score":"1",
+"@id":"4147345",
+"info":{"authors":{"author":[{"@pid":"70/1381","text":"Karl Meinke"},{"@pid":"48/2068","text":"Amel Bennaceur"}]},"title":"Machine learning for software engineering: models, methods, and applications.","venue":"ICSE","pages":"548-549","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MeinkeB18","doi":"10.1145/3183440.3183461","ee":"https://doi.org/10.1145/3183440.3183461","url":"https://dblp.org/rec/conf/icse/MeinkeB18"},
+"url":"URL#4147345"
+},
+{
+"@score":"1",
+"@id":"4147347",
+"info":{"authors":{"author":{"@pid":"127/9811","text":"Fabiana Freitas Mendes"}},"title":"The relationship between personality and value-based decision-making.","venue":"ICSE","pages":"460-461","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Mendes18","doi":"10.1145/3183440.3183444","ee":"https://doi.org/10.1145/3183440.3183444","url":"https://dblp.org/rec/conf/icse/Mendes18"},
+"url":"URL#4147347"
+},
+{
+"@score":"1",
+"@id":"4147349",
+"info":{"authors":{"author":[{"@pid":"179/4650","text":"Christopher J. Mendez"},{"@pid":"222/5904","text":"Hema Susmita Padala"},{"@pid":"222/5895","text":"Zoe Steine-Hanson"},{"@pid":"210/1015","text":"Claudia Hilderbrand"},{"@pid":"136/7431","text":"Amber Horvath"},{"@pid":"10/2702","text":"Charles Hill 0001"},{"@pid":"215/9935","text":"Logan Simpson"},{"@pid":"222/5861","text":"Nupoor Patil"},{"@pid":"26/6565","text":"Anita Sarma"},{"@pid":"b/MMBurnett","text":"Margaret M. Burnett"}]},"title":"Open source barriers to entry, revisited: a sociotechnical perspective.","venue":"ICSE","pages":"1004-1015","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MendezPSHHHSPSB18","doi":"10.1145/3180155.3180241","ee":"https://doi.org/10.1145/3180155.3180241","url":"https://dblp.org/rec/conf/icse/MendezPSHHHSPSB18"},
+"url":"URL#4147349"
+},
+{
+"@score":"1",
+"@id":"4147352",
+"info":{"authors":{"author":[{"@pid":"60/6376","text":"Na Meng 0001"},{"@pid":"168/9038","text":"Stefan Nagy"},{"@pid":"y/DanfengYao","text":"Danfeng (Daphne) Yao"},{"@pid":"163/5101","text":"Wenjie Zhuang"},{"@pid":"285/7919","text":"Gustavo A. Arango-Argoty"}]},"title":"Secure coding practices in Java: challenges and vulnerabilities.","venue":"ICSE","pages":"372-383","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MengNYZA18","doi":"10.1145/3180155.3180201","ee":"https://doi.org/10.1145/3180155.3180201","url":"https://dblp.org/rec/conf/icse/MengNYZA18"},
+"url":"URL#4147352"
+},
+{
+"@score":"1",
+"@id":"4147353",
+"info":{"authors":{"author":[{"@pid":"121/2789","text":"Claudio Menghi"},{"@pid":"69/6171-2","text":"Sergio García 0002"},{"@pid":"p/PatrizioPelliccione","text":"Patrizio Pelliccione"},{"@pid":"21/2684","text":"Jana Tumova"}]},"title":"Towards multi-robot applications planning under uncertainty.","venue":"ICSE","pages":"438-439","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MenghiGPT18","doi":"10.1145/3183440.3195046","ee":"https://doi.org/10.1145/3183440.3195046","url":"https://dblp.org/rec/conf/icse/MenghiGPT18"},
+"url":"URL#4147353"
+},
+{
+"@score":"1",
+"@id":"4147354",
+"info":{"authors":{"author":[{"@pid":"121/2789","text":"Claudio Menghi"},{"@pid":"145/4028","text":"Christos Tsigkanos"},{"@pid":"22/6472","text":"Thorsten Berger"},{"@pid":"p/PatrizioPelliccione","text":"Patrizio Pelliccione"},{"@pid":"g/CarloGhezzi","text":"Carlo Ghezzi"}]},"title":"Property specification patterns for robotic missions.","venue":"ICSE","pages":"434-435","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MenghiTBPG18","doi":"10.1145/3183440.3195044","ee":"https://doi.org/10.1145/3183440.3195044","url":"https://dblp.org/rec/conf/icse/MenghiTBPG18"},
+"url":"URL#4147354"
+},
+{
+"@score":"1",
+"@id":"4147355",
+"info":{"authors":{"author":{"@pid":"153/5417","text":"André N. Meyer"}},"title":"Fostering software developers&apos; productivity at work through self-monitoring and goal-setting.","venue":"ICSE","pages":"480-483","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Meyer18","doi":"10.1145/3183440.3183446","ee":"https://doi.org/10.1145/3183440.3183446","url":"https://dblp.org/rec/conf/icse/Meyer18"},
+"url":"URL#4147355"
+},
+{
+"@score":"1",
+"@id":"4147357",
+"info":{"authors":{"author":[{"@pid":"119/0420","text":"Breno Miranda"},{"@pid":"218/6663","text":"Emilio Cruciani"},{"@pid":"210/6216","text":"Roberto Verdecchia"},{"@pid":"03/3919","text":"Antonia Bertolino"}]},"title":"FAST approaches to scalable similarity-based test case prioritization.","venue":"ICSE","pages":"222-232","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MirandaCVB18","doi":"10.1145/3180155.3180210","ee":"https://doi.org/10.1145/3180155.3180210","url":"https://dblp.org/rec/conf/icse/MirandaCVB18"},
+"url":"URL#4147357"
+},
+{
+"@score":"1",
+"@id":"4147361",
+"info":{"authors":{"author":{"@pid":"204/5530","text":"Mahyar Tourchi Moghaddam"}},"title":"IoT-based urban security models.","venue":"ICSE","pages":"462-463","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Moghaddam18","doi":"10.1145/3183440.3183450","ee":"https://doi.org/10.1145/3183440.3183450","url":"https://dblp.org/rec/conf/icse/Moghaddam18"},
+"url":"URL#4147361"
+},
+{
+"@score":"1",
+"@id":"4147365",
+"info":{"authors":{"author":[{"@pid":"160/7803","text":"Vince Molnár"},{"@pid":"221/1515","text":"Bence Graics"},{"@pid":"145/5877","text":"András Vörös 0001"},{"@pid":"40/2013","text":"István Majzik"},{"@pid":"53/1883","text":"Dániel Varró"}]},"title":"The Gamma statechart composition framework: : design, verification and code generation for component-based reactive systems.","venue":"ICSE","pages":"113-116","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MolnarGVMV18","doi":"10.1145/3183440.3183489","ee":"https://doi.org/10.1145/3183440.3183489","url":"https://dblp.org/rec/conf/icse/MolnarGVMV18"},
+"url":"URL#4147365"
+},
+{
+"@score":"1",
+"@id":"4147367",
+"info":{"authors":{"author":[{"@pid":"221/0653","text":"Fernando López de la Mora"},{"@pid":"00/9162","text":"Sarah Nadi"}]},"title":"Which library should I use?: a metric-based comparison of software libraries.","venue":"ICSE","pages":"37-40","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/MoraN18","doi":"10.1145/3183399.3183418","ee":"https://doi.org/10.1145/3183399.3183418","url":"https://dblp.org/rec/conf/icse/MoraN18"},
+"url":"URL#4147367"
+}
+]
+}
+}
+}

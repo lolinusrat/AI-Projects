@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="service-name" content="Solutions Library" />
+    <meta name="guide-name" content="Landing Page" />
+    <link rel='canonical' href='https://docs.aws.amazon.com/solutions/retail-pricing-agent-on-aws/'/>
+    
+    <meta name="landing-page-locale" content="en_us">
+    <link rel="icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel="shortcut icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel='alternate' type='text/markdown' href='https://docs.aws.amazon.com/solutions/retail-pricing-agent-on-aws/index.md'/>
+     <script defer src="/assets/r/awsdocs-landing-page.2.0.0.js"></script>
+
+    <script id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1', 'service':'solutions/retail-pricing-agent-on-aws'}" defer></script>
+  </head>
+  <body class="awsdocs awsui awsui-visual-refresh landing-page">
+    <input type="text" id="landing-page-xml" style="display: none;" value="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Clanding-page%20version%3D%223.0%22%3E%0A%20%20%20%3Ctitle%3EGuidance%20for%20a%20Retail%20Pricing%20Agent%20on%20AWS%3C%2Ftitle%3E%0A%20%20%20%3Ctitleabbrev%3Ea%20Retail%20Pricing%20Agent%3C%2Ftitleabbrev%3E%0A%20%20%20%3Cactions%3E%0A%20%20%20%20%20%20%3Caction%20href%3D%22https%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fguidance-for-retail-pricing-agent-on-aws%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20type%3D%22primary%22%3EGo%20to%20sample%20code%3C%2Faction%3E%0A%20%20%20%3C%2Factions%3E%0A%20%20%20%3Csections%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22overview%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EOverview%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20demonstrates%20how%20to%20transform%20complex%20retail%20pricing%20decisions%20into%20data-driven%20recommendations%20by%20coordinating%20specialized%20AI%20agents%20that%20analyze%20demand%20forecasts%2C%20competitor%20pricing%2C%20and%20profit%20margins.%20Three%20AI%20agents%20work%20in%20parallel%E2%80%94one%20forecasting%20market%20demand%20using%20historical%20data%2C%20another%20monitoring%20real-time%20competitor%20pricing%2C%20and%20a%20third%20ensuring%20profitability%20targets%20are%20met.%20A%20supervisor%20agent%20coordinates%20these%20specialized%20agents%20through%20AWS%20Step%20Functions%2C%20with%20Amazon%20Bedrock%20powering%20the%20AI%20capabilities%20and%20Amazon%20SageMaker%20Canvas%20handling%20demand%20predictions.%20You%20can%20reduce%20pricing%20analysis%20from%20days%20to%20minutes%20while%20maintaining%20final%20control%20over%20all%20pricing%20decisions%2C%20enabling%20faster%20market%20response%20with%20greater%20confidence.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22benefits%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EBenefits%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22accelerate-pricing-decisions-with-ai%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EAccelerate%20pricing%20decisions%20with%20AI%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EDeploy%20parallel%20AI%20agents%20that%20simultaneously%20analyze%20demand%20forecasts%2C%20competitive%20intelligence%2C%20and%20margin%20compliance.%20Reduce%20pricing%20analysis%20time%20while%20improving%20decision%20accuracy%20through%20coordinated%20machine%20learning%20insights.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22scale-pricing-operations-serverlessly%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EScale%20pricing%20operations%20serverlessly%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3ELeverage%20AWS%20Lambda%20and%20Step%20Functions%20to%20automatically%20handle%20fluctuating%20workloads%20without%20infrastructure%20management.%20Focus%20your%20team%20on%20strategic%20pricing%20while%20AWS%20manages%20the%20underlying%20compute%20resources.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22maintain-compliance-with-automated-guardrails%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EMaintain%20compliance%20with%20automated%20guardrails%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EImplement%20real-time%20margin%20compliance%20checks%20using%20specialized%20AI%20agents%20that%20validate%20pricing%20recommendations%20against%20your%20business%20rules.%20Prevent%20pricing%20errors%20before%20they%20impact%20revenue%20or%20customer%20relationships.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22how-it-works%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EHow%20it%20works%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThese%20technical%20details%20feature%20an%20architecture%20diagram%20to%20illustrate%20how%20to%20effectively%20use%20this%20solution.%20The%20architecture%20diagram%20shows%20the%20key%20components%20and%20their%20interactions%2C%20providing%20an%20overview%20of%20the%20architecture%27s%20structure%20and%20functionality%20step-by-step.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fonedam%2Fmarketing-channels%2Fwebsite%2Faws%2Fen_US%2Fsolutions%2Fapproved%2Fdocuments%2Farchitecture-diagrams%2Fretail-pricing-agent-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Architecture%20diagram%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fretail-pricing-agent-on-aws%2Fimages%2Fretail-pricing-agent-on-aws-1.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20Pricing%20Analyst%20accesses%20the%20React%20frontend%20application%20served%20through%20AWS%20CloudFront.%20They%20select%20a%20product%20from%20the%20catalog%20that%20they%20want%20to%20price.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAuthentication%20is%20handled%20by%20Amazon%20Cognito%2C%20providing%20secure%20user%20login%20and%20session%20management.%20Static%20web%20application%20assets%20are%20stored%20in%20Amazon%20Simple%20Storage%20Service%20%28Amazon%20S3%29.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EReal-time%20subscriptions%20and%20GraphQL%20queries%20flow%20through%20AWS%20AppSync.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAPI%20requests%20route%20through%20Amazon%20API%20Gateway%20%28REST%29%20to%20backend%20services.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20Orchestrator%20Lambda%20receives%20requests%20and%20triggers%20AWS%20Step%20Functions%20to%20coordinate%20workflows.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EStep%20Functions%20invokes%20three%20specialized%20AWS%20Lambda%20functions%20in%20parallel%2C%20each%20implementing%20a%20custom%20agent%20using%20Strands%20framework%3A%20Demand%20Forecasting%2C%20Competitive%20Intelligence%2C%20and%20Margin%20Compliance.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%207%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAgents%20leverage%20Amazon%20Bedrock%2C%20a%20fully%20managed%20service%20for%20generative%20AI%20applications%20with%20foundation%20models%20from%20leading%20AI%20companies%2C%20and%20SageMaker%20Canvas%20for%20demand%20forecasting.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%208%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EPricing%20data%20is%20persisted%20in%20DynamoDB%3B%20model%20artifacts%20and%20training%20data%20are%20stored%20in%20Amazon%20S3%20buckets.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%209%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ECloudWatch%20provides%20monitoring%20and%20EventBridge%20handles%20event-driven%20communication%20between%20services.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22deploy%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EDeploy%20with%20confidence%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EEverything%20you%20need%20to%20launch%20this%20Guidance%20in%20your%20account%20is%20right%20here.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%222%22%20m%3D%223%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%20variant%3D%22container%22%20guide%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ELet%27s%20make%20it%20happen%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EReady%20to%20deploy%3F%C2%A0Review%20the%20sample%20code%20on%20GitHub%20for%20detailed%20deployment%20instructions%20to%20deploy%20as-is%20or%20customize%20to%20fit%20your%20needs.%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cfooter%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cembeddable-link%20href%3D%22https%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fguidance-for-retail-pricing-agent-on-aws%22%3EGo%20to%20sample%20code%3C%2Fembeddable-link%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ffooter%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22disclaimer%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%2F%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fsolutions%2Fguidance-disclaimers%2F%22%3ERead%20usage%20guidelines%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%3C%2Fsections%3E%0A%3C%2Flanding-page%3E%0A" />
+    <div class="awsdocs-container">
+    <div style="display:none;">
+        <header class="awsdocs-page-header">
+            <h1 class="awsdocs-page-title">Guidance for a Retail Pricing Agent on AWS</h1>
+            <div class="awsdocs-header-actions">
+                <a href="https://github.com/aws-solutions-library-samples/guidance-for-retail-pricing-agent-on-aws" class="awsdocs-button" data-button-type="primary">Go to sample code</a>
+            </div>
+        </header>
+        <main class="awsdocs-main">
+            <section class="awsdocs-section" aria-labelledby="overview">
+                <h2 class="awsdocs-section-title" id="overview">Overview</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>This Guidance demonstrates how to transform complex retail pricing decisions into data-driven recommendations by coordinating specialized AI agents that analyze demand forecasts, competitor pricing, and profit margins. Three AI agents work in parallel&mdash;one forecasting market demand using historical data, another monitoring real-time competitor pricing, and a third ensuring profitability targets are met. A supervisor agent coordinates these specialized agents through AWS Step Functions, with Amazon Bedrock powering the AI capabilities and Amazon SageMaker Canvas handling demand predictions. You can reduce pricing analysis from days to minutes while maintaining final control over all pricing decisions, enabling faster market response with greater confidence.</p>
+                             
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="benefits">
+                <h2 class="awsdocs-section-title" id="benefits">Benefits</h2>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="accelerate-pricing-decisions-with-ai">
+                        <summary class="awsdocs-collapsible-title">Accelerate pricing decisions with AI</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Deploy parallel AI agents that simultaneously analyze demand forecasts, competitive intelligence, and margin compliance. Reduce pricing analysis time while improving decision accuracy through coordinated machine learning insights.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="scale-pricing-operations-serverlessly">
+                        <summary class="awsdocs-collapsible-title">Scale pricing operations serverlessly</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Leverage AWS Lambda and Step Functions to automatically handle fluctuating workloads without infrastructure management. Focus your team on strategic pricing while AWS manages the underlying compute resources.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="maintain-compliance-with-automated-guardrails">
+                        <summary class="awsdocs-collapsible-title">Maintain compliance with automated guardrails</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Implement real-time margin compliance checks using specialized AI agents that validate pricing recommendations against your business rules. Prevent pricing errors before they impact revenue or customer relationships.</p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="how-it-works">
+                <h2 class="awsdocs-section-title" id="how-it-works">How it works</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>These technical details feature an architecture diagram to illustrate how to effectively use this solution. The architecture diagram shows the key components and their interactions, providing an overview of the architecture's structure and functionality step-by-step.</p>
+                             
+                </div>
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/solutions/approved/documents/architecture-diagrams/retail-pricing-agent-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                            <awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon>
+                                           </a>
+            
+                    </p>
+                             
+                </div>
+                            <img class="awsdocs-image" alt="Architecture diagram" src="/images/solutions/retail-pricing-agent-on-aws/images/retail-pricing-agent-on-aws-1.png" width="400" loading="lazy" data-magnifier="true">
+            
+               
+                  Step 1
+                  
+                <div class="awsdocs-description">The Pricing Analyst accesses the React frontend application served through AWS CloudFront. They select a product from the catalog that they want to price.</div>
+                               
+               
+                  Step 2
+                  
+                <div class="awsdocs-description">Authentication is handled by Amazon Cognito, providing secure user login and session management. Static web application assets are stored in Amazon Simple Storage Service (Amazon S3).</div>
+                               
+               
+                  Step 3
+                  
+                <div class="awsdocs-description">Real-time subscriptions and GraphQL queries flow through AWS AppSync.</div>
+                               
+               
+                  Step 4
+                  
+                <div class="awsdocs-description">API requests route through Amazon API Gateway (REST) to backend services.</div>
+                               
+               
+                  Step 5
+                  
+                <div class="awsdocs-description">The Orchestrator Lambda receives requests and triggers AWS Step Functions to coordinate workflows.</div>
+                               
+               
+                  Step 6
+                  
+                <div class="awsdocs-description">Step Functions invokes three specialized AWS Lambda functions in parallel, each implementing a custom agent using Strands framework: Demand Forecasting, Competitive Intelligence, and Margin Compliance.</div>
+                               
+               
+                  Step 7
+                  
+                <div class="awsdocs-description">Agents leverage Amazon Bedrock, a fully managed service for generative AI applications with foundation models from leading AI companies, and SageMaker Canvas for demand forecasting.</div>
+                               
+               
+                  Step 8
+                  
+                <div class="awsdocs-description">Pricing data is persisted in DynamoDB; model artifacts and training data are stored in Amazon S3 buckets.</div>
+                               
+               
+                  Step 9
+                  
+                <div class="awsdocs-description">CloudWatch provides monitoring and EventBridge handles event-driven communication between services.</div>
+                               
+            
+         
+            </section>
+            <section class="awsdocs-section" aria-labelledby="deploy">
+                <h2 class="awsdocs-section-title" id="deploy">Deploy with confidence</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>Everything you need to launch this Guidance in your account is right here.</p>
+                             
+                </div>
+                <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:6,&quot;m&quot;:4}}]">
+                    <article class="awsdocs-card" data-variant="container">
+                        <h3 class="awsdocs-card-title">Let's make it happen</h3>
+                        <div class="awsdocs-abstract">
+                                              
+                            <p>Ready to deploy?&nbsp;Review the sample code on GitHub for detailed deployment instructions to deploy as-is or customize to fit your needs. </p>
+                                           
+                        </div>
+                        <div class="awsdocs-card-footer">
+                                              <a href="https://github.com/aws-solutions-library-samples/guidance-for-retail-pricing-agent-on-aws" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Go to sample code</a>
+               
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="disclaimer">
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="/solutions/guidance-disclaimers/" class="awsdocs-link">Read usage guidelines</a>
+            
+                    </p>
+                             
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+  </body>
+</html>

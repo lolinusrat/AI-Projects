@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="service-name" content="Solutions Library" />
+    <meta name="guide-name" content="Landing Page" />
+    <link rel='canonical' href='https://docs.aws.amazon.com/solutions/predictive-maintenance-with-amazon-monitron/'/>
+    
+    <meta name="landing-page-locale" content="en_us">
+    <link rel="icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel="shortcut icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel='alternate' type='text/markdown' href='https://docs.aws.amazon.com/solutions/predictive-maintenance-with-amazon-monitron/index.md'/>
+     <script defer src="/assets/r/awsdocs-landing-page.2.0.0.js"></script>
+
+    <script id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1', 'service':'solutions/predictive-maintenance-with-amazon-monitron'}" defer></script>
+  </head>
+  <body class="awsdocs awsui awsui-visual-refresh landing-page">
+    <input type="text" id="landing-page-xml" style="display: none;" value="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Clanding-page%20version%3D%223.0%22%3E%0A%20%20%20%3Ctitle%3EGuidance%20for%20Predictive%20Maintenance%20with%20Amazon%20Monitron%3C%2Ftitle%3E%0A%20%20%20%3Ctitleabbrev%3EPredictive%20Maintenance%20with%20Amazon%20Monitron%3C%2Ftitleabbrev%3E%0A%20%20%20%3Cactions%3E%0A%20%20%20%20%20%20%3Caction%20href%3D%22https%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fguidance-for-predictive-maintenance-with-amazon-monitron%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20type%3D%22primary%22%3EGo%20to%20sample%20code%3C%2Faction%3E%0A%20%20%20%3C%2Factions%3E%0A%20%20%20%3Csections%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22overview%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EOverview%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20This%20Guidance%20helps%20you%20generate%20actionable%20insights%20for%20predictive%20maintenance%20management%20in%20industrial%20environments%20using%20Amazon%20Monitron%20and%20other%20AWS%20services.%20Machine%20and%20process%20failures%20often%20lead%20to%20reactive%20responses%20and%20require%20costly%20preventive%20maintenance%2C%20which%20can%20result%20in%20over-maintaining%20or%20missed%20issues.%20Amazon%20Monitron%20allows%20you%20to%20implement%20proactive%2C%20predictive%20maintenance%20and%20reduce%20unplanned%20downtime%2C%20so%20you%20can%20improve%20equipment%20health%20and%20uptime%20while%20maximizing%20productivity%20and%20quality.%20This%20Guidance%20also%20enables%20ingestion%20of%20Amazon%20Monitron%20insights%20and%20the%20creation%20of%20real-time%20reporting%20visualizations%20to%20support%20efficient%20asset%20management%20and%20strategic%20operational%20planning.%0A%20%20%20%20%20%20%20%20%20%20%3Cbr%2F%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22how-it-works%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EHow%20it%20works%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThese%20technical%20details%20feature%20an%20architecture%20diagram%20to%20illustrate%20how%20to%20effectively%20use%20this%20solution.%20The%20architecture%20diagram%20shows%20the%20key%20components%20and%20their%20interactions%2C%20providing%20an%20overview%20of%20the%20architecture%27s%20structure%20and%20functionality%20step-by-step.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fsolutions%2Fguidance%2Farchitecture-diagrams%2Fpredictive-maintenance-with-amazon-monitron.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Architecture%20diagram%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fpredictive-maintenance-with-amazon-monitron%2Fimages%2Fpredictive-maintenance-with-amazon-monitron-1.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EInstall%20Amazon%20Monitron%20sensors%20on%20equipment%20and%20Amazon%20Monitron%20gateway%20in%20the%20factory.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ECreate%20Amazon%20Kinesis%20Data%20Streams%20using%20Amazon%20Monitron%20as%20the%20data%20source.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EConfigure%20Kinesis%20Data%20Streams%20from%20the%20Amazon%20Monitron%20managed%20account%20to%20the%20customer%20account.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EConfigure%20an%20Amazon%20Simple%20Storage%20Service%20%28Amazon%20S3%29%20bucket%20as%20the%20delivery%20destination%20of%20Amazon%20Kinesis%20Data%20Firehose.%20Amazon%20S3%20serves%20as%20the%20storage%20foundation%20for%20an%20industrial%20data%20lake.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EConfigure%20Amazon%20S3%20notifications%20to%20send%20events%20to%20the%20Amazon%20EventBridge%20destination.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EConfigure%20an%20AWS%20Lambda%20function%20as%20the%20target%20of%20EventBridge%20destination%20rules.%20The%20Lambda%20function%20processes%20the%20Amazon%20S3%20event%20and%20sends%20it%20to%20an%20AWS%20IoT%20Events%20state%20machine.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%207%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAWS%20IoT%20Events%20responds%20to%20the%20sensor%20warning%20state%20and%20creates%20an%20enterprise%20resource%20planning%20%28ERP%29%20work%20order%20using%20Lambda.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%208%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAWS%20IoT%20Events%20responds%20to%20the%20sensor%20warning%20state%20and%20notifies%20personnel%20using%20an%20Amazon%20Simple%20Notification%20Service%20%28Amazon%20SNS%29%20topic%20through%20SMS%2C%20mobile%20push%2C%20and%20email.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%209%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EConnect%20AWS%20Glue%20Data%20Catalog%20to%20an%20S3%20bucket.%20Schedule%20an%20AWS%20Glue%20job%20through%20EventBridge%20to%20update%20Data%20Catalog.%20Amazon%20Athena%20queries%20Amazon%20S3%20data%20as%20defined%20by%20Data%20Catalog.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2010%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EVisualize%20Internet%20of%20Things%20%28IoT%29%20metrics%20and%20state%20from%20Athena%20queries%20using%20Amazon%20Managed%20Grafana.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22deploy%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EDeploy%20with%20confidence%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EEverything%20you%20need%20to%20launch%20this%20Guidance%20in%20your%20account%20is%20right%20here.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%222%22%20m%3D%223%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%20variant%3D%22container%22%20guide%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ELet%27s%20make%20it%20happen%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EReady%20to%20deploy%3F%C2%A0Review%20the%20sample%20code%20on%20GitHub%20for%20detailed%20deployment%20instructions%20to%20deploy%20as-is%20or%20customize%20to%20fit%20your%20needs.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cfooter%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cembeddable-link%20href%3D%22https%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fguidance-for-predictive-maintenance-with-amazon-monitron%22%3EGo%20to%20sample%20code%3C%2Fembeddable-link%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ffooter%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22well-architected-pillars%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EWell-Architected%20Pillars%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThe%20architecture%20diagram%20above%20is%20an%20example%20of%20a%20Solution%20created%20with%20Well-Architected%20best%20practices%20in%20mind.%20To%20be%20fully%20Well-Architected%2C%20you%20should%20follow%20as%20many%20Well-Architected%20best%20practices%20as%20possible.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22operational-excellence%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EOperational%20Excellence%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAmazon%20Monitron%20reduces%20downtime%20and%20enhances%20operational%20excellence%20through%20predictive%20maintenance.%20CloudFormation%20enforces%20consistency%20in%20deployment%2C%20reducing%20errors%20associated%20with%20manual%20updates.%20Amazon%20CloudWatch%20provides%20monitoring%2C%20tracking%2C%20and%20auditing%20for%20operational%20controls.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Foperational-excellence-pillar%2Fwelcome.html%22%3ERead%20the%20Operational%20Excellence%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22security%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESecurity%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAWS%20Identity%20and%20Access%20Management%20%28IAM%29%20and%20AWS%20Key%20Management%20Service%20%28AWS%20KMS%29%20manage%20user%20access%20and%20data%20encryption.%20These%20services%20support%20data%20security%20for%20Amazon%20Monitron%20users.%20AWS%20CloudTrail%20provides%20auditing%20and%20tracking%20to%20support%20security%20compliance%20needs.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsecurity-pillar%2Fwelcome.html%22%3ERead%20the%20Security%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22reliability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EReliability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EKinesis%20provides%20reliable%20data%20streaming%2C%20supporting%20continuous%20data%20ingestion%20and%20data%20flow.%20Kinesis%20streams%20data%20in%20real%20time%20so%20your%20team%20can%20act%20on%20issues%20before%20they%20impact%20business%20continuity%20across%20your%20operations.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Freliability-pillar%2Fwelcome.html%22%3ERead%20the%20Reliability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22performance-efficiency%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EPerformance%20Efficiency%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAthena%20is%20optimized%20for%20fast%20query%20performance%20with%20Amazon%20S3.%20Athena%20automatically%20executes%20queries%20in%20parallel%2C%20so%20that%20you%20get%20query%20results%20in%20seconds%2C%20even%20on%20large%20data%20sets.%20With%20Athena%2C%20you%20don%E2%80%99t%20have%20to%20worry%20about%20managing%20or%20tuning%20clusters%20to%20get%20fast%20performance.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EManaged%20Grafana%20automatically%20provisions%2C%20configures%2C%20and%20manages%20the%20operations%20of%20Grafana%20workspaces.%20The%20service%20auto%20scales%20to%20meet%20dynamic%20usage%20demands%20and%20simplifies%20data%20visualization%20for%20performance%20monitoring.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fperformance-efficiency-pillar%2Fwelcome.html%22%3ERead%20the%20Performance%20Efficiency%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22cost-optimization%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ECost%20Optimization%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAmazon%20S3%20provides%20cost-effective%2C%20scalable%20data%20storage%20and%20tiering%20for%20large-scale%20IoT%20data.%20Amazon%20S3%20Intelligent-Tiering%20optimizes%20storage%20costs%20with%20minimal%20user%20intervention.%20Additionally%2C%20Amazon%20S3%20is%20an%20optimal%20destination%20for%20Kinesis%20Firehose%20and%20serves%20as%20the%20foundation%20for%20a%20data%20lake.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fcost-optimization-pillar%2Fwelcome.html%22%3ERead%20the%20Cost%20Optimization%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22sustainability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESustainability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20serverless%20architecture%20diagram%20enhances%20sustainability%20by%20reducing%20manual%20and%20unnecessary%20maintenance%20of%20factory%20equipment.%20This%2C%20in%20turn%2C%20reduces%20the%20related%20carbon%20footprint%20of%20such%20maintenance%20while%20improving%20equipment%20uptime.%20Additionally%2C%20the%20cloud-based%20services%20in%20this%20Guidance%20help%20ensure%20high%20availability%20to%20facilitate%20sustainable%20predictive%20maintenance%20activities.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsustainability-pillar%2Fsustainability-pillar.html%22%3ERead%20the%20Sustainability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22disclaimer%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%2F%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fsolutions%2Fguidance-disclaimers%2F%22%3ERead%20usage%20guidelines%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%3C%2Fsections%3E%0A%3C%2Flanding-page%3E%0A" />
+    <div class="awsdocs-container">
+    <div style="display:none;">
+        <header class="awsdocs-page-header">
+            <h1 class="awsdocs-page-title">Guidance for Predictive Maintenance with Amazon Monitron</h1>
+            <div class="awsdocs-header-actions">
+                <a href="https://github.com/aws-solutions-library-samples/guidance-for-predictive-maintenance-with-amazon-monitron" class="awsdocs-button" data-button-type="primary">Go to sample code</a>
+            </div>
+        </header>
+        <main class="awsdocs-main">
+            <section class="awsdocs-section" aria-labelledby="overview">
+                <h2 class="awsdocs-section-title" id="overview">Overview</h2>
+                <div class="awsdocs-abstract">
+                              This Guidance helps you generate actionable insights for predictive maintenance management in industrial environments using Amazon Monitron and other AWS services. Machine and process failures often lead to reactive responses and require costly preventive maintenance, which can result in over-maintaining or missed issues. Amazon Monitron allows you to implement proactive, predictive maintenance and reduce unplanned downtime, so you can improve equipment health and uptime while maximizing productivity and quality. This Guidance also enables ingestion of Amazon Monitron insights and the creation of real-time reporting visualizations to support efficient asset management and strategic operational planning.
+          
+                    <br>
+                             
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="how-it-works">
+                <h2 class="awsdocs-section-title" id="how-it-works">How it works</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>These technical details feature an architecture diagram to illustrate how to effectively use this solution. The architecture diagram shows the key components and their interactions, providing an overview of the architecture's structure and functionality step-by-step.</p>
+                             
+                </div>
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="https://d1.awsstatic.com/solutions/guidance/architecture-diagrams/predictive-maintenance-with-amazon-monitron.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                            <awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon>
+                                           </a>
+            
+                    </p>
+                             
+                </div>
+                            <img class="awsdocs-image" alt="Architecture diagram" src="/images/solutions/predictive-maintenance-with-amazon-monitron/images/predictive-maintenance-with-amazon-monitron-1.png" width="400" loading="lazy" data-magnifier="true">
+            
+               
+                  Step 1
+                  
+                <div class="awsdocs-description">Install Amazon Monitron sensors on equipment and Amazon Monitron gateway in the factory.</div>
+                               
+               
+                  Step 2
+                  
+                <div class="awsdocs-description">Create Amazon Kinesis Data Streams using Amazon Monitron as the data source.</div>
+                               
+               
+                  Step 3
+                  
+                <div class="awsdocs-description">Configure Kinesis Data Streams from the Amazon Monitron managed account to the customer account.</div>
+                               
+               
+                  Step 4
+                  
+                <div class="awsdocs-description">Configure an Amazon Simple Storage Service (Amazon S3) bucket as the delivery destination of Amazon Kinesis Data Firehose. Amazon S3 serves as the storage foundation for an industrial data lake.</div>
+                               
+               
+                  Step 5
+                  
+                <div class="awsdocs-description">Configure Amazon S3 notifications to send events to the Amazon EventBridge destination.</div>
+                               
+               
+                  Step 6
+                  
+                <div class="awsdocs-description">Configure an AWS Lambda function as the target of EventBridge destination rules. The Lambda function processes the Amazon S3 event and sends it to an AWS IoT Events state machine.</div>
+                               
+               
+                  Step 7
+                  
+                <div class="awsdocs-description">AWS IoT Events responds to the sensor warning state and creates an enterprise resource planning (ERP) work order using Lambda.</div>
+                               
+               
+                  Step 8
+                  
+                <div class="awsdocs-description">AWS IoT Events responds to the sensor warning state and notifies personnel using an Amazon Simple Notification Service (Amazon SNS) topic through SMS, mobile push, and email.</div>
+                               
+               
+                  Step 9
+                  
+                <div class="awsdocs-description">Connect AWS Glue Data Catalog to an S3 bucket. Schedule an AWS Glue job through EventBridge to update Data Catalog. Amazon Athena queries Amazon S3 data as defined by Data Catalog.</div>
+                               
+               
+                  Step 10
+                  
+                <div class="awsdocs-description">Visualize Internet of Things (IoT) metrics and state from Athena queries using Amazon Managed Grafana.</div>
+                               
+            
+         
+            </section>
+            <section class="awsdocs-section" aria-labelledby="deploy">
+                <h2 class="awsdocs-section-title" id="deploy">Deploy with confidence</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>Everything you need to launch this Guidance in your account is right here.</p>
+                             
+                </div>
+                <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:6,&quot;m&quot;:4}}]">
+                    <article class="awsdocs-card" data-variant="container">
+                        <h3 class="awsdocs-card-title">Let's make it happen</h3>
+                        <div class="awsdocs-abstract">
+                                              
+                            <p>Ready to deploy?&nbsp;Review the sample code on GitHub for detailed deployment instructions to deploy as-is or customize to fit your needs.</p>
+                                           
+                        </div>
+                        <div class="awsdocs-card-footer">
+                                              <a href="https://github.com/aws-solutions-library-samples/guidance-for-predictive-maintenance-with-amazon-monitron" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Go to sample code</a>
+               
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="well-architected-pillars">
+                <h2 class="awsdocs-section-title" id="well-architected-pillars">Well-Architected Pillars</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>The architecture diagram above is an example of a Solution created with Well-Architected best practices in mind. To be fully Well-Architected, you should follow as many Well-Architected best practices as possible.</p>
+                             
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="operational-excellence">
+                        <summary class="awsdocs-collapsible-title">Operational Excellence</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Amazon Monitron reduces downtime and enhances operational excellence through predictive maintenance. CloudFormation enforces consistency in deployment, reducing errors associated with manual updates. Amazon CloudWatch provides monitoring, tracking, and auditing for operational controls.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/operational-excellence-pillar/welcome.html" class="awsdocs-link">Read the Operational Excellence whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="security">
+                        <summary class="awsdocs-collapsible-title">Security</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>AWS Identity and Access Management (IAM) and AWS Key Management Service (AWS KMS) manage user access and data encryption. These services support data security for Amazon Monitron users. AWS CloudTrail provides auditing and tracking to support security compliance needs.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/security-pillar/welcome.html" class="awsdocs-link">Read the Security whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="reliability">
+                        <summary class="awsdocs-collapsible-title">Reliability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Kinesis provides reliable data streaming, supporting continuous data ingestion and data flow. Kinesis streams data in real time so your team can act on issues before they impact business continuity across your operations.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/reliability-pillar/welcome.html" class="awsdocs-link">Read the Reliability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="performance-efficiency">
+                        <summary class="awsdocs-collapsible-title">Performance Efficiency</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Athena is optimized for fast query performance with Amazon S3. Athena automatically executes queries in parallel, so that you get query results in seconds, even on large data sets. With Athena, you don&rsquo;t have to worry about managing or tuning clusters to get fast performance.</p>
+                                                             
+                                        <p>Managed Grafana automatically provisions, configures, and manages the operations of Grafana workspaces. The service auto scales to meet dynamic usage demands and simplifies data visualization for performance monitoring.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/performance-efficiency-pillar/welcome.html" class="awsdocs-link">Read the Performance Efficiency whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="cost-optimization">
+                        <summary class="awsdocs-collapsible-title">Cost Optimization</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Amazon S3 provides cost-effective, scalable data storage and tiering for large-scale IoT data. Amazon S3 Intelligent-Tiering optimizes storage costs with minimal user intervention. Additionally, Amazon S3 is an optimal destination for Kinesis Firehose and serves as the foundation for a data lake.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/cost-optimization-pillar/welcome.html" class="awsdocs-link">Read the Cost Optimization whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="sustainability">
+                        <summary class="awsdocs-collapsible-title">Sustainability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This serverless architecture diagram enhances sustainability by reducing manual and unnecessary maintenance of factory equipment. This, in turn, reduces the related carbon footprint of such maintenance while improving equipment uptime. Additionally, the cloud-based services in this Guidance help ensure high availability to facilitate sustainable predictive maintenance activities.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html" class="awsdocs-link">Read the Sustainability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="disclaimer">
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="/solutions/guidance-disclaimers/" class="awsdocs-link">Read usage guidelines</a>
+            
+                    </p>
+                             
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+  </body>
+</html>

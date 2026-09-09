@@ -1,0 +1,3932 @@
+[
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Troubleshoot a hybrid VPN connection",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/hybrid-networking/troubleshoot-vpn",
+    "summary": "Learn tips for how to troubleshoot a VPN gateway connection between an on-premises network and Azure.",
+    "last_modified": "2025-02-28T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-network",
+      "azure-vpn-gateway",
+      "windows-server"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Index Table pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/index-table",
+    "summary": "Learn about the Index Table pattern. Create indexes over the fields in data stores that are frequently referenced by queries.",
+    "last_modified": "2022-07-28T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Measure Azure app sustainability by using the SCI score",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/measure-azure-app-sustainability-sci-score",
+    "summary": "Create a sustainability model based on available proxies that scores the carbon impact of an application by using the SCI score.",
+    "last_modified": "2026-01-15T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "databases",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-monitor",
+      "azure-automation",
+      "azure-logic-apps",
+      "power-platform",
+      "power-bi"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Gateway Routing pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/gateway-routing",
+    "summary": "Use the Gateway Routing design pattern to route requests to multiple services using a single endpoint.",
+    "last_modified": "2022-08-29T00:00:00Z",
+    "categories": [
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-application-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Noisy Neighbor antipattern",
+    "url": "https://learn.microsoft.com/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor",
+    "summary": "Learn how the activity of one tenant can negatively affect the performance and reliability of other tenants in a multitenant system.",
+    "last_modified": "2025-06-11T00:00:00Z",
+    "categories": [
+      "management-and-governance",
+      "security"
+    ],
+    "products": [
+      "azure"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate a web app by using Azure API Management",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/apim-api-scenario",
+    "summary": "Review an example scenario in which an e-commerce company in the travel industry uses Azure API Management to migrate a legacy web application.",
+    "last_modified": "2026-03-27T00:00:00Z",
+    "categories": [
+      "web",
+      "migration",
+      "integration"
+    ],
+    "products": [
+      "azure",
+      "azure-api-management",
+      "azure-monitor",
+      "azure-app-service"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use a split-brain DNS configuration to host a web app in Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/networking/split-brain-dns",
+    "summary": "Implement a split-brain DNS configuration to differentiate traffic treatment based on DNS and whether a client originates from the internet or a corporate network.",
+    "last_modified": "2026-04-28T00:00:00Z",
+    "categories": [
+      "networking",
+      "security",
+      "web",
+      "hybrid"
+    ],
+    "products": [
+      "azure",
+      "azure-front-door",
+      "azure-application-gateway",
+      "azure-expressroute",
+      "azure-dns"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate cloud workloads across security tenants",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/migrate-cloud-workloads-across-security-tenants",
+    "summary": "Learn how to define and implement a cross-tenant workload migration strategy to address business transformations like acquisitions or divestitures.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "migration",
+      "management-and-governance",
+      "security"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-devops",
+      "azure-resource-manager",
+      "azure-backup"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate AIX workloads to Azure with Skytap",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/migrate-aix-workloads-to-azure-with-skytap",
+    "summary": "This example illustrates a migration of AIX logical partitions (LPARs) to Skytap on Azure.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-network",
+      "azure-private-link",
+      "azure-expressroute",
+      "azure-virtual-machines",
+      "azure-data-box-family"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Rehost Adabas and Natural applications on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/rehost-adabas-software-ag",
+    "summary": "Learn how to migrate a Software AG Adabas and Natural mainframe system to Azure by using a rehost approach with minimal changes to your existing workload.",
+    "last_modified": "2026-04-09T00:00:00Z",
+    "categories": [
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-network",
+      "azure-virtual-machines",
+      "azure-expressroute"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Modernize mainframe and midrange data",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure",
+    "summary": "Learn how to modernize IBM mainframe and midrange data. Use a data-first approach to migrate the data to scalable and more secure cloud storage on Azure.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-cosmos-db",
+      "azure-data-lake",
+      "azure-sql-database",
+      "azure-sql-managed-instance",
+      "azure-storage"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Rehost an IMS database and IMS data communications on Azure by using Raincode IMSql",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
+    "summary": "Learn how to rehost an IMS database and IMS data communications on Azure without translations or changes by using Raincode IMSql.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "migration",
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-vm-scalesets",
+      "azure-logic-apps",
+      "azure-sql-managed-instance",
+      "azure-virtual-network",
+      "azure-expressroute"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Claim-Check pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/claim-check",
+    "summary": "Examine the Claim-Check pattern, which splits a large message into a claim check and a payload to avoid overwhelming a message bus.",
+    "last_modified": "2024-05-01T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-event-grid",
+      "azure-blob-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Run a Windows VM on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/n-tier/windows-vm",
+    "summary": "Learn about best practices for running a Windows virtual machine on Azure, which requires some extra components, including networking and storage resources.",
+    "last_modified": "2026-04-29T00:00:00Z",
+    "categories": [
+      "compute"
+    ],
+    "products": [
+      "azure",
+      "azure-backup",
+      "azure-blob-storage",
+      "azure-resource-manager",
+      "azure-storage",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build and deploy custom document processing models on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/build-deploy-custom-models",
+    "summary": "Learn more about Azure options for orchestrating, storing, building, deploying, and using custom document processing models.",
+    "last_modified": "2026-07-29T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "document-intelligence",
+      "foundry-tools",
+      "azure-logic-apps",
+      "azure-machine-learning-studio",
+      "microsoft-foundry",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Manage Microsoft 365 tenant configuration by using Microsoft365DSC and Azure DevOps",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/devops/manage-microsoft-365-tenant-configuration-microsoft365dsc-devops",
+    "summary": "Find out how to use Microsoft365DSC and Azure DevOps to manage changes that service administrators make to Microsoft 365 tenant configurations.",
+    "last_modified": "2026-07-29T00:00:00Z",
+    "categories": [
+      "management-and-governance",
+      "devops"
+    ],
+    "products": [
+      "azure",
+      "azure-devops",
+      "azure-key-vault",
+      "azure-virtual-machines-windows",
+      "m365"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Azure Synapse Analytics for near real-time lakehouse data processing",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/data/real-time-lakehouse-data-processing",
+    "summary": "Use Azure Event Hubs, Azure Synapse Analytics, and Azure Data Lake Storage to create an end-to-end, near real-time data lakehouse data processing solution.",
+    "last_modified": "2025-06-10T00:00:00Z",
+    "categories": [
+      "analytics",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-cognitive-search",
+      "azure-cosmos-db",
+      "azure-data-lake",
+      "azure-event-hubs",
+      "azure-synapse-analytics"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build a modern data platform architecture for SMBs by using Microsoft Fabric and Azure Databricks",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/small-medium-modern-data-platform",
+    "summary": "Use Microsoft Fabric and Azure Databricks to build a modern data platform architecture designed for small and medium businesses.",
+    "last_modified": "2026-05-12T00:00:00Z",
+    "categories": [
+      "analytics",
+      "databases",
+      "storage",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-data-lake",
+      "azure-databricks",
+      "fabric",
+      "dynamics-365",
+      "azure-data-factory",
+      "microsoft-purview"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build a conversation knowledge mining solution by using Foundry Tools",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
+    "summary": "Learn how to design a scalable conversation analytics system that extracts insights from conversational data by using Foundry Tools and Microsoft Foundry.",
+    "last_modified": "2026-06-09T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-container-apps",
+      "azure-cosmos-db",
+      "agent-framework",
+      "microsoft-foundry"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Microservices architecture on Azure Kubernetes Service",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices",
+    "summary": "Learn about the infrastructure and DevOps considerations to deploy and run a microservices architecture on Azure Kubernetes Service (AKS).",
+    "last_modified": "2025-03-10T00:00:00Z",
+    "categories": [
+      "containers",
+      "open-source"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-container-registry",
+      "azure-kubernetes-service",
+      "azure-managed-redis",
+      "azure-pipelines",
+      "azure-monitor"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Basic enterprise integration on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration",
+    "summary": "Learn how to implement a basic enterprise integration architecture on Azure by using Azure Logic Apps and Azure API Management.",
+    "last_modified": "2026-04-16T00:00:00Z",
+    "categories": [
+      "integration",
+      "developer-tools",
+      "management-and-governance"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-api-management",
+      "azure-dns",
+      "azure-logic-apps",
+      "azure-monitor"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Baseline architecture for an Azure Kubernetes Service (AKS) cluster",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/containers/aks/baseline-aks",
+    "summary": "Learn about the reference architecture for the recommended baseline infrastructure that deploys an Azure Kubernetes Service (AKS) cluster.",
+    "last_modified": "2025-12-30T00:00:00Z",
+    "categories": [
+      "containers",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-application-gateway",
+      "azure-container-registry",
+      "azure-firewall",
+      "azure-kubernetes-service",
+      "azure-rbac"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy microservices with Azure Container Apps and Dapr",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/serverless/microservices-with-container-apps-dapr",
+    "summary": "Build a serverless microservices solution on Azure Container Apps by using Distributed Application Runtime (Dapr) and Kubernetes event-driven autoscaling (KEDA).",
+    "last_modified": "2026-04-15T00:00:00Z",
+    "categories": [
+      "containers",
+      "web",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-container-apps",
+      "dotnet",
+      "azure-sql-database",
+      "azure-cosmos-db",
+      "azure-managed-redis"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "DataOps for the modern data warehouse",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/architecture/dataops-mdw",
+    "summary": "How to apply DevOps principles to data pipelines built according to the modern data warehouse (MDW) architectural pattern with Microsoft Azure.",
+    "last_modified": "2022-07-26T00:00:00Z",
+    "categories": [
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-databricks",
+      "azure-devops",
+      "azure-key-vault",
+      "azure-synapse-analytics"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extract and analyze call center data",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/openai/architecture/call-center-openai-analytics",
+    "summary": "Learn how to extract insights from customer conversations at a call center by using Foundry Tools and Foundry Models.",
+    "last_modified": "2026-04-30T00:00:00Z",
+    "categories": [
+      "analytics",
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-blob-storage",
+      "azure-speech",
+      "microsoft-foundry",
+      "foundry-tools",
+      "power-platform",
+      "power-bi"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate an Oracle database to an Azure virtual machine",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
+    "summary": "Learn how to migrate an Oracle Database instance to an Azure virtual machine by using Oracle Data Guard and Azure networking.",
+    "last_modified": "2024-10-29T00:00:00Z",
+    "categories": [
+      "databases",
+      "migration",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines",
+      "azure-expressroute",
+      "azure-vpn-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Quarantine pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/quarantine",
+    "summary": "Learn about the quarantine pattern, which stops software from getting deployed to production until marked as trusted by an intermediary process.",
+    "last_modified": "2025-01-15T00:00:00Z",
+    "categories": [
+      "containers"
+    ],
+    "products": [
+      "azure",
+      "azure-container-registry"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure enterprise cloud file share",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/azure-files-private",
+    "summary": "Learn about an enterprise-level cloud file sharing solution that uses Azure Files, Azure File Sync, Azure private DNS, and Azure private endpoints.",
+    "last_modified": "2026-03-11T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-dns",
+      "azure-files",
+      "azure-private-link",
+      "azure-storage",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Multiregion load balancing",
+    "url": "https://learn.microsoft.com/azure/architecture/high-availability/traffic-manager-application-gateway",
+    "summary": "Learn how to build an Azure system that serves web and non-web workloads with resilient multitier applications in multiple Azure regions.",
+    "last_modified": "2026-03-11T00:00:00Z",
+    "categories": [
+      "networking",
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-firewall",
+      "azure-application-gateway",
+      "azure-load-balancer",
+      "azure-traffic-manager"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Enhanced-security hybrid messaging infrastructure for desktop-client access",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-client",
+    "summary": "Enhance your security in a client access scenario by using Microsoft Entra multifactor authentication.",
+    "last_modified": "2022-11-29T00:00:00Z",
+    "categories": [
+      "security",
+      "hybrid",
+      "identity"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "m365",
+      "office-365"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Messaging Bridge pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/messaging-bridge",
+    "summary": "Learn how to use the Messaging Bridge pattern to integrate disparate systems built on top of different messaging infrastructures.",
+    "last_modified": "2023-10-04T00:00:00Z",
+    "categories": [
+      "integration",
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-service-bus"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Implement TIC 3.0 compliance",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/architecture/trusted-internet-connections",
+    "summary": "Implement Trusted Internet Connection (TIC) 3.0 compliance for your internet-facing Azure applications and services, and improve the user experience.",
+    "last_modified": "2024-11-21T00:00:00Z",
+    "categories": [
+      "networking",
+      "security",
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-firewall",
+      "azure-application-gateway",
+      "azure-front-door",
+      "azure-log-analytics",
+      "azure-event-hubs"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Polyglot persistence with Azure Cosmos DB and Azure SQL Database",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/idea/combine-relational-nosql",
+    "summary": "Learn how to use Azure Cosmos DB and Azure SQL Database together in a polyglot persistence architecture that assigns each workload to its best-fit database.",
+    "last_modified": "2026-05-29T00:00:00Z",
+    "categories": [
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-cosmos-db",
+      "azure-sql-database",
+      "azure-api-management"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure DNS Private Resolver",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/architecture/azure-dns-private-resolver",
+    "summary": "Learn how to use Azure DNS Private Resolver to simplify hybrid recursive Domain Name System (DNS) resolution for on-premises and Azure workloads.",
+    "last_modified": "2026-03-19T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-dns",
+      "azure-expressroute",
+      "azure-firewall",
+      "azure-virtual-network",
+      "azure-vpn-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Leader Election pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/leader-election",
+    "summary": "Learn how to use the Leader Election pattern to coordinate the actions performed by a collection of collaborating task instances in a distributed application.",
+    "last_modified": "2024-05-30T00:00:00Z",
+    "categories": [
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-blob-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Implement an SMA OpCon environment in Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/integration/sma-opcon-azure",
+    "summary": "Learn how to use SMA Technologies OpCon in a Kubernetes configuration to automate Azure and on-premises workloads that run on various servers across an enterprise.",
+    "last_modified": "2025-05-27T00:00:00Z",
+    "categories": [
+      "containers",
+      "hybrid",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-private-link",
+      "azure-sql-database",
+      "azure-storage",
+      "azure-vpn-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Stream processing with Azure Databricks",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/data/stream-processing-databricks",
+    "summary": "Learn how to create a four-stage, end-to-end stream processing pipeline in Azure by using Azure Databricks.",
+    "last_modified": "2025-10-10T00:00:00Z",
+    "categories": [
+      "analytics",
+      "databases",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-cosmos-db",
+      "azure-databricks",
+      "azure-event-hubs",
+      "azure-log-analytics",
+      "azure-monitor"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Unisys ClearPath MCP virtualization on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/unisys-clearpath-forward-mainframe-rehost",
+    "summary": "Learn how to apply Unisys virtualization technologies to migrate a legacy Unisys ClearPath Forward Libra mainframe to Azure.",
+    "last_modified": "2025-04-07T00:00:00Z",
+    "categories": [
+      "compute",
+      "hybrid",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-expressroute",
+      "azure-storage",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Retry pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/retry",
+    "summary": "Learn how to use the Retry pattern to enable an application to handle anticipated, temporary failures when the app tries to connect to a service or network resource.",
+    "last_modified": "2024-07-18T00:00:00Z",
+    "categories": [
+      "networking"
+    ],
+    "products": [
+      "azure"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Run SAP HANA for Linux virtual machines in a scale-up architecture on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/sap/run-sap-hana-for-linux-virtual-machines",
+    "summary": "Learn about proven practices for running SAP HANA in a high-availability scale-up environment that supports disaster recovery on Azure.",
+    "last_modified": "2026-05-07T00:00:00Z",
+    "categories": [
+      "databases",
+      "compute",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Data streaming with AKS",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/data-streaming-scenario",
+    "summary": "Use AKS to easily ingest and process a real-time data stream, with millions of data points collected via sensors.",
+    "last_modified": "2024-11-03T00:00:00Z",
+    "categories": [
+      "databases",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-api-management",
+      "azure-container-registry",
+      "azure-managed-redis",
+      "azure-cosmos-db"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Baseline Microsoft Foundry chat reference architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
+    "summary": "Learn how to build network-secured, highly available, and zone-redundant enterprise chat applications by using Microsoft Foundry tools and Azure App Service.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "web",
+      "networking",
+      "security",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-app-service",
+      "azure-monitor",
+      "microsoft-foundry",
+      "foundry-agent-service"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "WordPress on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/infrastructure/wordpress-overview",
+    "summary": "Learn about multiple options for hosting WordPress on Azure. See guidance and tips for deploying a secure, scalable, and cost-effective WordPress installation.",
+    "last_modified": "2023-06-30T00:00:00Z",
+    "categories": [
+      "web",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-front-door",
+      "azure-kubernetes-service",
+      "azure-web-application-firewall",
+      "azure-private-link"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Azure file shares in a hybrid environment",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/azure-file-share",
+    "summary": "With identity-based authentication, you can control access to Azure file shares by using the Active Directory Domain Services.",
+    "last_modified": "2022-09-20T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "storage"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-files"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Scheduler Agent Supervisor pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/scheduler-agent-supervisor",
+    "summary": "Explore the Scheduler Agent Supervisor pattern, which coordinates a set of actions across a distributed set of services and other remote resources.",
+    "last_modified": "2022-07-28T00:00:00Z",
+    "categories": [
+      "networking"
+    ],
+    "products": [
+      "azure"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Manage virtual machine compliance",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/security/virtual-machine-compliance",
+    "summary": "Manage virtual machine compliance without disrupting DevOps practices. Use Azure VM Image Builder and Azure Compute Gallery to minimize risk from system images.",
+    "last_modified": "2026-04-21T00:00:00Z",
+    "categories": [
+      "compute",
+      "devops",
+      "management-and-governance",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-policy"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Single region scenario - Private Link and DNS in Azure Virtual WAN",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/guide/private-link-virtual-wan-dns-single-region-workload",
+    "summary": "This article provides guidance on implementing DNS to support private endpoints in a Virtual WAN network in a single region where the virtual hub has a Firewall with DNS Proxy enabled. The solution includes implementing a virtual WAN hub extension for DNS.",
+    "last_modified": "2023-04-26T00:00:00Z",
+    "categories": [
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-private-link",
+      "azure-dns",
+      "azure-firewall",
+      "azure-virtual-wan"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Highly available SharePoint farm",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
+    "summary": "Deploy a highly available SharePoint farm for intranet capabilities that uses Microsoft Entra ID, a SQL always on instance, and SharePoint resources.",
+    "last_modified": "2022-05-27T00:00:00Z",
+    "categories": [
+      "web",
+      "management-and-governance"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-load-balancer",
+      "sql-server"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "SAS on Azure architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/sas/sas-overview",
+    "summary": "Learn how to run SAS analytics products on Azure. See guidelines for designing and implementing cloud solutions for SAS Viya and SAS Grid that use Azure.",
+    "last_modified": "2024-09-27T00:00:00Z",
+    "categories": [
+      "compute",
+      "storage",
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines",
+      "azure-virtual-network",
+      "azure-files"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Enhanced-security hybrid messaging infrastructure for web access",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-web",
+    "summary": "Enhance your security in a web access scenario by using Microsoft Entra multifactor authentication.",
+    "last_modified": "2022-11-29T00:00:00Z",
+    "categories": [
+      "security",
+      "hybrid",
+      "identity",
+      "web"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "m365",
+      "office-365"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Enhanced-security hybrid messaging infrastructure for mobile access",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-mobile",
+    "summary": "Enhance your security in a mobile access scenario by using Microsoft Entra multifactor authentication.",
+    "last_modified": "2022-11-29T00:00:00Z",
+    "categories": [
+      "security",
+      "hybrid",
+      "identity",
+      "mobile"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "m365",
+      "office-365"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure API Management landing zone architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/integration/app-gateway-internal-api-management-function",
+    "summary": "Learn about a secure enterprise API management architecture that uses Azure Application Gateway, API Management, and CI/CD pipeline deployment.",
+    "last_modified": "2025-06-19T00:00:00Z",
+    "categories": [
+      "developer-tools",
+      "integration"
+    ],
+    "products": [
+      "azure",
+      "azure-api-management",
+      "azure-application-gateway",
+      "azure-functions",
+      "dotnet"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Modern data warehouses for small or medium-sized businesses",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/data/small-medium-data-warehouse",
+    "summary": "Learn how to use Microsoft Fabric, Azure SQL Database, Azure SQL Managed Instance, and Azure Data Lake Storage to modernize legacy and on-premises data.",
+    "last_modified": "2025-12-05T00:00:00Z",
+    "categories": [
+      "analytics",
+      "databases",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-data-lake",
+      "azure-sql-database",
+      "fabric"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Files accessed from on-premises and secured by AD DS in a private network",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/azure-files-on-premises-authentication",
+    "summary": "Learn how to provide on-premises access to Azure Files with security provided by on-premises Windows Server Active Directory Domain Services (AD DS).",
+    "last_modified": "2024-09-19T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "storage",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-network",
+      "azure-expressroute",
+      "azure-storage-accounts",
+      "azure-files",
+      "azure-dns"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build the first layer of defense by using Azure security services",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/azure-security-build-first-layer-defense",
+    "summary": "Secure your IT environment by using Azure security services and Azure Security Benchmark. This article is part of a series.",
+    "last_modified": "2026-05-20T00:00:00Z",
+    "categories": [
+      "integration",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "entra",
+      "entra-id"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Certificate life cycle management on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/certificate-lifecycle/",
+    "summary": "Learn how to create an infrastructure and workflow to automate the renewal process for certificates issued by a nonintegrated certification authority (CA).",
+    "last_modified": "2026-04-17T00:00:00Z",
+    "categories": [
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-automation",
+      "azure-event-grid",
+      "azure-key-vault"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate IBM i series to Azure with Skytap",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/migrate-ibm-i-series-to-azure-with-skytap",
+    "summary": "This example architecture shows how to use the native IBM i backup and recovery services with Microsoft Azure components.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-network",
+      "azure-private-link",
+      "azure-expressroute",
+      "azure-virtual-machines",
+      "azure-data-box-family"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Blue-green deployment of AKS clusters",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/aks/blue-green-deployment-for-aks",
+    "summary": "Learn how to deploy AKS clusters using a blue-green strategy.",
+    "last_modified": "2024-05-31T00:00:00Z",
+    "categories": [
+      "containers",
+      "devops",
+      "management-and-governance",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-application-gateway",
+      "azure-container-registry",
+      "azure-front-door",
+      "azure-dns"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Multilayered protection for Azure virtual machine access",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/multilayered-protection-azure-vm",
+    "summary": "Protect access to Azure VMs through a multilayer approach, using Azure and Entra ID security services. These recommendations align with security principles and best practices, such as defense in depth, least privilege, and zero trust.",
+    "last_modified": "2026-08-18T00:00:00Z",
+    "categories": [
+      "security",
+      "identity",
+      "management-and-governance",
+      "compute",
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-bastion",
+      "azure-rbac",
+      "microsoft-defender",
+      "defender-for-cloud",
+      "azure-key-vault",
+      "entra",
+      "entra-id"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "CDN guidance",
+    "url": "https://learn.microsoft.com/azure/architecture/best-practices/cdn",
+    "summary": "Guidance on using Content Delivery Networks (CDNs) to deliver high-bandwidth content hosted in Azure.",
+    "last_modified": "2022-07-25T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-front-door",
+      "azure-storage",
+      "azure-blob-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use a message broker and events to integrate enterprise systems",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/integration/queues-events",
+    "summary": "Learn how to integrate enterprise back-end systems by using a message broker and events to decouple services for greater scalability and reliability.",
+    "last_modified": "2026-03-30T00:00:00Z",
+    "categories": [
+      "integration",
+      "developer-tools"
+    ],
+    "products": [
+      "azure",
+      "azure-event-grid",
+      "azure-service-bus"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Materialized View pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/materialized-view",
+    "summary": "Generate prepopulated views over the data in one or more data stores when the data isn't ideally formatted for required query operations.",
+    "last_modified": "2022-07-28T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Identify microservice boundaries",
+    "url": "https://learn.microsoft.com/azure/architecture/microservices/model/microservice-boundaries",
+    "summary": "Learn how to start from a carefully designed domain model to determine the right size for a microservice.",
+    "last_modified": "2022-07-26T00:00:00Z",
+    "categories": [
+      "integration",
+      "developer-tools"
+    ],
+    "products": [
+      "azure",
+      "azure-devops"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Hybrid availability and performance monitoring",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/hybrid-perf-monitoring",
+    "summary": "Use Azure Monitor to monitor performance and availability for OS workloads running on-premises, in third-party cloud providers, and in Microsoft Azure.",
+    "last_modified": "2022-08-26T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-event-hubs",
+      "azure-log-analytics",
+      "azure-monitor",
+      "azure-storage",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Virtual hub extension pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/guide/private-link-virtual-wan-dns-virtual-hub-extension-pattern",
+    "summary": "This article describes a pattern for exposing shared services, such as DNS, in a hub-and-spoke topology that uses Azure Virtual WAN.",
+    "last_modified": "2023-04-26T00:00:00Z",
+    "categories": [
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-private-link",
+      "azure-dns",
+      "azure-firewall",
+      "azure-virtual-wan"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Create an Azure AI Search index based on file content and metadata",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/search-blob-metadata",
+    "summary": "Build an Azure AI Search index to search for documents by using file content from Azure Blob Storage and metadata from Azure Table Storage.",
+    "last_modified": "2025-01-09T00:00:00Z",
+    "categories": [
+      "databases",
+      "ai-machine-learning",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-cognitive-search",
+      "azure-blob-storage",
+      "azure-table-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "IoT analytics with Azure Data Explorer and Azure IoT Hub",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/iot-azure-data-explorer",
+    "summary": "Use Azure Data Explorer with Azure IoT Hub for near real-time IoT data analytics on fast-flowing, high-volume streaming data from a wide range of IoT devices.",
+    "last_modified": "2026-02-13T00:00:00Z",
+    "categories": [
+      "analytics",
+      "iot"
+    ],
+    "products": [
+      "azure",
+      "azure-cosmos-db",
+      "azure-data-explorer",
+      "azure-digital-twins",
+      "azure-iot-hub"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Health Endpoint Monitoring pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/health-endpoint-monitoring",
+    "summary": "Implement the functional checks of the Health Endpoint Monitoring pattern. Use external tools to check apps at regular intervals through exposed endpoints.",
+    "last_modified": "2022-07-28T00:00:00Z",
+    "categories": [
+      "developer-tools",
+      "devops",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-front-door",
+      "azure-monitor",
+      "azure-traffic-manager"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Integrate IBM mainframe and midrange message queues with Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/integrate-ibm-message-queues-azure",
+    "summary": "This example describes a data-first approach to middleware integration that enables IBM message queues (MQs).",
+    "last_modified": "2026-05-29T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "integration"
+    ],
+    "products": [
+      "azure",
+      "azure-logic-apps",
+      "azure-sql-database",
+      "azure-sql-managed-instance",
+      "azure-sql-virtual-machines",
+      "azure-database-postgresql"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Replicate mainframe data by using Precisely Connect",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-replication-precisely-connect",
+    "summary": "Learn how to use Precisely Connect to replicate mainframe and midrange data to Azure in real time with change data capture.",
+    "last_modified": "2023-05-02T00:00:00Z",
+    "categories": [
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-sql-database",
+      "azure-sql-managed-instance",
+      "azure-synapse-analytics",
+      "azure-databricks",
+      "azure-event-hubs"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Re-engineer mainframe batch applications on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/reengineer-mainframe-batch-apps-azure",
+    "summary": "Use Azure services to reengineer mainframe batch applications. This solution idea can reduce costs and improve scalability.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "developer-tools",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-databricks",
+      "azure-kubernetes-service",
+      "azure-sql-database",
+      "azure-storage"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Provide custom authentication to Foundry Models through a gateway",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/azure-openai-gateway-custom-authentication",
+    "summary": "Learn how to implement alternative authentication mechanisms for client applications that communicate with Foundry Models through a gateway.",
+    "last_modified": "2024-12-16T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-openai",
+      "microsoft-foundry",
+      "azure-api-management",
+      "entra",
+      "entra-id"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Siemens Teamcenter baseline architecture on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/manufacturing/teamcenter-baseline",
+    "summary": "Learn about the Siemens Teamcenter product lifecycle management (PLM) baseline architecture on Azure for manufacturing and engineering enterprises.",
+    "last_modified": "2026-02-27T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines",
+      "azure-sql-database"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "DevSecOps for infrastructure as code (IaC)",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/devsecops-infrastructure-as-code",
+    "summary": "See how to implement a GitHub-based DevSecOps pipeline that can validate and deploy infrastructure as code (IaC) to Azure.",
+    "last_modified": "2026-07-23T00:00:00Z",
+    "categories": [
+      "devops",
+      "security"
+    ],
+    "products": [
+      "microsoft-sentinel",
+      "azure",
+      "azure-monitor",
+      "github"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "High availability enterprise deployment that uses App Service Environment",
+    "url": "https://learn.microsoft.com/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-high-availability-deployment",
+    "summary": "Learn about the recommended architecture to deploy an enterprise application by using App Service Environment in multiple availability zones.",
+    "last_modified": "2026-07-17T00:00:00Z",
+    "categories": [
+      "management-and-governance",
+      "featured"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-application-gateway",
+      "azure-firewall",
+      "azure-virtual-network",
+      "azure-app-service"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy IBM Maximo Application Suite on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/deploy-ibm-maximo-application-suite",
+    "summary": "Learn how to run IBM Maximo Application Suite (MAS) on Azure by using Azure Red Hat OpenShift or self-managed Red Hat OpenShift.",
+    "last_modified": "2026-08-06T00:00:00Z",
+    "categories": [
+      "compute",
+      "containers",
+      "storage",
+      "analytics",
+      "iot",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-files",
+      "azure-load-balancer",
+      "azure-redhat-openshift",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Greenfield lakehouse on Microsoft Fabric",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric",
+    "summary": "Learn about a greenfield solution for creating a robust, scalable data platform by using the lakehouse design paradigm on Microsoft Fabric.",
+    "last_modified": "2026-02-17T00:00:00Z",
+    "categories": [
+      "analytics",
+      "databases",
+      "storage",
+      "open-source"
+    ],
+    "products": [
+      "fabric",
+      "power-platform",
+      "power-bi"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "AIX UNIX on-premises to Azure Linux migration",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/unix-migration/migrate-aix-azure-linux",
+    "summary": "Migrate an on-premises IBM AIX system and web application to a highly available, secure RedHat Enterprise Linux solution in Azure.",
+    "last_modified": "2024-07-09T00:00:00Z",
+    "categories": [
+      "migration",
+      "networking",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-netapp-files",
+      "azure-site-recovery",
+      "azure-sql-database",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Basic Microsoft Foundry chat reference architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
+    "summary": "Establish foundational knowledge for how to build and deploy enterprise chat applications by using Microsoft Foundry and Azure App Service.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "web",
+      "security",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-monitor",
+      "microsoft-foundry",
+      "foundry-agent-service",
+      "foundry-tools",
+      "foundry-sdk"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Analytics end-to-end with Microsoft Fabric",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+    "summary": "Learn how to use Microsoft data services to build a modern analytics platform capable of handling the most common data challenges in an organization.",
+    "last_modified": "2025-10-24T00:00:00Z",
+    "categories": [
+      "databases",
+      "analytics",
+      "open-source"
+    ],
+    "products": [
+      "fabric",
+      "azure",
+      "azure-cosmos-db",
+      "real-time-analytics",
+      "azure-databricks",
+      "azure-event-hubs"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Design a medallion lakehouse with Azure Data Factory",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-index",
+    "summary": "Learn how to design and implement the medallion lakehouse architecture in an Azure landing zone by using Azure Data Factory, Azure Databricks, Azure SQL Server, and Power BI.",
+    "last_modified": "2024-08-05T00:00:00Z",
+    "categories": [
+      "databases",
+      "storage",
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extract text from objects using Power Automate and AI Builder",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/ai/extract-object-text",
+    "summary": "Use AI Builder and Azure Document Intelligence in Foundry Tools in a Power Automate workflow to extract text from images for indexing and retrieval.",
+    "last_modified": "2026-08-27T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "power-platform",
+      "ai-builder",
+      "azure",
+      "document-intelligence",
+      "power-automate",
+      "azure-functions"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Architectural considerations for a multitenant solution",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/multitenant/considerations/overview",
+    "summary": "This article introduces the key considerations when planning a multitenant architecture.",
+    "last_modified": "2025-06-11T00:00:00Z",
+    "categories": [
+      "management-and-governance"
+    ],
+    "products": [
+      "azure"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Container orchestration for microservices",
+    "url": "https://learn.microsoft.com/azure/architecture/microservices/design/orchestration",
+    "summary": "Learn how container orchestration makes it easy to manage complex multi-container microservice deployments, scaling, and cluster health.",
+    "last_modified": "2021-05-27T00:00:00Z",
+    "categories": [
+      "web",
+      "developer-tools"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-container-apps",
+      "azure-container-instances"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy an Azure Arc-enabled SQL managed instance for disaster recovery",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/arc-sql-managed-instance-disaster-recovery",
+    "summary": "Use Azure Arc to deploy an Azure Arc-enabled SQL managed instance across two sites that are outside of Azure in a highly available architecture.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-arc",
+      "azure-sql-managed-instance"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Guide to Private Link and DNS in Azure Virtual WAN",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/guide/private-link-virtual-wan-dns-guide",
+    "summary": "Learn how to implement DNS to support private endpoints in a Virtual WAN network. In these scenarios, every Virtual WAN hub has a firewall that has DNS proxy enabled.",
+    "last_modified": "2023-04-26T00:00:00Z",
+    "categories": [
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-private-link",
+      "azure-dns",
+      "azure-firewall",
+      "azure-virtual-wan"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Automate API deployments by using APIOps",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/devops/automated-api-deployments-apiops",
+    "summary": "Use APIOps and Azure API Management to build and deploy APIs. This solution provides self-service tools, auditing, policy enforcement, and early feedback.",
+    "last_modified": "2026-02-24T00:00:00Z",
+    "categories": [
+      "devops",
+      "developer-tools",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-api-management",
+      "azure-devops",
+      "azure-pipelines",
+      "github"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Teamcenter PLM with Azure NetApp Files",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files",
+    "summary": "Learn how to use Azure NetApp Files as a storage solution for Siemens Teamcenter product lifecycle management (PLM).",
+    "last_modified": "2024-11-05T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-netapp-files",
+      "azure-sql-database"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy Esri ArcGIS Pro in Azure Virtual Desktop",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
+    "summary": "View a reference architecture that shows how to deploy ArcGIS Pro in Azure Virtual Desktop to support the hyperscale of Azure.",
+    "last_modified": "2026-02-25T00:00:00Z",
+    "categories": [
+      "analytics",
+      "azure-virtual-desktop",
+      "databases",
+      "identity"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-desktop",
+      "azure-netapp-files",
+      "azure-monitor",
+      "azure-policy",
+      "entra",
+      "entra-id"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Real-time analytics with Azure Service Bus and Microsoft Fabric",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/analytics-service-bus",
+    "summary": "Learn how to use Microsoft Fabric with Azure Service Bus for near real-time solutions at enterprise scale in production environments.",
+    "last_modified": "2026-03-31T00:00:00Z",
+    "categories": [
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-service-bus",
+      "fabric",
+      "real-time-analytics"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Design a hybrid Domain Name System (DNS) solution by using Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/hybrid-dns-infra",
+    "summary": "Learn how to design a hybrid Domain Name System (DNS) solution to resolve names for workloads that are hosted on-premises and in Microsoft Azure.",
+    "last_modified": "2026-04-28T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-bastion",
+      "azure-dns",
+      "azure-expressroute",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Replicate and sync mainframe data to Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/migration/sync-mainframe-data-with-azure",
+    "summary": "Learn how to replicate data during mainframe and midrange system modernization. Sync on-premises data with Azure data during modernization.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "migration",
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-databricks",
+      "fabric"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Write-through caching with Azure Managed Redis and Azure SQL Database",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
+    "summary": "Learn how to design a write-through caching workload that uses Azure App Service, Azure Functions, Azure SQL Database, and Azure Managed Redis.",
+    "last_modified": "2026-06-30T00:00:00Z",
+    "categories": [
+      "databases",
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-functions",
+      "azure-sql-database",
+      "azure-managed-redis",
+      "azure-monitor"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Saga distributed transactions pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/saga",
+    "summary": "Learn how to use the Saga design pattern to help ensure data consistency on distributed transactions in microservices architectures.",
+    "last_modified": "2025-02-25T00:00:00Z",
+    "categories": [
+      "databases"
+    ],
+    "products": [
+      "azure"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Data partitioning guidance",
+    "url": "https://learn.microsoft.com/azure/architecture/best-practices/data-partitioning",
+    "summary": "View guidance for how to separate data partitions to be managed and accessed separately. Understand horizontal, vertical, and functional partitioning strategies.",
+    "last_modified": "2022-07-25T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-blob-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Scalable cloud applications and site reliability engineering (SRE)",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/scalable-apps-performance-modeling-site-reliability",
+    "summary": "Build scalable cloud applications by using performance modeling and other principles and practices of site reliability engineering (SRE).",
+    "last_modified": "2026-03-23T00:00:00Z",
+    "categories": [
+      "web",
+      "developer-tools",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-front-door",
+      "azure-api-management",
+      "azure-kubernetes-service",
+      "azure-application-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Moodle deployment with Azure NetApp Files",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
+    "summary": "Deploy Moodle by using Azure NetApp Files for a resilient solution that provides high-throughput, low-latency access to scalable shared storage.",
+    "last_modified": "2024-11-11T00:00:00Z",
+    "categories": [
+      "databases",
+      "networking",
+      "storage",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-application-gateway",
+      "azure-managed-redis",
+      "azure-database-mysql",
+      "azure-netapp-files",
+      "azure-vm-scalesets"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Rehost mainframe applications to Azure with Raincode compilers",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/app-modernization/raincode-reference-architecture",
+    "summary": "This architecture shows how the Raincode COBOL compiler modernizes mainframe legacy applications.",
+    "last_modified": "2024-07-10T00:00:00Z",
+    "categories": [
+      "integration",
+      "databases",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines",
+      "azure-kubernetes-service",
+      "azure-files",
+      "azure-expressroute",
+      "azure-load-balancer"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Run a Linux VM on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/n-tier/linux-vm",
+    "summary": "Learn about best practices for running a Linux virtual machine on Azure, which requires some extra components, including networking and storage resources.",
+    "last_modified": "2026-04-29T00:00:00Z",
+    "categories": [
+      "compute",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-backup",
+      "azure-bastion",
+      "azure-blob-storage",
+      "azure-resource-manager",
+      "azure-storage",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Hub-spoke network topology in Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/architecture/hub-spoke",
+    "summary": "Learn about hub-spoke topology in Azure, where the spoke virtual networks connect to the hub virtual network and can connect to each other.",
+    "last_modified": "2026-04-10T00:00:00Z",
+    "categories": [
+      "networking",
+      "management-and-governance",
+      "hybrid"
+    ],
+    "products": [
+      "azure",
+      "azure-bastion",
+      "azure-firewall",
+      "azure-network-watcher",
+      "azure-virtual-network",
+      "azure-vpn-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Minimal storage \u2013 Change feed to replicate data",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/idea/minimal-storage-change-feed-replicate-data",
+    "summary": "Architecture for a high-availability solution that uses two Azure storage services, one for quick access to high-demand data, the other for low-demand data.",
+    "last_modified": "2026-05-28T00:00:00Z",
+    "categories": [
+      "databases",
+      "web",
+      "migration",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-front-door",
+      "azure-app-service",
+      "azure-functions",
+      "azure-cosmos-db",
+      "azure-table-storage"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate an Oracle database to OD@A Exadata Database Service",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
+    "summary": "Learn how to use Oracle ZDM and Azure networking to migrate an Oracle database to Oracle Database@Azure Exadata Database Service.",
+    "last_modified": "2024-10-29T00:00:00Z",
+    "categories": [
+      "databases",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-expressroute",
+      "azure-vpn-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Application Gateway for Containers with a multitenant Azure Kubernetes Service cluster",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/aks-agic/aks-agc",
+    "summary": "Learn how to use Application Gateway for Containers with your AKS cluster to expose microservice-based applications to the internet.",
+    "last_modified": "2026-06-25T00:00:00Z",
+    "categories": [
+      "containers",
+      "networking",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-application-gateway",
+      "azure-front-door",
+      "azure-private-link",
+      "azure-web-application-firewall",
+      "azure-key-vault",
+      "azure-container-registry",
+      "azure-kubernetes-service",
+      "azure-bastion"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Gateway Offloading pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/gateway-offloading",
+    "summary": "Use the Gateway Offloading design pattern to offload shared or specialized service functionality to a gateway proxy.",
+    "last_modified": "2022-07-28T00:00:00Z",
+    "categories": [
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-application-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Oracle Database with Azure NetApp Files",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/file-storage/oracle-azure-netapp-files",
+    "summary": "Implement a high-bandwidth, low-latency solution for Oracle Database workloads. Use Azure NetApp Files for enterprise-scale performance and reduced costs.",
+    "last_modified": "2024-07-17T00:00:00Z",
+    "categories": [
+      "databases",
+      "hybrid",
+      "migration",
+      "networking",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-netapp-files",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Basic web application",
+    "url": "https://learn.microsoft.com/azure/architecture/web-apps/app-service/architectures/basic-web-app",
+    "summary": "Learn about proven practices for deploying web applications that use Azure App Service and Azure SQL Database.",
+    "last_modified": "2025-10-10T00:00:00Z",
+    "categories": [
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-monitor",
+      "azure-sql-database"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use AI to forecast customer orders",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/next-order-forecasting",
+    "summary": "Learn how to use AI and machine learning to forecast a customer's future order quantity for a specific SKU. See the Azure services that you can use in this solution.",
+    "last_modified": "2026-02-09T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-machine-learning",
+      "fabric",
+      "azure-data-lake",
+      "azure-sql-database",
+      "power-platform",
+      "power-apps"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Generate documents from your data",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/generate-documents-from-your-data",
+    "summary": "Learn how to build a simple system to generate documents. It combines retrieval, summarization, and generation to support faster document drafting by using AI.",
+    "last_modified": "2025-12-01T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-cognitive-search",
+      "azure-cosmos-db",
+      "microsoft-foundry"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Hub-spoke network topology using Azure Virtual WAN",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture",
+    "summary": "Implement a hub-spoke topology that uses Azure Virtual WAN as the Microsoft-managed hub and has spoke virtual networks, branches, and remote users.",
+    "last_modified": "2026-08-12T00:00:00Z",
+    "categories": [
+      "networking",
+      "hybrid",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-wan",
+      "azure-virtual-network",
+      "azure-expressroute",
+      "azure-firewall"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Automate video analysis by using Azure Machine Learning and Azure Vision in Foundry Tools",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/analyze-video-computer-vision-machine-learning",
+    "summary": "Learn how to implement an architecture that automates video analysis by using Azure Machine Learning and Azure Vision in Foundry Tools.",
+    "last_modified": "2025-10-01T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "media",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-machine-learning",
+      "foundry-tools",
+      "azure-logic-apps",
+      "azure-data-lake-storage",
+      "fabric"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extend mainframes to digital channels by using standards-based REST APIs",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/extend-mainframes-rest-apis",
+    "summary": "Learn how the digital transformation architecture extends mainframe applications to Azure without disruptions or modifications to existing applications.",
+    "last_modified": "2025-03-20T00:00:00Z",
+    "categories": [
+      "integration",
+      "open-source"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-expressroute",
+      "azure-monitor",
+      "azure-redhat-openshift",
+      "power-platform",
+      "power-apps"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Apache Kafka migration to Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/hadoop/apache-kafka-migration",
+    "summary": "Learn about Apache Kafka and about ways to migrate a Kafka implementation to Azure by using Azure services like HDInsight and Event Hubs.",
+    "last_modified": "2023-11-08T00:00:00Z",
+    "categories": [
+      "migration",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-hdinsight",
+      "azure-cosmos-db",
+      "azure-data-lake-storage",
+      "azure-stream-analytics"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Optimize administration of SQL Server instances in on-premises and multicloud environments using Azure Arc",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/azure-arc-sql-server",
+    "summary": "Learn how to use Azure Arc for management, maintenance, and monitoring of SQL Server instances in on-premises and multicloud environments.",
+    "last_modified": "2022-07-26T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "databases",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-arc",
+      "sql-server",
+      "azure-kubernetes-service",
+      "azure-resource-manager",
+      "azure-sql-managed-instance"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Quantum computing integration with classical apps",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps",
+    "summary": "Learn how to integrate quantum work with classical applications by using direct quantum integration or workflow-orchestrated quantum integration patterns.",
+    "last_modified": "2026-08-19T00:00:00Z",
+    "categories": [
+      "compute",
+      "hybrid"
+    ],
+    "products": [
+      "azure",
+      "azure-quantum"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Data partitioning strategies",
+    "url": "https://learn.microsoft.com/azure/architecture/best-practices/data-partitioning-strategies",
+    "summary": "View guidance on separating data partitions to be managed and accessed separately in different services, such as Azure AI Search, Azure storage queues, and more.",
+    "last_modified": "2022-07-25T00:00:00Z",
+    "categories": [
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-table-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate IBM z/OS OLTP workloads to Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/ibm-zos-online-transaction-processing-azure",
+    "summary": "Migrate a z/OS online transaction processing (OLTP) workload to an Azure application that is cost effective, responsive, scalable, and adaptable.",
+    "last_modified": "2026-05-29T00:00:00Z",
+    "categories": [
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-front-door",
+      "azure-traffic-manager",
+      "azure-kubernetes-service",
+      "azure-managed-redis"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Data Factory baseline architecture in an Azure landing zone",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-baseline",
+    "summary": "Learn how to design and implement the medallion lakehouse architecture in an Azure landing zone by using Azure Data Factory, Azure Databricks, SQL Server, and Power BI.",
+    "last_modified": "2024-08-02T00:00:00Z",
+    "categories": [
+      "databases",
+      "storage",
+      "networking",
+      "security",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-key-vault",
+      "azure-databricks",
+      "azure-sql-database"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure hybrid options",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/hybrid-considerations",
+    "summary": "Learn about Azure hybrid solutions, including alternatives to deploy and host hybrid services on-premises, at the edge, in Azure, and in other clouds.",
+    "last_modified": "2024-03-04T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "iot"
+    ],
+    "products": [
+      "azure",
+      "azure-arc",
+      "azure-iot-edge",
+      "azure-stack-edge",
+      "azure-local",
+      "azure-stack-hub"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Map requests to tenants in a multitenant solution",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/multitenant/considerations/map-requests",
+    "summary": "This article describes the considerations for mapping requests to tenants in a multitenant solution.",
+    "last_modified": "2024-11-24T00:00:00Z",
+    "categories": [
+      "management-and-governance",
+      "web"
+    ],
+    "products": [
+      "azure"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extract and map information from unstructured content",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/multi-modal-content-processing",
+    "summary": "Learn how to build scalable systems for processing text, images, tables, and graphs with quality checks and human review for professional content workflows.",
+    "last_modified": "2025-12-19T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-cosmos-db",
+      "azure-container-apps",
+      "microsoft-foundry"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Massive-scale VWAN architecture design",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/architecture/massive-scale-azure-architecture",
+    "summary": "Learn about the architecture for a massive-scale Azure Virtual WAN deployment that has multiple hubs per region.",
+    "last_modified": "2024-11-07T00:00:00Z",
+    "categories": [
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-wan",
+      "azure-vm-scalesets",
+      "azure-expressroute"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Qlik to replicate mainframe and midrange data to Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-midrange-data-replication-azure-qlik",
+    "summary": "Learn how to use Qlik Replicate to migrate mainframe and midrange systems to the cloud or extend those systems by using cloud applications.",
+    "last_modified": "2026-05-29T00:00:00Z",
+    "categories": [
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-event-hubs",
+      "azure-data-lake",
+      "azure-databricks"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Virtual Desktop for Azure Local",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/azure-local-workload-virtual-desktop",
+    "summary": "Learn how to design Azure Virtual Desktop for Azure Local to provide a more secure and productive remote desktop experience for users.",
+    "last_modified": "2026-03-03T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-local",
+      "entra",
+      "entra-id",
+      "azure-virtual-desktop"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Unisys ClearPath Forward OS 2200 enterprise server virtualization on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/mainframe/virtualization-of-unisys-clearpath-forward-os-2200-enterprise-server-on-azure",
+    "summary": "Learn how to use virtualization technologies from Microsoft partner Unisys with an existing Unisys ClearPath Forward (CPF) Dorado enterprise server.",
+    "last_modified": "2025-04-02T00:00:00Z",
+    "categories": [
+      "databases",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines",
+      "azure-virtual-network",
+      "azure-expressroute"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Cache-Aside pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/cache-aside",
+    "summary": "Learn how to load data on demand into a cache, which can improve performance and maintain consistency between cached data and the underlying data store.",
+    "last_modified": "2025-09-11T00:00:00Z",
+    "categories": [
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-managed-redis"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Implement advanced monitoring for Foundry Models through a gateway",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/azure-openai-gateway-monitoring",
+    "summary": "Learn how to implement advanced monitoring scenarios for Foundry Models, like chargeback and auditing, through a gateway.",
+    "last_modified": "2025-03-28T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "microsoft-foundry",
+      "azure-api-management",
+      "entra",
+      "entra-id",
+      "azure-monitor"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Hybrid file services",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/hybrid-file-services",
+    "summary": "Use Azure File Sync and Azure Files to extend file services hosting capabilities across cloud and on-premises file share resources.",
+    "last_modified": "2026-06-05T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "storage"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-expressroute",
+      "azure-files",
+      "azure-storage-accounts"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Static Content Hosting pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/static-content-hosting",
+    "summary": "Deploy static content to a cloud-based storage service that can deliver them directly to the client.",
+    "last_modified": "2022-07-28T00:00:00Z",
+    "categories": [
+      "containers",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Azure Red Hat OpenShift in the financial services industry",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads",
+    "summary": "Learn how to use an Azure Red Hat OpenShift landing zone to create secure, resilient, and compliant solutions in a hybrid cloud environment.",
+    "last_modified": "2025-09-24T00:00:00Z",
+    "categories": [
+      "containers",
+      "hybrid",
+      "security",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-redhat-openshift"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Create a modern analytics architecture by using Azure Databricks",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
+    "summary": "Learn how to create a modern analytics architecture by using Azure Databricks and Data Lake Storage. Unify data, analytics, and AI workloads at any scale.",
+    "last_modified": "2026-03-31T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "analytics",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-databricks",
+      "fabric",
+      "power-platform",
+      "power-bi",
+      "azure-data-lake-storage"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Refactor mainframe computer systems that run Adabas & Natural",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/refactor-adabas-aks",
+    "summary": "Learn how to modernize mainframe computer systems that run Adabas & Natural and move them to the cloud.",
+    "last_modified": "2026-02-12T00:00:00Z",
+    "categories": [
+      "migration",
+      "databases",
+      "containers",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-expressroute",
+      "azure-managed-disks",
+      "azure-netapp-files"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use the many-models architecture approach to scale machine learning models",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
+    "summary": "Learn how to manage and deploy a many-models architecture by using Azure Machine Learning and compute clusters to scale machine learning models.",
+    "last_modified": "2025-01-28T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-data-lake",
+      "azure-databricks",
+      "azure-machine-learning",
+      "azure-synapse-analytics"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Data Factory enterprise hardened architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/architecture/azure-data-factory-enterprise-hardened",
+    "summary": "Learn how to design an enterprise-hardened workload for Azure Data Factory in an Azure landing zone to build robust and efficient data pipelines.",
+    "last_modified": "2024-07-31T00:00:00Z",
+    "categories": [
+      "databases",
+      "storage",
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-key-vault",
+      "azure-databricks",
+      "azure-sql-database"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy Microservices to Azure Container Apps",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/serverless/microservices-with-container-apps",
+    "summary": "Learn how to replatform and deploy existing Kubernetes microservice applications workloads to run in Azure Container Apps.",
+    "last_modified": "2025-11-05T00:00:00Z",
+    "categories": [
+      "developer-tools",
+      "containers"
+    ],
+    "products": [
+      "azure",
+      "azure-container-apps",
+      "azure-cosmos-db",
+      "azure-service-bus"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Enable machine learning inference on an Azure IoT Edge device",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
+    "summary": "Enable machine learning inference on an IoT Edge device. Scenarios include image classification, object detection, and body, face, and gesture analysis.",
+    "last_modified": "2024-10-29T00:00:00Z",
+    "categories": [
+      "iot",
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-iot-edge",
+      "azure-iot-hub"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use AI enrichment with image and text processing",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+    "summary": "Learn how to transform unstructured image and text data into full-text searchable content with Azure AI Search prebuilt skills and custom skills.",
+    "last_modified": "2025-09-30T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-blob-storage",
+      "azure-cognitive-search",
+      "azure-functions"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Azure IoT Hub to privately upload files to an Azure Storage account",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/iot/iot-private-file-upload",
+    "summary": "Learn how to use the Azure IoT Hub file upload feature to privately upload files to an Azure Storage account exposed through a firewall and custom domain.",
+    "last_modified": "2026-05-08T00:00:00Z",
+    "categories": [
+      "iot"
+    ],
+    "products": [
+      "azure",
+      "azure-iot-hub",
+      "azure-storage",
+      "azure-firewall",
+      "azure-virtual-network",
+      "azure-application-gateway"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Protect APIs by using Application Gateway and API Management",
+    "url": "https://learn.microsoft.com/azure/architecture/web-apps/api-management/architectures/protect-apis",
+    "summary": "Learn best practices for networking in Azure multitenant solutions, including hub-and-spoke topologies, virtual networks, and regional deployment strategies.",
+    "last_modified": "2025-07-17T00:00:00Z",
+    "categories": [
+      "web",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-api-management",
+      "azure-application-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build the second layer of defense by using Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/microsoft-defender-xdr-build-second-layer-defense",
+    "summary": "Enhance security in your IT environment by implementing Microsoft Defender XDR across applications and infrastructure to detect and respond to ransomware.",
+    "last_modified": "2026-05-28T00:00:00Z",
+    "categories": [
+      "integration",
+      "security"
+    ],
+    "products": [
+      "microsoft-defender",
+      "defender-office365",
+      "defender-for-cloud-apps",
+      "defender-identity",
+      "m365",
+      "mem"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Implement a secure hybrid network",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/dmz/secure-vnet-dmz",
+    "summary": "Learn how to deploy a secure hybrid network that extends an on-premises network to Azure by implementing a perimeter network called a DMZ.",
+    "last_modified": "2022-09-12T00:00:00Z",
+    "categories": [
+      "networking",
+      "security",
+      "hybrid"
+    ],
+    "products": [
+      "azure",
+      "azure-firewall",
+      "azure-load-balancer",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "GitOps for Azure Kubernetes Service",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/gitops-aks/gitops-blueprint-aks",
+    "summary": "Learn techniques for using GitOps principles to operate and manage an Azure Kubernetes Services (AKS) cluster. The solutions use Flux v2 and Argo CD.",
+    "last_modified": "2025-10-03T00:00:00Z",
+    "categories": [
+      "containers",
+      "devops",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "github"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Kubernetes Service (AKS) Baseline Architecture for AKS on Azure Local",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/aks-baseline",
+    "summary": "Learn how to design and implement a baseline architecture for Microsoft Azure Kubernetes Service (AKS) that runs on Azure Local.",
+    "last_modified": "2025-06-23T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "compute",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-local",
+      "azure-arc"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Azure Databricks to orchestrate MLOps",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/orchestrate-machine-learning-azure-databricks",
+    "summary": "Learn about an approach for machine learning operations (MLOps) that uses Azure Databricks to run model training and batch scoring.",
+    "last_modified": "2026-04-02T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-databricks"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Automate SAP workloads by using SUSE on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/sap-workload-automation-suse",
+    "summary": "The SUSE SAP automation solution speeds deployment of SAP infrastructure on Azure. Use it to bolster productivity and facilitate innovation.",
+    "last_modified": "2025-02-12T00:00:00Z",
+    "categories": [
+      "developer-tools",
+      "migration",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-files",
+      "azure-cloud-shell",
+      "azure-load-balancer",
+      "azure-virtual-network"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Automate PDF forms processing",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/automate-pdf-forms-processing",
+    "summary": "Use Azure services such as AI Document Intelligence, Azure Logic Apps, and Azure Functions to implement cost-effective and flexible automated PDF processing.",
+    "last_modified": "2025-01-10T00:00:00Z",
+    "categories": [
+      "media"
+    ],
+    "products": [
+      "azure",
+      "document-intelligence",
+      "foundry-tools",
+      "azure-logic-apps",
+      "azure-functions"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Virtual Machines baseline architecture in an Azure landing zone",
+    "url": "https://learn.microsoft.com/azure/architecture/virtual-machines/baseline-landing-zone",
+    "summary": "Learn how to build on the baseline architecture to address changes and expectations when you deploy it in an Azure landing zone.",
+    "last_modified": "2024-01-06T00:00:00Z",
+    "categories": [
+      "compute",
+      "migration",
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-bastion",
+      "azure-firewall",
+      "azure-log-analytics",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Azure Front Door to secure AKS workloads",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/aks-front-door/aks-front-door",
+    "summary": "Learn how to secure AKS workloads by using end-to-end TLS encryption, Azure Front Door Premium, an Azure Private Link service, and a Gateway API ingress implementation.",
+    "last_modified": "2025-02-14T00:00:00Z",
+    "categories": [
+      "containers",
+      "networking",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-front-door",
+      "azure-key-vault",
+      "azure-private-link",
+      "azure-container-registry",
+      "azure-kubernetes-service"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "IPv6 hub-spoke network topology",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/guide/ipv6-architecture",
+    "summary": "Learn how to transition a hub-and-spoke network topology in Azure so it supports IPv6, which creates a dual-stack network.",
+    "last_modified": "2024-02-09T00:00:00Z",
+    "categories": [
+      "networking",
+      "security",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-firewall",
+      "azure-virtual-network",
+      "azure-virtual-wan",
+      "azure-vpn-gateway"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Enterprise file shares with disaster recovery",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/file-storage/enterprise-file-shares-disaster-recovery",
+    "summary": "Learn how to implement resilient NetApp file shares. Failure of the primary Azure region causes automatic failover to the secondary Azure region.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "networking",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-netapp-files",
+      "entra",
+      "windows-server"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "SQL Server on Azure Virtual Machines with Azure NetApp Files",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/file-storage/sql-server-azure-netapp-files",
+    "summary": "Learn how to implement a high-bandwidth, low-latency solution for SQL Server workloads. Use Azure NetApp Files for enterprise-scale performance and reduced costs.",
+    "last_modified": "2025-09-03T00:00:00Z",
+    "categories": [
+      "databases",
+      "hybrid",
+      "migration",
+      "networking",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-netapp-files",
+      "azure-sqlserver-vm",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Improved-security access to App Service web apps from an on-premises network",
+    "url": "https://learn.microsoft.com/azure/architecture/web-apps/guides/networking/access-multitenant-web-app-from-on-premises",
+    "summary": "Set up improved-security private connectivity to an App Service web app or function app from an on-premises network or from within an Azure virtual network.",
+    "last_modified": "2024-10-13T00:00:00Z",
+    "categories": [
+      "security",
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-virtual-network",
+      "azure-private-link",
+      "azure-key-vault",
+      "azure-storage-accounts"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "IBM z/OS mainframe migration with Avanade AMT",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/avanade-amt-zos-migration",
+    "summary": "See how to use the Avanade Automated Migration Technology (AMT) framework to migrate IBM z/OS mainframe workloads to Azure.",
+    "last_modified": "2025-04-22T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-load-balancer",
+      "azure-sql-database",
+      "azure-virtual-machines",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate mainframe data tier to Azure with mLogica LIBER*IRIS",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform",
+    "summary": "Learn how mLogica LIBER*IRIS provides a proven solution for bulk data migration from a mainframe to Azure for enterprise workloads.",
+    "last_modified": "2026-04-08T00:00:00Z",
+    "categories": [
+      "databases",
+      "devops",
+      "migration",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-database-mysql",
+      "azure-database-postgresql",
+      "azure-cosmos-db",
+      "azure-sql-database",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Automate document classification in Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/automate-document-classification-durable-functions",
+    "summary": "Learn how to use the durable functions feature of Azure Functions as an automated document processing pipeline to classify documents by type.",
+    "last_modified": "2026-06-03T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-functions",
+      "microsoft-foundry",
+      "foundry-sdk",
+      "foundry-tools",
+      "azure-cognitive-search",
+      "document-intelligence"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use API gateways in microservices",
+    "url": "https://learn.microsoft.com/azure/architecture/microservices/design/gateway",
+    "summary": "An API gateway sits between clients and services and acts as a reverse proxy. Learn how to choose an API gateway technology for a microservice.",
+    "last_modified": "2025-02-01T00:00:00Z",
+    "categories": [
+      "web",
+      "developer-tools"
+    ],
+    "products": [
+      "azure",
+      "azure-application-gateway",
+      "azure-api-management"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Enterprise deployment that uses App Service Environment",
+    "url": "https://learn.microsoft.com/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-standard-deployment",
+    "summary": "Learn about the recommended architecture for deploying an enterprise application by using App Service Environment version 3 in Azure.",
+    "last_modified": "2024-12-04T00:00:00Z",
+    "categories": [
+      "management-and-governance",
+      "featured"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-application-gateway",
+      "azure-app-service",
+      "azure-firewall",
+      "azure-virtual-network",
+      "azure-private-link"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Securely managed web applications",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/fully-managed-secure-apps",
+    "summary": "Learn how to deploy secure applications by using the App Service Environment, Azure Application Gateway, and Web Application Firewall.",
+    "last_modified": "2025-06-20T00:00:00Z",
+    "categories": [
+      "security",
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-application-gateway",
+      "azure-sql-database",
+      "azure-vpn-gateway",
+      "azure-web-application-firewall"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Baseline Microsoft Foundry chat reference architecture in an Azure landing zone",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
+    "summary": "Learn about deploying the baseline Microsoft Foundry, Foundry Agent Service, Azure OpenAI in Foundry Models, and Azure App Service chat architecture in an Azure landing zone.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "web",
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-openai",
+      "foundry-tools",
+      "azure-app-service",
+      "azure-key-vault",
+      "azure-monitor",
+      "microsoft-foundry"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Virtual network connectivity options and spoke-to-spoke communication",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/hybrid-networking/virtual-network-peering",
+    "summary": "Compare virtual network peering and VPN gateways for Azure connectivity. Learn spoke-to-spoke communication patterns in hub-and-spoke architectures.",
+    "last_modified": "2025-09-16T00:00:00Z",
+    "categories": [
+      "networking",
+      "integration"
+    ],
+    "products": [
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-virtual-network",
+      "azure-vpn-gateway",
+      "virtual-network-manager"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "General mainframe refactor to Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
+    "summary": "Learn how to refactor general mainframe applications to run more cost-effectively and efficiently on Azure by using AKS or virtual machines.",
+    "last_modified": "2025-04-02T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "migration",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-files",
+      "azure-load-balancer",
+      "azure-sql-database",
+      "azure-storage",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "WordPress on App Service",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
+    "summary": "Learn how to use Azure Front Door, Azure App Service, and other Azure services to deploy a highly scalable and secure installation of WordPress.",
+    "last_modified": "2026-05-04T00:00:00Z",
+    "categories": [
+      "web",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-front-door",
+      "azure-load-balancer",
+      "azure-virtual-network",
+      "azure-app-service",
+      "azure-database-mysql"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Advanced Azure Kubernetes Service (AKS) microservices architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced",
+    "summary": "Learn about a scalable, secure AKS microservices architecture that builds on recommended AKS microservices baseline architectures and implementations.",
+    "last_modified": "2025-10-01T00:00:00Z",
+    "categories": [
+      "containers",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-application-gateway",
+      "azure-container-registry",
+      "azure-kubernetes-service",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Virtual Machines baseline architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/virtual-machines/baseline",
+    "summary": "Learn how to set up an environment that's configured to run a workload on Azure Virtual Machines.",
+    "last_modified": "2024-01-19T00:00:00Z",
+    "categories": [
+      "compute",
+      "migration",
+      "networking"
+    ],
+    "products": [
+      "azure",
+      "azure-bastion",
+      "azure-key-vault",
+      "azure-virtual-machines",
+      "azure-virtual-network",
+      "azure-vm-scalesets"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Migrate an Oracle database to Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/idea/topic-migrate-oracle-azure",
+    "summary": "Learn how to migrate an Oracle database and its applications to Azure. You can migrate to either Azure virtual machines or OD@A Exadata Database Service.",
+    "last_modified": "2024-10-29T00:00:00Z",
+    "categories": [
+      "databases",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines",
+      "azure-expressroute",
+      "azure-vpn-gateway"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Microsoft Fabric to design an enterprise BI solution",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/analytics/enterprise-bi-microsoft-fabric",
+    "summary": "Learn how to implement a pipeline that moves data from an on-premises data warehouse into Microsoft Fabric and transforms the data for analysis.",
+    "last_modified": "2025-11-01T00:00:00Z",
+    "categories": [
+      "analytics",
+      "databases",
+      "integration"
+    ],
+    "products": [
+      "fabric",
+      "azure",
+      "azure-blob-storage",
+      "entra",
+      "entra-id",
+      "power-platform",
+      "power-bi"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Microsoft Entra identity management and access management for AWS",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/aws/aws-azure-ad-security",
+    "summary": "Learn how Microsoft Entra ID can help secure and protect Amazon Web Services (AWS) identity management and account access. Discover Microsoft security solutions.",
+    "last_modified": "2025-10-13T00:00:00Z",
+    "categories": [
+      "identity"
+    ],
+    "products": [
+      "azure",
+      "entra",
+      "entra-id"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Microsoft Sentinel automated responses",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/microsoft-sentinel-automated-response",
+    "summary": "Use Microsoft Sentinel playbooks to generate automated responses and deliver intelligent security analytics for enterprises.",
+    "last_modified": "2024-09-20T00:00:00Z",
+    "categories": [
+      "migration",
+      "identity",
+      "security"
+    ],
+    "products": [
+      "microsoft-sentinel",
+      "entra",
+      "entra-id",
+      "azure",
+      "azure-logic-apps"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build workloads on spot virtual machines",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/spot/spot-eviction",
+    "summary": "Learn about best practices for how to build reliable workloads with Azure Spot Virtual Machines.",
+    "last_modified": "2025-01-28T00:00:00Z",
+    "categories": [
+      "compute"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Set up real-time sync of MongoDB Atlas data changes to Microsoft Fabric",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/analytics/sync-mongodb-atlas-fabric-analytics",
+    "summary": "Learn how to integrate MongoDB Atlas with Microsoft Fabric by using open mirroring to keep data tables in sync with operational data changes.",
+    "last_modified": "2026-03-10T00:00:00Z",
+    "categories": [
+      "analytics"
+    ],
+    "products": [
+      "fabric"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Map threats to your IT environment",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/map-threats-it-environment",
+    "summary": "Diagram the IT environment of your organization and develop a threat map to plan and build your defensive layer of security. This article is the second in a part of a series.",
+    "last_modified": "2024-09-18T00:00:00Z",
+    "categories": [
+      "integration",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "office-365"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Local baseline reference architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/azure-local-baseline",
+    "summary": "Learn how to design Azure Local for highly available virtualized and containerized workloads, focusing on reliability and security.",
+    "last_modified": "2025-10-13T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-local",
+      "azure-arc",
+      "azure-key-vault",
+      "azure-monitor",
+      "microsoft-defender",
+      "defender-for-cloud"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Local storage switchless architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/azure-local-switchless",
+    "summary": "Learn how to design Azure Local infrastructure by using a storage switchless architecture, with a focus on reliability, security, and hybrid workload management.",
+    "last_modified": "2025-10-13T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-local",
+      "azure-arc",
+      "azure-key-vault",
+      "azure-monitor",
+      "microsoft-defender",
+      "defender-for-cloud"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Geode pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/geodes",
+    "summary": "Deploy backend services into a set of geographical nodes, each of which can service any client request in any region.",
+    "last_modified": "2024-03-18T00:00:00Z",
+    "categories": [
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-cosmos-db"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Integrate Azure and Microsoft Defender XDR security services",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/microsoft-365-defender-security-integrate-azure",
+    "summary": "Integrate security solutions from Azure and Microsoft 365 to create robust security for your hybrid and cloud IT environments. This article is part of a series.",
+    "last_modified": "2024-09-20T00:00:00Z",
+    "categories": [
+      "integration",
+      "security"
+    ],
+    "products": [
+      "microsoft-sentinel",
+      "azure",
+      "azure-monitor",
+      "microsoft-defender",
+      "defender-for-cloud",
+      "azure-log-analytics",
+      "azure-network-watcher"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Mainframe file replication and sync on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication",
+    "summary": "Learn about several options for moving, converting, transforming, and storing mainframe and midrange file system data on-premises and in Azure.",
+    "last_modified": "2026-05-29T00:00:00Z",
+    "categories": [],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-data-lake",
+      "azure-sql-database",
+      "azure-storage",
+      "azure-virtual-machines"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Design a secure research environment for regulated data",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/secure-compute-for-research",
+    "summary": "Learn how to design an architecture on Azure for a regulated environment that allows researchers to access sensitive data.",
+    "last_modified": "2026-06-16T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "compute",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-data-science-vm",
+      "azure-machine-learning",
+      "fabric"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy AD DS in an Azure virtual network",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/identity/adds-extend-domain",
+    "summary": "Learn how to extend an on-premises Active Directory domain to Azure to provide distributed authentication services in hybrid cloud environments.",
+    "last_modified": "2026-06-16T00:00:00Z",
+    "categories": [
+      "identity",
+      "hybrid"
+    ],
+    "products": [
+      "entra",
+      "azure",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "SAP deployment on Azure by using an Oracle database",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/sap-production",
+    "summary": "Learn how to deploy SAP NetWeaver with Oracle Database on Azure in a high-availability (HA) architecture by using availability zones and Data Guard.",
+    "last_modified": "2026-05-07T00:00:00Z",
+    "categories": [
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-expressroute",
+      "azure-sap",
+      "azure-virtual-machines",
+      "azure-virtual-network",
+      "azure-netapp-files"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Image classification on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/intelligent-apps-image-processing",
+    "summary": "Learn how to build image classification into your applications by using Azure services such as Azure Content Understanding and Azure Functions.",
+    "last_modified": "2026-04-29T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "media"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "foundry-sdk",
+      "azure-blob-storage",
+      "azure-cosmos-db",
+      "azure-event-grid",
+      "azure-functions"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy and operate apps with AKS enabled by Azure Arc on Azure Local",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
+    "summary": "Build containerized app deployment pipelines for AKS on Azure Local with Azure Arc and GitOps. Learn about Flux automation for hybrid Kubernetes clusters.",
+    "last_modified": "2025-04-28T00:00:00Z",
+    "categories": [
+      "containers",
+      "hybrid",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-local",
+      "azure-arc",
+      "github",
+      "azure-pipelines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Dynamic AI agents at scale pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/ai-agents-at-scale",
+    "summary": "Learn how to dynamically select and orchestrate AI agents from a pool by using Microsoft Foundry, Azure AI Search, and Azure OpenAI to build multiagent systems.",
+    "last_modified": "2026-05-20T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-cognitive-search",
+      "azure-openai",
+      "microsoft-foundry",
+      "azure-cache-redis",
+      "azure-monitor"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Deploy and operate apps with AKS enabled by Azure Arc on Azure Local",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
+    "summary": "Build containerized app deployment pipelines for AKS on Azure Local with Azure Arc and GitOps. Learn about Flux automation for hybrid Kubernetes clusters.",
+    "last_modified": "2025-04-28T00:00:00Z",
+    "categories": [
+      "containers",
+      "hybrid",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-local",
+      "azure-arc",
+      "github",
+      "azure-pipelines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Replicate mainframe and midrange data to Azure by using RDRS",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs",
+    "summary": "Learn how to use RDRS, a mainframe data replication solution, to migrate data to and from multiple Azure data platform services.",
+    "last_modified": "2025-04-09T00:00:00Z",
+    "categories": [
+      "migration",
+      "integration",
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-database-migration",
+      "azure-functions",
+      "azure-logic-apps",
+      "azure-sql-database",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "AI inferencing with Silk virtual SAN",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
+    "summary": "Run real-time AI inferencing on live data without compromising stability or performance by using a Silk Cloud Data Platform virtual SAN deployed on Azure IaaS.",
+    "last_modified": "2026-08-31T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-machine-learning",
+      "fabric",
+      "azure-kubernetes-service",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build real-time monitoring and observable systems for media",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/monitoring/monitoring-observable-systems-media",
+    "summary": "Learn how to build scalable real-time monitoring architecture for media streaming by using Azure Event Hubs, Fabric eventstreams, and Data Activator.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "media",
+      "ai-machine-learning",
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-data-explorer",
+      "azure-functions",
+      "fabric",
+      "azure-blob-storage",
+      "azure-event-hubs"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Multitier web application built for high availability and disaster recovery",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/infrastructure/multi-tier-app-disaster-recovery",
+    "summary": "Learn how to create a resilient multitier web application built for high availability and disaster recovery on Azure by using VMs.",
+    "last_modified": "2026-04-03T00:00:00Z",
+    "categories": [
+      "web",
+      "featured"
+    ],
+    "products": [
+      "azure",
+      "azure-arc",
+      "sql-server",
+      "windows"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Pipes and Filters pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/pipes-and-filters",
+    "summary": "Break down a task that performs complex processing into a series of separate elements that can be reused or reordered.",
+    "last_modified": "2024-04-10T00:00:00Z",
+    "categories": [
+      "compute"
+    ],
+    "products": [
+      "azure",
+      "azure-blob-storage",
+      "azure-functions",
+      "azure-queue-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Cross-region resiliency for SQL TDE with Azure Key Vault Managed HSM",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/secure-sql-managed-instance-managed-hardware-security-module",
+    "summary": "Learn about a resilient deployment pattern for SQL Managed Instance. This solution highlights how Key Vault Managed HSM stores customer-managed TDE protector keys.",
+    "last_modified": "2026-05-11T00:00:00Z",
+    "categories": [
+      "databases",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-sql-managed-instance",
+      "azure-key-vault"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Run SAP BW/4HANA with Linux virtual machines on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/sap/run-sap-bw4hana-with-linux-virtual-machines",
+    "summary": "Learn about the SAP BW/4HANA application tier and how it's suitable for a high availability, small-scale production environment of SAP BW/4HANA on Azure.",
+    "last_modified": "2026-06-18T00:00:00Z",
+    "categories": [
+      "databases",
+      "compute",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-bastion",
+      "azure-managed-disks",
+      "azure-virtual-machines",
+      "azure-virtual-network",
+      "azure-sap"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Ingestion, ETL, and stream processing pipelines with Azure Databricks and Delta Lake",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/ingest-etl-stream-with-adb",
+    "summary": "Create ETL pipelines for batch and streaming data with Azure Databricks to simplify data lake ingestion at any scale.",
+    "last_modified": "2022-07-13T00:00:00Z",
+    "categories": [
+      "analytics",
+      "iot",
+      "databases",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-databricks",
+      "azure-data-lake-storage",
+      "azure-iot-hub",
+      "azure-data-factory",
+      "azure-event-hubs"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Arc hybrid management and deployment for Kubernetes clusters",
+    "url": "https://learn.microsoft.com/azure/architecture/hybrid/arc-hybrid-kubernetes",
+    "summary": "Learn how Azure Arc extends Kubernetes cluster management and configuration across customer data centers, edge locations, and multiple cloud environments.",
+    "last_modified": "2025-01-31T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "management-and-governance",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-arc",
+      "azure-kubernetes-service",
+      "azure-monitor",
+      "azure-policy",
+      "azure-rbac"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build a multiple-agent workflow automation solution by using Microsoft Agent Framework",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/multiple-agent-workflow-automation",
+    "summary": "Learn how to design and deploy scalable multi\u2011agent automation infrastructure by using Microsoft Agent Framework, Azure Container Apps, and Foundry Tools.",
+    "last_modified": "2026-06-08T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-container-apps",
+      "foundry-tools",
+      "azure-cosmos-db",
+      "microsoft-foundry",
+      "agent-framework"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extract, transform, and load (ETL)",
+    "url": "https://learn.microsoft.com/azure/architecture/data-guide/relational-data/etl",
+    "summary": "Learn about extract, transform, load (ETL) and extract, load, transform (ELT) data transformation pipelines, and how to use control flows and data flows.",
+    "last_modified": "2025-09-15T00:00:00Z",
+    "categories": [
+      "databases",
+      "integration"
+    ],
+    "products": [
+      "fabric",
+      "azure",
+      "azure-data-factory"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Azure Data Factory mission-critical architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/databases/architecture/azure-data-factory-mission-critical",
+    "summary": "Learn how to design a mission-critical workload for Azure Data Factory in an Azure landing zone to build robust and efficient data pipelines.",
+    "last_modified": "2024-07-31T00:00:00Z",
+    "categories": [
+      "databases",
+      "storage",
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-key-vault",
+      "azure-databricks",
+      "azure-sql-database",
+      "azure-container-apps"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Design interservice communication for microservices",
+    "url": "https://learn.microsoft.com/azure/architecture/microservices/design/interservice-communication",
+    "summary": "Learn about the tradeoffs between asynchronous messaging versus synchronous APIs for communication between microservices and some challenges in communication.",
+    "last_modified": "2022-07-26T00:00:00Z",
+    "categories": [
+      "integration",
+      "developer-tools"
+    ],
+    "products": [
+      "azure",
+      "azure-devops"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Data warehousing and analytics",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/data/data-warehouse",
+    "summary": "This example demonstrates a data pipeline that integrates large amounts of data from multiple sources into a unified analytics platform in Azure.",
+    "last_modified": "2022-11-17T00:00:00Z",
+    "categories": [
+      "analytics",
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-data-lake-storage",
+      "azure-cosmos-db",
+      "azure-data-factory",
+      "azure-sql-database",
+      "azure-table-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Virtual WAN architecture optimized for department-specific requirements",
+    "url": "https://learn.microsoft.com/azure/architecture/networking/architecture/performance-security-optimized-vwan",
+    "summary": "Learn how to design a single network that has varying security and performance requirements.",
+    "last_modified": "2024-09-20T00:00:00Z",
+    "categories": [
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-virtual-wan",
+      "azure-expressroute",
+      "azure-virtual-network"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Computer forensics chain of custody in Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/forensics/",
+    "summary": "Learn how to create an infrastructure and workflow to help ensure a valid digital evidence chain of custody (CoC) for computer forensics in Azure.",
+    "last_modified": "2026-04-10T00:00:00Z",
+    "categories": [
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-automation",
+      "azure-key-vault",
+      "azure-storage-accounts"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Valet Key pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/patterns/valet-key",
+    "summary": "Use a token or key that provides clients with restricted direct access to a specific resource or service.",
+    "last_modified": "2024-05-08T00:00:00Z",
+    "categories": [
+      "compute",
+      "web"
+    ],
+    "products": [
+      "azure",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build portable applications with adaptive apps",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/adaptive-apps",
+    "summary": "See how adaptive apps can operate across diverse environments and conditions, including disconnected, sovereign cloud, on-premises, and hybrid topologies.",
+    "last_modified": "2026-08-03T00:00:00Z",
+    "categories": [
+      "hybrid",
+      "open-source",
+      "migration"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-arc",
+      "azure-local"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "High-volume batch transaction processing",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/process-batch-transactions",
+    "summary": "Use Azure Kubernetes Service (AKS) and Azure Service Bus to implement high-volume batch transaction processing.",
+    "last_modified": "2022-07-25T00:00:00Z",
+    "categories": [
+      "compute",
+      "hybrid",
+      "migration",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-kubernetes-service",
+      "azure-service-bus",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Move archive data from mainframe systems to Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/move-archive-data-mainframes",
+    "summary": "Learn about a reference architecture that shows how to move data from mainframe and midrange systems to Azure.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "migration",
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-storage",
+      "azure-files",
+      "azure-blob-storage",
+      "azure-data-box-family"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "WordPress on Azure Kubernetes Service",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/infrastructure/wordpress-container",
+    "summary": "Learn how to use Azure Kubernetes Service (AKS) to deploy a highly scalable and secure installation of WordPress for large, storage-intensive applications.",
+    "last_modified": "2026-05-04T00:00:00Z",
+    "categories": [
+      "web",
+      "containers",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-managed-redis",
+      "azure-front-door",
+      "azure-kubernetes-service",
+      "azure-load-balancer",
+      "azure-netapp-files"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Stream processing with Azure Stream Analytics",
+    "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
+    "summary": "This reference architecture shows an end-to-end stream processing pipeline, which ingests data, correlates records, and calculates a rolling average.",
+    "last_modified": "2022-07-28T00:00:00Z",
+    "categories": [
+      "analytics",
+      "databases"
+    ],
+    "products": [
+      "azure",
+      "azure-cosmos-db",
+      "azure-event-hubs",
+      "azure-monitor",
+      "azure-stream-analytics"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Baseline highly available zone-redundant web application",
+    "url": "https://learn.microsoft.com/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant",
+    "summary": "Learn about a baseline reference architecture for a network secured, highly available, and zone-redundant Azure App Service web application.",
+    "last_modified": "2025-12-12T00:00:00Z",
+    "categories": [
+      "web",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-application-gateway",
+      "azure-storage",
+      "azure-sql-database",
+      "azure-private-link",
+      "azure-virtual-network",
+      "azure-monitor"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Minimize coordination",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/design-principles/minimize-coordination",
+    "summary": "Follow these recommendations to improve scalability by minimizing coordination between application services.",
+    "last_modified": "2022-01-30T00:00:00Z",
+    "categories": [
+      "databases",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-storage",
+      "azure-sql-database",
+      "azure-cosmos-db"
+    ],
+    "content_type": "architecture"
+  }
+]

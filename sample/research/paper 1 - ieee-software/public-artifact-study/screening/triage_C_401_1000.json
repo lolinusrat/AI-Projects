@@ -1,0 +1,2920 @@
+{
+ "auto_exclude": [
+  {
+   "pos": 402,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-456qxnhdqitai",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 403,
+   "url": "https://learn.microsoft.com/azure/architecture/patterns/cache-aside",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 404,
+   "url": "https://partners.amazonaws.com/partners/0010h00001cC8DIAA0",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 406,
+   "url": "https://aws.amazon.com/solutions/guidance/operating-mainframe-applications-in-the-cloud-with-aws-mainframe-modernization",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 407,
+   "url": "https://partners.amazonaws.com/partners/0010L00001oAughQAC",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 408,
+   "url": "https://cloud.google.com/architecture/migration-to-google-cloud-optimizing-your-environment",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 409,
+   "url": "https://youtu.be/zhCNn7v7mvs",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 410,
+   "url": "https://youtu.be/qIO_54vJ_JI",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 412,
+   "url": "https://partners.amazonaws.com/partners/0010h00001jFSUgAAO",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 414,
+   "url": "https://youtu.be/uhrheMJTV4A",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 417,
+   "url": "https://partners.amazonaws.com/partners/0018a00001u6mXYAAY",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 418,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-migrations-framework",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 419,
+   "url": "https://partners.amazonaws.com/partners/001E000001GhnGHIAZ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 420,
+   "url": "https://cloud.google.com/architecture/blueprints/security-foundations/authentication-authorization",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 425,
+   "url": "https://partners.amazonaws.com/partners/0010L00001rDiZkQAK",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 426,
+   "url": "https://d1.awsstatic.com/whitepapers/connect-lex43c2-patch-status-check.pdf",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 431,
+   "url": "https://cloud.google.com/architecture/storage",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 437,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/monitoring/monitoring-observable-systems-media",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 440,
+   "url": "https://partners.amazonaws.com/partners/0018W0000236gq6QAA",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 442,
+   "url": "https://partners.amazonaws.com/partners/001aq000006yL2xAAE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 443,
+   "url": "https://partners.amazonaws.com/partners/001E000000Rp5QhIAJ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 446,
+   "url": "https://youtu.be/ckrwyijiJ7U",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 450,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-rgdkqf4fuz5fk",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 451,
+   "url": "https://youtu.be/ruOhUEooJH0",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 456,
+   "url": "https://cloud.google.com/architecture/identity/federating-gcp-with-azure-active-directory",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 458,
+   "url": "https://youtu.be/CE03UMddoYU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 460,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/vmware-cloud-on-aws-networking-ra.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 461,
+   "url": "https://youtu.be/fppIOuRMI2g",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 466,
+   "url": "https://partners.amazonaws.com/partners/0018W00002UMsjtQAD",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 468,
+   "url": "https://youtu.be/VJZsgsY_sXY",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 470,
+   "url": "https://partners.amazonaws.com/partners/0010L00001skMi5QAE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 473,
+   "url": "https://cloud.google.com/architecture/partners/using-cohesity-with-cloud-storage-for-enterprise-hybrid-data-protection",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 474,
+   "url": "https://partners.amazonaws.com/partners/001E0000015pgFUIAY",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 475,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-database-rehost-tools",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 479,
+   "url": "https://docs.aws.amazon.com/solutions/multi-region-resilient-microservice-on-aws",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 482,
+   "url": "https://partners.amazonaws.com/partners/001E000000Rl0yQIAR",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 484,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-dm22v3jqfp7wy",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 486,
+   "url": "https://partners.amazonaws.com/partners/001E000001EVQ18IAH",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 490,
+   "url": "https://learn.microsoft.com/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 492,
+   "url": "https://partners.amazonaws.com/partners/0018W00002YjUQcQAN",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 493,
+   "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/hybrid-networking/troubleshoot-vpn",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 500,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-k7di34vsndll4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 512,
+   "url": "https://partners.amazonaws.com/partners/0010h00001jFJwuAAG",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 513,
+   "url": "https://partners.amazonaws.com/partners/0018W00001wuoGUQAY",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 515,
+   "url": "https://cloud.google.com/architecture/import-logs-from-storage-to-logging",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 516,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/5g-with-aws-ra.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 517,
+   "url": "https://cloud.google.com/architecture/migration-to-gcp-getting-started",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 525,
+   "url": "https://partners.amazonaws.com/partners/001E000000muV5PIAU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 529,
+   "url": "https://youtu.be/t8JCvcnFX10",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 532,
+   "url": "https://youtu.be/_cca2eNePC4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 533,
+   "url": "https://youtu.be/zQp8fwTBmNU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 535,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-cnmumavgxtmfk",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 537,
+   "url": "https://youtu.be/jN2RBaQlRBE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 544,
+   "url": "https://partners.amazonaws.com/partners/0010L00001rFYIPQA4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 552,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/aurora-postgresql-integration",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 557,
+   "url": "https://youtu.be/A4Lfk1Zz1dE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 558,
+   "url": "https://aws.amazon.com/backup",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 559,
+   "url": "https://partners.amazonaws.com/partners/0010h00001jCqKxAAK",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 562,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-2yil74chd7ihg",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 572,
+   "url": "https://partners.amazonaws.com/partners/001E000000Rp5HlIAJ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 575,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-retiring-applications",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 576,
+   "url": "https://partners.amazonaws.com/partners/001aq00000B1cRXAAZ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 577,
+   "url": "https://partners.amazonaws.com/partners/0010h00001jDVHVAA4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 579,
+   "url": "https://youtu.be/qi017F1UwvM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 580,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-g2z4sty2o5ejk",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 581,
+   "url": "https://partners.amazonaws.com/partners/0010h00001ZXZxuAAH",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 582,
+   "url": "https://youtu.be/RbD0uK1lmz4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 584,
+   "url": "https://partners.amazonaws.com/partners/001E000000mFll6IAC",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 587,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-aspnet-web-services",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 589,
+   "url": "https://aws.amazon.com/migration-evaluator",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 591,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-bzbjyoimlxgtw",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 594,
+   "url": "https://partners.amazonaws.com/partners/001E000001OLKzqIAH",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 595,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-ngm4p6nmdytky",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 598,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-nfkvn2vccdnq2",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 602,
+   "url": "https://youtu.be/VuoMhsYON1E",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 604,
+   "url": "https://youtu.be/yPV-3vjHshk",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 605,
+   "url": "https://cloud.google.com/architecture/import-logs-from-storage-to-logging/deployment",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 606,
+   "url": "https://partners.amazonaws.com/partners/001E000000rUvzEIAS",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 609,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-iif2uxswgipew",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 610,
+   "url": "https://partners.amazonaws.com/partners/0010L00001maz2iQAA",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 613,
+   "url": "https://partners.amazonaws.com/partners/0010h00001jFFd8AAG",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 617,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-nnf5vdcvf4ws4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 619,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-wky5ywoz3bxay",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 622,
+   "url": "https://partners.amazonaws.com/partners/0018W000025qKlYQAU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 624,
+   "url": "https://youtu.be/dQF2wj7syxE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 625,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-cm7gfeoj34lqq",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 626,
+   "url": "https://www.youtube.com/watch?v=VcSQu-bca-M",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 627,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/data/data-warehouse",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 629,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-large-scale-migrations",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 631,
+   "url": "https://youtu.be/3gfJhL5jcww",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 632,
+   "url": "https://partners.amazonaws.com/partners/0010h00001e9PEWAA2",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 634,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-qr4lokt4ueeu2",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 638,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-vql53fqpegg3i",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 639,
+   "url": "https://partners.amazonaws.com/partners/001E000000UfZCmIAN",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 643,
+   "url": "https://youtu.be/yPJf85tjv6M",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 644,
+   "url": "https://youtu.be/V6rYfjJG3BE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 646,
+   "url": "https://partners.amazonaws.com/partners/0018a00001oEVQBAA4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 647,
+   "url": "https://partners.amazonaws.com/partners/0018a00001qnJ2sAAE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 648,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-multicloud",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 649,
+   "url": "https://youtu.be/ec6j-MaOSUc",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 650,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-5ekalptsjxolq",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 651,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-jn2l7wa5hwzqk",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 652,
+   "url": "https://youtu.be/DrkaU99l9S8",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 657,
+   "url": "https://youtu.be/6oPHw7rT9OI",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 659,
+   "url": "https://partners.amazonaws.com/partners/0018W00002FlOK9QAN",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 660,
+   "url": "https://partners.amazonaws.com/partners/0010L00001ocCKAQA2",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 662,
+   "url": "https://partners.amazonaws.com/partners/0010L00001pAelNQAS",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 664,
+   "url": "https://partners.amazonaws.com/partners/0018W00001wvdq2QAA",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 669,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-atvmgiwxc3qgs",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 671,
+   "url": "https://partners.amazonaws.com/partners/0010h00001d27QeAAI",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 676,
+   "url": "https://partners.amazonaws.com/partners/0018a00001u6pCaAAI",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 678,
+   "url": "https://partners.amazonaws.com/partners/0018W000025qXnCQAU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 680,
+   "url": "https://partners.amazonaws.com/partners/0018a00001ort3LAAQ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 682,
+   "url": "https://youtu.be/Dp3YAxFp-YM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 683,
+   "url": "https://d1.awsstatic.com/whitepapers/running-adobe-creative-cloud-on-amazon-appstream.pdf",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 686,
+   "url": "https://partners.amazonaws.com/partners/0010L00001pCUggQAG",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 688,
+   "url": "https://partners.amazonaws.com/partners/0010h00001jCsRJAA0",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 691,
+   "url": "https://docs.aws.amazon.com/solutions/game-server-hosting-using-agones-and-open-match-on-amazon-eks",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 696,
+   "url": "https://youtu.be/JYeXbUdFOdw",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 698,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/gitops-aks/gitops-blueprint-aks",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 702,
+   "url": "https://partners.amazonaws.com/partners/001E000000olOHuIAM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 704,
+   "url": "https://partners.amazonaws.com/partners/001aq00000Gg5wYAAR",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 708,
+   "url": "https://partners.amazonaws.com/partners/0010h00001eAnC0AAK",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 710,
+   "url": "https://youtu.be/nPVkewp8-vo",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 713,
+   "url": "https://partners.amazonaws.com/partners/001E000001eMo9dIAC",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 715,
+   "url": "https://partners.amazonaws.com/partners/0010h00001doYlqAAE",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 716,
+   "url": "https://youtu.be/oOeJno-z6XA",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 719,
+   "url": "https://partners.amazonaws.com/partners/0010L00001o9mQDQAY",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 721,
+   "url": "https://partners.amazonaws.com/partners/0018a00001lTbLVAA0",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 723,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-x7iv2w3r4deky",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 724,
+   "url": "https://partners.amazonaws.com/partners/001E000000Rp5QNIAZ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 727,
+   "url": "https://partners.amazonaws.com/partners/001E000001d9qQQIAY",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 736,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-vo3yo7itpfxdg",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 738,
+   "url": "https://d1.awsstatic.com/whitepapers/jpx-arrownet-connection-implementation-guide.pdf",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 739,
+   "url": "https://partners.amazonaws.com/partners/0010h00001e92OiAAI",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 740,
+   "url": "https://partners.amazonaws.com/partners/001E000000wqI1HIAU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 742,
+   "url": "https://partners.amazonaws.com/partners/001E0000011ZoqWIAS",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 747,
+   "url": "https://partners.amazonaws.com/partners/0018W00002XlL76QAF",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 750,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-oracle-database-homogeneous-migration",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 752,
+   "url": "https://partners.amazonaws.com/partners/0010h00001aBsX7AAK",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 757,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-3t4bect5nb4i4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 758,
+   "url": "https://youtu.be/W96L6ICcF3s",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 760,
+   "url": "https://youtu.be/Cw26CrJUqv8",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 761,
+   "url": "https://partners.amazonaws.com/partners/0018W00002AzGTOQA3",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 764,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/hybrid-connectivity-to-transit-gateway-ra.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 767,
+   "url": "https://cloud.google.com/architecture/framework/performance-optimization/continuously-monitor-and-improve-performance",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 769,
+   "url": "https://cloud.google.com/architecture/oracle-workloads",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 772,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-waapo3vlxej2o",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 773,
+   "url": "https://partners.amazonaws.com/partners/001E000000NaBHNIA3",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 775,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-3f6cw5exiwtoo",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 777,
+   "url": "https://partners.amazonaws.com/partners/0010h00001eAnYyAAK",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 779,
+   "url": "https://docs.aws.amazon.com/solutions/building-saas-applications-on-amazon-eks-using-gitops",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 780,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-hs5wkw35znjli",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 781,
+   "url": "https://youtu.be/GOLFuz-h9yc",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 783,
+   "url": "https://partners.amazonaws.com/partners/001E000000UfabuIAB",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 787,
+   "url": "https://partners.amazonaws.com/partners/0018W00002UJPSKQA5",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 789,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/file-storage/oracle-azure-netapp-files",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 791,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-txyyk27uo54fy",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 794,
+   "url": "https://youtu.be/YqI-npkB8I4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 795,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-nybsd7lzcdqfy",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 799,
+   "url": "https://partners.amazonaws.com/partners/0018a00001kOBXhAAO",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 800,
+   "url": "https://partners.amazonaws.com/partners/0010h00001ifCHbAAM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 802,
+   "url": "https://partners.amazonaws.com/partners/0010h00001cC3z3AAC",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 805,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-lxhx3d35gywv6",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 808,
+   "url": "https://youtu.be/mKZw29_UtoU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 809,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-46yxxfomj557m",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 810,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-chfccy44zbxdw",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 812,
+   "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 813,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/migrate-ibm-i-series-to-azure-with-skytap",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 816,
+   "url": "https://partners.amazonaws.com/partners/001E0000013JZMwIAO",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 819,
+   "url": "https://docs.aws.amazon.com/solutions/load-balancing-advertising-real-time-bidding-traffic-with-haproxy-on-aws",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 820,
+   "url": "https://partners.amazonaws.com/partners/0010h00001d4dkkAAA",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 824,
+   "url": "https://youtu.be/mT4KDGRgo4k",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 826,
+   "url": "https://youtu.be/S3G4pb-x8tQ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 828,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/horizon7-on-vmc-with-fsx.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 831,
+   "url": "https://partners.amazonaws.com/partners/0010h00001d2CSiAAM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 832,
+   "url": "https://cloud.google.com/architecture/google-cloud-pci-gke-review.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 834,
+   "url": "https://partners.amazonaws.com/partners/0010h00001aQMmWAAW",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 836,
+   "url": "https://partners.amazonaws.com/partners/001aq0000087CXhAAM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 837,
+   "url": "https://partners.amazonaws.com/partners/001E0000018XsAmIAK",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 839,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-4argyavdxc6vs",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 841,
+   "url": "https://d1.awsstatic.com/whitepapers/oracle-postgres-cdc-monitoring-aws-dms.pdf",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 843,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/multi-region-custom-domain-appsync-proxy-api-ra.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 844,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-abqxd6uqqpsju",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 849,
+   "url": "https://cloud.google.com/architecture/disaster-recovery/product-commitments/version_2022_01_10",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 855,
+   "url": "https://partners.amazonaws.com/partners/001E000000Rp5QUIAZ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 857,
+   "url": "https://docs.aws.amazon.com/solutions/network-security-on-aws",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 858,
+   "url": "https://youtu.be/6YVjzD-70p4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 860,
+   "url": "https://partners.amazonaws.com/partners/0010h00001dplhuAAA",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 861,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 865,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-thhk7gfyfozto",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 866,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-lpfssron32nrq",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 867,
+   "url": "https://cloud.google.com/architecture/identity/federating-gcp-with-active-directory-introduction",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 869,
+   "url": "https://partners.amazonaws.com/partners/0010L00001rFgqLQAS",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 870,
+   "url": "https://cloud.google.com/architecture/logging-on-premises-resources-with-bindplane",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 871,
+   "url": "https://youtu.be/53sUjFv9ByI",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 874,
+   "url": "https://partners.amazonaws.com/partners/0010L00001w1JC3QAM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 875,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-pzt5r2kg6mmmg",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 878,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-vpfydamjsxm7w",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 879,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/postgresql-query-tuning",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 881,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-ocm",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 882,
+   "url": "https://docs.aws.amazon.com/solutions/ecommerce-migration-with-hcl-commerce-cloud-on-aws",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 885,
+   "url": "https://learn.microsoft.com/azure/architecture/patterns/leader-election",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 886,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-uxmx6qc75y3m2",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 889,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-s7tm7p4h4vrri",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 894,
+   "url": "https://youtu.be/Dxq_U1TNx1s",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 895,
+   "url": "https://partners.amazonaws.com/partners/001E000001V8Gy9IAF",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 896,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-product-development",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 897,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-oegxc7drsk7yu",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 903,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-35mlzsx5pkb4y",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 904,
+   "url": "https://cloud.google.com/architecture/migrate-across-regions/prepare-data-and-batch-workloads",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 907,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 909,
+   "url": "https://partners.amazonaws.com/partners/0010h00001fuO1GAAU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 913,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/networking/split-brain-dns",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 914,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-5yrywlqxv26eq",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 915,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-7ubtcqkhohobs",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 919,
+   "url": "https://partners.amazonaws.com/partners/001E000000fdzeRIAQ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 924,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-vdi",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 925,
+   "url": "https://youtu.be/WS2Qgx0qgCM",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 926,
+   "url": "https://youtu.be/iKYvG5aiIn8",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 928,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/cloudfront-real-time-monitoring-ra.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 929,
+   "url": "https://partners.amazonaws.com/partners/0010h00001jFPmzAAG",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 930,
+   "url": "https://partners.amazonaws.com/partners/001E000000Rp5GaIAJ",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 932,
+   "url": "https://youtu.be/ZNt9qI_LlPk",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 933,
+   "url": "https://docs.aws.amazon.com/solutions/using-google-tag-manager-for-server-side-website-analytics-on-aws",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 934,
+   "url": "https://youtu.be/ZCj2wuKBBu4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 940,
+   "url": "https://partners.amazonaws.com/partners/0010h00001hfV3QAAU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 941,
+   "url": "https://partners.amazonaws.com/partners/0010L00001jQ350QAC",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 942,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-6ewv53apjpglw",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 947,
+   "url": "https://youtu.be/QJZHs1CSxu0",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 949,
+   "url": "https://youtu.be/3E6nTFzYdxc",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 951,
+   "url": "https://partners.amazonaws.com/partners/001E000000mu8SZIAY",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 953,
+   "url": "https://cloud.google.com/architecture/landing-zones/decide-network-design",
+   "first_failing": "I1",
+   "basis": "URL + title",
+   "reason": "Well-Architected lens, framework perspective, whitepaper, design pattern, decision guide or prescriptive guidance. Guidance material, not an architecture description of a system."
+  },
+  {
+   "pos": 960,
+   "url": "https://docs.aws.amazon.com/solutions/multi-region-serverless-batch-applications-on-aws",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 961,
+   "url": "https://youtu.be/-ahWdCysMYw",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 966,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-4o6stbm2duome",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 967,
+   "url": "https://partners.amazonaws.com/partners/0018a00001lTHG8AAO",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 968,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-uoadearbcqdye",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 970,
+   "url": "https://youtu.be/XG6mHvi4eNU",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 971,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 975,
+   "url": "https://partners.amazonaws.com/partners/001E000001TpEUuIAN",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 978,
+   "url": "https://aws.amazon.com/marketplace/pp/prodview-o622lpl6biu6s",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 979,
+   "url": "https://youtu.be/q_5U7z_vNug",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 981,
+   "url": "https://cloud.google.com/kubernetes-engine/enterprise/docs/architecture/hybrid-environment-reference-architecture-part-1-archived-dec-2024.pdf",
+   "first_failing": "I2",
+   "basis": "URL + title",
+   "reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system."
+  },
+  {
+   "pos": 992,
+   "url": "https://youtu.be/T048vs9p1h4",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 998,
+   "url": "https://youtu.be/hlVnmCfydIs",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  },
+  {
+   "pos": 1000,
+   "url": "https://partners.amazonaws.com/partners/0018W00002Ikw5TQAR",
+   "first_failing": "I1",
+   "basis": "URL type",
+   "reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description."
+  }
+ ],
+ "retrieve": [
+  {
+   "pos": 401,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/deploy-workloads-from-azure-devops-pipelines-to-private-amazon-eks-clusters.html",
+   "title": "Deploy workloads from Azure DevOps pipelines to Amazon EKS"
+  },
+  {
+   "pos": 405,
+   "url": "https://cloud.google.com/architecture/partners/google-workspace-backup-with-afi-ai",
+   "title": ""
+  },
+  {
+   "pos": 411,
+   "url": "https://docs.aws.amazon.com/solutions/designing-resilient-applications-with-amazon-aurora-and-amazon-rds-proxy",
+   "title": "Designing Resilient Applications with Amazon Aurora and Amazon RDS Proxy"
+  },
+  {
+   "pos": 413,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/end-user-computing-lens/end-user-computing-lens.html",
+   "title": "End User Computing Lens - AWS Well-Architected"
+  },
+  {
+   "pos": 423,
+   "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
+   "title": "Basic Microsoft Foundry chat reference architecture"
+  },
+  {
+   "pos": 427,
+   "url": "https://docs.aws.amazon.com/solutions/multi-modal-data-analysis-with-aws-health-and-ml-services",
+   "title": "Multi-Modal Data Analysis with AWS Health and ML Services"
+  },
+  {
+   "pos": 428,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/aws-verified-access-request-verification-flow-ra.pdf",
+   "title": "AWS Verified Access Request Verification Flow"
+  },
+  {
+   "pos": 432,
+   "url": "https://aws.amazon.com/solutions/guidance/patient-outcome-prediction-on-aws",
+   "title": "Patient Outcome Prediction on AWS"
+  },
+  {
+   "pos": 434,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/run-stateful-workloads-with-persistent-data-storage-by-using-amazon-efs-on-amazon-eks-with-aws-fargate.html",
+   "title": "Run stateful workloads with persistent data storage"
+  },
+  {
+   "pos": 435,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/168c97",
+   "title": ""
+  },
+  {
+   "pos": 436,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/automate-aws-resource-inventory.html",
+   "title": "Automatically inventory AWS resources"
+  },
+  {
+   "pos": 438,
+   "url": "https://docs.aws.amazon.com/solutions/intelligent-application-modernization-explorer-on-aws",
+   "title": "Inteligent Application Modernization Evaluator"
+  },
+  {
+   "pos": 439,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/personalization_ai-ml-lodging_ra.pdf",
+   "title": "Personalization Using AI/ML for Lodging"
+  },
+  {
+   "pos": 444,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/serverless-architecture-for-global-applications-ra.pdf",
+   "title": "Serverless Architecture for Global Applications"
+  },
+  {
+   "pos": 445,
+   "url": "https://docs.aws.amazon.com/solutions/content-moderation-on-aws",
+   "title": "Content Moderation on AWS"
+  },
+  {
+   "pos": 447,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-oracle-database-to-amazon-redshift-using-aws-dms-and-aws-sct.html",
+   "title": "Migrate from Oracle to Amazon Redshift"
+  },
+  {
+   "pos": 449,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/electro-optical-imagery/electro-optical-imagery.html",
+   "title": "Electro-Optical Imagery Reference Architecture"
+  },
+  {
+   "pos": 452,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-governance-playbook/welcome.html",
+   "title": "Project governance playbook for AWS large migrations"
+  },
+  {
+   "pos": 457,
+   "url": "https://cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/cloud-bursting-pattern",
+   "title": ""
+  },
+  {
+   "pos": 459,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/98c985",
+   "title": ""
+  },
+  {
+   "pos": 462,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/access-a-bastion-host-by-using-session-manager-and-amazon-ec2-instance-connect.html",
+   "title": "Access a bastion host using Session Manager and Instance Connect"
+  },
+  {
+   "pos": 464,
+   "url": "https://docs.aws.amazon.com/solutions/building-physical-ai-enabled-smart-machines-on-aws",
+   "title": "AI Enabled Smart Machines on AWS"
+  },
+  {
+   "pos": 469,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/automated-pdf-analysis-solution/welcome.html",
+   "title": "Designing an automated solution to\nanalyze PDF files"
+  },
+  {
+   "pos": 476,
+   "url": "https://aws.amazon.com/appfabric",
+   "title": "AWS AppFabric"
+  },
+  {
+   "pos": 477,
+   "url": "https://docs.aws.amazon.com/solutions/enabling-secure-collaboration-on-aws",
+   "title": "Enabling Secure Collaboration on AWS"
+  },
+  {
+   "pos": 481,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/automate-aws-service-catalog-portfolio-and-product-deployment-by-using-aws-cdk.html",
+   "title": "Automate Service Catalog deployment using AWS CDK"
+  },
+  {
+   "pos": 485,
+   "url": "https://cloud.google.com/architecture/application-development/java-app-gce",
+   "title": ""
+  },
+  {
+   "pos": 487,
+   "url": "https://docs.aws.amazon.com/solutions/multi-tenant-architectures-on-aws",
+   "title": "Multi-Tenant Architectures on AWS"
+  },
+  {
+   "pos": 491,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/airport-terminal-optimizer-ra.pdf",
+   "title": "Airport Terminal Optimizer"
+  },
+  {
+   "pos": 494,
+   "url": "https://docs.aws.amazon.com/solutions/dynamic-non-player-character-dialogue-on-aws",
+   "title": "Dynamic Non-Player Character (NPC) Dialogue On AWS"
+  },
+  {
+   "pos": 495,
+   "url": "https://docs.aws.amazon.com/solutions/building-a-high-performance-numerical-weather-prediction-system-on-aws",
+   "title": "Building a High-Performance Numerical Weather Prediction System on AWS"
+  },
+  {
+   "pos": 496,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/analyze-amazon-redshift-data-in-microsoft-sql-server-analysis-services.html",
+   "title": "Analyze Amazon Redshift data in Microsoft SSAS"
+  },
+  {
+   "pos": 498,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/deploy-a-react-based-single-page-application-to-amazon-s3-and-cloudfront.html",
+   "title": "Deploy a React-based SPA to Amazon S3 and CloudFront"
+  },
+  {
+   "pos": 501,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/b66add",
+   "title": ""
+  },
+  {
+   "pos": 502,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/automate-amazon-vpc-ipam-ipv4-cidr-allocations-for-new-aws-accounts-by-using-aft.html",
+   "title": "Automate Amazon VPC IPAM IPv4 CIDR allocations"
+  },
+  {
+   "pos": 503,
+   "url": "https://learn.microsoft.com/azure/architecture/web-apps/app-service/architectures/basic-web-app",
+   "title": "Basic web application"
+  },
+  {
+   "pos": 506,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/implement-account-factory-for-terraform-aft-by-using-a-bootstrap-pipeline.html",
+   "title": "Implement AFT by using a bootstrap pipeline"
+  },
+  {
+   "pos": 507,
+   "url": "https://docs.aws.amazon.com/solutions/clickstream-analytics-on-aws",
+   "title": "Clickstream Analytics on AWS"
+  },
+  {
+   "pos": 510,
+   "url": "https://cloud.google.com/architecture/patterns-practices-identity-access-governance-google-cloud",
+   "title": ""
+  },
+  {
+   "pos": 511,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-on-premises-vm-to-amazon-ec2-by-using-aws-application-migration-service.html",
+   "title": "Migrate an on-premises VM to AWS"
+  },
+  {
+   "pos": 518,
+   "url": "https://cloud.google.com/architecture/infra-reliability-guide/manage-and-monitor",
+   "title": ""
+  },
+  {
+   "pos": 522,
+   "url": "https://architecture.learning.sap.com/docs/ai-native-north-star-architecture/foreword/anirban-majumdar",
+   "title": ""
+  },
+  {
+   "pos": 523,
+   "url": "https://docs.aws.amazon.com/solutions/managing-account-health-dashboards-and-insights-on-aws",
+   "title": "Managing Account Health Dashboards and Insights on AWS"
+  },
+  {
+   "pos": 524,
+   "url": "https://docs.aws.amazon.com/solutions/tracking-assets-and-locating-devices-using-aws-iot",
+   "title": "Tracking Assets & Locating Devices Using AWS IoT"
+  },
+  {
+   "pos": 526,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/b6c158",
+   "title": ""
+  },
+  {
+   "pos": 527,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/create-detailed-cost-and-usage-reports-for-aws-glue-jobs-by-using-aws-cost-explorer.html",
+   "title": "Create detailed cost and usage reports for AWS Glue jobs"
+  },
+  {
+   "pos": 528,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/intelligent-supply-chain-retail/intelligent-supply-chain-retail.html",
+   "title": "Intelligent Supply Chain - Retail"
+  },
+  {
+   "pos": 530,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/monitor-application-activity-by-using-cloudwatch-logs-insights.html",
+   "title": "Monitor application activity using CloudWatch Logs Insights"
+  },
+  {
+   "pos": 534,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/set-up-oracle-utl_file-functionality-on-aurora-postgresql-compatible.html",
+   "title": "Set up Oracle UTL_FILE functionality on Amazon Aurora"
+  },
+  {
+   "pos": 538,
+   "url": "https://cloud.google.com/architecture/identity/reference-architectures",
+   "title": ""
+  },
+  {
+   "pos": 541,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/choose-iac-tool",
+   "title": "Choosing an IaC tool"
+  },
+  {
+   "pos": 545,
+   "url": "https://cloud.google.com/architecture/partners/harness-cicd-pipeline-for-rag-app",
+   "title": ""
+  },
+  {
+   "pos": 546,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/8e8d58",
+   "title": ""
+  },
+  {
+   "pos": 548,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/load-blob-files-into-text-by-using-file-encoding-in-aurora-postgresql-compatible.html",
+   "title": "Load BLOB files into Aurora PostgreSQL-Compatible"
+  },
+  {
+   "pos": 550,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/iot/iot-private-file-upload",
+   "title": "Use Azure IoT Hub to privately upload files to an Azure Storage account"
+  },
+  {
+   "pos": 551,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/airline-schedule-builder-ra.pdf",
+   "title": "Airline Schedule Engine"
+  },
+  {
+   "pos": 553,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/schedule-jobs-for-amazon-rds-for-postgresql-and-aurora-postgresql-by-using-lambda-and-secrets-manager.html",
+   "title": "Schedule jobs for PostgreSQL databases"
+  },
+  {
+   "pos": 554,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/scalable-apps-performance-modeling-site-reliability",
+   "title": "Scalable cloud applications and site reliability engineering (SRE)"
+  },
+  {
+   "pos": 555,
+   "url": "https://docs.aws.amazon.com/solutions/product-catalog-enhancement-with-generative-ai-on-aws",
+   "title": "Product Catalog Enhancement with Generative AI on AWS"
+  },
+  {
+   "pos": 556,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/fleet-management-for-connected-farm/fleet-management-for-connected-farm.html",
+   "title": "Fleet Management Solution for Connected Farm"
+  },
+  {
+   "pos": 560,
+   "url": "https://cloud.google.com/architecture/framework",
+   "title": ""
+  },
+  {
+   "pos": 563,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/fraud-ring-detection-using-Neo4j-and-graphs/fraud-ring-detection-using-Neo4j-and-graphs.html",
+   "title": "Fraud ring detection using Neo4j and graphs"
+  },
+  {
+   "pos": 568,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/build-a-serverless-react-native-mobile-app-by-using-aws-amplify.html",
+   "title": "Build a React Native app using AWS Amplify"
+  },
+  {
+   "pos": 569,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/video-streaming-advertising-lens.html",
+   "title": "Video Streaming Advertising Lens - AWS Well-Architected"
+  },
+  {
+   "pos": 570,
+   "url": "https://docs.aws.amazon.com/solutions/game-backend-infrastructure-agentic-workflows-on-aws",
+   "title": "Game Backend Infrastructure Agentic Workflows on AWS"
+  },
+  {
+   "pos": 571,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/create-a-ci-cd-pipeline-to-validate-terraform-configurations-by-using-aws-codepipeline.html",
+   "title": "Validate Terraform configurations by using AWS CodePipeline"
+  },
+  {
+   "pos": 573,
+   "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshot-lock.html",
+   "title": "Amazon EBS Snapshot Lock"
+  },
+  {
+   "pos": 583,
+   "url": "https://docs.aws.amazon.com/solutions/deploying-enterprise-apps-with-netapp-bluexp-workload-factory-for-aws-and-amazon-fsx-for-netapp-ontap",
+   "title": "Deploying Enterprise Apps with NetApp BlueXP Workload Factory for AWS and Amazon FSx for NetApp ONTAP"
+  },
+  {
+   "pos": 585,
+   "url": "https://learn.microsoft.com/azure/architecture/hybrid/azure-local-baseline",
+   "title": "Azure Local baseline reference architecture"
+  },
+  {
+   "pos": 588,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/automate-aws-resource-assessment.html",
+   "title": "Automate AWS resource assessment"
+  },
+  {
+   "pos": 590,
+   "url": "https://docs.aws.amazon.com/solutions/generating-food-concepts-using-amazon-bedrock",
+   "title": "Generating Food Concepts using Amazon Bedrock"
+  },
+  {
+   "pos": 592,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/9efadc",
+   "title": ""
+  },
+  {
+   "pos": 593,
+   "url": "https://cloud.google.com/architecture/identity/overview-google-authentication",
+   "title": ""
+  },
+  {
+   "pos": 596,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/endpoints-for-iot-sitewise-edge-gateways",
+   "title": "Required endpoints for AWS IoT SiteWise Edge gateways"
+  },
+  {
+   "pos": 597,
+   "url": "https://learn.microsoft.com/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
+   "title": "Enable machine learning inference on an Azure IoT Edge device"
+  },
+  {
+   "pos": 599,
+   "url": "https://docs.aws.amazon.com/en_us/whitepapers/latest/using-power-bi-with-aws-cloud/using-power-bi-with-aws-cloud.html",
+   "title": "Using Microsoft Power BI with the AWS Cloud"
+  },
+  {
+   "pos": 600,
+   "url": "https://docs.aws.amazon.com/solutions/third-party-marketplace-on-aws",
+   "title": "Third-Party Marketplace on AWS"
+  },
+  {
+   "pos": 607,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/materialized-views-redshift/introduction.html",
+   "title": "Using materialized views in Amazon Redshift"
+  },
+  {
+   "pos": 608,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/12d55f",
+   "title": ""
+  },
+  {
+   "pos": 611,
+   "url": "https://docs.aws.amazon.com/solutions/managing-ec2-instance-expiration-on-aws",
+   "title": "Managing EC2 Instance Expiration on AWS"
+  },
+  {
+   "pos": 612,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/defining-bucket-names-data-lakes",
+   "title": "Defining Amazon S3 bucket and path names for data lake layers"
+  },
+  {
+   "pos": 614,
+   "url": "https://aws.amazon.com/healthomics",
+   "title": "Amazon Omics"
+  },
+  {
+   "pos": 615,
+   "url": "https://docs.aws.amazon.com/solutions/accelerated-intelligent-document-processing-on-aws",
+   "title": "Accelerated Intelligent Document Processing on AWS"
+  },
+  {
+   "pos": 616,
+   "url": "https://docs.aws.amazon.com/solutions/securing-operational-technology-assets-with-dragos-on-aws",
+   "title": "Securing Operational Technology (OT) Assets with Dragos on AWS"
+  },
+  {
+   "pos": 620,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-code-generation",
+   "title": "Code generation best practices"
+  },
+  {
+   "pos": 621,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/measure-azure-app-sustainability-sci-score",
+   "title": "Measure Azure app sustainability by using the SCI score"
+  },
+  {
+   "pos": 623,
+   "url": "https://docs.aws.amazon.com/solutions/implementing-order-and-inventory-management-for-quick-service-restaurants-on-aws",
+   "title": "Implementing Order & Inventory Management for Quick Service Restaurants on AWS"
+  },
+  {
+   "pos": 628,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/9ca181",
+   "title": ""
+  },
+  {
+   "pos": 630,
+   "url": "https://learn.microsoft.com/azure/architecture/reference-architectures/data/stream-processing-databricks",
+   "title": "Stream processing with Azure Databricks"
+  },
+  {
+   "pos": 633,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
+   "title": "Analytics end-to-end with Microsoft Fabric"
+  },
+  {
+   "pos": 635,
+   "url": "https://cloud.google.com/architecture/building-internet-connectivity-for-private-vms",
+   "title": ""
+  },
+  {
+   "pos": 636,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/security-overview-amazon-api-gateway/security-overview-amazon-api-gateway.html",
+   "title": "Security Overview of Amazon API Gateway"
+  },
+  {
+   "pos": 641,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/svoc_data_platform_mdm_ra.pdf",
+   "title": "Airline Data Platform with Master Data Management"
+  },
+  {
+   "pos": 642,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/generate-an-aws-cloudformation-template-containing-aws-config-managed-rules-using-troposphere.html",
+   "title": "Use a CloudFormation template for AWS managed rules"
+  },
+  {
+   "pos": 645,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-data-from-an-on-premises-oracle-database-to-aurora-postgresql.html",
+   "title": "Migrate from Oracle with standby to Aurora PostgreSQL"
+  },
+  {
+   "pos": 653,
+   "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/whitepapers/compliance/AWS-User-Guide-Governance-Risk-Compliance-for-Responsible-AI-Adoption-Financial-Services.pdf",
+   "title": "AWS User Guide to Governance, Risk & Compliance for Responsible AI Adoption within Financial Services Industries"
+  },
+  {
+   "pos": 655,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/4b76ae",
+   "title": ""
+  },
+  {
+   "pos": 661,
+   "url": "https://cloud.google.com/architecture/build-data-products-data-mesh",
+   "title": ""
+  },
+  {
+   "pos": 663,
+   "url": "https://docs.aws.amazon.com/solutions/deploying-high-performance-computing-clusters-on-aws",
+   "title": "Deploying High Performance Computing Clusters on AWS"
+  },
+  {
+   "pos": 665,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-caf-business-perspective/aws-caf-business-perspective.html",
+   "title": "AWS Cloud Adoption Framework: Business Perspective"
+  },
+  {
+   "pos": 666,
+   "url": "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/snaplock.html",
+   "title": "Amazon FSx for NetApp ONTAP (SnapLock)"
+  },
+  {
+   "pos": 667,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/deploy-and-manage-aws-control-tower-controls-by-using-terraform.html",
+   "title": "Deploy AWS Control Tower controls using Terraform"
+  },
+  {
+   "pos": 670,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/postgresql-maintenance-rds-aurora",
+   "title": "Maintaining PostgreSQL databases in Amazon RDS and Aurora"
+  },
+  {
+   "pos": 672,
+   "url": "https://aws.amazon.com/elemental-inference",
+   "title": "AWS Elemental Inference"
+  },
+  {
+   "pos": 674,
+   "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
+   "title": "Create a modern analytics architecture by using Azure Databricks"
+  },
+  {
+   "pos": 675,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-on-premises-go-web-application-to-aws-elastic-beanstalk-by-using-the-binary-method.html",
+   "title": "Migrate a Go application to Elastic Beanstalk"
+  },
+  {
+   "pos": 677,
+   "url": "https://docs.aws.amazon.com/solutions/quota-monitor",
+   "title": "Quota Monitor for AWS"
+  },
+  {
+   "pos": 679,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/document-institutional-knowledge-from-voice-inputs-by-using-amazon-bedrock-and-amazon-transcribe.html",
+   "title": "Document institutional knowledge from voice inputs"
+  },
+  {
+   "pos": 681,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-on-premises-mariadb-database-to-amazon-ec2-using-mysql-tools.html",
+   "title": "Migrate from on-premises MariaDB to Amazon EC2"
+  },
+  {
+   "pos": 687,
+   "url": "https://aws.amazon.com/wickr",
+   "title": "AWS Wickr"
+  },
+  {
+   "pos": 689,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-european-sovereign-cloud/introduction.html",
+   "title": "Overview of the AWS European Sovereign Cloud"
+  },
+  {
+   "pos": 694,
+   "url": "https://aws.amazon.com/neptune",
+   "title": "Amazon Neptune"
+  },
+  {
+   "pos": 699,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/centralize-iam-access-key-management-in-aws-organizations-by-using-terraform.html",
+   "title": "Centralize IAM access key management in AWS Organizations"
+  },
+  {
+   "pos": 701,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/streamline-machine-learning-workflows-by-using-amazon-sagemaker.html",
+   "title": "Streamline ML workflows using SageMaker AI and Hydra"
+  },
+  {
+   "pos": 703,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/migration-lens.html",
+   "title": "Migration Lens \u2013 AWS Well-Architected"
+  },
+  {
+   "pos": 705,
+   "url": "https://cloud.google.com/architecture/hybrid-multicloud-patterns/whats-next",
+   "title": ""
+  },
+  {
+   "pos": 706,
+   "url": "https://docs.aws.amazon.com/solutions/live-chat-content-moderation-with-generative-ai-on-aws",
+   "title": "Live Chat Content Moderation with Generative AI on AWS"
+  },
+  {
+   "pos": 707,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/amazon-opensearch-trending-queries-with-glue-and-amazon-bedrock.pdf",
+   "title": "Amazon OpenSearch Trending Queries with AWS Glue and Amazon Bedrock"
+  },
+  {
+   "pos": 711,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/monitor-oracle-goldengate-logs-by-using-amazon-cloudwatch.html",
+   "title": "Monitor Oracle GoldenGate logs by using CloudWatch"
+  },
+  {
+   "pos": 712,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-aws-member-account-from-aws-organizations-to-aws-control-tower.html",
+   "title": "Migrate an account from AWS Organizations to AWS Control Tower"
+  },
+  {
+   "pos": 714,
+   "url": "https://docs.aws.amazon.com/solutions/swift-alliance-connect-virtual-on-aws",
+   "title": "SWIFT Alliance Connect Virtual on AWS"
+  },
+  {
+   "pos": 717,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/knowledge-graphs-and-graphrag-with-neo4j/knowledge-graphs-and-graphrag-with-neo4j.html",
+   "title": "Knowledge Graphs and GraphRAG with AWS and Neo4j"
+  },
+  {
+   "pos": 718,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/deploy-rag-use-case-on-aws.html",
+   "title": "Deploy a RAG use case on AWS"
+  },
+  {
+   "pos": 720,
+   "url": "https://docs.aws.amazon.com/solutions/optimizing-livestreaming-for-betting-and-gaming-on-aws",
+   "title": "Optimizing Livestreaming for Betting and Gaming on AWS"
+  },
+  {
+   "pos": 725,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-oracle-database-from-amazon-ec2-to-amazon-rds-for-mariadb-using-aws-dms-and-aws-sct.html",
+   "title": "Migrate from Oracle to Amazon RDS for MariaDB"
+  },
+  {
+   "pos": 726,
+   "url": "https://cloud.google.com/architecture/implement-two-tower-retrieval-large-scale-candidate-generation",
+   "title": ""
+  },
+  {
+   "pos": 729,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/mobile-apps-location-based-engagement/mobile-apps-location-based-engagement.html",
+   "title": "Mobile Apps for Location-based engagement"
+  },
+  {
+   "pos": 733,
+   "url": "https://docs.aws.amazon.com/solutions/resilient-data-applications-using-amazon-dynamodb",
+   "title": "Resilient Data Applications Using Amazon DynamoDB"
+  },
+  {
+   "pos": 734,
+   "url": "https://docs.aws.amazon.com/en_us/prescriptive-guidance/latest/patterns/process-events-asynchronously-with-amazon-api-gateway-and-aws-lambda.html",
+   "title": "Process APIs asynchronously with AWS Lambda"
+  },
+  {
+   "pos": 735,
+   "url": "https://cloud.google.com/architecture/data-mesh",
+   "title": ""
+  },
+  {
+   "pos": 743,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/oracle-peoplesoft-on-aws/oracle-peoplesoft-on-aws.html",
+   "title": "Oracle PeopleSoft on AWS"
+  },
+  {
+   "pos": 744,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-gen-ai-maturity-model",
+   "title": "Maturity model for generative AI on AWS"
+  },
+  {
+   "pos": 745,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-foundation-playbook/welcome.html",
+   "title": "Foundation playbook for AWS large migrations"
+  },
+  {
+   "pos": 746,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/install-sap-systems-automatically-by-using-open-source-tools.html",
+   "title": "Install SAP systems automatically by using open-source tools"
+  },
+  {
+   "pos": 748,
+   "url": "https://aws.amazon.com/q/business",
+   "title": "Amazon Q Business"
+  },
+  {
+   "pos": 749,
+   "url": "https://docs.aws.amazon.com/solutions/investment-analysis-using-amazon-bedrock",
+   "title": "Investment Analysis Using Amazon Bedrock"
+  },
+  {
+   "pos": 751,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/configure-https-encryption-for-oracle-jd-edwards-enterpriseone-on-oracle-weblogic-by-using-an-application-load-balancer.html",
+   "title": "Configure HTTPS encryption for Oracle JD Edwards EnterpriseOne"
+  },
+  {
+   "pos": 753,
+   "url": "https://docs.aws.amazon.com/solutions/core-banking-backup-and-disaster-recovery-on-aws",
+   "title": "Core Banking Backup and Disaster Recovery"
+  },
+  {
+   "pos": 755,
+   "url": "https://docs.aws.amazon.com/solutions/ai-generated-images-with-stable-diffusion-on-aws",
+   "title": "AI-Generated Images with Stable Diffusion on AWS"
+  },
+  {
+   "pos": 756,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/b86487",
+   "title": ""
+  },
+  {
+   "pos": 759,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/centralized-alarms-and-notifications-ra.pdf",
+   "title": "Centralized Alarms and Notifications"
+  },
+  {
+   "pos": 762,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/deploy-a-pipeline-that-simultaneously-detects-security-issues-in-multiple-code-deliverables.html",
+   "title": "Deploy a pipeline that detects security issues in code"
+  },
+  {
+   "pos": 763,
+   "url": "https://cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/distributed-patterns",
+   "title": ""
+  },
+  {
+   "pos": 765,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-a-self-hosted-mongodb-environment-to-mongodb-atlas-on-the-aws-cloud.html",
+   "title": "Migrate from self-hosted MongoDB to MongoDB Atlas on AWS"
+  },
+  {
+   "pos": 766,
+   "url": "https://docs.aws.amazon.com/solutions/predictive-maintenance-with-amazon-monitron",
+   "title": "Predictive Maintenance with Amazon Monitron"
+  },
+  {
+   "pos": 770,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-privatelink/aws-privatelink.html",
+   "title": "Securely Access Services Over AWS PrivateLink"
+  },
+  {
+   "pos": 771,
+   "url": "https://docs.aws.amazon.com/solutions/swift-alliance-message-hub-on-aws",
+   "title": "SWIFT Alliance Message Hub on AWS"
+  },
+  {
+   "pos": 774,
+   "url": "https://aws.amazon.com/hpc/dcv",
+   "title": "Amazon DCV"
+  },
+  {
+   "pos": 776,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/set-up-a-highly-available-peoplesoft-architecture-on-aws.html",
+   "title": "Set up a highly available PeopleSoft architecture on AWS"
+  },
+  {
+   "pos": 778,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html",
+   "title": "Real-Time Casino Player Analytics"
+  },
+  {
+   "pos": 785,
+   "url": "https://docs.aws.amazon.com/decision-guides/latest/ec2-purchasing-options-aws-how-to-choose/ec2-purchasing-options-aws-how-to-choose.html",
+   "title": "Choosing a purchasing option for Amazon EC2"
+  },
+  {
+   "pos": 786,
+   "url": "https://aws.amazon.com/lightsail",
+   "title": "Amazon Lightsail"
+  },
+  {
+   "pos": 792,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/manage-organizations-policies-as-code.html",
+   "title": "Manage AWS Organizations policies as code"
+  },
+  {
+   "pos": 793,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-containerize-javaee/welcome.html",
+   "title": "Containerizing traditional Java EE applications for the AWS Cloud"
+  },
+  {
+   "pos": 796,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/unity-build-pipeline-ios-games-on-aws-cloud-ra.pdf",
+   "title": "Unity Build Pipeline: Build Unity games for iOS in the AWS Cloud"
+  },
+  {
+   "pos": 798,
+   "url": "https://docs.aws.amazon.com/solutions/mhp-fleetexecuter-on-aws",
+   "title": "MHP FleetExecuter on AWS"
+  },
+  {
+   "pos": 801,
+   "url": "https://docs.aws.amazon.com/solutions/downstream-logistics-optimization-on-aws",
+   "title": "Downstream Logistics Optimization on AWS"
+  },
+  {
+   "pos": 803,
+   "url": "https://aws.amazon.com/solutions/guidance/satellite-communications-analytics-pipelines-on-aws",
+   "title": "Satellite Communications Analytics Pipelines on AWS"
+  },
+  {
+   "pos": 806,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/76ec36",
+   "title": ""
+  },
+  {
+   "pos": 807,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/9ce2bd",
+   "title": ""
+  },
+  {
+   "pos": 811,
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.html",
+   "title": "AWS Cloud Adoption Framework for Artificial Intelligence, Machine Learning, and Generative AI"
+  },
+  {
+   "pos": 817,
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/b27373",
+   "title": ""
+  },
+  {
+   "pos": 822,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/serverless-in-game-screenshot-processor-pipeline-game-studios/serverless-in-game-screenshot-processor-pipeline-game-studios.html",
+   "title": "Serverless In-Game Screenshot Processor Pipeline for Game Studios"
+  },
+  {
+   "pos": 823,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/personalization-in-magento-ecommerce-software-on-aws-for-cpg-ra.pdf",
+   "title": "Personalization in Magento eCommerce Software on AWS for Consumer Packaged Goods (CPG)"
+  },
+  {
+   "pos": 825,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/hyperscale-aurora-mysql/introduction.html",
+   "title": "Hyperscaling Aurora MySQL-Compatible"
+  },
+  {
+   "pos": 827,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/backend-for-frontend-using-appsync-ra.pdf",
+   "title": "Backend for frontend using AppSync"
+  },
+  {
+   "pos": 829,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/automate-dr-solution-relational-database",
+   "title": "Automate your DR solution for relational databases"
+  },
+  {
+   "pos": 830,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-oracle-database-to-aurora-postgresql-using-aws-dms-and-aws-sct.html",
+   "title": "Migrate from Oracle to Aurora PostgreSQL"
+  },
+  {
+   "pos": 833,
+   "url": "https://aws.amazon.com/solutions/guidance/assisted-diagnosis-and-troubleshooting-on-aws",
+   "title": "Assisted Diagnosis and Troubleshooting on AWS"
+  },
+  {
+   "pos": 835,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/deploy-real-time-coding-security-validation-by-using-an-mcp-server-with-kiro-and-other-coding-assistants.html",
+   "title": "Deploy real-time coding security validation"
+  },
+  {
+   "pos": 840,
+   "url": "https://aws.amazon.com/solutions/guidance/advertising-agency-planning-management-on-aws",
+   "title": "Advertising Agency Planning Management on AWS"
+  },
+  {
+   "pos": 845,
+   "url": "https://docs.aws.amazon.com/solutions/connected-customer-journey-hub-on-aws",
+   "title": "Connected Customer Journey Hub on AWS"
+  },
+  {
+   "pos": 846,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-f5-big-ip-workload-to-f5-big-ip-ve-on-the-aws-cloud.html",
+   "title": "Migrate an F5 BIG-IP workload to F5 BIG-IP VE"
+  },
+  {
+   "pos": 847,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/automate-the-setup-of-inter-region-peering-with-aws-transit-gateway.html",
+   "title": "Automate peering for AWS Transit Gateway"
+  },
+  {
+   "pos": 850,
+   "url": "https://docs.aws.amazon.com/solutions/running-autodesk-autocad-on-amazon-appstream-2-0",
+   "title": "Running Autodesk AutoCAD on Amazon AppStream 2.0"
+  },
+  {
+   "pos": 851,
+   "url": "https://aws.amazon.com/forecast",
+   "title": "Amazon Forecast"
+  },
+  {
+   "pos": 852,
+   "url": "https://docs.aws.amazon.com/solutions/scaling-electronic-design-automation-on-aws",
+   "title": "Scaling Electronic Design Automation (EDA) on AWS"
+  },
+  {
+   "pos": 853,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/electric-vehicle-charging-ocpp-handler/electric-vehicle-charging-ocpp-handler.html",
+   "title": "Electric Vehicle Charging OCPP Handler"
+  },
+  {
+   "pos": 854,
+   "url": "https://docs.aws.amazon.com/solutions/innovation-sandbox-on-aws",
+   "title": "Innovation Sandbox on AWS"
+  },
+  {
+   "pos": 859,
+   "url": "https://cloud.google.com/architecture/identity/overview-assess-and-plan",
+   "title": ""
+  },
+  {
+   "pos": 862,
+   "url": "https://cloud.google.com/architecture/hybrid-multicloud-patterns/strategy",
+   "title": ""
+  },
+  {
+   "pos": 863,
+   "url": "https://cloud.google.com/architecture/identity/sanitizing-gmail-accounts",
+   "title": ""
+  },
+  {
+   "pos": 864,
+   "url": "https://cloud.google.com/architecture/partners/model-development-data-labeling-labelbox-google-cloud",
+   "title": ""
+  },
+  {
+   "pos": 868,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/implement-a-github-flow-branching-strategy-for-multi-account-devops-environments.html",
+   "title": "Implement a GitHub Flow branching strategy"
+  },
+  {
+   "pos": 872,
+   "url": "https://docs.aws.amazon.com/solutions/qnabot-on-aws",
+   "title": "QnABot on AWS"
+  },
+  {
+   "pos": 873,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+   "title": "AWS Well-Architected Framework"
+  },
+  {
+   "pos": 877,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/manage-aws-service-catalog-products-in-multiple-aws-accounts-and-aws-regions.html",
+   "title": "Manage Service Catalog products across accounts and Regions"
+  },
+  {
+   "pos": 887,
+   "url": "https://docs.aws.amazon.com/architecture-diagrams/latest/serverless-web-hosting-aws-app-runner/serverless-web-hosting-aws-app-runner.html",
+   "title": "Serverless Web Hosting on AWS App Runner"
+  },
+  {
+   "pos": 888,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/create-a-pipeline-in-aws-regions-that-don-t-support-aws-codepipeline.html",
+   "title": "Create a pipeline in unsupported AWS Regions"
+  },
+  {
+   "pos": 891,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/transform-easytrieve-modern-languages.html",
+   "title": "Transform Easytrieve to modern languages using AWS Transform"
+  },
+  {
+   "pos": 892,
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html",
+   "title": "Operational Readiness Reviews (ORR)"
+  },
+  {
+   "pos": 893,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/getting-started-terraform",
+   "title": "Getting started with Terraform"
+  },
+  {
+   "pos": 901,
+   "url": "https://architecture.learning.sap.com/docs/community/development",
+   "title": ""
+  },
+  {
+   "pos": 902,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/ios-build-and-test-pipeline-using-jenkins-ra.pdf",
+   "title": "iOS Build and Test Pipeline Using Jenkins"
+  },
+  {
+   "pos": 908,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/search-backed-applications-ra.pdf",
+   "title": "Search-backed applications"
+  },
+  {
+   "pos": 910,
+   "url": "https://docs.aws.amazon.com/solutions/media-provenance-with-c2pa-on-aws",
+   "title": "Media Provenance with C2PA on AWS"
+  },
+  {
+   "pos": 916,
+   "url": "https://aws.amazon.com/solutions/guidance/ai-training-for-smart-products-on-aws",
+   "title": "AI Training for Smart Products on AWS"
+  },
+  {
+   "pos": 917,
+   "url": "https://aws.amazon.com/gamelift/servers",
+   "title": "Amazon GameLift Servers"
+  },
+  {
+   "pos": 918,
+   "url": "https://docs.aws.amazon.com/solutions/advanced-multimodal-chatbot-with-speech-to-speech-on-aws",
+   "title": "Advanced Multimodal Chatbot with Speech-to-Speech on AWS"
+  },
+  {
+   "pos": 920,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/siemens-industrial-edge-on-aws-ra.pdf",
+   "title": "Siemens Industrial Edge on AWS Reference Architecture"
+  },
+  {
+   "pos": 921,
+   "url": "https://docs.aws.amazon.com/solutions/rapidly-deploying-generative-ai-for-business-use-cases-on-aws",
+   "title": "Rapidly Deploying Generative AI for Business Use Cases on AWS"
+  },
+  {
+   "pos": 922,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/audit-security-groups-access-public-ip.html",
+   "title": "Automatically audit access from public IP addresses"
+  },
+  {
+   "pos": 923,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/p-automate-blue-green-deployments-aurora-global-databases-iac.html",
+   "title": "Automate blue/green deployments of Aurora global databases"
+  },
+  {
+   "pos": 931,
+   "url": "https://docs.aws.amazon.com/en_us/prescriptive-guidance/latest/patterns/centralize-monitoring-by-using-amazon-cloudwatch-observability-access-manager.html",
+   "title": "Centralize monitoring with Observability Access Manager"
+  },
+  {
+   "pos": 935,
+   "url": "https://docs.aws.amazon.com/solutions/digital-connected-lab-on-aws",
+   "title": "Digital Connected Lab on AWS"
+  },
+  {
+   "pos": 937,
+   "url": "https://aws.amazon.com/solutions/guidance/smart4aviation-smart-suite-on-aws",
+   "title": "Smart4Aviation Smart SUITE on AWS"
+  },
+  {
+   "pos": 938,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-iis-hosted-applications-to-amazon-ec2-by-using-appcmd.html",
+   "title": "Migrate applications hosted on IIS to Amazon EC2"
+  },
+  {
+   "pos": 939,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/eda_on_aws_ibm_spectrum_lsf_ra.pdf",
+   "title": "EDA on AWS with IBM Spectrum LSF"
+  },
+  {
+   "pos": 943,
+   "url": "https://docs.aws.amazon.com/solutions/sap-generative-ai-assistant-on-aws",
+   "title": "SAP Generative AI Assistant on AWS"
+  },
+  {
+   "pos": 944,
+   "url": "https://docs.aws.amazon.com/solutions/trade-promotion-deduction-agents-on-aws",
+   "title": "Trade Promotion Deduction Agents on AWS"
+  },
+  {
+   "pos": 945,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/log-analytics-with-open-source-patterns-ra.pdf",
+   "title": "Log Analytics with Open Source Patterns"
+  },
+  {
+   "pos": 952,
+   "url": "https://cloud.google.com/architecture/deploy-operate-generative-ai-applications",
+   "title": ""
+  },
+  {
+   "pos": 954,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/micro-frontends-aws",
+   "title": "Micro-frontends on AWS"
+  },
+  {
+   "pos": 958,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/ai/extract-object-text",
+   "title": "Extract text from objects using Power Automate and AI Builder"
+  },
+  {
+   "pos": 964,
+   "url": "https://cloud.google.com/apigee/docs/api-platform/architecture/overview",
+   "title": ""
+  },
+  {
+   "pos": 965,
+   "url": "https://cloud.google.com/architecture/fedramp-implementation-guide",
+   "title": ""
+  },
+  {
+   "pos": 969,
+   "url": "https://aws.amazon.com/guardduty",
+   "title": "Amazon GuardDuty"
+  },
+  {
+   "pos": 972,
+   "url": "https://learn.microsoft.com/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
+   "title": "Deploy Esri ArcGIS Pro in Azure Virtual Desktop"
+  },
+  {
+   "pos": 973,
+   "url": "https://docs.aws.amazon.com/solutions/machine-translation-pipelines-using-generative-ai-on-aws",
+   "title": "Machine Translation Pipelines Using Generative AI on AWS"
+  },
+  {
+   "pos": 974,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/ivr-design-on-connect",
+   "title": "Best practices for designing an IVR experience on Amazon Connect"
+  },
+  {
+   "pos": 976,
+   "url": "https://docs.aws.amazon.com/solutions/video-summarization-using-amazon-sagemaker-and-ai-services",
+   "title": "Video Summarization using Amazon SageMaker and AI Services"
+  },
+  {
+   "pos": 977,
+   "url": "https://aws.amazon.com/codeguru/profiler",
+   "title": "Amazon CodeGuru Security"
+  },
+  {
+   "pos": 980,
+   "url": "https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/distributed-inspection-architectures-gwlb-ra.pdf",
+   "title": "Distributed Inspection Architectures with Gateway Load Balancer"
+  },
+  {
+   "pos": 983,
+   "url": "https://aws.amazon.com/products/connect/customer",
+   "title": "Amazon Connect Customer"
+  },
+  {
+   "pos": 984,
+   "url": "https://cloud.google.com/architecture/framework/perspectives/ai-ml/reliability",
+   "title": ""
+  },
+  {
+   "pos": 985,
+   "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/transition-roles-for-an-oracle-peoplesoft-application-on-amazon-rds-custom-for-oracle.html",
+   "title": "Transition roles for an Oracle PeopleSoft application"
+  },
+  {
+   "pos": 986,
+   "url": "https://docs.aws.amazon.com/solutions/integration-with-salesforce-automotive-cloud-on-aws",
+   "title": "Integration With Salesforce Automotive Cloud On AWS"
+  },
+  {
+   "pos": 988,
+   "url": "https://architecture.learning.sap.com/docs/ai-native-north-star-architecture/architecting-for-the-quantum-era",
+   "title": ""
+  },
+  {
+   "pos": 989,
+   "url": "https://docs.aws.amazon.com/solutions/multi-account-outposts-operations-on-aws",
+   "title": "Multi Account Outposts Operations on AWS"
+  },
+  {
+   "pos": 990,
+   "url": "https://docs.aws.amazon.com/solutions/american-sign-language-3d-avatar-translator-on-aws",
+   "title": "American Sign Language (ASL) 3D Avatar Translator  on AWS"
+  },
+  {
+   "pos": 991,
+   "url": "https://docs.aws.amazon.com/solutions/carbon-accounting-on-aws",
+   "title": "Carbon Accounting on AWS"
+  },
+  {
+   "pos": 993,
+   "url": "https://docs.aws.amazon.com/solutions/capturing-retail-video-analytics-on-aws",
+   "title": "Capturing Retail Video Analytics on AWS"
+  },
+  {
+   "pos": 994,
+   "url": "https://aws.amazon.com/fsx/lustre",
+   "title": "Amazon FSx for Lustre"
+  },
+  {
+   "pos": 995,
+   "url": "https://docs.aws.amazon.com/solutions/threat-and-vulnerability-management-on-aws",
+   "title": "Threat & Vulnerability Management on AWS"
+  },
+  {
+   "pos": 996,
+   "url": "https://architecture.learning.sap.com/docs/community/architecture-validator",
+   "title": ""
+  },
+  {
+   "pos": 997,
+   "url": "https://docs.aws.amazon.com/solutions/distributed-load-testing-on-aws",
+   "title": "Distributed Load Testing on AWS"
+  },
+  {
+   "pos": 999,
+   "url": "https://docs.aws.amazon.com/solutions/ai-at-the-edge-for-retail-on-aws",
+   "title": "AI at the Edge for Retail on AWS"
+  }
+ ]
+}

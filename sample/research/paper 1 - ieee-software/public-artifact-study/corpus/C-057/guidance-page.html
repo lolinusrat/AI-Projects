@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="service-name" content="Solutions Library" />
+    <meta name="guide-name" content="Landing Page" />
+    <link rel='canonical' href='https://docs.aws.amazon.com/solutions/identification-of-problematic-betting-and-gaming-on-aws/'/>
+    
+    <meta name="landing-page-locale" content="en_us">
+    <link rel="icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel="shortcut icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel='alternate' type='text/markdown' href='https://docs.aws.amazon.com/solutions/identification-of-problematic-betting-and-gaming-on-aws/index.md'/>
+     <script defer src="/assets/r/awsdocs-landing-page.2.0.0.js"></script>
+
+    <script id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1', 'service':'solutions/identification-of-problematic-betting-and-gaming-on-aws'}" defer></script>
+  </head>
+  <body class="awsdocs awsui awsui-visual-refresh landing-page">
+    <input type="text" id="landing-page-xml" style="display: none;" value="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Clanding-page%20version%3D%223.0%22%3E%0A%20%20%20%3Ctitle%3EGuidance%20for%20Identification%20of%20Problematic%20Betting%20%26amp%3B%20Gaming%20on%20AWS%3C%2Ftitle%3E%0A%20%20%20%3Ctitleabbrev%3EIdentification%20of%20Problematic%20Betting%20%26amp%3B%20Gaming%3C%2Ftitleabbrev%3E%0A%20%20%20%3Csections%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22overview%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EOverview%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20This%20Guidance%20shows%20how%20to%20create%20an%20automated%20responsible%20gaming%20mechanism%20to%20protect%20your%20players%20from%20problematic%20betting%20and%20gaming%20behavior.%20By%20using%20technology%20from%20AWS%20and%20AWS%20Partner%20Databricks%2C%20you%20can%20build%20an%20impartial%2C%20scalable%2C%20artificial%20intelligence%20and%20machine%20learning%20%28AI%2FML%29%20workflow%20that%20creates%20a%20risk%20score%2C%20predicts%20problematic%20behavior%2C%20and%20notifies%20you%20in%20near%20real-time.%20You%20can%20then%20automate%20responses%20that%20intervene%2C%20helping%20to%20reduce%20harm%20that%20players%20may%20experience%20due%20to%20problematic%20play.%0A%20%20%20%20%20%20%20%20%20%20%3Cbr%2F%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22how-it-works%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EHow%20it%20works%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThese%20technical%20details%20feature%20an%20architecture%20diagram%20to%20illustrate%20how%20to%20effectively%20use%20this%20solution.%20The%20architecture%20diagram%20shows%20the%20key%20components%20and%20their%20interactions%2C%20providing%20an%20overview%20of%20the%20architecture%27s%20structure%20and%20functionality%20step-by-step.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fsolutions%2Fguidance%2Farchitecture-diagrams%2Fidentification-of-problematic-betting-and-gaming-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Architecture%20diagram%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fidentification-of-problematic-betting-and-gaming-on-aws%2Fimages%2Fidentification-of-problematic-betting-and-gaming-on-aws-1.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20Kinesis%20agents%20encrypt%20and%20send%20data%20to%20Amazon%20Kinesis%20Data%20Streams%2C%20which%20forwards%20it%20to%20Amazon%20Kinesis%20Data%20Firehose%20for%20risk%20evaluation%2C%20formatting%2C%20and%20storage%20of%20raw%20data%20using%20Amazon%20Simple%20Storage%20Service%20%28Amazon%20S3%29.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20Databricks%20Lakehouse%20Platform%20%28Databricks%29%20running%20on%20the%20Amazon%20Elastic%20Compute%20Cloud%20%28Amazon%20EC2%29%20extract%2C%20transform%2C%20load%20%28ETL%29%20and%20training%20cluster%20reads%20raw%20data%20from%20Amazon%20S3%20and%20transforms%20the%20data%20to%20clean%20data%2C%20then%20to%20curated%20data%2C%20writing%20it%20back%20to%20Amazon%20S3%20using%20the%20Delta%20Lake%20format.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAccess%20to%20Amazon%20S3%20is%20brokered%20by%20an%20Amazon%20S3%20gateway%20endpoint%2C%20providing%20secure%2C%20reliable%20connectivity%20without%20requiring%20an%20internet%20gateway%20or%20network%20address%20translation%20device.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20QuickSight%20provides%20dashboards%20that%20access%20curated%20data.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20ML%20model%20creates%20a%20risk%20score%20to%20predict%20problematic%20play%20and%20publishes%20that%20model%20to%20an%20Amazon%20EC2%20inference%20cluster.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EKinesis%20Data%20Firehose%20invokes%20an%20AWS%20Lambda%20function%20to%20send%20wagers%20through%20representational%20state%20transfer%20to%20the%20Databricks%20Lakehouse%20Platform%20on%20the%20Amazon%20EC2%20inference%20cluster%20%28Databricks%20cluster%29%20for%20risk%20evaluation%2C%20which%20returns%20a%20risk%20score%20for%20each%20player%20wager.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%207%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ELambda%20evaluates%20the%20risk%20score%20and%20forwards%20it%20to%20Amazon%20EventBridge%20if%20it%20exceeds%20a%20customer-configured%20threshold.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%208%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EEventBridge%20sends%20notification%20events%20to%20Amazon%20Simple%20Notification%20Service%20%28Amazon%20SNS%29%20or%20to%20Amazon%20Pinpoint%20or%20Amazon%20Connect%20Customer%20using%20Lambda.%20Monitoring%20and%20logging%20information%20is%20sent%20to%20Amazon%20CloudWatch.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22well-architected-pillars%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EWell-Architected%20Pillars%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThe%20architecture%20diagram%20above%20is%20an%20example%20of%20a%20Solution%20created%20with%20Well-Architected%20best%20practices%20in%20mind.%20To%20be%20fully%20Well-Architected%2C%20you%20should%20follow%20as%20many%20Well-Architected%20best%20practices%20as%20possible.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22operational-excellence%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EOperational%20Excellence%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20uses%20EventBridge%2C%20which%20lets%20you%20make%20small%20architectural%20changes%20and%20simplifies%20data%20redirection.%20Kinesis%20Data%20Streams%20supports%20a%20configurable%20retention%20period%20of%20its%20streaming%20data%20to%20reduce%20downstream%20impact%20in%20the%20event%20of%20downtime.%20You%20can%20also%20use%20the%20lifecycle%20management%20features%20of%20the%20Amazon%20S3%20Intelligent-Tiering%20storage%20class%20so%20that%20raw%20ML%20data%20can%20automatically%20move%20to%20the%20optimal%20access%20tier%20based%20on%20access%20frequency.%20Additionally%2C%20you%20can%20use%20CloudWatch%20for%20detailed%20monitoring%20and%20logging.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Foperational-excellence-pillar%2Fwelcome.html%22%3ERead%20the%20Operational%20Excellence%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22security%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESecurity%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20uses%20Amazon%20Virtual%20Private%20Cloud%20%28Amazon%20VPC%29%20so%20that%20your%20data%20resides%20only%20within%20a%20network%20under%20your%20full%20control.%20Kinesis%20Data%20Streams%20encrypts%20your%20data%20in%20transit%20and%20also%20provides%20server-side%20encryption%20to%20automatically%20encrypt%20your%20data%20at%20rest.%20Amazon%20S3%20encrypts%20all%20object%20uploads%20to%20all%20buckets.%20You%20can%20also%20block%20public%20access%20to%20all%20of%20your%20objects%20at%20the%20bucket-%20or%20the%20account-level%20with%20the%20Amazon%20S3%20Block%20Public%20Access%20feature.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsecurity-pillar%2Fwelcome.html%22%3ERead%20the%20Security%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22reliability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EReliability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20uses%20Kinesis%20Data%20Streams%2C%20which%20lets%20you%20configure%20a%20seven-day%20data%20retention%20period%20so%20that%20downstream%20systems%20can%20reprocess%20data%20in%20the%20event%20of%20data%20loss%20or%20a%20processing%20failure.%20Amazon%20S3%2C%20which%20is%20designed%20to%20provide%2099.999999999%20percent%20object%20durability%2C%20stores%20objects%20redundantly%20across%20multiple%20facilities%20to%20increase%20the%20reliability%20of%20your%20data%20storage.%20Additionally%2C%20Lambda%20runs%20functions%20in%20multiple%20Availability%20Zones%20%28AZs%29%20so%20that%20it%20can%20complete%20processing%20in%20the%20event%20of%20a%20service%20interruption%20to%20a%20single%20AZ.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Freliability-pillar%2Fwelcome.html%22%3ERead%20the%20Reliability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22performance-efficiency%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EPerformance%20Efficiency%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20uses%20Lambda%2C%20which%20automatically%20provisions%20separate%20implementation%20environments%20for%20each%20concurrent%20request%20so%20that%20it%20can%20scale%20to%20meet%20your%20capacity%20needs%20without%20overprovisioning%20resources.%20You%20can%20configure%20the%20Transmission%20Control%20Protocol%20%28TCP%29%20keep%20alive%20feature%20to%20avoid%20creating%20new%20TCP%20connections%20for%20subsequent%20function%20invocations.%20Additionally%2C%20Kinesis%20Data%20Streams%20provides%20an%20on-demand%20capacity%20mode%20that%20automatically%20scales%20to%20accommodate%20your%20workload%20throughput%20needs.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fperformance-efficiency-pillar%2Fwelcome.html%22%3ERead%20the%20Performance%20Efficiency%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22cost-optimization%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ECost%20Optimization%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20uses%20Kinesis%20Data%20Streams%2C%20which%20provides%20a%20managed%2C%20serverless%20architecture%20for%20data%20streaming%2C%20so%20that%20you%20don%E2%80%99t%20need%20to%20deploy%2C%20configure%2C%20or%20maintain%20streaming%20server%20hardware%20and%20software.%20You%20only%20pay%20for%20what%20you%20use%2C%20and%20you%20can%20shift%20to%20more%20cost-effective%20provisioned%20capacity%20when%20traffic%20is%20steadier%2C%20reducing%20costs.%20Additionally%2C%20enhanced%20shard-level%20monitoring%20lets%20you%20gain%20insights%20into%20traffic%20patterns%20so%20that%20you%20can%20merge%20underused%20shards%20for%20further%20cost%20savings.%20This%20Guidance%20also%20lets%20you%20use%20S3%20Intelligent-Tiering%20to%20automatically%20move%20your%20data%20to%20the%20most%20cost-effective%20access%20tier.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fcost-optimization-pillar%2Fwelcome.html%22%3ERead%20the%20Cost%20Optimization%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22sustainability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESustainability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20uses%20serverless%20services%20like%20Kinesis%20Data%20Streams%20and%20Lambda%2C%20which%20distribute%20their%20environmental%20impact%20across%20many%20users%20through%20multi-tenant%20control%20planes.%20Additionally%2C%20Kinesis%20Data%20Streams%20provides%20an%20on-demand%20capacity%20mode%2C%20which%20uses%20automatic%20scaling%20so%20that%20only%20the%20resources%20required%20to%20handle%20the%20current%20workload%20are%20running.%20Likewise%2C%20Lambda%20automatically%20scales%20the%20number%20of%20implementation%20environments%20up%20and%20down%20so%20that%20no%20idle%20resources%20are%20running.%20ARM-based%20AWS%20Graviton%20processors%20increase%20the%20price%20performance%20of%20Lambda%20by%20up%20to%2034%20percent%20over%20x86-based%20functions%2C%20further%20minimizing%20hardware%20requirements.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsustainability-pillar%2Fsustainability-pillar.html%22%3ERead%20the%20Sustainability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22disclaimer%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%2F%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fsolutions%2Fguidance-disclaimers%2F%22%3ERead%20usage%20guidelines%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%3C%2Fsections%3E%0A%3C%2Flanding-page%3E%0A" />
+    <div class="awsdocs-container">
+    <div style="display:none;">
+        <header class="awsdocs-page-header">
+            <h1 class="awsdocs-page-title">Guidance for Identification of Problematic Betting &amp; Gaming on AWS</h1>
+        </header>
+        <main class="awsdocs-main">
+            <section class="awsdocs-section" aria-labelledby="overview">
+                <h2 class="awsdocs-section-title" id="overview">Overview</h2>
+                <div class="awsdocs-abstract">
+                              This Guidance shows how to create an automated responsible gaming mechanism to protect your players from problematic betting and gaming behavior. By using technology from AWS and AWS Partner Databricks, you can build an impartial, scalable, artificial intelligence and machine learning (AI/ML) workflow that creates a risk score, predicts problematic behavior, and notifies you in near real-time. You can then automate responses that intervene, helping to reduce harm that players may experience due to problematic play.
+          
+                    <br>
+                             
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="how-it-works">
+                <h2 class="awsdocs-section-title" id="how-it-works">How it works</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>These technical details feature an architecture diagram to illustrate how to effectively use this solution. The architecture diagram shows the key components and their interactions, providing an overview of the architecture's structure and functionality step-by-step.</p>
+                             
+                </div>
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="https://d1.awsstatic.com/solutions/guidance/architecture-diagrams/identification-of-problematic-betting-and-gaming-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                            <awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon>
+                                           </a>
+            
+                    </p>
+                             
+                </div>
+                            <img class="awsdocs-image" alt="Architecture diagram" src="/images/solutions/identification-of-problematic-betting-and-gaming-on-aws/images/identification-of-problematic-betting-and-gaming-on-aws-1.png" width="400" loading="lazy" data-magnifier="true">
+            
+               
+                  Step 1
+                  
+                <div class="awsdocs-description">Amazon Kinesis agents encrypt and send data to Amazon Kinesis Data Streams, which forwards it to Amazon Kinesis Data Firehose for risk evaluation, formatting, and storage of raw data using Amazon Simple Storage Service (Amazon S3).</div>
+                               
+               
+                  Step 2
+                  
+                <div class="awsdocs-description">The Databricks Lakehouse Platform (Databricks) running on the Amazon Elastic Compute Cloud (Amazon EC2) extract, transform, load (ETL) and training cluster reads raw data from Amazon S3 and transforms the data to clean data, then to curated data, writing it back to Amazon S3 using the Delta Lake format.</div>
+                               
+               
+                  Step 3
+                  
+                <div class="awsdocs-description">Access to Amazon S3 is brokered by an Amazon S3 gateway endpoint, providing secure, reliable connectivity without requiring an internet gateway or network address translation device.</div>
+                               
+               
+                  Step 4
+                  
+                <div class="awsdocs-description">Amazon QuickSight provides dashboards that access curated data.</div>
+                               
+               
+                  Step 5
+                  
+                <div class="awsdocs-description">The ML model creates a risk score to predict problematic play and publishes that model to an Amazon EC2 inference cluster.</div>
+                               
+               
+                  Step 6
+                  
+                <div class="awsdocs-description">Kinesis Data Firehose invokes an AWS Lambda function to send wagers through representational state transfer to the Databricks Lakehouse Platform on the Amazon EC2 inference cluster (Databricks cluster) for risk evaluation, which returns a risk score for each player wager.</div>
+                               
+               
+                  Step 7
+                  
+                <div class="awsdocs-description">Lambda evaluates the risk score and forwards it to Amazon EventBridge if it exceeds a customer-configured threshold.</div>
+                               
+               
+                  Step 8
+                  
+                <div class="awsdocs-description">EventBridge sends notification events to Amazon Simple Notification Service (Amazon SNS) or to Amazon Pinpoint or Amazon Connect Customer using Lambda. Monitoring and logging information is sent to Amazon CloudWatch.</div>
+                               
+            
+         
+            </section>
+            <section class="awsdocs-section" aria-labelledby="well-architected-pillars">
+                <h2 class="awsdocs-section-title" id="well-architected-pillars">Well-Architected Pillars</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>The architecture diagram above is an example of a Solution created with Well-Architected best practices in mind. To be fully Well-Architected, you should follow as many Well-Architected best practices as possible.</p>
+                             
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="operational-excellence">
+                        <summary class="awsdocs-collapsible-title">Operational Excellence</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance uses EventBridge, which lets you make small architectural changes and simplifies data redirection. Kinesis Data Streams supports a configurable retention period of its streaming data to reduce downstream impact in the event of downtime. You can also use the lifecycle management features of the Amazon S3 Intelligent-Tiering storage class so that raw ML data can automatically move to the optimal access tier based on access frequency. Additionally, you can use CloudWatch for detailed monitoring and logging.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/operational-excellence-pillar/welcome.html" class="awsdocs-link">Read the Operational Excellence whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="security">
+                        <summary class="awsdocs-collapsible-title">Security</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance uses Amazon Virtual Private Cloud (Amazon VPC) so that your data resides only within a network under your full control. Kinesis Data Streams encrypts your data in transit and also provides server-side encryption to automatically encrypt your data at rest. Amazon S3 encrypts all object uploads to all buckets. You can also block public access to all of your objects at the bucket- or the account-level with the Amazon S3 Block Public Access feature.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/security-pillar/welcome.html" class="awsdocs-link">Read the Security whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="reliability">
+                        <summary class="awsdocs-collapsible-title">Reliability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance uses Kinesis Data Streams, which lets you configure a seven-day data retention period so that downstream systems can reprocess data in the event of data loss or a processing failure. Amazon S3, which is designed to provide 99.999999999 percent object durability, stores objects redundantly across multiple facilities to increase the reliability of your data storage. Additionally, Lambda runs functions in multiple Availability Zones (AZs) so that it can complete processing in the event of a service interruption to a single AZ.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/reliability-pillar/welcome.html" class="awsdocs-link">Read the Reliability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="performance-efficiency">
+                        <summary class="awsdocs-collapsible-title">Performance Efficiency</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance uses Lambda, which automatically provisions separate implementation environments for each concurrent request so that it can scale to meet your capacity needs without overprovisioning resources. You can configure the Transmission Control Protocol (TCP) keep alive feature to avoid creating new TCP connections for subsequent function invocations. Additionally, Kinesis Data Streams provides an on-demand capacity mode that automatically scales to accommodate your workload throughput needs.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/performance-efficiency-pillar/welcome.html" class="awsdocs-link">Read the Performance Efficiency whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="cost-optimization">
+                        <summary class="awsdocs-collapsible-title">Cost Optimization</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance uses Kinesis Data Streams, which provides a managed, serverless architecture for data streaming, so that you don&rsquo;t need to deploy, configure, or maintain streaming server hardware and software. You only pay for what you use, and you can shift to more cost-effective provisioned capacity when traffic is steadier, reducing costs. Additionally, enhanced shard-level monitoring lets you gain insights into traffic patterns so that you can merge underused shards for further cost savings. This Guidance also lets you use S3 Intelligent-Tiering to automatically move your data to the most cost-effective access tier.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/cost-optimization-pillar/welcome.html" class="awsdocs-link">Read the Cost Optimization whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="sustainability">
+                        <summary class="awsdocs-collapsible-title">Sustainability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance uses serverless services like Kinesis Data Streams and Lambda, which distribute their environmental impact across many users through multi-tenant control planes. Additionally, Kinesis Data Streams provides an on-demand capacity mode, which uses automatic scaling so that only the resources required to handle the current workload are running. Likewise, Lambda automatically scales the number of implementation environments up and down so that no idle resources are running. ARM-based AWS Graviton processors increase the price performance of Lambda by up to 34 percent over x86-based functions, further minimizing hardware requirements.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html" class="awsdocs-link">Read the Sustainability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="disclaimer">
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="/solutions/guidance-disclaimers/" class="awsdocs-link">Read usage guidelines</a>
+            
+                    </p>
+                             
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+  </body>
+</html>

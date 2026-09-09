@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/software\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"182.44"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4384",
+"@dc":"4384",
+"@oc":"4384",
+"@id":"58109092",
+"text":":facetid:stream:streams/journals/software"
+}
+},
+"hits":{
+"@total":"4384",
+"@computed":"1800",
+"@sent":"100",
+"@first":"1700",
+"hit":[{
+"@score":"1",
+"@id":"6417978",
+"info":{"authors":{"author":[{"@pid":"03/1909","text":"Muhammad Ali Babar 0001"},{"@pid":"53/1520","text":"Lianping Chen"},{"@pid":"18/462","text":"Forrest Shull"}]},"title":"Managing Variability in Software Product Lines.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"89-91","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BabarCS10","doi":"10.1109/MS.2010.77","ee":"https://doi.org/10.1109/MS.2010.77","url":"https://dblp.org/rec/journals/software/BabarCS10"},
+"url":"URL#6417978"
+},
+{
+"@score":"1",
+"@id":"6417979",
+"info":{"authors":{"author":[{"@pid":"77/4294","text":"Michel Benaroch"},{"@pid":"21/4143","text":"Ajit Appari"}]},"title":"Financial Pricing of Software Development Risk Factors.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"65-73","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BenarochA10","doi":"10.1109/MS.2010.28","ee":"https://doi.org/10.1109/MS.2010.28","url":"https://dblp.org/rec/journals/software/BenarochA10"},
+"url":"URL#6417979"
+},
+{
+"@score":"1",
+"@id":"6417980",
+"info":{"authors":{"author":[{"@pid":"b/SteveBerczuk","text":"Steve Berczuk"},{"@pid":"48/1529","text":"Yi Lv"}]},"title":"We&apos;re All in This Together.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"12-15","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BerczukL10","doi":"10.1109/MS.2010.151","ee":"https://doi.org/10.1109/MS.2010.151","url":"https://dblp.org/rec/journals/software/BerczukL10"},
+"url":"URL#6417980"
+},
+{
+"@score":"1",
+"@id":"6417981",
+"info":{"authors":{"author":[{"@pid":"58/7995","text":"Stuart Blair"},{"@pid":"28/5275","text":"Richard Watt"},{"@pid":"74/7995","text":"Tim Cull"}]},"title":"Responsibility-Driven Architecture.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"26-32","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BlairWC10","doi":"10.1109/MS.2010.52","ee":"https://doi.org/10.1109/MS.2010.52","url":"https://dblp.org/rec/journals/software/BlairWC10"},
+"url":"URL#6417981"
+},
+{
+"@score":"1",
+"@id":"6417982",
+"info":{"authors":{"author":[{"@pid":"84/812","text":"Alexander Boden"},{"@pid":"99/2868","text":"Bernhard Nett"},{"@pid":"48/2607","text":"Volker Wulf"}]},"title":"Operational and Strategic Learning in Global Software Development.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"58-65","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BodenNW10","doi":"10.1109/MS.2009.113","ee":"https://doi.org/10.1109/MS.2009.113","url":"https://dblp.org/rec/journals/software/BodenNW10"},
+"url":"URL#6417982"
+},
+{
+"@score":"1",
+"@id":"6417983",
+"info":{"authors":{"author":{"@pid":"b/BarryWBoehm","text":"Barry W. Boehm"}},"title":"Perspectives [The changing nature of software evolution; The inevitability of evolution].","venue":"IEEE Softw.","volume":"27","number":"4","pages":"26-29","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Boehm10","doi":"10.1109/MS.2010.103","ee":"https://doi.org/10.1109/MS.2010.103","url":"https://dblp.org/rec/journals/software/Boehm10"},
+"url":"URL#6417983"
+},
+{
+"@score":"1",
+"@id":"6417984",
+"info":{"authors":{"author":{"@pid":"b/GradyBooch","text":"Grady Booch"}},"title":"Architecture as a Shared Hallucination.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"96-95","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Booch10","doi":"10.1109/MS.2010.4","ee":"https://doi.org/10.1109/MS.2010.4","url":"https://dblp.org/rec/journals/software/Booch10"},
+"url":"URL#6417984"
+},
+{
+"@score":"1",
+"@id":"6417985",
+"info":{"authors":{"author":{"@pid":"b/GradyBooch","text":"Grady Booch"}},"title":"Enterprise Architecture and Technical Architecture.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"96-95","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Booch10a","doi":"10.1109/MS.2010.42","ee":"https://doi.org/10.1109/MS.2010.42","url":"https://dblp.org/rec/journals/software/Booch10a"},
+"url":"URL#6417985"
+},
+{
+"@score":"1",
+"@id":"6417986",
+"info":{"authors":{"author":{"@pid":"b/GradyBooch","text":"Grady Booch"}},"title":"Architecture Reviews.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"96-95","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Booch10b","doi":"10.1109/MS.2010.68","ee":"https://doi.org/10.1109/MS.2010.68","url":"https://dblp.org/rec/journals/software/Booch10b"},
+"url":"URL#6417986"
+},
+{
+"@score":"1",
+"@id":"6417987",
+"info":{"authors":{"author":{"@pid":"b/GradyBooch","text":"Grady Booch"}},"title":"Systems Architecture.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"96","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Booch10c","doi":"10.1109/MS.2010.107","ee":"https://doi.org/10.1109/MS.2010.107","url":"https://dblp.org/rec/journals/software/Booch10c"},
+"url":"URL#6417987"
+},
+{
+"@score":"1",
+"@id":"6417988",
+"info":{"authors":{"author":{"@pid":"b/GradyBooch","text":"Grady Booch"}},"title":"An Architectural Oxymoron.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"96","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Booch10d","doi":"10.1109/MS.2010.117","ee":"https://doi.org/10.1109/MS.2010.117","url":"https://dblp.org/rec/journals/software/Booch10d"},
+"url":"URL#6417988"
+},
+{
+"@score":"1",
+"@id":"6417989",
+"info":{"authors":{"author":{"@pid":"b/GradyBooch","text":"Grady Booch"}},"title":"The Elephant and the Blind Programmers.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"88","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Booch10e","doi":"10.1109/MS.2010.149","ee":"https://doi.org/10.1109/MS.2010.149","url":"https://dblp.org/rec/journals/software/Booch10e"},
+"url":"URL#6417989"
+},
+{
+"@score":"1",
+"@id":"6417990",
+"info":{"authors":{"author":{"@pid":"60/6845","text":"Jan Bosch"}},"title":"Toward Compositional Software Product Lines.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"29-34","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Bosch10","doi":"10.1109/MS.2010.32","ee":"https://doi.org/10.1109/MS.2010.32","url":"https://dblp.org/rec/journals/software/Bosch10"},
+"url":"URL#6417990"
+},
+{
+"@score":"1",
+"@id":"6417991",
+"info":{"authors":{"author":{"@pid":"41/7995","text":"Lionel Bouchard"}},"title":"Multimedia Software for Mobile Phones.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"8-10","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Bouchard10","doi":"10.1109/MS.2010.78","ee":"https://doi.org/10.1109/MS.2010.78","url":"https://dblp.org/rec/journals/software/Bouchard10"},
+"url":"URL#6417991"
+},
+{
+"@score":"1",
+"@id":"6417992",
+"info":{"authors":{"author":[{"@pid":"36/4388","text":"Eric Bouwers"},{"@pid":"d/ArievanDeursen","text":"Arie van Deursen"}]},"title":"A Lightweight Sanity Check for Implemented Architectures.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"44-50","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BouwersD10","doi":"10.1109/MS.2010.60","ee":"https://doi.org/10.1109/MS.2010.60","url":"https://dblp.org/rec/journals/software/BouwersD10"},
+"url":"URL#6417992"
+},
+{
+"@score":"1",
+"@id":"6417993",
+"info":{"authors":{"author":{"@pid":"33/4972","text":"Frank Buschmann"}},"title":"Learning from Failure, Part 2: Featuritis, Performitis, and Other Diseases.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"10-11","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Buschmann10","doi":"10.1109/MS.2010.14","ee":"https://doi.org/10.1109/MS.2010.14","url":"https://dblp.org/rec/journals/software/Buschmann10"},
+"url":"URL#6417993"
+},
+{
+"@score":"1",
+"@id":"6417994",
+"info":{"authors":{"author":{"@pid":"33/4972","text":"Frank Buschmann"}},"title":"Learning from Failure, Part III: On Hammers and Nails, and Falling in Love with Technology and Design.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"49-51","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Buschmann10a","doi":"10.1109/MS.2010.47","ee":"https://doi.org/10.1109/MS.2010.47","url":"https://dblp.org/rec/journals/software/Buschmann10a"},
+"url":"URL#6417994"
+},
+{
+"@score":"1",
+"@id":"6417995",
+"info":{"authors":{"author":{"@pid":"33/4972","text":"Frank Buschmann"}},"title":"On Architecture Styles and Paradigms.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"92-94","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Buschmann10b","doi":"10.1109/MS.2010.122","ee":"https://doi.org/10.1109/MS.2010.122","url":"https://dblp.org/rec/journals/software/Buschmann10b"},
+"url":"URL#6417995"
+},
+{
+"@score":"1",
+"@id":"6417996",
+"info":{"authors":{"author":{"@pid":"33/4972","text":"Frank Buschmann"}},"title":"Value-Focused System Quality.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"84-86","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Buschmann10c","doi":"10.1109/MS.2010.150","ee":"https://doi.org/10.1109/MS.2010.150","url":"https://dblp.org/rec/journals/software/Buschmann10c"},
+"url":"URL#6417996"
+},
+{
+"@score":"1",
+"@id":"6417997",
+"info":{"authors":{"author":[{"@pid":"33/4972","text":"Frank Buschmann"},{"@pid":"41/5550","text":"Kevlin Henney"}]},"title":"Five Considerations for Software Architecture, Part 1.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"63-65","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BuschmannH10","doi":"10.1109/MS.2010.72","ee":"https://doi.org/10.1109/MS.2010.72","url":"https://dblp.org/rec/journals/software/BuschmannH10"},
+"url":"URL#6417997"
+},
+{
+"@score":"1",
+"@id":"6417998",
+"info":{"authors":{"author":[{"@pid":"33/4972","text":"Frank Buschmann"},{"@pid":"41/5550","text":"Kevlin Henney"}]},"title":"Five Considerations for Software Architecture, Part 2.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"12-14","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/BuschmannH10a","doi":"10.1109/MS.2010.98","ee":"https://doi.org/10.1109/MS.2010.98","url":"https://dblp.org/rec/journals/software/BuschmannH10a"},
+"url":"URL#6417998"
+},
+{
+"@score":"1",
+"@id":"6417999",
+"info":{"authors":{"author":[{"@pid":"92/4953","text":"Namjoo Choi"},{"@pid":"50/3368","text":"InduShobha N. Chengalur-Smith"},{"@pid":"32/7464","text":"Andrew Whitmore"}]},"title":"Managing First Impressions of New Open Source Software Projects.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"73-77","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/ChoiCW10","doi":"10.1109/MS.2010.26","ee":"https://doi.org/10.1109/MS.2010.26","url":"https://dblp.org/rec/journals/software/ChoiCW10"},
+"url":"URL#6417999"
+},
+{
+"@score":"1",
+"@id":"6418000",
+"info":{"authors":{"author":[{"@pid":"49/134","text":"Ioannis T. Christou"},{"@pid":"22/5697","text":"Stavros T. Ponis"},{"@pid":"42/7995","text":"Eleni Palaiologou"}]},"title":"Using the Agile Unified Process in Banking.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"72-79","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/ChristouPP10","doi":"10.1109/MS.2009.156","ee":"https://doi.org/10.1109/MS.2009.156","url":"https://dblp.org/rec/journals/software/ChristouPP10"},
+"url":"URL#6418000"
+},
+{
+"@score":"1",
+"@id":"6418001",
+"info":{"authors":{"author":{"@pid":"32/367","text":"Paul C. Clements"}},"title":"Certified Software Architects.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"6-8","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Clements10","doi":"10.1109/MS.2010.137","ee":"https://doi.org/10.1109/MS.2010.137","url":"https://dblp.org/rec/journals/software/Clements10"},
+"url":"URL#6418001"
+},
+{
+"@score":"1",
+"@id":"6418002",
+"info":{"authors":{"author":[{"@pid":"32/367","text":"Paul C. Clements"},{"@pid":"b/LeonardJBass","text":"Len Bass"}]},"title":"The Business Goals Viewpoint.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"38-45","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/ClementsB10","doi":"10.1109/MS.2010.116","ee":"https://doi.org/10.1109/MS.2010.116","url":"https://dblp.org/rec/journals/software/ClementsB10"},
+"url":"URL#6418002"
+},
+{
+"@score":"1",
+"@id":"6418003",
+"info":{"authors":{"author":{"@pid":"40/7995","text":"Mary Rose Cook"}},"title":"Creative Requirements Conversations.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"90-91","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Cook10","doi":"10.1109/MS.2010.40","ee":"https://doi.org/10.1109/MS.2010.40","url":"https://dblp.org/rec/journals/software/Cook10"},
+"url":"URL#6418003"
+},
+{
+"@score":"1",
+"@id":"6418004",
+"info":{"authors":{"author":[{"@pid":"67/4377","text":"Dragan Djuric"},{"@pid":"d/VladanDevedzic","text":"Vladan Devedzic"}]},"title":"Magic Potion: Incorporating New Development Paradigms through Metaprogramming.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"38-44","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/DjuricD10","doi":"10.1109/MS.2010.90","ee":"https://doi.org/10.1109/MS.2010.90","url":"https://dblp.org/rec/journals/software/DjuricD10"},
+"url":"URL#6418004"
+},
+{
+"@score":"1",
+"@id":"6418005",
+"info":{"authors":{"author":[{"@pid":"30/1435","text":"Leticia Duboc"},{"@pid":"r/DSRosenblum","text":"David S. Rosenblum"},{"@pid":"67/2481","text":"Emmanuel Letier"}]},"title":"Death, Taxes, &amp; Scalability.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"20-21","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/DubocRL10","doi":"10.1109/MS.2010.97","ee":"https://doi.org/10.1109/MS.2010.97","url":"https://dblp.org/rec/journals/software/DubocRL10"},
+"url":"URL#6418005"
+},
+{
+"@score":"1",
+"@id":"6418006",
+"info":{"authors":{"author":{"@pid":"49/7995","text":"Arnoud Engelfriet"}},"title":"Choosing an Open Source License.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"48-49","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Engelfriet10","doi":"10.1109/MS.2010.5","ee":"https://doi.org/10.1109/MS.2010.5","url":"https://dblp.org/rec/journals/software/Engelfriet10"},
+"url":"URL#6418006"
+},
+{
+"@score":"1",
+"@id":"6418007",
+"info":{"authors":{"author":{"@pid":"e/HakanErdogmus","text":"Hakan Erdogmus"}},"title":"Deja Vu: The Life of Software Engineering Ideas.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"2-5","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Erdogmus10","doi":"10.1109/MS.2010.6","ee":"https://doi.org/10.1109/MS.2010.6","url":"https://dblp.org/rec/journals/software/Erdogmus10"},
+"url":"URL#6418007"
+},
+{
+"@score":"1",
+"@id":"6418008",
+"info":{"authors":{"author":{"@pid":"e/HakanErdogmus","text":"Hakan Erdogmus"}},"title":"Regress or Progress? Seeing Good Software Engineering Ideas Through.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"4-7","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Erdogmus10a","doi":"10.1109/MS.2010.50","ee":"https://doi.org/10.1109/MS.2010.50","url":"https://dblp.org/rec/journals/software/Erdogmus10a"},
+"url":"URL#6418008"
+},
+{
+"@score":"1",
+"@id":"6418009",
+"info":{"authors":{"author":{"@pid":"e/HakanErdogmus","text":"Hakan Erdogmus"}},"title":"How Important Is Evidence, Really?","venue":"IEEE Softw.","volume":"27","number":"3","pages":"2-5","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Erdogmus10b","doi":"10.1109/MS.2010.75","ee":"https://doi.org/10.1109/MS.2010.75","url":"https://dblp.org/rec/journals/software/Erdogmus10b"},
+"url":"URL#6418009"
+},
+{
+"@score":"1",
+"@id":"6418010",
+"info":{"authors":{"author":{"@pid":"e/HakanErdogmus","text":"Hakan Erdogmus"}},"title":"Can All Sequential Processes Grow Up to Be Iterative and Incremental?","venue":"IEEE Softw.","volume":"27","number":"4","pages":"2-5","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Erdogmus10c","doi":"10.1109/MS.2010.94","ee":"https://doi.org/10.1109/MS.2010.94","url":"https://dblp.org/rec/journals/software/Erdogmus10c"},
+"url":"URL#6418010"
+},
+{
+"@score":"1",
+"@id":"6418011",
+"info":{"authors":{"author":{"@pid":"e/HakanErdogmus","text":"Hakan Erdogmus"}},"title":"Tracking Progress through Earned Value.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"2-7","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Erdogmus10d","doi":"10.1109/MS.2010.130","ee":"https://doi.org/10.1109/MS.2010.130","url":"https://dblp.org/rec/journals/software/Erdogmus10d"},
+"url":"URL#6418011"
+},
+{
+"@score":"1",
+"@id":"6418012",
+"info":{"authors":{"author":{"@pid":"e/HakanErdogmus","text":"Hakan Erdogmus"}},"title":"Passing the Reins.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"3-5","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Erdogmus10e","doi":"10.1109/MS.2010.144","ee":"https://doi.org/10.1109/MS.2010.144","url":"https://dblp.org/rec/journals/software/Erdogmus10e"},
+"url":"URL#6418012"
+},
+{
+"@score":"1",
+"@id":"6418013",
+"info":{"authors":{"author":[{"@pid":"61/7727","text":"J. Laurenz Eveleens"},{"@pid":"v/ChrisVerhoef","text":"Chris Verhoef"}]},"title":"The Rise and Fall of the Chaos Report Figures.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"30-36","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/EveleensV10","doi":"10.1109/MS.2009.154","ee":"https://doi.org/10.1109/MS.2009.154","url":"https://dblp.org/rec/journals/software/EveleensV10"},
+"url":"URL#6418013"
+},
+{
+"@score":"1",
+"@id":"6418014",
+"info":{"authors":{"author":{"@pid":"54/7995","text":"Roland Faber"}},"title":"Architects as Service Providers.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"33-40","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Faber10","doi":"10.1109/MS.2010.37","ee":"https://doi.org/10.1109/MS.2010.37","url":"https://dblp.org/rec/journals/software/Faber10"},
+"url":"URL#6418014"
+},
+{
+"@score":"1",
+"@id":"6418015",
+"info":{"authors":{"author":[{"@pid":"89/536","text":"Davide Falessi"},{"@pid":"95/2139","text":"Giovanni Cantone"},{"@pid":"92/1838","text":"Salvatore Alessandro Sarcià"},{"@pid":"58/2708","text":"Giuseppe Calavaro"},{"@pid":"50/7995","text":"Paolo Subiaco"},{"@pid":"57/7995","text":"Cristiana D&apos;Amore"}]},"title":"Peaceful Coexistence: Agile Developer Perspectives on Software Architecture.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"23-25","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/FalessiCSCSD10","doi":"10.1109/MS.2010.49","ee":"https://doi.org/10.1109/MS.2010.49","url":"https://dblp.org/rec/journals/software/FalessiCSCSD10"},
+"url":"URL#6418015"
+},
+{
+"@score":"1",
+"@id":"6418016",
+"info":{"authors":{"author":{"@pid":"87/4938","text":"John M. Favaro"}},"title":"Guest Editor&apos;s Introduction: Renewing the Software Project Management Life Cycle.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"17-19","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Favaro10","doi":"10.1109/MS.2010.9","ee":"https://doi.org/10.1109/MS.2010.9","url":"https://dblp.org/rec/journals/software/Favaro10"},
+"url":"URL#6418016"
+},
+{
+"@score":"1",
+"@id":"6418017",
+"info":{"authors":{"author":[{"@pid":"97/1228","text":"Sallyann Freudenberg"},{"@pid":"s/HelenSharp","text":"Helen Sharp"}]},"title":"The Top 10 Burning Research Questions from Practitioners.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"8-9","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/FreudenbergS10","doi":"10.1109/MS.2010.129","ee":"https://doi.org/10.1109/MS.2010.129","url":"https://dblp.org/rec/journals/software/FreudenbergS10"},
+"url":"URL#6418017"
+},
+{
+"@score":"1",
+"@id":"6418018",
+"info":{"authors":{"author":{"@pid":"98/2656","text":"Margus Freudenthal"}},"title":"Domain-Specific Languages in a Customs Information System.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"65-71","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Freudenthal10","doi":"10.1109/MS.2010.41","ee":"https://doi.org/10.1109/MS.2010.41","url":"https://dblp.org/rec/journals/software/Freudenthal10"},
+"url":"URL#6418018"
+},
+{
+"@score":"1",
+"@id":"6418019",
+"info":{"authors":{"author":[{"@pid":"72/5557","text":"Samuel Fricker"},{"@pid":"82/3504","text":"Tony Gorschek"},{"@pid":"65/7995","text":"Carl Byman"},{"@pid":"43/7995","text":"Armin Schmidle"}]},"title":"Handshaking with Implementation Proposals: Negotiating Requirements Understanding.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"72-80","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/FrickerGBS10","doi":"10.1109/MS.2010.44","ee":"https://doi.org/10.1109/MS.2010.44","url":"https://dblp.org/rec/journals/software/FrickerGBS10"},
+"url":"URL#6418019"
+},
+{
+"@score":"1",
+"@id":"6418020",
+"info":{"authors":{"author":[{"@pid":"82/4983","text":"Joris Van Geet"},{"@pid":"d/SDemeyer","text":"Serge Demeyer"}]},"title":"Reverse Engineering on the Mainframe: Lessons Learned from &quot;In Vivo&quot; Research.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"30-36","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/GeetD10","doi":"10.1109/MS.2010.65","ee":"https://doi.org/10.1109/MS.2010.65","url":"https://dblp.org/rec/journals/software/GeetD10"},
+"url":"URL#6418020"
+},
+{
+"@score":"1",
+"@id":"6418021",
+"info":{"authors":{"author":[{"@pid":"38/3811","text":"Roy Gelbard"},{"@pid":"57/4937","text":"Dov Te&apos;eni"},{"@pid":"79/1019","text":"Matti Sade"}]},"title":"Object-Oriented Analysis: Is It Just Theory?.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"64-71","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/GelbardTS10","doi":"10.1109/MS.2009.151","ee":"https://doi.org/10.1109/MS.2009.151","url":"https://dblp.org/rec/journals/software/GelbardTS10"},
+"url":"URL#6418021"
+},
+{
+"@score":"1",
+"@id":"6418022",
+"info":{"authors":{"author":[{"@pid":"57/2508","text":"Michiel van Genuchten"},{"@pid":"57/4724","text":"Les Hatton"}]},"title":"Software: What&apos;s In It and What&apos;s It In?.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"14-16","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/GenuchtenH10","doi":"10.1109/MS.2010.19","ee":"https://doi.org/10.1109/MS.2010.19","url":"https://dblp.org/rec/journals/software/GenuchtenH10"},
+"url":"URL#6418022"
+},
+{
+"@score":"1",
+"@id":"6418023",
+"info":{"authors":{"author":{"@pid":"20/1685","text":"D. Ghosh"}},"title":"Multiparadigm Data Storage for Enterprise Applications.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"57-60","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Ghosh10","doi":"10.1109/MS.2010.87","ee":"https://doi.org/10.1109/MS.2010.87","url":"https://dblp.org/rec/journals/software/Ghosh10"},
+"url":"URL#6418023"
+},
+{
+"@score":"1",
+"@id":"6418024",
+"info":{"authors":{"author":[{"@pid":"82/3504","text":"Tony Gorschek"},{"@pid":"72/5557","text":"Samuel Fricker"},{"@pid":"47/7995","text":"Kenneth Palm"},{"@pid":"63/7995","text":"Steven Kunsman"}]},"title":"A Lightweight Innovation Process for Software-Intensive Product Development.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"37-45","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/GorschekFPK10","doi":"10.1109/MS.2009.164","ee":"https://doi.org/10.1109/MS.2009.164","url":"https://dblp.org/rec/journals/software/GorschekFPK10"},
+"url":"URL#6418024"
+},
+{
+"@score":"1",
+"@id":"6418025",
+"info":{"authors":{"author":[{"@pid":"86/1579","text":"Donald Gotterbarn"},{"@pid":"83/4725","text":"Keith W. Miller 0001"}]},"title":"Unmasking Your Software&apos;s Ethical Risks.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"12-13","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/GotterbarnM10","doi":"10.1109/MS.2010.23","ee":"https://doi.org/10.1109/MS.2010.23","url":"https://dblp.org/rec/journals/software/GotterbarnM10"},
+"url":"URL#6418025"
+},
+{
+"@score":"1",
+"@id":"6418026",
+"info":{"authors":{"author":[{"@pid":"49/6613","text":"Danny M. Groenewegen"},{"@pid":"29/6221","text":"Zef Hemel"},{"@pid":"00/5705","text":"Eelco Visser"}]},"title":"Separation of Concerns and Linguistic Integration in WebDSL.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"31-37","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/GroenewegenHV10","doi":"10.1109/MS.2010.92","ee":"https://doi.org/10.1109/MS.2010.92","url":"https://dblp.org/rec/journals/software/GroenewegenHV10"},
+"url":"URL#6418026"
+},
+{
+"@score":"1",
+"@id":"6418027",
+"info":{"authors":{"author":{"@pid":"67/6306-3","text":"Sebastian Günther 0003"}},"title":"Multi-DSL Applications with Ruby.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"25-30","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Gunther10","doi":"10.1109/MS.2010.91","ee":"https://doi.org/10.1109/MS.2010.91","url":"https://dblp.org/rec/journals/software/Gunther10"},
+"url":"URL#6418027"
+},
+{
+"@score":"1",
+"@id":"6418028",
+"info":{"authors":{"author":{"@pid":"h/OritHazzan","text":"Orit Hazzan"}},"title":"Putting Human Aspects of Software Engineering in University Curricula.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"90-91","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Hazzan10","doi":"10.1109/MS.2010.104","ee":"https://doi.org/10.1109/MS.2010.104","url":"https://dblp.org/rec/journals/software/Hazzan10"},
+"url":"URL#6418028"
+},
+{
+"@score":"1",
+"@id":"6418029",
+"info":{"authors":{"author":[{"@pid":"35/4134","text":"James H. Hill"},{"@pid":"s/DouglasCSchmidt","text":"Douglas C. Schmidt"},{"@pid":"21/1311","text":"James R. Edmondson"},{"@pid":"83/287","text":"Aniruddha S. Gokhale"}]},"title":"Tools for Continuously Evaluating Distributed System Qualities.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"65-71","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/HillSEG10","doi":"10.1109/MS.2009.197","ee":"https://doi.org/10.1109/MS.2009.197","url":"https://dblp.org/rec/journals/software/HillSEG10"},
+"url":"URL#6418029"
+},
+{
+"@score":"1",
+"@id":"6418030",
+"info":{"authors":{"author":[{"@pid":"36/857","text":"Lennart Hofland"},{"@pid":"56/9641","text":"Joop van der Linden"}]},"title":"Software in MRI Scanners.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"87-89","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/HoflandL10","doi":"10.1109/MS.2010.106","ee":"https://doi.org/10.1109/MS.2010.106","url":"https://dblp.org/rec/journals/software/HoflandL10"},
+"url":"URL#6418030"
+},
+{
+"@score":"1",
+"@id":"6418031",
+"info":{"authors":{"author":{"@pid":"15/6170","text":"Petra Hofstedt"}},"title":"Constraint-Based Object-Oriented Programming.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"53-56","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Hofstedt10","doi":"10.1109/MS.2010.89","ee":"https://doi.org/10.1109/MS.2010.89","url":"https://dblp.org/rec/journals/software/Hofstedt10"},
+"url":"URL#6418031"
+},
+{
+"@score":"1",
+"@id":"6418032",
+"info":{"authors":{"author":[{"@pid":"94/5628","text":"Christophe Huygens"},{"@pid":"h/DannyHughes","text":"Danny Hughes 0001"},{"@pid":"49/6710","text":"Bert Lagaisse"},{"@pid":"13/86","text":"Wouter Joosen"}]},"title":"Streamlining Development for Networked Embedded Systems Using Multiple Paradigms.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"45-52","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/HuygensHLJ10","doi":"10.1109/MS.2010.93","ee":"https://doi.org/10.1109/MS.2010.93","url":"https://dblp.org/rec/journals/software/HuygensHLJ10"},
+"url":"URL#6418032"
+},
+{
+"@score":"1",
+"@id":"6418033",
+"info":{"authors":{"author":[{"@pid":"60/7083","text":"Javier Luis Cánovas Izquierdo"},{"@pid":"78/4516","text":"Jesús García Molina"}]},"title":"An Architecture-Driven Modernization Tool for Calculating Metrics.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"37-43","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/IzquierdoM10","doi":"10.1109/MS.2010.61","ee":"https://doi.org/10.1109/MS.2010.61","url":"https://dblp.org/rec/journals/software/IzquierdoM10"},
+"url":"URL#6418033"
+},
+{
+"@score":"1",
+"@id":"6418034",
+"info":{"authors":{"author":{"@pid":"18/5628","text":"Isabel John"}},"title":"Using Documentation for Product Line Scoping.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"42-47","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/John10","doi":"10.1109/MS.2010.34","ee":"https://doi.org/10.1109/MS.2010.34","url":"https://dblp.org/rec/journals/software/John10"},
+"url":"URL#6418034"
+},
+{
+"@score":"1",
+"@id":"6418035",
+"info":{"authors":{"author":[{"@pid":"26/6723","text":"Lawrence G. Jones"},{"@pid":"27/575","text":"Linda M. Northrop"}]},"title":"Clearing the Way for Software Product Line Success.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"22-28","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/JonesN10","doi":"10.1109/MS.2010.71","ee":"https://doi.org/10.1109/MS.2010.71","url":"https://dblp.org/rec/journals/software/JonesN10"},
+"url":"URL#6418035"
+},
+{
+"@score":"1",
+"@id":"6418036",
+"info":{"authors":{"author":[{"@pid":"51/1778","text":"Walter Kern"},{"@pid":"283/6351","text":"Christian Silberbauer"},{"@pid":"w/ChristianWolff","text":"Christian Wolff 0001"}]},"title":"The Dimension Architecture: A New Approach to Resource Access.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"74-81","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/KernSW10","doi":"10.1109/MS.2010.128","ee":"https://doi.org/10.1109/MS.2010.128","url":"https://dblp.org/rec/journals/software/KernSW10"},
+"url":"URL#6418036"
+},
+{
+"@score":"1",
+"@id":"6418037",
+"info":{"authors":{"author":{"@pid":"94/2453","text":"Holger M. Kienle"}},"title":"It&apos;s About Time to Take JavaScript (More) Seriously.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"60-62","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Kienle10","doi":"10.1109/MS.2010.76","ee":"https://doi.org/10.1109/MS.2010.76","url":"https://dblp.org/rec/journals/software/Kienle10"},
+"url":"URL#6418037"
+},
+{
+"@score":"1",
+"@id":"6418038",
+"info":{"authors":{"author":[{"@pid":"28/1327","text":"Ronny Kolb"},{"@pid":"22/6166-1","text":"Frank van der Linden 0001"}]},"title":"Point/Counterpoint.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"56-59","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/KolbL10","doi":"10.1109/MS.2010.80","ee":"https://doi.org/10.1109/MS.2010.80","url":"https://dblp.org/rec/journals/software/KolbL10"},
+"url":"URL#6418038"
+},
+{
+"@score":"1",
+"@id":"6418039",
+"info":{"authors":{"author":[{"@pid":"82/4919","text":"Andreas Kornstädt"},{"@pid":"59/8164","text":"Eugen Reiswich"}]},"title":"Composing Systems with Eclipse Rich Client Platform Plug-Ins.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"78-81","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/KornstadtR10","doi":"10.1109/MS.2010.138","ee":"https://doi.org/10.1109/MS.2010.138","url":"https://dblp.org/rec/journals/software/KornstadtR10"},
+"url":"URL#6418039"
+},
+{
+"@score":"1",
+"@id":"6418040",
+"info":{"authors":{"author":[{"@pid":"41/5540","text":"Akif Günes Koru"},{"@pid":"25/575","text":"Khaled El Emam"}]},"title":"The Theory of Relative Dependency: Higher Coupling Concentration in Smaller Modules.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"81-89","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/KoruE10","doi":"10.1109/MS.2010.58","ee":"https://doi.org/10.1109/MS.2010.58","url":"https://dblp.org/rec/journals/software/KoruE10"},
+"url":"URL#6418040"
+},
+{
+"@score":"1",
+"@id":"6418041",
+"info":{"authors":{"author":{"@pid":"k/PhilippeKruchten","text":"Philippe Kruchten"}},"title":"Certification 1, 2, 3.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"92-94","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Kruchten10","doi":"10.1109/MS.2010.70","ee":"https://doi.org/10.1109/MS.2010.70","url":"https://dblp.org/rec/journals/software/Kruchten10"},
+"url":"URL#6418041"
+},
+{
+"@score":"1",
+"@id":"6418042",
+"info":{"authors":{"author":[{"@pid":"40/5357","text":"Patricia Lago"},{"@pid":"30/3651","text":"Paris Avgeriou"},{"@pid":"25/4088","text":"Rich Hilliard"}]},"title":"Guest Editors&apos; Introduction: Software Architecture: Framing Stakeholders&apos; Concerns.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"20-24","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/LagoAH10","doi":"10.1109/MS.2010.142","ee":"https://doi.org/10.1109/MS.2010.142","url":"https://dblp.org/rec/journals/software/LagoAH10"},
+"url":"URL#6418042"
+},
+{
+"@score":"1",
+"@id":"6418043",
+"info":{"authors":{"author":[{"@pid":"29/4646","text":"Filippo Lanubile"},{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"39/5605","text":"Rafael Prikladnicki"},{"@pid":"v/AuroraVizcaino","text":"Aurora Vizcaíno"}]},"title":"Collaboration Tools for Global Software Engineering.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"52-55","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/LanubileEPV10","doi":"10.1109/MS.2010.39","ee":"https://doi.org/10.1109/MS.2010.39","url":"https://dblp.org/rec/journals/software/LanubileEPV10"},
+"url":"URL#6418043"
+},
+{
+"@score":"1",
+"@id":"6418044",
+"info":{"authors":{"author":[{"@pid":"79/5508","text":"Jaejoon Lee"},{"@pid":"29/2969","text":"Gerald Kotonya"}]},"title":"Combining Service-Orientation with Product Line Engineering.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"35-41","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/LeeK10","doi":"10.1109/MS.2010.30","ee":"https://doi.org/10.1109/MS.2010.30","url":"https://dblp.org/rec/journals/software/LeeK10"},
+"url":"URL#6418044"
+},
+{
+"@score":"1",
+"@id":"6418045",
+"info":{"authors":{"author":[{"@pid":"l/CharlesRLitecky","text":"Chuck Litecky"},{"@pid":"16/6336","text":"Andrew Aken"},{"@pid":"95/3527","text":"Altaf Ahmad"},{"@pid":"41/6586","text":"H. James Nelson"}]},"title":"Mining for Computing Jobs.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"78-85","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/LiteckyAAN10","doi":"10.1109/MS.2009.150","ee":"https://doi.org/10.1109/MS.2009.150","url":"https://dblp.org/rec/journals/software/LiteckyAAN10"},
+"url":"URL#6418045"
+},
+{
+"@score":"1",
+"@id":"6418046",
+"info":{"authors":{"author":{"@pid":"63/5819","text":"Panagiotis Louridas"}},"title":"Up in the Air: Moving Your Applications to the Cloud.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"6-11","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Louridas10","doi":"10.1109/MS.2010.109","ee":"https://doi.org/10.1109/MS.2010.109","url":"https://dblp.org/rec/journals/software/Louridas10"},
+"url":"URL#6418046"
+},
+{
+"@score":"1",
+"@id":"6418047",
+"info":{"authors":{"author":{"@pid":"93/3302","text":"James Madison"}},"title":"Agile Architecture Interactions.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"41-48","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Madison10","doi":"10.1109/MS.2010.35","ee":"https://doi.org/10.1109/MS.2010.35","url":"https://dblp.org/rec/journals/software/Madison10"},
+"url":"URL#6418047"
+},
+{
+"@score":"1",
+"@id":"6418048",
+"info":{"authors":{"author":[{"@pid":"09/3833","text":"Ayman Mahfouz"},{"@pid":"75/2785","text":"Leonor Barroca 0001"},{"@pid":"06/5607","text":"Robin C. Laney"},{"@pid":"26/1319","text":"Bashar Nuseibeh"}]},"title":"Requirements-Driven Design of Service-Oriented Interactions.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"25-32","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/MahfouzBLN10","doi":"10.1109/MS.2010.113","ee":"https://doi.org/10.1109/MS.2010.113","url":"https://dblp.org/rec/journals/software/MahfouzBLN10"},
+"url":"URL#6418048"
+},
+{
+"@score":"1",
+"@id":"6418049",
+"info":{"authors":{"author":{"@pid":"98/2860","text":"Neil A. M. Maiden"}},"title":"Trust Me, I&apos;m an Analyst.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"46-47","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Maiden10","doi":"10.1109/MS.2010.22","ee":"https://doi.org/10.1109/MS.2010.22","url":"https://dblp.org/rec/journals/software/Maiden10"},
+"url":"URL#6418049"
+},
+{
+"@score":"1",
+"@id":"6418050",
+"info":{"authors":{"author":{"@pid":"98/2860","text":"Neil A. M. Maiden"}},"title":"Service Design: It&apos;s All in the Brand.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"18-19","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Maiden10a","doi":"10.1109/MS.2010.124","ee":"https://doi.org/10.1109/MS.2010.124","url":"https://dblp.org/rec/journals/software/Maiden10a"},
+"url":"URL#6418050"
+},
+{
+"@score":"1",
+"@id":"6418051",
+"info":{"authors":{"author":[{"@pid":"98/2860","text":"Neil A. M. Maiden"},{"@pid":"38/500-1","text":"Sara Jones 0001"}]},"title":"Agile Requirements.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"87-88","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/MaidenJ10","doi":"10.1109/MS.2010.67","ee":"https://doi.org/10.1109/MS.2010.67","url":"https://dblp.org/rec/journals/software/MaidenJ10"},
+"url":"URL#6418051"
+},
+{
+"@score":"1",
+"@id":"6418052",
+"info":{"authors":{"author":[{"@pid":"m/JohnDMcGregor","text":"John D. McGregor"},{"@pid":"23/5053","text":"Dirk Muthig"},{"@pid":"45/3348","text":"Kentaro Yoshimura"},{"@pid":"67/302","text":"Paul Jensen"}]},"title":"Guest Editors&apos; Introduction: Successful Software Product Line Practices.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"16-21","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/McGregorMYJ10","doi":"10.1109/MS.2010.74","ee":"https://doi.org/10.1109/MS.2010.74","url":"https://dblp.org/rec/journals/software/McGregorMYJ10"},
+"url":"URL#6418052"
+},
+{
+"@score":"1",
+"@id":"6418053",
+"info":{"authors":{"author":[{"@pid":"m/TomMens","text":"Tom Mens"},{"@pid":"20/6995","text":"Yann-Gaël Guéhéneuc"},{"@pid":"f/JuanFernandezRamil","text":"Juan Fernández-Ramil"},{"@pid":"41/4908","text":"Maja D&apos;Hondt"}]},"title":"Guest Editors&apos; Introduction: Software Evolution.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"22-25","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/MensGFD10","doi":"10.1109/MS.2010.100","ee":"https://doi.org/10.1109/MS.2010.100","url":"https://dblp.org/rec/journals/software/MensGFD10"},
+"url":"URL#6418053"
+},
+{
+"@score":"1",
+"@id":"6418054",
+"info":{"authors":{"author":[{"@pid":"25/3824","text":"Nick Mitchell"},{"@pid":"21/6161","text":"Edith Schonberg"},{"@pid":"22/404","text":"Gary Sevitsky"}]},"title":"Four Trends Leading to Java Runtime Bloat.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"56-63","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/MitchellSS10","doi":"10.1109/MS.2010.7","ee":"https://doi.org/10.1109/MS.2010.7","url":"https://dblp.org/rec/journals/software/MitchellSS10"},
+"url":"URL#6418054"
+},
+{
+"@score":"1",
+"@id":"6418055",
+"info":{"authors":{"author":[{"@pid":"05/4823","text":"Kannan Mohan"},{"@pid":"08/3239","text":"Balasubramaniam Ramesh"},{"@pid":"66/6868","text":"Vijayan Sugumaran"}]},"title":"Integrating Software Product Line Engineering and Agile Development.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"48-55","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/MohanRS10","doi":"10.1109/MS.2010.31","ee":"https://doi.org/10.1109/MS.2010.31","url":"https://dblp.org/rec/journals/software/MohanRS10"},
+"url":"URL#6418055"
+},
+{
+"@score":"1",
+"@id":"6418056",
+"info":{"authors":{"author":{"@pid":"55/7995","text":"Edmund Morozoff"}},"title":"Using a Line-of-Code Metric to Understand Software Rework.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"72-77","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Morozoff10","doi":"10.1109/MS.2009.160","ee":"https://doi.org/10.1109/MS.2009.160","url":"https://dblp.org/rec/journals/software/Morozoff10"},
+"url":"URL#6418056"
+},
+{
+"@score":"1",
+"@id":"6418057",
+"info":{"authors":{"author":{"@pid":"02/8643","text":"Jürgen Mössinger"}},"title":"Software in Automotive Systems.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"92-94","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Mossinger10","doi":"10.1109/MS.2010.55","ee":"https://doi.org/10.1109/MS.2010.55","url":"https://dblp.org/rec/journals/software/Mossinger10"},
+"url":"URL#6418057"
+},
+{
+"@score":"1",
+"@id":"6418058",
+"info":{"authors":{"author":[{"@pid":"41/2803","text":"Leonardo Teixeira Passos"},{"@pid":"23/5199","text":"Ricardo Terra"},{"@pid":"o/MarcoTuliodeOliveiraValente","text":"Marco Túlio Valente"},{"@pid":"82/9641","text":"R. Diniz"},{"@pid":"79/4708","text":"Nabor C. Mendonça"}]},"title":"Static Architecture-Conformance Checking: An Illustrative Overview.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"82-89","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/PassosTVDM10","doi":"10.1109/MS.2009.117","ee":"https://doi.org/10.1109/MS.2009.117","url":"https://dblp.org/rec/journals/software/PassosTVDM10"},
+"url":"URL#6418058"
+},
+{
+"@score":"1",
+"@id":"6418059",
+"info":{"authors":{"author":[{"@pid":"73/7995","text":"John Stouby Persson"},{"@pid":"88/4849","text":"Lars Mathiassen"}]},"title":"A Process for Managing Risks in Distributed Teams.","venue":"IEEE Softw.","volume":"27","number":"1","pages":"20-29","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/PerssonM10","doi":"10.1109/MS.2009.157","ee":"https://doi.org/10.1109/MS.2009.157","url":"https://dblp.org/rec/journals/software/PerssonM10"},
+"url":"URL#6418059"
+},
+{
+"@score":"1",
+"@id":"6418060",
+"info":{"authors":{"author":[{"@pid":"39/5605","text":"Rafael Prikladnicki"},{"@pid":"65/674","text":"Jorge Luis Nicolas Audy"},{"@pid":"18/462","text":"Forrest Shull"}]},"title":"Patterns in Effective Distributed Software Development.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"12-15","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/PrikladnickiAS10","doi":"10.1109/MS.2010.48","ee":"https://doi.org/10.1109/MS.2010.48","url":"https://dblp.org/rec/journals/software/PrikladnickiAS10"},
+"url":"URL#6418060"
+},
+{
+"@score":"1",
+"@id":"6418061",
+"info":{"authors":{"author":{"@pid":"29/5693","text":"Linda Rising"}},"title":"Telling Our Stories.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"6-7","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Rising10","doi":"10.1109/MS.2010.83","ee":"https://doi.org/10.1109/MS.2010.83","url":"https://dblp.org/rec/journals/software/Rising10"},
+"url":"URL#6418061"
+},
+{
+"@score":"1",
+"@id":"6418062",
+"info":{"authors":{"author":{"@pid":"29/5693","text":"Linda Rising"}},"title":"What Programmers Should Know.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"15-17","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Rising10a","doi":"10.1109/MS.2010.110","ee":"https://doi.org/10.1109/MS.2010.110","url":"https://dblp.org/rec/journals/software/Rising10a"},
+"url":"URL#6418062"
+},
+{
+"@score":"1",
+"@id":"6418063",
+"info":{"authors":{"author":{"@pid":"29/5693","text":"Linda Rising"}},"title":"The Benefit of Patterns.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"15-17","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Rising10b","doi":"10.1109/MS.2010.127","ee":"https://doi.org/10.1109/MS.2010.127","url":"https://dblp.org/rec/journals/software/Rising10b"},
+"url":"URL#6418063"
+},
+{
+"@score":"1",
+"@id":"6418064",
+"info":{"authors":{"author":[{"@pid":"r/MartinPRobillard","text":"Martin P. Robillard"},{"@pid":"43/511","text":"Robert J. Walker"},{"@pid":"19/3622-1","text":"Thomas Zimmermann 0001"}]},"title":"Recommendation Systems for Software Engineering.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"80-86","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/RobillardWZ10","doi":"10.1109/MS.2009.161","ee":"https://doi.org/10.1109/MS.2009.161","url":"https://dblp.org/rec/journals/software/RobillardWZ10"},
+"url":"URL#6418064"
+},
+{
+"@score":"1",
+"@id":"6418065",
+"info":{"authors":{"author":[{"@pid":"77/9641","text":"J. P. Rodriguez"},{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"v/AuroraVizcaino","text":"Aurora Vizcaíno"}]},"title":"Technologies and Tools for Distributed Teams.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"10-14","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/RodriguezEV10","doi":"10.1109/MS.2010.126","ee":"https://doi.org/10.1109/MS.2010.126","url":"https://dblp.org/rec/journals/software/RodriguezEV10"},
+"url":"URL#6418065"
+},
+{
+"@score":"1",
+"@id":"6418066",
+"info":{"authors":{"author":[{"@pid":"84/3557","text":"Juha Savolainen"},{"@pid":"31/3681","text":"Tomi Männistö"}]},"title":"Conflict-Centric Software Architectural Views: Exposing Trade-Offs in Quality Requirements.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"33-37","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/SavolainenM10","doi":"10.1109/MS.2010.139","ee":"https://doi.org/10.1109/MS.2010.139","url":"https://dblp.org/rec/journals/software/SavolainenM10"},
+"url":"URL#6418066"
+},
+{
+"@score":"1",
+"@id":"6418067",
+"info":{"authors":{"author":[{"@pid":"46/5224","text":"Nicolás Serrano"},{"@pid":"05/6952-1","text":"José Manuel Torres 0001"}]},"title":"Web 2.0 for Practitioners.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"11-15","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/SerranoT10","doi":"10.1109/MS.2010.84","ee":"https://doi.org/10.1109/MS.2010.84","url":"https://dblp.org/rec/journals/software/SerranoT10"},
+"url":"URL#6418067"
+},
+{
+"@score":"1",
+"@id":"6418068",
+"info":{"authors":{"author":[{"@pid":"18/462","text":"Forrest Shull"},{"@pid":"11/3253","text":"Grigori Melnik"},{"@pid":"62/1974","text":"Burak Turhan"},{"@pid":"18/6893","text":"Lucas Layman"},{"@pid":"77/3716","text":"Madeline Diep"},{"@pid":"e/HakanErdogmus","text":"Hakan Erdogmus"}]},"title":"What Do We Know about Test-Driven Development?","venue":"IEEE Softw.","volume":"27","number":"6","pages":"16-19","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/ShullMTLDE10","doi":"10.1109/MS.2010.152","ee":"https://doi.org/10.1109/MS.2010.152","url":"https://dblp.org/rec/journals/software/ShullMTLDE10"},
+"url":"URL#6418068"
+},
+{
+"@score":"1",
+"@id":"6418069",
+"info":{"authors":{"author":[{"@pid":"66/9641","text":"Gustavo Soares"},{"@pid":"10/3240","text":"Rohit Gheyi"},{"@pid":"g/DaltonSereyGuerrero","text":"Dalton Dario Serey"},{"@pid":"91/4481","text":"Tiago Massoni"}]},"title":"Making Program Refactoring Safer.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"52-57","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/SoaresGSM10","doi":"10.1109/MS.2010.63","ee":"https://doi.org/10.1109/MS.2010.63","url":"https://dblp.org/rec/journals/software/SoaresGSM10"},
+"url":"URL#6418069"
+},
+{
+"@score":"1",
+"@id":"6418070",
+"info":{"authors":{"author":{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"}},"title":"Software Tracks.","venue":"IEEE Softw.","volume":"27","number":"2","pages":"10-11","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Spinellis10","doi":"10.1109/MS.2010.56","ee":"https://doi.org/10.1109/MS.2010.56","url":"https://dblp.org/rec/journals/software/Spinellis10"},
+"url":"URL#6418070"
+},
+{
+"@score":"1",
+"@id":"6418071",
+"info":{"authors":{"author":{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"}},"title":"Code Documentation.","venue":"IEEE Softw.","volume":"27","number":"4","pages":"18-19","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Spinellis10a","doi":"10.1109/MS.2010.95","ee":"https://doi.org/10.1109/MS.2010.95","url":"https://dblp.org/rec/journals/software/Spinellis10a"},
+"url":"URL#6418071"
+},
+{
+"@score":"1",
+"@id":"6418072",
+"info":{"authors":{"author":{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"}},"title":"UML Everywhere.","venue":"IEEE Softw.","volume":"27","number":"5","pages":"90-91","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Spinellis10b","doi":"10.1109/MS.2010.131","ee":"https://doi.org/10.1109/MS.2010.131","url":"https://dblp.org/rec/journals/software/Spinellis10b"},
+"url":"URL#6418072"
+},
+{
+"@score":"1",
+"@id":"6418073",
+"info":{"authors":{"author":{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"}},"title":"Farewell to Disks.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"82-83","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Spinellis10c","doi":"10.1109/MS.2010.140","ee":"https://doi.org/10.1109/MS.2010.140","url":"https://dblp.org/rec/journals/software/Spinellis10c"},
+"url":"URL#6418073"
+},
+{
+"@score":"1",
+"@id":"6418074",
+"info":{"authors":{"author":[{"@pid":"36/9641","text":"M. Sutherland"},{"@pid":"98/2860","text":"Neil A. M. Maiden"}]},"title":"Storyboarding Requirements.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"9-11","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/SutherlandM10","doi":"10.1109/MS.2010.147","ee":"https://doi.org/10.1109/MS.2010.147","url":"https://dblp.org/rec/journals/software/SutherlandM10"},
+"url":"URL#6418074"
+},
+{
+"@score":"1",
+"@id":"6418075",
+"info":{"authors":{"author":{"@pid":"37/5525","text":"Charles Symons"}},"title":"Software Industry Performance: What You Measure Is What You Get.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"66-72","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/Symons10","doi":"10.1109/MS.2009.162","ee":"https://doi.org/10.1109/MS.2009.162","url":"https://dblp.org/rec/journals/software/Symons10"},
+"url":"URL#6418075"
+},
+{
+"@score":"1",
+"@id":"6418076",
+"info":{"authors":{"author":[{"@pid":"t/AlexandruTelea","text":"Alexandru C. Telea"},{"@pid":"72/5354","text":"Lucian Voinea"},{"@pid":"31/9641","text":"H. Sassenburg"}]},"title":"Visual Tools for Software Architecture Understanding: A Stakeholder Perspective.","venue":"IEEE Softw.","volume":"27","number":"6","pages":"46-53","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/TeleaVS10","doi":"10.1109/MS.2010.115","ee":"https://doi.org/10.1109/MS.2010.115","url":"https://dblp.org/rec/journals/software/TeleaVS10"},
+"url":"URL#6418076"
+},
+{
+"@score":"1",
+"@id":"6418077",
+"info":{"authors":{"author":[{"@pid":"p/MPolo","text":"Macario Polo Usaola"},{"@pid":"97/7092","text":"Pedro Reales Mateo"}]},"title":"Mutation Testing Cost Reduction Techniques: A Survey.","venue":"IEEE Softw.","volume":"27","number":"3","pages":"80-86","year":"2010","type":"Journal Articles","access":"closed","key":"journals/software/UsaolaM10","doi":"10.1109/MS.2010.79","ee":"https://doi.org/10.1109/MS.2010.79","url":"https://dblp.org/rec/journals/software/UsaolaM10"},
+"url":"URL#6418077"
+}
+]
+}
+}
+}

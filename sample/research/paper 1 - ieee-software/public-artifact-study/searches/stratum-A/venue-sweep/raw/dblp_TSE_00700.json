@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/tse\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"164.42"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4924",
+"@dc":"4924",
+"@oc":"4924",
+"@id":"58109270",
+"text":":facetid:stream:streams/journals/tse"
+}
+},
+"hits":{
+"@total":"4924",
+"@computed":"800",
+"@sent":"100",
+"@first":"700",
+"hit":[{
+"@score":"1",
+"@id":"1761692",
+"info":{"authors":{"author":[{"@pid":"132/9621","text":"Antonio Mastropaolo"},{"@pid":"210/7846","text":"Nathan Cooper"},{"@pid":"222/6190","text":"David Nader-Palacio"},{"@pid":"183/2560","text":"Simone Scalabrino"},{"@pid":"02/320","text":"Denys Poshyvanyk"},{"@pid":"18/6986","text":"Rocco Oliveto"},{"@pid":"09/8523","text":"Gabriele Bavota"}]},"title":"Using Transfer Learning for Code-Related Tasks.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1580-1598","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/MastropaoloCNSPOB23","doi":"10.1109/TSE.2022.3183297","ee":"https://doi.org/10.1109/TSE.2022.3183297","url":"https://dblp.org/rec/journals/tse/MastropaoloCNSPOB23"},
+"url":"URL#1761692"
+},
+{
+"@score":"1",
+"@id":"1761693",
+"info":{"authors":{"author":{"@pid":"38/9126","text":"Abu Naser Masud"}},"title":"The Duality in Computing SSA Programs and Control Dependency.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1766-1781","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/Masud23","doi":"10.1109/TSE.2022.3192249","ee":"https://doi.org/10.1109/TSE.2022.3192249","url":"https://dblp.org/rec/journals/tse/Masud23"},
+"url":"URL#1761693"
+},
+{
+"@score":"1",
+"@id":"1761694",
+"info":{"authors":{"author":[{"@pid":"37/6725","text":"George Mathew"},{"@pid":"180/3246","text":"Amritanshu Agrawal"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Finding Trends in Software Research.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1397-1410","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/MathewAM23","doi":"10.1109/TSE.2018.2870388","ee":"https://doi.org/10.1109/TSE.2018.2870388","url":"https://dblp.org/rec/journals/tse/MathewAM23"},
+"url":"URL#1761694"
+},
+{
+"@score":"1",
+"@id":"1761695",
+"info":{"authors":{"author":[{"@pid":"274/2367","text":"Nikita Mehrotra"},{"@pid":"226/9333","text":"Akash Sharma"},{"@pid":"362/4177","text":"Anmol Jindal"},{"@pid":"65/5006","text":"Rahul Purandare"}]},"title":"Improving Cross-Language Code Clone Detection via Code Representation Learning and Graph Neural Networks.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"11","pages":"4846-4868","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/MehrotraSJP23","doi":"10.1109/TSE.2023.3311796","ee":"https://doi.org/10.1109/TSE.2023.3311796","url":"https://dblp.org/rec/journals/tse/MehrotraSJP23"},
+"url":"URL#1761695"
+},
+{
+"@score":"1",
+"@id":"1761696",
+"info":{"authors":{"author":[{"@pid":"121/2789","text":"Claudio Menghi"},{"@pid":"145/4028","text":"Christos Tsigkanos"},{"@pid":"185/2359","text":"Mehrnoosh Askarpour"},{"@pid":"p/PatrizioPelliccione","text":"Patrizio Pelliccione"},{"@pid":"305/3970","text":"Gricel Vázquez"},{"@pid":"15/2194","text":"Radu Calinescu"},{"@pid":"69/6171-2","text":"Sergio García 0002"}]},"title":"Mission Specification Patterns for Mobile Robots: Providing Support for Quantitative Properties.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2741-2760","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/MenghiTAPVCG23","doi":"10.1109/TSE.2022.3230059","ee":"https://doi.org/10.1109/TSE.2022.3230059","url":"https://dblp.org/rec/journals/tse/MenghiTAPVCG23"},
+"url":"URL#1761696"
+},
+{
+"@score":"1",
+"@id":"1761697",
+"info":{"authors":{"author":[{"@pid":"34/8464","text":"Quentin L. Meunier"},{"@pid":"305/9005","text":"Etienne Pons"},{"@pid":"12/296","text":"Karine Heydemann"}]},"title":"LeakageVerif: Efficient and Scalable Formal Verification of Leakage in Symbolic Expressions.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3359-3375","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/MeunierPH23","doi":"10.1109/TSE.2023.3252671","ee":"https://doi.org/10.1109/TSE.2023.3252671","url":"https://dblp.org/rec/journals/tse/MeunierPH23"},
+"url":"URL#1761697"
+},
+{
+"@score":"1",
+"@id":"1761698",
+"info":{"authors":{"author":[{"@pid":"65/713","text":"Hafedh Mili"},{"@pid":"39/8920","text":"Imen Benzarti"},{"@pid":"66/326","text":"Amal Elkharraz"},{"@pid":"90/2677","text":"Ghizlane El-Boussaidi"},{"@pid":"20/6995","text":"Yann-Gaël Guéhéneuc"},{"@pid":"v/PetkoValtchev","text":"Petko Valtchev"}]},"title":"Discovering Reusable Functional Features in Legacy Object-Oriented Systems.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"7","pages":"3827-3856","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/MiliBEEGV23","doi":"10.1109/TSE.2023.3272631","ee":"https://doi.org/10.1109/TSE.2023.3272631","url":"https://dblp.org/rec/journals/tse/MiliBEEGV23"},
+"url":"URL#1761698"
+},
+{
+"@score":"1",
+"@id":"1761699",
+"info":{"authors":{"author":[{"@pid":"301/9343","text":"Julian von der Mosel"},{"@pid":"203/6855","text":"Alexander Trautsch"},{"@pid":"62/10102","text":"Steffen Herbold"}]},"title":"On the Validity of Pre-Trained Transformers for Natural Language Processing in the Software Engineering Domain.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1487-1507","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/MoselTH23","doi":"10.1109/TSE.2022.3178469","ee":"https://doi.org/10.1109/TSE.2022.3178469","url":"https://dblp.org/rec/journals/tse/MoselTH23"},
+"url":"URL#1761699"
+},
+{
+"@score":"1",
+"@id":"1761700",
+"info":{"authors":{"author":[{"@pid":"200/5923","text":"Mukelabai Mukelabai"},{"@pid":"363/9813","text":"Kevin Hermann"},{"@pid":"22/6472","text":"Thorsten Berger"},{"@pid":"16/7127","text":"Jan-Philipp Steghöfer"}]},"title":"FeatRacer: Locating Features Through Assisted Traceability.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"12","pages":"5060-5083","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/MukelabaiHBS23","doi":"10.1109/TSE.2023.3324719","ee":"https://doi.org/10.1109/TSE.2023.3324719","url":"https://dblp.org/rec/journals/tse/MukelabaiHBS23"},
+"url":"URL#1761700"
+},
+{
+"@score":"1",
+"@id":"1761701",
+"info":{"authors":{"author":[{"@pid":"208/7006","text":"Mathieu Nassif"},{"@pid":"r/MartinPRobillard","text":"Martin P. Robillard"}]},"title":"Identifying Concepts in Software Projects.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"7","pages":"3660-3674","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NassifR23","doi":"10.1109/TSE.2023.3265855","ee":"https://doi.org/10.1109/TSE.2023.3265855","url":"https://dblp.org/rec/journals/tse/NassifR23"},
+"url":"URL#1761701"
+},
+{
+"@score":"1",
+"@id":"1761702",
+"info":{"authors":{"author":[{"@pid":"243/3799","text":"Ifeanyi G. Ndukwe"},{"@pid":"119/0498","text":"Sherlock A. Licorish"},{"@pid":"93/39","text":"Stephen G. MacDonell"}]},"title":"Perceptions on the Utility of Community Question and Answer Websites Like Stack Overflow to Software Developers.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2413-2425","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NdukweLM23","doi":"10.1109/TSE.2022.3220236","ee":"https://doi.org/10.1109/TSE.2022.3220236","url":"https://dblp.org/rec/journals/tse/NdukweLM23"},
+"url":"URL#1761702"
+},
+{
+"@score":"1",
+"@id":"1761703",
+"info":{"authors":{"author":[{"@pid":"117/8038","text":"Neelofar"},{"@pid":"s/KateASmith","text":"Kate Smith-Miles"},{"@pid":"29/5811","text":"Mario Andrés Muñoz"},{"@pid":"61/7634","text":"Aldeida Aleti"}]},"title":"Instance Space Analysis of Search-Based Software Testing.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2642-2660","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NeelofarSMA23","doi":"10.1109/TSE.2022.3228334","ee":"https://doi.org/10.1109/TSE.2022.3228334","url":"https://dblp.org/rec/journals/tse/NeelofarSMA23"},
+"url":"URL#1761703"
+},
+{
+"@score":"1",
+"@id":"1761704",
+"info":{"authors":{"author":[{"@pid":"325/0895","text":"Truong Giang Nguyen"},{"@pid":"270/1843","text":"Thanh Le-Cong"},{"@pid":"190/7414","text":"Hong Jin Kang"},{"@pid":"278/0311","text":"Ratnadira Widyasari"},{"@pid":"248/9228","text":"Chengran Yang"},{"@pid":"40/5827","text":"Zhipeng Zhao"},{"@pid":"89/5193","text":"Bowen Xu"},{"@pid":"239/4155","text":"Jiayuan Zhou"},{"@pid":"06/2072-1","text":"Xin Xia 0001"},{"@pid":"h/AhmedEHassan","text":"Ahmed E. Hassan"},{"@pid":"304/2501-1","text":"Xuan-Bach Dinh Le 0001"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"Multi-Granularity Detector for Vulnerability Fixes.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"8","pages":"4035-4057","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NguyenLKWYZXZXHLL23","doi":"10.1109/TSE.2023.3281275","ee":"https://doi.org/10.1109/TSE.2023.3281275","url":"https://dblp.org/rec/journals/tse/NguyenLKWYZXZXHLL23"},
+"url":"URL#1761704"
+},
+{
+"@score":"1",
+"@id":"1761705",
+"info":{"authors":{"author":[{"@pid":"279/0400","text":"Nikolaos Nikolaidis 0003"},{"@pid":"73/4484","text":"Nikolaos Mittas"},{"@pid":"38/3828","text":"Apostolos Ampatzoglou"},{"@pid":"58/11138","text":"Elvira-Maria Arvanitou"},{"@pid":"234/7810","text":"Alexander Chatzigeorgiou"}]},"title":"Assessing TD Macro-Management: A Nested Modeling Statistical Approach.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2996-3007","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NikolaidisMAAC23","doi":"10.1109/TSE.2023.3237460","ee":"https://doi.org/10.1109/TSE.2023.3237460","url":"https://dblp.org/rec/journals/tse/NikolaidisMAAC23"},
+"url":"URL#1761705"
+},
+{
+"@score":"1",
+"@id":"1761706",
+"info":{"authors":{"author":[{"@pid":"363/9935","text":"Shayan Noei"},{"@pid":"02/3672-7","text":"Heng Li 0007"},{"@pid":"155/7241","text":"Stefanos Georgiou"},{"@pid":"55/3451-1","text":"Ying Zou 0001"}]},"title":"An Empirical Study of Refactoring Rhythms and Tactics in the Software Development Process.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"12","pages":"5103-5119","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NoeiLGZ23","doi":"10.1109/TSE.2023.3326775","ee":"https://doi.org/10.1109/TSE.2023.3326775","url":"https://dblp.org/rec/journals/tse/NoeiLGZ23"},
+"url":"URL#1761706"
+},
+{
+"@score":"1",
+"@id":"1761707",
+"info":{"authors":{"author":[{"@pid":"237/4644","text":"Yu Nong"},{"@pid":"345/1070","text":"Rainy Sharma"},{"@pid":"70/2136","text":"Abdelwahab Hamou-Lhadj"},{"@pid":"53/1565","text":"Xiapu Luo"},{"@pid":"117/7062","text":"Haipeng Cai"}]},"title":"Open Science in Software Engineering: A Study on Deep Learning-Based Vulnerability Detection.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1983-2005","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NongSHLC23","doi":"10.1109/TSE.2022.3207149","ee":"https://doi.org/10.1109/TSE.2022.3207149","url":"https://dblp.org/rec/journals/tse/NongSHLC23"},
+"url":"URL#1761707"
+},
+{
+"@score":"1",
+"@id":"1761708",
+"info":{"authors":{"author":[{"@pid":"259/0937","text":"Jakob Svennevik Notland"},{"@pid":"37/5059","text":"Mariusz Nowostawski"},{"@pid":"47/3099","text":"Jingyue Li"}]},"title":"Runtime Evolution of Bitcoin&apos;s Consensus Rules.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"9","pages":"4477-4495","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/NotlandNL23","doi":"10.1109/TSE.2023.3304851","ee":"https://doi.org/10.1109/TSE.2023.3304851","url":"https://dblp.org/rec/journals/tse/NotlandNL23"},
+"url":"URL#1761708"
+},
+{
+"@score":"1",
+"@id":"1761709",
+"info":{"authors":{"author":[{"@pid":"278/0421","text":"Milos Ojdanic"},{"@pid":"36/8488","text":"Aayush Garg"},{"@pid":"281/6882","text":"Ahmed Khanfir"},{"@pid":"24/9840","text":"Renzo Degiovanni"},{"@pid":"00/7677","text":"Mike Papadakis"},{"@pid":"95/5206","text":"Yves Le Traon"}]},"title":"Syntactic Versus Semantic Similarity of Artificial and Real Faults in Mutation Testing Studies.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"7","pages":"3922-3938","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/OjdanicGKDPT23","doi":"10.1109/TSE.2023.3277564","ee":"https://doi.org/10.1109/TSE.2023.3277564","url":"https://dblp.org/rec/journals/tse/OjdanicGKDPT23"},
+"url":"URL#1761709"
+},
+{
+"@score":"1",
+"@id":"1761710",
+"info":{"authors":{"author":[{"@pid":"135/3159","text":"Ahmet Okutan"},{"@pid":"61/6581","text":"Peter Mell"},{"@pid":"31/1403","text":"Mehdi Mirakhorli"},{"@pid":"207/3560","text":"Igor Khokhlov"},{"@pid":"115/4772","text":"Joanna C. S. Santos"},{"@pid":"191/9337","text":"Danielle Gonzalez"},{"@pid":"116/8289","text":"Steven Simmons"}]},"title":"Empirical Validation of Automated Vulnerability Curation and Characterization.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"5","pages":"3241-3260","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/OkutanMMKSGS23","doi":"10.1109/TSE.2023.3250479","ee":"https://doi.org/10.1109/TSE.2023.3250479","url":"https://dblp.org/rec/journals/tse/OkutanMMKSGS23"},
+"url":"URL#1761710"
+},
+{
+"@score":"1",
+"@id":"1761711",
+"info":{"authors":{"author":[{"@pid":"345/0370","text":"Weihan Ou"},{"@pid":"161/1183","text":"Steven H. H. Ding"},{"@pid":"39/5423-8","text":"Yuan Tian 0008"},{"@pid":"313/7921","text":"Leo Song"}]},"title":"SCS-Gan: Learning Functionality-Agnostic Stylometric Representations for Source Code Authorship Verification.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1426-1442","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/OuDTS23","doi":"10.1109/TSE.2022.3177228","ee":"https://doi.org/10.1109/TSE.2022.3177228","url":"https://dblp.org/rec/journals/tse/OuDTS23"},
+"url":"URL#1761711"
+},
+{
+"@score":"1",
+"@id":"1761712",
+"info":{"authors":{"author":[{"@pid":"278/7346","text":"Youssef Esseddiq Ouatiti"},{"@pid":"171/5853","text":"Mohammed Sayagh"},{"@pid":"29/8338","text":"Noureddine Kerzazi"},{"@pid":"h/AhmedEHassan","text":"Ahmed E. Hassan"}]},"title":"An Empirical Study on Log Level Prediction for Multi-Component Systems.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"2","pages":"473-484","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/OuatitiSKH23","doi":"10.1109/TSE.2022.3154672","ee":"https://doi.org/10.1109/TSE.2022.3154672","url":"https://dblp.org/rec/journals/tse/OuatitiSKH23"},
+"url":"URL#1761712"
+},
+{
+"@score":"1",
+"@id":"1761713",
+"info":{"authors":{"author":[{"@pid":"75/6501","text":"Weifeng Pan 0001"},{"@pid":"h/MingHua3","text":"Ming Hua 0003"},{"@pid":"k/DaeKyooKim","text":"Dae-Kyoo Kim"},{"@pid":"97/3485-6","text":"Zijiang Yang 0006"}]},"title":"Pride: Prioritizing Documentation Effort Based on a PageRank-Like Algorithm and Simple Filtering Rules.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1118-1151","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/PanHKY23","doi":"10.1109/TSE.2022.3171469","ee":"https://doi.org/10.1109/TSE.2022.3171469","url":"https://dblp.org/rec/journals/tse/PanHKY23"},
+"url":"URL#1761713"
+},
+{
+"@score":"1",
+"@id":"1761714",
+"info":{"authors":{"author":[{"@pid":"185/5442","text":"Iason Papapanagiotakis-Bousy"},{"@pid":"47/1088","text":"Earl T. Barr"},{"@pid":"40/4629-1","text":"David Clark 0001"}]},"title":"PopArt: Ranked Testing Efficiency.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2221-2238","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/PapapanagiotakisBousyBC23","doi":"10.1109/TSE.2022.3214796","ee":"https://doi.org/10.1109/TSE.2022.3214796","url":"https://dblp.org/rec/journals/tse/PapapanagiotakisBousyBC23"},
+"url":"URL#1761714"
+},
+{
+"@score":"1",
+"@id":"1761715",
+"info":{"authors":{"author":[{"@pid":"282/6119","text":"Jihee Park"},{"@pid":"21/1162","text":"Sungho Lee"},{"@pid":"215/6011","text":"Jaemin Hong"},{"@pid":"03/2760","text":"Sukyoung Ryu"}]},"title":"Static Analysis of JNI Programs via Binary Decompilation.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"5","pages":"3089-3105","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/ParkLHR23","doi":"10.1109/TSE.2023.3241639","ee":"https://doi.org/10.1109/TSE.2023.3241639","url":"https://dblp.org/rec/journals/tse/ParkLHR23"},
+"url":"URL#1761715"
+},
+{
+"@score":"1",
+"@id":"1761716",
+"info":{"authors":{"author":[{"@pid":"145/6061","text":"Kexin Pei"},{"@pid":"45/2569","text":"Zhou Xuan"},{"@pid":"71/3724","text":"Junfeng Yang"},{"@pid":"74/28","text":"Suman Jana"},{"@pid":"74/1969","text":"Baishakhi Ray"}]},"title":"Learning Approximate Execution Semantics From Traces for Binary Function Similarity.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2776-2790","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/PeiXYJR23","doi":"10.1109/TSE.2022.3231621","ee":"https://doi.org/10.1109/TSE.2022.3231621","url":"https://dblp.org/rec/journals/tse/PeiXYJR23"},
+"url":"URL#1761716"
+},
+{
+"@score":"1",
+"@id":"1761717",
+"info":{"authors":{"author":[{"@pid":"260/6818","text":"Kewen Peng"},{"@pid":"239/5715","text":"Joymallya Chakraborty"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"FairMask: Better Fairness via Model-Based Rebalancing of Protected Attributes.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2426-2439","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/PengCM23","doi":"10.1109/TSE.2022.3220713","ee":"https://doi.org/10.1109/TSE.2022.3220713","url":"https://dblp.org/rec/journals/tse/PengCM23"},
+"url":"URL#1761717"
+},
+{
+"@score":"1",
+"@id":"1761718",
+"info":{"authors":{"author":[{"@pid":"86/1825-3","text":"Yun Peng 0003"},{"@pid":"24/7513-1","text":"Shuqing Li 0001"},{"@pid":"297/4462","text":"Wenwei Gu"},{"@pid":"27/2248-3","text":"Yichen Li 0003"},{"@pid":"203/1536-1","text":"Wenxuan Wang 0001"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"Revisiting, Benchmarking and Exploring API Recommendation: How Far Are We?","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1876-1897","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/PengLGLWGL23","doi":"10.1109/TSE.2022.3197063","ee":"https://doi.org/10.1109/TSE.2022.3197063","url":"https://dblp.org/rec/journals/tse/PengLGLWGL23"},
+"url":"URL#1761718"
+},
+{
+"@score":"1",
+"@id":"1761719",
+"info":{"authors":{"author":[{"@pid":"282/6291","text":"Anjana Perera"},{"@pid":"61/7634","text":"Aldeida Aleti"},{"@pid":"62/1974","text":"Burak Turhan"},{"@pid":"91/7541","text":"Marcel Böhme"}]},"title":"An Experimental Assessment of Using Theoretical Defect Predictors to Guide Search-Based Software Testing.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"131-146","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/PereraATB23","doi":"10.1109/TSE.2022.3147008","ee":"https://doi.org/10.1109/TSE.2022.3147008","url":"https://dblp.org/rec/journals/tse/PereraATB23"},
+"url":"URL#1761719"
+},
+{
+"@score":"1",
+"@id":"1761720",
+"info":{"authors":{"author":[{"@pid":"260/0380","text":"Joseph Poremba"},{"@pid":"22/6670","text":"Nancy A. Day"},{"@pid":"04/10607","text":"Amirhossein Vakili"}]},"title":"New Techniques for Static Symmetry Breaking in Many-Sorted Finite Model Finding.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3487-3503","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/PorembaDV23","doi":"10.1109/TSE.2023.3256939","ee":"https://doi.org/10.1109/TSE.2023.3256939","url":"https://dblp.org/rec/journals/tse/PorembaDV23"},
+"url":"URL#1761720"
+},
+{
+"@score":"1",
+"@id":"1761721",
+"info":{"authors":{"author":[{"@pid":"271/4426","text":"Chanathip Pornprasit"},{"@pid":"140/7129","text":"Chakkrit Kla Tantithamthavorn"}]},"title":"DeepLineDP: Towards a Deep Learning Approach for Line-Level Defect Prediction.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"84-98","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/PornprasitT23","doi":"10.1109/TSE.2022.3144348","ee":"https://doi.org/10.1109/TSE.2022.3144348","url":"https://dblp.org/rec/journals/tse/PornprasitT23"},
+"url":"URL#1761721"
+},
+{
+"@score":"1",
+"@id":"1761722",
+"info":{"authors":{"author":[{"@pid":"74/8662","text":"Peng Qian"},{"@pid":"291/4458","text":"Jianting He"},{"@pid":"255/9389","text":"Lingling Lu"},{"@pid":"240/8368","text":"Siwei Wu"},{"@pid":"24/3286-1","text":"Zhipeng Lu 0001"},{"@pid":"68/5597-12","text":"Lei Wu 0012"},{"@pid":"15/7381","text":"Yajin Zhou"},{"@pid":"44/2784","text":"Qinming He"}]},"title":"Demystifying Random Number in Ethereum Smart Contract: Taxonomy, Vulnerability Identification, and Attack Detection.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"7","pages":"3793-3810","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/QianHLWLWZH23","doi":"10.1109/TSE.2023.3271417","ee":"https://doi.org/10.1109/TSE.2023.3271417","url":"https://dblp.org/rec/journals/tse/QianHLWLWZH23"},
+"url":"URL#1761722"
+},
+{
+"@score":"1",
+"@id":"1761723",
+"info":{"authors":{"author":[{"@pid":"21/730","text":"Mikko Raatikainen"},{"@pid":"242/6477","text":"Quim Motger"},{"@pid":"249/2342","text":"Clara Marie Lüders"},{"@pid":"f/XavierFranch","text":"Xavier Franch"},{"@pid":"251/2017","text":"Lalli Myllyaho"},{"@pid":"285/6374","text":"Elina Kettunen"},{"@pid":"29/631","text":"Jordi Marco"},{"@pid":"29/1497","text":"Juha Tiihonen"},{"@pid":"285/5931","text":"Mikko Halonen"},{"@pid":"31/3681","text":"Tomi Männistö"}]},"title":"Improved Management of Issue Dependencies in Issue Trackers of Large Collaborative Projects.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2128-2148","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/RaatikainenMLFMKMTHM23","doi":"10.1109/TSE.2022.3212166","ee":"https://doi.org/10.1109/TSE.2022.3212166","url":"https://dblp.org/rec/journals/tse/RaatikainenMLFMKMTHM23"},
+"url":"URL#1761723"
+},
+{
+"@score":"1",
+"@id":"1761724",
+"info":{"authors":{"author":[{"@pid":"06/10426","text":"Akond Rahman"},{"@pid":"46/2873","text":"Chris Parnin"}]},"title":"Detecting and Characterizing Propagation of Security Weaknesses in Puppet-Based Infrastructure Management.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3536-3553","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/RahmanP23","doi":"10.1109/TSE.2023.3265962","ee":"https://doi.org/10.1109/TSE.2023.3265962","url":"https://dblp.org/rec/journals/tse/RahmanP23"},
+"url":"URL#1761724"
+},
+{
+"@score":"1",
+"@id":"1761725",
+"info":{"authors":{"author":[{"@pid":"164/2176","text":"Brittany Reid"},{"@pid":"16/608","text":"Marcelo d&apos;Amorim"},{"@pid":"94/7030-7","text":"Markus Wagner 0007"},{"@pid":"29/1074","text":"Christoph Treude"}]},"title":"NCQ: Code Reuse Support for Node.js Developers.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"5","pages":"3205-3225","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/Reidd0T23","doi":"10.1109/TSE.2023.3248113","ee":"https://doi.org/10.1109/TSE.2023.3248113","url":"https://dblp.org/rec/journals/tse/Reidd0T23"},
+"url":"URL#1761725"
+},
+{
+"@score":"1",
+"@id":"1761726",
+"info":{"authors":{"author":[{"@pid":"246/8343","text":"Ranci Ren"},{"@pid":"38/241","text":"John W. Castro"},{"@pid":"26/2862","text":"Adrián Santos"},{"@pid":"24/1437","text":"Oscar Dieste"},{"@pid":"72/693","text":"Silvia Teresita Acuña"}]},"title":"Using the SOCIO Chatbot for UML Modelling: A Family of Experiments.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"364-383","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/RenCSDA23","doi":"10.1109/TSE.2022.3150720","ee":"https://doi.org/10.1109/TSE.2022.3150720","url":"https://dblp.org/rec/journals/tse/RenCSDA23"},
+"url":"URL#1761726"
+},
+{
+"@score":"1",
+"@id":"1761727",
+"info":{"authors":{"author":[{"@pid":"284/0970","text":"Giulio Rossolini"},{"@pid":"153/0102","text":"Alessandro Biondi 0001"},{"@pid":"79/666","text":"Giorgio C. Buttazzo"}]},"title":"Increasing the Confidence of Deep Neural Networks by Coverage Analysis.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"2","pages":"802-815","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/RossoliniBB23","doi":"10.1109/TSE.2022.3163682","ee":"https://doi.org/10.1109/TSE.2022.3163682","url":"https://dblp.org/rec/journals/tse/RossoliniBB23"},
+"url":"URL#1761727"
+},
+{
+"@score":"1",
+"@id":"1761728",
+"info":{"authors":{"author":[{"@pid":"01/5372","text":"Kizito Salako"},{"@pid":"83/504-1","text":"Xingyu Zhao 0001"}]},"title":"The Unnecessity of Assuming Statistically Independent Tests in Bayesian Software Reliability Assessments.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2829-2838","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SalakoZ23","doi":"10.1109/TSE.2022.3233802","ee":"https://doi.org/10.1109/TSE.2022.3233802","url":"https://dblp.org/rec/journals/tse/SalakoZ23"},
+"url":"URL#1761728"
+},
+{
+"@score":"1",
+"@id":"1761729",
+"info":{"authors":{"author":[{"@pid":"167/0176","text":"Iflaah Salman"},{"@pid":"62/1974","text":"Burak Turhan"},{"@pid":"276/3263","text":"Robert Ramac"},{"@pid":"22/7085","text":"Vladimir Mandic"}]},"title":"Confirmation Bias and Time Pressure: A Family of Experiments in Software Testing.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"12","pages":"5203-5222","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/SalmanTRM23","doi":"10.1109/TSE.2023.3330400","ee":"https://doi.org/10.1109/TSE.2023.3330400","url":"https://dblp.org/rec/journals/tse/SalmanTRM23"},
+"url":"URL#1761729"
+},
+{
+"@score":"1",
+"@id":"1761730",
+"info":{"authors":{"author":[{"@pid":"139/1004","text":"Pasquale Salza"},{"@pid":"299/7665","text":"Christoph Schwizer"},{"@pid":"35/6924-1","text":"Jian Gu 0001"},{"@pid":"g/HaraldGall","text":"Harald C. Gall"}]},"title":"On the Effectiveness of Transfer Learning for Code Search.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1804-1822","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SalzaSGG23","doi":"10.1109/TSE.2022.3192755","ee":"https://doi.org/10.1109/TSE.2022.3192755","url":"https://dblp.org/rec/journals/tse/SalzaSGG23"},
+"url":"URL#1761730"
+},
+{
+"@score":"1",
+"@id":"1761731",
+"info":{"authors":{"author":[{"@pid":"299/8747","text":"Priscila Santiesteban"},{"@pid":"39/6301-15","text":"Yu Huang 0015"},{"@pid":"05/4127","text":"Westley Weimer"},{"@pid":"199/7365","text":"Hammad Ahmad"}]},"title":"CirFix: Automated Hardware Repair and its Real-World Applications.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"7","pages":"3736-3752","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SantiestebanHWA23","doi":"10.1109/TSE.2023.3269899","ee":"https://doi.org/10.1109/TSE.2023.3269899","url":"https://dblp.org/rec/journals/tse/SantiestebanHWA23"},
+"url":"URL#1761731"
+},
+{
+"@score":"1",
+"@id":"1761732",
+"info":{"authors":{"author":[{"@pid":"229/9284","text":"Darius Sas"},{"@pid":"30/3651","text":"Paris Avgeriou"}]},"title":"An Architectural Technical Debt Index Based on Machine Learning and Architectural Smells.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"8","pages":"4169-4195","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SasA23","doi":"10.1109/TSE.2023.3286179","ee":"https://doi.org/10.1109/TSE.2023.3286179","url":"https://dblp.org/rec/journals/tse/SasA23"},
+"url":"URL#1761732"
+},
+{
+"@score":"1",
+"@id":"1761733",
+"info":{"authors":{"author":[{"@pid":"123/1905","text":"Bernhard Schäfer"},{"@pid":"132/6986","text":"Han van der Aa"},{"@pid":"25/8214","text":"Henrik Leopold"},{"@pid":"50/5895","text":"Heiner Stuckenschmidt"}]},"title":"Sketch2Process: End-to-End BPMN Sketch Recognition Based on Neural Networks.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2621-2641","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SchaferALS23","doi":"10.1109/TSE.2022.3228308","ee":"https://doi.org/10.1109/TSE.2022.3228308","url":"https://dblp.org/rec/journals/tse/SchaferALS23"},
+"url":"URL#1761733"
+},
+{
+"@score":"1",
+"@id":"1761734",
+"info":{"authors":{"author":[{"@pid":"132/2259","text":"Ramy Shahin"},{"@pid":"303/9044","text":"Murad Akhundov"},{"@pid":"c/MarshaChechik","text":"Marsha Chechik"}]},"title":"Annotative Software Product Line Analysis Using Variability-Aware Datalog.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1323-1341","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/ShahinAC23","doi":"10.1109/TSE.2022.3175752","ee":"https://doi.org/10.1109/TSE.2022.3175752","url":"https://dblp.org/rec/journals/tse/ShahinAC23"},
+"url":"URL#1761734"
+},
+{
+"@score":"1",
+"@id":"1761735",
+"info":{"authors":{"author":[{"@pid":"270/9535","text":"Sepehr Sharifi"},{"@pid":"118/8296","text":"Donghwan Shin 0001"},{"@pid":"93/1501","text":"Lionel C. Briand"},{"@pid":"339/0809","text":"Nathan Aschbacher"}]},"title":"Identifying the Hazard Boundary of ML-Enabled Autonomous Systems Using Cooperative Coevolutionary Search.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"12","pages":"5120-5138","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SharifiSBA23","doi":"10.1109/TSE.2023.3327575","ee":"https://doi.org/10.1109/TSE.2023.3327575","url":"https://dblp.org/rec/journals/tse/SharifiSBA23"},
+"url":"URL#1761735"
+},
+{
+"@score":"1",
+"@id":"1761736",
+"info":{"authors":{"author":[{"@pid":"249/5046","text":"Chaochen Shi"},{"@pid":"194/1410","text":"Borui Cai"},{"@pid":"45/2091-6","text":"Yao Zhao 0006"},{"@pid":"44/7500","text":"Longxiang Gao"},{"@pid":"153/9985","text":"Keshav Sood"},{"@pid":"98/2912-1","text":"Yong Xiang 0001"}]},"title":"CoSS: Leveraging Statement Semantics for Code Summarization.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3472-3486","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/ShiCZGSX23","doi":"10.1109/TSE.2023.3256362","ee":"https://doi.org/10.1109/TSE.2023.3256362","url":"https://dblp.org/rec/journals/tse/ShiCZGSX23"},
+"url":"URL#1761736"
+},
+{
+"@score":"1",
+"@id":"1761737",
+"info":{"authors":{"author":[{"@pid":"191/6817","text":"Sebastian Simon"},{"@pid":"278/0300","text":"Nicolai Ruckel"},{"@pid":"99/1780","text":"Norbert Siegmund"}]},"title":"CfgNet: A Framework for Tracking Equality-Based Configuration Dependencies Across a Software Project.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"8","pages":"3955-3971","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SimonRS23","doi":"10.1109/TSE.2023.3274349","ee":"https://doi.org/10.1109/TSE.2023.3274349","url":"https://dblp.org/rec/journals/tse/SimonRS23"},
+"url":"URL#1761737"
+},
+{
+"@score":"1",
+"@id":"1761738",
+"info":{"authors":{"author":[{"@pid":"32/889","text":"Dag I. K. Sjøberg"},{"@pid":"54/10610","text":"Gunnar Rye Bergersen"}]},"title":"Construct Validity in Software Engineering.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1374-1396","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/SjobergB23","doi":"10.1109/TSE.2022.3176725","ee":"https://doi.org/10.1109/TSE.2022.3176725","url":"https://dblp.org/rec/journals/tse/SjobergB23"},
+"url":"URL#1761738"
+},
+{
+"@score":"1",
+"@id":"1761739",
+"info":{"authors":{"author":[{"@pid":"54/7570","text":"Elvys Soares"},{"@pid":"r/MarcioRibeiro","text":"Márcio Ribeiro 0001"},{"@pid":"10/3240","text":"Rohit Gheyi"},{"@pid":"245/8726","text":"Guilherme Amaral"},{"@pid":"s/AndreSantos","text":"André L. M. Santos"}]},"title":"Refactoring Test Smells With JUnit 5: Why Should Developers Keep Up-to-Date?","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1152-1170","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SoaresRGAS23","doi":"10.1109/TSE.2022.3172654","ee":"https://doi.org/10.1109/TSE.2022.3172654","url":"https://dblp.org/rec/journals/tse/SoaresRGAS23"},
+"url":"URL#1761739"
+},
+{
+"@score":"1",
+"@id":"1761740",
+"info":{"authors":{"author":[{"@pid":"129/2667","text":"Liyan Song"},{"@pid":"55/7992","text":"Leandro L. Minku"}]},"title":"A Procedure to Continuously Evaluate Predictive Performance of Just-In-Time Software Defect Prediction Models During Software Development.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"2","pages":"646-666","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SongM23","doi":"10.1109/TSE.2022.3158831","ee":"https://doi.org/10.1109/TSE.2022.3158831","url":"https://dblp.org/rec/journals/tse/SongM23"},
+"url":"URL#1761740"
+},
+{
+"@score":"1",
+"@id":"1761741",
+"info":{"authors":{"author":[{"@pid":"182/7194","text":"Jiayang Song"},{"@pid":"22/10184-1","text":"Xuan Xie 0001"},{"@pid":"20/6534-3","text":"Lei Ma 0003"}]},"title":"$\\mathtt {SIEGE}$SIEGE: A Semantics-Guided Safety Enhancement Framework for AI-Enabled Cyber-Physical Systems.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"8","pages":"4058-4080","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SongXM23","doi":"10.1109/TSE.2023.3282981","ee":"https://doi.org/10.1109/TSE.2023.3282981","url":"https://dblp.org/rec/journals/tse/SongXM23"},
+"url":"URL#1761741"
+},
+{
+"@score":"1",
+"@id":"1761742",
+"info":{"authors":{"author":[{"@pid":"192/3923","text":"César Soto-Valero"},{"@pid":"255/6042","text":"Deepika Tiwari"},{"@pid":"325/0990","text":"Tim Toady"},{"@pid":"57/3320","text":"Benoit Baudry"}]},"title":"Automatic Specialization of Third-Party Java Dependencies.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"11","pages":"5027-5045","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SotoValeroTTB23","doi":"10.1109/TSE.2023.3324950","ee":"https://doi.org/10.1109/TSE.2023.3324950","url":"https://dblp.org/rec/journals/tse/SotoValeroTTB23"},
+"url":"URL#1761742"
+},
+{
+"@score":"1",
+"@id":"1761743",
+"info":{"authors":{"author":[{"@pid":"304/4264","text":"Meriel von Stein"},{"@pid":"202/8415","text":"David Shriver"},{"@pid":"e/SebastianGElbaum","text":"Sebastian G. Elbaum"}]},"title":"DeepManeuver: Adversarial Test Generation for Trajectory Manipulation of Autonomous Vehicles.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"10","pages":"4496-4509","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SteinSE23","doi":"10.1109/TSE.2023.3301443","ee":"https://doi.org/10.1109/TSE.2023.3301443","url":"https://dblp.org/rec/journals/tse/SteinSE23"},
+"url":"URL#1761743"
+},
+{
+"@score":"1",
+"@id":"1761744",
+"info":{"authors":{"author":[{"@pid":"64/1715-1","text":"Andrea Stocco 0001"},{"@pid":"309/7014","text":"Brian Pulfer"},{"@pid":"54/2734","text":"Paolo Tonella"}]},"title":"Mind the Gap! A Study on the Transferability of Virtual Versus Physical-World Testing of Autonomous Driving Systems.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1928-1940","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/StoccoPT23","doi":"10.1109/TSE.2022.3202311","ee":"https://doi.org/10.1109/TSE.2022.3202311","url":"https://dblp.org/rec/journals/tse/StoccoPT23"},
+"url":"URL#1761744"
+},
+{
+"@score":"1",
+"@id":"1761745",
+"info":{"authors":{"author":[{"@pid":"222/7955","text":"Tiezhu Sun"},{"@pid":"117/9316","text":"Kevin Allix"},{"@pid":"216/3065","text":"Kisub Kim"},{"@pid":"05/3403-14","text":"Xin Zhou 0014"},{"@pid":"10/2501-1","text":"Dongsun Kim 0001"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"00/8006","text":"Tegawendé F. Bissyandé"},{"@pid":"k/JacquesKlein","text":"Jacques Klein"}]},"title":"DexBERT: Effective, Task-Agnostic and Fine-Grained Representation Learning of Android Bytecode.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"10","pages":"4691-4706","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/SunAKZKLBK23","doi":"10.1109/TSE.2023.3310874","ee":"https://doi.org/10.1109/TSE.2023.3310874","url":"https://dblp.org/rec/journals/tse/SunAKZKLBK23"},
+"url":"URL#1761745"
+},
+{
+"@score":"1",
+"@id":"1761746",
+"info":{"authors":{"author":[{"@pid":"23/7764-2","text":"Xiaoyu Sun 0002"},{"@pid":"05/3054-2","text":"Xiao Chen 0002"},{"@pid":"04/1044-1","text":"Yonghui Liu 0001"},{"@pid":"g/JohnCGrundy","text":"John C. Grundy"},{"@pid":"53/2189-29","text":"Li Li 0029"}]},"title":"Taming Android Fragmentation Through Lightweight Crowdsourced Testing.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3599-3615","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SunCLGL23","doi":"10.1109/TSE.2023.3266324","ee":"https://doi.org/10.1109/TSE.2023.3266324","url":"https://dblp.org/rec/journals/tse/SunCLGL23"},
+"url":"URL#1761746"
+},
+{
+"@score":"1",
+"@id":"1761747",
+"info":{"authors":{"author":[{"@pid":"246/6651","text":"Baicai Sun"},{"@pid":"15/394","text":"Dunwei Gong"},{"@pid":"84/1769-8","text":"Feng Pan 0008"},{"@pid":"02/86","text":"Xiangjuan Yao"},{"@pid":"62/5501-10","text":"Tian Tian 0010"}]},"title":"Evolutionary Generation of Test Suites for Multi-Path Coverage of MPI Programs With Non-Determinism.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3504-3523","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SunGPYT23","doi":"10.1109/TSE.2023.3263509","ee":"https://doi.org/10.1109/TSE.2023.3263509","url":"https://dblp.org/rec/journals/tse/SunGPYT23"},
+"url":"URL#1761747"
+},
+{
+"@score":"1",
+"@id":"1761748",
+"info":{"authors":{"author":[{"@pid":"295/8020","text":"Jingling Sun"},{"@pid":"42/6896-1","text":"Ting Su 0001"},{"@pid":"73/4566","text":"Kai Liu"},{"@pid":"85/6436-2","text":"Chao Peng 0002"},{"@pid":"87/6853","text":"Zhao Zhang"},{"@pid":"33/1678","text":"Geguang Pu"},{"@pid":"x/TaoXie","text":"Tao Xie 0001"},{"@pid":"s/ZhendongSu","text":"Zhendong Su 0001"}]},"title":"Characterizing and Finding System Setting-Related Defects in Android Apps.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2941-2963","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SunSLPZPXS23","doi":"10.1109/TSE.2023.3236449","ee":"https://doi.org/10.1109/TSE.2023.3236449","url":"https://dblp.org/rec/journals/tse/SunSLPZPXS23"},
+"url":"URL#1761748"
+},
+{
+"@score":"1",
+"@id":"1761749",
+"info":{"authors":{"author":[{"@pid":"88/6657-4","text":"Weifeng Sun 0004"},{"@pid":"131/4289-1","text":"Meng Yan 0001"},{"@pid":"15/3235-2","text":"Zhongxin Liu 0002"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"Robust Test Selection for Deep Neural Networks.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"12","pages":"5250-5278","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/SunYLL23","doi":"10.1109/TSE.2023.3330982","ee":"https://doi.org/10.1109/TSE.2023.3330982","url":"https://dblp.org/rec/journals/tse/SunYLL23"},
+"url":"URL#1761749"
+},
+{
+"@score":"1",
+"@id":"1761750",
+"info":{"authors":{"author":[{"@pid":"276/3315","text":"Sadia Tabassum"},{"@pid":"55/7992","text":"Leandro L. Minku"},{"@pid":"276/3377","text":"Danyi Feng"}]},"title":"Cross-Project Online Just-In-Time Software Defect Prediction.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"268-287","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/TabassumMF23","doi":"10.1109/TSE.2022.3150153","ee":"https://doi.org/10.1109/TSE.2022.3150153","url":"https://dblp.org/rec/journals/tse/TabassumMF23"},
+"url":"URL#1761750"
+},
+{
+"@score":"1",
+"@id":"1761751",
+"info":{"authors":{"author":[{"@pid":"29/4648","text":"Damian A. Tamburri"},{"@pid":"90/3774","text":"Rick Kazman"},{"@pid":"149/1366","text":"Hamed Fahimi"}]},"title":"On the Relationship Between Organizational Structure Patterns and Architecture in Agile Teams.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"325-347","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/TamburriKF23","doi":"10.1109/TSE.2022.3150415","ee":"https://doi.org/10.1109/TSE.2022.3150415","url":"https://dblp.org/rec/journals/tse/TamburriKF23"},
+"url":"URL#1761751"
+},
+{
+"@score":"1",
+"@id":"1761752",
+"info":{"authors":{"author":[{"@pid":"89/6413-3","text":"Xin Tan 0003"},{"@pid":"07/4732-1","text":"Minghui Zhou 0001"},{"@pid":"89/5992-29","text":"Li Zhang 0029"}]},"title":"Understanding Mentors&apos; Engagement in OSS Communities via Google Summer of Code.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"5","pages":"3106-3130","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/Tan0023","doi":"10.1109/TSE.2023.3242415","ee":"https://doi.org/10.1109/TSE.2023.3242415","url":"https://dblp.org/rec/journals/tse/Tan0023"},
+"url":"URL#1761752"
+},
+{
+"@score":"1",
+"@id":"1761753",
+"info":{"authors":{"author":[{"@pid":"264/5465","text":"Youshuai Tan"},{"@pid":"54/4698-2","text":"Jinfu Chen 0002"},{"@pid":"96/7305","text":"Weiyi Shang"},{"@pid":"15/4777-1","text":"Tao Zhang 0001"},{"@pid":"290/0510","text":"Sen Fang"},{"@pid":"53/1565","text":"Xiapu Luo"},{"@pid":"135/0704-5","text":"Zijie Chen 0005"},{"@pid":"262/1325","text":"Shuhao Qi"}]},"title":"STRE: An Automated Approach to Suggesting App Developers When to Stop Reading Reviews.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"8","pages":"4135-4151","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/TanCSZFLCQ23","doi":"10.1109/TSE.2023.3285743","ee":"https://doi.org/10.1109/TSE.2023.3285743","url":"https://dblp.org/rec/journals/tse/TanCSZFLCQ23"},
+"url":"URL#1761753"
+},
+{
+"@score":"1",
+"@id":"1761754",
+"info":{"authors":{"author":[{"@pid":"171/5906","text":"Vali Tawosi"},{"@pid":"204/7483","text":"Rebecca Moussa"},{"@pid":"18/7526","text":"Federica Sarro"}]},"title":"Agile Effort Estimation: Have We Solved the Problem Yet? Insights From a Replication Study.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2677-2697","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/TawosiMS23","doi":"10.1109/TSE.2022.3228739","ee":"https://doi.org/10.1109/TSE.2022.3228739","url":"https://dblp.org/rec/journals/tse/TawosiMS23"},
+"url":"URL#1761754"
+},
+{
+"@score":"1",
+"@id":"1761755",
+"info":{"authors":{"author":[{"@pid":"68/3435","text":"Kenji Tei"},{"@pid":"96/914","text":"Yasuyuki Tahara"},{"@pid":"35/2289","text":"Akihiko Ohsuga"}]},"title":"Towards Scalable Model Checking of Reflective Systems via Labeled Transition Systems.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1299-1322","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/TeiTO23","doi":"10.1109/TSE.2022.3174408","ee":"https://doi.org/10.1109/TSE.2022.3174408","url":"https://dblp.org/rec/journals/tse/TeiTO23"},
+"url":"URL#1761755"
+},
+{
+"@score":"1",
+"@id":"1761756",
+"info":{"authors":{"author":[{"@pid":"254/7985","text":"James Tizard"},{"@pid":"264/3638","text":"Peter Devine"},{"@pid":"199/1493","text":"Hechen Wang"},{"@pid":"50/10438","text":"Kelly Blincoe"}]},"title":"A Software Requirements Ecosystem: Linking Forum, Issue Tracker, and FAQs for Requirements Management.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2381-2393","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/TizardDWB23","doi":"10.1109/TSE.2022.3219458","ee":"https://doi.org/10.1109/TSE.2022.3219458","url":"https://dblp.org/rec/journals/tse/TizardDWB23"},
+"url":"URL#1761756"
+},
+{
+"@score":"1",
+"@id":"1761757",
+"info":{"authors":{"author":[{"@pid":"277/2877","text":"Giorgio Di Tizio"},{"@pid":"320/5288","text":"Michele Armellini"},{"@pid":"59/6145","text":"Fabio Massacci"}]},"title":"Software Updates Strategies: A Quantitative Evaluation Against Advanced Persistent Threats.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1359-1373","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/TizioAM23","doi":"10.1109/TSE.2022.3176674","ee":"https://doi.org/10.1109/TSE.2022.3176674","url":"https://dblp.org/rec/journals/tse/TizioAM23"},
+"url":"URL#1761757"
+},
+{
+"@score":"1",
+"@id":"1761758",
+"info":{"authors":{"author":[{"@pid":"344/1780","text":"Adriano Torres"},{"@pid":"226/2825","text":"Pedro Henrique Teixeira Costa"},{"@pid":"233/8485","text":"Luis Henrique Vieira Amaral"},{"@pid":"358/8080","text":"Jonata Pastro"},{"@pid":"21/824","text":"Rodrigo Bonifácio"},{"@pid":"16/608","text":"Marcelo d&apos;Amorim"},{"@pid":"133/8821","text":"Owolabi Legunsen"},{"@pid":"94/5744","text":"Eric Bodden"},{"@pid":"118/8796","text":"Edna Dias Canedo"}]},"title":"Runtime Verification of Crypto APIs: An Empirical Study.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"10","pages":"4510-4525","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/TorresCAPBdLBC23","doi":"10.1109/TSE.2023.3301660","ee":"https://doi.org/10.1109/TSE.2023.3301660","url":"https://dblp.org/rec/journals/tse/TorresCAPBdLBC23"},
+"url":"URL#1761758"
+},
+{
+"@score":"1",
+"@id":"1761759",
+"info":{"authors":{"author":[{"@pid":"225/0294","text":"Luca Traini"},{"@pid":"c/VittorioCortellessa","text":"Vittorio Cortellessa"}]},"title":"DeLag: Using Multi-Objective Optimization to Enhance the Detection of Latency Degradation Patterns in Service-Based Systems.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3554-3580","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/TrainiC23","doi":"10.1109/TSE.2023.3266041","ee":"https://doi.org/10.1109/TSE.2023.3266041","url":"https://dblp.org/rec/journals/tse/TrainiC23"},
+"url":"URL#1761759"
+},
+{
+"@score":"1",
+"@id":"1761760",
+"info":{"authors":{"author":[{"@pid":"05/410","text":"Catia Trubiani"},{"@pid":"160/5925","text":"Riccardo Pinciroli"},{"@pid":"226/6521","text":"Andrea Biaggi"},{"@pid":"36/4623","text":"Francesca Arcelli Fontana"}]},"title":"Automated Detection of Software Performance Antipatterns in Java-Based Applications.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2873-2891","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/TrubianiPBF23","doi":"10.1109/TSE.2023.3234321","ee":"https://doi.org/10.1109/TSE.2023.3234321","url":"https://dblp.org/rec/journals/tse/TrubianiPBF23"},
+"url":"URL#1761760"
+},
+{
+"@score":"1",
+"@id":"1761761",
+"info":{"authors":{"author":[{"@pid":"54/10410","text":"Uraz Cengiz Türker"},{"@pid":"h/RobertMHierons","text":"Robert M. Hierons"},{"@pid":"15/2193","text":"Gerassimos D. Barlas"},{"@pid":"83/1062","text":"Khaled El-Fakih"}]},"title":"Incomplete Adaptive Distinguishing Sequences for Non-Deterministic FSMs.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"9","pages":"4371-4389","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/TurkerHBE23","doi":"10.1109/TSE.2023.3291137","ee":"https://doi.org/10.1109/TSE.2023.3291137","url":"https://dblp.org/rec/journals/tse/TurkerHBE23"},
+"url":"URL#1761761"
+},
+{
+"@score":"1",
+"@id":"1761762",
+"info":{"authors":{"author":[{"@pid":"178/0161","text":"Enrique Larios Vargas"},{"@pid":"183/0542","text":"Omar Elazhary"},{"@pid":"321/1153","text":"Soroush Yousefi"},{"@pid":"287/4697","text":"Derek Lowlind"},{"@pid":"321/1140","text":"Michael L. W. Vliek"},{"@pid":"s/MargaretAnneDStorey","text":"Margaret-Anne D. Storey"}]},"title":"DASP: A Framework for Driving the Adoption of Software Security Practices.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2892-2919","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/VargasEYLVS23","doi":"10.1109/TSE.2023.3235684","ee":"https://doi.org/10.1109/TSE.2023.3235684","url":"https://dblp.org/rec/journals/tse/VargasEYLVS23"},
+"url":"URL#1761762"
+},
+{
+"@score":"1",
+"@id":"1761763",
+"info":{"authors":{"author":[{"@pid":"275/3780","text":"Enrico Viganò"},{"@pid":"70/948-1","text":"Oscar Cornejo 0001"},{"@pid":"61/1343","text":"Fabrizio Pastore"},{"@pid":"93/1501","text":"Lionel C. Briand"}]},"title":"Data-Driven Mutation Analysis for Cyber-Physical Systems.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2182-2201","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/ViganoCPB23","doi":"10.1109/TSE.2022.3213041","ee":"https://doi.org/10.1109/TSE.2022.3213041","url":"https://dblp.org/rec/journals/tse/ViganoCPB23"},
+"url":"URL#1761763"
+},
+{
+"@score":"1",
+"@id":"1761764",
+"info":{"authors":{"author":[{"@pid":"223/6503","text":"Markos Viggiato"},{"@pid":"304/3269","text":"Dale Paas"},{"@pid":"304/3326","text":"Chris Buzon"},{"@pid":"95/7251","text":"Cor-Paul Bezemer"}]},"title":"Identifying Similar Test Cases That Are Specified in Natural Language.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1027-1043","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/ViggiatoPBB23","doi":"10.1109/TSE.2022.3170272","ee":"https://doi.org/10.1109/TSE.2022.3170272","url":"https://dblp.org/rec/journals/tse/ViggiatoPBB23"},
+"url":"URL#1761764"
+},
+{
+"@score":"1",
+"@id":"1761765",
+"info":{"authors":{"author":[{"@pid":"36/3976","text":"Neil Walkinshaw"},{"@pid":"h/RobertMHierons","text":"Robert M. Hierons"}]},"title":"Modelling Second-Order Uncertainty in State Machines.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"5","pages":"3261-3276","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WalkinshawH23","doi":"10.1109/TSE.2023.3250835","ee":"https://doi.org/10.1109/TSE.2023.3250835","url":"https://dblp.org/rec/journals/tse/WalkinshawH23"},
+"url":"URL#1761765"
+},
+{
+"@score":"1",
+"@id":"1761766",
+"info":{"authors":{"author":[{"@pid":"72/1334-13","text":"Chong Wang 0013"},{"@pid":"14/6370-1","text":"Xin Peng 0001"},{"@pid":"52/6482","text":"Zhenchang Xing"},{"@pid":"278/0572","text":"Xiujie Meng"}]},"title":"Beyond Literal Meaning: Uncover and Explain Implicit Knowledge in Code Through Wikipedia-Based Concept Linking.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"5","pages":"3226-3240","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/Wang0XM23","doi":"10.1109/TSE.2023.3250029","ee":"https://doi.org/10.1109/TSE.2023.3250029","url":"https://dblp.org/rec/journals/tse/Wang0XM23"},
+"url":"URL#1761766"
+},
+{
+"@score":"1",
+"@id":"1761767",
+"info":{"authors":{"author":[{"@pid":"17/10625","text":"Simin Wang"},{"@pid":"28/3956","text":"Liguo Huang"},{"@pid":"342/7676","text":"Amiao Gao"},{"@pid":"128/5781","text":"Jidong Ge"},{"@pid":"64/5737","text":"Tengfei Zhang"},{"@pid":"163/0081","text":"Haitao Feng"},{"@pid":"342/7780","text":"Ishna Satyarth"},{"@pid":"l/MingLi5","text":"Ming Li 0005"},{"@pid":"161/9602","text":"He Zhang 0001"},{"@pid":"67/3142","text":"Vincent Ng 0001"}]},"title":"Machine/Deep Learning for Software Engineering: A Systematic Literature Review.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1188-1231","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangHGGZFSLZN23","doi":"10.1109/TSE.2022.3173346","ee":"https://doi.org/10.1109/TSE.2022.3173346","url":"https://dblp.org/rec/journals/tse/WangHGGZFSLZN23"},
+"url":"URL#1761767"
+},
+{
+"@score":"1",
+"@id":"1761768",
+"info":{"authors":{"author":[{"@pid":"30/7591","text":"Yihui Wang"},{"@pid":"189/1107","text":"Huaxiao Liu"},{"@pid":"257/5485","text":"Shanquan Gao"},{"@pid":"84/3594-3","text":"Xiao Tang 0003"}]},"title":"Animation2API: API Recommendation for the Implementation of Android UI Animations.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"9","pages":"4411-4428","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangLGT23","doi":"10.1109/TSE.2023.3294971","ee":"https://doi.org/10.1109/TSE.2023.3294971","url":"https://dblp.org/rec/journals/tse/WangLGT23"},
+"url":"URL#1761768"
+},
+{
+"@score":"1",
+"@id":"1761769",
+"info":{"authors":{"author":[{"@pid":"25/4764-6","text":"Yibo Wang 0006"},{"@pid":"181/2853-17","text":"Kai Li 0017"},{"@pid":"09/1770","text":"Yuzhe Tang"},{"@pid":"24/7389","text":"Jiaqi Chen"},{"@pid":"52/323-9","text":"Qi Zhang 0009"},{"@pid":"53/1565","text":"Xiapu Luo"},{"@pid":"19/1766-2","text":"Ting Chen 0002"}]},"title":"Towards Saving Blockchain Fees via Secure and Cost-Effective Batching of Smart-Contract Invocations.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2980-2995","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangLTCZLC23","doi":"10.1109/TSE.2023.3237123","ee":"https://doi.org/10.1109/TSE.2023.3237123","url":"https://dblp.org/rec/journals/tse/WangLTCZLC23"},
+"url":"URL#1761769"
+},
+{
+"@score":"1",
+"@id":"1761770",
+"info":{"authors":{"author":[{"@pid":"242/3944","text":"Huaijin Wang 0001"},{"@pid":"239/4327","text":"Pingchuan Ma 0004"},{"@pid":"295/5277-1","text":"Yuanyuan Yuan 0001"},{"@pid":"193/9286-1","text":"Zhibo Liu 0001"},{"@pid":"42/1503-11","text":"Shuai Wang 0011"},{"@pid":"266/5623","text":"Qiyi Tang 0003"},{"@pid":"50/8847","text":"Sen Nie"},{"@pid":"49/10149","text":"Shi Wu"}]},"title":"Enhancing DNN-Based Binary Code Function Search With Low-Cost Equivalence Checking.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"226-250","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangMYLWTNW23","doi":"10.1109/TSE.2022.3149240","ee":"https://doi.org/10.1109/TSE.2022.3149240","url":"https://dblp.org/rec/journals/tse/WangMYLWTNW23"},
+"url":"URL#1761770"
+},
+{
+"@score":"1",
+"@id":"1761771",
+"info":{"authors":{"author":[{"@pid":"05/1958-23","text":"Kun Wang 0023"},{"@pid":"18/3178-4","text":"Jingyi Wang 0004"},{"@pid":"11/8526","text":"Christopher M. Poskitt"},{"@pid":"151/5904-2","text":"Xiangxiang Chen 0002"},{"@pid":"s/JunSun1","text":"Jun Sun 0001"},{"@pid":"76/185-1","text":"Peng Cheng 0001"}]},"title":"K-ST: A Formal Executable Semantics of the Structured Text Language for PLCs.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"10","pages":"4796-4813","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangWPCSC23","doi":"10.1109/TSE.2023.3315292","ee":"https://doi.org/10.1109/TSE.2023.3315292","url":"https://dblp.org/rec/journals/tse/WangWPCSC23"},
+"url":"URL#1761771"
+},
+{
+"@score":"1",
+"@id":"1761772",
+"info":{"authors":{"author":[{"@pid":"94/3104-38","text":"Ying Wang 0038"},{"@pid":"25/4764-8","text":"Yibo Wang 0008"},{"@pid":"242/3891","text":"Sinan Wang"},{"@pid":"125/1824","text":"Yepang Liu 0001"},{"@pid":"97/2966-1","text":"Chang Xu 0001"},{"@pid":"c/SCCheung","text":"Shing-Chi Cheung"},{"@pid":"22/4635-1","text":"Hai Yu 0001"},{"@pid":"55/1401-1","text":"Zhiliang Zhu 0001"}]},"title":"Runtime Permission Issues in Android Apps: Taxonomy, Practices, and Ways Forward.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"185-210","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangWWLXCYZ23","doi":"10.1109/TSE.2022.3148258","ee":"https://doi.org/10.1109/TSE.2022.3148258","url":"https://dblp.org/rec/journals/tse/WangWWLXCYZ23"},
+"url":"URL#1761772"
+},
+{
+"@score":"1",
+"@id":"1761773",
+"info":{"authors":{"author":[{"@pid":"49/67-30","text":"Xiao Wang 0030"},{"@pid":"78/5386-1","text":"Lu Xiao 0001"},{"@pid":"51/8403-1","text":"Tingting Yu 0001"},{"@pid":"228/5739","text":"Anne Woepse"},{"@pid":"71/7474","text":"Sunny Wong 0001"}]},"title":"From Inheritance to Mockito: An Automatic Refactoring Approach.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2791-2814","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangXYWW23","doi":"10.1109/TSE.2022.3231850","ee":"https://doi.org/10.1109/TSE.2022.3231850","url":"https://dblp.org/rec/journals/tse/WangXYWW23"},
+"url":"URL#1761773"
+},
+{
+"@score":"1",
+"@id":"1761774",
+"info":{"authors":{"author":[{"@pid":"217/1869","text":"Chaozheng Wang"},{"@pid":"219/1699","text":"Yuanhang Yang"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"},{"@pid":"86/1825-3","text":"Yun Peng 0003"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"Prompt Tuning in Code Intelligence: An Experimental Evaluation.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"11","pages":"4869-4885","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangYGPZL23","doi":"10.1109/TSE.2023.3313881","ee":"https://doi.org/10.1109/TSE.2023.3313881","url":"https://dblp.org/rec/journals/tse/WangYGPZL23"},
+"url":"URL#1761774"
+},
+{
+"@score":"1",
+"@id":"1761775",
+"info":{"authors":{"author":[{"@pid":"181/2842-165","text":"Yang Wang 0165"},{"@pid":"21/1048-83","text":"Peng Zhang 0083"},{"@pid":"233/2019","text":"Maolin Sun"},{"@pid":"285/3138","text":"Zeyu Lu"},{"@pid":"138/0251","text":"Yibiao Yang"},{"@pid":"120/1174","text":"Yutian Tang"},{"@pid":"72/6394","text":"Junyan Qian"},{"@pid":"43/3166-17","text":"Zhi Li 0017"},{"@pid":"06/3406","text":"Yuming Zhou"}]},"title":"Uncovering Bugs in Code Coverage Profilers via Control Flow Constraint Solving.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"11","pages":"4964-4987","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WangZSLYTQLZ23","doi":"10.1109/TSE.2023.3321381","ee":"https://doi.org/10.1109/TSE.2023.3321381","url":"https://dblp.org/rec/journals/tse/WangZSLYTQLZ23"},
+"url":"URL#1761775"
+},
+{
+"@score":"1",
+"@id":"1761776",
+"info":{"authors":{"author":[{"@pid":"238/5682","text":"Supatsara Wattanakriengkrai"},{"@pid":"40/3934-44","text":"Dong Wang 0044"},{"@pid":"64/7675","text":"Raula Gaikovina Kula"},{"@pid":"29/1074","text":"Christoph Treude"},{"@pid":"138/8517","text":"Patanamon Thongtanunam"},{"@pid":"66/39","text":"Takashi Ishio"},{"@pid":"73/942","text":"Kenichi Matsumoto"}]},"title":"Giving Back: Contributions Congruent to Library Dependency Changes in a Software Ecosystem.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2566-2579","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/WattanakriengkraiWKTTIM23","doi":"10.1109/TSE.2022.3225197","ee":"https://doi.org/10.1109/TSE.2022.3225197","url":"https://dblp.org/rec/journals/tse/WattanakriengkraiWKTTIM23"},
+"url":"URL#1761776"
+},
+{
+"@score":"1",
+"@id":"1761777",
+"info":{"authors":{"author":[{"@pid":"337/0753","text":"Chenhao Wei"},{"@pid":"78/5386-1","text":"Lu Xiao 0001"},{"@pid":"51/8403-1","text":"Tingting Yu 0001"},{"@pid":"96/3374","text":"Xinyu Chen"},{"@pid":"49/67-30","text":"Xiao Wang 0030"},{"@pid":"71/7474","text":"Sunny Wong 0001"},{"@pid":"337/0611","text":"Abigail Clune"}]},"title":"Automatically Tagging the &quot;AAA&quot; Pattern in Unit Test Cases Using Machine Learning Models.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"5","pages":"3305-3324","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/Wei0YC0WC23","doi":"10.1109/TSE.2023.3252442","ee":"https://doi.org/10.1109/TSE.2023.3252442","url":"https://dblp.org/rec/journals/tse/Wei0YC0WC23"},
+"url":"URL#1761777"
+},
+{
+"@score":"1",
+"@id":"1761778",
+"info":{"authors":{"author":[{"@pid":"99/1109-1","text":"Ming Wen 0001"},{"@pid":"345/0981","text":"Zifan Xie"},{"@pid":"164/0299","text":"Kaixuan Luo"},{"@pid":"05/3054-26","text":"Xiao Chen 0026"},{"@pid":"138/0251","text":"Yibiao Yang"},{"@pid":"98/4156","text":"Hai Jin 0001"}]},"title":"Effective Isolation of Fault-Correlated Variables via Statistical and Mutation Analysis.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2053-2068","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WenXLCYJ23","doi":"10.1109/TSE.2022.3209590","ee":"https://doi.org/10.1109/TSE.2022.3209590","url":"https://dblp.org/rec/journals/tse/WenXLCYJ23"},
+"url":"URL#1761778"
+},
+{
+"@score":"1",
+"@id":"1761779",
+"info":{"authors":{"author":[{"@pid":"227/5399","text":"Emily Winter 0001"},{"@pid":"39/7630","text":"David Bowes"},{"@pid":"93/6557","text":"Steve Counsell"},{"@pid":"69/3214","text":"Tracy Hall"},{"@pid":"148/1056","text":"Saemundur O. Haraldsson"},{"@pid":"223/9468","text":"Vesna Nowack"},{"@pid":"47/2379","text":"John R. Woodward"}]},"title":"How do Developers Really Feel About Bug Fixing? Directions for Automatic Program Repair.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1823-1841","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/WinterBCHHNW23","doi":"10.1109/TSE.2022.3194188","ee":"https://doi.org/10.1109/TSE.2022.3194188","url":"https://dblp.org/rec/journals/tse/WinterBCHHNW23"},
+"url":"URL#1761779"
+},
+{
+"@score":"1",
+"@id":"1761780",
+"info":{"authors":{"author":[{"@pid":"227/5399","text":"Emily Winter 0001"},{"@pid":"223/9468","text":"Vesna Nowack"},{"@pid":"39/7630","text":"David Bowes"},{"@pid":"93/6557","text":"Steve Counsell"},{"@pid":"69/3214","text":"Tracy Hall"},{"@pid":"148/1056","text":"Sæmundur Óskar Haraldsson"},{"@pid":"47/2379","text":"John R. Woodward"}]},"title":"Let&apos;s Talk With Developers, Not About Developers: A Review of Automatic Program Repair Research.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"1","pages":"419-436","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/WinterNBCHHW23","doi":"10.1109/TSE.2022.3152089","ee":"https://doi.org/10.1109/TSE.2022.3152089","url":"https://dblp.org/rec/journals/tse/WinterNBCHHW23"},
+"url":"URL#1761780"
+},
+{
+"@score":"1",
+"@id":"1761781",
+"info":{"authors":{"author":[{"@pid":"127/0799","text":"Huayao Wu"},{"@pid":"355/0722","text":"Senyao Yu"},{"@pid":"134/8989","text":"Xintao Niu"},{"@pid":"44/3613","text":"Changhai Nie"},{"@pid":"76/8304-1","text":"Yu Pei 0001"},{"@pid":"97/6589-1","text":"Qiang He 0001"},{"@pid":"90/3406-1","text":"Yun Yang 0001"}]},"title":"Enhancing Fault Injection Testing of Service Systems via Fault-Tolerance Bottleneck.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"8","pages":"4097-4114","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/WuYNNPHY23","doi":"10.1109/TSE.2023.3285357","ee":"https://doi.org/10.1109/TSE.2023.3285357","url":"https://dblp.org/rec/journals/tse/WuYNNPHY23"},
+"url":"URL#1761781"
+},
+{
+"@score":"1",
+"@id":"1761782",
+"info":{"authors":{"author":[{"@pid":"221/7662-2","text":"Ya Xiao 0002"},{"@pid":"288/0339","text":"Wenjia Song"},{"@pid":"303/4002","text":"Jingyuan Qi"},{"@pid":"24/604","text":"Bimal Viswanath"},{"@pid":"m/PatrickDrewMcDaniel","text":"Patrick D. McDaniel"},{"@pid":"y/DanfengYao","text":"Danfeng Yao"}]},"title":"Specializing Neural Networks for Cryptographic Code Completion Applications.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"6","pages":"3524-3535","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/XiaoSQVMY23","doi":"10.1109/TSE.2023.3265362","ee":"https://doi.org/10.1109/TSE.2023.3265362","url":"https://dblp.org/rec/journals/tse/XiaoSQVMY23"},
+"url":"URL#1761782"
+},
+{
+"@score":"1",
+"@id":"1761783",
+"info":{"authors":{"author":[{"@pid":"20/8601","text":"Xi Xu"},{"@pid":"32/1858","text":"Qinghua Zheng"},{"@pid":"43/180-2","text":"Zheng Yan 0002"},{"@pid":"63/6525-2","text":"Ming Fan 0002"},{"@pid":"262/9464","text":"Ang Jia"},{"@pid":"337/1769","text":"Zhaohui Zhou"},{"@pid":"46/1165-2","text":"Haijun Wang 0002"},{"@pid":"52/5150-2","text":"Ting Liu 0002"}]},"title":"PatchDiscovery: Patch Presence Test for Identifying Binary Vulnerabilities Based on Key Basic Blocks.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"12","pages":"5279-5294","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/XuZYFJZWL23","doi":"10.1109/TSE.2023.3332732","ee":"https://doi.org/10.1109/TSE.2023.3332732","url":"https://dblp.org/rec/journals/tse/XuZYFJZWL23"},
+"url":"URL#1761783"
+},
+{
+"@score":"1",
+"@id":"1761784",
+"info":{"authors":{"author":[{"@pid":"148/1336","text":"Rahul Krishna Yandrapally"},{"@pid":"72/4471-1","text":"Ali Mesbah 0001"}]},"title":"Fragment-Based Test Generation for Web Apps.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"3","pages":"1086-1101","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/YandrapallyM23","doi":"10.1109/TSE.2022.3171295","ee":"https://doi.org/10.1109/TSE.2022.3171295","url":"https://dblp.org/rec/journals/tse/YandrapallyM23"},
+"url":"URL#1761784"
+},
+{
+"@score":"1",
+"@id":"1761785",
+"info":{"authors":{"author":[{"@pid":"303/1084","text":"Ahmadreza Saboor Yaraghi"},{"@pid":"194/4122","text":"Mojtaba Bagherzadeh"},{"@pid":"141/4442","text":"Nafiseh Kahani"},{"@pid":"93/1501","text":"Lionel C. Briand"}]},"title":"Scalable and Accurate Test Case Prioritization in Continuous Integration Contexts.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1615-1639","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/YaraghiBKB23","doi":"10.1109/TSE.2022.3184842","ee":"https://doi.org/10.1109/TSE.2022.3184842","url":"https://dblp.org/rec/journals/tse/YaraghiBKB23"},
+"url":"URL#1761785"
+},
+{
+"@score":"1",
+"@id":"1761786",
+"info":{"authors":{"author":[{"@pid":"222/3171","text":"Rahul Yedida"},{"@pid":"190/7414","text":"Hong Jin Kang"},{"@pid":"218/5702","text":"Huy Tu"},{"@pid":"252/5268","text":"Xueqi Yang"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"How to Find Actionable Static Analysis Warnings: A Case Study With FindBugs.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2856-2872","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/YedidaKTYLM23","doi":"10.1109/TSE.2023.3234206","ee":"https://doi.org/10.1109/TSE.2023.3234206","url":"https://dblp.org/rec/journals/tse/YedidaKTYLM23"},
+"url":"URL#1761786"
+},
+{
+"@score":"1",
+"@id":"1761787",
+"info":{"authors":{"author":[{"@pid":"243/7123","text":"Shengcheng Yu"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"231/4867","text":"Quanjun Zhang"},{"@pid":"234/7951","text":"Zhihao Cao"},{"@pid":"272/5267","text":"Yexiao Yun"},{"@pid":"282/6312","text":"Zhenfei Cao"},{"@pid":"224/4831","text":"Kai Mei"},{"@pid":"86/541-1","text":"Zhenyu Chen 0001"}]},"title":"Mobile App Crowdsourced Test Report Consistency Detection via Deep Image-and-Text Fusion Understanding.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"8","pages":"4115-4134","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/YuFZCYCMC23","doi":"10.1109/TSE.2023.3285787","ee":"https://doi.org/10.1109/TSE.2023.3285787","url":"https://dblp.org/rec/journals/tse/YuFZCYCMC23"},
+"url":"URL#1761787"
+},
+{
+"@score":"1",
+"@id":"1761788",
+"info":{"authors":{"author":[{"@pid":"04/10702","text":"Zhongxing Yu"},{"@pid":"135/6372","text":"Matias Martinez"},{"@pid":"223/4151","text":"Zimin Chen"},{"@pid":"00/8006","text":"Tegawendé F. Bissyandé"},{"@pid":"62/5292","text":"Martin Monperrus"}]},"title":"Learning the Relation Between Code Features and Code Transforms With Structured Prediction.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"7","pages":"3872-3900","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/YuMCBM23","doi":"10.1109/TSE.2023.3275380","ee":"https://doi.org/10.1109/TSE.2023.3275380","url":"https://dblp.org/rec/journals/tse/YuMCBM23"},
+"url":"URL#1761788"
+},
+{
+"@score":"1",
+"@id":"1761789",
+"info":{"authors":{"author":[{"@pid":"23/7122-2","text":"Le Yu 0002"},{"@pid":"50/8499-1","text":"Haoyu Wang 0001"},{"@pid":"53/1565","text":"Xiapu Luo"},{"@pid":"15/4777-1","text":"Tao Zhang 0001"},{"@pid":"42/4903","text":"Kang Liu 0001"},{"@pid":"181/3422","text":"Jiachi Chen"},{"@pid":"63/778-43","text":"Hao Zhou 0043"},{"@pid":"120/1174","text":"Yutian Tang"},{"@pid":"13/9656","text":"Xusheng Xiao"}]},"title":"Towards Automatically Localizing Function Errors in Mobile Apps With User Reviews.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"1464-1486","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/YuWLZLCZTX23","doi":"10.1109/TSE.2022.3178096","ee":"https://doi.org/10.1109/TSE.2022.3178096","url":"https://dblp.org/rec/journals/tse/YuWLZLCZTX23"},
+"url":"URL#1761789"
+},
+{
+"@score":"1",
+"@id":"1761790",
+"info":{"authors":{"author":[{"@pid":"10/5760-3","text":"Yang Yue 0003"},{"@pid":"67/6649-13","text":"Yi Wang 0013"},{"@pid":"84/6534","text":"David F. Redmiles"}]},"title":"Off to a Good Start: Dynamic Contribution Patterns and Technical Success in an OSS Newcomer&apos;s Early Career.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"2","pages":"529-548","year":"2023","type":"Journal Articles","access":"open","key":"journals/tse/YueWR23","doi":"10.1109/TSE.2022.3156071","ee":"https://doi.org/10.1109/TSE.2022.3156071","url":"https://dblp.org/rec/journals/tse/YueWR23"},
+"url":"URL#1761790"
+},
+{
+"@score":"1",
+"@id":"1761791",
+"info":{"authors":{"author":[{"@pid":"289/1532","text":"Lucas Zamprogno"},{"@pid":"289/0232","text":"Braxton Hall"},{"@pid":"18/1889","text":"Reid Holmes"},{"@pid":"a/JMAtlee","text":"Joanne M. Atlee"}]},"title":"Dynamic Human-in-the-Loop Assertion Generation.","venue":"IEEE Trans. Software Eng.","volume":"49","number":"4","pages":"2337-2351","year":"2023","type":"Journal Articles","access":"closed","key":"journals/tse/ZamprognoHHA23","doi":"10.1109/TSE.2022.3217544","ee":"https://doi.org/10.1109/TSE.2022.3217544","url":"https://dblp.org/rec/journals/tse/ZamprognoHHA23"},
+"url":"URL#1761791"
+}
+]
+}
+}
+}

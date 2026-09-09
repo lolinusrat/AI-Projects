@@ -3,6 +3,7 @@ package com.enterprise.ai.control.audit;
 import com.enterprise.ai.control.common.json.ControlPlaneJson;
 import com.enterprise.ai.control.common.spi.AuditRecorder;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
@@ -45,8 +46,8 @@ public class ControlAuditConfiguration {
     @Bean
     @ConditionalOnMissingBean(AuditRecorder.class)
     public JpaAuditRecorder auditRecorder(AuditEventRepository repository,
-                                          ObjectMapper auditObjectMapper) {
-        return new JpaAuditRecorder(repository, auditObjectMapper);
+                                          @Qualifier("auditObjectMapper") ObjectMapper mapper) {
+        return new JpaAuditRecorder(repository, mapper);
     }
 
     @Bean

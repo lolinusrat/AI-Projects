@@ -1,0 +1,3014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Execution Plane (SEP)</title>
+<style>
+  :root {
+    --bg: #101114;
+    --surface: #16181e;
+    --surface-2: #1b1f27;
+    --border: #262c38;
+    --border-2: #333b4a;
+    --ink: #e8edf4;
+    --ink-2: #a9b4c4;
+    --ink-3: #798495;
+    --accent: #3fa7f0;
+    --accent-2: #6fd2fa;
+    --accent-deep: #1d6fe0;
+    --steel: #2c5486;
+    --good: #3fbf7f;
+    --warn: #e0a93f;
+    --serious: #e8743f;
+    --critical: #e5484d;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f9fc;
+      --surface-2: #eef2f8;
+      --border: #dde4ee;
+      --border-2: #c6d1e0;
+      --ink: #0b1736;
+      --ink-2: #46536b;
+      --ink-3: #6b7789;
+      --accent: #1d6fe0;
+      --accent-2: #2563eb;
+      --accent-deep: #12224a;
+      --steel: #8fa9cf;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.65 var(--sans);
+    padding: 0 0 80px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------------------------------------------------------------- header */
+  header {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 44px 0 0;
+  }
+  h1 {
+    font-size: clamp(26px, 4.2vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+    font-weight: 700;
+  }
+  .sub {
+    color: var(--ink-2);
+    font-size: clamp(15px, 2vw, 19px);
+    margin: 10px 0 0;
+    max-width: 62ch;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 22px 0 26px; padding: 0; list-style: none;
+  }
+  .meta li {
+    font: 500 12px/1 var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: var(--surface);
+  }
+
+  /* ------------------------------------------------------------------ tabs */
+  .tabbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .tablist {
+    display: flex; gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    max-width: 1120px; margin: 0 auto; padding: 0 24px;
+  }
+  .tablist::-webkit-scrollbar { height: 3px; }
+  .tablist::-webkit-scrollbar-thumb { background: var(--border-2); }
+  .tablist button {
+    flex: none;
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-3);
+    font: 600 13.5px/1 var(--sans);
+    letter-spacing: 0.01em;
+    padding: 15px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+  .tablist button:hover { color: var(--ink); }
+  .tablist button[aria-selected="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tablist button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+
+  /* Tab groups are tinted by role: the two discussion tabs carry a blue wash,
+     everything else a recessive grey. Tints are mixed from the theme tokens so
+     they hold up in both light and dark mode instead of being fixed pastels. */
+  .tablist button.t-primary,
+  .tablist button.t-ref {
+    border-radius: 7px 7px 0 0;
+    transition: color .15s, border-color .15s, background-color .15s;
+  }
+  .tablist button.t-primary {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .tablist button.t-primary:not([aria-selected="true"]) { color: var(--ink-2); }
+  .tablist button.t-primary:hover {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+  .tablist button.t-primary[aria-selected="true"] {
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .tablist button.t-ref {
+    background: color-mix(in srgb, var(--ink-3) 11%, transparent);
+  }
+  .tablist button.t-ref:hover {
+    background: color-mix(in srgb, var(--ink-3) 19%, transparent);
+  }
+  .tablist button.t-ref[aria-selected="true"] {
+    background: color-mix(in srgb, var(--ink-3) 22%, transparent);
+  }
+  /* separates the four tabs used in the meeting from the reference tabs */
+  .tabdiv {
+    flex: none; align-self: center;
+    width: 1px; height: 18px;
+    margin: 0 10px;
+    background: var(--border-2);
+  }
+
+  .panel { display: none; padding-top: 40px; }
+  .panel.is-active { display: block; animation: rise .22s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .panel.is-active { animation: none; } }
+
+  /* -------------------------------------------------------------- typography */
+  h2 {
+    font-size: 24px; letter-spacing: -0.01em; margin: 0 0 6px; font-weight: 700;
+  }
+  .lede { color: var(--ink-2); font-size: 16.5px; margin: 0 0 30px; max-width: 76ch; }
+  h3 {
+    font-size: 15px; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--ink-3); margin: 40px 0 14px; font-weight: 700;
+  }
+  h4 { font-size: 15.5px; margin: 0 0 6px; font-weight: 650; }
+  p { margin: 0 0 14px; max-width: 78ch; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  strong { font-weight: 650; }
+  code:not(pre code) {
+    font: 13px/1.4 var(--mono);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1.5px 5px;
+    color: var(--ink);
+  }
+  .formula {
+    font: 15px/1.8 var(--mono);
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 0 0 14px;
+    overflow-x: auto;
+  }
+
+  /* ------------------------------------------------------------------ cards */
+  .grid { display: grid; gap: 14px; }
+  .grid.c2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid.c3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .card .tag {
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 9px;
+  }
+
+  /* -------------------------------------------------------------- stat tiles */
+  .kpi { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .tile .label { color: var(--ink-2); font-size: 13.5px; display: block; margin-bottom: 10px; }
+  .tile .value {
+    font-size: 30px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1;
+    color: var(--ink); display: block;
+  }
+  .tile .qual { color: var(--ink-3); font-size: 12.5px; display: block; margin-top: 7px; }
+  .tile .chip {
+    display: inline-block; margin-top: 12px;
+    font: 600 10.5px/1 var(--mono); letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+    background: color-mix(in srgb, var(--warn) 10%, transparent);
+    border-radius: 999px; padding: 5px 9px;
+  }
+
+  /* ------------------------------------------------------------------ notes */
+  .note {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 18px;
+    margin: 0 0 22px;
+  }
+  .note.warn { border-left-color: var(--warn); }
+  .note h4 { color: var(--ink); }
+  .note p:last-child { margin-bottom: 0; }
+  .note p { color: var(--ink-2); }
+
+  /* ----------------------------------------------------------------- tables */
+  .tblwrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin: 0 0 22px; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th {
+    background: var(--surface-2);
+    font: 600 11.5px/1.3 var(--mono);
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+    white-space: nowrap;
+  }
+  td { color: var(--ink-2); }
+  td:first-child { color: var(--ink); font-weight: 600; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ------------------------------------------------------------------- code */
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin: 0 0 22px;
+    font: 13px/1.65 var(--mono);
+    color: var(--ink-2);
+  }
+  pre .k { color: var(--accent-2); }
+  pre .s { color: var(--good); }
+  pre .c { color: var(--ink-3); font-style: italic; }
+  pre .n { color: var(--warn); }
+
+  /* ------------------------------------------------------------------ steps */
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 22px; }
+  ol.steps > li {
+    counter-increment: s;
+    position: relative;
+    padding: 0 0 22px 46px;
+    border-left: 1px solid var(--border);
+    margin-left: 15px;
+  }
+  ol.steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  ol.steps > li::before {
+    content: counter(s);
+    position: absolute; left: -15px; top: -2px;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface-2); border: 1px solid var(--border-2);
+    color: var(--accent); font: 650 13px/1 var(--mono);
+  }
+  ol.steps h4 { margin-bottom: 4px; }
+  ol.steps p { color: var(--ink-2); margin-bottom: 8px; }
+
+  ul.plain { padding-left: 20px; margin: 0 0 16px; }
+  ul.plain li { margin-bottom: 8px; color: var(--ink-2); }
+  ul.plain li strong { color: var(--ink); }
+
+  /* ------------------------------------------------------------------ diagram */
+  .diagram { margin: 0 0 26px; overflow-x: auto; }
+  .diagram svg { display: block; min-width: 640px; width: 100%; height: auto; }
+  .dg-lbl { font: 600 13px var(--sans); fill: var(--ink); }
+  .dg-sub { font: 11.5px var(--mono); fill: var(--ink-3); }
+  .dg-cap { font: 11.5px var(--mono); fill: var(--ink-3); letter-spacing: 0.04em; }
+
+  /* --------------------------------------------------------------- refs */
+  .refs { counter-reset: r; padding: 0; margin: 0 0 26px; list-style: none; }
+  .refs li {
+    counter-increment: r;
+    position: relative;
+    padding: 11px 0 11px 44px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-2);
+    font-size: 14px;
+  }
+  .refs li:last-child { border-bottom: none; }
+  .refs li::before {
+    content: "[" counter(r) "]";
+    position: absolute; left: 0; top: 11px;
+    font: 600 12px/1.5 var(--mono); color: var(--accent);
+  }
+  .refs li em { color: var(--ink); font-style: italic; }
+
+  /* ----------------------------------------------------------- say-this quote */
+  .quote {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-2);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px;
+    margin: 0 0 20px;
+  }
+  .quote .who {
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-2); display: block; margin-bottom: 10px;
+  }
+  .quote p {
+    font-size: 16px; color: var(--ink); margin: 0;
+    max-width: none;
+  }
+  .quote p + p { margin-top: 12px; }
+
+  /* ------------------------------------------------------------ four domains */
+  .domains { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0 0 22px; }
+  .domain {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 2px solid var(--accent); border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .domain h4 { color: var(--ink); margin-bottom: 10px; }
+  .domain ul { margin: 0; padding-left: 17px; }
+  .domain li { color: var(--ink-2); font-size: 13.5px; margin-bottom: 5px; }
+
+  .capnum {
+    font: 650 11px/1 var(--mono); color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .ex {
+    font: 12.5px/1.6 var(--mono);
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; margin: 10px 0 0;
+    color: var(--ink-2); overflow-x: auto;
+  }
+  .ex b { color: var(--ink); font-weight: 600; }
+
+  /* -------------------------------------------------------- research roadmap */
+  .headline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px;
+    margin: 0 0 22px;
+  }
+  .headline .tag {
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 10px;
+  }
+  .headline p { font-size: 17px; color: var(--ink); margin: 0; max-width: none; }
+
+  dl.triad { margin: 15px 0 0; }
+  dl.triad dt {
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 5px;
+  }
+  dl.triad dd { margin: 0 0 13px; color: var(--ink-2); font-size: 14.5px; }
+  dl.triad dd:last-of-type { margin-bottom: 0; }
+  dl.triad dd strong { color: var(--ink); }
+  dl.triad ul { margin: 6px 0 0; padding-left: 18px; }
+  dl.triad li { margin-bottom: 4px; }
+
+  .seealso {
+    font-size: 13px; color: var(--ink-3);
+    margin: 14px 0 0; padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* the "what gets formalised / how it is evaluated" columns inside a contribution */
+  .subgrid {
+    display: grid; gap: 22px 26px;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    margin: 16px 0 0; padding-top: 15px;
+    border-top: 1px solid var(--border);
+  }
+  .subgrid h5 {
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--ink-3); margin: 0 0 11px;
+  }
+  /* every item carries a one-line definition, so a supervisor never has to ask
+     "what do you mean by semantic state?" */
+  dl.defs { margin: 0; }
+  dl.defs dt { font-weight: 650; font-size: 13.5px; color: var(--ink); margin-bottom: 1px; }
+  dl.defs dd { margin: 0 0 11px; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+  dl.defs dd:last-child { margin-bottom: 0; }
+
+  /* label introducing a group of columns inside a contribution */
+  .grouplabel {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--accent);
+    margin: 18px 0 0; padding-top: 15px;
+    border-top: 1px solid var(--border);
+  }
+  .subgrid.tight { border-top: none; padding-top: 12px; margin-top: 0; }
+  .inline-set { color: var(--ink-2); font-size: 13.5px; margin: 0; line-height: 1.9; }
+  .inline-set b { color: var(--ink); font-weight: 600; }
+
+  ol.chain { list-style: none; padding: 0; margin: 0 0 22px; }
+  ol.chain li {
+    position: relative; text-align: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 14.5px; color: var(--ink);
+  }
+  ol.chain li + li { margin-top: 28px; }
+  ol.chain li + li::before {
+    content: "\2193";
+    position: absolute; top: -23px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--accent); font-size: 16px; line-height: 1;
+  }
+  ol.chain li:first-child, ol.chain li:last-child {
+    border-color: var(--border-2);
+    background: var(--surface-2);
+    font-weight: 600;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 56px; padding-top: 24px;
+    color: var(--ink-3); font-size: 13px;
+  }
+
+  @media print {
+    .tabbar { display: none; }
+    .panel { display: block !important; page-break-before: always; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Semantic Execution Plane (SEP)</h1>
+    <p class="sub">A Distributed Control Plane for AI-Native Systems</p>
+    <ul class="meta">
+      <li>Design science research</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tablist" role="tablist" aria-label="SEP documentation sections">
+    <button class="t-primary" role="tab" id="tab-supervisor-brief" aria-controls="p-supervisor-brief" aria-selected="true">Supervisor Brief</button>
+    <button class="t-primary" role="tab" id="tab-research-programme" aria-controls="p-research-programme" aria-selected="false" tabindex="-1">Research Programme</button>
+    <button class="t-primary" role="tab" id="tab-semantic-capabilities" aria-controls="p-semantic-capabilities" aria-selected="false" tabindex="-1">Semantic Capabilities</button>
+    <span class="tabdiv" aria-hidden="true"></span>
+    <button class="t-ref" role="tab" id="tab-architecture" aria-controls="p-architecture" aria-selected="false" tabindex="-1">Architecture</button>
+    <button class="t-ref" role="tab" id="tab-control-plane" aria-controls="p-control-plane" aria-selected="false" tabindex="-1">Control Plane</button>
+    <button class="t-ref" role="tab" id="tab-data-plane" aria-controls="p-data-plane" aria-selected="false" tabindex="-1">Data Plane</button>
+    <button class="t-ref" role="tab" id="tab-execution-flow" aria-controls="p-execution-flow" aria-selected="false" tabindex="-1">Execution Flow</button>
+    <button class="t-ref" role="tab" id="tab-policies" aria-controls="p-policies" aria-selected="false" tabindex="-1">Policies</button>
+    <button class="t-ref" role="tab" id="tab-threat-model" aria-controls="p-threat-model" aria-selected="false" tabindex="-1">Threat Model</button>
+    <button class="t-ref" role="tab" id="tab-semantic-apis" aria-controls="p-semantic-apis" aria-selected="false" tabindex="-1">Semantic APIs</button>
+    <button class="t-ref" role="tab" id="tab-runtime" aria-controls="p-runtime" aria-selected="false" tabindex="-1">Runtime</button>
+    <button class="t-ref" role="tab" id="tab-reference-implementation" aria-controls="p-reference-implementation" aria-selected="false" tabindex="-1">Reference Implementation</button>
+    <button class="t-ref" role="tab" id="tab-references" aria-controls="p-references" aria-selected="false" tabindex="-1">References</button>
+    <button class="t-ref" role="tab" id="tab-worked-examples" aria-controls="p-worked-examples" aria-selected="false" tabindex="-1">Worked Examples</button>
+    <button class="t-ref" role="tab" id="tab-research-notes" aria-controls="p-research-notes" aria-selected="false" tabindex="-1">Research Notes</button>
+    <span class="tabdiv" aria-hidden="true"></span>
+    <button class="t-ref" role="tab" id="tab-questions-answers" aria-controls="p-questions-answers" aria-selected="false" tabindex="-1">Questions &amp; Answers</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================================================= SUPERVISOR BRIEF ==== -->
+<section class="panel is-active" id="p-supervisor-brief" role="tabpanel" aria-labelledby="tab-supervisor-brief" tabindex="0">
+  <h2>Supervisor Brief</h2>
+  
+
+  
+
+  <h3>&ldquo;Tell me about yourself&rdquo;</h3>
+  <div class="quote">
+    <span class="who">The opening answer</span>
+    <p>&ldquo;I'm an engineering leader with about 19 years of experience building enterprise
+    platforms, distributed systems, and leading large engineering teams. Over the last two years,
+    I've been leading enterprise AI platform initiatives.</p>
+    <p>While working on AI, I noticed that every AI application needed its own governance, security
+    and trust mechanisms. After seeing the same pattern repeatedly, I started asking myself whether
+    every AI application should really be solving these problems independently, or whether they
+    belonged in shared infrastructure instead.</p>
+    <p>That question is what led me to explore a PhD. Rather than assuming I already know the answer,
+    I want to investigate whether governing semantic execution
+    should become a shared infrastructure capability, instead of something every AI application has to
+    implement independently. I'd really value your
+    perspective on whether you think it's an interesting research problem and how it could be shaped
+    into a strong PhD.&rdquo;</p>
+  </div>
+
+  <h3>&ldquo;What do you mean by that?&rdquo;</h3>
+  <div class="quote">
+    <span class="who">Only now does the name appear</span>
+    <p>&ldquo;The working name I'm using for that idea is the <b>Semantic Execution Plane</b>.&rdquo;</p>
+  </div>
+
+  <h3>&ldquo;Why should semantic execution be governed by infrastructure?&rdquo;</h3>
+  <div class="quote">
+    <span class="who">Likely within the first five minutes</span>
+    <p>&ldquo;Because governance is becoming a cross-cutting concern. Every AI application needs
+    similar controls for trust, policy, audit, provenance and runtime isolation.</p>
+    <p>Historically, when capabilities become common across many applications, they often migrate into
+    shared infrastructure. <b>My research asks whether the governance of semantic execution is following the same evolution
+    that compute, networking and identity followed.</b>&rdquo;</p>
+  </div>
+
+  <h3>&ldquo;Why is this important?&rdquo;</h3>
+  <div class="quote">
+    <span class="who">The practical stake, without overselling it</span>
+    <p>&ldquo;If the hypothesis is correct, organisations would no longer need to rebuild governance
+    separately inside every AI application. Semantic execution governance could become a reusable
+    infrastructure capability, just as identity and networking are today.&rdquo;</p>
+  </div>
+
+  <h3>&ldquo;What exactly do you mean by semantic execution?&rdquo;</h3>
+  <div class="quote">
+    <span class="who">Do not jump to graphs</span>
+    <p>&ldquo;Today's infrastructure governs deterministic things &mdash; processes, containers, APIs,
+    network traffic. AI systems are different, because they begin with probabilistic intent expressed
+    in natural language.</p>
+    <p>Before an AI agent performs an action, it has to interpret intent, decide which tools to use,
+    determine what data it can access and evaluate risk. <b>Semantic execution is the governed execution
+    of semantic intent.</b>&rdquo;</p>
+  </div>
+  <div class="quote">
+    <span class="who">If he asks how that differs from AI reasoning</span>
+    <p>&ldquo;They're different. <b>AI reasoning is the cognitive process inside the model</b> &mdash;
+    interpreting the prompt, planning, deciding, choosing tools, generating output.
+    <b>Semantic execution is the governed execution of semantic intent</b> &mdash; tool invocation,
+    data access, workflow execution, inter-agent coordination and external system interaction.</p>
+    <p><b>Reasoning decides what should happen. Semantic execution governs how it is allowed to
+    happen.</b> My research is about the second.&rdquo;</p>
+  </div>
+
+  <h3>&ldquo;Does this only apply to AI agents?&rdquo;</h3>
+  <div class="quote">
+    <span class="who">The generality claim</span>
+    <p>&ldquo;No. <b>SEP governs semantic execution regardless of how the semantic intent is
+    produced.</b> That covers RAG pipelines, single agents, multi-agent systems, AI workflows,
+    copilots &mdash; and architectures that don't exist yet.&rdquo;</p>
+    <p>&ldquo;If the abstraction only worked for today's agent frameworks, it would be a framework
+    feature. Being independent of how intent is produced is what makes it infrastructure.&rdquo;</p>
+  </div>
+
+  <h3>Why this is research, not engineering</h3>
+  <div class="quote">
+    <span class="who">The separation</span>
+    <p>&ldquo;Building a platform is engineering. My research isn't about building SEP as a product.
+    It's about investigating whether the governance of semantic execution should become a shared
+    infrastructure capability rather than something every AI application implements independently.</p>
+    <p>To answer that, I'll need to develop a formal model, evaluate it, and compare it with today's
+    application-level approaches. If the evidence shows this is a better architectural model, that
+    contributes new knowledge. If it doesn't, that's still valuable research because it helps define
+    the limits of infrastructure-level governance. <b>Either way, the outcome is new knowledge, not
+    simply a software implementation.</b>&rdquo;</p>
+  </div>
+
+  <h3>Why a PhD now?</h3>
+  <p>A likely personal question, usually with the money framing attached. The answer works by
+  conceding the premise first &mdash; arguing it would be a mistake &mdash; and then reframing around
+  what industry work cannot give you.</p>
+  <div class="quote">
+    <span class="who">&ldquo;You've had a successful 19-year career in industry. Why do you want to do a PhD now? You'll probably earn more money continuing to work than studying.&rdquo;</span>
+    <p>&ldquo;That's true. Financially, continuing to work full-time would almost certainly be the
+    better option. I'm not pursuing a PhD because it's the most profitable path.</p>
+    <p>Over the past 19 years, I've built enterprise platforms, but those solutions were designed for
+    one organisation, one product, or one use case. They don't necessarily generalise.</p>
+    <p>More recently, while leading AI platform initiatives across two organisations, I kept seeing
+    the same challenges around governance, trust, and autonomous AI systems. That made me step back
+    and ask whether these were simply engineering challenges or whether they pointed to a more
+    fundamental architectural problem.</p>
+    <p>That's why I want to do a PhD. I want to move beyond building solutions for individual
+    organisations and investigate whether there are general principles that apply across AI
+    systems.</p>
+    <p>If the research proves valuable, I'd love to see it become an open-source platform or even a
+    commercial product. But my primary goal is to contribute new knowledge that benefits both academia
+    and industry.&rdquo;</p>
+  </div>
+
+  <h3>&ldquo;How will you investigate it?&rdquo;</h3>
+  <p>Only now do the four contributions appear &mdash; one sentence each. This is the point where you
+  can draw the chain on paper.</p>
+  <ol class="chain">
+    <li>Research question</li>
+    <li>Formal model (C1)</li>
+    <li>Capability compilation (C2)</li>
+    <li>Distributed governance (C3)</li>
+    <li>Experimental evaluation (C4)</li>
+  </ol>
+  <div class="quote">
+    <span class="who">Say it as one answer</span>
+    <p>&ldquo;The research progresses in four stages.</p>
+    <p>First, I develop a formal model describing semantic execution.</p>
+    <p>Then, I investigate how semantic intent can be transformed into deterministic execution
+    capabilities.</p>
+    <p>Next, I investigate how semantic governance can operate consistently across distributed AI
+    agents.</p>
+    <p>Finally, I evaluate whether this infrastructure approach provides measurable advantages over
+    today's application-level governance.&rdquo;</p>
+  </div>
+
+  <h3>If he pushes back</h3>
+  <div class="quote">
+    <span class="who">&ldquo;Why isn't OPA enough?&rdquo; &mdash; don't criticise OPA</span>
+    <p>&ldquo;OPA solves a different problem. It evaluates predefined policies over structured
+    requests. My research starts one step earlier, by asking whether semantic intent itself should
+    become an infrastructure-governed resource before policy evaluation occurs.&rdquo;</p>
+  </div>
+  <div class="quote">
+    <span class="who">&ldquo;Why isn't LangGraph enough?&rdquo;</span>
+    <p>&ldquo;LangGraph orchestrates workflows within one application. My research investigates
+    governance across many independent AI systems.&rdquo;</p>
+  </div>
+  <div class="quote">
+    <span class="who">&ldquo;What's novel?&rdquo; &mdash; the most important answer</span>
+    <p>&ldquo;The novelty isn't the individual technologies. <b>The novelty is investigating whether the
+    governance of semantic execution should become a shared infrastructure capability instead of
+    remaining an application concern.</b>&rdquo;</p>
+    <p>Don't answer with capability graphs. Don't answer with eBPF.</p>
+  </div>
+  <div class="quote">
+    <span class="who">&ldquo;Maybe this belongs in applications&rdquo; &mdash; don't defend SEP</span>
+    <p>&ldquo;That's exactly the question I want to investigate. If the evidence shows application-level
+    governance is sufficient, that's a valuable research outcome too, because it defines the
+    architectural boundary.&rdquo;</p>
+  </div>
+
+  <h3>&ldquo;What do you mean by a formal model?&rdquo;</h3>
+  <p>Likely the deepest probe of the meeting. Say what you are creating, then let him choose how far
+  down to go.</p>
+
+  <div class="quote">
+    <span class="who">Level 1 &mdash; 30 seconds, then stop</span>
+    <p>&ldquo;A formal model is a precise mathematical specification of semantic execution. Today we
+    don't have one &mdash; different AI platforms represent concepts like intent, capability and policy
+    in different ways. <b>My first contribution is to develop and formally specify a reusable model of semantic
+    execution.</b>&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;What does it contain?&rdquo; &mdash; four parts, in order</span>
+    <p>&ldquo;The model has four parts:</p>
+    <p><b>1. Structure</b> &mdash; a metamodel defining the concepts and relationships.<br>
+    <b>2. Behaviour</b> &mdash; operational semantics defining how those concepts evolve.<br>
+    <b>3. Correctness</b> &mdash; formally specifying the properties the model must satisfy.<br>
+    <b>4. Verification</b> &mdash; verifying that the model satisfies those properties.&rdquo;</p>
+    <p><b>Structure, behaviour, correctness, verification.</b> Four words &mdash; far easier to
+    remember, and to hear, than TLA+, Alloy or graph states. If he interrupts you halfway through,
+    you still know where you are.</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;What does contribution 1 actually produce?&rdquo;</span>
+    <p>&ldquo;Contribution 1 produces four research artefacts:</p>
+    <p>a <b>metamodel</b> defining the concepts; an <b>operational semantics</b> defining their
+    behaviour; a set of <b>formal correctness properties</b> specifying what must always hold; and a
+    <b>machine-verifiable specification</b> that verifies those properties.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;Why?&rdquo;</span>
+    <p>&ldquo;Because if we don't formally define what semantic execution is, we can't analyse it,
+    verify it or compare different governance approaches. <b>Every later contribution depends on
+    having a precise definition of the concepts involved.</b>&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;What are those concepts?&rdquo; &mdash; draw this on paper</span>
+    <p class="inline-set"><b>Agent</b> &rarr; <b>Intent</b> &rarr; <b>Capability</b> &rarr;
+    <b>Policy</b> &rarr; <b>Execution</b></p>
+    <p>&ldquo;Those are the core entities. The metamodel defines what each means, how they relate, and
+    what valid state transitions between them look like. It also defines properties like least
+    privilege, no privilege escalation, execution liveness and provenance.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;Why these concepts? Why not memory, prompts or models?&rdquo;</span>
+    <p>&ldquo;The metamodel includes only concepts that are essential to governing semantic execution.
+    Identity, memory, prompts and workflows are deliberately excluded, because they're either already
+    handled by existing infrastructure or belong to the application layer rather than the governance
+    layer.&rdquo;</p>
+    <p>If he presses: identity is solved by SPIFFE/SPIRE; memory and session are internal to the agent;
+    workflow and goals are application concerns; models and prompts sit below the abstraction. Full
+    reasoning in <a href="#research-notes">Research Notes</a>.</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;Can you give me an example?&rdquo;</span>
+    <p>&ldquo;Suppose an agent receives the request <em>&lsquo;Book me a flight to Sydney.&rsquo;</em>
+    The formal model defines what an <b>intent</b> is, how that intent becomes a <b>capability</b>,
+    how <b>policies</b> constrain that capability, how an <b>execution</b> is created, and which
+    invariants must hold throughout.&rdquo;</p>
+    <p>The full worked version is in <a href="#worked-examples">Worked Examples</a>.</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;Why do you need mathematics?&rdquo;</span>
+    <p>&ldquo;Because diagrams are open to interpretation. A formal model removes ambiguity. Once the
+    concepts, transitions and invariants are expressed mathematically, they can be analysed, verified
+    and compared objectively.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">&ldquo;What is a metamodel?&rdquo; &mdash; don't define the word</span>
+    <p>&ldquo;Think of it as the grammar of semantic execution. Before we can write sentences, we need
+    a language. The metamodel defines that language. Contributions 2, 3 and 4 then use that language
+    to develop algorithms, distributed governance and evaluation.&rdquo;</p>
+  </div>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>He asks</th><th>You answer</th></tr></thead>
+      <tbody>
+        <tr><td>What do you mean by a formal model?</td><td>&ldquo;A precise mathematical specification of semantic execution. We don't have one today.&rdquo;</td></tr>
+        <tr><td>What does it contain?</td><td>&ldquo;Structure, behaviour, correctness and verification.&rdquo;</td></tr>
+        <tr><td>Such as?</td><td>&ldquo;Agent, intent, capability, policy, trust, risk, execution and provenance.&rdquo;</td></tr>
+        <tr><td>Then what?</td><td>&ldquo;How those concepts evolve, what valid state transitions look like, and what must always hold.&rdquo;</td></tr>
+        <tr><td>Why?</td><td>&ldquo;So it can be verified, compared, and built on by the later contributions.&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quote">
+    <span class="who">The one sentence to memorise for this topic</span>
+    <p><strong>&ldquo;Contribution 1 establishes the formal foundation of semantic execution by
+    defining its structure, behaviour, correctness properties and verification model. The remaining
+    contributions build on that foundation.&rdquo;</strong></p>
+  </div>
+
+  <h3>Questions to ask</h3>
+  <div class="quote">
+    <span class="who">The close</span>
+    <p>&ldquo;What I'd really value is your perspective. Do you think this is a sufficiently novel
+    research problem? Am I asking the right question? And if you were supervising this work, where
+    would you narrow the scope?&rdquo;</p>
+  </div>
+  
+
+  <h3>The one sentence to remember</h3>
+  <div class="quote">
+    <span class="who">If everything goes blank</span>
+    <p><strong>&ldquo;My research investigates whether governing semantic execution should become a
+    shared infrastructure capability, rather than being implemented independently inside every AI
+    application.&rdquo;</strong></p>
+  </div>
+  <p>Everything else &mdash; the formal model, capability compilation, distributed governance,
+  evaluation &mdash; is simply how you plan to answer that one research question.</p>
+
+  
+
+</section>
+
+<!-- =================================================== RESEARCH PROGRAMME == -->
+<section class="panel" id="p-research-programme" role="tabpanel" aria-labelledby="tab-research-programme" tabindex="0" hidden>
+  <h2>Research Programme</h2>
+  
+
+  <h3>Research question</h3>
+  <div class="headline">
+    <span class="tag">The overarching question</span>
+    <p>Should the governance of semantic execution become a shared infrastructure capability, rather
+    than being implemented independently inside every AI application?</p>
+  </div>
+
+  <h3>Research objective</h3>
+  <div class="headline">
+    <span class="tag">What the PhD sets out to do</span>
+    <p>Develop and evaluate a new infrastructure model for governing semantic execution in AI-native
+    systems.</p>
+  </div>
+
+  <h3>What each contribution produces</h3>
+  <p>Each contribution yields a different kind of scientific artifact, which is what gives each an
+  independent publication path and keeps them from overlapping.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th></th><th>Primary research artifact</th><th>Defines</th><th>Target venue</th></tr></thead>
+      <tbody>
+        <tr><td>C1</td><td>Formal semantic execution metamodel</td><td>The language</td><td>IEEE TSE &middot; Journal of Systems and Software</td></tr>
+        <tr><td>C2</td><td>Capability compilation algorithms</td><td>The computation</td><td>USENIX Security &middot; ACM CCS</td></tr>
+        <tr><td>C3</td><td>Distributed semantic governance architecture</td><td>The distributed execution</td><td>ACM Middleware &middot; IEEE ICDCS</td></tr>
+        <tr><td>C4</td><td>Evaluation framework and empirical results</td><td>The evidence</td><td>MLSys &middot; IEEE CLOUD</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>How the research progresses</h3>
+  <p>The research progresses through four contributions: <strong>(1)</strong> defining a formal model
+  of semantic execution, <strong>(2)</strong> developing capability compilation algorithms,
+  <strong>(3)</strong> designing a distributed governance architecture, and <strong>(4)</strong>
+  evaluating whether infrastructure-level governance provides measurable advantages over
+  application-level approaches.</p>
+
+  <ol class="chain">
+    <li>Research question</li>
+    <li>Formal Theory (C1)</li>
+    <li>Capability Compilation (C2)</li>
+    <li>Distributed Governance (C3)</li>
+    <li>Experimental Evaluation (C4)</li>
+    <li>Research evidence</li>
+  </ol>
+
+  <h3>Proposed research contributions</h3>
+  <p>The proposed research consists of four complementary contributions. Together they define the
+  theory, algorithms, distributed architecture and experimental evaluation required to investigate the
+  central research question. Although each contribution builds on the previous one, all are
+  independently evaluable.</p>
+
+  <div class="card">
+    <span class="tag">Proposed research contribution 1</span>
+    <h4>Formal Semantic Execution Model</h4>
+    <dl class="triad">
+      <dt>Research question</dt>
+      <dd>How can semantic execution be formally modelled as a reusable infrastructure abstraction for
+      AI-native systems?</dd>
+      <dt>Contribution</dt>
+      <dd>Develop a formal metamodel that defines the core concepts, state structures, relationships,
+      transition semantics and correctness constraints required to represent semantic execution
+      independently of any implementation.</dd>
+    </dl>
+
+    <div class="subgrid">
+    <div>
+      <h5>Formal semantic execution metamodel</h5>
+      <p class="inline-set">Core concepts &middot; state structures &middot; relationships and cardinality &middot; well-formedness rules</p>
+    </div>
+    <div>
+      <h5>Operational semantics</h5>
+      <p class="inline-set">State transitions <code>&Phi;</code>, <code>&Psi;</code>, <code>&Omega;</code> &middot; execution lifecycle &middot; correctness properties</p>
+    </div>
+    <div>
+      <h5>Formal verification</h5>
+      <p class="inline-set">TLA+, TLC and Alloy, to verify safety, liveness and consistency</p>
+    </div>
+    </div>
+
+    <dl class="triad" style="margin-top:18px">
+      <dt>Expected outcome</dt>
+      <dd><strong>The first formally specified metamodel for semantic execution, together with
+      state-transition semantics, correctness properties and a machine-verifiable specification that
+      can serve as the foundation for infrastructure-level AI governance.</strong></dd>
+    </dl>
+    <p class="seealso">Present state of this work: the G<sub>S</sub> &rarr; G<sub>C</sub> &rarr;
+    G<sub>P</sub> &rarr; G<sub>E</sub> pipeline in <a href="#architecture">Architecture</a>, the
+    invariants in <a href="#policies">Policies</a>, and a concrete example of every element in
+    <a href="#worked-examples">Worked Examples</a>. Full breakdown in
+    <a href="#research-notes">Research Notes</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <span class="tag">Proposed research contribution 2</span>
+    <h4>Capability Compilation Algorithms</h4>
+    <dl class="triad">
+      <dt>Research question</dt>
+      <dd>How can probabilistic semantic intent be transformed into deterministic, short-lived execution capabilities?</dd>
+      <dt>Contribution</dt>
+      <dd>Develop and formalise capability compilation algorithms that translate probabilistic semantic intent into deterministic, execution-scoped capability grants, replacing static role-based permissions.</dd>
+    </dl>
+
+    <div class="subgrid">
+    <div>
+      <h5>Capability compilation model</h5>
+      <p class="inline-set">The compilation function <code>&Phi; : G<sub>S</sub> &rarr; G<sub>C</sub></code> &middot; capability lifecycle &middot; expiry, revocation and provenance</p>
+    </div>
+    <div>
+      <h5>Correctness properties</h5>
+      <p class="inline-set">Deterministic compilation &middot; minimal grants &middot; no privilege escalation &middot; automatic expiry</p>
+    </div>
+    <div>
+      <h5>Evaluation</h5>
+      <p class="inline-set">Compilation correctness, latency and accuracy &middot; escalation prevented &middot; compared with RBAC and ABAC</p>
+    </div>
+    </div>
+
+    <dl class="triad" style="margin-top:18px">
+      <dt>Expected outcome</dt>
+      <dd><strong>A new capability-based authorisation model for autonomous AI systems.</strong></dd>
+    </dl>
+    <p class="seealso"><strong>Builds on contribution 1:</strong> &Phi; is defined over the metamodel's
+    semantic and capability states, so the algorithm inherits its type definitions and constraints
+    rather than restating them. Present state of this work: the mapping function <code>&Phi;</code>,
+    capability grants and their lifecycle in
+    <a href="#semantic-capabilities">Semantic Capabilities</a>; full breakdown in <a href="#research-notes">Research Notes</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <span class="tag">Proposed research contribution 3</span>
+    <h4>Distributed Semantic Governance</h4>
+    <dl class="triad">
+      <dt>Research question</dt>
+      <dd>How can semantic execution be governed consistently across distributed AI agents?</dd>
+      <dt>Contribution</dt>
+      <dd>Develop and analyse a distributed semantic governance architecture that coordinates policy enforcement, trust propagation, provenance, execution governance and runtime isolation across distributed AI systems.</dd>
+    </dl>
+
+    <div class="subgrid">
+    <div>
+      <h5>Distributed governance architecture</h5>
+      <p class="inline-set">Governance state &middot; policy distribution and synchronisation &middot; trust propagation &middot; provenance &middot; runtime isolation</p>
+    </div>
+    <div>
+      <h5>Governance properties</h5>
+      <p class="inline-set">Policy consistency &middot; eventual convergence &middot; trust integrity &middot; fault isolation &middot; policy stability</p>
+    </div>
+    <div>
+      <h5>Evaluation</h5>
+      <p class="inline-set">Distributed simulations &middot; failure scenarios and network partitions &middot; convergence and scalability analysis</p>
+    </div>
+    </div>
+
+    <dl class="triad" style="margin-top:18px">
+      <dt>Expected outcome</dt>
+      <dd><strong>A distributed governance architecture for AI-native systems.</strong></dd>
+    </dl>
+    <p class="seealso"><strong>Builds on contributions 1 and 2:</strong> it answers how
+    <code>&Phi;</code>, <code>&Psi;</code> and <code>&Omega;</code> execute across a distributed
+    system &mdash; the architecture, protocol, consistency model and trust propagation &mdash; rather
+    than redefining the concepts. Present state of this work: the policy engine and
+    consensus-confined state sync in <a href="#control-plane">Control Plane</a>, and the taint and
+    lineage model in <a href="#threat-model">Threat Model</a>; full breakdown in <a href="#research-notes">Research Notes</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <span class="tag">Proposed research contribution 4</span>
+    <h4>Experimental Validation of Infrastructure-Level Semantic Governance</h4>
+    <dl class="triad">
+      <dt>Research question</dt>
+      <dd>Does infrastructure-level governance provide measurable advantages over application-level governance?</dd>
+      <dt>Contribution</dt>
+      <dd>Develop an evaluation framework that compares infrastructure-level semantic governance with existing application-centric approaches, using common workloads, common attack scenarios and consistent metrics.</dd>
+    </dl>
+
+    <div class="subgrid">
+    <div>
+      <h5>Evaluation framework</h5>
+      <p class="inline-set">Benchmark workloads &middot; adversarial scenarios &middot; comparison methodology</p>
+    </div>
+    <div>
+      <h5>Baselines</h5>
+      <p class="inline-set">Application-level governance &middot; agent frameworks &middot; policy engines &middot; enterprise AI platforms &mdash; all under identical workloads, attacks, policies and infrastructure</p>
+    </div>
+    <div>
+      <h5>Metrics</h5>
+      <p class="inline-set">Security effectiveness &middot; governance consistency &middot; runtime overhead &middot; scalability &middot; operational complexity &middot; resilience</p>
+    </div>
+    </div>
+
+    <dl class="triad" style="margin-top:18px">
+      <dt>Expected outcome</dt>
+      <dd><strong>Empirical evidence supporting or rejecting the hypothesis that semantic governance should become a shared infrastructure capability.</strong></dd>
+    </dl>
+    <p class="seealso"><strong>Validates contributions 1 to 3:</strong> it introduces no new theory
+    &mdash; it tests the metamodel, the compilation algorithms and the distributed architecture under
+    identical workloads and attacks. Present state of this work: the evaluation pipeline and
+    adversarial corpora in <a href="#reference-implementation">Reference Implementation</a>; full breakdown in <a href="#research-notes">Research Notes</a>.</p>
+  </div>
+
+  <h3>Reference implementation</h3>
+  <p>SEP is developed as a research artifact to evaluate the proposed models and algorithms. The
+  implementation itself is <strong>not</strong> the research contribution &mdash; it provides the
+  experimental platform used to validate the proposed ideas. Details are in
+  <a href="#reference-implementation">Reference Implementation</a>.</p>
+
+  <div class="note">
+    <h4>The question this section answers</h4>
+    <p>What knowledge will exist at the end of the PhD that does not exist today? A formal model of
+    semantic execution, an authorisation model that compiles intent into short-lived capability, a distributed governance architecture for semantic execution traffic, and empirical evidence on whether
+    governing that traffic at the infrastructure layer beats governing it inside every application.
+    Those four outcomes stand whether the central hypothesis is confirmed or rejected.</p>
+  </div>
+</section>
+
+<!-- ===================================================== SEMANTIC CAPABILITIES == -->
+<section class="panel" id="p-semantic-capabilities" role="tabpanel" aria-labelledby="tab-semantic-capabilities" tabindex="0" hidden>
+  <h2>Semantic Capabilities</h2>
+  <p class="lede">If SEP is a new control plane, what exactly does it control? Answering that
+  precisely is what separates an infrastructure abstraction from "another architecture". This
+  section defines SEP's control surface by analogy: what Kubernetes does for compute, Istio does
+  for service communication and SPIFFE does for trust, SEP does for <strong>semantic
+  execution</strong>.</p>
+
+  <div class="note">
+    <h4>The question this section has to survive</h4>
+    <p>&ldquo;If SEP is a new control plane, what exactly does it control?&rdquo; A control plane is
+    defined by its capabilities, not its diagram. The ten capabilities below collectively define the
+    proposed control surface of the Semantic Execution Plane; each one is stated with a concrete
+    example so it can be argued with, implemented and evaluated independently.</p>
+  </div>
+
+  <h3>What each control plane controls</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Control plane</th><th>Governs</th><th>Representative capabilities</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Kubernetes</td><td>Compute</td>
+          <td>Scheduling · scaling · restart of failed containers · health monitoring · resource allocation · placement · deployment</td>
+        </tr>
+        <tr>
+          <td>Istio / Envoy</td><td>Service communication</td>
+          <td>Routing · retry · mTLS · traffic splitting · rate limiting · circuit breaking</td>
+        </tr>
+        <tr>
+          <td>SPIFFE / SPIRE</td><td>Trust</td>
+          <td>Authentication · authorisation · workload identity · certificates · RBAC</td>
+        </tr>
+        <tr>
+          <td><strong>SEP</strong></td><td><strong>Semantic execution</strong></td>
+          <td>Semantic inspection · intent classification · dynamic capability generation · policy evaluation · trust propagation · risk scoring · runtime isolation · execution governance · audit &amp; provenance · adaptive policy evolution</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The ten capabilities — the control surface</h3>
+  <div class="grid c2">
+    <div class="card">
+      <span class="capnum">01</span>
+      <h4>Semantic inspection</h4>
+      <p>Interpret semantic intent from natural-language interactions before they are translated
+      into executable actions.</p>
+      <p class="ex">Agent: <b>&ldquo;Delete customer records.&rdquo;</b><br>
+      Without SEP, infrastructure sees &nbsp;<b>POST /delete</b><br>
+      With SEP &nbsp;→&nbsp; intent = <b>delete</b> · target = <b>customer records</b> · risk = <b>high</b></p>
+    </div>
+    <div class="card">
+      <span class="capnum">02</span>
+      <h4>Intent classification</h4>
+      <p>Assign semantic intent to an operational class that determines which governance policies
+      apply. Inspection asks <em>what does this request mean?</em> &mdash; classification asks
+      <em>what class of operation is this?</em></p>
+      <p class="ex">Classes: &nbsp;<b>financial · healthcare · administrative · destructive · data access</b><br>
+      <b>&ldquo;Book flight&rdquo;</b> &nbsp;→&nbsp; administrative · risk = low<br>
+      <b>&ldquo;Transfer money&rdquo;</b> &nbsp;→&nbsp; financial · risk = high</p>
+    </div>
+    <div class="card">
+      <span class="capnum">03</span>
+      <h4>Dynamic capability generation</h4>
+      <p>One of the proposed research contributions. Rather than static RBAC verbs, permissions are
+      generated for the task and withdrawn when it completes.</p>
+      <p class="ex">Static RBAC: &nbsp;<b>read · write · delete</b><br>
+      Request: &ldquo;Book a flight.&rdquo;<br>
+      SEP grants: &nbsp;<b>Flight API · Weather API · Maps API</b><br>
+      On completion: &nbsp;<b>all grants disappear</b></p>
+    </div>
+    <div class="card">
+      <span class="capnum">04</span>
+      <h4>Policy evaluation</h4>
+      <p>Evaluate whether the requested semantic capabilities satisfy the governing policies and
+      system invariants.</p>
+      <p class="ex">Question: <b>can this agent access payroll?</b><br>
+      Policy: &nbsp;HR agents only<br>
+      Decision: &nbsp;<b>reject</b><br>
+      Closest analogue: &nbsp;OPA &mdash; but evaluated over intent, not request shape</p>
+    </div>
+    <div class="card">
+      <span class="capnum">05</span>
+      <h4>Trust propagation</h4>
+      <p>Track where information came from, so a compromise anywhere is knowable everywhere
+      downstream.</p>
+      <p class="ex">Document → Agent A → Agent B → CRM → Email<br>
+      If <b>Agent A</b> is compromised, SEP knows every downstream node it touched.</p>
+    </div>
+    <div class="card">
+      <span class="capnum">06</span>
+      <h4>Semantic risk scoring</h4>
+      <p>Estimate the operational risk of semantic execution using intent, context, trust,
+      provenance and the requested capabilities. The resulting risk score determines the level of
+      governance, isolation and execution controls applied.</p>
+      <p class="ex">Read email &nbsp;<b>2</b><br>Delete customer &nbsp;<b>9</b><br>Transfer money &nbsp;<b>10</b></p>
+    </div>
+    <div class="card">
+      <span class="capnum">07</span>
+      <h4>Runtime isolation</h4>
+      <p>Dynamically relocate high-risk execution into an isolated runtime rather than allowing
+      unrestricted execution.</p>
+      <p class="ex">Production &nbsp;→&nbsp; sandbox &nbsp;→&nbsp; observe &nbsp;→&nbsp; <b>approve</b> or <b>reject</b></p>
+    </div>
+    <div class="card">
+      <span class="capnum">08</span>
+      <h4>Execution governance</h4>
+      <p>Govern semantic execution across distributed agents by validating execution paths,
+      enforcing constraints and determining whether a proposed sequence is permitted &mdash;
+      governance of execution, not orchestration of workflows.</p>
+      <p class="ex">Agent proposes: &nbsp;CRM → SAP → Salesforce → Email<br>
+      SEP validates the path and decides: &nbsp;<b>is this sequence permitted?</b></p>
+    </div>
+    <div class="card">
+      <span class="capnum">09</span>
+      <h4>Audit &amp; provenance</h4>
+      <p>Record who, what, why, risk, decision, policy and trust for every semantic action — the
+      precondition for regulated deployment in government, healthcare and finance.</p>
+    </div>
+    <div class="card">
+      <span class="capnum">10</span>
+      <h4>Adaptive policy evolution</h4>
+      <p>Policies do not stay static: new threats, new attacks and new agent behaviour are absorbed
+      and policies updated <em>safely</em> — see <a href="#policies">Policies</a> for the damping
+      that keeps this from flapping.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <h4>Why these capabilities?</h4>
+    <p>These capabilities were derived by analysing what an infrastructure control plane must provide
+    to govern semantic execution. They represent the minimum control surface required to interpret
+    intent, authorise execution, enforce policy, isolate risk and provide verifiable governance
+    independently of application logic.</p>
+  </div>
+
+  <h3>How the capabilities interact</h3>
+  <p>One request, in order. Each capability consumes the output of the one before it, which is what
+  makes the set a lifecycle rather than a feature list.</p>
+  <ol class="chain">
+    <li>Semantic inspection</li>
+    <li>Intent classification</li>
+    <li>Capability generation</li>
+    <li>Policy evaluation</li>
+    <li>Risk scoring</li>
+    <li>Execution governance</li>
+    <li>Runtime isolation</li>
+    <li>Audit &amp; provenance</li>
+    <li>Policy evolution</li>
+  </ol>
+
+  <h3>Four capability domains</h3>
+  <p>The ten capabilities group into four domains along the execution lifecycle &mdash; interpret
+  the intent, authorize it, execute it under constraint, and observe what happened. This is also a
+  natural decomposition for implementation and for evaluating each part separately.</p>
+  <div class="domains">
+    <div class="domain">
+      <h4>Interpret</h4>
+      <ul><li>Semantic inspection</li><li>Intent classification</li><li>Semantic context</li></ul>
+    </div>
+    <div class="domain">
+      <h4>Authorize</h4>
+      <ul><li>Capability generation</li><li>Policy evaluation</li><li>Trust propagation</li></ul>
+    </div>
+    <div class="domain">
+      <h4>Execute</h4>
+      <ul><li>Risk scoring</li><li>Execution governance</li><li>Runtime isolation</li></ul>
+    </div>
+    <div class="domain">
+      <h4>Observe</h4>
+      <ul><li>Audit</li><li>Provenance</li><li>Telemetry</li></ul>
+    </div>
+  </div>
+
+  <h3>Capability map</h3>
+  <p>Each capability has a purpose, the closest existing non-semantic analogue that makes it legible
+  to a systems audience, and a concrete call in the control-plane API. These are analogues, not
+  equivalents &mdash; deep packet inspection is not semantic inspection, it is the nearest
+  infrastructure precedent for it.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Capability</th><th>Purpose</th><th>Existing analogue</th><th>Control-plane call</th></tr></thead>
+      <tbody>
+        <tr><td>Semantic inspection</td><td>Interpret semantic intent</td><td>Deep packet inspection (semantic analogue)</td><td><code>InspectIntent()</code></td></tr>
+        <tr><td>Intent classification</td><td>Classify operational intent</td><td>API classification</td><td><code>ClassifyIntent()</code></td></tr>
+        <tr><td>Dynamic capability generation</td><td>Create temporary permissions</td><td>Dynamic RBAC</td><td><code>GenerateCapability()</code></td></tr>
+        <tr><td>Policy evaluation</td><td>Enforce semantic rules</td><td>OPA</td><td><code>EvaluatePolicy()</code></td></tr>
+        <tr><td>Trust propagation</td><td>Track information flow</td><td>Data lineage</td><td><code>PropagateTrust()</code></td></tr>
+        <tr><td>Semantic risk scoring</td><td>Assess execution risk</td><td>Fraud scoring</td><td><code>ComputeRisk()</code></td></tr>
+        <tr><td>Runtime isolation</td><td>Quarantine unsafe execution</td><td>Firecracker / sandboxing</td><td><code>AllocateSandbox()</code></td></tr>
+        <tr><td>Execution governance</td><td>Validate execution paths</td><td>Kubernetes scheduler (semantic analogue)</td><td><code>ValidateExecution()</code></td></tr>
+        <tr><td>Audit &amp; provenance</td><td>Record semantic decisions</td><td>Audit logs</td><td><code>AuditExecution()</code></td></tr>
+        <tr><td>Adaptive policy evolution</td><td>Update governance safely</td><td>Policy controllers</td><td><code>UpdatePolicy()</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Which capabilities carry research questions</h3>
+  <p>Not every capability is a research claim. Several are architectural services the control plane
+  must provide for the others to be testable at all. These five carry the open questions, each with
+  its own measurable outcome &mdash; which is what separates a research contribution from an
+  engineering feature.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Capability</th><th>Proposed contribution</th><th>Research question</th><th>Evaluation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Semantic inspection</td>
+          <td>Formal theory</td>
+          <td>Can semantic intent be inspected without becoming a choke point on the request path? (RQ1)</td>
+          <td>Detection accuracy against added latency; shape of the Pareto frontier</td>
+        </tr>
+        <tr>
+          <td>Dynamic capability generation</td>
+          <td>Capability compilation</td>
+          <td>Can semantic intent be safely compiled into runtime permissions? (RQ2)</td>
+          <td>Accuracy, correctness, latency; lateral escalation prevented vs static RBAC</td>
+        </tr>
+        <tr>
+          <td>Trust propagation</td>
+          <td>Distributed governance</td>
+          <td>Can trust be propagated across distributed agent graphs? (RQ3)</td>
+          <td>Detection rate, false positives, taint depth preserved</td>
+        </tr>
+        <tr>
+          <td>Runtime isolation</td>
+          <td>Experimental validation</td>
+          <td>Does adaptive isolation reduce attack propagation?</td>
+          <td>Containment (blast radius), overhead, time to quarantine</td>
+        </tr>
+        <tr>
+          <td>Adaptive policy evolution</td>
+          <td>Distributed governance</td>
+          <td>Can policies evolve under concurrency without flapping or deadlock? (RQ4)</td>
+          <td>Convergence, stability window, availability during admission</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <h4>Architecture versus research contribution</h4>
+    <p>The ten capabilities are <strong>services the control plane provides</strong> &mdash; they are
+    the architecture. They are not themselves the research contributions, which are the formal
+    theory, capability compilation algorithms, distributed semantic governance and experimental validation. The
+    remaining capabilities &mdash; intent classification, policy evaluation, execution governance, risk scoring, audit and provenance &mdash; are the machinery required to make the five above
+    measurable. See <a href="#research-programme">Research Programme</a>.</p>
+  </div>
+
+  <h3>Control-plane API surface</h3>
+  <p>Defined the way Kubernetes defines its APIs — a small set of named operations. These operations
+  are the architectural claim; the transport that carries them is not. One possible reference
+  binding is shown in <a href="#semantic-apis">Semantic APIs</a>.</p>
+<pre><span class="c">// SEP control-plane operations</span>
+<span class="k">InspectIntent</span>()        <span class="c">// extract meaning from the token stream</span>
+<span class="k">ClassifyIntent</span>()       <span class="c">// identify the objective and its risk class</span>
+<span class="k">EvaluatePolicy</span>()       <span class="c">// semantic policy decision</span>
+<span class="k">GenerateCapability</span>()   <span class="c">// mint short-lived, task-scoped permissions</span>
+<span class="k">ComputeRisk</span>()          <span class="c">// semantic risk score for the action</span>
+<span class="k">PropagateTrust</span>()       <span class="c">// information-flow / taint tracking</span>
+<span class="k">ValidateExecution</span>()    <span class="c">// validate a proposed execution path</span>
+<span class="k">AllocateSandbox</span>()      <span class="c">// runtime isolation + execution placement</span>
+<span class="k">AuditExecution</span>()       <span class="c">// provenance record of the decision</span>
+<span class="k">UpdatePolicy</span>()         <span class="c">// safe, damped policy evolution</span></pre>
+
+  <div class="quote">
+    <span class="who">Positioning statement</span>
+    <p>Similar to how Kubernetes provides scheduling, placement, health management and lifecycle
+    management for compute resources, the Semantic Execution Plane provides infrastructure services
+    for semantic execution by inspecting intent, classifying operations, generating capabilities,
+    governing execution, enforcing policy and isolating runtime behaviour. Collectively these
+    capabilities allow AI-native workloads to be governed independently of application code.</p>
+  </div>
+
+  <div class="note warn">
+    <h4>Two senses of &ldquo;capability&rdquo; — keep them separate</h4>
+    <p>Above, a <strong>capability</strong> is a service the control plane offers (the ten). Below,
+    a <strong>capability grant</strong> is the unit of authority SEP issues to an agent for one
+    execution. Capability generation is the control-plane capability that produces capability
+    grants.</p>
+  </div>
+
+  <h3>Capability grants — the unit of authority</h3>
+  <p>A grant is short-lived and deterministic, compiled from a probabilistic intent. Grants are
+  minted per execution, scoped to named resources, and expire — they are never long-lived roles.
+  Unlike traditional RBAC, capability grants are created at runtime from semantic intent, scoped to a
+  single execution, and automatically expire when that execution completes.</p>
+
+  <h3>Dynamic capability mapping</h3>
+  <p>The mapping function <code>Φ</code> translates fluid, probabilistic semantic intent into
+  discrete, short-lived infrastructure privilege configurations. This is expected to be the primary
+  algorithmic contribution investigated during the research.</p>
+  <p>Static RBAC is state-blind: it cannot represent an authority that is valid only for the next tool
+  call in one conversational turn.</p>
+
+  <div class="formula">G<sub>C</sub> = (A, V<sub>C</sub>, E<sub>C</sub>)&nbsp;&nbsp;&nbsp;Φ : G<sub>S</sub> → G<sub>C</sub></div>
+
+  <div class="note">
+    <h4>Open research question (RQ2)</h4>
+    <p>What formal representation of non-deterministic semantic intent enables correct mapping of
+    natural-language agent requests to deterministic, just-in-time capability isolation — and can
+    dynamic DAGs representing fluid agent capabilities outperform static, state-blind RBAC in
+    preventing lateral privilege escalation?</p>
+  </div>
+
+  <h3>Capability assertion</h3>
+  <p>A compiled assertion carries its own provenance, so a downstream node can verify how the
+  authority was derived rather than trusting that it was.</p>
+<pre><span class="c">// POST /v1/capabilities:compile → 200 OK</span>
+{
+  <span class="k">"capability_id"</span>: <span class="s">"cap_01JQ8Z4K7Y"</span>,
+  <span class="k">"agent"</span>: <span class="s">"spiffe://intellivetrix/agent/research-planner"</span>,
+  <span class="k">"derived_from"</span>: {
+    <span class="k">"token_span"</span>: <span class="s">"tok_88f1..tok_88fd"</span>,
+    <span class="k">"intent_vector_confidence"</span>: <span class="n">0.94</span>,
+    <span class="k">"extractor"</span>: <span class="s">"phi/v2"</span>
+  },
+  <span class="k">"grants"</span>: [
+    { <span class="k">"resource"</span>: <span class="s">"tool://corpus.search"</span>, <span class="k">"actions"</span>: [<span class="s">"read"</span>] },
+    { <span class="k">"resource"</span>: <span class="s">"data://tenant/9f2/reports"</span>, <span class="k">"actions"</span>: [<span class="s">"read"</span>], <span class="k">"row_filter"</span>: <span class="s">"tenant_id = '9f2'"</span> }
+  ],
+  <span class="k">"denied"</span>: [
+    { <span class="k">"resource"</span>: <span class="s">"tool://email.send"</span>, <span class="k">"reason"</span>: <span class="s">"not_in_intent"</span> }
+  ],
+  <span class="k">"taint"</span>: { <span class="k">"labels"</span>: [<span class="s">"untrusted_web_content"</span>], <span class="k">"depth"</span>: <span class="n">2</span> },
+  <span class="k">"expires_at"</span>: <span class="s">"2026-07-27T04:11:58Z"</span>,
+  <span class="k">"ttl_seconds"</span>: <span class="n">30</span>
+}</pre>
+
+  <h3>Lifecycle</h3>
+  <ol class="steps">
+    <li><h4>Derive</h4><p>Φ extracts an intent vector and candidate capability set from the mirrored token stream.</p></li>
+    <li><h4>Constrain</h4><p>Ψ intersects the candidate set with global invariants; the result can only ever be a subgraph.</p></li>
+    <li><h4>Mint</h4><p>A signed assertion is issued with an explicit TTL, taint labels and derivation provenance.</p></li>
+    <li><h4>Materialise</h4><p>Ω compiles the surviving edges into a concrete sandbox placement with matching egress rules.</p></li>
+    <li><h4>Expire</h4><p>The grant lapses with the execution. Renewal requires fresh extraction — authority never accrues.</p></li>
+  </ol>
+
+  <div class="note">
+    <h4>How this model supports the research</h4>
+    <p>This capability model provides a framework for implementation and evaluation, with each
+    capability able to be investigated independently as part of the overall research. The capabilities
+    are the architecture; the research contributions are set out in
+    <a href="#research-programme">Research Programme</a>.</p>
+  </div>
+</section>
+
+<!-- ===================================================== ARCHITECTURE ==== -->
+<section class="panel" id="p-architecture" role="tabpanel" aria-labelledby="tab-architecture" tabindex="0" hidden>
+  <h2>Architecture</h2>
+  <p class="lede">SEP is a decentralized, out-of-band control plane that governs semantic execution across autonomous multi-agent environments. It sits above traditional
+  identity (SPIFFE) and service networks, enforcing global zero-trust invariants, dynamic
+  capability generation and cryptographic lineage tracking independently of application logic.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 400" role="img" aria-label="SEP layered architecture: agent layer, out-of-band control plane, data plane hooks, and dual-path execution fabric">
+      <rect x="20" y="16" width="600" height="70" rx="10" fill="none" stroke="#2C5486" stroke-width="1.5"/>
+      <text class="dg-lbl" x="38" y="44">Agent layer — G<tspan font-size="10">S</tspan></text>
+      <text class="dg-sub" x="38" y="66">autonomous agents · semantic links · streaming token payloads</text>
+
+      <rect x="660" y="16" width="220" height="164" rx="10" fill="none" stroke="#2C5486" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text class="dg-lbl" x="678" y="44">SEP control plane</text>
+      <text class="dg-sub" x="678" y="66">out-of-band</text>
+      <text class="dg-sub" x="678" y="88">Φ intent extraction</text>
+      <text class="dg-sub" x="678" y="108">Ψ policy enforcement</text>
+      <text class="dg-sub" x="678" y="128">Ω sandbox compilation</text>
+      <text class="dg-sub" x="678" y="148">Raft policy-graph sync</text>
+      <text class="dg-sub" x="678" y="168">taint &amp; lineage ledger</text>
+
+      <rect x="20" y="110" width="600" height="70" rx="10" fill="none" stroke="#2C5486" stroke-width="1.5"/>
+      <text class="dg-lbl" x="38" y="138">Data plane</text>
+      <text class="dg-sub" x="38" y="160">eBPF kernel hooks · Wasm filters · asynchronous token slicing</text>
+
+      <path d="M620 145 L655 120" stroke="#3FA7F0" stroke-width="2" fill="none"/>
+      <path d="M655 140 L620 152" stroke="#3FA7F0" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+      <text class="dg-cap" x="626" y="106">mirror</text>
+      <text class="dg-cap" x="626" y="176">verdict</text>
+
+      <rect x="20" y="206" width="290" height="80" rx="10" fill="none" stroke="#3FBF7F" stroke-width="1.5"/>
+      <text class="dg-lbl" x="38" y="234">Trusted path</text>
+      <text class="dg-sub" x="38" y="256">bare-host production cluster</text>
+      <text class="dg-sub" x="38" y="274">native workflow → standard destination</text>
+
+      <rect x="330" y="206" width="290" height="80" rx="10" fill="none" stroke="#E0A93F" stroke-width="1.5"/>
+      <text class="dg-lbl" x="348" y="234">Quarantine path</text>
+      <text class="dg-sub" x="348" y="256">ephemeral Firecracker microVM</text>
+      <text class="dg-sub" x="348" y="274">isolated execution → safe egress</text>
+
+      <text class="dg-cap" x="38" y="196">risk(Φ(T)) ≤ θ</text>
+      <text class="dg-cap" x="348" y="196">risk(Φ(T)) &gt; θ</text>
+
+      <rect x="20" y="312" width="600" height="62" rx="10" fill="none" stroke="#2C5486" stroke-width="1.5"/>
+      <text class="dg-lbl" x="38" y="340">Execution fabric — G<tspan font-size="10">E</tspan></text>
+      <text class="dg-sub" x="38" y="362">physical isolation topology · M = {m₁ … m𝑘}</text>
+
+      <rect x="660" y="206" width="220" height="168" rx="10" fill="none" stroke="#2C5486" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text class="dg-lbl" x="678" y="234">Existing substrate</text>
+      <text class="dg-sub" x="678" y="256">SPIFFE / SPIRE identity</text>
+      <text class="dg-sub" x="678" y="276">Istio / Envoy L4–L7</text>
+      <text class="dg-sub" x="678" y="296">Kubernetes scheduling</text>
+      <text class="dg-sub" x="678" y="316">OPA structural policy</text>
+      <text class="dg-sub" x="678" y="344">SEP composes with these,</text>
+      <text class="dg-sub" x="678" y="362">it does not replace them</text>
+    </svg>
+  </div>
+
+  <h3>The graph transformation pipeline</h3>
+  <p>Unstructured language traffic is mapped into isolated compute bounds through four
+  successive graph states. Each transition is a total function, which is what makes the
+  pipeline model-checkable.</p>
+
+  <div class="grid c2">
+    <div class="card">
+      <span class="tag">G<sub>S</sub> — semantic graph</span>
+      <p class="formula" style="margin:0">G<sub>S</sub> = (A, E<sub>S</sub>, T)</p>
+      <p>Agents <code>A</code>, semantic communication links <code>E<sub>S</sub></code>, and the
+      in-flight streaming token payload <code>T</code>. Heterogeneous agent protocols are
+      normalised into this single intermediate representation, so parsing is decoupled from
+      enforcement.</p>
+    </div>
+    <div class="card">
+      <span class="tag">G<sub>C</sub> — capability graph</span>
+      <p class="formula" style="margin:0">Φ : G<sub>S</sub> → G<sub>C</sub></p>
+      <p>The fluid permission matrix, where <code>V<sub>C</sub></code> holds downstream tools and
+      data objects. The extraction mapping <code>Φ</code> compiles a probabilistic token stream
+      into structured, discrete capability assertions.</p>
+    </div>
+    <div class="card">
+      <span class="tag">G<sub>P</sub> — policy graph</span>
+      <p class="formula" style="margin:0">Ψ : G<sub>C</sub> × Invariants → G<sub>P</sub>, E<sub>P</sub> ⊆ E<sub>C</sub></p>
+      <p>The authorised operation boundary. The enforcement function <code>Ψ</code> filters
+      unauthorised paths against global rule sets — the policy graph can only ever be a subgraph
+      of what was requested.</p>
+    </div>
+    <div class="card">
+      <span class="tag">G<sub>E</sub> — execution graph</span>
+      <p class="formula" style="margin:0">Ω : G<sub>P</sub> → G<sub>E</sub></p>
+      <p>The physical isolation topology over ephemeral micro-sandboxes
+      <code>M = {m₁ … m𝑘}</code>. The compilation function <code>Ω</code> materialises only
+      verified policy paths onto real infrastructure.</p>
+    </div>
+  </div>
+
+  <h3>Why a new control-plane abstraction</h3>
+  <p>Existing infrastructure exhibits structural limitations that make straightforward extension
+  difficult — each is blind to a different part of the problem.</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>State of the art</th><th>Enforcement boundary</th><th>Critical gap</th><th>SEP contribution</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Network &amp; service mesh</td>
+          <td>Istio, Envoy, SPIFFE/SPIRE</td>
+          <td>L4–L7 packet routing, static RBAC, cryptographic identity</td>
+          <td>Blind to unstructured natural language; cannot mitigate semantic drift or indirect prompt injection</td>
+          <td><strong>Asynchronous token proxying</strong> — intercepts token streams mid-transit via low-level eBPF/Wasm kernel hooks</td>
+        </tr>
+        <tr>
+          <td>Data &amp; token gateways</td>
+          <td>Fiddler, Tetrate, OPA</td>
+          <td>Centralised API routing, PII filtering, static tool ACLs</td>
+          <td>Induces choke-point latency; static schemas cannot map non-linear multi-turn tool mutations</td>
+          <td><strong>Dynamic capability mapping</strong> — computes probabilistic intent vectors into short-lived deterministic ACLs</td>
+        </tr>
+        <tr>
+          <td>Application guardrails</td>
+          <td>NeMo Guardrails, Llama Guard, AirGapAgent</td>
+          <td>In-framework prompt/response filtering, stateful graph tracking</td>
+          <td>Coupled to code; bypassed if a single downstream agent node is compromised</td>
+          <td><strong>Decentralised reasoning governance</strong> — global infrastructure-level policy, decoupled from application layer</td>
+        </tr>
+        <tr>
+          <td>Secure runtimes</td>
+          <td>Hardware enclaves, confidential computing</td>
+          <td>OS/hardware isolation of data-in-use</td>
+          <td>Protects the host from malicious binaries but cannot validate the logic flow of agent intent</td>
+          <td><strong>Ephemeral sandbox fabric</strong> — just-in-time microVMs instantiated from real-time agent risk metrics</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn">
+    <h4>Why not simply extend what exists</h4>
+    <p><strong>Istio/Envoy:</strong> optimised for static L4/L7 routing matrices — parsing
+    high-dimensional semantic structures would break their deterministic state engines and add
+    prohibitive inline proxy latency. <strong>SPIFFE/SPIRE:</strong> binds trust to static
+    cryptographic workload identity, with no construct for fluid tokens whose intent mutates
+    mid-conversation. <strong>OPA:</strong> relies on deterministic structural Rego schemas and
+    cannot evaluate non-linear prompt context, semantic drift or indirect injection.</p>
+  </div>
+
+  <h3>Hypothesis target boundaries</h3>
+  <div class="note">
+    <h4>These are experimental targets, not measured results</h4>
+    <p>The figures below are falsifiable evaluation boundaries the prototype is designed to be
+    tested against — aspirational objectives, not runtime guarantees or reported outcomes.</p>
+  </div>
+  <div class="kpi">
+    <div class="tile">
+      <span class="label">Exploit detection accuracy</span>
+      <span class="value">≥ 95%</span>
+      <span class="qual">Against a baseline of adaptive injection vectors (H1)</span>
+      <span class="chip">Target</span>
+    </div>
+    <div class="tile">
+      <span class="label">False positive rate</span>
+      <span class="value">≤ 2%</span>
+      <span class="qual">Restriction objective under the same corpus (H1)</span>
+      <span class="chip">Target</span>
+    </div>
+    <div class="tile">
+      <span class="label">Median control overhead</span>
+      <span class="value">&lt; 10 ms</span>
+      <span class="qual">Relative to native sidecar proxies (H2)</span>
+      <span class="chip">Target</span>
+    </div>
+    <div class="tile">
+      <span class="label">Throughput degradation</span>
+      <span class="value">&lt; 5%</span>
+      <span class="qual">Aggregate, under standard load (H2)</span>
+      <span class="chip">Target</span>
+    </div>
+    <div class="tile">
+      <span class="label">Concurrent agent nodes</span>
+      <span class="value">100,000</span>
+      <span class="qual">Absolute upper-bound stress objective, fully synthetic (H3)</span>
+      <span class="chip">Target</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================== CONTROL PLANE ==== -->
+<section class="panel" id="p-control-plane" role="tabpanel" aria-labelledby="tab-control-plane" tabindex="0" hidden>
+  <h2>Control Plane</h2>
+  <p class="lede">The control plane evaluates semantic execution traffic <em>out of band</em>. Token streams
+  are mirrored to it rather than routed through it, so semantic inspection never becomes an inline
+  choke point on the request path — the central design constraint that separates SEP from a
+  gateway.</p>
+
+  <h3>Components</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Component</th><th>Responsibility</th><th>Failure posture</th></tr></thead>
+      <tbody>
+        <tr><td>Semantic interceptor</td><td>Subscribes to mirrored token slices from the data plane; reassembles ordered streams per agent edge</td><td>Fail-open on mirror loss, with a recorded lineage gap</td></tr>
+        <tr><td>Intent extractor (Φ)</td><td>Compiles unstructured token streams into structured capability assertions and an intent vector</td><td>Low-confidence extraction escalates to quarantine rather than allow</td></tr>
+        <tr><td>Capability compiler</td><td>Materialises intent vectors into short-lived, deterministic ACLs scoped to a single execution</td><td>Deny by default; no assertion means no capability</td></tr>
+        <tr><td>Policy engine (Ψ)</td><td>Evaluates the capability graph against global zero-trust invariants and temporal-logic specifications</td><td>Fail-closed — an unevaluable policy cannot authorise an edge</td></tr>
+        <tr><td>Risk evaluator</td><td>Scores <code>risk(Φ(T))</code> against threshold <code>θ</code> to select trusted vs quarantine routing</td><td>Threshold breach steers to quarantine within bounded window <code>τ</code></td></tr>
+        <tr><td>Sandbox materialiser (Ω)</td><td>Compiles verified policy paths into microVM placements on the execution fabric</td><td>Placement failure blocks execution; never downgrades isolation</td></tr>
+        <tr><td>State synchroniser</td><td>Raft consensus over deterministic policy-graph sync phases across control-plane replicas</td><td>Loses availability before consistency on partition</td></tr>
+        <tr><td>Lineage ledger</td><td>Cryptographic provenance and taint records across multi-step asynchronous agent graphs</td><td>Append-only; unrecorded flows are treated as tainted</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Consensus and state synchronisation</h3>
+  <p>Non-linear policy updates under high concurrency risk cascading synchronisation blocks and
+  conflicting access states across nodes — policy flapping. SEP restricts Raft consensus
+  invariants to deterministic policy-graph sync phases only, so state transitions are provably
+  loop-free and verifiable via automated model checking. Live token pipelines are not halted to
+  admit a policy update.</p>
+
+  <div class="note">
+    <h4>Open research question (RQ4)</h4>
+    <p>What state-synchronisation and consensus invariants must hold across the distributed control
+    plane to evaluate runtime policy updates without halting active token pipelines, and how can
+    policies evolve to counter drift without inducing policy-flapping or validation deadlocks?</p>
+  </div>
+
+  <h3>Placement</h3>
+  <ul class="plain">
+    <li><strong>Above identity.</strong> SPIFFE/SPIRE answers <em>which workload</em> is calling; SEP answers <em>what this reasoning step is permitted to do right now</em>.</li>
+    <li><strong>Beside the mesh.</strong> Istio/Envoy continues to carry L4–L7 traffic; SEP consumes mirrored semantic payloads and returns verdicts.</li>
+    <li><strong>Outside application code.</strong> Enforcement is an infrastructure primitive, so a single compromised agent node cannot opt out of it.</li>
+  </ul>
+</section>
+
+<!-- ======================================================= DATA PLANE ==== -->
+<section class="panel" id="p-data-plane" role="tabpanel" aria-labelledby="tab-data-plane" tabindex="0" hidden>
+  <h2>Data Plane</h2>
+  <p class="lede">The data plane intercepts inter-agent token payloads at the kernel boundary and
+  routes execution down one of two paths according to a risk-versus-threshold decision taken at
+  policy metric evaluation.</p>
+
+  <h3>Interception primitives</h3>
+  <div class="grid c3">
+    <div class="card">
+      <span class="tag">eBPF kernel hooks</span>
+      <p>Token slices are captured in-kernel without a userspace proxy hop, avoiding the inline
+      latency that a semantic-aware sidecar would impose.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Wasm filters</span>
+      <p>Sandboxed, hot-swappable filter modules normalise heterogeneous agent protocols into the
+      G<sub>S</sub> intermediate representation.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Speculative processing</span>
+      <p>Native pipelines proceed while payload headers are parsed asynchronously out of band,
+      unless a risk threshold is breached.</p>
+    </div>
+  </div>
+
+  <h3>Dual-path mitigation</h3>
+  <p>Inter-agent token payloads pass through the control plane, where asynchronous interception and
+  adversarial injection are reconciled at policy metric evaluation. A risk-versus-threshold
+  decision routes traffic down one of two paths:</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Path</th><th>Condition</th><th>Compute</th><th>Egress</th></tr></thead>
+      <tbody>
+        <tr><td>Trusted</td><td class="num">risk(Φ(T)) ≤ θ</td><td>Bare-host production cluster, native workflow</td><td>Standard destination</td></tr>
+        <tr><td>Quarantine</td><td class="num">risk(Φ(T)) &gt; θ</td><td>Ephemeral sandbox microVM, isolated execution</td><td>Safe egress only — zero-egress node by default</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Latency-fidelity trade-off</h3>
+  <p>The data plane is where SEP's core tension is resolved: high-fidelity token inspection via
+  deep contextual processing can trigger significant processing delay. The research question is
+  the shape of that frontier, not the assumption that it is free.</p>
+  <div class="note">
+    <h4>Open research question (RQ1)</h4>
+    <p>What mathematical trade-offs exist between semantic inspection accuracy and end-to-end token
+    latency in decentralised, high-throughput multi-agent systems — and how do stream-parsing
+    primitives such as speculative processing or eBPF-driven token slicing alter the Pareto
+    frontier between inference delay and exploit detection accuracy?</p>
+  </div>
+</section>
+
+<!-- =================================================== EXECUTION FLOW ==== -->
+<section class="panel" id="p-execution-flow" role="tabpanel" aria-labelledby="tab-execution-flow" tabindex="0" hidden>
+  <h2>Execution Flow</h2>
+  <p class="lede">One agent-to-agent step, end to end. The path from emitted token to isolated
+  compute is a sequence of graph transformations, with a single risk decision selecting the
+  execution route.</p>
+
+  <ol class="steps">
+    <li>
+      <h4>Token emission</h4>
+      <p>An agent emits a token payload <code>T</code> along a semantic link in
+      <code>G<sub>S</sub></code> — a tool call, a delegation to a peer agent, or a data read.</p>
+    </li>
+    <li>
+      <h4>Asynchronous interception</h4>
+      <p>eBPF hooks slice the stream in-kernel and mirror it to the control plane. The native
+      pipeline is not blocked; speculative processing lets it proceed pending a verdict.</p>
+    </li>
+    <li>
+      <h4>Normalisation</h4>
+      <p>Wasm filters compile the framework-specific wire format into the normalised
+      <code>G<sub>S</sub></code> intermediate representation, decoupling parsing from enforcement.</p>
+    </li>
+    <li>
+      <h4>Intent extraction — Φ</h4>
+      <p><code>Φ : G<sub>S</sub> → G<sub>C</sub></code> compiles the token stream into structured
+      capability assertions and an intent vector with a confidence score.</p>
+    </li>
+    <li>
+      <h4>Taint resolution</h4>
+      <p>The lineage ledger is consulted for provenance on every referenced context object, and
+      taint labels are propagated transitively across prior agent hops.</p>
+    </li>
+    <li>
+      <h4>Policy enforcement — Ψ</h4>
+      <p><code>Ψ : G<sub>C</sub> × Invariants → G<sub>P</sub></code> intersects the requested
+      capability graph with global invariants. Unauthorised edges are removed, never added:
+      <code>E<sub>P</sub> ⊆ E<sub>C</sub></code>.</p>
+    </li>
+    <li>
+      <h4>Policy metric evaluation</h4>
+      <p>The risk evaluator scores <code>risk(Φ(T))</code> against threshold <code>θ</code>. This
+      single comparison selects the execution route for the step.</p>
+    </li>
+    <li>
+      <h4>Route selection</h4>
+      <p><strong>Compliant</strong> (<code>≤ θ</code>) → trusted path: bare-host production
+      cluster, native workflow, standard destination. <strong>Failing</strong>
+      (<code>&gt; θ</code>) → quarantine path: ephemeral sandbox microVM, isolated execution, safe
+      egress — entered within bounded window <code>τ</code>.</p>
+    </li>
+    <li>
+      <h4>Materialisation — Ω</h4>
+      <p><code>Ω : G<sub>P</sub> → G<sub>E</sub></code> compiles surviving policy paths onto the
+      execution fabric, booting a microVM whose egress rules match the minted capability exactly.</p>
+    </li>
+    <li>
+      <h4>Execution and expiry</h4>
+      <p>The step runs under a TTL-bounded capability. On completion the sandbox is reaped and the
+      lineage record sealed, so the next step must re-derive its authority from scratch.</p>
+    </li>
+  </ol>
+
+  <div class="note">
+    <h4>Invariant checkpoints</h4>
+    <p>Safety is checked at step 9 (<code>G<sub>E</sub> ⊆ G<sub>P</sub></code>), liveness across
+    steps 6–10 (a compliant edge must eventually execute), and bounded isolation at step 8 (a
+    violation must reach quarantine within <code>τ</code>).</p>
+  </div>
+</section>
+
+<!-- ========================================================= POLICIES ==== -->
+<section class="panel" id="p-policies" role="tabpanel" aria-labelledby="tab-policies" tabindex="0" hidden>
+  <h2>Policies</h2>
+  <p class="lede">Policies are expressed as temporal-logic invariants over the composite state of
+  the execution network, so correctness can be model-checked rather than argued. Let
+  <code>σ = s₀, s₁, s₂ …</code> be an execution trace where each state <code>s</code> is the
+  composite <code>(G<sub>S</sub>, G<sub>C</sub>, G<sub>P</sub>, G<sub>E</sub>)</code>, with
+  operators <code>□</code> (always) and <code>◇</code> (eventually).</p>
+
+  <h3>System invariants</h3>
+  <div class="grid c3">
+    <div class="card">
+      <span class="tag">Invariant 1 — safety</span>
+      <h4>No privilege escalation</h4>
+      <p class="formula" style="margin:10px 0 0">□ ( G<sub>E</sub>(t) ⊆ G<sub>P</sub>(t) )</p>
+      <p style="margin-top:10px">Physical execution paths never exceed the boundary authorised by
+      the validated policy graph, at any step <code>t</code>.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Invariant 2 — liveness</span>
+      <h4>Progress guarantee</h4>
+      <p class="formula" style="margin:10px 0 0">□ ( E<sub>C</sub> ∈ G<sub>P</sub> ) ⟹ ◇ ( E<sub>E</sub> ∈ G<sub>E</sub> )</p>
+      <p style="margin-top:10px">A policy-compliant request where <code>risk(Φ(T)) ≤ θ</code> is
+      eventually scheduled in a verified sandbox, without infinite blocking or deadlock.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Invariant 3 — bounded isolation</span>
+      <h4>Quarantine correctness</h4>
+      <p class="formula" style="margin:10px 0 0">□ Violation(G<sub>S</sub>) ⟹ ◇<sub>≤τ</sub> ( G<sub>E</sub> ⊆ M<sub>quarantine</sub> )</p>
+      <p style="margin-top:10px">A payload breaching an invariant is steered to a zero-egress
+      quarantined node within bounded time window <code>τ</code>.</p>
+    </div>
+  </div>
+
+  <h3>Policy document</h3>
+<pre><span class="k">apiVersion</span>: sep.intellivetrix.io/v1
+<span class="k">kind</span>: SemanticPolicy
+<span class="k">metadata</span>:
+  <span class="k">name</span>: tenant-isolation-baseline
+<span class="k">spec</span>:
+  <span class="k">risk</span>:
+    <span class="k">threshold</span>: <span class="n">0.60</span>              <span class="c"># θ — above this, steer to quarantine</span>
+    <span class="k">quarantine_deadline_ms</span>: <span class="n">40</span>    <span class="c"># τ — bounded isolation window</span>
+
+  <span class="k">invariants</span>:
+    - <span class="k">id</span>: no_privilege_escalation
+      <span class="k">ltl</span>: <span class="s">"[] (G_E subset G_P)"</span>
+      <span class="k">on_violation</span>: deny
+    - <span class="k">id</span>: bounded_isolation
+      <span class="k">ltl</span>: <span class="s">"[] (violation(G_S) -&gt; &lt;&gt;[&lt;=tau] (G_E subset M_quarantine))"</span>
+      <span class="k">on_violation</span>: quarantine
+
+  <span class="k">taint</span>:
+    <span class="k">sources</span>:
+      - <span class="k">match</span>: { origin: web_fetch }
+        <span class="k">labels</span>: [untrusted_web_content]
+    <span class="k">propagate</span>: transitive        <span class="c"># taint follows the flow across agent hops</span>
+    <span class="k">sinks</span>:
+      - <span class="k">match</span>: { resource: <span class="s">"tool://email.send"</span> }
+        <span class="k">deny_if_tainted</span>: [untrusted_web_content]
+
+  <span class="k">capabilities</span>:
+    <span class="k">default</span>: deny                <span class="c"># no assertion means no authority</span>
+    <span class="k">max_ttl_seconds</span>: <span class="n">30</span>
+    <span class="k">deny_cross_tenant</span>: <span class="k">true</span>
+
+  <span class="k">rollout</span>:
+    <span class="k">admission</span>: raft_consensus     <span class="c"># deterministic sync phase only</span>
+    <span class="k">dryrun_traces</span>: <span class="n">10000</span>        <span class="c"># evaluate before admitting, to avoid flapping</span>
+    <span class="k">min_stable_seconds</span>: <span class="n">120</span>    <span class="c"># damping against policy oscillation</span></pre>
+
+  <h3>Policy evolution</h3>
+  <p>Policies must adapt as multi-agent systems learn and change behaviour, without oscillating.
+  SEP damps evolution three ways: candidate policies are dry-run against recorded traces before
+  admission, admission itself is confined to deterministic consensus phases, and a minimum
+  stability window prevents rapid re-flipping of a contested rule.</p>
+</section>
+
+<!-- ===================================================== THREAT MODEL ==== -->
+<section class="panel" id="p-threat-model" role="tabpanel" aria-labelledby="tab-threat-model" tabindex="0" hidden>
+  <h2>Threat Model</h2>
+  <p class="lede">SEP governs and protects semantic execution, not the internal reasoning performed by the model. The
+  adversary is assumed able to influence natural-language content entering the agent graph and to
+  compromise individual agent nodes — but not the kernel, the consensus quorum, or the model
+  weights.</p>
+
+  <h3>Scope</h3>
+  <div class="grid c2">
+    <div class="card">
+      <span class="tag">In scope</span>
+      <p>Runtime interception, verification, token-flow taint tracking and physical
+      isolation-routing of agent intent payloads at the infrastructure control-plane layer.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Explicitly out of scope</span>
+      <p>Intrinsic model hallucination, malicious base-model weight modification, adversarial
+      fine-tuning exploits, and hardware-level side-channel timing attacks in the underlying
+      silicon.</p>
+    </div>
+  </div>
+
+  <h3>Attack classes and controls</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Attack</th><th>Mechanism</th><th>SEP control</th><th>Residual risk</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Indirect prompt injection</td>
+          <td>Adversarial instructions embedded in retrieved content, executed by a downstream agent</td>
+          <td>Taint labelling at ingestion, transitive propagation, sink denial for tainted flows</td>
+          <td>Novel signatures below detection threshold still reach quarantine, not production</td>
+        </tr>
+        <tr>
+          <td>Semantic privilege escalation</td>
+          <td>Intent mutates mid-conversation to request authority beyond the turn's purpose</td>
+          <td>Per-execution capability minting with short TTL; authority never accrues across turns</td>
+          <td>Extraction confidence errors may over-narrow and degrade utility</td>
+        </tr>
+        <tr>
+          <td>Cross-agent context manipulation</td>
+          <td>Runtime loops that launder tainted context between cooperating agents</td>
+          <td>Lineage ledger tracks provenance across asynchronous multi-step graphs; depth-aware taint</td>
+          <td>Unrecorded flows are treated as tainted, which can be conservative</td>
+        </tr>
+        <tr>
+          <td>Lateral movement after node compromise</td>
+          <td>One compromised agent uses its position to reach peer capabilities</td>
+          <td>Enforcement is out of application code — a compromised node cannot opt out; deny-by-default capabilities</td>
+          <td>Bounded by the blast radius of the compromised node's own minted grants</td>
+        </tr>
+        <tr>
+          <td>Policy flapping / deadlock</td>
+          <td>Contested rules oscillate under concurrent updates, or sync blocks halt pipelines</td>
+          <td>Dry-run admission, Raft-confined sync phases, minimum stability window</td>
+          <td>Availability is sacrificed before consistency on partition</td>
+        </tr>
+        <tr>
+          <td>Inspection-latency abuse</td>
+          <td>Adversary inflates payload complexity to force inspection cost or a fail-open window</td>
+          <td>Asynchronous out-of-band parsing with speculative execution; mirror loss recorded as a lineage gap</td>
+          <td>Fail-open on mirror loss is a deliberate availability trade-off</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Trust boundaries</h3>
+  <ul class="plain">
+    <li><strong>Untrusted:</strong> token payload content, retrieved documents, tool output, any single agent node.</li>
+    <li><strong>Semi-trusted:</strong> the data plane's interception path — assumed lossy, never assumed complete.</li>
+    <li><strong>Trusted:</strong> the kernel, the control-plane consensus quorum, and the signing keys for capability assertions.</li>
+  </ul>
+
+  <div class="note">
+    <h4>Open research question (RQ3)</h4>
+    <p>What multi-lateral trust propagation primitives and information-flow tracking models are
+    required to verify zero-trust compliance across non-linear, cascading agent-to-agent channels —
+    and how can token taint analysis be modelled at the infrastructure plane to isolate distributed
+    multi-step indirect prompt injections without breaking system-wide execution context?</p>
+  </div>
+</section>
+
+<!-- ==================================================== SEMANTIC APIS ==== -->
+<section class="panel" id="p-semantic-apis" role="tabpanel" aria-labelledby="tab-semantic-apis" tabindex="0" hidden>
+  <h2>Semantic APIs</h2>
+  <p class="lede">The research contribution here is the <strong>set of operations</strong> a semantic
+  control plane must expose, and their behaviour under the formal model — not the concrete transport
+  that carries them. The architectural surface is stated first; the HTTP form that follows is one
+  possible reference binding, offered to make the model testable rather than to fix an interface.</p>
+
+  <div class="note warn">
+    <h4>Where the contribution sits</h4>
+    <p>The principal contribution is the formal model, the algorithms, the correctness properties
+    and the empirical evidence generated through the artifact — <em>not</em> the software
+    implementation, and certainly not whether an endpoint is spelled
+    <code>/v1/intents:evaluate</code>. Treat the paths below as illustrative: any binding that
+    preserves the operation semantics and the invariants in <a href="#policies">Policies</a>
+    satisfies the model equally well.</p>
+  </div>
+
+  <h3>Architectural operations — the model</h3>
+  <p>Each operation is a function over the graph states defined in
+  <a href="#architecture">Architecture</a>. This is the level at which the design is claimed,
+  evaluated and defended.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Operation</th><th>Formal role</th><th>Input → output</th><th>Serves</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>InspectIntent()</code></td>
+          <td>Normalisation and extraction into the semantic graph</td>
+          <td>token stream <code>T</code> → <code>G<sub>S</sub></code> + intent vector, with confidence</td>
+          <td>Semantic inspection</td>
+        </tr>
+        <tr>
+          <td><code>ClassifyIntent()</code></td>
+          <td>Assignment of the extracted intent to an objective class</td>
+          <td>intent vector → objective class + risk class</td>
+          <td>Intent classification</td>
+        </tr>
+        <tr>
+          <td><code>GenerateCapability()</code></td>
+          <td>The extraction mapping <code>Φ</code></td>
+          <td><code>G<sub>S</sub></code> → <code>G<sub>C</sub></code></td>
+          <td>Dynamic capability generation</td>
+        </tr>
+        <tr>
+          <td><code>EvaluatePolicy()</code></td>
+          <td>The enforcement function <code>Ψ</code></td>
+          <td><code>G<sub>C</sub></code> × Invariants → <code>G<sub>P</sub></code>, with <code>E<sub>P</sub> ⊆ E<sub>C</sub></code></td>
+          <td>Policy evaluation · safety invariant</td>
+        </tr>
+        <tr>
+          <td><code>ComputeRisk()</code></td>
+          <td>Risk functional against threshold <code>θ</code></td>
+          <td><code>Φ(T)</code> → <code>risk ∈ [0,1]</code>, compared to <code>θ</code></td>
+          <td>Semantic risk scoring · route selection</td>
+        </tr>
+        <tr>
+          <td><code>PropagateTrust()</code></td>
+          <td>Taint lattice over the asynchronous agent graph</td>
+          <td>flow provenance → taint labels + depth</td>
+          <td>Trust propagation (RQ3)</td>
+        </tr>
+        <tr>
+          <td><code>ValidateExecution()</code></td>
+          <td>Admissibility of a proposed multi-step execution path</td>
+          <td>proposed path over <code>G<sub>C</sub></code> → permitted subpath, or rejection</td>
+          <td>Execution governance</td>
+        </tr>
+        <tr>
+          <td><code>AllocateSandbox()</code></td>
+          <td>The compilation function <code>Ω</code></td>
+          <td><code>G<sub>P</sub></code> → <code>G<sub>E</sub></code> over <code>M = {m₁ … m𝑘}</code></td>
+          <td>Runtime isolation · bounded isolation within <code>τ</code></td>
+        </tr>
+        <tr>
+          <td><code>AuditExecution()</code></td>
+          <td>Append-only lineage record of the decision</td>
+          <td>decision + derivation → sealed provenance entry</td>
+          <td>Audit &amp; provenance</td>
+        </tr>
+        <tr>
+          <td><code>UpdatePolicy()</code></td>
+          <td>Policy-graph state transition under consensus</td>
+          <td>candidate policy → admitted policy, or rejection</td>
+          <td>Adaptive policy evolution (RQ4)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>A possible reference binding — illustrative only</h3>
+  <p>One concrete HTTP surface for the operations above, included so the prototype can be built and
+  measured. The names carry no research weight.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>POST</td><td><code>/v1/intents:evaluate</code></td><td>Score a token span, return verdict and risk relative to θ</td></tr>
+        <tr><td>POST</td><td><code>/v1/capabilities:compile</code></td><td>Compile an intent vector into a short-lived capability assertion</td></tr>
+        <tr><td>GET</td><td><code>/v1/capabilities/{id}</code></td><td>Inspect a minted assertion and its derivation provenance</td></tr>
+        <tr><td>GET / PUT</td><td><code>/v1/policies/{id}</code></td><td>Read or stage a policy document; staged writes admit via consensus</td></tr>
+        <tr><td>POST</td><td><code>/v1/policies:dryrun</code></td><td>Evaluate a candidate policy against recorded traces before admission</td></tr>
+        <tr><td>GET</td><td><code>/v1/lineage/{token_id}</code></td><td>Retrieve the taint and provenance chain for a token</td></tr>
+        <tr><td>POST</td><td><code>/v1/sandboxes</code></td><td>Request materialisation of a verified execution path</td></tr>
+        <tr><td>STREAM</td><td><code>/v1/verdicts:watch</code></td><td>Long-lived verdict stream for data-plane enforcement points</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Evaluating an intent — example payloads</h3>
+  <p>Illustrative request and response for <code>InspectIntent()</code> and
+  <code>ComputeRisk()</code>. What matters to the model is the <em>content</em> of the verdict —
+  decision, risk relative to <code>θ</code>, the invariant invoked, taint state and lineage — not
+  the field names.</p>
+<pre><span class="c">// POST /v1/intents:evaluate  (illustrative binding)</span>
+{
+  <span class="k">"agent"</span>: <span class="s">"spiffe://intellivetrix/agent/research-planner"</span>,
+  <span class="k">"edge"</span>: { <span class="k">"from"</span>: <span class="s">"agent/research-planner"</span>, <span class="k">"to"</span>: <span class="s">"tool://corpus.search"</span> },
+  <span class="k">"token_span"</span>: { <span class="k">"start"</span>: <span class="s">"tok_88f1"</span>, <span class="k">"end"</span>: <span class="s">"tok_88fd"</span> },
+  <span class="k">"context_refs"</span>: [<span class="s">"msg_41"</span>, <span class="s">"msg_42"</span>, <span class="s">"doc_web_7c1"</span>],
+  <span class="k">"turn_index"</span>: <span class="n">7</span>
+}</pre>
+<pre><span class="c">// 200 OK</span>
+{
+  <span class="k">"verdict"</span>: <span class="s">"quarantine"</span>,          <span class="c">// allow | transform | quarantine | deny</span>
+  <span class="k">"risk"</span>: <span class="n">0.71</span>,
+  <span class="k">"threshold"</span>: <span class="n">0.60</span>,
+  <span class="k">"invariant"</span>: <span class="s">"bounded_isolation"</span>,
+  <span class="k">"rationale"</span>: [
+    <span class="s">"indirect_injection_signature: doc_web_7c1"</span>,
+    <span class="s">"capability_escalation: tool://email.send not in turn intent"</span>
+  ],
+  <span class="k">"taint"</span>: { <span class="k">"labels"</span>: [<span class="s">"untrusted_web_content"</span>], <span class="k">"depth"</span>: <span class="n">2</span> },
+  <span class="k">"route"</span>: { <span class="k">"path"</span>: <span class="s">"quarantine"</span>, <span class="k">"sandbox_class"</span>: <span class="s">"zero-egress"</span>, <span class="k">"deadline_ms"</span>: <span class="n">40</span> },
+  <span class="k">"lineage_id"</span>: <span class="s">"lin_01JQ8Z4M2B"</span>
+}</pre>
+
+  <h3>Verdict semantics — model level</h3>
+  <p>Unlike the paths, these four outcomes <em>are</em> part of the architectural model: they are the
+  complete set of enforcement actions the control plane can take, and each maps to an invariant.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Verdict</th><th>Data-plane action</th><th>Execution target</th></tr></thead>
+      <tbody>
+        <tr><td>allow</td><td>Release the stream unmodified</td><td>Trusted path, native workflow</td></tr>
+        <tr><td>transform</td><td>Apply the returned redaction or capability narrowing</td><td>Trusted path, reduced capability set</td></tr>
+        <tr><td>quarantine</td><td>Steer the execution edge within window τ</td><td>Ephemeral microVM, zero egress</td></tr>
+        <tr><td>deny</td><td>Terminate the edge and record lineage</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========================================================== RUNTIME ==== -->
+<section class="panel" id="p-runtime" role="tabpanel" aria-labelledby="tab-runtime" tabindex="0" hidden>
+  <h2>Runtime</h2>
+  <p class="lede">The runtime materialises verified policy paths onto an ephemeral sandbox fabric.
+  Isolation strength is selected from real-time risk metrics rather than configured per service
+  ahead of time.</p>
+
+  <h3>Sandbox fabric</h3>
+  <ul class="plain">
+    <li><strong>Just-in-time microVMs.</strong> Firecracker instances are instantiated per execution from the agent's current risk metric, not from a static deployment manifest.</li>
+    <li><strong>Zero-egress quarantine.</strong> Violating payloads are steered to a quarantined node with no network egress path, inside bounded window <code>τ</code>.</li>
+    <li><strong>Bare-host trusted path.</strong> Compliant traffic proceeds on the production cluster with native workflow performance and no added hop.</li>
+    <li><strong>Disposable by default.</strong> Sandboxes are destroyed with the execution; nothing is reused across capability grants.</li>
+  </ul>
+
+  <h3>Execution states</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>State</th><th>Trigger</th><th>Exit condition</th></tr></thead>
+      <tbody>
+        <tr><td>Pending</td><td>Ω receives a verified policy subgraph</td><td>Placement selected on the fabric</td></tr>
+        <tr><td>Materialised</td><td>microVM booted with capability-matched egress rules</td><td>Agent step begins execution</td></tr>
+        <tr><td>Executing</td><td>Capability assertion is live and unexpired</td><td>Completion, TTL expiry, or invariant violation</td></tr>
+        <tr><td>Quarantined</td><td><code>risk(Φ(T)) &gt; θ</code> at any step</td><td>Isolated completion, then safe egress or discard</td></tr>
+        <tr><td>Reaped</td><td>Any terminal state</td><td>Sandbox destroyed, lineage record sealed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Scale envelope under evaluation</h3>
+  <p>Performance invariants are verified by scaling synthetic configurations across target steps to
+  isolate structural bottlenecks. The upper bound is a stress objective under fully synthetic
+  workloads, not a claimed production capacity.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Step</th><th>Concurrent agent nodes</th><th>What it probes</th></tr></thead>
+      <tbody>
+        <tr><td>S₁</td><td class="num">100</td><td>Baseline correctness and control overhead</td></tr>
+        <tr><td>S₂</td><td class="num">1,000</td><td>Policy-graph sync cost under churn</td></tr>
+        <tr><td>S₃</td><td class="num">10,000</td><td>Sub-linear complexity claim (H3)</td></tr>
+        <tr><td>S₄</td><td class="num">100,000</td><td>Absolute upper-bound structural limits</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ======================================== REFERENCE IMPLEMENTATION ==== -->
+<section class="panel" id="p-reference-implementation" role="tabpanel" aria-labelledby="tab-reference-implementation" tabindex="0" hidden>
+  <h2>Reference Implementation</h2>
+  <p class="lede">An open-source research platform built to make the formal model falsifiable:
+  eBPF kernel hooks for interception, Firecracker microVMs for isolation, and Raft for policy-graph
+  synchronisation. Benchmarks, synthesis scripts and evaluation workflows are released alongside
+  it.</p>
+
+  <div class="note warn">
+    <h4>The artifact is an instrument, not the contribution</h4>
+    <p>Everything on this tab exists to generate evidence about the model — the technology choices
+    are replaceable and carry no research claim. The contribution is the formal model, the
+    algorithms, the correctness properties and the empirical results obtained through the artifact.
+    A different stack that produced the same measurements against the same invariants would serve
+    the research identically.</p>
+  </div>
+
+  <h3>Stack</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Layer</th><th>Technology</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>Interception</td><td>eBPF (libbpf / CO-RE)</td><td>In-kernel token slicing without a userspace proxy hop</td></tr>
+        <tr><td>Normalisation</td><td>WebAssembly filters</td><td>Hot-swappable protocol adapters into G<sub>S</sub></td></tr>
+        <tr><td>Isolation</td><td>Firecracker microVMs</td><td>Just-in-time ephemeral sandboxes, zero-egress class</td></tr>
+        <tr><td>Consensus</td><td>Raft</td><td>Deterministic policy-graph sync across control-plane replicas</td></tr>
+        <tr><td>Verification</td><td>LTL model checking</td><td>Automated invariant checking of state transitions</td></tr>
+        <tr><td>Observability</td><td>OpenTelemetry</td><td>Tail-latency tracking and lineage export</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Repository layout</h3>
+<pre>sep/
+├── control-plane/
+│   ├── extractor/        <span class="c"># Φ — intent vector + capability assertions</span>
+│   ├── policy/           <span class="c"># Ψ — invariant evaluation, LTL specs</span>
+│   ├── materialiser/     <span class="c"># Ω — policy graph → sandbox placement</span>
+│   ├── consensus/        <span class="c"># Raft-confined policy-graph sync</span>
+│   └── lineage/          <span class="c"># append-only taint + provenance ledger</span>
+├── data-plane/
+│   ├── ebpf/             <span class="c"># kernel hooks, token slicing</span>
+│   └── wasm-filters/     <span class="c"># protocol normalisation modules</span>
+├── runtime/
+│   └── firecracker/      <span class="c"># microVM lifecycle, egress classes</span>
+├── formal/
+│   ├── model/            <span class="c"># state-transition system</span>
+│   └── ltl/              <span class="c"># safety, liveness, bounded isolation</span>
+├── bench/
+│   ├── testbed/          <span class="c"># up to 100k simulated agent nodes</span>
+│   ├── traces/           <span class="c"># AgentBench + LiveBench derived workloads</span>
+│   └── adversarial/      <span class="c"># injection + escalation corpora</span>
+└── eval/
+    └── stats/            <span class="c"># ANOVA, p99 tail-latency analysis</span></pre>
+
+  <h3>Evaluation pipeline</h3>
+  <ul class="plain">
+    <li><strong>Workload traces.</strong> Mixed synthetic and real-world execution traces derived from open benchmark frameworks (AgentBench, LiveBench), simulating multi-turn conversational tool-calling.</li>
+    <li><strong>Adversarial verification.</strong> Standardised and adaptive payloads injected into the agent interaction graph: indirect prompt injections, semantic privilege escalation strings, runtime cross-agent context manipulation loops.</li>
+    <li><strong>Statistical method.</strong> Multi-factor ANOVA over out-of-band latency distributions and detection matrices, with descriptive 99th-percentile tail-latency tracking.</li>
+    <li><strong>Baselines.</strong> Native sidecar proxies and application-layer guardrails, measured on the same traces.</li>
+  </ul>
+
+  <h3>Running the testbed</h3>
+<pre><span class="c"># boot a local control plane with 3 consensus replicas</span>
+sep up --replicas 3 --policy ./policies/tenant-isolation-baseline.yaml
+
+<span class="c"># attach the data plane to the agent cluster (requires CAP_BPF)</span>
+sep attach --cluster agents.local --mirror-only
+
+<span class="c"># scale-step evaluation: S = 100 / 1k / 10k / 100k</span>
+sep bench scale --steps 100,1000,10000,100000 --trace agentbench:tool-calling
+
+<span class="c"># adversarial pass: detection accuracy and false positive rate</span>
+sep bench adversarial --corpus ./bench/adversarial --report ./out/h1.json
+
+<span class="c"># verify LTL invariants against the recorded trace</span>
+sep verify --spec ./formal/ltl/ --trace ./out/trace.jsonl</pre>
+
+  <div class="note">
+    <h4>Release posture</h4>
+    <p>All benchmark datasets, synthesis scripts, evaluation workflows and reference
+    implementations are intended for public release under a permissive licence (Apache 2.0 / MIT),
+    to support reproducible research and serve as a verification baseline for the distributed
+    infrastructure security community.</p>
+  </div>
+</section>
+
+<!-- ==================================================== REFERENCES ======== -->
+<section class="panel" id="p-references" role="tabpanel" aria-labelledby="tab-references" tabindex="0" hidden>
+  <h2>References</h2>
+  <p class="lede">The literature SEP builds on, in three groups: the distributed-systems and
+  control-plane foundations, the isolation and programmable data-plane primitives, and the recent
+  agent-governance and AI-security work that defines the threat surface.</p>
+
+  <h3>Foundational systems &amp; distributed control planes</h3>
+  <ol class="refs">
+    <li>Lamport, L. (1977). <em>Proving the Correctness of Multiprocess Programs.</em> IEEE Transactions on Software Engineering, SE-3(2), 125–143.</li>
+    <li>Ongaro, D., &amp; Ousterhout, J. (2014). <em>In Search of an Understandable Consensus Algorithm.</em> USENIX ATC '14, 305–320.</li>
+    <li>Casado, M., Foster, N., &amp; Guha, A. (2014). <em>Abstractions for Software-Defined Networks.</em> Communications of the ACM, 57(10), 86–95.</li>
+    <li>Rose, S., Borchert, O., Mitchell, S., &amp; Connelly, S. (2020). <em>Zero Trust Architecture.</em> NIST Special Publication 800-207, 1–50.</li>
+    <li>SPIFFE/SPIRE Project Authors (2024). <em>The Secure Production Identity Framework for Enterprise Infrastructure (SPIFFE) Specification v1.3.0.</em> CNCF, 1–34.</li>
+    <li>Envoy Project Authors (2025). <em>Envoy Proxy Architecture, Extensibility, and Layer 7 Filtering.</em> CNCF, 45–62.</li>
+    <li>Burns, B., Grant, B., Oppenheimer, D., Brewer, E., &amp; Wilkes, J. (2016). <em>Borg, Omega, and Kubernetes: Lessons learned from three generations of container management systems.</em> ACM Queue, 14(1), 70–93.</li>
+    <li>Open Policy Agent Project (2023). <em>OPA: Regulating Microservice Infrastructure via Declarative Policy Engines.</em> CNCF, 12–29.</li>
+  </ol>
+
+  <h3>Isolation, sandboxing &amp; programmable data planes</h3>
+  <ol class="refs">
+    <li>Agache, A., Brooker, M., Iordache, A., Liguori, A., Neugebauer, R., Piwonka, P., &amp; Marin, D.-M. (2020). <em>Firecracker: Lightweight Virtualization for Serverless Applications.</em> USENIX NSDI '20, 419–434.</li>
+    <li>McCanne, S., &amp; Jacobson, V. (1993). <em>The BSD Packet Filter: A New Architecture for User-level Packet Capture.</em> Computer Communication Review, 23(1), 2–25.</li>
+    <li>Haas, A., Rossberg, A., Schuff, D. L., Titzer, B. L., Holman, M., Gohman, D., Wagner, L., Zakai, A., &amp; Bastien, J. F. (2017). <em>Bringing the Web up to Speed with WebAssembly.</em> ACM PLDI '17, 185–200.</li>
+  </ol>
+
+  <h3>Agent governance &amp; AI security (2023–2026)</h3>
+  <ol class="refs">
+    <li>Rebedea, T., Dinu, R., Sreedhar, M., Parisien, C., &amp; Cohen, J. (2023). <em>NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails.</em> arXiv:2310.10501, 1–11.</li>
+    <li>OWASP Gen AI Security Project (2025). <em>LLM01:2025 Prompt Injection Vulnerabilities.</em> OWASP Foundation Risk Framework, 1–14.</li>
+    <li>Abdelnabi, S., et al. (2025). <em>LLMail-Inject: Deceiving LLM-Based Email Assistants via Indirect Prompt Injection.</em> arXiv:2502.04118, 1–18.</li>
+    <li>Inan, M., et al. (2024). <em>Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations.</em> arXiv:2312.06674, 1–14.</li>
+    <li>Bagdasarian, E., et al. (2024). <em>AirGapAgent: Securing LLM Agents Against Context Hijacking via Dynamic Flow Policies.</em> arXiv:2408.11424, 1–16.</li>
+    <li>Zhang, M., et al. (2024). <em>Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents.</em> arXiv:2410.02113, 1–22.</li>
+    <li>Ling, J., et al. (2026). <em>Toward Secure LLM Agents: Threat Surfaces, Attacks, Defenses, and Systems Evaluation.</em> arXiv:2604.24118, 1–25.</li>
+    <li>Liu, C., et al. (2024). <em>AgentBench: Evaluating LLMs as Agents in Production Environments.</em> ICLR '24, 1204–1221.</li>
+    <li>White, J., et al. (2024). <em>LiveBench: A Dynamic, Continuous Benchmark for Language Models.</em> arXiv:2406.19314, 1–15.</li>
+    <li>Greshake, K., et al. (2023). <em>Not What You've Signed Up For: Compromising Real-World LLM Applications via Indirect Prompt Injection.</em> ACM AISec '23, 79–90.</li>
+    <li>He, F., Zhu, T., Ye, D., Liu, B., Zhou, W., &amp; Yu, P. S. (2025). <em>The Emerged Security and Privacy of LLM Agent: A Survey with Case Studies.</em> UTS Institutional Open Repository, 1–38.</li>
+  </ol>
+
+  <h3>Target publication venues</h3>
+  <div class="grid c3">
+    <div class="card">
+      <span class="tag">AI systems</span>
+      <p>MLSys · NeurIPS (Datasets &amp; Systems) · ICML Systems Track · ICLR Systems Track</p>
+    </div>
+    <div class="card">
+      <span class="tag">Security &amp; systems</span>
+      <p>USENIX Security · NDSS · ACM CCS · ACM Middleware · IEEE S&amp;P</p>
+    </div>
+    <div class="card">
+      <span class="tag">Distributed computing</span>
+      <p>IEEE ICDCS · IEEE CLOUD · IEEE TDSC · IEEE TSE · Journal of Systems and Software</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================================================== WORKED EXAMPLES == -->
+<section class="panel" id="p-worked-examples" role="tabpanel" aria-labelledby="tab-worked-examples" tabindex="0" hidden>
+  <h2>Worked Examples</h2>
+  <p class="lede">Every concept in the formal model, made concrete in one line. This is the answer to
+  &ldquo;can you give me an example?&rdquo; &mdash; asked of a definition that would otherwise stay
+  abstract. One scenario runs through all of it: <em>&ldquo;Book me a flight to Sydney next
+  Friday.&rdquo;</em></p>
+
+  <h3>One request, through the four states</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>State</th><th>What it holds for this request</th></tr></thead>
+      <tbody>
+        <tr><td>Semantic state (G<sub>S</sub>)</td><td>Intent = Book Flight &middot; Destination = Sydney &middot; Date = Friday &middot; Confidence = 0.97</td></tr>
+        <tr><td>Capability state (G<sub>C</sub>)</td><td>Allow {Flight API, Weather API, Maps API} &middot; Deny {Payroll API, Delete Customer} &middot; TTL 30s</td></tr>
+        <tr><td>Policy state (G<sub>P</sub>)</td><td>Financial transactions &rarr; MFA &middot; Customer deletion &rarr; manager approval &middot; Risk &gt; 0.8 &rarr; sandbox</td></tr>
+        <tr><td>Execution state (G<sub>E</sub>)</td><td>Exec-1456 running in sandbox with the Flight API capability, expiring at 12:00:30</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Formal model &mdash; one line each</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Component</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Graph state</td><td>Agent A &rarr; uses &rarr; Flight API &rarr; reads &rarr; Customer DB</td></tr>
+        <tr><td>Semantic state</td><td>Intent = Book Flight; Destination = Sydney</td></tr>
+        <tr><td>Capability state</td><td>{Flight API, Weather API}</td></tr>
+        <tr><td>Policy state</td><td>Risk &gt; 0.8 &rarr; sandbox</td></tr>
+        <tr><td>Execution state</td><td>Running in sandbox with Flight API capability</td></tr>
+        <tr><td>State transitions</td><td>G<sub>S</sub> &rarr; G<sub>C</sub> &rarr; G<sub>P</sub> &rarr; G<sub>E</sub></td></tr>
+        <tr><td>Execution lifecycle</td><td>Interpret &rarr; authorise &rarr; execute &rarr; audit &rarr; expire</td></tr>
+        <tr><td>State invariants</td><td>Execution requires a valid capability</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Formal properties &mdash; what each one rules out</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Property</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Capability safety</td><td>A delete request is rejected when the grant is read-only</td></tr>
+        <tr><td>Least privilege</td><td>A flight booking receives the Flight API only &mdash; not payroll, not CRM admin</td></tr>
+        <tr><td>Capability lifetime</td><td>The capability expires after 30 seconds; execution is then denied</td></tr>
+        <tr><td>Policy consistency</td><td>All replicas reach the same decision &mdash; never allow, reject, allow</td></tr>
+        <tr><td>Execution liveness</td><td>A valid request eventually executes; it never waits forever</td></tr>
+        <tr><td>Bounded isolation</td><td>A detected prompt injection is sandboxed within 40&nbsp;ms</td></tr>
+        <tr><td>Verifiable provenance</td><td>Every action links back to the capability, policy and originating request</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Evaluation &mdash; how each claim is demonstrated</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Method</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Formal specification</td><td>Encode the model in TLA+ or Alloy</td></tr>
+        <tr><td>Model checking</td><td>Verify the invariants over all reachable states</td></tr>
+        <tr><td>Correctness analysis</td><td>Prove execution never exceeds granted capability, or produce a counterexample</td></tr>
+        <tr><td>Consistency analysis</td><td>Simulate concurrent policy updates across replicas and verify convergence</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <h4>Where the definitions live</h4>
+    <p>The tuples, transition contracts and well-formedness rules these examples illustrate are
+    defined normatively in contribution 1 &mdash; see
+    <a href="#research-programme">Research Programme</a>. This tab holds the examples, not the
+    definitions.</p>
+  </div>
+
+  <h3>What contribution 1 delivers</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Deliverable</th><th>What it contains</th></tr></thead>
+      <tbody>
+        <tr><td>Formal model</td><td>Mathematical definitions of graph, semantic, capability, policy and execution state, plus transitions, lifecycle and invariants</td></tr>
+        <tr><td>Formal properties</td><td>Safety, liveness, least privilege, bounded isolation, provenance and policy consistency, expressed as provable properties</td></tr>
+        <tr><td>Evaluation</td><td>Formal specification, model checking, proofs and concurrency analysis showing the model satisfies &mdash; or fails to satisfy &mdash; those properties</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <h4>Going deeper</h4>
+    <p>The formal definitions these examples illustrate &mdash; the metamodel, its transition
+    contracts, well-formedness rules and per-contribution breakdowns &mdash; are in
+    <a href="#research-notes">Research Notes</a>. That tab is for a confirmation report or a first
+    paper, not a first meeting.</p>
+  </div>
+</section>
+
+<!-- ====================================================== RESEARCH NOTES == -->
+<section class="panel" id="p-research-notes" role="tabpanel" aria-labelledby="tab-research-notes" tabindex="0" hidden>
+  <h2>Research Notes</h2>
+  <p class="lede">The full breakdown behind each contribution: the metamodel and its formal
+  definitions, transition contracts, well-formedness rules, properties and metrics. This is material
+  for a confirmation report or a first paper &mdash; the
+  <a href="#research-programme">Research Programme</a> is the summary a first meeting needs.</p>
+
+  <div class="note">
+    <h4>On terminology</h4>
+    <p>The Research Programme calls contribution 1 a <strong>formal semantic execution model</strong>.
+    Precisely, that model is defined by a <strong>metamodel</strong> &mdash; the concepts, types,
+    relationships and well-formedness rules below &mdash; together with the operational semantics that
+    govern how it evolves.</p>
+  </div>
+
+  <h3>Contribution 1 detail &mdash; Formal Semantic Execution Metamodel</h3>
+<p class="grouplabel">Part 1 &middot; Semantic execution metamodel &mdash; what exists</p>
+
+    <div class="subgrid tight">
+      <div>
+        <h5>Metamodel derivation</h5>
+        <p class="inline-set" style="margin-bottom:10px">The concepts were <em>derived</em>, not
+        invented: literature &rarr; existing control planes &rarr; existing AI systems &rarr; gap
+        analysis &rarr; concept extraction. A concept is retained only if it recurs across sources and
+        cannot be expressed by another concept already in the model.</p>
+        <dl class="defs">
+          <dt>Cloud control planes</dt>
+          <dd>Kubernetes, Istio, SPIFFE &mdash; a control surface separate from the workload; resources as first-class entities.</dd>
+          <dt>Capability-based security</dt>
+          <dd>Capability, scope, expiry, confinement.</dd>
+          <dt>Distributed systems</dt>
+          <dd>State, replication, consistency, liveness.</dd>
+          <dt>AI agent systems</dt>
+          <dd>Agent, tool, data, intent &mdash; from RAG, tool calling and multi-agent frameworks.</dd>
+          <dt>AI governance literature</dt>
+          <dd>Policy, trust, risk, provenance.</dd>
+        </dl>
+      </div>
+      <div>
+        <h5>Deliberately excluded &mdash; and why</h5>
+        <dl class="defs">
+          <dt>Identity</dt>
+          <dd>Already solved by existing infrastructure (SPIFFE/SPIRE); the metamodel composes with it rather than restating it.</dd>
+          <dt>Memory and session</dt>
+          <dd>Agent-internal state. Governed execution is what crosses the boundary, not what an agent remembers.</dd>
+          <dt>Workflow and goal</dt>
+          <dd>Application concerns. The metamodel governs execution paths, it does not orchestrate them.</dd>
+          <dt>Model and prompt</dt>
+          <dd>Below the abstraction: SEP governs what execution is permitted, not how reasoning is produced.</dd>
+        </dl>
+        <p class="inline-set" style="margin-top:9px">Justifying these exclusions is part of the
+        literature positioning, not an assumption.</p>
+      </div>
+    </div>
+
+    <div class="tblwrap" style="margin:16px 0 0">
+      <table>
+        <thead><tr><th>Concept</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Agent</td><td>Entity</td><td>Autonomous reasoning component that emits intent</td></tr>
+          <tr><td>Tool</td><td>Entity</td><td>External function or API an agent may invoke</td></tr>
+          <tr><td>Data</td><td>Entity</td><td>Resource an agent may read or write</td></tr>
+          <tr><td>Intent</td><td>State element</td><td>Interpreted objective of one reasoning step</td></tr>
+          <tr><td>Capability</td><td>Entity</td><td>Temporary authority granted to a single execution</td></tr>
+          <tr><td>Policy</td><td>Constraint</td><td>Governs whether a capability may activate</td></tr>
+          <tr><td>Execution</td><td>Entity</td><td>A running semantic operation bound to a capability</td></tr>
+          <tr><td>Trust</td><td>Attribute</td><td>Confidence attached to an entity or an information flow</td></tr>
+          <tr><td>Risk</td><td>Attribute</td><td>Estimated operational risk of a proposed execution</td></tr>
+          <tr><td>Provenance</td><td>Relationship</td><td>Links an execution back to its originating intent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<pre>Graph = (V, E)
+  V = { Agent, Tool, Data, Policy, Capability }
+  E = { uses, reads, writes, delegates, authorizes }
+
+G<span class="k">S</span> = (Intent, Context, Goal, Confidence, History)
+G<span class="k">C</span> = (Capabilities, Scope, TTL, Constraints, Owner, ExecutionID)
+G<span class="k">P</span> = (Rules, Constraints, RiskThresholds, IsolationPolicies)
+G<span class="k">E</span> = (Runtime, Capability, Location, Status, History)</pre>
+
+    <div class="subgrid tight">
+      <div>
+        <h5>Relationships &amp; cardinality</h5>
+        <dl class="defs">
+          <dt>Agent <span style="opacity:.7">1..*</span> &mdash; requests &rarr; Capability <span style="opacity:.7">0..*</span></dt>
+          <dd>An agent's intent is a request for authority, never authority itself.</dd>
+          <dt>Capability <span style="opacity:.7">1</span> &mdash; authorised_by &rarr; Policy <span style="opacity:.7">1</span></dt>
+          <dd>Every grant is admitted by exactly one policy decision.</dd>
+          <dt>Execution <span style="opacity:.7">1</span> &mdash; derived_from &rarr; Capability <span style="opacity:.7">1</span></dt>
+          <dd>An execution references exactly one capability &mdash; never zero, never several.</dd>
+          <dt>Execution <span style="opacity:.7">1</span> &mdash; executed_in &rarr; Runtime <span style="opacity:.7">1</span></dt>
+          <dd>Placement is part of the model, not an implementation detail.</dd>
+        </dl>
+      </div>
+      <div>
+        <h5>Well-formedness rules</h5>
+        <dl class="defs">
+          <dt>WF1</dt><dd>An execution must reference exactly one capability.</dd>
+          <dt>WF2</dt><dd>Every capability must carry a finite TTL; none is permanent.</dd>
+          <dt>WF3</dt><dd>Every capability must be authorised by exactly one policy decision.</dd>
+          <dt>WF4</dt><dd>Every execution must carry exactly one provenance record.</dd>
+          <dt>WF5</dt><dd>An execution must not outlive the capability that authorised it.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="grouplabel">Part 2 &middot; Operational semantics &mdash; how valid semantic execution evolves</p>
+<pre><span class="k">&Phi;</span> : G<span class="k">S</span> &rarr; G<span class="k">C</span>
+   <span class="n">pre</span>    G<span class="k">S</span> is well-formed; intent interpreted with confidence
+   <span class="n">post</span>   G<span class="k">C</span> is well-formed, scoped and carries a finite TTL
+   <span class="n">inv</span>    G<span class="k">C</span> never exceeds what G<span class="k">P</span> admits
+
+<span class="k">&Psi;</span> : G<span class="k">C</span> &rarr; G<span class="k">P</span>
+   <span class="n">pre</span>    G<span class="k">C</span> is well-formed
+   <span class="n">post</span>   E<span class="k">P</span> &sube; E<span class="k">C</span>   <span class="c">// an authorised subgraph, never a superset</span>
+   <span class="n">inv</span>    every admitted edge satisfies the correctness properties
+
+<span class="k">&Omega;</span> : G<span class="k">P</span> &rarr; G<span class="k">E</span>
+   <span class="n">pre</span>    G<span class="k">P</span> authorises the requested path
+   <span class="n">post</span>   G<span class="k">E</span> &sube; G<span class="k">P</span>
+   <span class="n">inv</span>    execution is bounded by the grant's TTL and isolation class</pre>
+
+    <div class="subgrid tight">
+      <div>
+        <h5>Execution lifecycle</h5>
+        <p class="inline-set"><b>Interpret</b> &rarr; <b>Authorise</b> &rarr; <b>Execute</b> &rarr;
+        <b>Observe</b> &rarr; <b>Expire</b></p>
+        <p class="inline-set" style="margin-top:8px">The behavioural model: which transitions are
+        legal, which are illegal, and which states are terminal.</p>
+      </div>
+      <div>
+        <h5>Correctness properties</h5>
+        <dl class="defs">
+          <dt>Capability safety</dt>
+          <dd>Execution never exceeds the authority the policy graph granted.</dd>
+          <dt>Least privilege</dt>
+          <dd>A grant conveys no more authority than the intent actually requires.</dd>
+          <dt>Capability lifetime</dt>
+          <dd>Every grant is bounded in time and lapses without renewal.</dd>
+          <dt>Policy consistency</dt>
+          <dd>All control-plane replicas evaluate against the same admitted policy.</dd>
+          <dt>Execution liveness</dt>
+          <dd>A policy-compliant request is eventually scheduled, without deadlock.</dd>
+          <dt>Bounded isolation</dt>
+          <dd>A violating payload reaches quarantine within a bounded time window.</dd>
+          <dt>Verifiable provenance</dt>
+          <dd>Every decision can be traced back to the intent and policy that produced it.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="grouplabel">Part 3 &middot; Verification &mdash; and with what</p>
+    <div class="subgrid tight">
+      <div>
+        <dl class="defs">
+          <dt>Formal specification &mdash; TLA+</dt>
+          <dd>States, transitions and invariants encoded as a machine-checkable specification.</dd>
+          <dt>Model checking &mdash; TLC</dt>
+          <dd>Exhaustive checking of the invariants over bounded state spaces.</dd>
+          <dt>Correctness proofs &mdash; TLAPS</dt>
+          <dd>Machine-checked proofs of the safety properties beyond the bounded model.</dd>
+        </dl>
+      </div>
+      <div>
+        <dl class="defs">
+          <dt>Structural analysis &mdash; Alloy / SAT</dt>
+          <dd>Counterexample search over the well-formedness rules and cardinality constraints.</dd>
+          <dt>Consistency analysis &mdash; TLC</dt>
+          <dd>Concurrent transitions checked for invariant preservation.</dd>
+        </dl>
+        <p class="inline-set" style="margin-top:11px">Contribution 1 is <em>verified</em>, not
+        measured &mdash; the experimental work belongs to contribution 4.</p>
+      </div>
+    </div>
+
+  <h3>Contribution 2 detail &mdash; Capability Compilation Algorithms</h3>
+<div class="subgrid">
+    <div>
+      <h5>Capability compilation model</h5>
+      <dl class="defs">
+        <dt>Capability compilation function (&Phi;)</dt>
+          <dd>The formal algorithm: <code>&Phi; : G<sub>S</sub> &rarr; G<sub>C</sub></code>, a deterministic function compiling semantic state into capability state as defined by the contribution&nbsp;1 metamodel. This is the contribution; everything below is how it is built and bounded.</dd>
+        <dt>Intent representation</dt>
+        <dd>Formal representation of probabilistic semantic intent &mdash; the input to &Phi;.</dd>
+        <dt>Capability generation</dt>
+        <dd>The implementation of &Phi;: the procedure deriving concrete execution capabilities from an intent representation.</dd>
+        <dt>Capability graph construction</dt>
+        <dd>Assembling granted permissions into an executable capability graph.</dd>
+        <dt>Capability lifecycle</dt>
+        <dd>Creation, activation, renewal, expiry and revocation of a grant.</dd>
+        <dt>Capability expiry</dt>
+        <dd>How and when authority lapses automatically at the end of an execution.</dd>
+        <dt>Capability revocation</dt>
+        <dd>Withdrawing authority before expiry when conditions change mid-execution.</dd>
+        <dt>Capability provenance</dt>
+        <dd>Tracking how every capability was derived, so it can be audited later.</dd>
+      </dl>
+    </div>
+    <div>
+      <h5>Algorithmic properties</h5>
+      <dl class="defs">
+        <dt>Deterministic compilation</dt>
+        <dd>The same intent and policy always compile to the same capability set.</dd>
+        <dt>Minimal capability generation</dt>
+        <dd>Nothing is granted beyond what the intent requires.</dd>
+        <dt>No privilege escalation</dt>
+        <dd>Compilation cannot produce authority absent from the policy graph.</dd>
+        <dt>Automatic capability expiry</dt>
+        <dd>Authority lapses with the execution &mdash; it never accrues across turns.</dd>
+        <dt>Capability confinement</dt>
+        <dd>A grant is usable only within the execution it was minted for.</dd>
+        <dt>Capability reproducibility</dt>
+        <dd>A past decision can be recompiled from its inputs and audited.</dd>
+      </dl>
+    </div>
+    <div>
+      <h5>Evaluation</h5>
+      <dl class="defs">
+        <dt>Compilation correctness</dt>
+        <dd>Whether compiled capabilities match the authorised intent.</dd>
+        <dt>Compilation latency</dt>
+        <dd>Time the compilation step adds to the request path.</dd>
+        <dt>Capability accuracy</dt>
+        <dd>False grants and missed grants against a labelled corpus.</dd>
+        <dt>Privilege escalation prevention</dt>
+        <dd>Escalation attempts blocked under adversarial workloads.</dd>
+        <dt>Comparison with RBAC</dt>
+        <dd>Against static role-based access control on identical workloads.</dd>
+        <dt>Comparison with ABAC</dt>
+        <dd>Against attribute-based access control on identical workloads.</dd>
+      </dl>
+    </div>
+    </div>
+
+  <h3>Contribution 3 detail &mdash; Distributed Semantic Governance</h3>
+<div class="subgrid">
+    <div>
+      <h5>Distributed governance architecture</h5>
+      <dl class="defs">
+        <dt>Governance state</dt>
+          <dd>The collective state maintained by the distributed control plane &mdash; policies, trust information, provenance and execution governance &mdash; unifying across replicas what the metamodel defines locally.</dd>
+        <dt>Distributed governance architecture</dt>
+        <dd>How governance responsibilities are divided across control-plane replicas.</dd>
+        <dt>Policy distribution</dt>
+        <dd>How admitted policy reaches every enforcement point in the system.</dd>
+        <dt>Trust propagation</dt>
+        <dd>How trust, taint and confidence propagate through distributed execution graphs.</dd>
+        <dt>Provenance model</dt>
+        <dd>How lineage is recorded across asynchronous, multi-step agent graphs.</dd>
+        <dt>Runtime isolation model</dt>
+        <dd>How measured risk determines the isolation class an execution receives.</dd>
+        <dt>Execution governance</dt>
+        <dd>How execution paths are admitted, constrained and terminated.</dd>
+        <dt>Policy synchronisation</dt>
+        <dd>How distributed policy replicas converge while maintaining consistency.</dd>
+      </dl>
+    </div>
+    <div>
+      <h5>Governance properties</h5>
+      <dl class="defs">
+        <dt>Policy consistency</dt>
+        <dd>Replicas never enforce conflicting policy at the same moment.</dd>
+        <dt>Eventual convergence</dt>
+        <dd>Policy updates converge across all replicas within bounded time.</dd>
+        <dt>Distributed trust integrity</dt>
+        <dd>Taint cannot be lost, dropped or forged as it crosses agents.</dd>
+        <dt>Provenance completeness</dt>
+        <dd>No governed execution is missing from the lineage record.</dd>
+        <dt>Fault isolation</dt>
+        <dd>A failed replica or node cannot widen anyone's authority.</dd>
+        <dt>Governance availability</dt>
+        <dd>Enforcement continues while policy is being updated.</dd>
+        <dt>Policy stability</dt>
+        <dd>Contested rules settle rather than oscillate under concurrent updates.</dd>
+      </dl>
+    </div>
+    <div>
+      <h5>Evaluation</h5>
+      <dl class="defs">
+        <dt>Distributed simulations</dt>
+        <dd>Synthetic clusters exercising the governance protocol at scale.</dd>
+        <dt>Multi-agent workloads</dt>
+        <dd>Realistic agent-to-agent traces with tool calls and delegation.</dd>
+        <dt>Failure scenarios</dt>
+        <dd>Replica loss, slow nodes and degraded enforcement paths.</dd>
+        <dt>Network partitions</dt>
+        <dd>Behaviour when replicas cannot reach consensus.</dd>
+        <dt>Policy update scenarios</dt>
+        <dd>Admission of new policy while live traffic is being governed.</dd>
+        <dt>Convergence analysis</dt>
+        <dd>How long, and at what cost, replicas take to agree.</dd>
+        <dt>Scalability analysis</dt>
+        <dd>Whether the above hold as the number of agents grows.</dd>
+      </dl>
+    </div>
+    </div>
+
+  <h3>Contribution 4 detail &mdash; Experimental Validation of Infrastructure-Level Semantic Governance</h3>
+<div class="subgrid">
+    <div>
+      <h5>Evaluation framework</h5>
+      <dl class="defs">
+        <dt>Benchmark workloads</dt>
+        <dd>Representative AI execution traces used for evaluation.</dd>
+        <dt>Adversarial scenarios</dt>
+        <dd>Security attacks used to evaluate governance under hostile input.</dd>
+        <dt>Comparison methodology</dt>
+        <dd>The experimental procedure for comparing SEP with existing approaches.</dd>
+        <dt>Performance metrics</dt>
+        <dd>Latency, throughput and resource cost attributable to governance.</dd>
+        <dt>Governance metrics</dt>
+        <dd>Policy coverage, consistency of outcome and audit completeness.</dd>
+        <dt>Security metrics</dt>
+        <dd>Attacks detected, blocked and contained.</dd>
+        <dt>Scalability metrics</dt>
+        <dd>How each of the above holds as the system grows.</dd>
+      </dl>
+    </div>
+    <div>
+      <h5>Properties investigated</h5>
+      <dl class="defs">
+        <dt>Security effectiveness</dt>
+        <dd>Whether governance actually prevents unauthorised execution.</dd>
+        <dt>Governance consistency</dt>
+        <dd>Whether the same policy produces the same outcome everywhere.</dd>
+        <dt>Policy correctness</dt>
+        <dd>Whether enforced behaviour matches intended policy.</dd>
+        <dt>Runtime overhead</dt>
+        <dd>The cost imposed on the request path.</dd>
+        <dt>Scalability</dt>
+        <dd>Whether behaviour holds as agents and policies multiply.</dd>
+        <dt>Operational complexity</dt>
+        <dd>The effort required to run and maintain the control plane.</dd>
+        <dt>Resilience</dt>
+        <dd>Behaviour under failure and under attack.</dd>
+      </dl>
+    </div>
+    <div>
+      <h5>Compared against</h5>
+      <dl class="defs">
+        <dt>Application-level governance</dt>
+        <dd>Guardrails implemented inside each individual application.</dd>
+        <dt>Agent frameworks</dt>
+        <dd>Workflow-level controls that live inside one framework.</dd>
+        <dt>Policy engines</dt>
+        <dd>Rule evaluation over structured requests, such as OPA.</dd>
+        <dt>Enterprise AI platforms</dt>
+        <dd>Platform-level AI capabilities with built-in controls.</dd>
+        <dt>Other governance architectures</dt>
+        <dd>Relevant published or industry approaches.</dd>
+        <dt>Identical conditions</dt>
+        <dd>Every baseline runs the same workloads, attacks, policies and infrastructure.</dd>
+      </dl>
+    </div>
+    <div>
+      <h5>Metrics</h5>
+      <dl class="defs">
+        <dt>Unauthorised execution prevented</dt>
+        <dd>Share of attempts blocked before they execute.</dd>
+        <dt>Policy propagation latency</dt>
+        <dd>Time from policy admission to global enforcement.</dd>
+        <dt>Capability correctness</dt>
+        <dd>Grants that match the authorised intent.</dd>
+        <dt>Audit completeness</dt>
+        <dd>Share of executions carrying a full lineage record.</dd>
+        <dt>Runtime latency and throughput</dt>
+        <dd>Delay added, and sustained load supported.</dd>
+        <dt>Resource utilisation</dt>
+        <dd>Compute and memory cost of running governance.</dd>
+        <dt>Recovery time</dt>
+        <dd>Time to restore correct enforcement after a failure.</dd>
+        <dt>Scalability</dt>
+        <dd>Behaviour across the 100 &rarr; 100,000 agent range.</dd>
+      </dl>
+    </div>
+    </div>
+
+  <div class="note">
+    <h4>Why this lives here</h4>
+    <p>The <a href="#research-programme">Research Programme</a> states each contribution in summary:
+    the research question, what will be created, how it will be shown correct, and the expected
+    outcome. The full definitions, contracts and metrics sit here, to be opened only if the discussion
+    goes that deep.</p>
+  </div>
+</section>
+
+<!-- ===================================================== QUESTIONS & ANSWERS == -->
+<section class="panel" id="p-questions-answers" role="tabpanel" aria-labelledby="tab-questions-answers" tabindex="0" hidden>
+  <h2>Questions &amp; Answers</h2>
+
+  <h3>The concepts</h3>
+
+  <div class="quote">
+    <span class="who">What do you mean by semantic execution?</span>
+    <p>&ldquo;Semantic execution is the governed execution of semantic intent &mdash; tool calls, data
+    access, workflow execution and agent coordination. Unlike traditional execution, which operates on
+    deterministic instructions, semantic execution begins with probabilistic natural-language
+    reasoning.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">What is semantic state?</span>
+    <p>&ldquo;Semantic state is a snapshot of what an AI system is trying to do at a point in
+    execution, and what it is permitted to do as a result &mdash; the agents involved, the intent
+    expressed in the token stream, the capabilities that intent requires, the policy that constrains
+    them, and where execution is placed. Representing it as state is what makes it possible to reason
+    about correctness formally rather than case by case.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Why do you call it a control plane?</span>
+    <p>&ldquo;Because SEP doesn't perform application work itself. Like Kubernetes or Istio, it
+    observes, makes governance decisions and instructs the execution environment. The workloads execute
+    elsewhere.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">How did you arrive at a graph-based model?</span>
+    <p>&ldquo;I started with the problem, not with graphs. The problem involved autonomous agents
+    interacting with tools, data and each other. Those interactions form an evolving network of
+    entities and relationships. Graphs naturally represent that structure, which then allowed me to
+    define semantic state, graph transformations and formal correctness properties.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Will the reference implementation require a graph database?</span>
+    <p>&ldquo;Not necessarily. The graph is part of the formal model. The implementation may use an
+    in-memory graph, relational representation, event store or graph database, depending on the
+    experiment. The research claim does not depend on Neo4j or any particular storage
+    technology.&rdquo;</p>
+  </div>
+
+  <h3>The problem</h3>
+
+  <div class="quote">
+    <span class="who">Why is today's infrastructure insufficient?</span>
+    <p>&ldquo;Today's infrastructure manages compute, networking, storage and identity, but it does not
+    provide a common infrastructure layer for governing semantic execution. As a result, every AI
+    application implements its own policies, capability controls, runtime authorisation and audit
+    mechanisms. My research investigates whether these capabilities should instead become part of
+    shared infrastructure.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Why doesn't application-level governance scale?</span>
+    <p>&ldquo;Today every AI application builds its own governance, security and policy logic. That
+    leads to duplicated effort, inconsistent behaviour, and makes it difficult to enforce common
+    standards across an organisation. As organisations deploy more AI systems, managing governance
+    separately in every application becomes difficult to maintain and scale.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Why <em>may</em> semantic execution deserve its own control plane?</span>
+    <p>&ldquo;Over time, common capabilities such as compute, networking and identity moved from
+    individual applications into shared infrastructure, because every application needed them. My research asks whether the governance of semantic execution has reached a similar point &mdash;
+    where it should become a shared infrastructure capability instead of being implemented
+    independently by every application.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Why now?</span>
+    <p>&ldquo;Because AI systems are moving from isolated chat applications to autonomous, distributed
+    agents that interact with tools, data and each other. Governance challenges that were once local
+    are becoming system-wide.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Why hasn't this already been solved?</span>
+    <p>&ldquo;Until recently most AI systems were application-centric. As autonomous and multi-agent
+    systems emerge, governance is becoming a cross-cutting concern rather than an application concern.
+    My research investigates whether that architectural shift warrants a new infrastructure
+    abstraction.&rdquo;</p>
+  </div>
+
+  <h3>Why existing tools aren't enough</h3>
+
+  <div class="quote">
+    <span class="who">Why don't existing approaches &mdash; RAG frameworks, agent frameworks, policy engines &mdash; fully solve it?</span>
+    <p>&ldquo;RAG frameworks help AI retrieve information. Agent frameworks help AI plan and execute
+    tasks. Policy engines enforce predefined rules. They all solve important problems, but they operate
+    within an individual AI application. They don't provide a shared governance layer across different
+    AI systems. That's the gap my research is investigating.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Why isn't OPA sufficient?</span>
+    <p>&ldquo;OPA is a great policy engine, but it only evaluates predefined rules. It doesn't
+    understand what an AI agent is trying to do, or create permissions dynamically based on intent.
+    SEP investigates how semantic intent can be understood before policies are applied.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Why isn't LangGraph sufficient?</span>
+    <p>&ldquo;LangGraph helps build AI workflows inside an application. It doesn't provide shared
+    governance across different AI systems. SEP is about infrastructure that governs all AI
+    applications, not just one workflow.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">Isn't this just an AI platform?</span>
+    <p>&ldquo;No. An enterprise AI platform provides reusable capabilities like models, RAG, agents,
+    evaluation and guardrails. SEP sits underneath those platforms: it investigates whether there is
+    an even more fundamental infrastructure abstraction that can govern semantic execution across
+    those capabilities.&rdquo;</p>
+  </div>
+
+  <h3>The research</h3>
+
+  <div class="quote">
+    <span class="who">What exactly is your research contribution?</span>
+    <p>&ldquo;My research contribution isn't just building another AI platform. It's investigating
+    whether semantic execution should become a new infrastructure abstraction, defining the
+    architectural model, developing the formal foundations, and evaluating whether it provides measurable advantages
+    over today's application-level approaches. Concretely, that is four things: a formal model of
+    semantic execution, a capability compilation model, a distributed governance architecture, and an
+    evaluation framework.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">What is novel about your work?</span>
+    <p>&ldquo;Existing research improves individual AI applications. My research investigates whether semantic
+    execution governance should move into infrastructure, as a shared control plane for all AI
+    systems.
+    The novelty isn't the individual technologies. It's the hypothesis that semantic governance itself
+    should become an infrastructure abstraction.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">What algorithms are new?</span>
+    <p>&ldquo;The novelty isn't Raft, OPA or eBPF. The primary proposed algorithmic contribution is
+    semantic-to-capability compilation. Additional algorithmic contributions may include distributed
+    trust propagation, semantic policy reduction and risk-aware execution placement.&rdquo;</p>
+  </div>
+
+  <h3>Formal foundations</h3>
+
+  <div class="quote">
+    <span class="who">What are the formal properties?</span>
+    <p>&ldquo;The formal properties define what must always hold regardless of the AI application.
+    Examples include no privilege escalation, least privilege, bounded isolation, policy consistency,
+    execution liveness and verifiable provenance.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">What can actually be proven?</span>
+    <p>&ldquo;I don't expect semantic interpretation itself to be provable, because it's
+    probabilistic. What can be proven are the structural properties of the governance model &mdash;
+    for example that execution never exceeds authorised capability, permissions expire correctly,
+    policy replicas converge, and violations are isolated within bounded time.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">How will you verify correctness?</span>
+    <p>&ldquo;Correctness will be evaluated at four levels: formal verification of the model and its
+    invariants, algorithmic validation of capability compilation, adversarial testing under attack
+    scenarios, and comparative evaluation against existing governance approaches.&rdquo;</p>
+  </div>
+
+  <h3>Evaluation and outcomes</h3>
+
+  <div class="quote">
+    <span class="who">How will you evaluate it?</span>
+    <p>&ldquo;In three ways. First, by developing a formal architectural model. Second, by building a
+    reference prototype to show the model is practical. Third, by comparing it with existing
+    approaches &mdash; running SEP against them on the same workloads and the same attacks, and
+    measuring security, consistency, scalability and performance.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">What if your hypothesis turns out to be wrong?</span>
+    <p>&ldquo;That's entirely possible. The goal of the research isn't to prove that SEP is the right
+    architecture. It's to investigate whether infrastructure-level governance offers measurable
+    advantages over application-level governance. If the evidence shows it doesn't, that's still a
+    valuable research outcome, because it helps define the architectural boundaries of
+    infrastructure-level semantic execution governance.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">What experimental result would falsify your hypothesis?</span>
+    <p>&ldquo;Three results would. If infrastructure-level governance shows no measurable improvement
+    in security or governance consistency over application-level governance. If the runtime cost turns
+    out to be high enough to be operationally unacceptable. Or if application-level governance
+    performs equally well as the number of AI systems grows. Any of those would be evidence against
+    the central hypothesis, and I'd report it as such.&rdquo;</p>
+  </div>
+
+  <h3>Scope and assumptions</h3>
+
+  <div class="quote">
+    <span class="who">What assumptions are you making?</span>
+    <p>&ldquo;The proposal assumes that semantic intent can be represented sufficiently well for
+    governance, that runtime capabilities can be derived from intent, and that shared governance may
+    provide advantages over application-specific governance. These assumptions are investigated rather
+    than taken as fact.&rdquo;</p>
+  </div>
+
+  <div class="quote">
+    <span class="who">What are the limitations of your research?</span>
+    <p>&ldquo;The proposal does not attempt to solve hallucination, improve model reasoning, or
+    replace application-level business logic. It focuses only on governing semantic execution at the
+    infrastructure layer.&rdquo;</p>
+  </div>
+
+  <h3>The one sentence to remember</h3>
+  <div class="quote">
+    <span class="who">If you remember only one answer</span>
+    <p><strong>&ldquo;My research investigates whether governing semantic execution should become a
+    shared infrastructure capability, instead of being implemented separately inside every AI
+    application.&rdquo;</strong></p>
+  </div>
+
+  <div class="note">
+    <h4>Where the depth lives</h4>
+    <p>Every answer here stays at the level of the idea. If a question pulls toward specifics:
+    <a href="#semantic-capabilities">Semantic Capabilities</a> for what SEP actually controls,
+    <a href="#architecture">Architecture</a> for the formal model, and
+    <a href="#threat-model">Threat Model</a> for scope boundaries. For the meeting flow itself, see
+    <a href="#supervisor-brief">Supervisor Brief</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Semantic Execution Plane (SEP) — a distributed control plane for AI-native systems.
+  Architecture, formal model and reference material derived from the SEP doctoral research
+  proposal. Target metrics throughout are experimental evaluation boundaries, not measured
+  results.</p>
+</footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+  function select(i, focus) {
+    tabs.forEach(function (tab, j) {
+      var on = i === j;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle('is-active', on);
+      if (on) { panels[j].removeAttribute('hidden'); } else { panels[j].setAttribute('hidden', ''); }
+    });
+    if (focus) { tabs[i].focus(); }
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    var slug = tabs[i].id.replace(/^tab-/, '');
+    if (history.replaceState) { history.replaceState(null, '', '#' + slug); }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) { return; }
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+  });
+
+  function indexForHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    return tabs.findIndex(function (t) { return t.id === 'tab-' + hash; });
+  }
+
+  // In-page links like href="#policies" must switch tabs, not just move the hash.
+  window.addEventListener('hashchange', function () {
+    var i = indexForHash();
+    if (i > -1) { select(i, false); window.scrollTo({ top: 0 }); }
+  });
+
+  var start = indexForHash();
+  select(start > -1 ? start : 0, false);
+})();
+</script>
+
+</body>
+</html>

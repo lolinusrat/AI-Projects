@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/conf/sigsoft\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"235.93"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"3951",
+"@dc":"3951",
+"@oc":"3951",
+"@id":"58106410",
+"text":":facetid:stream:streams/conf/sigsoft"
+}
+},
+"hits":{
+"@total":"3951",
+"@computed":"1900",
+"@sent":"100",
+"@first":"1800",
+"hit":[{
+"@score":"1",
+"@id":"3381925",
+"info":{"authors":{"author":[{"@pid":"187/3120","text":"Sooyoung Cha"},{"@pid":"13/7537","text":"Hakjoo Oh"}]},"title":"Making symbolic execution promising by learning aggressive state-pruning strategy.","venue":"ESEC/SIGSOFT FSE","pages":"147-158","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChaO20","doi":"10.1145/3368089.3409755","ee":"https://doi.org/10.1145/3368089.3409755","url":"https://dblp.org/rec/conf/sigsoft/ChaO20"},
+"url":"URL#3381925"
+},
+{
+"@score":"1",
+"@id":"3381926",
+"info":{"authors":{"author":[{"@pid":"219/8325","text":"Alan Cha"},{"@pid":"21/10311","text":"Erik Wittern"},{"@pid":"137/3096","text":"Guillaume Baudart"},{"@pid":"182/5618-1","text":"James C. Davis 0001"},{"@pid":"99/1246","text":"Louis Mandel"},{"@pid":"56/3239","text":"Jim Alain Laredo"}]},"title":"A principled approach to GraphQL query cost analysis.","venue":"ESEC/SIGSOFT FSE","pages":"257-268","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChaWBDML20","doi":"10.1145/3368089.3409670","ee":"https://doi.org/10.1145/3368089.3409670","url":"https://dblp.org/rec/conf/sigsoft/ChaWBDML20"},
+"url":"URL#3381926"
+},
+{
+"@score":"1",
+"@id":"3381927",
+"info":{"authors":{"author":[{"@pid":"239/5715","text":"Joymallya Chakraborty"},{"@pid":"215/4443","text":"Suvodeep Majumder"},{"@pid":"32/9128-2","text":"Zhe Yu 0002"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Fairway: a way to build fair ML software.","venue":"ESEC/SIGSOFT FSE","pages":"654-665","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChakrabortyM0M20","doi":"10.1145/3368089.3409697","ee":"https://doi.org/10.1145/3368089.3409697","url":"https://dblp.org/rec/conf/sigsoft/ChakrabortyM0M20"},
+"url":"URL#3381927"
+},
+{
+"@score":"1",
+"@id":"3381928",
+"info":{"authors":{"author":[{"@pid":"120/0143","text":"Simin Chen"},{"@pid":"224/5652","text":"Soroush Bateni"},{"@pid":"278/0658","text":"Sampath Grandhi"},{"@pid":"63/7279-2","text":"Xiaodi Li 0002"},{"@pid":"95/6404-5","text":"Cong Liu 0005"},{"@pid":"03/1094-13","text":"Wei Yang 0013"}]},"title":"DENAS: automated rule generation by knowledge extraction from neural networks.","venue":"ESEC/SIGSOFT FSE","pages":"813-825","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChenBGLL020","doi":"10.1145/3368089.3409733","ee":"https://doi.org/10.1145/3368089.3409733","url":"https://dblp.org/rec/conf/sigsoft/ChenBGLL020"},
+"url":"URL#3381928"
+},
+{
+"@score":"1",
+"@id":"3381929",
+"info":{"authors":{"author":[{"@pid":"200/8104","text":"Zhenpeng Chen 0001"},{"@pid":"232/2125","text":"Yanbin Cao"},{"@pid":"232/2330","text":"Yuanqiang Liu"},{"@pid":"50/8499-1","text":"Haoyu Wang 0001"},{"@pid":"x/TaoXie","text":"Tao Xie 0001"},{"@pid":"08/2161","text":"Xuanzhe Liu"}]},"title":"A comprehensive study on challenges in deploying deep learning based software.","venue":"ESEC/SIGSOFT FSE","pages":"750-762","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChenCLW0L20","doi":"10.1145/3368089.3409759","ee":"https://doi.org/10.1145/3368089.3409759","url":"https://dblp.org/rec/conf/sigsoft/ChenCLW0L20"},
+"url":"URL#3381929"
+},
+{
+"@score":"1",
+"@id":"3381930",
+"info":{"authors":{"author":[{"@pid":"195/1927","text":"Zhuangbin Chen"},{"@pid":"98/3089-6","text":"Yu Kang 0006"},{"@pid":"96/6683","text":"Liqun Li"},{"@pid":"98/5660-24","text":"Xu Zhang 0024"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"90/3055-9","text":"Hui Xu 0009"},{"@pid":"27/6390-2","text":"Yangfan Zhou 0002"},{"@pid":"09/3925","text":"Li Yang"},{"@pid":"233/8976","text":"Jeffrey Sun"},{"@pid":"214/5675","text":"Zhangwei Xu"},{"@pid":"47/10488","text":"Yingnong Dang"},{"@pid":"10/2674-22","text":"Feng Gao 0022"},{"@pid":"75/8475-4","text":"Pu Zhao 0004"},{"@pid":"167/2640-1","text":"Bo Qiao 0001"},{"@pid":"120/0743","text":"Qingwei Lin"},{"@pid":"87/461-1","text":"Dongmei Zhang 0001"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"Towards intelligent incident management: why we need it and how we make it.","venue":"ESEC/SIGSOFT FSE","pages":"1487-1497","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChenKLZZXZYSXDG20","doi":"10.1145/3368089.3417055","ee":"https://doi.org/10.1145/3368089.3417055","url":"https://dblp.org/rec/conf/sigsoft/ChenKLZZXZYSXDG20"},
+"url":"URL#3381930"
+},
+{
+"@score":"1",
+"@id":"3381931",
+"info":{"authors":{"author":[{"@pid":"199/3661","text":"Qingrong Chen"},{"@pid":"49/9-4","text":"Teng Wang 0004"},{"@pid":"133/8821","text":"Owolabi Legunsen"},{"@pid":"66/5479-1","text":"Shanshan Li 0001"},{"@pid":"90/7566","text":"Tianyin Xu"}]},"title":"Understanding and discovering software configuration dependencies in cloud and datacenter systems.","venue":"ESEC/SIGSOFT FSE","pages":"362-374","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChenWLLX20","doi":"10.1145/3368089.3409727","ee":"https://doi.org/10.1145/3368089.3409727","url":"https://dblp.org/rec/conf/sigsoft/ChenWLLX20"},
+"url":"URL#3381931"
+},
+{
+"@score":"1",
+"@id":"3381932",
+"info":{"authors":{"author":[{"@pid":"202/6440","text":"Jieshan Chen"},{"@pid":"272/5233","text":"Mulong Xie"},{"@pid":"52/6482","text":"Zhenchang Xing"},{"@pid":"180/7246","text":"Chunyang Chen 0001"},{"@pid":"47/3196-1","text":"Xiwei Xu 0001"},{"@pid":"52/4318-1","text":"Liming Zhu 0001"},{"@pid":"l/GuoqiangLi1","text":"Guoqiang Li 0001"}]},"title":"Object detection for graphical user interface: old fashioned or deep learning or a combination?","venue":"ESEC/SIGSOFT FSE","pages":"1202-1214","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChenXXCXZ020","doi":"10.1145/3368089.3409691","ee":"https://doi.org/10.1145/3368089.3409691","url":"https://dblp.org/rec/conf/sigsoft/ChenXXCXZ020"},
+"url":"URL#3381932"
+},
+{
+"@score":"1",
+"@id":"3381933",
+"info":{"authors":{"author":[{"@pid":"57/6294","text":"Yujun Chen"},{"@pid":"25/10624-1","text":"Xian Yang 0001"},{"@pid":"135/8614-4","text":"Hang Dong 0004"},{"@pid":"128/5891-3","text":"Xiaoting He 0003"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"120/0743","text":"Qingwei Lin"},{"@pid":"04/4498-3","text":"Junjie Chen 0003"},{"@pid":"75/8475-4","text":"Pu Zhao 0004"},{"@pid":"98/3089-6","text":"Yu Kang 0006"},{"@pid":"10/2674-22","text":"Feng Gao 0022"},{"@pid":"214/5675","text":"Zhangwei Xu"},{"@pid":"87/461-1","text":"Dongmei Zhang 0001"}]},"title":"Identifying linked incidents in large-scale online service systems.","venue":"ESEC/SIGSOFT FSE","pages":"304-314","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChenYDHZL0ZKGXZ20","doi":"10.1145/3368089.3409768","ee":"https://doi.org/10.1145/3368089.3409768","url":"https://dblp.org/rec/conf/sigsoft/ChenYDHZL0ZKGXZ20"},
+"url":"URL#3381933"
+},
+{
+"@score":"1",
+"@id":"3381934",
+"info":{"authors":{"author":[{"@pid":"76/1783","text":"Sridhar Chimalakonda"},{"@pid":"246/8309","text":"Akhila Sri Manasa Venigalla"}]},"title":"Software documentation and augmented reality: love or arranged marriage?","venue":"ESEC/SIGSOFT FSE","pages":"1529-1532","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChimalakondaV20","doi":"10.1145/3368089.3417044","ee":"https://doi.org/10.1145/3368089.3417044","url":"https://dblp.org/rec/conf/sigsoft/ChimalakondaV20"},
+"url":"URL#3381934"
+},
+{
+"@score":"1",
+"@id":"3381935",
+"info":{"authors":{"author":{"@pid":"242/3953","text":"Orges Cico"}},"title":"Towards transferring lean software startup practices in software engineering education.","venue":"ESEC/SIGSOFT FSE","pages":"1686-1689","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Cico20","doi":"10.1145/3368089.3418542","ee":"https://doi.org/10.1145/3368089.3418542","url":"https://dblp.org/rec/conf/sigsoft/Cico20"},
+"url":"URL#3381935"
+},
+{
+"@score":"1",
+"@id":"3381936",
+"info":{"authors":{"author":[{"@pid":"194/3980","text":"Alex Cummaudo"},{"@pid":"165/5477","text":"Scott Barnett"},{"@pid":"62/3920","text":"Rajesh Vasa"},{"@pid":"g/JohnCGrundy","text":"John C. Grundy"},{"@pid":"08/10279","text":"Mohamed Abdelrazek 0001"}]},"title":"Beware the evolving &apos;intelligent&apos; web service! an integration architecture tactic to guard AI-first components.","venue":"ESEC/SIGSOFT FSE","pages":"269-280","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CummaudoBVG020","doi":"10.1145/3368089.3409688","ee":"https://doi.org/10.1145/3368089.3409688","url":"https://dblp.org/rec/conf/sigsoft/CummaudoBVG020"},
+"url":"URL#3381936"
+},
+{
+"@score":"1",
+"@id":"3381937",
+"info":{"authors":{"author":[{"@pid":"194/3980","text":"Alex Cummaudo"},{"@pid":"165/5477","text":"Scott Barnett"},{"@pid":"62/3920","text":"Rajesh Vasa"},{"@pid":"g/JohnCGrundy","text":"John C. Grundy"}]},"title":"Threshy: supporting safe usage of intelligent web services.","venue":"ESEC/SIGSOFT FSE","pages":"1645-1649","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CummaudoBVG20","doi":"10.1145/3368089.3417919","ee":"https://doi.org/10.1145/3368089.3417919","url":"https://dblp.org/rec/conf/sigsoft/CummaudoBVG20"},
+"url":"URL#3381937"
+},
+{
+"@score":"1",
+"@id":"3381938",
+"info":{"authors":{"author":[{"@pid":"d/YDittrich","text":"Yvonne Dittrich"},{"@pid":"219/9823","text":"Christian Bo Michelsen"},{"@pid":"70/9506","text":"Paolo Tell"},{"@pid":"203/2008","text":"Pernille Lous"},{"@pid":"219/9859","text":"Allan Ebdrup"}]},"title":"Exploring the evolution of software practices.","venue":"ESEC/SIGSOFT FSE","pages":"493-504","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DittrichMTLE20","doi":"10.1145/3368089.3409766","ee":"https://doi.org/10.1145/3368089.3409766","url":"https://dblp.org/rec/conf/sigsoft/DittrichMTLE20"},
+"url":"URL#3381938"
+},
+{
+"@score":"1",
+"@id":"3381939",
+"info":{"authors":{"author":[{"@pid":"223/4537","text":"Linda Erlenhov"},{"@pid":"56/1704","text":"Francisco Gomes de Oliveira Neto"},{"@pid":"03/5268","text":"Philipp Leitner 0001"}]},"title":"An empirical study of bots in software development: characteristics and challenges from a practitioner&apos;s perspective.","venue":"ESEC/SIGSOFT FSE","pages":"445-455","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ErlenhovN020","doi":"10.1145/3368089.3409680","ee":"https://doi.org/10.1145/3368089.3409680","url":"https://dblp.org/rec/conf/sigsoft/ErlenhovN020"},
+"url":"URL#3381939"
+},
+{
+"@score":"1",
+"@id":"3381940",
+"info":{"authors":{"author":[{"@pid":"199/1932","text":"Camilo Escobar-Velásquez"},{"@pid":"278/0445","text":"Diego Riveros"},{"@pid":"65/7207","text":"Mario Linares-Vásquez"}]},"title":"MutAPK 2.0: a tool for reducing mutation testing effort of Android apps.","venue":"ESEC/SIGSOFT FSE","pages":"1611-1615","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Escobar-Velasquez20","doi":"10.1145/3368089.3417942","ee":"https://doi.org/10.1145/3368089.3417942","url":"https://dblp.org/rec/conf/sigsoft/Escobar-Velasquez20"},
+"url":"URL#3381940"
+},
+{
+"@score":"1",
+"@id":"3381941",
+"info":{"authors":{"author":[{"@pid":"255/5597","text":"Jincao Feng"},{"@pid":"94/4256","text":"Weikai Miao"},{"@pid":"255/5632","text":"Hanyue Zheng"},{"@pid":"255/5085","text":"Yihao Huang 0001"},{"@pid":"21/8669","text":"Jianwen Li"},{"@pid":"w/ZhengWang5","text":"Zheng Wang 0005"},{"@pid":"42/6896-1","text":"Ting Su 0001"},{"@pid":"29/1758-6","text":"Bin Gu 0006"},{"@pid":"33/1678","text":"Geguang Pu"},{"@pid":"11/3418","text":"Mengfei Yang"},{"@pid":"66/3868","text":"Jifeng He 0001"}]},"title":"FREPA: an automated and formal approach to requirement modeling and analysis in aircraft control domain.","venue":"ESEC/SIGSOFT FSE","pages":"1376-1386","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/FengMZHL0SGPYH20","doi":"10.1145/3368089.3417047","ee":"https://doi.org/10.1145/3368089.3417047","url":"https://dblp.org/rec/conf/sigsoft/FengMZHL0SGPYH20"},
+"url":"URL#3381941"
+},
+{
+"@score":"1",
+"@id":"3381942",
+"info":{"authors":{"author":[{"@pid":"169/1723","text":"Xiaoqin Fu"},{"@pid":"117/7062","text":"Haipeng Cai"},{"@pid":"53/2189-29","text":"Li Li 0029"}]},"title":"Dads: dynamic slicing continuously-running distributed programs with budget constraints.","venue":"ESEC/SIGSOFT FSE","pages":"1566-1570","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/FuC020","doi":"10.1145/3368089.3417920","ee":"https://doi.org/10.1145/3368089.3417920","url":"https://dblp.org/rec/conf/sigsoft/FuC020"},
+"url":"URL#3381942"
+},
+{
+"@score":"1",
+"@id":"3381943",
+"info":{"authors":{"author":[{"@pid":"237/9873","text":"Khouloud Gaaloul"},{"@pid":"121/2789","text":"Claudio Menghi"},{"@pid":"57/3937","text":"Shiva Nejati 0001"},{"@pid":"93/1501","text":"Lionel C. Briand"},{"@pid":"22/4743","text":"David Wolfe"}]},"title":"Mining assumptions for software components using machine learning.","venue":"ESEC/SIGSOFT FSE","pages":"159-171","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GaaloulMNBW20","doi":"10.1145/3368089.3409737","ee":"https://doi.org/10.1145/3368089.3409737","url":"https://dblp.org/rec/conf/sigsoft/GaaloulMNBW20"},
+"url":"URL#3381943"
+},
+{
+"@score":"1",
+"@id":"3381944",
+"info":{"authors":{"author":[{"@pid":"82/4977-1","text":"Jun Gao 0001"},{"@pid":"53/2189-29","text":"Li Li 0029"},{"@pid":"144/4778","text":"Pingfan Kong"},{"@pid":"00/8006","text":"Tegawendé F. Bissyandé"},{"@pid":"k/JacquesKlein","text":"Jacques Klein"}]},"title":"Borrowing your enemy&apos;s arrows: the case of code reuse in Android via direct inter-app code invocation.","venue":"ESEC/SIGSOFT FSE","pages":"939-951","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GaoLKBK20","doi":"10.1145/3368089.3409745","ee":"https://doi.org/10.1145/3368089.3409745","url":"https://dblp.org/rec/conf/sigsoft/GaoLKBK20"},
+"url":"URL#3381944"
+},
+{
+"@score":"1",
+"@id":"3381945",
+"info":{"authors":{"author":[{"@pid":"153/6867","text":"Yanjie Gao"},{"@pid":"97/2274","text":"Yu Liu"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"207/5449","text":"Zhengxian Li"},{"@pid":"228/2536","text":"Yonghao Zhu"},{"@pid":"01/575","text":"Haoxiang Lin"},{"@pid":"89/1482-4","text":"Mao Yang 0004"}]},"title":"Estimating GPU memory consumption of deep learning models.","venue":"ESEC/SIGSOFT FSE","pages":"1342-1352","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GaoLZLZLY20","doi":"10.1145/3368089.3417050","ee":"https://doi.org/10.1145/3368089.3417050","url":"https://dblp.org/rec/conf/sigsoft/GaoLZLZLY20"},
+"url":"URL#3381945"
+},
+{
+"@score":"1",
+"@id":"3381946",
+"info":{"authors":{"author":{"@pid":"11/11515","text":"Paul Gazzillo"}},"title":"Inferring and securing software configurations using automated reasoning.","venue":"ESEC/SIGSOFT FSE","pages":"1517-1520","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Gazzillo20","doi":"10.1145/3368089.3417041","ee":"https://doi.org/10.1145/3368089.3417041","url":"https://dblp.org/rec/conf/sigsoft/Gazzillo20"},
+"url":"URL#3381946"
+},
+{
+"@score":"1",
+"@id":"3381947",
+"info":{"authors":{"author":[{"@pid":"165/4263","text":"Salah Ghamizi"},{"@pid":"73/10839","text":"Maxime Cordy"},{"@pid":"213/7879","text":"Martin Gubri"},{"@pid":"00/7677","text":"Mike Papadakis"},{"@pid":"61/7273","text":"Andrey Boytsov"},{"@pid":"95/5206","text":"Yves Le Traon"},{"@pid":"278/0471","text":"Anne Goujon"}]},"title":"Search-based adversarial testing and improvement of constrained credit scoring systems.","venue":"ESEC/SIGSOFT FSE","pages":"1089-1100","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GhamiziCGPBTG20","doi":"10.1145/3368089.3409739","ee":"https://doi.org/10.1145/3368089.3409739","url":"https://dblp.org/rec/conf/sigsoft/GhamiziCGPBTG20"},
+"url":"URL#3381947"
+},
+{
+"@score":"1",
+"@id":"3381948",
+"info":{"authors":{"author":[{"@pid":"50/8657-1","text":"Ali Ghanbari 0001"},{"@pid":"m/AndrianMarcus","text":"Andrian Marcus"}]},"title":"PRF: a framework for building automatic program repair prototypes for JVM-based languages.","venue":"ESEC/SIGSOFT FSE","pages":"1626-1629","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GhanbariM20","doi":"10.1145/3368089.3417929","ee":"https://doi.org/10.1145/3368089.3417929","url":"https://dblp.org/rec/conf/sigsoft/GhanbariM20"},
+"url":"URL#3381948"
+},
+{
+"@score":"1",
+"@id":"3381949",
+"info":{"authors":{"author":{"@pid":"278/0356","text":"Joshua Gisi"}},"title":"Synthesizing correct code for machine learning programs.","venue":"ESEC/SIGSOFT FSE","pages":"1701-1703","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Gisi20","doi":"10.1145/3368089.3418780","ee":"https://doi.org/10.1145/3368089.3418780","url":"https://dblp.org/rec/conf/sigsoft/Gisi20"},
+"url":"URL#3381949"
+},
+{
+"@score":"1",
+"@id":"3381950",
+"info":{"authors":{"author":[{"@pid":"20/1639","text":"Patrice Godefroid"},{"@pid":"150/6386","text":"Bo-Yuan Huang 0001"},{"@pid":"42/6416","text":"Marina Polishchuk"}]},"title":"Intelligent REST API data fuzzing.","venue":"ESEC/SIGSOFT FSE","pages":"725-736","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GodefroidHP20","doi":"10.1145/3368089.3409719","ee":"https://doi.org/10.1145/3368089.3409719","url":"https://dblp.org/rec/conf/sigsoft/GodefroidHP20"},
+"url":"URL#3381950"
+},
+{
+"@score":"1",
+"@id":"3381951",
+"info":{"authors":{"author":[{"@pid":"93/11109","text":"Rahul Gopinath"},{"@pid":"202/8379","text":"Björn Mathis"},{"@pid":"z/AndreasZeller","text":"Andreas Zeller"}]},"title":"Mining input grammars from dynamic control flow.","venue":"ESEC/SIGSOFT FSE","pages":"172-183","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GopinathMZ20","doi":"10.1145/3368089.3409679","ee":"https://doi.org/10.1145/3368089.3409679","url":"https://dblp.org/rec/conf/sigsoft/GopinathMZ20"},
+"url":"URL#3381951"
+},
+{
+"@score":"1",
+"@id":"3381952",
+"info":{"authors":{"author":[{"@pid":"171/6814","text":"Dan Gopstein"},{"@pid":"67/3756","text":"Anne-Laure Fayard"},{"@pid":"a/SvenApel","text":"Sven Apel"},{"@pid":"27/5136","text":"Justin Cappos"}]},"title":"Thinking aloud about confusing code: a qualitative investigation of program comprehension and atoms of confusion.","venue":"ESEC/SIGSOFT FSE","pages":"605-616","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GopsteinFAC20","doi":"10.1145/3368089.3409714","ee":"https://doi.org/10.1145/3368089.3409714","url":"https://dblp.org/rec/conf/sigsoft/GopsteinFAC20"},
+"url":"URL#3381952"
+},
+{
+"@score":"1",
+"@id":"3381953",
+"info":{"authors":{"author":[{"@pid":"185/1472","text":"Jiazhen Gu"},{"@pid":"98/10657-2","text":"Chuan Luo 0002"},{"@pid":"148/9596","text":"Si Qin"},{"@pid":"167/2640-1","text":"Bo Qiao 0001"},{"@pid":"120/0743","text":"Qingwei Lin"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"72/6271-5","text":"Ze Li 0005"},{"@pid":"47/10488","text":"Yingnong Dang"},{"@pid":"45/8399","text":"Shaowei Cai 0001"},{"@pid":"95/6985-11","text":"Wei Wu 0011"},{"@pid":"27/6390-2","text":"Yangfan Zhou 0002"},{"@pid":"204/3594","text":"Murali Chintalapati"},{"@pid":"87/461-1","text":"Dongmei Zhang 0001"}]},"title":"Efficient incident identification from multi-dimensional issue reports via meta-heuristic search.","venue":"ESEC/SIGSOFT FSE","pages":"292-303","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GuLQQL0LDCWZCZ20","doi":"10.1145/3368089.3409741","ee":"https://doi.org/10.1145/3368089.3409741","url":"https://dblp.org/rec/conf/sigsoft/GuLQQL0LDCWZCZ20"},
+"url":"URL#3381953"
+},
+{
+"@score":"1",
+"@id":"3381954",
+"info":{"authors":{"author":[{"@pid":"185/1472","text":"Jiazhen Gu"},{"@pid":"157/0663","text":"Jiaqi Wen"},{"@pid":"03/4540","text":"Zijian Wang"},{"@pid":"75/8475-4","text":"Pu Zhao 0004"},{"@pid":"98/10657-2","text":"Chuan Luo 0002"},{"@pid":"98/3089-6","text":"Yu Kang 0006"},{"@pid":"27/6390-2","text":"Yangfan Zhou 0002"},{"@pid":"09/3925","text":"Li Yang"},{"@pid":"233/8976","text":"Jeffrey Sun"},{"@pid":"214/5675","text":"Zhangwei Xu"},{"@pid":"167/2640-1","text":"Bo Qiao 0001"},{"@pid":"96/6683","text":"Liqun Li"},{"@pid":"120/0743","text":"Qingwei Lin"},{"@pid":"87/461-1","text":"Dongmei Zhang 0001"}]},"title":"Efficient customer incident triage via linking with system incidents.","venue":"ESEC/SIGSOFT FSE","pages":"1296-1307","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GuWWZLKZYSXQLLZ20","doi":"10.1145/3368089.3417061","ee":"https://doi.org/10.1145/3368089.3417061","url":"https://dblp.org/rec/conf/sigsoft/GuWWZLKZYSXQLLZ20"},
+"url":"URL#3381954"
+},
+{
+"@score":"1",
+"@id":"3381955",
+"info":{"authors":{"author":[{"@pid":"148/4898","text":"Giovani Guizzo"},{"@pid":"18/7526","text":"Federica Sarro"},{"@pid":"h/MarkHarman","text":"Mark Harman"}]},"title":"Cost measures matter for mutation testing study validity.","venue":"ESEC/SIGSOFT FSE","pages":"1127-1139","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GuizzoSH20","doi":"10.1145/3368089.3409742","ee":"https://doi.org/10.1145/3368089.3409742","url":"https://dblp.org/rec/conf/sigsoft/GuizzoSH20"},
+"url":"URL#3381955"
+},
+{
+"@score":"1",
+"@id":"3381956",
+"info":{"authors":{"author":[{"@pid":"85/3289","text":"Xiaofeng Guo"},{"@pid":"14/6370-1","text":"Xin Peng 0001"},{"@pid":"149/6891","text":"Hanzhang Wang"},{"@pid":"278/0514","text":"Wanxue Li"},{"@pid":"03/6445","text":"Huai Jiang"},{"@pid":"82/6917","text":"Dan Ding"},{"@pid":"x/TaoXie","text":"Tao Xie 0001"},{"@pid":"278/0498","text":"Liangfei Su"}]},"title":"Graph-based trace analysis for microservice architecture understanding and problem diagnosis.","venue":"ESEC/SIGSOFT FSE","pages":"1387-1397","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Guo0WLJDXS20","doi":"10.1145/3368089.3417066","ee":"https://doi.org/10.1145/3368089.3417066","url":"https://dblp.org/rec/conf/sigsoft/Guo0WLJDXS20"},
+"url":"URL#3381956"
+},
+{
+"@score":"1",
+"@id":"3381957",
+"info":{"authors":{"author":[{"@pid":"276/3290","text":"Shashij Gupta"},{"@pid":"147/1619","text":"Pinjia He"},{"@pid":"245/7485","text":"Clara Meister"},{"@pid":"s/ZhendongSu","text":"Zhendong Su 0001"}]},"title":"Machine translation testing via pathological invariance.","venue":"ESEC/SIGSOFT FSE","pages":"863-875","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GuptaHMS20","doi":"10.1145/3368089.3409756","ee":"https://doi.org/10.1145/3368089.3409756","url":"https://dblp.org/rec/conf/sigsoft/GuptaHMS20"},
+"url":"URL#3381957"
+},
+{
+"@score":"1",
+"@id":"3381958",
+"info":{"authors":{"author":[{"@pid":"259/8709","text":"Rehab El Hajj"},{"@pid":"00/9162","text":"Sarah Nadi"}]},"title":"LibComp: an IntelliJ plugin for comparing Java libraries.","venue":"ESEC/SIGSOFT FSE","pages":"1591-1595","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HajjN20","doi":"10.1145/3368089.3417922","ee":"https://doi.org/10.1145/3368089.3417922","url":"https://dblp.org/rec/conf/sigsoft/HajjN20"},
+"url":"URL#3381958"
+},
+{
+"@score":"1",
+"@id":"3381959",
+"info":{"authors":{"author":[{"@pid":"220/9099","text":"Shivam Handa"},{"@pid":"r/MartinCRinard","text":"Martin C. Rinard"}]},"title":"Inductive program synthesis over noisy data.","venue":"ESEC/SIGSOFT FSE","pages":"87-98","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HandaR20","doi":"10.1145/3368089.3409732","ee":"https://doi.org/10.1145/3368089.3409732","url":"https://dblp.org/rec/conf/sigsoft/HandaR20"},
+"url":"URL#3381959"
+},
+{
+"@score":"1",
+"@id":"3381960",
+"info":{"authors":{"author":[{"@pid":"274/6818","text":"Fabrice Harel-Canada"},{"@pid":"140/1229-1","text":"Lingxiao Wang 0001"},{"@pid":"172/6776","text":"Muhammad Ali Gulzar"},{"@pid":"50/4597","text":"Quanquan Gu"},{"@pid":"56/5320","text":"Miryung Kim"}]},"title":"Is neuron coverage a meaningful measure for testing deep neural networks?","venue":"ESEC/SIGSOFT FSE","pages":"851-862","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Harel-CanadaWGG20","doi":"10.1145/3368089.3409754","ee":"https://doi.org/10.1145/3368089.3409754","url":"https://dblp.org/rec/conf/sigsoft/Harel-CanadaWGG20"},
+"url":"URL#3381960"
+},
+{
+"@score":"1",
+"@id":"3381961",
+"info":{"authors":{"author":[{"@pid":"200/7210","text":"Dominik Helm"},{"@pid":"200/7258","text":"Florian Kübler"},{"@pid":"167/7837","text":"Michael Reif"},{"@pid":"66/3818","text":"Michael Eichberg"},{"@pid":"m/MiraMezini","text":"Mira Mezini"}]},"title":"Modular collaborative program analysis in OPAL.","venue":"ESEC/SIGSOFT FSE","pages":"184-196","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HelmKREM20","doi":"10.1145/3368089.3409765","ee":"https://doi.org/10.1145/3368089.3409765","url":"https://dblp.org/rec/conf/sigsoft/HelmKREM20"},
+"url":"URL#3381961"
+},
+{
+"@score":"1",
+"@id":"3381962",
+"info":{"authors":{"author":[{"@pid":"147/7971","text":"Ben Hermann"},{"@pid":"46/1655-1","text":"Stefan Winter 0001"},{"@pid":"88/7055","text":"Janet Siegmund"}]},"title":"Community expectations for research artifacts and evaluation processes.","venue":"ESEC/SIGSOFT FSE","pages":"469-480","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Hermann0S20","doi":"10.1145/3368089.3409767","ee":"https://doi.org/10.1145/3368089.3409767","url":"https://dblp.org/rec/conf/sigsoft/Hermann0S20"},
+"url":"URL#3381962"
+},
+{
+"@score":"1",
+"@id":"3381963",
+"info":{"authors":{"author":[{"@pid":"225/0416","text":"Kaifeng Huang 0001"},{"@pid":"61/9197","text":"Bihuan Chen 0001"},{"@pid":"169/3160","text":"Bowen Shi"},{"@pid":"94/3104","text":"Ying Wang"},{"@pid":"141/2709","text":"Congying Xu"},{"@pid":"14/6370-1","text":"Xin Peng 0001"}]},"title":"Interactive, effort-aware library version harmonization.","venue":"ESEC/SIGSOFT FSE","pages":"518-529","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Huang0SWX020","doi":"10.1145/3368089.3409689","ee":"https://doi.org/10.1145/3368089.3409689","url":"https://dblp.org/rec/conf/sigsoft/Huang0SWX020"},
+"url":"URL#3381963"
+},
+{
+"@score":"1",
+"@id":"3381964",
+"info":{"authors":{"author":[{"@pid":"140/8549","text":"Hennie Huijgens"},{"@pid":"71/9256","text":"Ayushi Rastogi"},{"@pid":"276/1030","text":"Ernst Mulders"},{"@pid":"73/311","text":"Georgios Gousios"},{"@pid":"d/ArievanDeursen","text":"Arie van Deursen"}]},"title":"Questions for data scientists in software engineering: a replication.","venue":"ESEC/SIGSOFT FSE","pages":"568-579","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HuijgensRMGD20","doi":"10.1145/3368089.3409717","ee":"https://doi.org/10.1145/3368089.3409717","url":"https://dblp.org/rec/conf/sigsoft/HuijgensRMGD20"},
+"url":"URL#3381964"
+},
+{
+"@score":"1",
+"@id":"3381965",
+"info":{"authors":{"author":[{"@pid":"89/393","text":"James Ivers"},{"@pid":"86/5769","text":"Ipek Ozkaya"},{"@pid":"40/3241","text":"Robert L. Nord"},{"@pid":"278/0370","text":"Chris Seifried"}]},"title":"Next generation automated software evolution refactoring at scale.","venue":"ESEC/SIGSOFT FSE","pages":"1521-1524","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/IversONS20","doi":"10.1145/3368089.3417042","ee":"https://doi.org/10.1145/3368089.3417042","url":"https://dblp.org/rec/conf/sigsoft/IversONS20"},
+"url":"URL#3381965"
+},
+{
+"@score":"1",
+"@id":"3381966",
+"info":{"authors":{"author":[{"@pid":"18/10505","text":"Reyhaneh Jabbarvand"},{"@pid":"278/0326","text":"Forough Mehralian"},{"@pid":"88/4685","text":"Sam Malek"}]},"title":"Automated construction of energy test oracles for Android.","venue":"ESEC/SIGSOFT FSE","pages":"927-938","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/JabbarvandMM20","doi":"10.1145/3368089.3409677","ee":"https://doi.org/10.1145/3368089.3409677","url":"https://dblp.org/rec/conf/sigsoft/JabbarvandMM20"},
+"url":"URL#3381966"
+},
+{
+"@score":"1",
+"@id":"3381967",
+"info":{"authors":{"author":[{"@pid":"155/6527","text":"Jiajun Jiang"},{"@pid":"278/0289","text":"Weihai Lu"},{"@pid":"04/4498-3","text":"Junjie Chen 0003"},{"@pid":"120/0743","text":"Qingwei Lin"},{"@pid":"75/8475-4","text":"Pu Zhao 0004"},{"@pid":"98/3089-6","text":"Yu Kang 0006"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"82/2673","text":"Yingfei Xiong 0001"},{"@pid":"10/2674-22","text":"Feng Gao 0022"},{"@pid":"214/5675","text":"Zhangwei Xu"},{"@pid":"47/10488","text":"Yingnong Dang"},{"@pid":"87/461-1","text":"Dongmei Zhang 0001"}]},"title":"How to mitigate the incident? an effective troubleshooting guide recommendation technique for online service systems.","venue":"ESEC/SIGSOFT FSE","pages":"1410-1420","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/JiangL0LZK00GXD20","doi":"10.1145/3368089.3417054","ee":"https://doi.org/10.1145/3368089.3417054","url":"https://dblp.org/rec/conf/sigsoft/JiangL0LZK00GXD20"},
+"url":"URL#3381967"
+},
+{
+"@score":"1",
+"@id":"3381968",
+"info":{"authors":{"author":[{"@pid":"118/4007","text":"Anup K. Kalia"},{"@pid":"62/4290-5","text":"Jin Xiao 0005"},{"@pid":"37/3102-1","text":"Chen Lin 0001"},{"@pid":"13/1472-3","text":"Saurabh Sinha 0003"},{"@pid":"30/1402","text":"John J. Rofrano"},{"@pid":"78/3069","text":"Maja Vukovic"},{"@pid":"12/4558","text":"Debasish Banerjee"}]},"title":"Mono2Micro: an AI-based toolchain for evolving monolithic enterprise applications to a microservice architecture.","venue":"ESEC/SIGSOFT FSE","pages":"1606-1610","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KaliaXLSRVB20","doi":"10.1145/3368089.3417933","ee":"https://doi.org/10.1145/3368089.3417933","url":"https://dblp.org/rec/conf/sigsoft/KaliaXLSRVB20"},
+"url":"URL#3381968"
+},
+{
+"@score":"1",
+"@id":"3381969",
+"info":{"authors":{"author":[{"@pid":"147/9010","text":"Alexander Kampmann"},{"@pid":"153/5426","text":"Nikolas Havrikov"},{"@pid":"200/2864","text":"Ezekiel O. Soremekun"},{"@pid":"z/AndreasZeller","text":"Andreas Zeller"}]},"title":"When does my program do this? learning circumstances of software behavior.","venue":"ESEC/SIGSOFT FSE","pages":"1228-1239","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KampmannHSZ20","doi":"10.1145/3368089.3409687","ee":"https://doi.org/10.1145/3368089.3409687","url":"https://dblp.org/rec/conf/sigsoft/KampmannHSZ20"},
+"url":"URL#3381969"
+},
+{
+"@score":"1",
+"@id":"3381970",
+"info":{"authors":{"author":[{"@pid":"207/6554","text":"Ameya Ketkar"},{"@pid":"87/4206","text":"Nikolaos Tsantalis"},{"@pid":"36/5445","text":"Danny Dig"}]},"title":"Understanding type changes in Java.","venue":"ESEC/SIGSOFT FSE","pages":"629-641","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KetkarTD20","doi":"10.1145/3368089.3409725","ee":"https://doi.org/10.1145/3368089.3409725","url":"https://dblp.org/rec/conf/sigsoft/KetkarTD20"},
+"url":"URL#3381970"
+},
+{
+"@score":"1",
+"@id":"3381971",
+"info":{"authors":{"author":[{"@pid":"142/7847","text":"M. Ammar Ben Khadra"},{"@pid":"95/2383","text":"Dominik Stoffel"},{"@pid":"69/4734","text":"Wolfgang Kunz"}]},"title":"Efficient binary-level coverage analysis.","venue":"ESEC/SIGSOFT FSE","pages":"1153-1164","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KhadraSK20","doi":"10.1145/3368089.3409694","ee":"https://doi.org/10.1145/3368089.3409694","url":"https://dblp.org/rec/conf/sigsoft/KhadraSK20"},
+"url":"URL#3381971"
+},
+{
+"@score":"1",
+"@id":"3381972",
+"info":{"authors":{"author":[{"@pid":"205/8781","text":"Hoda Khalil"},{"@pid":"52/1881","text":"Yvan Labiche"}]},"title":"Comparing transition trees test suites effectiveness for different mutation operators.","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"10-16","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KhalilL20","doi":"10.1145/3412452.3423571","ee":"https://doi.org/10.1145/3412452.3423571","url":"https://dblp.org/rec/conf/sigsoft/KhalilL20"},
+"url":"URL#3381972"
+},
+{
+"@score":"1",
+"@id":"3381973",
+"info":{"authors":{"author":{"@pid":"278/0274","text":"Zamira Kholmatova"}},"title":"Impact of programming languages on energy consumption for mobile devices.","venue":"ESEC/SIGSOFT FSE","pages":"1693-1695","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Kholmatova20","doi":"10.1145/3368089.3418777","ee":"https://doi.org/10.1145/3368089.3418777","url":"https://dblp.org/rec/conf/sigsoft/Kholmatova20"},
+"url":"URL#3381973"
+},
+{
+"@score":"1",
+"@id":"3381974",
+"info":{"authors":{"author":[{"@pid":"99/6681","text":"Jinhan Kim"},{"@pid":"266/7322","text":"Jeongil Ju"},{"@pid":"97/831","text":"Robert Feldt"},{"@pid":"06/1626","text":"Shin Yoo"}]},"title":"Reducing DNN labelling cost using surprise adequacy: an industrial case study for autonomous driving.","venue":"ESEC/SIGSOFT FSE","pages":"1466-1476","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KimJFY20","doi":"10.1145/3368089.3417065","ee":"https://doi.org/10.1145/3368089.3417065","url":"https://dblp.org/rec/conf/sigsoft/KimJFY20"},
+"url":"URL#3381974"
+},
+{
+"@score":"1",
+"@id":"3381975",
+"info":{"authors":{"author":[{"@pid":"186/2756","text":"Jacob Krüger"},{"@pid":"22/6472","text":"Thorsten Berger"}]},"title":"An empirical analysis of the costs of clone- and platform-oriented software reuse.","venue":"ESEC/SIGSOFT FSE","pages":"432-444","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KrugerB20","doi":"10.1145/3368089.3409684","ee":"https://doi.org/10.1145/3368089.3409684","url":"https://dblp.org/rec/conf/sigsoft/KrugerB20"},
+"url":"URL#3381975"
+},
+{
+"@score":"1",
+"@id":"3381976",
+"info":{"authors":{"author":[{"@pid":"198/7544","text":"Christoph Laaber"},{"@pid":"278/0442","text":"Stefan Würsten"},{"@pid":"g/HaraldGall","text":"Harald C. Gall"},{"@pid":"03/5268","text":"Philipp Leitner 0001"}]},"title":"Dynamically reconfiguring software microbenchmarks: reducing execution time without sacrificing result quality.","venue":"ESEC/SIGSOFT FSE","pages":"989-1001","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LaaberWG020","doi":"10.1145/3368089.3409683","ee":"https://doi.org/10.1145/3368089.3409683","url":"https://dblp.org/rec/conf/sigsoft/LaaberWG020"},
+"url":"URL#3381976"
+},
+{
+"@score":"1",
+"@id":"3381977",
+"info":{"authors":{"author":[{"@pid":"120/8503","text":"Hemank Lamba"},{"@pid":"221/1541","text":"Asher Trockman"},{"@pid":"228/1092","text":"Daniel Armanios"},{"@pid":"85/3873","text":"Christian Kästner"},{"@pid":"41/10127","text":"Heather Miller"},{"@pid":"43/10504","text":"Bogdan Vasilescu"}]},"title":"Heard it through the Gitvine: an empirical study of tool diffusion across the npm ecosystem.","venue":"ESEC/SIGSOFT FSE","pages":"505-517","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LambaTAKMV20","doi":"10.1145/3368089.3409705","ee":"https://doi.org/10.1145/3368089.3409705","url":"https://dblp.org/rec/conf/sigsoft/LambaTAKMV20"},
+"url":"URL#3381977"
+},
+{
+"@score":"1",
+"@id":"3381978",
+"info":{"authors":{"author":[{"@pid":"166/4416","text":"Marcelo Schmitt Laser"},{"@pid":"65/1728","text":"Nenad Medvidovic"},{"@pid":"82/6303","text":"Duc Minh Le"},{"@pid":"06/6932","text":"Joshua Garcia"}]},"title":"ARCADE: an extensible workbench for architecture recovery, change, and decay evaluation.","venue":"ESEC/SIGSOFT FSE","pages":"1546-1550","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LaserMLG20","doi":"10.1145/3368089.3417941","ee":"https://doi.org/10.1145/3368089.3417941","url":"https://dblp.org/rec/conf/sigsoft/LaserMLG20"},
+"url":"URL#3381978"
+},
+{
+"@score":"1",
+"@id":"3381979",
+"info":{"authors":{"author":[{"@pid":"141/9456-3","text":"Jaeseong Lee 0003"},{"@pid":"223/2712-1","text":"Pengyu Nie 0001"},{"@pid":"148/9553","text":"Junyi Jessy Li"},{"@pid":"43/6015","text":"Milos Gligoric 0001"}]},"title":"On the naturalness of hardware descriptions.","venue":"ESEC/SIGSOFT FSE","pages":"530-542","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LeeNLG20","doi":"10.1145/3368089.3409692","ee":"https://doi.org/10.1145/3368089.3409692","url":"https://dblp.org/rec/conf/sigsoft/LeeNLG20"},
+"url":"URL#3381979"
+},
+{
+"@score":"1",
+"@id":"3381980",
+"info":{"authors":{"author":[{"@pid":"06/721-7","text":"Wen Li 0007"},{"@pid":"117/7062","text":"Haipeng Cai"},{"@pid":"58/10567","text":"Yulei Sui"},{"@pid":"71/11352","text":"David O. Manz"}]},"title":"PCA: memory leak detection using partial call-path analysis.","venue":"ESEC/SIGSOFT FSE","pages":"1621-1625","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiCSM20","doi":"10.1145/3368089.3417923","ee":"https://doi.org/10.1145/3368089.3417923","url":"https://dblp.org/rec/conf/sigsoft/LiCSM20"},
+"url":"URL#3381980"
+},
+{
+"@score":"1",
+"@id":"3381981",
+"info":{"authors":{"author":[{"@pid":"276/7051","text":"Renjue Li"},{"@pid":"16/3878","text":"Jianlin Li"},{"@pid":"172/3629","text":"Cheng-Chao Huang"},{"@pid":"115/9460-2","text":"Pengfei Yang 0002"},{"@pid":"60/5414-1","text":"Xiaowei Huang 0001"},{"@pid":"76/4015-1","text":"Lijun Zhang 0001"},{"@pid":"74/2716-1","text":"Bai Xue 0001"},{"@pid":"h/HolgerHermanns","text":"Holger Hermanns"}]},"title":"PRODeep: a platform for robustness verification of deep neural networks.","venue":"ESEC/SIGSOFT FSE","pages":"1630-1634","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiLHY0ZXH20","doi":"10.1145/3368089.3417918","ee":"https://doi.org/10.1145/3368089.3417918","url":"https://dblp.org/rec/conf/sigsoft/LiLHY0ZXH20"},
+"url":"URL#3381981"
+},
+{
+"@score":"1",
+"@id":"3381982",
+"info":{"authors":{"author":[{"@pid":"05/1533","text":"Xie Li"},{"@pid":"59/871","text":"Yi Li"},{"@pid":"93/2334-31","text":"Yong Li 0031"},{"@pid":"234/6262","text":"Xuechao Sun"},{"@pid":"51/3769","text":"Andrea Turrini"},{"@pid":"76/4015-1","text":"Lijun Zhang 0001"}]},"title":"SVMRanker: a general termination analysis framework of loop programs via SVM.","venue":"ESEC/SIGSOFT FSE","pages":"1635-1639","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiLLSTZ20","doi":"10.1145/3368089.3417930","ee":"https://doi.org/10.1145/3368089.3417930","url":"https://dblp.org/rec/conf/sigsoft/LiLLSTZ20"},
+"url":"URL#3381982"
+},
+{
+"@score":"1",
+"@id":"3381983",
+"info":{"authors":{"author":[{"@pid":"99/4340-1","text":"Linyi Li 0001"},{"@pid":"254/2103","text":"Zhenwen Li"},{"@pid":"38/1670","text":"Weijie Zhang"},{"@pid":"99/3847","text":"Jun Zhou"},{"@pid":"28/8740","text":"Pengcheng Wang"},{"@pid":"88/3604","text":"Jing Wu"},{"@pid":"115/6835","text":"Guanghua He"},{"@pid":"62/6760","text":"Xia Zeng"},{"@pid":"79/3181","text":"Yuetang Deng"},{"@pid":"x/TaoXie","text":"Tao Xie 0001"}]},"title":"Clustering test steps in natural language toward automating test automation.","venue":"ESEC/SIGSOFT FSE","pages":"1285-1295","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiLZZWWHZDX20","doi":"10.1145/3368089.3417067","ee":"https://doi.org/10.1145/3368089.3417067","url":"https://dblp.org/rec/conf/sigsoft/LiLZZWWHZDX20"},
+"url":"URL#3381983"
+},
+{
+"@score":"1",
+"@id":"3381984",
+"info":{"authors":{"author":[{"@pid":"242/2285","text":"Zenan Li"},{"@pid":"67/3058","text":"Xiaoxing Ma"},{"@pid":"97/2966-1","text":"Chang Xu 0001"},{"@pid":"148/9997-1","text":"Jingwei Xu 0001"},{"@pid":"16/1889","text":"Chun Cao"},{"@pid":"38/5132","text":"Jian Lu 0001"}]},"title":"Operational calibration: debugging confidence errors for DNNs in the field.","venue":"ESEC/SIGSOFT FSE","pages":"901-913","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiM00C020","doi":"10.1145/3368089.3409696","ee":"https://doi.org/10.1145/3368089.3409696","url":"https://dblp.org/rec/conf/sigsoft/LiM00C020"},
+"url":"URL#3381984"
+},
+{
+"@score":"1",
+"@id":"3381985",
+"info":{"authors":{"author":[{"@pid":"278/0357","text":"Boao Li"},{"@pid":"131/4289-1","text":"Meng Yan 0001"},{"@pid":"06/2072-1","text":"Xin Xia 0001"},{"@pid":"49/10052-8","text":"Xing Hu 0008"},{"@pid":"24/712-1","text":"Ge Li 0001"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"DeepCommenter: a deep code comment generation tool with hybrid lexical and syntactical information.","venue":"ESEC/SIGSOFT FSE","pages":"1571-1575","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiY0H0020","doi":"10.1145/3368089.3417926","ee":"https://doi.org/10.1145/3368089.3417926","url":"https://dblp.org/rec/conf/sigsoft/LiY0H0020"},
+"url":"URL#3381985"
+},
+{
+"@score":"1",
+"@id":"3381986",
+"info":{"authors":{"author":[{"@pid":"97/2274","text":"Yu Liu"},{"@pid":"10/217","text":"Cheng Chen"},{"@pid":"80/446","text":"Ru Zhang"},{"@pid":"85/6768","text":"Tingting Qin"},{"@pid":"46/2563","text":"Xiang Ji"},{"@pid":"01/575","text":"Haoxiang Lin"},{"@pid":"89/1482-4","text":"Mao Yang 0004"}]},"title":"Enhancing the interoperability between deep learning frameworks by model conversion.","venue":"ESEC/SIGSOFT FSE","pages":"1320-1330","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiuCZQJLY20","doi":"10.1145/3368089.3417051","ee":"https://doi.org/10.1145/3368089.3417051","url":"https://dblp.org/rec/conf/sigsoft/LiuCZQJLY20"},
+"url":"URL#3381986"
+},
+{
+"@score":"1",
+"@id":"3381987",
+"info":{"authors":{"author":[{"@pid":"96/2615-12","text":"Ye Liu 0012"},{"@pid":"59/871-8","text":"Yi Li 0008"},{"@pid":"55/4730-1","text":"Shang-Wei Lin 0001"},{"@pid":"81/1620","text":"Rong Zhao"}]},"title":"Towards automated verification of smart contract fairness.","venue":"ESEC/SIGSOFT FSE","pages":"666-677","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiuL0Z20","doi":"10.1145/3368089.3409740","ee":"https://doi.org/10.1145/3368089.3409740","url":"https://dblp.org/rec/conf/sigsoft/LiuL0Z20"},
+"url":"URL#3381987"
+},
+{
+"@score":"1",
+"@id":"3381988",
+"info":{"authors":{"author":[{"@pid":"96/2615-12","text":"Ye Liu 0012"},{"@pid":"59/871-8","text":"Yi Li 0008"},{"@pid":"55/4730-1","text":"Shang-Wei Lin 0001"},{"@pid":"79/6531-1","text":"Qiang Yan 0001"}]},"title":"ModCon: a model-based testing platform for smart contracts.","venue":"ESEC/SIGSOFT FSE","pages":"1601-1605","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LiuLLY20","doi":"10.1145/3368089.3417939","ee":"https://doi.org/10.1145/3368089.3417939","url":"https://dblp.org/rec/conf/sigsoft/LiuLLY20"},
+"url":"URL#3381988"
+},
+{
+"@score":"1",
+"@id":"3381989",
+"info":{"authors":{"author":[{"@pid":"225/4563","text":"Francesco Lomio"},{"@pid":"297/7960","text":"Diego Martinez-Baselga"},{"@pid":"206/0452","text":"Sergio Moreschini"},{"@pid":"39/97","text":"Heikki Huttunen"},{"@pid":"68/732-1","text":"Davide Taibi 0001"}]},"title":"RARE: a labeled dataset for cloud-native memory anomalies.","venue":"MaLTeSQuE@ESEC/SIGSOFT FSE","pages":"19-24","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LomioBMH020","doi":"10.1145/3416505.3423560","ee":"https://doi.org/10.1145/3416505.3423560","url":"https://dblp.org/rec/conf/sigsoft/LomioBMH020"},
+"url":"URL#3381989"
+},
+{
+"@score":"1",
+"@id":"3381990",
+"info":{"authors":{"author":[{"@pid":"68/1071","text":"Zhenyue Long"},{"@pid":"00/5453","text":"Guoquan Wu"},{"@pid":"95/10521","text":"Xiaojiang Chen"},{"@pid":"c/WeiChen18","text":"Wei Chen 0018"},{"@pid":"68/6546-1","text":"Jun Wei 0001"}]},"title":"WebRR: self-replay enhanced robust record/replay for web application testing.","venue":"ESEC/SIGSOFT FSE","pages":"1498-1508","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LongWC0020","doi":"10.1145/3368089.3417069","ee":"https://doi.org/10.1145/3368089.3417069","url":"https://dblp.org/rec/conf/sigsoft/LongWC0020"},
+"url":"URL#3381990"
+},
+{
+"@score":"1",
+"@id":"3381991",
+"info":{"authors":{"author":[{"@pid":"174/3394","text":"Yiling Lou"},{"@pid":"200/8104","text":"Zhenpeng Chen 0001"},{"@pid":"232/2125","text":"Yanbin Cao"},{"@pid":"50/456","text":"Dan Hao 0001"},{"@pid":"z/LuZhang1","text":"Lu Zhang 0023"}]},"title":"Understanding build issue resolution in practice: symptoms and fix patterns.","venue":"ESEC/SIGSOFT FSE","pages":"617-628","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LouCCHZ20","doi":"10.1145/3368089.3409760","ee":"https://doi.org/10.1145/3368089.3409760","url":"https://dblp.org/rec/conf/sigsoft/LouCCHZ20"},
+"url":"URL#3381991"
+},
+{
+"@score":"1",
+"@id":"3381992",
+"info":{"authors":{"author":[{"@pid":"284/0758","text":"Savanna Lujan"},{"@pid":"242/2128","text":"Fabiano Pecorelli"},{"@pid":"116/6732","text":"Fabio Palomba"},{"@pid":"33/2785","text":"Andrea De Lucia"},{"@pid":"118/9914","text":"Valentina Lenarduzzi"}]},"title":"A preliminary study on the adequacy of static analysis warnings with respect to code smell prediction.","venue":"MaLTeSQuE@ESEC/SIGSOFT FSE","pages":"1-6","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/LujanPPLL20","doi":"10.1145/3416505.3423559","ee":"https://doi.org/10.1145/3416505.3423559","url":"https://dblp.org/rec/conf/sigsoft/LujanPPLL20"},
+"url":"URL#3381992"
+},
+{
+"@score":"1",
+"@id":"3381993",
+"info":{"authors":{"author":[{"@pid":"278/0607","text":"Konner Macias"},{"@pid":"228/5734","text":"Mihir Mathur"},{"@pid":"164/9023","text":"Bobby R. Bruce"},{"@pid":"17/322-1","text":"Tianyi Zhang 0001"},{"@pid":"56/5320","text":"Miryung Kim"}]},"title":"WebJShrink: a web service for debloating Java bytecode.","venue":"ESEC/SIGSOFT FSE","pages":"1665-1669","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MaciasMB0K20","doi":"10.1145/3368089.3417934","ee":"https://doi.org/10.1145/3368089.3417934","url":"https://dblp.org/rec/conf/sigsoft/MaciasMB0K20"},
+"url":"URL#3381993"
+},
+{
+"@score":"1",
+"@id":"3381994",
+"info":{"authors":{"author":[{"@pid":"166/4255","text":"Bennett Mackenzie"},{"@pid":"17/5966","text":"Vera Pantelic"},{"@pid":"213/3354","text":"Gordon Marks"},{"@pid":"227/5086","text":"Stephen Wynn-Williams"},{"@pid":"80/8767","text":"Gehan M. K. Selim"},{"@pid":"28/5160","text":"Mark Lawford"},{"@pid":"92/3822","text":"Alan Wassyng"},{"@pid":"238/3120","text":"Moustapha Diab"},{"@pid":"238/3044","text":"Feisel Weslati"}]},"title":"Change impact analysis in Simulink designs of embedded systems.","venue":"ESEC/SIGSOFT FSE","pages":"1274-1284","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MackenziePMWSLW20","doi":"10.1145/3368089.3417060","ee":"https://doi.org/10.1145/3368089.3417060","url":"https://dblp.org/rec/conf/sigsoft/MackenziePMWSLW20"},
+"url":"URL#3381994"
+},
+{
+"@score":"1",
+"@id":"3381995",
+"info":{"authors":{"author":[{"@pid":"146/4908","text":"Sonal Mahajan"},{"@pid":"222/5865","text":"Negarsadat Abolhassani"},{"@pid":"52/1173","text":"Mukul R. Prasad"}]},"title":"Recommending stack overflow posts for fixing runtime exceptions using failure scenario matching.","venue":"ESEC/SIGSOFT FSE","pages":"1052-1064","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MahajanAP20","doi":"10.1145/3368089.3409764","ee":"https://doi.org/10.1145/3368089.3409764","url":"https://dblp.org/rec/conf/sigsoft/MahajanAP20"},
+"url":"URL#3381995"
+},
+{
+"@score":"1",
+"@id":"3381996",
+"info":{"authors":{"author":[{"@pid":"232/2668","text":"Claudio Mandrioli"},{"@pid":"02/8575","text":"Martina Maggio"}]},"title":"Testing self-adaptive software with probabilistic guarantees on performance metrics.","venue":"ESEC/SIGSOFT FSE","pages":"1002-1014","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MandrioliM20","doi":"10.1145/3368089.3409685","ee":"https://doi.org/10.1145/3368089.3409685","url":"https://dblp.org/rec/conf/sigsoft/MandrioliM20"},
+"url":"URL#3381996"
+},
+{
+"@score":"1",
+"@id":"3381997",
+"info":{"authors":{"author":[{"@pid":"157/2778","text":"Umme Ayda Mannan"},{"@pid":"57/5553","text":"Iftekhar Ahmed 0001"},{"@pid":"45/339","text":"Carlos Jensen"},{"@pid":"26/6565","text":"Anita Sarma"}]},"title":"On the relationship between design discussions and design quality: a case study of Apache projects.","venue":"ESEC/SIGSOFT FSE","pages":"543-555","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Mannan0JS20","doi":"10.1145/3368089.3409707","ee":"https://doi.org/10.1145/3368089.3409707","url":"https://dblp.org/rec/conf/sigsoft/Mannan0JS20"},
+"url":"URL#3381997"
+},
+{
+"@score":"1",
+"@id":"3381998",
+"info":{"authors":{"author":[{"@pid":"238/3227","text":"Muhammad Numair Mansur"},{"@pid":"05/7730","text":"Maria Christakis"},{"@pid":"28/9798","text":"Valentin Wüstholz"},{"@pid":"08/7637","text":"Fuyuan Zhang"}]},"title":"Detecting critical bugs in SMT solvers using blackbox mutational fuzzing.","venue":"ESEC/SIGSOFT FSE","pages":"701-712","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MansurCWZ20","doi":"10.1145/3368089.3409763","ee":"https://doi.org/10.1145/3368089.3409763","url":"https://dblp.org/rec/conf/sigsoft/MansurCWZ20"},
+"url":"URL#3381998"
+},
+{
+"@score":"1",
+"@id":"3381999",
+"info":{"authors":{"author":[{"@pid":"m/ShaharMaoz","text":"Shahar Maoz"},{"@pid":"43/8047","text":"Rafi Shalom"}]},"title":"Inherent vacuity for GR(1) specifications.","venue":"ESEC/SIGSOFT FSE","pages":"99-110","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MaozS20","doi":"10.1145/3368089.3409669","ee":"https://doi.org/10.1145/3368089.3409669","url":"https://dblp.org/rec/conf/sigsoft/MaozS20"},
+"url":"URL#3381999"
+},
+{
+"@score":"1",
+"@id":"3382000",
+"info":{"authors":{"author":[{"@pid":"278/0413","text":"Gvozden Marinkovic"},{"@pid":"270/5407","text":"Nikola Lukic"},{"@pid":"65/1728","text":"Nenad Medvidovic"}]},"title":"Online sports betting through the prism of software engineering.","venue":"ESEC/SIGSOFT FSE","pages":"1455-1465","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MarinkovicLM20","doi":"10.1145/3368089.3417049","ee":"https://doi.org/10.1145/3368089.3417049","url":"https://dblp.org/rec/conf/sigsoft/MarinkovicLM20"},
+"url":"URL#3382000"
+},
+{
+"@score":"1",
+"@id":"3382001",
+"info":{"authors":{"author":[{"@pid":"172/9033","text":"Sahar Mehrpour"},{"@pid":"31/3605","text":"Thomas D. LaToza"},{"@pid":"156/3905","text":"Hamed Sarvari"}]},"title":"RulePad: interactive authoring of checkable design rules.","venue":"ESEC/SIGSOFT FSE","pages":"386-397","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MehrpourLS20","doi":"10.1145/3368089.3409751","ee":"https://doi.org/10.1145/3368089.3409751","url":"https://dblp.org/rec/conf/sigsoft/MehrpourLS20"},
+"url":"URL#3382001"
+},
+{
+"@score":"1",
+"@id":"3382002",
+"info":{"authors":{"author":[{"@pid":"207/7183","text":"Samim Mirhosseini"},{"@pid":"46/2873","text":"Chris Parnin"}]},"title":"Docable: evaluating the executability of software tutorials.","venue":"ESEC/SIGSOFT FSE","pages":"375-385","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MirhosseiniP20","doi":"10.1145/3368089.3409706","ee":"https://doi.org/10.1145/3368089.3409706","url":"https://dblp.org/rec/conf/sigsoft/MirhosseiniP20"},
+"url":"URL#3382002"
+},
+{
+"@score":"1",
+"@id":"3382003",
+"info":{"authors":{"author":[{"@pid":"300/5790","text":"Ryu Miyaki"},{"@pid":"85/877","text":"Norihiro Yoshida"},{"@pid":"237/1612","text":"Natsuki Tsuzuki"},{"@pid":"97/11275","text":"Ryota Yamamoto"},{"@pid":"40/5811","text":"Hiroaki Takada"}]},"title":"Fuzz4B: a front-end to AFL not only for fuzzing experts.","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"17-20","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MiyakiYTYT20","doi":"10.1145/3412452.3423572","ee":"https://doi.org/10.1145/3412452.3423572","url":"https://dblp.org/rec/conf/sigsoft/MiyakiYTYT20"},
+"url":"URL#3382003"
+},
+{
+"@score":"1",
+"@id":"3382004",
+"info":{"authors":{"author":[{"@pid":"275/3876","text":"Abtin Molavi"},{"@pid":"236/5546","text":"Mara Downing"},{"@pid":"278/0465","text":"Tommy Schneider"},{"@pid":"130/1704","text":"Lucas Bang"}]},"title":"MCBAT: a practical tool for model counting constraints on bounded integer arrays.","venue":"ESEC/SIGSOFT FSE","pages":"1596-1600","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/MolaviDSB20","doi":"10.1145/3368089.3417937","ee":"https://doi.org/10.1145/3368089.3417937","url":"https://dblp.org/rec/conf/sigsoft/MolaviDSB20"},
+"url":"URL#3382004"
+},
+{
+"@score":"1",
+"@id":"3382005",
+"info":{"authors":{"author":[{"@pid":"278/0314","text":"Zifan Nan"},{"@pid":"77/6645-1","text":"Hui Guan 0001"},{"@pid":"36/4172","text":"Xipeng Shen"}]},"title":"HISyn: human learning-inspired natural language programming.","venue":"ESEC/SIGSOFT FSE","pages":"75-86","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/NanGS20","doi":"10.1145/3368089.3409673","ee":"https://doi.org/10.1145/3368089.3409673","url":"https://dblp.org/rec/conf/sigsoft/NanGS20"},
+"url":"URL#3382005"
+},
+{
+"@score":"1",
+"@id":"3382006",
+"info":{"authors":{"author":[{"@pid":"166/5787-1","text":"Anh Nguyen-Duc 0001"},{"@pid":"71/5809","text":"Pekka Abrahamsson"}]},"title":"Continuous experimentation on artificial intelligence software: a research agenda.","venue":"ESEC/SIGSOFT FSE","pages":"1513-1516","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Nguyen-DucA20","doi":"10.1145/3368089.3417039","ee":"https://doi.org/10.1145/3368089.3417039","url":"https://dblp.org/rec/conf/sigsoft/Nguyen-DucA20"},
+"url":"URL#3382006"
+},
+{
+"@score":"1",
+"@id":"3382007",
+"info":{"authors":{"author":[{"@pid":"50/692","text":"Tam Nguyen"},{"@pid":"188/5830","text":"Phong Vu"},{"@pid":"89/5721","text":"Tung Nguyen"}]},"title":"Code recommendation for exception handling.","venue":"ESEC/SIGSOFT FSE","pages":"1027-1038","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/NguyenVN20","doi":"10.1145/3368089.3409690","ee":"https://doi.org/10.1145/3368089.3409690","url":"https://dblp.org/rec/conf/sigsoft/NguyenVN20"},
+"url":"URL#3382007"
+},
+{
+"@score":"1",
+"@id":"3382008",
+"info":{"authors":{"author":[{"@pid":"226/5352","text":"Stefano Dalla Palma"},{"@pid":"77/5984-1","text":"Majid Mohammadi 0001"},{"@pid":"165/8639","text":"Dario Di Nucci"},{"@pid":"29/4648","text":"Damian A. Tamburri"}]},"title":"Singling the odd ones out: a novelty detection approach to find defects in infrastructure-as-code.","venue":"MaLTeSQuE@ESEC/SIGSOFT FSE","pages":"31-36","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Palma0NT20","doi":"10.1145/3416505.3423563","ee":"https://doi.org/10.1145/3416505.3423563","url":"https://dblp.org/rec/conf/sigsoft/Palma0NT20"},
+"url":"URL#3382008"
+},
+{
+"@score":"1",
+"@id":"3382009",
+"info":{"authors":{"author":[{"@pid":"184/6371-1","text":"Linjie Pan 0001"},{"@pid":"244/6492","text":"Baoquan Cui"},{"@pid":"09/3214","text":"Hao Liu"},{"@pid":"183/6386","text":"Jiwei Yan"},{"@pid":"145/2904","text":"Siqi Wang"},{"@pid":"89/5901-9","text":"Jun Yan 0009"},{"@pid":"07/314-1","text":"Jian Zhang 0001"}]},"title":"Static asynchronous component misuse detection for Android applications.","venue":"ESEC/SIGSOFT FSE","pages":"952-963","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/PanCLYWYZ20","doi":"10.1145/3368089.3409699","ee":"https://doi.org/10.1145/3368089.3409699","url":"https://dblp.org/rec/conf/sigsoft/PanCLYWYZ20"},
+"url":"URL#3382009"
+},
+{
+"@score":"1",
+"@id":"3382010",
+"info":{"authors":{"author":[{"@pid":"241/9733","text":"Rangeet Pan"},{"@pid":"r/HrideshRajan","text":"Hridesh Rajan"}]},"title":"On decomposing a deep neural network into modules.","venue":"ESEC/SIGSOFT FSE","pages":"889-900","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/PanR20","doi":"10.1145/3368089.3409668","ee":"https://doi.org/10.1145/3368089.3409668","url":"https://dblp.org/rec/conf/sigsoft/PanR20"},
+"url":"URL#3382010"
+},
+{
+"@score":"1",
+"@id":"3382011",
+"info":{"authors":{"author":[{"@pid":"276/3593","text":"Profir-Petru Pârtachi"},{"@pid":"94/2235","text":"Santanu Kumar Dash 0001"},{"@pid":"121/4943","text":"Miltiadis Allamanis"},{"@pid":"47/1088","text":"Earl T. Barr"}]},"title":"Flexeme: untangling commits using lexical flows.","venue":"ESEC/SIGSOFT FSE","pages":"63-74","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/PartachiDAB20","doi":"10.1145/3368089.3409693","ee":"https://doi.org/10.1145/3368089.3409693","url":"https://dblp.org/rec/conf/sigsoft/PartachiDAB20"},
+"url":"URL#3382011"
+},
+{
+"@score":"1",
+"@id":"3382012",
+"info":{"authors":{"author":{"@pid":"03/4368","text":"Corina S. Pasareanu"}},"title":"SafeDNN: understanding and verifying neural networks (keynote).","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"1","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Pasareanu20","doi":"10.1145/3412452.3428119","ee":"https://doi.org/10.1145/3412452.3428119","url":"https://dblp.org/rec/conf/sigsoft/Pasareanu20"},
+"url":"URL#3382012"
+},
+{
+"@score":"1",
+"@id":"3382013",
+"info":{"authors":{"author":[{"@pid":"76/3322","text":"Zi Peng"},{"@pid":"116/6899","text":"Jinqiu Yang 0001"},{"@pid":"116/6782","text":"Tse-Hsun (Peter) Chen"},{"@pid":"20/6534-3","text":"Lei Ma 0003"}]},"title":"A first look at the integration of machine learning models in complex autonomous driving systems: a case study on Apollo.","venue":"ESEC/SIGSOFT FSE","pages":"1240-1250","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Peng0CM20","doi":"10.1145/3368089.3417063","ee":"https://doi.org/10.1145/3368089.3417063","url":"https://dblp.org/rec/conf/sigsoft/Peng0CM20"},
+"url":"URL#3382013"
+},
+{
+"@score":"1",
+"@id":"3382014",
+"info":{"authors":{"author":[{"@pid":"d/MassimilianoDiPenta","text":"Massimiliano Di Penta"},{"@pid":"09/8523","text":"Gabriele Bavota"},{"@pid":"193/4226","text":"Fiorella Zampetti"}]},"title":"On the relationship between refactoring actions and bugs: a differentiated replication.","venue":"ESEC/SIGSOFT FSE","pages":"556-567","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/PentaBZ20","doi":"10.1145/3368089.3409695","ee":"https://doi.org/10.1145/3368089.3409695","url":"https://dblp.org/rec/conf/sigsoft/PentaBZ20"},
+"url":"URL#3382014"
+},
+{
+"@score":"1",
+"@id":"3382015",
+"info":{"authors":{"author":[{"@pid":"200/2545","text":"Anthony Peruma"},{"@pid":"263/7440","text":"Khalid Almalki"},{"@pid":"38/10404","text":"Christian D. Newman"},{"@pid":"140/0883","text":"Mohamed Wiem Mkaouer"},{"@pid":"73/6919-1","text":"Ali Ouni 0001"},{"@pid":"116/6732","text":"Fabio Palomba"}]},"title":"tsDetect: an open source test smells detection tool.","venue":"ESEC/SIGSOFT FSE","pages":"1650-1654","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/PerumaANM0P20","doi":"10.1145/3368089.3417921","ee":"https://doi.org/10.1145/3368089.3417921","url":"https://dblp.org/rec/conf/sigsoft/PerumaANM0P20"},
+"url":"URL#3382015"
+},
+{
+"@score":"1",
+"@id":"3382016",
+"info":{"authors":{"author":[{"@pid":"25/2188","text":"Michael Pradel"},{"@pid":"73/311","text":"Georgios Gousios"},{"@pid":"07/6819","text":"Jason Liu"},{"@pid":"c/SatishChandra","text":"Satish Chandra 0001"}]},"title":"TypeWriter: neural type prediction with search-based validation.","venue":"ESEC/SIGSOFT FSE","pages":"209-220","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/PradelGL020","doi":"10.1145/3368089.3409715","ee":"https://doi.org/10.1145/3368089.3409715","url":"https://dblp.org/rec/conf/sigsoft/PradelGL020"},
+"url":"URL#3382016"
+},
+{
+"@score":"1",
+"@id":"3382017",
+"info":{"authors":{"author":[{"@pid":"46/5255","text":"I. S. W. B. Prasetya"},{"@pid":"274/2999","text":"Maurin Voshol"},{"@pid":"274/2783","text":"Tom Tanis"},{"@pid":"274/2956","text":"Adam Smits"},{"@pid":"274/2895","text":"Bram Smit"},{"@pid":"274/3053","text":"Jacco van Mourik"},{"@pid":"274/2794","text":"Menno Klunder"},{"@pid":"274/2754","text":"Frank Hoogmoed"},{"@pid":"274/2883","text":"Stijn Hinlopen"},{"@pid":"274/2767","text":"August van Casteren"},{"@pid":"274/3218","text":"Jesse van de Berg"},{"@pid":"274/2882","text":"Naraenda G. W. Y. Prasetya"},{"@pid":"274/3155","text":"Samira Shirzadehhajimahmood"},{"@pid":"272/1958","text":"Saba Gholizadeh Ansari"}]},"title":"Navigation and exploration in 3D-game automated play testing.","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"3-9","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/PrasetyaVTSSMKH20","doi":"10.1145/3412452.3423570","ee":"https://doi.org/10.1145/3412452.3423570","url":"https://dblp.org/rec/conf/sigsoft/PrasetyaVTSSMKH20"},
+"url":"URL#3382017"
+},
+{
+"@score":"1",
+"@id":"3382018",
+"info":{"authors":{"author":[{"@pid":"278/0545","text":"Fangcheng Qiu"},{"@pid":"131/4289-1","text":"Meng Yan 0001"},{"@pid":"06/2072-1","text":"Xin Xia 0001"},{"@pid":"68/1277-1","text":"Xinyu Wang 0001"},{"@pid":"231/3448","text":"Yuanrui Fan"},{"@pid":"h/AhmedEHassan","text":"Ahmed E. Hassan"},{"@pid":"89/6793-1","text":"David Lo 0001"}]},"title":"JITO: a tool for just-in-time defect identification and localization.","venue":"ESEC/SIGSOFT FSE","pages":"1586-1590","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/QiuY0WFH020","doi":"10.1145/3368089.3417927","ee":"https://doi.org/10.1145/3368089.3417927","url":"https://dblp.org/rec/conf/sigsoft/QiuY0WFH020"},
+"url":"URL#3382018"
+},
+{
+"@score":"1",
+"@id":"3382019",
+"info":{"authors":{"author":[{"@pid":"177/1943","text":"Vincenzo Riccio"},{"@pid":"54/2734","text":"Paolo Tonella"}]},"title":"Model-based exploration of the frontier of behaviours for deep learning system testing.","venue":"ESEC/SIGSOFT FSE","pages":"876-888","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/RiccioT20","doi":"10.1145/3368089.3409730","ee":"https://doi.org/10.1145/3368089.3409730","url":"https://dblp.org/rec/conf/sigsoft/RiccioT20"},
+"url":"URL#3382019"
+},
+{
+"@score":"1",
+"@id":"3382020",
+"info":{"authors":{"author":[{"@pid":"133/8711","text":"Manuel Rigger"},{"@pid":"s/ZhendongSu","text":"Zhendong Su 0001"}]},"title":"Detecting optimization bugs in database engines via non-optimizing reference engine construction.","venue":"ESEC/SIGSOFT FSE","pages":"1140-1152","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/RiggerS20","doi":"10.1145/3368089.3409710","ee":"https://doi.org/10.1145/3368089.3409710","url":"https://dblp.org/rec/conf/sigsoft/RiggerS20"},
+"url":"URL#3382020"
+},
+{
+"@score":"1",
+"@id":"3382021",
+"info":{"authors":{"author":[{"@pid":"12/3233","text":"Shinobu Saito"},{"@pid":"142/6894","text":"Yukako Iimura"},{"@pid":"210/1470","text":"Emad Aghayi"},{"@pid":"31/3605","text":"Thomas D. LaToza"}]},"title":"Can microtask programming work in industry?","venue":"ESEC/SIGSOFT FSE","pages":"1263-1273","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/SaitoIAL20","doi":"10.1145/3368089.3417046","ee":"https://doi.org/10.1145/3368089.3417046","url":"https://dblp.org/rec/conf/sigsoft/SaitoIAL20"},
+"url":"URL#3382021"
+},
+{
+"@score":"1",
+"@id":"3382022",
+"info":{"authors":{"author":[{"@pid":"292/9998","text":"Marie Salm"},{"@pid":"20/11066","text":"Johanna Barzen"},{"@pid":"l/FrankLeymann","text":"Frank Leymann"},{"@pid":"256/1510","text":"Benjamin Weder"}]},"title":"About a criterion of successfully executing a circuit in the NISQ era: what wd ≪ 1/ε eff really means.","venue":"APEQES@ESEC/SIGSOFT FSE","pages":"10-13","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/SalmBLW20","doi":"10.1145/3412451.3428498","ee":"https://doi.org/10.1145/3412451.3428498","url":"https://dblp.org/rec/conf/sigsoft/SalmBLW20"},
+"url":"URL#3382022"
+},
+{
+"@score":"1",
+"@id":"3382023",
+"info":{"authors":{"author":[{"@pid":"166/4896","text":"Arman Shahbazian"},{"@pid":"243/1619","text":"Suhrid Karthik"},{"@pid":"51/1518","text":"Yuriy Brun"},{"@pid":"65/1728","text":"Nenad Medvidovic"}]},"title":"eQual: informing early design decisions.","venue":"ESEC/SIGSOFT FSE","pages":"1039-1051","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ShahbazianKBM20","doi":"10.1145/3368089.3409749","ee":"https://doi.org/10.1145/3368089.3409749","url":"https://dblp.org/rec/conf/sigsoft/ShahbazianKBM20"},
+"url":"URL#3382023"
+},
+{
+"@score":"1",
+"@id":"3382024",
+"info":{"authors":{"author":[{"@pid":"71/5873","text":"Kripa Shanker"},{"@pid":"139/2535","text":"Arun Joseph"},{"@pid":"46/1879","text":"Vinod Ganapathy"}]},"title":"An evaluation of methods to port legacy code to SGX enclaves.","venue":"ESEC/SIGSOFT FSE","pages":"1077-1088","year":"2020","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ShankerJG20","doi":"10.1145/3368089.3409726","ee":"https://doi.org/10.1145/3368089.3409726","url":"https://dblp.org/rec/conf/sigsoft/ShankerJG20"},
+"url":"URL#3382024"
+}
+]
+}
+}
+}

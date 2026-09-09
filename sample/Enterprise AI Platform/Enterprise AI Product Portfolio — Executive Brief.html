@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Enterprise AI Product Portfolio — Executive Brief</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --bg-raised: #ffffff; --bg-sunken: #eef0f4;
+    --ink: #14171f; --ink-soft: #444b5a; --ink-faint: #6b7385;
+    --line: #dce0e8; --line-strong: #c3c9d6;
+    --platform: #4b5bd7; --platform-bg: #eaecfb;
+    --product: #0e9a8a; --product-bg: #dff4f1;
+    --business: #b5811b; --business-bg: #f6ecd6;
+    --runtime: #64708a;
+    --accent: #4b5bd7; --radius: 10px; --maxw: 1120px;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Menlo", "Cascadia Code", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116; --bg-raised: #171b23; --bg-sunken: #10141b;
+      --ink: #e9ecf3; --ink-soft: #b3bacb; --ink-faint: #808aa0;
+      --line: #262c38; --line-strong: #38404f;
+      --platform: #8b97f0; --platform-bg: #1c2140;
+      --product: #4ccbba; --product-bg: #0f2d2a;
+      --business: #dcaf52; --business-bg: #2e2611;
+      --runtime: #93a0bd; --accent: #8b97f0;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f7f9; --bg-raised: #ffffff; --bg-sunken: #eef0f4;
+    --ink: #14171f; --ink-soft: #444b5a; --ink-faint: #6b7385;
+    --line: #dce0e8; --line-strong: #c3c9d6;
+    --platform: #4b5bd7; --platform-bg: #eaecfb;
+    --product: #0e9a8a; --product-bg: #dff4f1;
+    --business: #b5811b; --business-bg: #f6ecd6;
+    --runtime: #64708a; --accent: #4b5bd7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1116; --bg-raised: #171b23; --bg-sunken: #10141b;
+    --ink: #e9ecf3; --ink-soft: #b3bacb; --ink-faint: #808aa0;
+    --line: #262c38; --line-strong: #38404f;
+    --platform: #8b97f0; --platform-bg: #1c2140;
+    --product: #4ccbba; --product-bg: #0f2d2a;
+    --business: #dcaf52; --business-bg: #2e2611;
+    --runtime: #93a0bd; --accent: #8b97f0;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--line); background: var(--bg-raised); }
+  .masthead { padding: 52px 24px 30px; max-width: var(--maxw); margin: 0 auto; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+  h1 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; font-weight: 680; }
+  .lede { font-size: clamp(15.5px, 2.1vw, 18px); color: var(--ink-soft); max-width: 66ch; margin: 0; }
+  .principle { margin-top: 22px; padding: 15px 18px; border-left: 3px solid var(--accent); background: var(--bg-sunken); border-radius: 0 var(--radius) var(--radius) 0; font-size: 15px; max-width: 70ch; }
+  .principle b.w { color: var(--business); } .principle b.p { color: var(--product); } .principle b.h { color: var(--platform); }
+
+  .tabbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg-raised) 88%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+  .tabs { max-width: var(--maxw); margin: 0 auto; padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; }
+  .tab { appearance: none; border: none; background: none; cursor: pointer; font-family: var(--sans); font-size: 14.5px; font-weight: 560; color: var(--ink-faint); padding: 15px 15px 13px; border-bottom: 2px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+  .tab .tnum { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+  .tab[aria-selected="true"] .tnum { color: var(--accent); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .panel.active { animation: none; } }
+
+  section { padding: 46px 0; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: none; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .sec-num { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  h2 { font-size: clamp(20px, 2.8vw, 26px); letter-spacing: -0.015em; margin: 0; font-weight: 640; text-wrap: balance; }
+  .sec-sub { color: var(--ink-soft); margin: 6px 0 28px; max-width: 70ch; font-size: 15.5px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); font-family: var(--mono); }
+  .dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+
+  /* ---- layered high-level stack ---- */
+  .arch { display: grid; grid-template-columns: 1fr 210px; gap: 16px; align-items: start; }
+  .arch-stack { display: flex; flex-direction: column; gap: 0; }
+  .band { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 13px 16px; border-left: 4px solid var(--tone, var(--accent)); }
+  .band .bt { font-weight: 660; font-size: 14.5px; display: flex; align-items: center; gap: 9px; }
+  .band .bt .role { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tone, var(--accent)); border: 1px solid var(--line); padding: 1px 7px; border-radius: 999px; }
+  .band .bc { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+  .band-arrow { text-align: center; color: var(--ink-faint); font-size: 15px; line-height: 1.4; }
+  .band-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .band.sub { border-left-width: 4px; }
+  .xcut { border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--bg-sunken); padding: 14px 16px; position: sticky; top: 64px; }
+  .xcut h4 { margin: 0 0 10px; font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+  .xcut ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .xcut li { font-size: 13px; color: var(--ink-soft); padding-left: 15px; position: relative; }
+  .xcut li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+
+  /* ---- simplicity ladder ---- */
+  .ladder { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  .rung { flex: 1 1 140px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 12px 13px; position: relative; }
+  .rung .rn { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+  .rung .rt { font-weight: 600; font-size: 13.5px; margin-top: 3px; }
+  .rung .rd { color: var(--ink-faint); font-size: 12px; margin-top: 3px; }
+  .rung { border-top: 3px solid; border-top-color: color-mix(in srgb, var(--platform) calc(var(--i)*20%), var(--product)); }
+
+  /* ---- capability cards ---- */
+  .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 16px; display: flex; flex-direction: column; }
+  .cap.wide { grid-column: span 3; }
+  .cap.half { grid-column: span 1; }
+  .cap h3 { margin: 0 0 3px; font-size: 15px; font-weight: 660; display: flex; align-items: center; gap: 8px; }
+  .cap h3::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--tone, var(--accent)); flex: none; }
+  .cap .lead { color: var(--ink-faint); font-size: 12.5px; margin: 0 0 10px; }
+  .cap ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .cap li { font-size: 12.5px; color: var(--ink-soft); padding-left: 14px; position: relative; line-height: 1.45; }
+  .cap li::before { content: "\2013"; position: absolute; left: 0; color: var(--ink-faint); }
+  .subgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .subcol h5 { margin: 0 0 7px; font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--tone, var(--accent)); }
+  .io { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .io .box { background: var(--bg-sunken); border-radius: 8px; padding: 11px 13px; }
+  .io .box b { font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); display: block; margin-bottom: 6px; }
+
+  /* ---- flows ---- */
+  .flow-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .flowcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 16px; }
+  .flowcard.wide { grid-column: 1 / -1; }
+  .flowcard h3 { margin: 0 0 2px; font-size: 15px; font-weight: 660; }
+  .flowcard .eg { font-family: var(--mono); font-size: 11.5px; color: var(--accent); margin-bottom: 12px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 8px; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 30px; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 6px; background: var(--bg-sunken); color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+  ol.steps > li b { color: var(--ink); font-weight: 600; }
+  ol.steps > li .det { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* ---- ownership ---- */
+  .own { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .col { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+  .col-head { padding: 15px 16px; border-bottom: 1px solid var(--line); }
+  .col-head .kw { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .col-head .who { font-weight: 660; font-size: 16px; margin-top: 4px; display: flex; align-items: center; gap: 9px; }
+  .col-head .who::before { content: ""; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .col-head .owns { font-size: 12.5px; color: var(--ink-faint); margin-top: 4px; }
+  .col.b .col-head { border-top: 3px solid var(--business); } .col.b .who::before { background: var(--business); } .col.b .kw { color: var(--business); }
+  .col.d .col-head { border-top: 3px solid var(--product); }  .col.d .who::before { background: var(--product); }  .col.d .kw { color: var(--product); }
+  .col.p .col-head { border-top: 3px solid var(--platform); } .col.p .who::before { background: var(--platform); } .col.p .kw { color: var(--platform); }
+  .col ul { margin: 0; padding: 12px 16px 16px; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .col li { font-size: 13.5px; color: var(--ink-soft); padding-left: 16px; position: relative; }
+  .col li::before { content: "\2713"; position: absolute; left: 0; font-size: 12px; }
+  .col.b li::before { color: var(--business); } .col.d li::before { color: var(--product); } .col.p li::before { color: var(--platform); }
+
+  /* ---- tables ---- */
+  .tbl-wrap { margin-top: 18px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 680px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); font-weight: 500; }
+  tbody td:first-child { font-weight: 600; }
+  tbody tr:hover { background: var(--bg-sunken); }
+  td .stk { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .cat { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); }
+  .own-cell { text-align: center; }
+  .yes { color: #fff; background: var(--tone); font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+  .role-note { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+  table.matrix th.b, table.matrix td.b { --tone: var(--business); }
+  table.matrix th.d, table.matrix td.d { --tone: var(--product); }
+  table.matrix th.p, table.matrix td.p { --tone: var(--platform); }
+  table.matrix thead th.b { color: var(--business); } table.matrix thead th.d { color: var(--product); } table.matrix thead th.p { color: var(--platform); }
+
+  .infra { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--bg-sunken); border: 1px dashed var(--line-strong); font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+  .infra b { color: var(--ink); font-weight: 600; }
+
+  /* ---- prompt composition ---- */
+  .stack { display: flex; flex-direction: column; gap: 7px; max-width: 660px; }
+  .layer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 13px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-raised); }
+  .layer.locked { border-left: 4px solid var(--platform); }
+  .layer.edit { border-left: 4px solid var(--product); }
+  .layer.rt { border-left: 4px solid var(--runtime); }
+  .layer-name { font-weight: 600; font-size: 15px; }
+  .layer-desc { color: var(--ink-faint); font-size: 13px; display: block; margin-top: 2px; font-weight: 400; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .tag.lock { color: var(--platform); background: var(--platform-bg); }
+  .tag.ed { color: var(--product); background: var(--product-bg); }
+  .tag.run { color: var(--runtime); background: var(--bg-sunken); }
+  .plus { text-align: center; color: var(--ink-faint); font-family: var(--mono); font-size: 13px; line-height: 1; }
+  .gates { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gate { font-family: var(--mono); font-size: 12.5px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raised); display: inline-flex; align-items: center; gap: 8px; }
+  .gate::before { content: "\2192"; color: var(--accent); }
+  .gate:first-child::before { content: ""; }
+
+  footer { padding: 40px 0 64px; color: var(--ink-faint); font-size: 13px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 6px; }
+
+  @media (max-width: 900px) {
+    .arch { grid-template-columns: 1fr; }
+    .xcut { position: static; }
+    .caps, .flow-cards { grid-template-columns: repeat(2, 1fr); }
+    .cap.wide { grid-column: span 2; }
+    .subgrid { grid-template-columns: repeat(2, 1fr); }
+    .own { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .caps, .flow-cards, .subgrid, .band-split, .io { grid-template-columns: 1fr; }
+    .cap.wide { grid-column: span 1; }
+    section { padding: 36px 0; }
+  }
+
+  /* ---- onboarding ---- */
+  .phase-owner { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; color: var(--ink-soft); background: var(--bg-sunken); border: 1px solid var(--line); white-space: nowrap; }
+  ul.crit { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; }
+  ul.crit li { list-style: none; font-size: 13.5px; color: var(--ink-soft); padding-left: 25px; position: relative; line-height: 1.45; }
+  ul.crit li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 5px; background: var(--product-bg); color: var(--product); font-size: 11px; display: grid; place-items: center; }
+  .checklist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .check { display: grid; grid-template-columns: 17px 1fr; gap: 11px; align-items: start; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 12px 14px; font-size: 13px; color: var(--ink-soft); }
+  .check::before { content: ""; width: 15px; height: 15px; margin-top: 1px; border: 1.5px solid var(--line-strong); border-radius: 4px; }
+  @media (max-width: 700px) { ul.crit { grid-template-columns: 1fr; } .checklist { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .checklist { grid-template-columns: 1fr; } }
+
+  /* ---- use cases ---- */
+  .usecase { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 20px 22px; margin-bottom: 16px; border-top: 3px solid var(--tone, var(--accent)); }
+  .uc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 5px; }
+  .uc-head h3 { margin: 0; font-size: 17px; font-weight: 660; }
+  .uc-badge { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--tone, var(--accent)); }
+  .uc-scenario { color: var(--ink-soft); font-size: 14px; margin: 0 0 18px; max-width: 76ch; }
+  .uc-body { display: grid; grid-template-columns: 250px 1fr; gap: 30px; }
+  .provides { display: flex; flex-direction: column; gap: 14px; }
+  .prov { border-left: 3px solid var(--pv); padding-left: 12px; }
+  .prov b { display: block; font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pv); margin-bottom: 3px; }
+  .prov span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  @media (max-width: 760px) { .uc-body { grid-template-columns: 1fr; gap: 18px; } }
+
+  /* ---- prompt details ---- */
+  .code { font-family: var(--mono); font-size: 12.5px; line-height: 1.75; background: var(--bg-sunken); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; overflow-x: auto; color: var(--ink-soft); white-space: pre; }
+  .code .k { color: var(--platform); }
+  .code .v { color: var(--product); }
+  .twobox { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .box2 { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 17px; border-top: 3px solid var(--tone, var(--accent)); }
+  .box2 .lbl { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--accent)); margin-bottom: 9px; }
+  .box2 .mono { font-family: var(--mono); font-size: 13px; color: var(--ink); line-height: 1.6; }
+  .box2 .cap-note { font-size: 12.5px; color: var(--ink-faint); margin-top: 9px; }
+  @media (max-width: 640px) { .twobox { grid-template-columns: 1fr; } }
+
+  /* ---- capability domains ---- */
+  .capxs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .capx { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 18px 20px; border-top: 3px solid var(--tone, var(--accent)); display: flex; flex-direction: column; gap: 12px; }
+  .capx.span2 { grid-column: 1 / -1; }
+  .capx h3 { margin: 0; font-size: 16px; font-weight: 660; }
+  .capx .purpose { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .capx .purpose b { color: var(--ink); font-weight: 600; }
+  .facet .fl { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); margin-bottom: 5px; }
+  .facet .ftext { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+  .facet-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tech-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-row span { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  @media (max-width: 760px) { .capxs { grid-template-columns: 1fr; } .facet-2 { grid-template-columns: 1fr; } }
+  .planes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .plane { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 16px; display: flex; flex-direction: column; }
+  .plane h3 { margin: 0 0 8px; font-size: 14.5px; font-weight: 640; display: flex; align-items: center; gap: 8px; }
+  .plane h3::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--tone, var(--accent)); flex: none; }
+  .plane ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .plane li { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); padding-left: 13px; position: relative; line-height: 1.45; }
+  .plane li::before { content: "\00b7"; position: absolute; left: 2px; color: var(--ink-faint); }
+  @media (max-width: 900px) { .planes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .planes { grid-template-columns: 1fr; } }
+  /* ---- architecture board diagram ---- */
+  .dg { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-sunken); padding: 18px; overflow-x: auto; }
+  .dg-pipe { display: flex; align-items: stretch; gap: 6px; }
+  .dg-node { flex: 1; border: 1.5px solid var(--tone, var(--platform)); border-radius: 9px; background: var(--bg-raised); padding: 9px 11px; }
+  .dg-node .n { font-weight: 640; font-size: 12px; color: var(--tone, var(--platform)); }
+  .dg-node .d { font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-top: 3px; line-height: 1.45; }
+  .dg-x { align-self: center; color: var(--ink-faint); font-size: 13px; flex: none; }
+  .dg-cols { display: grid; gap: 14px; margin-top: 14px; align-items: start; }
+  .dg-region { border: 1.5px solid var(--tone, var(--platform)); border-radius: 10px; background: var(--bg-raised); padding: 12px; }
+  .dg-region.dash { border-style: dashed; background: transparent; }
+  .dg-rh { font-weight: 660; font-size: 12px; color: var(--tone, var(--platform)); text-align: center; margin-bottom: 10px; }
+  .dg-card { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--platform)); border-radius: 7px; background: var(--bg-raised); padding: 8px 10px; }
+  .dg-card + .dg-card { margin-top: 8px; }
+  .dg-card .t { font-weight: 600; font-size: 11.5px; }
+  .dg-card .c { font-size: 10px; color: var(--ink-faint); margin-top: 2px; line-height: 1.4; }
+  .dg-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .dg-mini .dg-card + .dg-card { margin-top: 0; }
+  .dg-down { text-align: center; color: var(--ink-faint); font-size: 12px; margin: 6px 0; font-family: var(--mono); }
+  .dg-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 11px; color: var(--ink-soft); }
+  .dg-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dg-legend i { width: 16px; height: 11px; border-radius: 3px; border: 1.5px solid var(--tone); display: inline-block; }
+  .dg-legend i.dash { border-style: dashed; }
+  details.pc { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); margin-bottom: 8px; overflow: hidden; }
+  details.pc > summary { cursor: pointer; padding: 11px 14px; font-weight: 600; font-size: 13px; list-style: none; display: flex; align-items: center; gap: 9px; }
+  details.pc > summary::-webkit-details-marker { display: none; }
+  details.pc > summary::before { content: "\25B8"; color: var(--accent); font-size: 11px; transition: transform .15s ease; }
+  details.pc[open] > summary::before { transform: rotate(90deg); }
+  details.pc > summary:hover { background: var(--bg-sunken); }
+  details.pc > summary .pc-tag { margin-left: auto; font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); font-weight: 400; }
+  details.pc .pc-body { padding: 0 14px 14px; }
+  .lstack { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg-raised); }
+  .lrow { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-left: 3px solid var(--tone, var(--platform)); }
+  .lrow + .lrow { border-top: 1px solid var(--line); }
+  .lrow .lnum { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); width: 15px; flex: none; }
+  .lrow .lname { font-weight: 600; font-size: 12.5px; }
+  .lrow .lname small { display: block; font-weight: 400; font-size: 10.5px; color: var(--ink-faint); font-family: var(--mono); margin-top: 2px; }
+  .lrow .lmeta { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .lrow .lowner { font-size: 10.5px; color: var(--ink-faint); white-space: nowrap; }
+  .lbadge { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tone, var(--platform)); color: var(--tone, var(--platform)); white-space: nowrap; }
+  @media (max-width: 560px) { .lrow .lowner { display: none; } }
+  .crefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 18px; }
+  .cref { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--platform)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 16px 16px; display: flex; flex-direction: column; }
+  .cref-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 9px; margin-bottom: 9px; }
+  .cref-h .cref-n { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); flex: none; }
+  .cref-h h3 { font-size: 14.5px; font-weight: 660; margin: 0; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
+  .cref-h .cref-tag { margin-left: auto; font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--tone, var(--platform)); color: var(--tone, var(--platform)); white-space: nowrap; flex: none; }
+  .cref-def { font-size: 12px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 8px; }
+  .cref-def b, .cref-l { color: var(--ink-faint); font-weight: 600; }
+  .cref-l { display: block; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .cref-resp { margin-bottom: 9px; }
+  .cref-resp ul { margin: 0; padding-left: 15px; }
+  .cref-resp li { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
+  .cref-own { font-size: 11px; color: var(--ink-faint); margin-bottom: 10px; }
+  .cref-own b { color: var(--ink-soft); font-weight: 600; }
+  .cref-rel { font-size: 11px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 10px; }
+  .cref-rel .cref-rl { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-right: 6px; }
+  .cref-rel b { color: var(--ink-soft); font-weight: 600; }
+  .cref-q { margin-top: auto; font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 9px; }
+  .cref-q .cref-ql { display: block; font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--accent)); font-weight: 600; margin-bottom: 3px; }
+  .cref-say { margin-top: 9px; font-size: 11.5px; font-style: italic; color: var(--ink-soft); line-height: 1.5; }
+  .cref-say::before { content: "\201C"; }
+  .cref-say::after { content: "\201D"; }
+  /* Architecture Decisions */
+  .dseps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .dsep { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 17px 19px 18px; display: flex; flex-direction: column; }
+  .dsep.span2 { grid-column: 1 / -1; }
+  .dsep-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 10px; }
+  .dsep-h .dsep-n { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); flex: none; }
+  .dsep-h h3 { font-size: 15px; font-weight: 660; margin: 0; line-height: 1.2; }
+  .dsep-h .dsep-probe { margin-left: auto; font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-faint); white-space: nowrap; }
+  .dsep-q { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; margin: 7px 0 14px; }
+  .dsep-cols { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 10px; }
+  .dsep-side { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--platform)); border-radius: 8px; background: var(--bg-sunken); padding: 11px 13px; }
+  .dsep-side .sl { display: block; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--platform)); font-weight: 600; margin-bottom: 7px; }
+  .dsep-side ul { margin: 0; padding-left: 15px; }
+  .dsep-side li { font-size: 11.5px; color: var(--ink-soft); line-height: 1.55; }
+  .dsep-side li b { color: var(--ink); font-weight: 640; }
+  .dsep-vs { align-self: center; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+  .dsep-say { margin-top: 13px; font-size: 12px; color: var(--ink-soft); line-height: 1.55; border-top: 1px solid var(--line); padding-top: 10px; }
+  .dsep-say b { color: var(--ink); font-weight: 640; }
+  @media (max-width: 760px) { .dseps { grid-template-columns: 1fr; } .dsep-cols { grid-template-columns: 1fr; } .dsep-vs { justify-self: start; } }
+  /* Config distribution flow */
+  .cflow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 16px 0 6px; }
+  .cflow .cf { flex: 1 1 130px; border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--platform)); border-radius: 8px; background: var(--bg-raised); padding: 9px 11px; }
+  .cflow .cf .cft { font-weight: 640; font-size: 12px; }
+  .cflow .cf .cfd { color: var(--ink-faint); font-size: 10.5px; margin-top: 3px; line-height: 1.45; }
+  .cflow .cfa { align-self: center; color: var(--ink-faint); font-size: 17px; flex: 0 0 auto; }
+  @media (max-width: 640px) { .cflow { flex-direction: column; } .cflow .cfa { transform: rotate(90deg); align-self: flex-start; margin-left: 14px; } }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 16px; }
+  .pgrid .p { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 11px 13px; display: flex; gap: 9px; align-items: baseline; }
+  .pgrid .p .pn { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); flex: none; }
+  .pgrid .p .pt { font-size: 13px; font-weight: 640; line-height: 1.25; }
+  .pgrid .p .pt small { display: block; font-weight: 400; font-size: 11px; color: var(--ink-faint); margin-top: 3px; }
+  .bnote { margin-top: 8px; font-size: 11.5px; color: var(--ink-faint); font-style: italic; }
+  .obs-q { font-size: 12px; color: var(--accent); font-style: italic; margin: 2px 0 10px; }
+  .subh { font-size: 14px; font-weight: 660; margin: 30px 0 12px; letter-spacing: -0.01em; }
+  .subtabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-sunken); flex-wrap: wrap; }
+  .subtab { appearance: none; border: none; background: none; cursor: pointer; font-family: var(--sans); font-size: 14px; font-weight: 560; color: var(--ink-faint); padding: 8px 18px; border-radius: 999px; white-space: nowrap; }
+  .subtab:hover { color: var(--ink); }
+  .subtab[aria-selected="true"] { background: var(--bg-raised); color: var(--accent); box-shadow: 0 1px 2px rgba(20,23,31,0.08); }
+  .subtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .subpanel { display: none; }
+  .subpanel.active { display: block; }
+  .subpanel > section:first-child { padding-top: 24px; }
+  .autofit { display: grid; grid-template-columns: repeat(auto-fit, minmax(184px, 1fr)); gap: 14px; }
+  .obs-tools { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); line-height: 1.55; }
+  .gate.final { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .gate.final::before { color: rgba(255,255,255,0.7); }
+
+  /* ============================================================
+     Portfolio additions — three PM organisations + the GPM
+     evidence  = Evidence Intelligence   (maps to --product tone)
+     knowledge = Knowledge Intelligence  (maps to --business tone)
+     platform  = AI Platform             (maps to --platform tone)
+     gpm       = Group Product Manager   (new tone)
+     ============================================================ */
+  :root {
+    --evidence: #0e9a8a; --evidence-bg: #dff4f1;
+    --knowledge: #b5811b; --knowledge-bg: #f6ecd6;
+    --gpm: #a3455e; --gpm-bg: #f8e6ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --evidence: #4ccbba; --evidence-bg: #0f2d2a;
+      --knowledge: #dcaf52; --knowledge-bg: #2e2611;
+      --gpm: #ef8ab5; --gpm-bg: #35131f;
+    }
+  }
+  :root[data-theme="light"] {
+    --evidence: #0e9a8a; --evidence-bg: #dff4f1;
+    --knowledge: #b5811b; --knowledge-bg: #f6ecd6;
+    --gpm: #a3455e; --gpm-bg: #f8e6ec;
+  }
+  :root[data-theme="dark"] {
+    --evidence: #4ccbba; --evidence-bg: #0f2d2a;
+    --knowledge: #dcaf52; --knowledge-bg: #2e2611;
+    --gpm: #ef8ab5; --gpm-bg: #35131f;
+  }
+
+  .principle b.e { color: var(--evidence); }
+  .principle b.k { color: var(--knowledge); }
+  .principle b.g { color: var(--gpm); }
+
+  /* ownership columns — four-org variants */
+  .own.four { grid-template-columns: repeat(4, 1fr); }
+  .col.e .col-head { border-top: 3px solid var(--evidence); } .col.e .who::before { background: var(--evidence); } .col.e .kw { color: var(--evidence); } .col.e li::before { color: var(--evidence); }
+  .col.k .col-head { border-top: 3px solid var(--knowledge); } .col.k .who::before { background: var(--knowledge); } .col.k .kw { color: var(--knowledge); } .col.k li::before { color: var(--knowledge); }
+  .col.g .col-head { border-top: 3px solid var(--gpm); } .col.g .who::before { background: var(--gpm); } .col.g .kw { color: var(--gpm); } .col.g li::before { color: var(--gpm); }
+  @media (max-width: 1000px) { .own.four { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .own.four { grid-template-columns: 1fr; } }
+
+  table.matrix th.e, table.matrix td.e { --tone: var(--evidence); }
+  table.matrix th.k, table.matrix td.k { --tone: var(--knowledge); }
+  table.matrix th.g, table.matrix td.g { --tone: var(--gpm); }
+  table.matrix thead th.e { color: var(--evidence); }
+  table.matrix thead th.k { color: var(--knowledge); }
+  table.matrix thead th.g { color: var(--gpm); }
+
+  /* ---- value-chain spine (Exec summary) ---- */
+  .spine { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+  .spine-col { display: flex; flex-direction: column; }
+  .tier { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 17px; }
+  .tier .tt { font-weight: 660; font-size: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tier .tt .role { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tone, var(--accent)); border: 1px solid var(--line); padding: 1px 8px; border-radius: 999px; }
+  .tier .tc { margin-top: 6px; font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .tier .tchips { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tier .tchips span { font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  .tier-arrow { text-align: center; color: var(--ink-faint); font-size: 15px; line-height: 1.5; padding: 3px 0; }
+  @media (max-width: 900px) { .spine { grid-template-columns: 1fr; } }
+
+  /* ---- question triptych (Strategy) ---- */
+  .qcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .qcard { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 18px 20px; display: flex; flex-direction: column; }
+  .qcard .qwho { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); }
+  .qcard .qq { font-size: 20px; font-weight: 640; letter-spacing: -0.015em; margin: 8px 0 10px; line-height: 1.2; }
+  .qcard .qd { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .qcard .qfoot { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); border-top: 1px solid var(--line); margin-top: 14px; }
+  @media (max-width: 800px) { .qcards { grid-template-columns: 1fr; } }
+
+  /* ---- org tree (Portfolio) ---- */
+  .tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .tree-root { border: 1.5px solid var(--gpm); border-radius: 10px; background: var(--gpm-bg); padding: 13px 24px; text-align: center; min-width: 280px; }
+  .tree-root .r1 { font-weight: 680; font-size: 15px; color: var(--gpm); }
+  .tree-root .r2 { font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+  .tree-stem { width: 1.5px; height: 22px; background: var(--line-strong); }
+  .tree-bar { width: 100%; max-width: 760px; height: 1.5px; background: var(--line-strong); }
+  .tree-kids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  .tree-kid { border: 1.5px solid var(--tone); border-radius: 10px; background: var(--bg-raised); padding: 14px 16px; }
+  .tree-kid .k1 { font-weight: 660; font-size: 14.5px; color: var(--tone); }
+  .tree-kid .k2 { font-size: 11.5px; color: var(--ink-faint); font-family: var(--mono); margin-top: 4px; }
+  .tree-kid ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .tree-kid li { font-size: 12px; color: var(--ink-soft); padding-left: 13px; position: relative; line-height: 1.45; }
+  .tree-kid li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 2px; background: var(--tone); }
+  .tree-stems { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .tree-stems i { justify-self: center; width: 1.5px; height: 20px; background: var(--line-strong); display: block; }
+  @media (max-width: 800px) { .tree-kids, .tree-stems { grid-template-columns: 1fr; } .tree-stems { display: none; } .tree-bar { display: none; } }
+
+  /* ---- interaction model (signature page) ---- */
+  .imodel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-sunken); padding: 22px; }
+  .iflow { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 620px; margin: 0 auto; }
+  .inode { border: 1.5px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-raised); padding: 13px 17px; }
+  .inode .in { font-weight: 660; font-size: 14px; color: var(--tone, var(--accent)); }
+  .inode .id { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.5; }
+  .inode.artefact { border-style: dashed; background: var(--bg-sunken); }
+  .inode.artefact .in { color: var(--ink); }
+  .iedge { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+  .iedge .iline { width: 1.5px; height: 14px; background: var(--line-strong); }
+  .iedge .ilabel { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); padding: 3px 0; }
+  .iedge .iarrow { color: var(--ink-faint); font-size: 13px; line-height: 1; }
+  .irule { border: 0; border-top: 1px dashed var(--line-strong); margin: 24px 0 20px; }
+  .ibase { border: 1.5px solid var(--platform); border-radius: 10px; background: var(--bg-raised); padding: 15px 18px; }
+  .ibase .ibh { font-weight: 660; font-size: 14px; color: var(--platform); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .ibase .ibh small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 400; }
+  .ibase .ibgrid { margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ibase .ibgrid span { font-family: var(--mono); font-size: 11.5px; text-align: center; padding: 7px 6px; border-radius: 7px; background: var(--platform-bg); color: var(--platform); border: 1px solid var(--line); }
+  .ibase .ibfoot { margin-top: 11px; font-size: 12px; color: var(--ink-faint); text-align: center; }
+  @media (max-width: 640px) { .ibase .ibgrid { grid-template-columns: repeat(2, 1fr); } .imodel { padding: 16px 12px; } }
+
+  /* ---- capability map ---- */
+  .cmap { display: flex; flex-direction: column; gap: 0; }
+  .cband { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 18px; }
+  .cband .cbh { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; margin-bottom: 11px; }
+  .cband .cbh b { font-size: 15px; font-weight: 660; color: var(--tone, var(--accent)); }
+  .cband .cbh small { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .cband .cbg { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .cchip { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-sunken); padding: 9px 11px; }
+  .cchip .cn { font-size: 12.5px; font-weight: 620; }
+  .cchip .cd { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 3px; line-height: 1.45; }
+  .cband-arrow { text-align: center; color: var(--ink-faint); font-size: 15px; padding: 5px 0; }
+
+  /* ---- journey stage ownership strip ---- */
+  .jstages { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 4px 0 16px; }
+  .jstage { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-sunken); padding: 10px 12px; }
+  .jstage .js1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); }
+  .jstage .js2 { font-size: 12.5px; font-weight: 620; margin-top: 4px; line-height: 1.3; }
+  .jstage .js3 { font-size: 11px; color: var(--ink-faint); margin-top: 3px; line-height: 1.45; }
+
+  /* ---- roadmap horizons ---- */
+  .horizons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .hz { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+  .hz-h { padding: 12px 15px; border-bottom: 1px solid var(--line); border-top: 3px solid var(--hzt, var(--accent)); }
+  .hz-h .h1 { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hzt, var(--accent)); }
+  .hz-h .h2 { font-weight: 660; font-size: 15px; margin-top: 3px; }
+  .hz-h .h3 { font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; }
+  .hz-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 13px; }
+  .hz-grp .g1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); margin-bottom: 5px; }
+  .hz-grp ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .hz-grp li { font-size: 12.5px; color: var(--ink-soft); padding-left: 13px; position: relative; line-height: 1.45; }
+  .hz-grp li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  @media (max-width: 860px) { .horizons { grid-template-columns: 1fr; } }
+
+  /* ---- metric tiles ---- */
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .mtile { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 13px 15px; }
+  .mtile .mn { font-size: 13.5px; font-weight: 640; line-height: 1.3; }
+  .mtile .mdef { font-size: 11.5px; color: var(--ink-soft); margin-top: 5px; line-height: 1.5; }
+  .mtile .mtar { margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--tone, var(--accent)); border-top: 1px solid var(--line); padding-top: 7px; }
+
+  /* ---- investment ---- */
+  .inv { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .icard { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 17px; display: flex; flex-direction: column; }
+  .icard-h { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 7px; }
+  .icard-h h3 { margin: 0; font-size: 14.5px; font-weight: 660; }
+  .prio { margin-left: auto; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .prio.now { color: #fff; background: var(--evidence); }
+  .prio.next { color: var(--knowledge); background: var(--knowledge-bg); border: 1px solid var(--knowledge); }
+  .prio.future { color: var(--ink-faint); background: var(--bg-sunken); border: 1px solid var(--line-strong); }
+  .icard .iwhy { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+  .icard .ifoot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 12px; font-size: 11.5px; color: var(--ink-faint); }
+  .icard .ifoot b { color: var(--ink-soft); font-weight: 600; }
+
+  /* ---- appendix pipeline ---- */
+  .apipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .apipe .an { flex: 1 1 120px; border: 1.5px solid var(--tone, var(--platform)); border-radius: 9px; background: var(--bg-raised); padding: 11px 12px; }
+  .apipe .an .t { font-weight: 640; font-size: 12.5px; color: var(--tone, var(--platform)); }
+  .apipe .an .d { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+  .apipe .ax { align-self: center; color: var(--ink-faint); font-size: 14px; flex: none; }
+  @media (max-width: 700px) { .apipe { flex-direction: column; } .apipe .ax { transform: rotate(90deg); align-self: flex-start; margin-left: 16px; } }
+
+  /* ---- flow reversal (nav / strategy) ---- */
+  .revflow { display: flex; flex-direction: column; gap: 0; max-width: 460px; }
+  .revflow .rf { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-raised); padding: 9px 13px; font-size: 13px; font-weight: 600; display: flex; align-items: baseline; gap: 10px; }
+  .revflow .rf small { font-weight: 400; font-size: 11px; color: var(--ink-faint); font-family: var(--mono); margin-left: auto; }
+  .revflow .rfa { text-align: center; color: var(--ink-faint); font-size: 12px; line-height: 1.5; padding: 2px 0; }
+
+  .callout { margin-top: 18px; padding: 15px 18px; border-left: 3px solid var(--gpm); background: var(--gpm-bg); border-radius: 0 var(--radius) var(--radius) 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; max-width: 78ch; }
+  .callout b { color: var(--ink); font-weight: 640; }
+
+  /* ---- journeys: chips inside flow nodes + wide flow ---- */
+  .iflow.wide { max-width: 760px; }
+  .inode .ichips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .inode .ichips span { font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  .inode .isub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); margin-top: 9px; }
+  .inode.customer { border-width: 2px; text-align: center; }
+  .inode.customer .in { font-size: 15px; }
+  .inode.customer .iq { font-size: 15px; font-style: italic; color: var(--ink); margin-top: 5px; }
+
+  /* ---- journey header block ---- */
+  .jhead { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 18px; margin-bottom: 18px; }
+  .jhead .jgoal-l { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); }
+  .jhead .jgoal { font-size: 16px; font-weight: 620; margin-top: 5px; line-height: 1.35; }
+  .jhead .jctx { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.55; max-width: 78ch; }
+
+  /* ---- compact horizontal journey chain ---- */
+  .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .chain .cnode { flex: 1 1 130px; border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 9px; background: var(--bg-raised); padding: 10px 12px; }
+  .chain .cnode .cn1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--accent)); }
+  .chain .cnode .cn2 { font-size: 12.5px; font-weight: 620; margin-top: 4px; line-height: 1.3; }
+  .chain .cnode .cn3 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.5; }
+  .chain .cax { align-self: center; color: var(--ink-faint); font-size: 14px; flex: none; }
+  @media (max-width: 760px) { .chain { flex-direction: column; } .chain .cax { transform: rotate(90deg); align-self: flex-start; margin-left: 16px; } }
+
+  /* ---- personas ---- */
+  .personas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .persona { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 18px 20px; display: flex; flex-direction: column; gap: 13px; }
+  .persona-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .persona-h h3 { margin: 0; font-size: 16px; font-weight: 660; }
+  .persona-h .ptag { margin-left: auto; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tone, var(--accent)); color: var(--tone, var(--accent)); white-space: nowrap; }
+  .persona .pquote { font-size: 13.5px; font-style: italic; color: var(--ink); line-height: 1.5; border-left: 3px solid var(--tone, var(--accent)); padding-left: 12px; }
+  .pfacets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pfacet .pl { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); margin-bottom: 5px; }
+  .pfacet ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .pfacet li { font-size: 12px; color: var(--ink-soft); padding-left: 12px; position: relative; line-height: 1.45; }
+  .pfacet li::before { content: ""; position: absolute; left: 0; top: 6.5px; width: 5px; height: 5px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  .puses { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+  .puses span { font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  @media (max-width: 900px) { .personas { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pfacets { grid-template-columns: 1fr; } }
+
+  /* ---- today / future state ---- */
+  .tf { display: grid; grid-template-columns: 1fr 46px 1fr; gap: 14px; align-items: stretch; }
+  .tfbox { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 16px 18px; }
+  .tfbox .tfl { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tone, var(--accent)); }
+  .tfbox .tfh { font-size: 15px; font-weight: 660; margin-top: 5px; line-height: 1.3; }
+  .tfbox ul { margin: 11px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .tfbox li { font-size: 13px; color: var(--ink-soft); padding-left: 14px; position: relative; line-height: 1.45; }
+  .tfbox li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  .tfarrow { align-self: center; text-align: center; color: var(--ink-faint); font-size: 20px; }
+  @media (max-width: 760px) { .tf { grid-template-columns: 1fr; } .tfarrow { transform: rotate(90deg); } }
+
+  /* ---- AI maturity model ---- */
+  .mat { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .mlev { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 15px; display: flex; flex-direction: column; }
+  .mlev .ml { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone, var(--accent)); }
+  .mlev .mt { font-size: 14.5px; font-weight: 660; margin-top: 5px; line-height: 1.25; }
+  .mlev .md { font-size: 12px; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
+  .mlev .mw { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 13px; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.5; }
+  .mlev.here { background: var(--bg-sunken); box-shadow: inset 0 0 0 1.5px var(--tone, var(--accent)); }
+  @media (max-width: 1000px) { .mat { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .mat { grid-template-columns: 1fr; } }
+
+  /* ---- capability evolution ---- */
+  .evo { display: flex; flex-direction: column; gap: 12px; }
+  .evorow { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center; border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 16px; }
+  .evorow .eo b { font-size: 14.5px; font-weight: 660; color: var(--tone, var(--accent)); display: block; line-height: 1.25; }
+  .evorow .eo small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); display: block; margin-top: 5px; line-height: 1.5; }
+  .evosteps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .evostep { flex: 1 1 150px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-sunken); padding: 9px 11px; }
+  .evostep.now { background: var(--bg-raised); border-color: var(--tone, var(--accent)); }
+  .evostep .e1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); }
+  .evostep.now .e1 { color: var(--tone, var(--accent)); }
+  .evostep .e2 { font-size: 12.5px; font-weight: 620; margin-top: 4px; line-height: 1.35; }
+  .evostep .e3 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+  .evoax { align-self: center; color: var(--ink-faint); font-size: 13px; flex: none; }
+  @media (max-width: 900px) { .evorow { grid-template-columns: 1fr; align-items: start; } .evosteps { flex-direction: column; } .evoax { transform: rotate(90deg); align-self: flex-start; margin-left: 14px; } }
+
+  /* ---- business outcomes ---- */
+  .outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; }
+  .outcome { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-raised); padding: 11px 13px; }
+  .outcome .o1 { font-size: 13px; font-weight: 640; line-height: 1.3; }
+  .outcome .o2 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+
+  /* ---- portfolio scope boundary: consuming products outside the AI portfolio ---- */
+  .inode.external { border-style: dashed; background: var(--bg-sunken); }
+  .inode.external .in { color: var(--ink); }
+  .extag { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-faint); margin-left: 8px; vertical-align: middle; white-space: nowrap; font-weight: 400; }
+  .boundary { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+  .boundary::before, .boundary::after { content: ""; flex: 1; height: 0; border-top: 1.5px dashed var(--line-strong); }
+  .boundary span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-faint); white-space: nowrap; }
+  .tier.external { border-style: dashed; border-left-style: solid; background: var(--bg-sunken); }
+
+  /* ---- peer GPM org row ---- */
+  .peers { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 8px; }
+  .peer { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--runtime)); border-radius: 8px; background: var(--bg-raised); padding: 11px 12px; }
+  .peer .p1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .peer .p2 { font-size: 12.5px; font-weight: 640; margin-top: 4px; line-height: 1.3; }
+  .peer .p3 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+  .peer.ours { border-color: var(--gpm); box-shadow: inset 0 0 0 1.5px var(--gpm); background: var(--gpm-bg); }
+  .peer.ours .p1, .peer.ours .p2 { color: var(--gpm); }
+
+  /* ---- portfolio risks ---- */
+  .sev { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .sev.high { color: #fff; background: var(--gpm); }
+  .sev.med { color: var(--knowledge); background: var(--knowledge-bg); border: 1px solid var(--knowledge); }
+  .sev.low { color: var(--ink-faint); background: var(--bg-sunken); border: 1px solid var(--line-strong); }
+  .risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .risk { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 17px; display: flex; flex-direction: column; }
+  .risk-h { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 8px; }
+  .risk-h h3 { margin: 0; font-size: 14.5px; font-weight: 660; }
+  .risk-h .sev { margin-left: auto; }
+  .risk .rwhat { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+  .risk .rmit { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 12px; font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+  .risk .rmit b { color: var(--ink); font-weight: 640; }
+  .risk .rown { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 7px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ---- glossary ---- */
+  .gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .gterm { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-raised); padding: 11px 14px; }
+  .gterm .gt { font-size: 13px; font-weight: 640; line-height: 1.3; }
+  .gterm .gd { font-size: 12px; color: var(--ink-soft); margin-top: 5px; line-height: 1.55; }
+  .gterm .gd b { color: var(--ink); font-weight: 620; }
+
+  /* ---- talk tracks ---- */
+  .track { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-sunken); padding: 18px 20px; margin-bottom: 14px; }
+  .track .trh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .track .trh b { font-size: 15.5px; font-weight: 660; color: var(--tone, var(--accent)); }
+  .track .trh small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+  .track p { margin: 0 0 11px; font-size: 14.5px; line-height: 1.68; color: var(--ink-soft); max-width: 76ch; }
+  .track p:last-child { margin-bottom: 0; }
+  .track b.hl { color: var(--ink); font-weight: 640; }
+  .track p b.hl { color: var(--ink); font-weight: 640; }
+  .beats { display: flex; flex-direction: column; gap: 12px; }
+  .beat { display: grid; grid-template-columns: 152px 1fr; gap: 18px; border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 16px 18px; align-items: start; }
+  .beat .bh .bn { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+  .beat .bh b { display: block; font-size: 15.5px; font-weight: 660; color: var(--tone, var(--accent)); margin-top: 4px; line-height: 1.25; }
+  .beat .bh .bt { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 6px; }
+  .beat .bs { font-size: 14px; color: var(--ink-soft); line-height: 1.68; }
+  .beat .bs b { color: var(--ink); font-weight: 640; }
+  .beat .bland { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-faint); }
+  .beat .bland b { color: var(--tone, var(--accent)); font-weight: 640; }
+  @media (max-width: 720px) { .beat { grid-template-columns: 1fr; gap: 10px; } }
+  .qa { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 16px; }
+  .qa + .qa { margin-top: 10px; }
+  .qa .qq2 { font-size: 14px; font-weight: 640; line-height: 1.4; }
+  .qa .qa2 { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; margin-top: 8px; }
+  .qa .qa2 b { color: var(--ink); font-weight: 640; }
+
+  /* ===================== EXECUTIVE BRIEF ===================== */
+  body { background: var(--bg-sunken); }
+  .deck { max-width: 1060px; margin: 0 auto; padding: 32px 20px 80px; }
+  .slide { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 14px; padding: 40px 44px 44px; margin-bottom: 22px; position: relative; }
+  .slide-num { position: absolute; top: 20px; right: 26px; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.08em; }
+  .slide .eyebrow { margin-bottom: 10px; }
+  .slide h2 { font-size: clamp(22px, 3.2vw, 30px); letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 660; text-wrap: balance; }
+  .slide .sub { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 26px; max-width: 74ch; line-height: 1.6; }
+  .slide .takeaway { margin-top: 26px; padding: 15px 18px; border-left: 3px solid var(--gpm); background: var(--gpm-bg); border-radius: 0 10px 10px 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+  .slide .takeaway b { color: var(--ink); font-weight: 660; }
+  .cover { background: var(--bg-raised); text-align: left; padding: 72px 44px 60px; }
+  .cover h1 { font-size: clamp(30px, 5.4vw, 50px); line-height: 1.06; letter-spacing: -0.025em; margin: 0 0 20px; font-weight: 680; text-wrap: balance; }
+  .cover .lede { font-size: clamp(16px, 2.2vw, 19px); color: var(--ink-soft); max-width: 62ch; line-height: 1.6; margin: 0 0 30px; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 9px; margin-top: 28px; }
+  .toc a { text-decoration: none; border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-sunken); padding: 10px 13px; display: block; color: inherit; }
+  .toc a:hover { background: var(--bg-raised); }
+  .toc .tn { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); }
+  .toc .tt { font-size: 13px; font-weight: 620; margin-top: 3px; line-height: 1.3; }
+  .big { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .bigstat { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-sunken); padding: 15px 17px; }
+  .bigstat .bn { font-size: 26px; font-weight: 680; letter-spacing: -0.02em; color: var(--tone, var(--accent)); line-height: 1.1; }
+  .bigstat .bl { font-size: 12.5px; color: var(--ink-soft); margin-top: 7px; line-height: 1.45; }
+  .deck-footer { text-align: center; color: var(--ink-faint); font-size: 12.5px; padding: 10px 0 0; line-height: 1.7; }
+  @media print {
+    body { background: #fff; }
+    .deck { max-width: none; padding: 0; }
+    .slide { break-after: page; page-break-after: always; border: none; border-radius: 0; margin: 0; padding: 28px 24px; min-height: 0; }
+    .slide:last-of-type { break-after: auto; page-break-after: auto; }
+    .toc a:hover { background: none; }
+  }
+  @media (max-width: 640px) { .slide, .cover { padding: 28px 22px; } }
+
+  /* ---- presentation density: icon pillars ---- */
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .pillar { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-sunken); padding: 17px 19px; }
+  .pillar .pi { font-size: 25px; line-height: 1; }
+  .pillar .pt { font-size: 15.5px; font-weight: 660; margin-top: 11px; letter-spacing: -0.012em; line-height: 1.25; }
+  .pillar .pd { font-size: 12.5px; color: var(--ink-faint); margin-top: 6px; line-height: 1.45; }
+
+  /* ---- speaker notes: screen only ---- */
+  .deck-toolbar { position: sticky; top: 0; z-index: 30; margin: -32px -20px 22px; padding: 11px 20px; background: color-mix(in srgb, var(--bg-sunken) 90%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .deck-toolbar .dt-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+  .deck-toolbar button { appearance: none; cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--ink-soft); }
+  .deck-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+  .deck-toolbar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .notes { margin-top: 24px; border-top: 1px dashed var(--line-strong); padding-top: 15px; }
+  .notes > summary { cursor: pointer; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); list-style: none; display: flex; align-items: center; gap: 9px; }
+  .notes > summary::-webkit-details-marker { display: none; }
+  .notes > summary::before { content: "\25B8"; color: var(--accent); font-size: 10px; transition: transform .15s ease; }
+  .notes[open] > summary::before { transform: rotate(90deg); }
+  .notes > summary:hover { color: var(--ink); }
+  .notes .nbody { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.68; max-width: 74ch; }
+  .notes .nbody p { margin: 0 0 11px; }
+  .notes .nbody p:last-child { margin-bottom: 0; }
+  .notes .nbody b { color: var(--ink); font-weight: 640; }
+  .notes .nbody em { color: var(--ink); font-style: italic; }
+  body.notes-off .notes { display: none; }
+  @media print { .notes, .deck-toolbar, .prep { display: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <div class="deck-toolbar">
+    <span class="dt-label">Executive Brief &#183; 13 pages</span>
+    <button id="toggle-notes" aria-pressed="true">Speaker notes on</button>
+    <span class="dt-label">notes never print</span>
+  </div>
+
+  <!-- ===== COVER ===== -->
+  <div class="slide cover">
+    <p class="eyebrow">Executive Brief &#183; 13 pages &#183; 30&#8211;45 minutes</p>
+    <h1>Enterprise AI Product Portfolio &amp; Operating Model</h1>
+    <p class="lede">
+      Two intelligence products. One AI platform. One Group Product Manager.
+      And a scope boundary drawn deliberately, so AI stays horizontal and reusable.
+    </p>
+    <p class="principle" style="max-width:74ch">
+      <b class="e">Evidence Intelligence</b> answers <i>what happened</i> &#183;
+      <b class="k">Knowledge Intelligence</b> answers <i>how things connect</i> &#183;
+      <b class="h">the AI Platform</b> defines <i>how AI is built</i> &#183;
+      <b class="g">the GPM &#8212; AI</b> owns <i>the portfolio and how it reaches customers</i>.
+    </p>
+    <div class="toc">
+      <a href="#s1" style="--tone:var(--gpm)"><div class="tn">01</div><div class="tt">The problem</div></a>
+      <a href="#s2" style="--tone:var(--gpm)"><div class="tn">02</div><div class="tt">Who we build for</div></a>
+      <a href="#s3" style="--tone:var(--gpm)"><div class="tn">03</div><div class="tt">The portfolio</div></a>
+      <a href="#s4" style="--tone:var(--runtime)"><div class="tn">04</div><div class="tt">Where the portfolio stops</div></a>
+      <a href="#s5" style="--tone:var(--evidence)"><div class="tn">05</div><div class="tt">Three questions</div></a>
+      <a href="#s6" style="--tone:var(--knowledge)"><div class="tn">06</div><div class="tt">How value flows</div></a>
+      <a href="#s7" style="--tone:var(--knowledge)"><div class="tn">07</div><div class="tt">A value stream</div></a>
+      <a href="#s8" style="--tone:var(--evidence)"><div class="tn">08</div><div class="tt">Capability map</div></a>
+      <a href="#s9" style="--tone:var(--platform)"><div class="tn">09</div><div class="tt">The AI Platform</div></a>
+      <a href="#s10" style="--tone:var(--knowledge)"><div class="tn">10</div><div class="tt">Ownership</div></a>
+      <a href="#s11" style="--tone:var(--platform)"><div class="tn">11</div><div class="tt">Roadmap &amp; maturity</div></a>
+      <a href="#s12" style="--tone:var(--gpm)"><div class="tn">12</div><div class="tt">Metrics &amp; investment</div></a>
+      <a href="#s13" style="--tone:var(--gpm)"><div class="tn">13</div><div class="tt">Risks</div></a>
+    </div>
+    <details class="notes" open>
+      <summary>Speaker notes &#183; how to use this</summary>
+      <div class="nbody">
+        <p><b>The slides are deliberately sparse.</b> Nobody reads paragraphs while listening to you. Each page carries the visual and one bolded line; everything else is yours to say. These notes are what you say &#8212; they never appear in print or PDF export.</p>
+        <p><b>Three versions of the same story.</b> The 60-second, 5-minute and whiteboard versions live in the companion <b>Talk Tracks</b> file. Use this brief for the 30&#8211;45-minute version, and pages 03, 04 and 05 alone if the conversation goes to a whiteboard.</p>
+        <p><b>To send it ahead:</b> Cmd-P &#8594; Save as PDF. One slide per page, notes stripped.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 01 PROBLEM ===== -->
+  <div class="slide" id="s1">
+    <div class="slide-num">01</div>
+    <p class="eyebrow">The problem</p>
+    <h2>Investigative capacity is bounded by human reading speed. Evidence volume is bounded by nothing.</h2>
+    <div class="tf">
+      <div class="tfbox" style="--tone:var(--runtime)">
+        <div class="tfl">Today</div>
+        <div class="tfh">Evidence arrives faster than anyone can read it</div>
+        <ul>
+          <li>Millions of documents per matter</li>
+          <li>Manual review, linearly priced</li>
+          <li>Connections found by memory and spreadsheet</li>
+          <li>Months to a conclusion</li>
+        </ul>
+      </div>
+      <div class="tfarrow">&#8594;</div>
+      <div class="tfbox" style="--tone:var(--gpm)">
+        <div class="tfl">Future state</div>
+        <div class="tfh">The case assembles itself; the investigator judges it</div>
+        <ul>
+          <li>Connected from the first hour</li>
+          <li>AI-assisted triage and extraction</li>
+          <li>Relationships surfaced before anyone searches</li>
+          <li>Hours to a credible, evidence-backed picture</li>
+        </ul>
+      </div>
+    </div>
+    <div class="takeaway"><b>Every investigation should start with a connected picture, not a pile of documents.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>Open here, not with AI. <em>&#8220;Adding reviewers is linear. The volume is not. That gap widens every single year, and it is the entire reason this portfolio exists.&#8221;</em></p>
+        <p>If they push on scale, the concrete version: a mid-size financial crime matter is four million items and a ten-day regulatory clock. You cannot staff your way out of that.</p>
+        <p><b>The trap to avoid:</b> do not let this become a conversation about model capability. The problem is not that models are not good enough &#8212; it is that evidence volume is unbounded and human attention is not. That framing is what makes the rest of the portfolio follow logically.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 02 CUSTOMERS ===== -->
+  <div class="slide" id="s2">
+    <div class="slide-num">02</div>
+    <p class="eyebrow">Customers</p>
+    <h2>Six personas. Eight jobs. One shared problem.</h2>
+    <div class="peers" style="margin-bottom:22px">
+      <div class="peer" style="--tone:var(--knowledge)"><div class="p1">Primary</div><div class="p2">Financial Crime Investigator</div></div>
+      <div class="peer" style="--tone:var(--platform)"><div class="p1">Primary</div><div class="p2">Cyber Investigator</div></div>
+      <div class="peer" style="--tone:var(--evidence)"><div class="p1">Primary</div><div class="p2">Legal Reviewer</div></div>
+      <div class="peer" style="--tone:var(--gpm)"><div class="p1">Primary</div><div class="p2">Fraud Investigator</div></div>
+      <div class="peer" style="--tone:var(--knowledge)"><div class="p1">Secondary</div><div class="p2">Regulator</div></div>
+      <div class="peer" style="--tone:var(--platform)"><div class="p1">Secondary</div><div class="p2">Law Enforcement</div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Customer question</th><th>Answered by</th></tr></thead>
+        <tbody>
+          <tr><td><span class="stk">&#8220;What evidence exists?&#8221;</span></td><td>Core Nuix Platform <span class="extag">outside</span></td></tr>
+          <tr><td><span class="stk">&#8220;What is important here?&#8221;</span></td><td>Evidence Intelligence</td></tr>
+          <tr><td><span class="stk">&#8220;Who is involved?&#8221;</span></td><td>Evidence Intelligence</td></tr>
+          <tr><td><span class="stk">&#8220;What does this say?&#8221;</span></td><td>Evidence Intelligence</td></tr>
+          <tr><td><span class="stk">&#8220;How are they connected?&#8221;</span></td><td>Knowledge Intelligence</td></tr>
+          <tr><td><span class="stk">&#8220;When did this happen?&#8221;</span></td><td>Knowledge Intelligence</td></tr>
+          <tr><td><span class="stk">&#8220;Is this suspicious?&#8221;</span></td><td>Knowledge Intelligence</td></tr>
+          <tr><td><span class="stk">&#8220;How do I defend this?&#8221;</span></td><td>Investigation Experience <span class="extag">outside</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway"><b>This portfolio answers jobs two to seven.</b> One and eight belong elsewhere &#8212; which is exactly why the boundaries fall where they do.</div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>Walk the right-hand column downward, not the left. <em>&#8220;Strip away the domain and all six personas are hiring us for the same eight jobs. Look at who answers them &#8212; that clustering is the org chart. We did not design the teams and then find the customers.&#8221;</em></p>
+        <p>Per persona, one line each if asked: financial crime has ten days and four million items &#183; cyber is live and needs scope before the next executive briefing &#183; legal must produce responsive and protect privileged, and defend both &#183; fraud sees a pattern, never a single suspicious document &#183; regulators test the firm's account against its records &#183; law enforcement needs it to survive court, including the method.</p>
+        <p><b>Why regulator and law enforcement are on here as secondary:</b> they are the two personas that drive sovereign residency and air-gapped deployment. Without them on the page, those constraints look like engineering preferences rather than customer requirements.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 03 PORTFOLIO SPINE ===== -->
+  <div class="slide" id="s3">
+    <div class="slide-num">03</div>
+    <p class="eyebrow">The portfolio</p>
+    <h2>Customers buy business outcomes, not models</h2>
+    <div class="spine-col" style="max-width:720px">
+      <div class="tier" style="--tone:var(--gpm)">
+        <div class="tt">Business Outcomes</div>
+        <div class="tchips"><span>court</span><span>regulator</span><span>fraud prevention</span><span>loss recovery</span><span>compliance</span></div>
+      </div>
+      <div class="tier-arrow">&#8593;</div>
+      <div class="tier" style="--tone:var(--gpm)">
+        <div class="tt">Customers</div>
+        <div class="tchips"><span>financial crime</span><span>cyber</span><span>legal</span><span>fraud</span><span>regulatory</span></div>
+      </div>
+      <div class="tier-arrow">&#8593;</div>
+      <div class="tier external" style="--tone:var(--runtime)">
+        <div class="tt">Investigation Experience <span class="extag">outside this portfolio</span></div>
+      </div>
+      <div class="tier-arrow">&#8593;</div>
+      <div class="tier" style="--tone:var(--evidence)">
+        <div class="tt">AI Products <span class="role">this portfolio</span></div>
+        <div class="tchips"><span>Evidence Intelligence</span><span>Knowledge Intelligence</span></div>
+      </div>
+      <div class="tier-arrow">&#8593;</div>
+      <div class="tier" style="--tone:var(--platform)">
+        <div class="tt">AI Platform <span class="role">this portfolio</span></div>
+        <div class="tchips"><span>models</span><span>RAG</span><span>GraphRAG</span><span>MCP</span><span>evaluation</span><span>governance</span></div>
+      </div>
+      <div class="tier-arrow">&#8593;</div>
+      <div class="tier external" style="--tone:var(--runtime)">
+        <div class="tt">Core Nuix Platform <span class="extag">outside this portfolio</span></div>
+      </div>
+    </div>
+    <div class="takeaway"><b>Every layer exists to make the layer above it faster to build and easier to trust.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>Build it bottom-up as you talk. <em>&#8220;Core Nuix collects and indexes. Our AI Platform makes model access, retrieval, evaluation and governance a solved problem. Evidence Intelligence turns indexed evidence into structured facts. Knowledge Intelligence turns those facts into a connected case. The Investigation Experience &#8212; which I do not own &#8212; presents it. And the customer buys none of those; they buy a filed report that the regulator accepts.&#8221;</em></p>
+        <p>The two dashed tiers are the point of the slide. Let someone ask about them &#8212; it sets up page 04 perfectly.</p>
+        <p><b>If challenged on why the platform sits alongside rather than under:</b> it has its own roadmap, its own KPIs and its own consumers. Drawing it as a substrate hides that it must be managed as a product in its own right.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 04 SCOPE ===== -->
+  <div class="slide" id="s4">
+    <div class="slide-num">04</div>
+    <p class="eyebrow">Scope</p>
+    <h2>This portfolio produces intelligence. It does not own the interface that presents it.</h2>
+    <div class="twobox" style="margin-bottom:22px">
+      <div class="box2" style="--tone:var(--gpm)">
+        <div class="lbl">I own</div>
+        <div class="cref-resp"><ul>
+          <li>Evidence Intelligence</li>
+          <li>Knowledge Intelligence</li>
+          <li>AI Platform</li>
+          <li>The AI contract and its versioning</li>
+          <li>AI integration strategy</li>
+          <li>AI investment and roadmap</li>
+        </ul></div>
+      </div>
+      <div class="box2" style="--tone:var(--runtime)">
+        <div class="lbl">I deliberately don't own</div>
+        <div class="cref-resp"><ul>
+          <li>Investigation workflow and UI</li>
+          <li>Dashboards, reporting, collaboration</li>
+          <li>Case management</li>
+          <li>Collection and processing</li>
+          <li>Engineering productivity tooling</li>
+          <li>The end-to-end customer experience</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="peers">
+      <div class="peer" style="--tone:var(--runtime)"><div class="p1">GPM</div><div class="p2">Investigation Experience</div></div>
+      <div class="peer ours"><div class="p1">GPM &#183; me</div><div class="p2">AI Portfolio</div></div>
+      <div class="peer" style="--tone:var(--runtime)"><div class="p1">GPM</div><div class="p2">Core Platform</div></div>
+      <div class="peer" style="--tone:var(--runtime)"><div class="p1">GPM</div><div class="p2">Collection</div></div>
+      <div class="peer" style="--tone:var(--runtime)"><div class="p1">GPM</div><div class="p2">Search</div></div>
+      <div class="peer" style="--tone:var(--runtime)"><div class="p1">GPM</div><div class="p2">Integrations</div></div>
+    </div>
+    <div class="takeaway"><b>Keeping AI horizontal is what lets it serve more than one consuming product.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>This is the maturity slide. <em>&#8220;The most common way a horizontal AI organisation fails is by quietly absorbing adjacent work &#8212; a screen here, a workflow there &#8212; until it is a feature team that also happens to run models. So I write down what I don't own, and I keep that list current.&#8221;</em></p>
+        <p>The standing answer to an in-bound request: <em>&#8220;Not no &#8212; that belongs to X, and here is the capability we will publish so they can build it.&#8221;</em></p>
+        <p><b>Expect the pushback:</b> &#8220;isn't that just passing the buck on customer experience?&#8221; The answer: I am accountable for the AI stages inside every value stream and for whether the experience team can actually adopt what we ship &#8212; that is my headline metric. What I am not accountable for is where a summary appears on the screen.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 05 THREE QUESTIONS ===== -->
+  <div class="slide" id="s5">
+    <div class="slide-num">05</div>
+    <p class="eyebrow">Structure</p>
+    <h2>Three organisations, three questions</h2>
+    <div class="qcards">
+      <div class="qcard" style="--tone:var(--evidence)">
+        <div class="qwho">Evidence Intelligence</div>
+        <div class="qq">&#8220;What happened?&#8221;</div>
+        <div class="qfoot">raw evidence &#8594; structured intelligence</div>
+      </div>
+      <div class="qcard" style="--tone:var(--knowledge)">
+        <div class="qwho">Knowledge Intelligence</div>
+        <div class="qq">&#8220;How are things connected?&#8221;</div>
+        <div class="qfoot">structured &#8594; connected intelligence</div>
+      </div>
+      <div class="qcard" style="--tone:var(--platform)">
+        <div class="qwho">AI Platform</div>
+        <div class="qq">&#8220;How is AI built?&#8221;</div>
+        <div class="qfoot">build once &#8594; reuse everywhere</div>
+      </div>
+    </div>
+    <div class="takeaway"><b>If two organisations can say the same sentence, the boundary is wrong.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>This is the signature slide &#8212; the one they will remember. Say each question out loud and let it land before moving on.</p>
+        <p><em>&#8220;Evidence Intelligence reads the material: classification, extraction, summaries, translation, search &#8212; at collection scale, with a citation on every claim. Knowledge Intelligence assembles it: the graph, the timeline, the relationships nobody searched for. And the AI Platform gives both of them models, retrieval, evaluation and governance so neither has to solve those twice.&#8221;</em></p>
+        <p><b>Two deliberate limits worth stating here.</b> Knowledge Intelligence owns the knowledge <em>layer</em> of the investigation, not the investigation. And the GPM &#8212; AI owns the AI portfolio, not the customer-facing experience. Both limits are what keep the model from collapsing back into one team that owns everything.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 06 INTERACTION MODEL ===== -->
+  <div class="slide" id="s6">
+    <div class="slide-num">06</div>
+    <p class="eyebrow">Operating model</p>
+    <h2>How value flows &#8212; and where our responsibility stops</h2>
+    <div class="imodel">
+      <div class="iflow">
+        <div class="inode" style="--tone:var(--evidence)"><div class="in">Evidence Intelligence</div></div>
+        <div class="iedge"><span class="iline"></span><span class="ilabel">publishes</span><span class="iarrow">&#9660;</span></div>
+        <div class="inode artefact" style="--tone:var(--runtime)">
+          <div class="in">Structured Intelligence</div>
+          <div class="id">entities &#183; facts &#183; events &#183; classifications &#183; citations</div>
+        </div>
+        <div class="iedge"><span class="iline"></span><span class="ilabel">consumed by</span><span class="iarrow">&#9660;</span></div>
+        <div class="inode" style="--tone:var(--knowledge)"><div class="in">Knowledge Intelligence</div></div>
+        <div class="iedge"><span class="iline"></span><span class="ilabel">produces</span><span class="iarrow">&#9660;</span></div>
+        <div class="inode artefact" style="--tone:var(--runtime)">
+          <div class="in">Connected Intelligence</div>
+          <div class="id">graph &#183; timeline &#183; relationships &#183; anomalies</div>
+        </div>
+      </div>
+
+      <div class="boundary"><span>AI portfolio boundary &#8593; produces &#183; consumed by &#8595;</span></div>
+
+      <div class="iflow">
+        <div class="inode external" style="--tone:var(--runtime)">
+          <div class="in">Investigation Experience <span class="extag">another GPM</span></div>
+        </div>
+      </div>
+
+      <hr class="irule">
+
+      <div class="ibase">
+        <div class="ibh">AI Platform <small>provides to both</small></div>
+        <div class="ibgrid">
+          <span>Models</span><span>RAG</span><span>GraphRAG</span><span>MCP</span>
+          <span>APIs</span><span>SDK</span><span>Evaluation</span><span>Governance</span>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway"><b>Two contracts, not one</b> &#8212; the seam between the product teams, and the seam at the portfolio edge.</div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p><em>&#8220;Structured Intelligence and Connected Intelligence are not internal data formats. They are versioned product interfaces, with conformance tests that block release on both sides and a fortnightly council that approves schema changes.&#8221;</em></p>
+        <p>The two guarantees that make this work: Knowledge <b>never re-reads raw items</b> to invent its own facts, and every node and edge <b>resolves back to an Evidence citation</b>. Break either and defensibility breaks.</p>
+        <p><b>The second contract is the one people miss.</b> We publish capabilities, citations, confidence, evaluation evidence, latency and cost characteristics, and declared capability gaps. They decide placement, interaction design, how confidence is shown, and which capabilities to adopt. Without stating that split, the AI team ends up designing screens by proxy and the experience team ends up specifying model behaviour.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 07 VALUE STREAM ===== -->
+  <div class="slide" id="s7">
+    <div class="slide-num">07</div>
+    <p class="eyebrow">Customer value stream</p>
+    <h2>&#8220;Investigate potential money laundering involving Company X&#8221;</h2>
+    <div class="chain" style="margin-bottom:20px">
+      <div class="cnode" style="--tone:var(--gpm)"><div class="cn1">01</div><div class="cn2">Customer Goal</div></div>
+      <div class="cax">&#8594;</div>
+      <div class="cnode" style="--tone:var(--runtime)"><div class="cn1">02</div><div class="cn2">Evidence Collection</div></div>
+      <div class="cax">&#8594;</div>
+      <div class="cnode" style="--tone:var(--evidence)"><div class="cn1">03</div><div class="cn2">Evidence Understanding</div></div>
+      <div class="cax">&#8594;</div>
+      <div class="cnode" style="--tone:var(--knowledge)"><div class="cn1">04</div><div class="cn2">Knowledge Discovery</div></div>
+      <div class="cax">&#8594;</div>
+      <div class="cnode" style="--tone:var(--knowledge)"><div class="cn1">05</div><div class="cn2">Investigation &amp; Analysis</div></div>
+      <div class="cax">&#8594;</div>
+      <div class="cnode" style="--tone:var(--runtime)"><div class="cn1">06</div><div class="cn2">Case Preparation</div></div>
+      <div class="cax">&#8594;</div>
+      <div class="cnode" style="--tone:var(--gpm)"><div class="cn1">&#10003;</div><div class="cn2">SAR filed &amp; accepted</div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Stage</th><th>Owner</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td>Evidence collection</td><td><span class="stk">Core Nuix</span> <span class="extag">outside</span></td><td>Indexed evidence</td></tr>
+          <tr><td>Evidence understanding</td><td><span class="stk">Evidence Intelligence</span></td><td>Structured intelligence</td></tr>
+          <tr><td>Relationship discovery</td><td><span class="stk">Knowledge Intelligence</span></td><td>Connected intelligence</td></tr>
+          <tr><td>AI infrastructure</td><td><span class="stk">AI Platform</span></td><td>Shared capabilities</td></tr>
+          <tr><td>AI capability &amp; integration</td><td><span class="stk">GPM &#8212; AI</span></td><td>Roadmap, contract, adoption</td></tr>
+          <tr><td>Customer-facing experience</td><td><span class="stk">Investigation Experience</span> <span class="extag">outside</span></td><td>Workflow, UI, reporting</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway"><b>Several portfolios contribute; the customer experiences one platform.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>Set the scene in one breath: <em>&#8220;A bank's financial intelligence unit gets an alert. Six mailboxes, two years of chat, transaction exports, mobile images. Ten days to decide whether to file.&#8221;</em></p>
+        <p>Then the money moment: <em>&#8220;Classification takes four million items down to sixty thousand. Extraction pulls counterparties and accounts with citations. Then Knowledge resolves the aliases, builds the payment and communication network, and surfaces a counterparty cluster nobody searched for. That cluster is the finding &#8212; and every claim in it traces back to a source item.&#8221;</em></p>
+        <p><b>Have the other three ready as one-liners:</b> legal discovery is volume reduction under a court deadline where defensibility is the deliverable &#183; cyber is speed-critical with mixed telemetry in restricted environments &#183; insider trading is the purest graph case, because no single document says &#8220;this person had access&#8221; &#8212; the answer only exists as a path through the network.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 08 CAPABILITY MAP ===== -->
+  <div class="slide" id="s8">
+    <div class="slide-num">08</div>
+    <p class="eyebrow">Capabilities</p>
+    <h2>Every capability, one page, coloured by owner</h2>
+    <div class="cmap">
+      <div class="cband" style="--tone:var(--evidence)">
+        <div class="cbh"><b>Evidence Intelligence</b><small>item-level</small></div>
+        <div class="cbg">
+          <div class="cchip"><div class="cn">Document Intelligence</div></div>
+          <div class="cchip"><div class="cn">Language Intelligence</div></div>
+          <div class="cchip"><div class="cn">Entity Intelligence</div></div>
+          <div class="cchip"><div class="cn">Investigation Intelligence</div></div>
+          <div class="cchip"><div class="cn">Search Intelligence</div></div>
+        </div>
+      </div>
+      <div class="cband-arrow">&#8595;&nbsp; <span style="font-family:var(--mono);font-size:11px">Structured Intelligence</span></div>
+      <div class="cband" style="--tone:var(--knowledge)">
+        <div class="cbh"><b>Knowledge Intelligence</b><small>case-level</small></div>
+        <div class="cbg">
+          <div class="cchip"><div class="cn">Knowledge Graph</div></div>
+          <div class="cchip"><div class="cn">Linkurious</div></div>
+          <div class="cchip"><div class="cn">Relationship Intelligence</div></div>
+          <div class="cchip"><div class="cn">Timeline Intelligence</div></div>
+          <div class="cchip"><div class="cn">Case Intelligence</div></div>
+          <div class="cchip"><div class="cn">Graph-powered AI</div></div>
+        </div>
+      </div>
+      <div class="cband-arrow">&#8593;&nbsp; <span style="font-family:var(--mono);font-size:11px">both consume platform capabilities</span></div>
+      <div class="cband" style="--tone:var(--platform)">
+        <div class="cbh"><b>AI Platform</b><small>reusable</small></div>
+        <div class="cbg">
+          <div class="cchip"><div class="cn">AI Runtime</div></div>
+          <div class="cchip"><div class="cn">Retrieval Platform</div></div>
+          <div class="cchip"><div class="cn">AI Product Platform</div></div>
+          <div class="cchip"><div class="cn">Responsible AI</div></div>
+          <div class="cchip"><div class="cn">Platform Operations</div></div>
+          <div class="cchip"><div class="cn">Partner Enablement</div></div>
+          <div class="cchip" style="border-style:dashed"><div class="cn">Engineering AI Enablement <span class="extag">conditional</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway"><b>If a capability is not on this page, nobody owns it.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p><em>&#8220;In roadmap planning, every proposed item has to map to exactly one chip. Items that map to two chips in different bands are value streams, and those are mine to sequence. Items that map to no chip are either out of scope, or a capability we have not named yet &#8212; and both of those are decisions, not accidents.&#8221;</em></p>
+        <p>If they want depth on any chip, the playbook has a full reference card: purpose, input, output, consumers, dependencies, KPIs and roadmap for each.</p>
+        <p><b>The one to flag unprompted:</b> Entity Intelligence is the highest-leverage capability in the portfolio, because graph precision can never exceed extraction precision. Everything Knowledge Intelligence does inherits its ceiling from that one chip.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 09 PLATFORM ===== -->
+  <div class="slide" id="s9">
+    <div class="slide-num">09</div>
+    <p class="eyebrow">The AI Platform</p>
+    <h2>Shipping a governed AI feature should be a product decision, not an infrastructure project</h2>
+    <div class="pillars" style="margin-bottom:24px">
+      <div class="pillar" style="--tone:var(--platform)"><div class="pi">&#129504;</div><div class="pt">Model independence</div><div class="pd">Products declare requirements, never models</div></div>
+      <div class="pillar" style="--tone:var(--platform)"><div class="pi">&#127760;</div><div class="pt">Deployment parity</div><div class="pd">Cloud, on-premise, sovereign, air-gapped</div></div>
+      <div class="pillar" style="--tone:var(--platform)"><div class="pi">&#128300;</div><div class="pt">Evidence of quality</div><div class="pd">Evaluation results per released capability</div></div>
+      <div class="pillar" style="--tone:var(--platform)"><div class="pi">&#128279;</div><div class="pt">Versioned contracts</div><div class="pd">One release of overlap on breaking changes</div></div>
+    </div>
+    <div class="planes">
+      <div class="plane" style="--tone:var(--platform)"><h3>AI Runtime</h3><ul><li>LLM Gateway</li><li>Model &amp; Prompt Registry</li><li>Routing</li></ul></div>
+      <div class="plane" style="--tone:var(--platform)"><h3>Retrieval Platform</h3><ul><li>RAG</li><li>GraphRAG framework</li><li>Embeddings</li></ul></div>
+      <div class="plane" style="--tone:var(--platform)"><h3>AI Product Platform</h3><ul><li>MCP</li><li>APIs &amp; SDKs</li><li>Developer Portal</li></ul></div>
+      <div class="plane" style="--tone:var(--platform)"><h3>Responsible AI</h3><ul><li>Evaluation</li><li>Guardrails</li><li>Audit</li></ul></div>
+      <div class="plane" style="--tone:var(--platform)"><h3>Platform Operations</h3><ul><li>Observability</li><li>Security</li><li>Cost</li></ul></div>
+      <div class="plane" style="--tone:var(--platform)"><h3>Partner Enablement</h3><ul><li>Public APIs</li><li>Marketplace</li><li>Partner SDKs</li></ul></div>
+      <div class="plane" style="--tone:var(--gpm)"><h3>Engineering AI Enablement <span class="extag">conditional</span></h3><ul><li>AI coding &amp; review</li><li>Test generation</li><li>Standards &amp; analytics</li></ul></div>
+    </div>
+    <div class="takeaway"><b>Six domains for building AI products. One for using AI to build software &#8212; and only with an explicit mandate.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>Take the four pillars one at a time; they are the promises product teams plan against.</p>
+        <p><b>Model independence</b> &#8212; product teams never hard-code a provider. We can change or add models without a change in the consuming product. <b>Deployment parity</b> &#8212; same API surface everywhere; where a capability genuinely cannot exist in a topology, the gap is declared in the catalogue and surfaced in the product, never silently degraded. <b>Evidence of quality</b> &#8212; evaluation results ship with the capability, because in this market the customer has to defend the method, not just the answer. <b>Versioned contracts</b> &#8212; semantic versioning, one release of overlap, deprecation notice before removal.</p>
+        <p><b>On the seventh domain, be explicit about the condition.</b> <em>&#8220;If there is already an Engineering Productivity or Internal Developer Platform function under the CTO, this belongs there and we supply it models, evaluation and governance like any other consumer. If the AI organisation has been given the mandate to drive AI adoption across engineering, it belongs here. The capability always exists; ownership depends on organisational design &#8212; so I would want to know which is true here before claiming it.&#8221;</em> That question lands well; it shows you are not applying a template.</p>
+        <p><b>The platform's own success test:</b> a team goes from idea to a governed AI feature in production without writing model-calling code, without negotiating a security review from scratch, and without asking my team to build anything specific to them.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 10 OWNERSHIP ===== -->
+  <div class="slide" id="s10">
+    <div class="slide-num">10</div>
+    <p class="eyebrow">Ownership</p>
+    <h2>One owner per capability</h2>
+    <div class="own four" style="margin-bottom:22px">
+      <div class="col e">
+        <div class="col-head"><div class="kw">PM 1</div><div class="who">Evidence</div><div class="owns">Item-level intelligence</div></div>
+        <ul><li>Document</li><li>Language</li><li>Entity</li><li>Investigation</li><li>Search</li></ul>
+      </div>
+      <div class="col k">
+        <div class="col-head"><div class="kw">PM 2</div><div class="who">Knowledge</div><div class="owns">Case-level intelligence</div></div>
+        <ul><li>Knowledge Graph</li><li>Linkurious</li><li>Relationships</li><li>Timeline</li><li>Case Intelligence</li><li>Graph-powered AI</li></ul>
+      </div>
+      <div class="col p">
+        <div class="col-head"><div class="kw">PM 3</div><div class="who">AI Platform</div><div class="owns">Reusable capability</div></div>
+        <ul><li>AI Runtime</li><li>Retrieval</li><li>AI Product Platform</li><li>Responsible AI</li><li>Operations</li><li>Partner Enablement</li></ul>
+      </div>
+      <div class="col g">
+        <div class="col-head"><div class="kw">Group PM &#8212; AI</div><div class="who">Portfolio</div><div class="owns">Strategy &amp; integration</div></div>
+        <ul><li>Portfolio strategy</li><li>Capability roadmap</li><li>Sequencing</li><li>Investment</li><li>Integration strategy</li><li>Commercial strategy</li></ul>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Forum</th><th>Cadence</th><th>Escalates to</th></tr></thead>
+        <tbody>
+          <tr><td>Portfolio review</td><td><span class="stk">Monthly</span></td><td>Executive team</td></tr>
+          <tr><td>Contract council</td><td><span class="stk">Fortnightly</span></td><td>GPM &#8212; AI</td></tr>
+          <tr><td>Platform intake</td><td><span class="stk">Fortnightly</span></td><td>GPM &#8212; AI</td></tr>
+          <tr><td>Model &amp; evaluation board</td><td><span class="stk">Monthly</span></td><td>Risk committee</td></tr>
+          <tr><td>AI adoption review <span class="extag">cross-portfolio</span></td><td><span class="stk">Monthly</span></td><td>Chief Product Officer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway"><b>Anyone should be able to name the owner of any capability in under ten seconds.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>The full matrix is 35 rows and lives in the playbook. What matters here is the discipline: <em>&#8220;One owner per capability. Where a second team appears, its role is named &#8212; requirements, configuration, framework, policy input. Contributing is not owning.&#8221;</em></p>
+        <p>On the cadence table, the row to point at is the last one. <em>&#8220;The AI adoption review is cross-portfolio and escalates to the CPO, not to me &#8212; because I cannot resolve a disagreement with a peer GPM by deciding it myself.&#8221;</em></p>
+        <p><b>The time limit is worth mentioning:</b> a boundary question unresolved after one fortnightly cycle escalates automatically. Unresolved ownership is more expensive than a decision made slightly wrong.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 11 ROADMAP ===== -->
+  <div class="slide" id="s11">
+    <div class="slide-num">11</div>
+    <p class="eyebrow">Roadmap</p>
+    <h2>Most of the market is at Level 1. The move is Level 2 to 3.</h2>
+    <div class="mat" style="margin-bottom:24px">
+      <div class="mlev" style="--tone:var(--runtime)"><div class="ml">Level 0</div><div class="mt">Manual</div></div>
+      <div class="mlev here" style="--tone:var(--evidence)"><div class="ml">Level 1 &#183; market</div><div class="mt">AI Assisted</div></div>
+      <div class="mlev" style="--tone:var(--knowledge)"><div class="ml">Level 2 &#183; next</div><div class="mt">AI Guided</div></div>
+      <div class="mlev" style="--tone:var(--platform)"><div class="ml">Level 3</div><div class="mt">AI Collaborative</div></div>
+      <div class="mlev" style="--tone:var(--gpm)"><div class="ml">Level 4</div><div class="mt">Autonomous</div></div>
+    </div>
+    <div class="evo">
+      <div class="evorow" style="--tone:var(--evidence)">
+        <div class="eo"><b>Evidence Intelligence</b></div>
+        <div class="evosteps">
+          <div class="evostep now"><div class="e1">Today</div><div class="e2">Extraction &amp; understanding</div></div>
+          <div class="evoax">&#8594;</div>
+          <div class="evostep"><div class="e1">Next</div><div class="e2">Evidence reasoning</div></div>
+          <div class="evoax">&#8594;</div>
+          <div class="evostep"><div class="e1">Future</div><div class="e2">Autonomous preparation</div></div>
+        </div>
+      </div>
+      <div class="evorow" style="--tone:var(--knowledge)">
+        <div class="eo"><b>Knowledge Intelligence</b></div>
+        <div class="evosteps">
+          <div class="evostep now"><div class="e1">Today</div><div class="e2">Graph</div></div>
+          <div class="evoax">&#8594;</div>
+          <div class="evostep"><div class="e1">Next</div><div class="e2">GraphRAG</div></div>
+          <div class="evoax">&#8594;</div>
+          <div class="evostep"><div class="e1">Future</div><div class="e2">Predictive investigation</div></div>
+        </div>
+      </div>
+      <div class="evorow" style="--tone:var(--platform)">
+        <div class="eo"><b>AI Platform</b></div>
+        <div class="evosteps">
+          <div class="evostep now"><div class="e1">Today</div><div class="e2">Models &amp; evaluation</div></div>
+          <div class="evoax">&#8594;</div>
+          <div class="evostep"><div class="e1">Next</div><div class="e2">MCP &amp; SDK</div></div>
+          <div class="evoax">&#8594;</div>
+          <div class="evostep"><div class="e1">Future</div><div class="e2">Agent runtime</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway"><b>Where a product outcome needs a platform capability, the platform moves earlier &#8212; the product does not move later.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>Walk the maturity ladder quickly: <em>&#8220;Level 0 is humans reading everything. Level 1 &#8212; where most of the market is &#8212; AI understands individual items. Level 2 is AI connecting them and telling you where to look. Level 3 is asking the whole case a question and testing hypotheses conversationally. Level 4 is AI preparing entire lines of enquiry.&#8221;</em></p>
+        <p><b>State the cap deliberately.</b> <em>&#8220;Level 4 is autonomous preparation, not autonomous conclusion. In our customers' world, a consequential decision made without a human is not a feature &#8212; it is an evidential defect. Every level keeps the human as the decider; what changes is how much work is done before they arrive.&#8221;</em></p>
+        <p>The three arcs are coupled, and that coupling is the sequencing job: Knowledge cannot reach GraphRAG until the platform ships the framework, and the platform cannot justify an agent runtime until products have use cases that need one.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 12 METRICS & INVESTMENT ===== -->
+  <div class="slide" id="s12">
+    <div class="slide-num">12</div>
+    <p class="eyebrow">Metrics &amp; investment</p>
+    <h2>What we measure, and where the money goes</h2>
+    <div class="big" style="margin-bottom:24px">
+      <div class="bigstat" style="--tone:var(--gpm)"><div class="bn">Time to outcome</div><div class="bl">Case open to the business outcome. The north star &#8212; shared with consuming products.</div></div>
+      <div class="bigstat" style="--tone:var(--gpm)"><div class="bn">Adoption</div><div class="bl">AI capabilities surfaced and used in live matters. Are we useful?</div></div>
+      <div class="bigstat" style="--tone:var(--evidence)"><div class="bn">Review time</div><div class="bl">Reviewer hours per gigabyte versus the pre-AI baseline.</div></div>
+      <div class="bigstat" style="--tone:var(--knowledge)"><div class="bn">Leads found only by graph</div><div class="bl">Confirmed leads search and review did not surface.</div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Investment area</th><th>Priority</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Evidence Intelligence</td><td><span class="prio now">Now</span></td><td>Bounds all downstream quality</td></tr>
+          <tr><td>AI Platform</td><td><span class="prio now">Now</span></td><td>Governance is the licence to sell into regulated buyers</td></tr>
+          <tr><td>Graph Intelligence</td><td><span class="prio next">Next</span></td><td>Strongest differentiation; competitors weakest here</td></tr>
+          <tr><td>Knowledge Intelligence</td><td><span class="prio next">Next</span></td><td>Highest willingness to pay</td></tr>
+          <tr><td>AI Models</td><td><span class="prio next">Next</span></td><td>Cost and deployment lever, not differentiation</td></tr>
+          <tr><td>Engineering AI Enablement <span class="extag">conditional</span></td><td><span class="prio next">Next</span></td><td>Compounds across every roadmap</td></tr>
+          <tr><td>Partner Ecosystem</td><td><span class="prio future">Future</span></td><td>Leverage once the contract is stable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway"><b>A capability that improves without moving time-to-outcome is a reason to re-examine the roadmap, not a result to celebrate.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>The metric split is the point. <em>&#8220;Time to outcome is shared with the consuming products &#8212; I report the AI contribution, not sole ownership. Adoption is mine outright, and I put it at the top deliberately: a capability that is never surfaced has produced no value at all.&#8221;</em></p>
+        <p>Per organisation, one headline each: Evidence is review time reduction &#183; Knowledge is investigation time reduction and leads found only by the graph &#183; Platform is time to first AI feature.</p>
+        <p><b>Seven tests every funding request must pass.</b> Two are easy to skip and worth naming: <em>can it be evaluated?</em> &#8212; a capability we cannot measure cannot be sold into a regulated customer &#8212; and <em>who will surface it?</em> &#8212; a capability with no committed consuming product is unfunded until one commits. We do not build into a vacuum.</p>
+        <p><b>If asked why AI Models is only Next:</b> we buy or host models, we do not compete on pre-training. Model choice is a cost and deployment lever. The moat is evidence handling and the graph.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===== 13 RISKS ===== -->
+  <div class="slide" id="s13">
+    <div class="slide-num">13</div>
+    <p class="eyebrow">Risks</p>
+    <h2>What could derail this &#8212; and what already guards against it</h2>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table>
+        <thead><tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Hallucination</td><td><span class="sev high">High</span></td><td>RAG, GraphRAG, citations, groundedness gates</td></tr>
+          <tr><td>Customer trust</td><td><span class="sev high">High</span></td><td>Explainability, audit, evaluation as deliverable</td></tr>
+          <tr><td>Extraction quality ceiling</td><td><span class="sev high">High</span></td><td>Evidence funded ahead of graph capability</td></tr>
+          <tr><td>Adoption by consuming products</td><td><span class="sev high">High</span></td><td>Consumption contract, adoption metric, CPO review</td></tr>
+          <tr><td>Model quality &amp; regression</td><td><span class="sev med">Medium</span></td><td>Multi-model routing, registry, regression gates</td></tr>
+          <tr><td>Vendor lock-in</td><td><span class="sev med">Medium</span></td><td>Model abstraction, open-weight options</td></tr>
+          <tr><td>Cost</td><td><span class="sev med">Medium</span></td><td>Routing, observability, per-customer attribution</td></tr>
+          <tr><td>Regulatory change</td><td><span class="sev med">Medium</span></td><td>Responsible AI, audit, sovereign deployment</td></tr>
+          <tr><td>Platform fragmentation</td><td><span class="sev med">Medium</span></td><td>Build-once principle, certified-path share</td></tr>
+          <tr><td>Portfolio scope creep</td><td><span class="sev med">Medium</span></td><td>Documented scope, out-of-portfolio register</td></tr>
+          <tr><td>Deployment topology gap</td><td><span class="sev med">Medium</span></td><td>Topology parity, declared gaps, open weights</td></tr>
+          <tr><td>Data partitioning breach</td><td><span class="sev med">Medium</span></td><td>Central authorisation, governance gate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="subh">And three we are choosing to accept</div>
+    <div class="caps">
+      <div class="cap" style="--tone:var(--runtime)"><h3>No frontier-model differentiation</h3><ul><li>The moat is evidence handling and the graph</li></ul></div>
+      <div class="cap" style="--tone:var(--runtime)"><h3>Partner ecosystem deferred</h3><ul><li>A partner programme on an unstable contract is worse than none</li></ul></div>
+      <div class="cap" style="--tone:var(--runtime)"><h3>Agentic autonomy capped</h3><ul><li>A decision without a human is an evidential defect here</li></ul></div>
+    </div>
+    <div class="takeaway"><b>Every mitigation here already exists in the portfolio. A register whose mitigations are all future work is a wish list.</b></div>
+    <details class="notes">
+      <summary>Speaker notes</summary>
+      <div class="nbody">
+        <p>Lead with the highest one and be specific: <em>&#8220;Hallucination is not a quality problem in our market &#8212; it is an evidential failure that can compromise a case. That is why evidence-before-inference is a portfolio principle and groundedness is a release gate, not a dashboard.&#8221;</em></p>
+        <p><b>The risk created by my own boundary</b> is the fourth one, and worth owning out loud: <em>&#8220;Because I do not own the Investigation Experience, I can ship excellent capabilities nobody surfaces. That is why adoption is my headline metric and why the adoption review escalates to the CPO.&#8221;</em></p>
+        <p><b>Early-warning signals</b>, if they probe: a conformance test disabled to unblock a release &#183; a partitioning exception requested to unblock a feature &#183; capabilities shipped but not surfaced within one release cycle &#183; cost per unit of work rising faster than volume &#183; AI roadmap items that are really UI items.</p>
+        <p><b>The accepted risks matter as much as the mitigated ones.</b> Each has a stated revisit trigger &#8212; a durable accuracy lead we cannot close, SDK v1 landing or two deals lost on integration breadth, and for autonomy: customer and regulator expectations moving first, never capability alone.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="deck-footer">
+    Enterprise AI Product Portfolio &amp; Operating Model &#8212; Executive Brief.<br>
+    Companion files: <i>Enterprise AI Product Portfolio &amp; Operating Model</i> (full playbook) &#183; <i>Talk Tracks</i> (60-second, 5-minute and whiteboard versions).
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('toggle-notes');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var off = document.body.classList.toggle('notes-off');
+      btn.setAttribute('aria-pressed', off ? 'false' : 'true');
+      btn.textContent = off ? 'Speaker notes off' : 'Speaker notes on';
+    });
+  })();
+</script>
+</body>
+</html>

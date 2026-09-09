@@ -1,0 +1,225 @@
+# Illustrative retrieval service contract.
+#
+# Demonstrates the argument in document 03: retrieval is a shared platform
+# capability with an identity-carrying request and a provenance-carrying
+# response — not a similarity search wrapped in an endpoint.
+#
+# See: 03-enterprise-rag-and-graphrag-patterns.md, sections 11 and 13.
+
+apiVersion: enterprise-ai-reference/v1
+kind: RetrievalContract
+
+metadata:
+  name: enterprise-retrieval-service
+  version: 1.4.0
+  owner: knowledge-platform-team
+
+# ===========================================================================
+# REQUEST
+# ===========================================================================
+request:
+  # -------------------------------------------------------------------------
+  # Identity is mandatory and is not derived from the query.
+  # Retrieval that does not know who is asking cannot filter what is returned,
+  # and any filtering applied later has already lost.
+  # -------------------------------------------------------------------------
+  identity:
+    principal_id:
+      type: string
+      required: true
+      description: The human or workload on whose behalf retrieval runs.
+    principal_type:
+      type: string
+      required: true
+      enum: [user, service, agent]
+    on_behalf_of:
+      type: string
+      required: false
+      description: >-
+        Set when principal_type is agent or service. Entitlements are resolved
+        against this identity, never against the agent's own.
+    tenant_id:
+      type: string
+      required: true
+
+  query:
+    text:
+      type: string
+      required: true
+    intent:
+      type: string
+      required: false
+      enum: [factual_lookup, comparison, summarisation, relationship_traversal]
+      description: >-
+        Supplied when the caller already knows it. Otherwise the service
+        classifies the query itself; the classification is returned in the
+        response so the caller can log what was assumed.
+
+  # -------------------------------------------------------------------------
+  # Strategy selection is a hint, not a command. The service may override it,
+  # and reports what it actually did.
+  # -------------------------------------------------------------------------
+  strategy:
+    mode:
+      type: string
+      default: hybrid
+      enum: [vector, graph, keyword, hybrid, auto]
+    max_results:
+      type: integer
+      default: 10
+      maximum: 50
+    rerank:
+      type: boolean
+      default: true
+    graph_hops:
+      type: integer
+      default: 2
+      maximum: 4
+      description: Applies to graph and hybrid modes only.
+
+  filters:
+    sources:
+      type: array
+      required: false
+      description: Restricts to named knowledge sources. Omit for all permitted.
+    classification_ceiling:
+      type: string
+      required: false
+      enum: [public, internal, confidential, restricted]
+      description: >-
+        Caps the classification returned. Cannot raise the caller's
+        entitlement — it only narrows it further.
+    updated_after:
+      type: string
+      format: date-time
+      required: false
+    metadata:
+      type: object
+      required: false
+      description: Source-specific key/value filters, for example business_unit.
+
+  budget:
+    max_context_tokens:
+      type: integer
+      default: 4000
+      description: >-
+        The service assembles within this budget rather than returning
+        everything and leaving truncation to the caller.
+    timeout_ms:
+      type: integer
+      default: 2000
+    on_timeout:
+      type: string
+      default: return_partial
+      enum: [return_partial, fail]
+
+# ===========================================================================
+# RESPONSE
+# ===========================================================================
+response:
+  results:
+    type: array
+    items:
+      content:
+        type: string
+      # ---------------------------------------------------------------------
+      # Provenance is what makes a citation verifiable rather than decorative.
+      # Every field here exists so a reader can return to the original.
+      # ---------------------------------------------------------------------
+      provenance:
+        source_system:
+          type: string
+        document_id:
+          type: string
+        document_version:
+          type: string
+        chunk_id:
+          type: string
+        uri:
+          type: string
+          description: Resolvable by the requesting principal, not a system link.
+        last_modified:
+          type: string
+          format: date-time
+        classification:
+          type: string
+        owner:
+          type: string
+      scoring:
+        relevance_score:
+          type: number
+        retrieval_strategy:
+          type: string
+          enum: [vector, graph, keyword]
+          description: Which strategy surfaced this result, after fusion.
+        rerank_score:
+          type: number
+          required: false
+      graph_path:
+        type: array
+        required: false
+        description: >-
+          Present for graph results. The traversal that produced the result,
+          which is the explanation of why it is relevant.
+
+  # -------------------------------------------------------------------------
+  # The service reports what it actually did, including what it withheld.
+  # A caller that cannot see the shape of the denial cannot debug a bad answer.
+  # -------------------------------------------------------------------------
+  diagnostics:
+    strategy_used:
+      type: string
+    intent_classified_as:
+      type: string
+    candidates_considered:
+      type: integer
+    results_withheld_by_permission:
+      type: integer
+      description: >-
+        Count only. Never the titles or identifiers of withheld documents —
+        the existence of a document can itself be sensitive.
+    sources_unavailable:
+      type: array
+      description: Sources that did not respond, so the caller knows the answer is partial.
+    freshness_lag_seconds:
+      type: object
+      description: Per-source lag between the source system and the index.
+    context_tokens_used:
+      type: integer
+    truncated:
+      type: boolean
+
+  audit:
+    request_id:
+      type: string
+    trace_id:
+      type: string
+    entitlements_resolved_at:
+      type: string
+      format: date-time
+
+# ===========================================================================
+# GUARANTEES
+# ===========================================================================
+# Stated as service properties, because they are what callers depend on and
+# what an auditor will ask about.
+guarantees:
+  - id: no-unauthorised-disclosure
+    statement: >-
+      No content is returned that the resolved principal is not entitled to
+      read at request time. Entitlements are checked both as an index
+      pre-filter and as a per-result post-check, because index permissions
+      drift from source permissions between ingestion runs.
+  - id: provenance-completeness
+    statement: >-
+      Every result carries resolvable provenance. Content without provenance
+      is dropped rather than returned unattributed.
+  - id: partial-over-silent
+    statement: >-
+      Where a source is unavailable, the response is marked partial and names
+      the missing source. The service never returns a silently incomplete
+      result set as though it were complete.
+  - id: budget-adherence
+    statement: >-
+      Assembled context never exceeds max_context_tokens. Where truncation
+      occurs it is reported, not inferred.

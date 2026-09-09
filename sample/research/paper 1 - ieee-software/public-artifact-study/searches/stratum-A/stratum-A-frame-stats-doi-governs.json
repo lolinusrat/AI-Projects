@@ -1,0 +1,22 @@
+{
+  "raw_records": 40964,
+  "raw_by_source": {
+    "arxiv": 660,
+    "openalex": 6171,
+    "dblp": 34133
+  },
+  "merged_works": 40741,
+  "in_window_works": 14683,
+  "flag_counts": {
+    "TITLE_COLLISION": 1,
+    "DOI_CONFLICT": 1748
+  },
+  "discovery": {
+    "found_arxiv": 619,
+    "found_openalex": 6148,
+    "found_dblp": 8042
+  },
+  "frame_sha256": "d8e959f8e8d6cdba5680826601d5e0294f3674b42995f57338c0d82953b4c0df",
+  "rule2_reading": "B (--doi-governs): differing DOIs kept separate",
+  "rule2_doi_conflict_pairs": 1238
+}

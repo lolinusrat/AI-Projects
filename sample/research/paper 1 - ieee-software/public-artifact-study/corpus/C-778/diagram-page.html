@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Real-Time Casino Player Analytics - Real-Time Casino Player Analytics</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="real-time-player-casino-analytics" /><meta name="default_state" content="real-time-player-casino-analytics" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" /><meta name="description" content="This architecture enables casino customers or game developers to build a real-time analytics pipeline and promote advertising offers to customers during the game session." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Real-Time Casino Player Analytics" /><meta name="guide" content="AWS Reference Architecture Diagram" /><meta name="abstract" content="This architecture enables casino customers or game developers to build a real-time analytics pipeline and promote advertising offers to customers during the game session." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" hreflang="x-default" /><meta name="feedback-item" content="Cross Service Content" /><meta name="this_doc_product" content="Real-Time Casino Player Analytics" /><meta name="this_doc_guide" content="AWS Reference Architecture Diagram" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'reference-architecture-diagrams'}"></script><meta id="panorama-serviceSubSection" value="AWS Reference Architecture Diagram" /><meta id="panorama-serviceConsolePage" value="Real-Time Casino Player Analytics" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="real-time-player-casino-analytics.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Real-Time Casino Player Analytics - Real-Time Casino Player Analytics</title><meta name="pdf" content="/pdfs/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.pdf#real-time-player-casino-analytics" /><meta name="rss" content="real-time-player-casino-analytics.rss" /><meta name="forums" content="https://repost.aws/" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Cross%20Service%20Content&amp;topic_url=https://docs.aws.amazon.com/en_us/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html" /><meta name="keywords" content="Amazon Cognito,architecture-diagrams,gaming,analytics" /><link rel="alternate" type="text/markdown" href="real-time-player-casino-analytics.md" title="Markdown version" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Reference Architecture Diagrams",
+        "item" : "https://docs.aws.amazon.com/reference-architecture-diagrams/"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "AWS Reference Architecture Diagram",
+        "item" : "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/real-time-player-casino-analytics"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Real-Time Casino Player Analytics",
+        "item" : "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.pdf#real-time-player-casino-analytics" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="https://docs.aws.amazon.com/reference-architecture-diagrams/">Reference Architecture Diagrams</a><a href="real-time-player-casino-analytics.html">AWS Reference Architecture Diagram</a></div><div id="page-toc-src"><a href="#diagram1">Real-Time Casino Player Analytics Diagram</a><a href="#further-reading">Further reading</a><a href="#diagram-history">Diagram history</a></div><awsdocs-doc-page-banner></awsdocs-doc-page-banner><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="real-time-player-casino-analytics">Real-Time Casino Player Analytics</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>Publication date: <b>April 19, 2022 (<a href="#diagram-history">Diagram history</a>)</b></p><p>This architecture enables casino customers or game developers to build a real-time analytics pipeline and promote advertising offers to customers during the game session. </p>
+
+    <h2 id="diagram1">Real-Time Casino Player Analytics Diagram</h2>
+    <div class="mediaobject">
+       
+        <img src="/images/reference-architecture-diagrams/latest/real-time-player-casino-analytics/images/real-time-player-casino-analytics.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="Reference architecture diagram showing enables casino customers or game developers to build a real-time analytics pipeline and promote advertising offers to customers during the game session." style="max-width:100%" />
+       
+       
+    </div>
+    <div class="orderedlist">
+       
+       
+       
+       
+       
+       
+       
+       
+       
+     
+    <ol><li>
+
+        <p>Casino slot machine and shuffler data is streamed from the casino floor via a private
+          network into <b>Amazon API Gateway</b> and <b>AWS IoT Core</b>, respectively. </p>
+      </li><li>
+        <p>Data is then streamed into <b>Amazon Kinesis Data Streams</b>. </p>
+      </li><li>
+        <p>Slot data from <b>Kinesis Data Streams</b> is processed by <b>AWS Lambda</b> to calculate customer rating and store a raw copy in
+            <b>Amazon S3</b> for machine learning (ML) training. </p>
+      </li><li>
+        <p>Raw data from slots and shufflers is transformed to identify unique records, and
+          stored in a refined data <b>Amazon S3</b> bucket for use by the ML
+          pipeline. </p>
+      </li><li>
+        <p>Refined slot data is used to train and update the ML model on <b>Amazon SageMaker AI</b>, which can then predict the best offers for the individual
+          customer. </p>
+      </li><li>
+        <p>The customer profile, ratings, and offers are updated in <b>Amazon DynamoDB</b> for fast retrieval by slot machines or a customer rating
+          application. </p>
+      </li><li>
+        <p>Refined shuffler data is stored for aggregation and retrieval in <b>Amazon Aurora</b>. </p>
+      </li><li>
+        <p>Refined shuffler data is then used to extract metrics and develop an ML model to predict failures. Failure prediction in turn will recommend proactive maintenance.
+        </p>
+      </li><li>
+        <p>The customer profile, ratings, and offers are made available to be consumed by games and applications to promote within the game or session.
+        </p>
+      </li></ol></div>
+   
+    
+    <h2 id="further-reading">Further reading</h2>
+    <p>
+      For additional information, refer to
+    </p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+     
+    <ul class="itemizedlist"><li class="listitem">
+        <p><a href="https://aws.amazon.com/architecture/icons" rel="noopener noreferrer" target="_blank"><span>AWS Architecture
+          Icons</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a></p>
+      </li><li class="listitem">
+        <p><a href="https://aws.amazon.com/architecture" rel="noopener noreferrer" target="_blank"><span>AWS Architecture Center</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a></p>   
+      </li><li class="listitem">
+        <p>
+          <a href="https://aws.amazon.com/architecture/well-architected" rel="noopener noreferrer" target="_blank"><span>AWS Well-Architected</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>
+        </p>
+      </li><li class="listitem">
+        <p>
+          <a href="https://docs.aws.amazon.com/wellarchitected/latest/games-industry-lens/games-industry-lens.html">Games Industry Lens – AWS Well-Architected Framework</a>
+        </p>
+      </li></ul></div>
+   
+    
+    <h2 id="diagram-history">Diagram history</h2>
+    
+    <p>To be notified about updates to this reference architecture diagram, subscribe to the RSS feed.</p>
+    <div class="table-container"><div class="table-contents"><table id="w79aab5c11b5"><tr><th>Change</th><th>Description</th><th>Date</th></tr><tr><td tabindex="-1"><p>Initial publication</p></td><td tabindex="-1"><p>Reference architecture diagram first published.</p></td><td tabindex="-1"><p>April 19, 2022</p></td></tr></table></div></div>
+    <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><h6>Note</h6></div><div class="awsdocs-note-text"><p>To subscribe to RSS updates, you must have an RSS plugin enabled for the browser you are using.</p></div></div>
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Cross Service Content&amp;topic_url=https://docs.aws.amazon.com/en_us/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Cross Service Content&amp;topic_url=https://docs.aws.amazon.com/en_us/reference-architecture-diagrams/latest/real-time-player-casino-analytics/real-time-player-casino-analytics.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

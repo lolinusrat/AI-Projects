@@ -1,0 +1,22 @@
+{
+  "raw_records": 40964,
+  "raw_by_source": {
+    "arxiv": 660,
+    "openalex": 6171,
+    "dblp": 34133
+  },
+  "merged_works": 39507,
+  "in_window_works": 13725,
+  "flag_counts": {
+    "TITLE_COLLISION": 1,
+    "DOI_CONFLICT": 790
+  },
+  "discovery": {
+    "found_arxiv": 619,
+    "found_openalex": 5196,
+    "found_dblp": 8036
+  },
+  "frame_sha256": "21ce0f66d4851088ee751d6973983187b1da3c4140b09121df22aa9b096f316d",
+  "rule2_reading": "A (literal, default): title+year unions regardless of DOI",
+  "rule2_doi_conflict_pairs": 1238
+}

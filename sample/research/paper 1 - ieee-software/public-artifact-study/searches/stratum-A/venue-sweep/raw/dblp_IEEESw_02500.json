@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/software\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"197.54"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4384",
+"@dc":"4384",
+"@oc":"4384",
+"@id":"58109092",
+"text":":facetid:stream:streams/journals/software"
+}
+},
+"hits":{
+"@total":"4384",
+"@computed":"2600",
+"@sent":"100",
+"@first":"2500",
+"hit":[{
+"@score":"1",
+"@id":"7574931",
+"info":{"authors":{"author":{"@pid":"03/1294","text":"Todd Little"}},"title":"Value Creation and Capture: A Model of the Software Development Process.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"48-53","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Little04","doi":"10.1109/MS.2004.1293072","ee":"https://doi.org/10.1109/MS.2004.1293072","url":"https://dblp.org/rec/journals/software/Little04"},
+"url":"URL#7574931"
+},
+{
+"@score":"1",
+"@id":"7574932",
+"info":{"authors":{"author":{"@pid":"87/6624","text":"Stephane Lussier"}},"title":"New Tricks: How Open Source Changed the Way My Team Works.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"68-72","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Lussier04","doi":"10.1109/MS.2004.1259222","ee":"https://doi.org/10.1109/MS.2004.1259222","url":"https://dblp.org/rec/journals/software/Lussier04"},
+"url":"URL#7574932"
+},
+{
+"@score":"1",
+"@id":"7574933",
+"info":{"authors":{"author":[{"@pid":"49/3478","text":"Robyn R. Lutz"},{"@pid":"27/6863","text":"Ines Carmen Mikulski"}]},"title":"Ongoing Requirements Discovery in High-Integrity Systems.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"19-25","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/LutzM04","doi":"10.1109/MS.2004.1270757","ee":"https://doi.org/10.1109/MS.2004.1270757","url":"https://dblp.org/rec/journals/software/LutzM04"},
+"url":"URL#7574933"
+},
+{
+"@score":"1",
+"@id":"7574934",
+"info":{"authors":{"author":[{"@pid":"98/2860","text":"Neil A. M. Maiden"},{"@pid":"92/2450","text":"Alexis Gizikis"},{"@pid":"48/3601","text":"Suzanne Robertson"}]},"title":"Provoking Creativity: Imagine What Your Requirements Could Be Like.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"68-75","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/MaidenGR04","doi":"10.1109/MS.2004.1331305","ee":"https://doi.org/10.1109/MS.2004.1331305","url":"https://dblp.org/rec/journals/software/MaidenGR04"},
+"url":"URL#7574934"
+},
+{
+"@score":"1",
+"@id":"7574935",
+"info":{"authors":{"author":{"@pid":"49/2067","text":"Armand Marchesin"}},"title":"Using Linux for Real-Time Applications.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"18-20","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Marchesin04","doi":"10.1109/MS.2004.1331295","ee":"https://doi.org/10.1109/MS.2004.1331295","url":"https://dblp.org/rec/journals/software/Marchesin04"},
+"url":"URL#7574935"
+},
+{
+"@score":"1",
+"@id":"7574936",
+"info":{"authors":{"author":[{"@pid":"51/6705","text":"Laurianne McLaughlin"},{"@pid":"08/6621","text":"Benjamin Alfonsi"}]},"title":"In the News.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"101-105","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/McLaughlinA04","doi":"10.1109/MS.2004.1331313","ee":"https://doi.org/10.1109/MS.2004.1331313","url":"https://dblp.org/rec/journals/software/McLaughlinA04"},
+"url":"URL#7574936"
+},
+{
+"@score":"1",
+"@id":"7574937",
+"info":{"authors":{"author":[{"@pid":"51/6705","text":"Laurianne McLaughlin"},{"@pid":"75/6236","text":"Terry Costlow"}]},"title":"In the News.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"100-103","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/McLaughlinC04","doi":"10.1109/MS.2004.1259245","ee":"https://doi.org/10.1109/MS.2004.1259245","url":"https://dblp.org/rec/journals/software/McLaughlinC04"},
+"url":"URL#7574937"
+},
+{
+"@score":"1",
+"@id":"7574938",
+"info":{"authors":{"author":[{"@pid":"15/5937","text":"David G. Messerschmitt"},{"@pid":"03/5825","text":"Clemens A. Szyperski"}]},"title":"Marketplace Issues in Software Planning and Design.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"62-70","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/MesserschmittS04","doi":"10.1109/MS.2004.1293074","ee":"https://doi.org/10.1109/MS.2004.1293074","url":"https://dblp.org/rec/journals/software/MesserschmittS04"},
+"url":"URL#7574938"
+},
+{
+"@score":"1",
+"@id":"7574939",
+"info":{"authors":{"author":{"@pid":"27/6912","text":"Scott Meyers"}},"title":"The Most Important Design Guideline?","venue":"IEEE Softw.","volume":"21","number":"4","pages":"14-16","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Meyers04","doi":"10.1109/MS.2004.29","ee":"https://doi.org/10.1109/MS.2004.29","url":"https://dblp.org/rec/journals/software/Meyers04"},
+"url":"URL#7574939"
+},
+{
+"@score":"1",
+"@id":"7574940",
+"info":{"authors":{"author":[{"@pid":"75/4375","text":"Peter Middleton"},{"@pid":"07/3642","text":"Ho Woo Lee"},{"@pid":"39/3942","text":"Shahrukh A. Irani"}]},"title":"Why Culling Software Colleagues Is Popular.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"28-32","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/MiddletonLI04","doi":"10.1109/MS.2004.1331298","ee":"https://doi.org/10.1109/MS.2004.1331298","url":"https://dblp.org/rec/journals/software/MiddletonLI04"},
+"url":"URL#7574940"
+},
+{
+"@score":"1",
+"@id":"7574941",
+"info":{"authors":{"author":[{"@pid":"00/6633","text":"Deependra Moitra"},{"@pid":"70/1443","text":"Martin Fogarty"}]},"title":"Bookshelf.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"100-101","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/MoitraF04","doi":"10.1109/MS.2004.1270773","ee":"https://doi.org/10.1109/MS.2004.1270773","url":"https://dblp.org/rec/journals/software/MoitraF04"},
+"url":"URL#7574941"
+},
+{
+"@score":"1",
+"@id":"7574942",
+"info":{"authors":{"author":[{"@pid":"12/2041","text":"Jeffrey S. Norris"},{"@pid":"15/163","text":"Poul-Henning Kamp"}]},"title":"Mission-Critical Development with Open Source Software: Lessons Learned.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"42-49","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/NorrisK04","doi":"10.1109/MS.2004.1259211","ee":"https://doi.org/10.1109/MS.2004.1259211","url":"https://dblp.org/rec/journals/software/NorrisK04"},
+"url":"URL#7574942"
+},
+{
+"@score":"1",
+"@id":"7574943",
+"info":{"authors":{"author":{"@pid":"98/824","text":"Ken Orr"}},"title":"Agile Requirements: Opportunity or Oxymoron?","venue":"IEEE Softw.","volume":"21","number":"3","pages":"71-73","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Orr04","doi":"10.1109/MS.2004.1293075","ee":"https://doi.org/10.1109/MS.2004.1293075","url":"https://dblp.org/rec/journals/software/Orr04"},
+"url":"URL#7574943"
+},
+{
+"@score":"1",
+"@id":"7574944",
+"info":{"authors":{"author":[{"@pid":"s/FranciscoOrtin","text":"Francisco Ortin"},{"@pid":"28/771","text":"Benjamin López"},{"@pid":"01/3247","text":"J. Baltasar García Pérez-Schofield"}]},"title":"Separating Adaptable Persistence Attributes through Computational Reflection.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"41-49","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/OrtinLP04","doi":"10.1109/MS.2004.52","ee":"https://doi.org/10.1109/MS.2004.52","url":"https://dblp.org/rec/journals/software/OrtinLP04"},
+"url":"URL#7574944"
+},
+{
+"@score":"1",
+"@id":"7574945",
+"info":{"authors":{"author":[{"@pid":"p/ASParrish","text":"Allen S. Parrish"},{"@pid":"17/3594","text":"Randy K. Smith"},{"@pid":"64/5348","text":"David P. Hale"},{"@pid":"24/6260","text":"Joanne E. Hale"}]},"title":"A Field Study of Developer Pairs: Productivity Impacts and Implications.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"76-79","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/ParrishSHH04","doi":"10.1109/MS.2004.1331306","ee":"https://doi.org/10.1109/MS.2004.1331306","url":"https://dblp.org/rec/journals/software/ParrishSHH04"},
+"url":"URL#7574945"
+},
+{
+"@score":"1",
+"@id":"7574946",
+"info":{"authors":{"author":{"@pid":"24/6733","text":"Arno Puder"}},"title":"MICO: An Open Source CORBA Implementation.","venue":"IEEE Softw.","volume":"21","number":"4","pages":"17-19","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Puder04","doi":"10.1109/MS.2004.22","ee":"https://doi.org/10.1109/MS.2004.22","url":"https://dblp.org/rec/journals/software/Puder04"},
+"url":"URL#7574946"
+},
+{
+"@score":"1",
+"@id":"7574947",
+"info":{"authors":{"author":[{"@pid":"r/VaclavRajlich","text":"Václav Rajlich"},{"@pid":"93/3332","text":"Prashant Gosavi"}]},"title":"Incremental Change in Object-Oriented Programming.","venue":"IEEE Softw.","volume":"21","number":"4","pages":"62-69","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/RajlichG04","doi":"10.1109/MS.2004.17","ee":"https://doi.org/10.1109/MS.2004.17","url":"https://dblp.org/rec/journals/software/RajlichG04"},
+"url":"URL#7574947"
+},
+{
+"@score":"1",
+"@id":"7574948",
+"info":{"authors":{"author":[{"@pid":"96/1789","text":"Eric S. Raymond"},{"@pid":"15/5937","text":"David G. Messerschmitt"}]},"title":"Point/Counterpoint.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"88-91","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/RaymondM04","doi":"10.1109/MS.2004.1259228","ee":"https://doi.org/10.1109/MS.2004.1259228","url":"https://dblp.org/rec/journals/software/RaymondM04"},
+"url":"URL#7574948"
+},
+{
+"@score":"1",
+"@id":"7574949",
+"info":{"authors":{"author":{"@pid":"47/3104","text":"Donald J. Reifer"}},"title":"Seven Hot Outsourcing Practices.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"14-16","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Reifer04","doi":"10.1109/MS.2004.1259166","ee":"https://doi.org/10.1109/MS.2004.1259166","url":"https://dblp.org/rec/journals/software/Reifer04"},
+"url":"URL#7574949"
+},
+{
+"@score":"1",
+"@id":"7574950",
+"info":{"authors":{"author":{"@pid":"47/3104","text":"Donald J. Reifer"}},"title":"Catching the Brass Ring.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"12-14","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Reifer04a","doi":"10.1109/MS.2004.1293066","ee":"https://doi.org/10.1109/MS.2004.1293066","url":"https://dblp.org/rec/journals/software/Reifer04a"},
+"url":"URL#7574950"
+},
+{
+"@score":"1",
+"@id":"7574951",
+"info":{"authors":{"author":{"@pid":"48/3601","text":"Suzanne Robertson"}},"title":"Requirements and the Business Case.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"93-95","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Robertson04","doi":"10.1109/MS.2004.1331310","ee":"https://doi.org/10.1109/MS.2004.1331310","url":"https://dblp.org/rec/journals/software/Robertson04"},
+"url":"URL#7574951"
+},
+{
+"@score":"1",
+"@id":"7574952",
+"info":{"authors":{"author":[{"@pid":"r/WNRobinson","text":"William N. Robinson"},{"@pid":"88/4363","text":"Han G. Woo"}]},"title":"Finding Reusable UML Sequence Diagrams Automatically.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"60-67","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/RobinsonW04","doi":"10.1109/MS.2004.1331304","ee":"https://doi.org/10.1109/MS.2004.1331304","url":"https://dblp.org/rec/journals/software/RobinsonW04"},
+"url":"URL#7574952"
+},
+{
+"@score":"1",
+"@id":"7574953",
+"info":{"authors":{"author":{"@pid":"35/4006","text":"Johann Rost"}},"title":"Political Reasons for Failed Software Projects.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"102-104","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Rost04","doi":"10.1109/MS.2004.48","ee":"https://doi.org/10.1109/MS.2004.48","url":"https://dblp.org/rec/journals/software/Rost04"},
+"url":"URL#7574953"
+},
+{
+"@score":"1",
+"@id":"7574954",
+"info":{"authors":{"author":[{"@pid":"97/762","text":"Michel Ruffin"},{"@pid":"37/695","text":"Christof Ebert"}]},"title":"Using Open Source Software in Product Development: A Primer.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"82-86","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/RuffinE04","doi":"10.1109/MS.2004.1259227","ee":"https://doi.org/10.1109/MS.2004.1259227","url":"https://dblp.org/rec/journals/software/RuffinE04"},
+"url":"URL#7574954"
+},
+{
+"@score":"1",
+"@id":"7574955",
+"info":{"authors":{"author":[{"@pid":"75/4670","text":"Spencer Rugaber"},{"@pid":"s/REKurtStirewalt","text":"Kurt Stirewalt"}]},"title":"Model-Driven Reverse Engineering.","venue":"IEEE Softw.","volume":"21","number":"4","pages":"45-53","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/RugaberS04","doi":"10.1109/MS.2004.23","ee":"https://doi.org/10.1109/MS.2004.23","url":"https://dblp.org/rec/journals/software/RugaberS04"},
+"url":"URL#7574955"
+},
+{
+"@score":"1",
+"@id":"7574956",
+"info":{"authors":{"author":{"@pid":"s/WaltScacchi","text":"Walt Scacchi"}},"title":"Free and Open Source Development Practices in the Game Community.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"59-66","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Scacchi04","doi":"10.1109/MS.2004.1259221","ee":"https://doi.org/10.1109/MS.2004.1259221","url":"https://dblp.org/rec/journals/software/Scacchi04"},
+"url":"URL#7574956"
+},
+{
+"@score":"1",
+"@id":"7574957",
+"info":{"authors":{"author":{"@pid":"27/43","text":"Michael Schrage"}},"title":"Never Go to a Client Meeting without a Prototype.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"42-45","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Schrage04","doi":"10.1109/MS.2004.1270760","ee":"https://doi.org/10.1109/MS.2004.1270760","url":"https://dblp.org/rec/journals/software/Schrage04"},
+"url":"URL#7574957"
+},
+{
+"@score":"1",
+"@id":"7574958",
+"info":{"authors":{"author":[{"@pid":"46/5224","text":"Nicolás Serrano"},{"@pid":"17/4331","text":"Ismael Ciordia"}]},"title":"Ant: Automating the Process of Building Applications.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"89-91","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/SerranoC04","doi":"10.1109/MS.2004.33","ee":"https://doi.org/10.1109/MS.2004.33","url":"https://dblp.org/rec/journals/software/SerranoC04"},
+"url":"URL#7574958"
+},
+{
+"@score":"1",
+"@id":"7574959",
+"info":{"authors":{"author":[{"@pid":"46/5224","text":"Nicolás Serrano"},{"@pid":"17/4331","text":"Ismael Ciordia"},{"@pid":"59/2202","text":"Sonia Calzada"},{"@pid":"59/4991","text":"Fernando Alonso"}]},"title":"Automated Management of Multicustomer Code Bases.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"26-31","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/SerranoCCA04","doi":"10.1109/MS.2004.35","ee":"https://doi.org/10.1109/MS.2004.35","url":"https://dblp.org/rec/journals/software/SerranoCCA04"},
+"url":"URL#7574959"
+},
+{
+"@score":"1",
+"@id":"7574960",
+"info":{"authors":{"author":[{"@pid":"46/5224","text":"Nicolás Serrano"},{"@pid":"59/2202","text":"Sonia Calzada"},{"@pid":"57/2402","text":"Jose Mari Sarriegi"},{"@pid":"17/4331","text":"Ismael Ciordia"}]},"title":"From Proprietary to Open Source Tools in Information Systems Development.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"56-58","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/SerranoCSC04","doi":"10.1109/MS.2004.1259219","ee":"https://doi.org/10.1109/MS.2004.1259219","url":"https://dblp.org/rec/journals/software/SerranoCSC04"},
+"url":"URL#7574960"
+},
+{
+"@score":"1",
+"@id":"7574961",
+"info":{"authors":{"author":{"@pid":"90/2595","text":"Jim Shore"}},"title":"Continuous Design.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"20-22","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Shore04","doi":"10.1109/MS.2004.1259183","ee":"https://doi.org/10.1109/MS.2004.1259183","url":"https://dblp.org/rec/journals/software/Shore04"},
+"url":"URL#7574961"
+},
+{
+"@score":"1",
+"@id":"7574962",
+"info":{"authors":{"author":{"@pid":"90/2595","text":"Jim Shore"}},"title":"Fail Fast.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"21-25","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Shore04a","doi":"10.1109/MS.2004.1331296","ee":"https://doi.org/10.1109/MS.2004.1331296","url":"https://dblp.org/rec/journals/software/Shore04a"},
+"url":"URL#7574962"
+},
+{
+"@score":"1",
+"@id":"7574963",
+"info":{"authors":{"author":{"@pid":"59/2355","text":"Erik Simmons"}},"title":"Requirements Triage: What Can We Learn from a &quot;Medical&quot; Approach?","venue":"IEEE Softw.","volume":"21","number":"4","pages":"86-88","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Simmons04","doi":"10.1109/MS.2004.25","ee":"https://doi.org/10.1109/MS.2004.25","url":"https://dblp.org/rec/journals/software/Simmons04"},
+"url":"URL#7574963"
+},
+{
+"@score":"1",
+"@id":"7574964",
+"info":{"authors":{"author":{"@pid":"60/6308","text":"Rini van Solingen"}},"title":"Measuring the ROI of Software Process Improvement.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"32-38","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Solingen04","doi":"10.1109/MS.2004.1293070","ee":"https://doi.org/10.1109/MS.2004.1293070","url":"https://dblp.org/rec/journals/software/Solingen04"},
+"url":"URL#7574964"
+},
+{
+"@score":"1",
+"@id":"7574965",
+"info":{"authors":{"author":[{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"},{"@pid":"03/5825","text":"Clemens A. Szyperski"}]},"title":"Guest Editors&apos; Introduction: How Is Open Source Affecting Software Development?","venue":"IEEE Softw.","volume":"21","number":"1","pages":"28-33","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/SpinellisS04","doi":"10.1109/MS.2004.1259204","ee":"https://doi.org/10.1109/MS.2004.1259204","url":"https://dblp.org/rec/journals/software/SpinellisS04"},
+"url":"URL#7574965"
+},
+{
+"@score":"1",
+"@id":"7574966",
+"info":{"authors":{"author":{"@pid":"t/DaveAThomas","text":"Dave A. Thomas"}},"title":"MDA: Revenge of the Modelers or UML Utopia?","venue":"IEEE Softw.","volume":"21","number":"3","pages":"15-17","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Thomas04","doi":"10.1109/MS.2004.1293067","ee":"https://doi.org/10.1109/MS.2004.1293067","url":"https://dblp.org/rec/journals/software/Thomas04"},
+"url":"URL#7574966"
+},
+{
+"@score":"1",
+"@id":"7574967",
+"info":{"authors":{"author":[{"@pid":"t/DaveThomas","text":"Dave Thomas"},{"@pid":"95/1725","text":"Andy Hunt"}]},"title":"Nurturing Requirements.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"13-15","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/ThomasH04","doi":"10.1109/MS.2004.1270755","ee":"https://doi.org/10.1109/MS.2004.1270755","url":"https://dblp.org/rec/journals/software/ThomasH04"},
+"url":"URL#7574967"
+},
+{
+"@score":"1",
+"@id":"7574968",
+"info":{"authors":{"author":[{"@pid":"t/DaveThomas","text":"Dave Thomas"},{"@pid":"95/1725","text":"Andy Hunt"}]},"title":"Open Source Ecosystems.","venue":"IEEE Softw.","volume":"21","number":"4","pages":"89-91","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/ThomasH04a","doi":"10.1109/MS.2004.24","ee":"https://doi.org/10.1109/MS.2004.24","url":"https://dblp.org/rec/journals/software/ThomasH04a"},
+"url":"URL#7574968"
+},
+{
+"@score":"1",
+"@id":"7574969",
+"info":{"authors":{"author":[{"@pid":"t/DaveThomas","text":"Dave Thomas"},{"@pid":"95/1725","text":"Andy Hunt"}]},"title":"Practice.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"12-13","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/ThomasH04b","doi":"10.1109/MS.2004.49","ee":"https://doi.org/10.1109/MS.2004.49","url":"https://dblp.org/rec/journals/software/ThomasH04b"},
+"url":"URL#7574969"
+},
+{
+"@score":"1",
+"@id":"7574970",
+"info":{"authors":{"author":{"@pid":"t/JeffTian","text":"Jeff Tian"}},"title":"Quality-Evaluation Models and Measurements.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"84-91","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Tian04","doi":"10.1109/MS.2004.1293078","ee":"https://doi.org/10.1109/MS.2004.1293078","url":"https://dblp.org/rec/journals/software/Tian04"},
+"url":"URL#7574970"
+},
+{
+"@score":"1",
+"@id":"7574971",
+"info":{"authors":{"author":{"@pid":"91/5722","text":"Amrit Tiwana"}},"title":"Beyond the Black Box: Knowledge Overlaps in Software Outsourcing.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"51-58","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Tiwana04","doi":"10.1109/MS.2004.1331302","ee":"https://doi.org/10.1109/MS.2004.1331302","url":"https://dblp.org/rec/journals/software/Tiwana04"},
+"url":"URL#7574971"
+},
+{
+"@score":"1",
+"@id":"7574972",
+"info":{"authors":{"author":[{"@pid":"63/2259","text":"Marco Torchiano"},{"@pid":"m/MaurizioMorisio","text":"Maurizio Morisio"}]},"title":"Overlooked Aspects of COTS-Based Development.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"88-93","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/TorchianoM04","doi":"10.1109/MS.2004.1270770","ee":"https://doi.org/10.1109/MS.2004.1270770","url":"https://dblp.org/rec/journals/software/TorchianoM04"},
+"url":"URL#7574972"
+},
+{
+"@score":"1",
+"@id":"7574973",
+"info":{"authors":{"author":[{"@pid":"24/1437","text":"Óscar Dieste Tubío"},{"@pid":"35/4144","text":"Natalia Juristo Juzgado"},{"@pid":"67/1778","text":"Ana María Moreno 0001"}]},"title":"How Higher-Education Systems Influence Software Engineering Degree Programs.","venue":"IEEE Softw.","volume":"21","number":"4","pages":"78-85","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/TubioJM04","doi":"10.1109/MS.2004.14","ee":"https://doi.org/10.1109/MS.2004.14","url":"https://dblp.org/rec/journals/software/TubioJM04"},
+"url":"URL#7574973"
+},
+{
+"@score":"1",
+"@id":"7574974",
+"info":{"authors":{"author":[{"@pid":"90/3664","text":"Pauliina Ulkuniemi"},{"@pid":"94/4775","text":"Veikko Seppänen"}]},"title":"COTS Component Acquisition in an Emerging Market.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"76-82","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/UlkuniemiS04","doi":"10.1109/MS.2004.38","ee":"https://doi.org/10.1109/MS.2004.38","url":"https://dblp.org/rec/journals/software/UlkuniemiS04"},
+"url":"URL#7574974"
+},
+{
+"@score":"1",
+"@id":"7574975",
+"info":{"authors":{"author":{"@pid":"27/5522","text":"Jeffrey M. Voas"}},"title":"Software Engineering&apos;s Role in Business.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"26-27","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Voas04","doi":"10.1109/MS.2004.1331297","ee":"https://doi.org/10.1109/MS.2004.1331297","url":"https://dblp.org/rec/journals/software/Voas04"},
+"url":"URL#7574975"
+},
+{
+"@score":"1",
+"@id":"7574976",
+"info":{"authors":{"author":{"@pid":"27/5522","text":"Jeffrey M. Voas"}},"title":"Software&apos;s Secret Sauce: The &quot;-ilities&quot;.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"14-15","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Voas04a","doi":"10.1109/MS.2004.54","ee":"https://doi.org/10.1109/MS.2004.54","url":"https://dblp.org/rec/journals/software/Voas04a"},
+"url":"URL#7574976"
+},
+{
+"@score":"1",
+"@id":"7574977",
+"info":{"authors":{"author":[{"@pid":"24/5667","text":"Danna Voth"},{"@pid":"26/2379","text":"David Nicholls"},{"@pid":"46/6519","text":"Dale Strok"}]},"title":"In the News.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"107-110","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/VothNS04","doi":"10.1109/MS.2004.1293083","ee":"https://doi.org/10.1109/MS.2004.1293083","url":"https://dblp.org/rec/journals/software/VothNS04"},
+"url":"URL#7574977"
+},
+{
+"@score":"1",
+"@id":"7574978",
+"info":{"authors":{"author":[{"@pid":"w/RoelWieringa","text":"Roel J. Wieringa"},{"@pid":"37/695","text":"Christof Ebert"}]},"title":"Guest Editors&apos; Introduction: RE&apos;03-Practical Requirements Engineering Solutions.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"16-18","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/WieringaE04","doi":"10.1109/MS.2004.1270756","ee":"https://doi.org/10.1109/MS.2004.1270756","url":"https://dblp.org/rec/journals/software/WieringaE04"},
+"url":"URL#7574978"
+},
+{
+"@score":"1",
+"@id":"7574979",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"4","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04","doi":"10.1109/MS.2004.10002","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10002","url":"https://dblp.org/rec/journals/software/X04"},
+"url":"URL#7574979"
+},
+{
+"@score":"1",
+"@id":"7574980",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"5-7","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04a","doi":"10.1109/MS.2004.10001","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10001","url":"https://dblp.org/rec/journals/software/X04a"},
+"url":"URL#7574980"
+},
+{
+"@score":"1",
+"@id":"7574981",
+"info":{"title":"2003 Reviewers.","venue":"IEEE Softw.","volume":"21","number":"1","pages":"107-110","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04b","doi":"10.1109/MS.2004.10000","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10000","url":"https://dblp.org/rec/journals/software/X04b"},
+"url":"URL#7574981"
+},
+{
+"@score":"1",
+"@id":"7574982",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"4","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04c","doi":"10.1109/MS.2004.10005","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10005","url":"https://dblp.org/rec/journals/software/X04c"},
+"url":"URL#7574982"
+},
+{
+"@score":"1",
+"@id":"7574983",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"21","number":"2","pages":"8-12","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04d","doi":"10.1109/MS.2004.10003","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10003","url":"https://dblp.org/rec/journals/software/X04d"},
+"url":"URL#7574983"
+},
+{
+"@score":"1",
+"@id":"7574984",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"4","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04e","doi":"10.1109/MS.2004.10007","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10007","url":"https://dblp.org/rec/journals/software/X04e"},
+"url":"URL#7574984"
+},
+{
+"@score":"1",
+"@id":"7574985",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"21","number":"3","pages":"8-10","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04f","doi":"10.1109/MS.2004.10006","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10006","url":"https://dblp.org/rec/journals/software/X04f"},
+"url":"URL#7574985"
+},
+{
+"@score":"1",
+"@id":"7574986",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"21","number":"4","pages":"4","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04g","doi":"10.1109/MS.2004.7","ee":"https://doi.org/10.1109/MS.2004.7","url":"https://dblp.org/rec/journals/software/X04g"},
+"url":"URL#7574986"
+},
+{
+"@score":"1",
+"@id":"7574987",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"21","number":"4","pages":"8-10","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04h","doi":"10.1109/MS.2004.20","ee":"https://doi.org/10.1109/MS.2004.20","url":"https://dblp.org/rec/journals/software/X04h"},
+"url":"URL#7574987"
+},
+{
+"@score":"1",
+"@id":"7574988",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"4","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04i","doi":"10.1109/MS.2004.10020","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10020","url":"https://dblp.org/rec/journals/software/X04i"},
+"url":"URL#7574988"
+},
+{
+"@score":"1",
+"@id":"7574989",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"8-16","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04j","doi":"10.1109/MS.2004.10014","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10014","url":"https://dblp.org/rec/journals/software/X04j"},
+"url":"URL#7574989"
+},
+{
+"@score":"1",
+"@id":"7574990",
+"info":{"title":"Software Engineering Glossary: Software Design, Part I.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"110-","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/X04k","doi":"10.1109/MS.2004.10015","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2004.10015","url":"https://dblp.org/rec/journals/software/X04k"},
+"url":"URL#7574990"
+},
+{
+"@score":"1",
+"@id":"7574991",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"4","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/XX04","doi":"10.1109/MS.2004.34","ee":"https://doi.org/10.1109/MS.2004.34","url":"https://dblp.org/rec/journals/software/XX04"},
+"url":"URL#7574991"
+},
+{
+"@score":"1",
+"@id":"7574992",
+"info":{"title":"User Confidence-and the Software Developer.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"5-8","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/XX04a","doi":"10.1109/MS.2004.57","ee":"https://doi.org/10.1109/MS.2004.57","url":"https://dblp.org/rec/journals/software/XX04a"},
+"url":"URL#7574992"
+},
+{
+"@score":"1",
+"@id":"7574993",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"9-11","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/XX04b","doi":"10.1109/MS.2004.44","ee":"https://doi.org/10.1109/MS.2004.44","url":"https://dblp.org/rec/journals/software/XX04b"},
+"url":"URL#7574993"
+},
+{
+"@score":"1",
+"@id":"7574994",
+"info":{"title":"Annual Index.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"95-99","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/XX04c","doi":"10.1109/MS.2004.32","ee":"https://doi.org/10.1109/MS.2004.32","url":"https://dblp.org/rec/journals/software/XX04c"},
+"url":"URL#7574994"
+},
+{
+"@score":"1",
+"@id":"7574995",
+"info":{"title":"Software Design, Part 2.","venue":"IEEE Softw.","volume":"21","number":"6","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/XX04d","doi":"10.1109/MS.2004.53","ee":"https://doi.org/10.1109/MS.2004.53","url":"https://dblp.org/rec/journals/software/XX04d"},
+"url":"URL#7574995"
+},
+{
+"@score":"1",
+"@id":"7574996",
+"info":{"authors":{"author":{"@pid":"49/1420","text":"Yuefeng Zhang"}},"title":"Test-Driven Modeling for Model-Driven Development.","venue":"IEEE Softw.","volume":"21","number":"5","pages":"80-86","year":"2004","type":"Journal Articles","access":"closed","key":"journals/software/Zhang04","doi":"10.1109/MS.2004.1331307","ee":"https://doi.org/10.1109/MS.2004.1331307","url":"https://dblp.org/rec/journals/software/Zhang04"},
+"url":"URL#7574996"
+},
+{
+"@score":"1",
+"@id":"7671060",
+"info":{"title":"Open Source Reuse in Commercial Firms.","venue":"IEEE Softw.","volume":"21","number":"6","pages":"62-69","year":"2004","type":"Withdrawn Items","access":"withdrawn","key":"journals/software/MadanmohanD04","doi":"10.1109/MS.2004.45","ee":"https://doi.org/10.1109/MS.2004.45","url":"https://dblp.org/rec/journals/software/MadanmohanD04"},
+"url":"URL#7671060"
+},
+{
+"@score":"1",
+"@id":"7709148",
+"info":{"authors":{"author":{"@pid":"10/1606","text":"Ivan Aaen"}},"title":"Software Process Improvement: Blueprints versus Recipes.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"86-93","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Aaen03","doi":"10.1109/MS.2003.1231159","ee":"https://doi.org/10.1109/MS.2003.1231159","url":"https://dblp.org/rec/journals/software/Aaen03"},
+"url":"URL#7709148"
+},
+{
+"@score":"1",
+"@id":"7709149",
+"info":{"authors":{"author":{"@pid":"04/6719","text":"Ian F. Alexander"}},"title":"Misuse Cases: Use Cases with Hostile Intent.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"58-66","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Alexander03","doi":"10.1109/MS.2003.1159030","ee":"https://doi.org/10.1109/MS.2003.1159030","url":"https://dblp.org/rec/journals/software/Alexander03"},
+"url":"URL#7709149"
+},
+{
+"@score":"1",
+"@id":"7709150",
+"info":{"authors":{"author":[{"@pid":"27/3041","text":"Jorge Rady de Almeida Jr."},{"@pid":"94/9680","text":"João Batista Camargo Jr."},{"@pid":"54/6777","text":"Bruno Abrantes Basseto"},{"@pid":"91/975","text":"Sérgio Miranda Paz"}]},"title":"Best Practices in Code Inspection for Safety-Critical Software.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"56-63","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/AlmeidaCBP03","doi":"10.1109/MS.2003.1196322","ee":"https://doi.org/10.1109/MS.2003.1196322","url":"https://dblp.org/rec/journals/software/AlmeidaCBP03"},
+"url":"URL#7709150"
+},
+{
+"@score":"1",
+"@id":"7709151",
+"info":{"authors":{"author":{"@pid":"a/OmarAlonso","text":"Omar Alonso"}},"title":"Generating Text Search Applications for Databases.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"98-105","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Alonso03","doi":"10.1109/MS.2003.1196330","ee":"https://doi.org/10.1109/MS.2003.1196330","url":"https://dblp.org/rec/journals/software/Alonso03"},
+"url":"URL#7709151"
+},
+{
+"@score":"1",
+"@id":"7709152",
+"info":{"authors":{"author":[{"@pid":"17/3045","text":"Paul Anderson"},{"@pid":"r/TWReps","text":"Thomas W. Reps"},{"@pid":"t/TimTeitelbaum","text":"Tim Teitelbaum"},{"@pid":"25/2634","text":"Mark Zarins"}]},"title":"Tool Support for Fine-Grained Software Inspection.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"42-50","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/AndersonRTZ03","doi":"10.1109/MS.2003.1207453","ee":"https://doi.org/10.1109/MS.2003.1207453","url":"https://dblp.org/rec/journals/software/AndersonRTZ03"},
+"url":"URL#7709152"
+},
+{
+"@score":"1",
+"@id":"7709153",
+"info":{"authors":{"author":{"@pid":"89/7027","text":"Mike Andrews"}},"title":"Signpost: Matching Program Behavior against Known Faults.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"84-89","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Andrews03","doi":"10.1109/MS.2003.1241371","ee":"https://doi.org/10.1109/MS.2003.1241371","url":"https://dblp.org/rec/journals/software/Andrews03"},
+"url":"URL#7709153"
+},
+{
+"@score":"1",
+"@id":"7709154",
+"info":{"authors":{"author":[{"@pid":"a/AnnieIAnton","text":"Annie I. Antón"},{"@pid":"21/3790","text":"Don Wells"}]},"title":"Point/Counterpoint: Don&apos;t Solve a Problem Before You Get to It / Successful Software Projects Need Requirements Planning.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"44-47","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/AntonW03","doi":"10.1109/MS.2003.1196319","ee":"https://doi.org/10.1109/MS.2003.1196319","url":"https://dblp.org/rec/journals/software/AntonW03"},
+"url":"URL#7709154"
+},
+{
+"@score":"1",
+"@id":"7709155",
+"info":{"authors":{"author":[{"@pid":"80/692","text":"Ashton Applewhite"},{"@pid":"46/6519","text":"Dale Strok"}]},"title":"Should Governments Go Open Source? / Face to Face with the Experts.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"88-93","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/ApplewhiteS03","doi":"10.1109/MS.2003.10016","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10016","url":"https://dblp.org/rec/journals/software/ApplewhiteS03"},
+"url":"URL#7709155"
+},
+{
+"@score":"1",
+"@id":"7709156",
+"info":{"authors":{"author":[{"@pid":"a/ColinAtkinson","text":"Colin Atkinson 0001"},{"@pid":"k/ThomasKuhne","text":"Thomas Kühne 0001"}]},"title":"Aspect-Oriented Development with Stratified Frameworks.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"81-89","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/AtkinsonK03","doi":"10.1109/MS.2003.1159035","ee":"https://doi.org/10.1109/MS.2003.1159035","url":"https://dblp.org/rec/journals/software/AtkinsonK03"},
+"url":"URL#7709156"
+},
+{
+"@score":"1",
+"@id":"7709157",
+"info":{"authors":{"author":[{"@pid":"a/ColinAtkinson","text":"Colin Atkinson 0001"},{"@pid":"k/ThomasKuhne","text":"Thomas Kühne 0001"}]},"title":"Model-Driven Development: A Metamodeling Foundation.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"36-41","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/AtkinsonK03a","doi":"10.1109/MS.2003.1231149","ee":"https://doi.org/10.1109/MS.2003.1231149","url":"https://dblp.org/rec/journals/software/AtkinsonK03a"},
+"url":"URL#7709157"
+},
+{
+"@score":"1",
+"@id":"7709158",
+"info":{"authors":{"author":[{"@pid":"76/4403","text":"Robert D. Austin"},{"@pid":"64/4718","text":"Lee Devin"}]},"title":"Beyond Requirements: Software Making as Art.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"93-95","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/AustinD03","doi":"10.1109/MS.2003.1159037","ee":"https://doi.org/10.1109/MS.2003.1159037","url":"https://dblp.org/rec/journals/software/AustinD03"},
+"url":"URL#7709158"
+},
+{
+"@score":"1",
+"@id":"7709159",
+"info":{"authors":{"author":[{"@pid":"15/5668","text":"Richard L. Baskerville"},{"@pid":"08/3239","text":"Balasubramaniam Ramesh"},{"@pid":"91/59","text":"Linda Levine"},{"@pid":"45/5879","text":"Jan Pries-Heje"},{"@pid":"s/SandraSlaughter","text":"Sandra Slaughter"}]},"title":"Is Internet-Speed Software Development Different?","venue":"IEEE Softw.","volume":"20","number":"6","pages":"70-77","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/BaskervilleRLPS03","doi":"10.1109/MS.2003.1241369","ee":"https://doi.org/10.1109/MS.2003.1241369","url":"https://dblp.org/rec/journals/software/BaskervilleRLPS03"},
+"url":"URL#7709159"
+},
+{
+"@score":"1",
+"@id":"7709160",
+"info":{"authors":{"author":{"@pid":"b/SteveBerczuk","text":"Steve Berczuk"}},"title":"Pragmatic Software Configuration Management.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"15-17","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Berczuk03","doi":"10.1109/MS.2003.1184160","ee":"https://doi.org/10.1109/MS.2003.1184160","url":"https://dblp.org/rec/journals/software/Berczuk03"},
+"url":"URL#7709160"
+},
+{
+"@score":"1",
+"@id":"7709161",
+"info":{"authors":{"author":[{"@pid":"b/AndreasBirk0001","text":"Andreas Birk 0001"},{"@pid":"68/5998","text":"Gerald Heller"},{"@pid":"18/5628","text":"Isabel John"},{"@pid":"29/310","text":"Klaus Schmid"},{"@pid":"75/5261","text":"Thomas von der Maßen"},{"@pid":"83/6571","text":"Klaus Müller"}]},"title":"Product Line Engineering: The State of the Practice.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"52-60","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/BirkHJSMM03","doi":"10.1109/MS.2003.1241367","ee":"https://doi.org/10.1109/MS.2003.1241367","url":"https://dblp.org/rec/journals/software/BirkHJSMM03"},
+"url":"URL#7709161"
+},
+{
+"@score":"1",
+"@id":"7709162",
+"info":{"authors":{"author":[{"@pid":"92/6746","text":"Morgan Björkander"},{"@pid":"03/3956","text":"Cris Kobryn"}]},"title":"Architecting Systems with UML 2.0.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"57-61","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/BjorkanderK03","doi":"10.1109/MS.2003.1207456","ee":"https://doi.org/10.1109/MS.2003.1207456","url":"https://dblp.org/rec/journals/software/BjorkanderK03"},
+"url":"URL#7709162"
+},
+{
+"@score":"1",
+"@id":"7709163",
+"info":{"authors":{"author":{"@pid":"28/4088","text":"Conrad Bock"}},"title":"UML without Pictures.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"33-35","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Bock03","doi":"10.1109/MS.2003.1231148","ee":"https://doi.org/10.1109/MS.2003.1231148","url":"https://dblp.org/rec/journals/software/Bock03"},
+"url":"URL#7709163"
+},
+{
+"@score":"1",
+"@id":"7709164",
+"info":{"authors":{"author":{"@pid":"b/TerryBollinger","text":"Terry Bollinger"}},"title":"Facts and Fantasies: A Review of Two Books.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"80-85","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Bollinger03","doi":"10.1109/MS.2003.1184172","ee":"https://doi.org/10.1109/MS.2003.1184172","url":"https://dblp.org/rec/journals/software/Bollinger03"},
+"url":"URL#7709164"
+},
+{
+"@score":"1",
+"@id":"7709165",
+"info":{"authors":{"author":[{"@pid":"55/6081","text":"Bill R. Brykczynski"},{"@pid":"19/5965","text":"Robert A. Small"}]},"title":"Reducing Internet-Based Intrusions: Effective Security Patch Management.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"50-57","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/BrykczynskiS03","doi":"10.1109/MS.2003.1159029","ee":"https://doi.org/10.1109/MS.2003.1159029","url":"https://dblp.org/rec/journals/software/BrykczynskiS03"},
+"url":"URL#7709165"
+},
+{
+"@score":"1",
+"@id":"7709166",
+"info":{"authors":{"author":[{"@pid":"03/4122","text":"Marcus Ciolkowski"},{"@pid":"13/4144","text":"Oliver Laitenberger"},{"@pid":"b/StefanBiffl","text":"Stefan Biffl"}]},"title":"Software Reviews: The State of the Practice.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"46-51","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/CiolkowskiLB03","doi":"10.1109/MS.2003.1241366","ee":"https://doi.org/10.1109/MS.2003.1241366","url":"https://dblp.org/rec/journals/software/CiolkowskiLB03"},
+"url":"URL#7709166"
+},
+{
+"@score":"1",
+"@id":"7709167",
+"info":{"authors":{"author":{"@pid":"37/2351","text":"James J. Cusick"}},"title":"How the Work of Software Professionals Changes Everything.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"92-97","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Cusick03","doi":"10.1109/MS.2003.1196329","ee":"https://doi.org/10.1109/MS.2003.1196329","url":"https://dblp.org/rec/journals/software/Cusick03"},
+"url":"URL#7709167"
+},
+{
+"@score":"1",
+"@id":"7709168",
+"info":{"authors":{"author":[{"@pid":"78/4538","text":"Michael A. Cusumano"},{"@pid":"29/4761","text":"Alan MacCormack"},{"@pid":"40/641","text":"Chris F. Kemerer"},{"@pid":"42/165","text":"Bill Crandall"}]},"title":"Software Development Worldwide: The State of the Practice.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"28-34","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/CusumanoMKC03","doi":"10.1109/MS.2003.1241363","ee":"https://doi.org/10.1109/MS.2003.1241363","url":"https://dblp.org/rec/journals/software/CusumanoMKC03"},
+"url":"URL#7709168"
+},
+{
+"@score":"1",
+"@id":"7709169",
+"info":{"authors":{"author":{"@pid":"26/6377","text":"John Dance"}},"title":"Extreme Reading.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"108-111","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Dance03","doi":"10.1109/MS.2003.1196332","ee":"https://doi.org/10.1109/MS.2003.1196332","url":"https://dblp.org/rec/journals/software/Dance03"},
+"url":"URL#7709169"
+},
+{
+"@score":"1",
+"@id":"7709170",
+"info":{"authors":{"author":{"@pid":"43/266","text":"Alan M. Davis"}},"title":"System Phenotypes.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"54-56","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Davis03","doi":"10.1109/MS.2003.1207455","ee":"https://doi.org/10.1109/MS.2003.1207455","url":"https://dblp.org/rec/journals/software/Davis03"},
+"url":"URL#7709170"
+},
+{
+"@score":"1",
+"@id":"7709171",
+"info":{"authors":{"author":[{"@pid":"66/5399","text":"Tom DeMarco"},{"@pid":"26/3928","text":"Tim Lister"}]},"title":"Risk Management during Requirements.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"99-101","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/DeMarcoL03","doi":"10.1109/MS.2003.1231163","ee":"https://doi.org/10.1109/MS.2003.1231163","url":"https://dblp.org/rec/journals/software/DeMarcoL03"},
+"url":"URL#7709171"
+},
+{
+"@score":"1",
+"@id":"7709172",
+"info":{"authors":{"author":[{"@pid":"58/3710","text":"Peter Denno"},{"@pid":"146/2074","text":"Michelle Potts Steves"},{"@pid":"14/6419","text":"Don Libes"},{"@pid":"28/2404","text":"Edward Barkmeyer"}]},"title":"Model-Driven Integration Using Existing Models.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"59-63","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/DennoSLB03","doi":"10.1109/MS.2003.1231153","ee":"https://doi.org/10.1109/MS.2003.1231153","url":"https://dblp.org/rec/journals/software/DennoSLB03"},
+"url":"URL#7709172"
+},
+{
+"@score":"1",
+"@id":"7709173",
+"info":{"authors":{"author":[{"@pid":"30/377","text":"Ali H. Dogru"},{"@pid":"56/2970","text":"Murat M. Tanik"}]},"title":"A Process Model for Component-Oriented Software Engineering.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"34-41","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/DogruT03","doi":"10.1109/MS.2003.1184164","ee":"https://doi.org/10.1109/MS.2003.1184164","url":"https://dblp.org/rec/journals/software/DogruT03"},
+"url":"URL#7709173"
+},
+{
+"@score":"1",
+"@id":"7709174",
+"info":{"authors":{"author":[{"@pid":"d/EricDubois1","text":"Eric Dubois 0001"},{"@pid":"p/KlausPohl","text":"Klaus Pohl"}]},"title":"Guest Editors&apos; Introduction: RE 02-A Major Step toward a Mature Requirements Engineering Community.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"14-15","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/DuboisP03","doi":"10.1109/MS.2003.1159024","ee":"https://doi.org/10.1109/MS.2003.1159024","url":"https://dblp.org/rec/journals/software/DuboisP03"},
+"url":"URL#7709174"
+},
+{
+"@score":"1",
+"@id":"7709175",
+"info":{"authors":{"author":[{"@pid":"77/6569","text":"Alastair Dunsmore"},{"@pid":"94/3808","text":"Marc Roper"},{"@pid":"30/1430","text":"Murray Wood"}]},"title":"Practical Code Inspection Techniques for Object-Oriented Systems: An Experimental Comparison.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"21-29","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/DunsmoreRW03","doi":"10.1109/MS.2003.1207450","ee":"https://doi.org/10.1109/MS.2003.1207450","url":"https://dblp.org/rec/journals/software/DunsmoreRW03"},
+"url":"URL#7709175"
+},
+{
+"@score":"1",
+"@id":"7709176",
+"info":{"authors":{"author":{"@pid":"61/1382","text":"Nancy S. Eickelmann"}},"title":"An Insider&apos;s View of CMM Level 5.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"79-81","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Eickelmann03","doi":"10.1109/MS.2003.1207461","ee":"https://doi.org/10.1109/MS.2003.1207461","url":"https://dblp.org/rec/journals/software/Eickelmann03"},
+"url":"URL#7709176"
+},
+{
+"@score":"1",
+"@id":"7709177",
+"info":{"authors":{"author":[{"@pid":"61/1382","text":"Nancy S. Eickelmann"},{"@pid":"33/6767","text":"Animesh Anant"}]},"title":"Statistical Process Control: What You Don&apos;t Measure Can Hurt You!","venue":"IEEE Softw.","volume":"20","number":"2","pages":"49-51","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/EickelmannA03","doi":"10.1109/MS.2003.1184166","ee":"https://doi.org/10.1109/MS.2003.1184166","url":"https://dblp.org/rec/journals/software/EickelmannA03"},
+"url":"URL#7709177"
+},
+{
+"@score":"1",
+"@id":"7709178",
+"info":{"authors":{"author":[{"@pid":"40/870","text":"Richard E. Fairley"},{"@pid":"01/6379","text":"Mary Jane Willshire"}]},"title":"Why the Vasa Sank: 10 Problems and Some Antidotes for Software Projects.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"18-25","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/FairleyW03","doi":"10.1109/MS.2003.1184161","ee":"https://doi.org/10.1109/MS.2003.1184161","url":"https://dblp.org/rec/journals/software/FairleyW03"},
+"url":"URL#7709178"
+},
+{
+"@score":"1",
+"@id":"7709179",
+"info":{"authors":{"author":{"@pid":"36/4915","text":"Martin Fowler"}},"title":"When to Make a Type.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"12-13","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Fowler03","doi":"10.1109/MS.2003.1159023","ee":"https://doi.org/10.1109/MS.2003.1159023","url":"https://dblp.org/rec/journals/software/Fowler03"},
+"url":"URL#7709179"
+},
+{
+"@score":"1",
+"@id":"7709180",
+"info":{"authors":{"author":{"@pid":"36/4915","text":"Martin Fowler"}},"title":"Patterns.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"56-57","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Fowler03a","doi":"10.1109/MS.2003.1184168","ee":"https://doi.org/10.1109/MS.2003.1184168","url":"https://dblp.org/rec/journals/software/Fowler03a"},
+"url":"URL#7709180"
+}
+]
+}
+}
+}

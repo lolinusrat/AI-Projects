@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Enterprise AI Product Portfolio — Talk Tracks</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --bg-raised: #ffffff; --bg-sunken: #eef0f4;
+    --ink: #14171f; --ink-soft: #444b5a; --ink-faint: #6b7385;
+    --line: #dce0e8; --line-strong: #c3c9d6;
+    --platform: #4b5bd7; --platform-bg: #eaecfb;
+    --product: #0e9a8a; --product-bg: #dff4f1;
+    --business: #b5811b; --business-bg: #f6ecd6;
+    --runtime: #64708a;
+    --accent: #4b5bd7; --radius: 10px; --maxw: 1120px;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Menlo", "Cascadia Code", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116; --bg-raised: #171b23; --bg-sunken: #10141b;
+      --ink: #e9ecf3; --ink-soft: #b3bacb; --ink-faint: #808aa0;
+      --line: #262c38; --line-strong: #38404f;
+      --platform: #8b97f0; --platform-bg: #1c2140;
+      --product: #4ccbba; --product-bg: #0f2d2a;
+      --business: #dcaf52; --business-bg: #2e2611;
+      --runtime: #93a0bd; --accent: #8b97f0;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f7f9; --bg-raised: #ffffff; --bg-sunken: #eef0f4;
+    --ink: #14171f; --ink-soft: #444b5a; --ink-faint: #6b7385;
+    --line: #dce0e8; --line-strong: #c3c9d6;
+    --platform: #4b5bd7; --platform-bg: #eaecfb;
+    --product: #0e9a8a; --product-bg: #dff4f1;
+    --business: #b5811b; --business-bg: #f6ecd6;
+    --runtime: #64708a; --accent: #4b5bd7;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1116; --bg-raised: #171b23; --bg-sunken: #10141b;
+    --ink: #e9ecf3; --ink-soft: #b3bacb; --ink-faint: #808aa0;
+    --line: #262c38; --line-strong: #38404f;
+    --platform: #8b97f0; --platform-bg: #1c2140;
+    --product: #4ccbba; --product-bg: #0f2d2a;
+    --business: #dcaf52; --business-bg: #2e2611;
+    --runtime: #93a0bd; --accent: #8b97f0;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--line); background: var(--bg-raised); }
+  .masthead { padding: 52px 24px 30px; max-width: var(--maxw); margin: 0 auto; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+  h1 { font-size: clamp(28px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; font-weight: 680; }
+  .lede { font-size: clamp(15.5px, 2.1vw, 18px); color: var(--ink-soft); max-width: 66ch; margin: 0; }
+  .principle { margin-top: 22px; padding: 15px 18px; border-left: 3px solid var(--accent); background: var(--bg-sunken); border-radius: 0 var(--radius) var(--radius) 0; font-size: 15px; max-width: 70ch; }
+  .principle b.w { color: var(--business); } .principle b.p { color: var(--product); } .principle b.h { color: var(--platform); }
+
+  .tabbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg-raised) 88%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+  .tabs { max-width: var(--maxw); margin: 0 auto; padding: 0 12px; display: flex; gap: 2px; overflow-x: auto; }
+  .tab { appearance: none; border: none; background: none; cursor: pointer; font-family: var(--sans); font-size: 14.5px; font-weight: 560; color: var(--ink-faint); padding: 15px 15px 13px; border-bottom: 2px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+  .tab .tnum { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+  .tab[aria-selected="true"] .tnum { color: var(--accent); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .panel.active { animation: none; } }
+
+  section { padding: 46px 0; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: none; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  .sec-num { font-family: var(--mono); font-size: 13px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  h2 { font-size: clamp(20px, 2.8vw, 26px); letter-spacing: -0.015em; margin: 0; font-weight: 640; text-wrap: balance; }
+  .sec-sub { color: var(--ink-soft); margin: 6px 0 28px; max-width: 70ch; font-size: 15.5px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); font-family: var(--mono); }
+  .dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+
+  /* ---- layered high-level stack ---- */
+  .arch { display: grid; grid-template-columns: 1fr 210px; gap: 16px; align-items: start; }
+  .arch-stack { display: flex; flex-direction: column; gap: 0; }
+  .band { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 13px 16px; border-left: 4px solid var(--tone, var(--accent)); }
+  .band .bt { font-weight: 660; font-size: 14.5px; display: flex; align-items: center; gap: 9px; }
+  .band .bt .role { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tone, var(--accent)); border: 1px solid var(--line); padding: 1px 7px; border-radius: 999px; }
+  .band .bc { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+  .band-arrow { text-align: center; color: var(--ink-faint); font-size: 15px; line-height: 1.4; }
+  .band-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .band.sub { border-left-width: 4px; }
+  .xcut { border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--bg-sunken); padding: 14px 16px; position: sticky; top: 64px; }
+  .xcut h4 { margin: 0 0 10px; font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+  .xcut ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .xcut li { font-size: 13px; color: var(--ink-soft); padding-left: 15px; position: relative; }
+  .xcut li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+
+  /* ---- simplicity ladder ---- */
+  .ladder { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  .rung { flex: 1 1 140px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 12px 13px; position: relative; }
+  .rung .rn { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+  .rung .rt { font-weight: 600; font-size: 13.5px; margin-top: 3px; }
+  .rung .rd { color: var(--ink-faint); font-size: 12px; margin-top: 3px; }
+  .rung { border-top: 3px solid; border-top-color: color-mix(in srgb, var(--platform) calc(var(--i)*20%), var(--product)); }
+
+  /* ---- capability cards ---- */
+  .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 16px; display: flex; flex-direction: column; }
+  .cap.wide { grid-column: span 3; }
+  .cap.half { grid-column: span 1; }
+  .cap h3 { margin: 0 0 3px; font-size: 15px; font-weight: 660; display: flex; align-items: center; gap: 8px; }
+  .cap h3::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--tone, var(--accent)); flex: none; }
+  .cap .lead { color: var(--ink-faint); font-size: 12.5px; margin: 0 0 10px; }
+  .cap ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .cap li { font-size: 12.5px; color: var(--ink-soft); padding-left: 14px; position: relative; line-height: 1.45; }
+  .cap li::before { content: "\2013"; position: absolute; left: 0; color: var(--ink-faint); }
+  .subgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .subcol h5 { margin: 0 0 7px; font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--tone, var(--accent)); }
+  .io { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .io .box { background: var(--bg-sunken); border-radius: 8px; padding: 11px 13px; }
+  .io .box b { font-size: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); display: block; margin-bottom: 6px; }
+
+  /* ---- flows ---- */
+  .flow-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .flowcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 16px; }
+  .flowcard.wide { grid-column: 1 / -1; }
+  .flowcard h3 { margin: 0 0 2px; font-size: 15px; font-weight: 660; }
+  .flowcard .eg { font-family: var(--mono); font-size: 11.5px; color: var(--accent); margin-bottom: 12px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 8px; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 30px; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 6px; background: var(--bg-sunken); color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+  ol.steps > li b { color: var(--ink); font-weight: 600; }
+  ol.steps > li .det { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* ---- ownership ---- */
+  .own { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .col { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+  .col-head { padding: 15px 16px; border-bottom: 1px solid var(--line); }
+  .col-head .kw { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .col-head .who { font-weight: 660; font-size: 16px; margin-top: 4px; display: flex; align-items: center; gap: 9px; }
+  .col-head .who::before { content: ""; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .col-head .owns { font-size: 12.5px; color: var(--ink-faint); margin-top: 4px; }
+  .col.b .col-head { border-top: 3px solid var(--business); } .col.b .who::before { background: var(--business); } .col.b .kw { color: var(--business); }
+  .col.d .col-head { border-top: 3px solid var(--product); }  .col.d .who::before { background: var(--product); }  .col.d .kw { color: var(--product); }
+  .col.p .col-head { border-top: 3px solid var(--platform); } .col.p .who::before { background: var(--platform); } .col.p .kw { color: var(--platform); }
+  .col ul { margin: 0; padding: 12px 16px 16px; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .col li { font-size: 13.5px; color: var(--ink-soft); padding-left: 16px; position: relative; }
+  .col li::before { content: "\2713"; position: absolute; left: 0; font-size: 12px; }
+  .col.b li::before { color: var(--business); } .col.d li::before { color: var(--product); } .col.p li::before { color: var(--platform); }
+
+  /* ---- tables ---- */
+  .tbl-wrap { margin-top: 18px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 680px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); font-weight: 500; }
+  tbody td:first-child { font-weight: 600; }
+  tbody tr:hover { background: var(--bg-sunken); }
+  td .stk { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .cat { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); }
+  .own-cell { text-align: center; }
+  .yes { color: #fff; background: var(--tone); font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+  .role-note { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+  table.matrix th.b, table.matrix td.b { --tone: var(--business); }
+  table.matrix th.d, table.matrix td.d { --tone: var(--product); }
+  table.matrix th.p, table.matrix td.p { --tone: var(--platform); }
+  table.matrix thead th.b { color: var(--business); } table.matrix thead th.d { color: var(--product); } table.matrix thead th.p { color: var(--platform); }
+
+  .infra { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--bg-sunken); border: 1px dashed var(--line-strong); font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+  .infra b { color: var(--ink); font-weight: 600; }
+
+  /* ---- prompt composition ---- */
+  .stack { display: flex; flex-direction: column; gap: 7px; max-width: 660px; }
+  .layer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 13px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-raised); }
+  .layer.locked { border-left: 4px solid var(--platform); }
+  .layer.edit { border-left: 4px solid var(--product); }
+  .layer.rt { border-left: 4px solid var(--runtime); }
+  .layer-name { font-weight: 600; font-size: 15px; }
+  .layer-desc { color: var(--ink-faint); font-size: 13px; display: block; margin-top: 2px; font-weight: 400; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .tag.lock { color: var(--platform); background: var(--platform-bg); }
+  .tag.ed { color: var(--product); background: var(--product-bg); }
+  .tag.run { color: var(--runtime); background: var(--bg-sunken); }
+  .plus { text-align: center; color: var(--ink-faint); font-family: var(--mono); font-size: 13px; line-height: 1; }
+  .gates { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gate { font-family: var(--mono); font-size: 12.5px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raised); display: inline-flex; align-items: center; gap: 8px; }
+  .gate::before { content: "\2192"; color: var(--accent); }
+  .gate:first-child::before { content: ""; }
+
+  footer { padding: 40px 0 64px; color: var(--ink-faint); font-size: 13px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 6px; }
+
+  @media (max-width: 900px) {
+    .arch { grid-template-columns: 1fr; }
+    .xcut { position: static; }
+    .caps, .flow-cards { grid-template-columns: repeat(2, 1fr); }
+    .cap.wide { grid-column: span 2; }
+    .subgrid { grid-template-columns: repeat(2, 1fr); }
+    .own { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .caps, .flow-cards, .subgrid, .band-split, .io { grid-template-columns: 1fr; }
+    .cap.wide { grid-column: span 1; }
+    section { padding: 36px 0; }
+  }
+
+  /* ---- onboarding ---- */
+  .phase-owner { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; color: var(--ink-soft); background: var(--bg-sunken); border: 1px solid var(--line); white-space: nowrap; }
+  ul.crit { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; }
+  ul.crit li { list-style: none; font-size: 13.5px; color: var(--ink-soft); padding-left: 25px; position: relative; line-height: 1.45; }
+  ul.crit li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 5px; background: var(--product-bg); color: var(--product); font-size: 11px; display: grid; place-items: center; }
+  .checklist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .check { display: grid; grid-template-columns: 17px 1fr; gap: 11px; align-items: start; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 12px 14px; font-size: 13px; color: var(--ink-soft); }
+  .check::before { content: ""; width: 15px; height: 15px; margin-top: 1px; border: 1.5px solid var(--line-strong); border-radius: 4px; }
+  @media (max-width: 700px) { ul.crit { grid-template-columns: 1fr; } .checklist { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .checklist { grid-template-columns: 1fr; } }
+
+  /* ---- use cases ---- */
+  .usecase { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 20px 22px; margin-bottom: 16px; border-top: 3px solid var(--tone, var(--accent)); }
+  .uc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 5px; }
+  .uc-head h3 { margin: 0; font-size: 17px; font-weight: 660; }
+  .uc-badge { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--tone, var(--accent)); }
+  .uc-scenario { color: var(--ink-soft); font-size: 14px; margin: 0 0 18px; max-width: 76ch; }
+  .uc-body { display: grid; grid-template-columns: 250px 1fr; gap: 30px; }
+  .provides { display: flex; flex-direction: column; gap: 14px; }
+  .prov { border-left: 3px solid var(--pv); padding-left: 12px; }
+  .prov b { display: block; font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pv); margin-bottom: 3px; }
+  .prov span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  @media (max-width: 760px) { .uc-body { grid-template-columns: 1fr; gap: 18px; } }
+
+  /* ---- prompt details ---- */
+  .code { font-family: var(--mono); font-size: 12.5px; line-height: 1.75; background: var(--bg-sunken); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; overflow-x: auto; color: var(--ink-soft); white-space: pre; }
+  .code .k { color: var(--platform); }
+  .code .v { color: var(--product); }
+  .twobox { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .box2 { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 17px; border-top: 3px solid var(--tone, var(--accent)); }
+  .box2 .lbl { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--accent)); margin-bottom: 9px; }
+  .box2 .mono { font-family: var(--mono); font-size: 13px; color: var(--ink); line-height: 1.6; }
+  .box2 .cap-note { font-size: 12.5px; color: var(--ink-faint); margin-top: 9px; }
+  @media (max-width: 640px) { .twobox { grid-template-columns: 1fr; } }
+
+  /* ---- capability domains ---- */
+  .capxs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .capx { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 18px 20px; border-top: 3px solid var(--tone, var(--accent)); display: flex; flex-direction: column; gap: 12px; }
+  .capx.span2 { grid-column: 1 / -1; }
+  .capx h3 { margin: 0; font-size: 16px; font-weight: 660; }
+  .capx .purpose { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .capx .purpose b { color: var(--ink); font-weight: 600; }
+  .facet .fl { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); margin-bottom: 5px; }
+  .facet .ftext { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+  .facet-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tech-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-row span { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  @media (max-width: 760px) { .capxs { grid-template-columns: 1fr; } .facet-2 { grid-template-columns: 1fr; } }
+  .planes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .plane { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 16px; display: flex; flex-direction: column; }
+  .plane h3 { margin: 0 0 8px; font-size: 14.5px; font-weight: 640; display: flex; align-items: center; gap: 8px; }
+  .plane h3::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--tone, var(--accent)); flex: none; }
+  .plane ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .plane li { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); padding-left: 13px; position: relative; line-height: 1.45; }
+  .plane li::before { content: "\00b7"; position: absolute; left: 2px; color: var(--ink-faint); }
+  @media (max-width: 900px) { .planes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .planes { grid-template-columns: 1fr; } }
+  /* ---- architecture board diagram ---- */
+  .dg { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-sunken); padding: 18px; overflow-x: auto; }
+  .dg-pipe { display: flex; align-items: stretch; gap: 6px; }
+  .dg-node { flex: 1; border: 1.5px solid var(--tone, var(--platform)); border-radius: 9px; background: var(--bg-raised); padding: 9px 11px; }
+  .dg-node .n { font-weight: 640; font-size: 12px; color: var(--tone, var(--platform)); }
+  .dg-node .d { font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-top: 3px; line-height: 1.45; }
+  .dg-x { align-self: center; color: var(--ink-faint); font-size: 13px; flex: none; }
+  .dg-cols { display: grid; gap: 14px; margin-top: 14px; align-items: start; }
+  .dg-region { border: 1.5px solid var(--tone, var(--platform)); border-radius: 10px; background: var(--bg-raised); padding: 12px; }
+  .dg-region.dash { border-style: dashed; background: transparent; }
+  .dg-rh { font-weight: 660; font-size: 12px; color: var(--tone, var(--platform)); text-align: center; margin-bottom: 10px; }
+  .dg-card { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--platform)); border-radius: 7px; background: var(--bg-raised); padding: 8px 10px; }
+  .dg-card + .dg-card { margin-top: 8px; }
+  .dg-card .t { font-weight: 600; font-size: 11.5px; }
+  .dg-card .c { font-size: 10px; color: var(--ink-faint); margin-top: 2px; line-height: 1.4; }
+  .dg-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .dg-mini .dg-card + .dg-card { margin-top: 0; }
+  .dg-down { text-align: center; color: var(--ink-faint); font-size: 12px; margin: 6px 0; font-family: var(--mono); }
+  .dg-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 11px; color: var(--ink-soft); }
+  .dg-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dg-legend i { width: 16px; height: 11px; border-radius: 3px; border: 1.5px solid var(--tone); display: inline-block; }
+  .dg-legend i.dash { border-style: dashed; }
+  details.pc { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); margin-bottom: 8px; overflow: hidden; }
+  details.pc > summary { cursor: pointer; padding: 11px 14px; font-weight: 600; font-size: 13px; list-style: none; display: flex; align-items: center; gap: 9px; }
+  details.pc > summary::-webkit-details-marker { display: none; }
+  details.pc > summary::before { content: "\25B8"; color: var(--accent); font-size: 11px; transition: transform .15s ease; }
+  details.pc[open] > summary::before { transform: rotate(90deg); }
+  details.pc > summary:hover { background: var(--bg-sunken); }
+  details.pc > summary .pc-tag { margin-left: auto; font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); font-weight: 400; }
+  details.pc .pc-body { padding: 0 14px 14px; }
+  .lstack { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg-raised); }
+  .lrow { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-left: 3px solid var(--tone, var(--platform)); }
+  .lrow + .lrow { border-top: 1px solid var(--line); }
+  .lrow .lnum { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); width: 15px; flex: none; }
+  .lrow .lname { font-weight: 600; font-size: 12.5px; }
+  .lrow .lname small { display: block; font-weight: 400; font-size: 10.5px; color: var(--ink-faint); font-family: var(--mono); margin-top: 2px; }
+  .lrow .lmeta { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .lrow .lowner { font-size: 10.5px; color: var(--ink-faint); white-space: nowrap; }
+  .lbadge { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tone, var(--platform)); color: var(--tone, var(--platform)); white-space: nowrap; }
+  @media (max-width: 560px) { .lrow .lowner { display: none; } }
+  .crefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 18px; }
+  .cref { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--platform)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 16px 16px; display: flex; flex-direction: column; }
+  .cref-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 9px; margin-bottom: 9px; }
+  .cref-h .cref-n { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); flex: none; }
+  .cref-h h3 { font-size: 14.5px; font-weight: 660; margin: 0; line-height: 1.2; flex: 1 1 auto; min-width: 0; }
+  .cref-h .cref-tag { margin-left: auto; font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--tone, var(--platform)); color: var(--tone, var(--platform)); white-space: nowrap; flex: none; }
+  .cref-def { font-size: 12px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 8px; }
+  .cref-def b, .cref-l { color: var(--ink-faint); font-weight: 600; }
+  .cref-l { display: block; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .cref-resp { margin-bottom: 9px; }
+  .cref-resp ul { margin: 0; padding-left: 15px; }
+  .cref-resp li { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
+  .cref-own { font-size: 11px; color: var(--ink-faint); margin-bottom: 10px; }
+  .cref-own b { color: var(--ink-soft); font-weight: 600; }
+  .cref-rel { font-size: 11px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 10px; }
+  .cref-rel .cref-rl { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-right: 6px; }
+  .cref-rel b { color: var(--ink-soft); font-weight: 600; }
+  .cref-q { margin-top: auto; font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 9px; }
+  .cref-q .cref-ql { display: block; font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--accent)); font-weight: 600; margin-bottom: 3px; }
+  .cref-say { margin-top: 9px; font-size: 11.5px; font-style: italic; color: var(--ink-soft); line-height: 1.5; }
+  .cref-say::before { content: "\201C"; }
+  .cref-say::after { content: "\201D"; }
+  /* Architecture Decisions */
+  .dseps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .dsep { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 17px 19px 18px; display: flex; flex-direction: column; }
+  .dsep.span2 { grid-column: 1 / -1; }
+  .dsep-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 10px; }
+  .dsep-h .dsep-n { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); flex: none; }
+  .dsep-h h3 { font-size: 15px; font-weight: 660; margin: 0; line-height: 1.2; }
+  .dsep-h .dsep-probe { margin-left: auto; font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-faint); white-space: nowrap; }
+  .dsep-q { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; margin: 7px 0 14px; }
+  .dsep-cols { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 10px; }
+  .dsep-side { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--platform)); border-radius: 8px; background: var(--bg-sunken); padding: 11px 13px; }
+  .dsep-side .sl { display: block; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--platform)); font-weight: 600; margin-bottom: 7px; }
+  .dsep-side ul { margin: 0; padding-left: 15px; }
+  .dsep-side li { font-size: 11.5px; color: var(--ink-soft); line-height: 1.55; }
+  .dsep-side li b { color: var(--ink); font-weight: 640; }
+  .dsep-vs { align-self: center; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+  .dsep-say { margin-top: 13px; font-size: 12px; color: var(--ink-soft); line-height: 1.55; border-top: 1px solid var(--line); padding-top: 10px; }
+  .dsep-say b { color: var(--ink); font-weight: 640; }
+  @media (max-width: 760px) { .dseps { grid-template-columns: 1fr; } .dsep-cols { grid-template-columns: 1fr; } .dsep-vs { justify-self: start; } }
+  /* Config distribution flow */
+  .cflow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 16px 0 6px; }
+  .cflow .cf { flex: 1 1 130px; border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--platform)); border-radius: 8px; background: var(--bg-raised); padding: 9px 11px; }
+  .cflow .cf .cft { font-weight: 640; font-size: 12px; }
+  .cflow .cf .cfd { color: var(--ink-faint); font-size: 10.5px; margin-top: 3px; line-height: 1.45; }
+  .cflow .cfa { align-self: center; color: var(--ink-faint); font-size: 17px; flex: 0 0 auto; }
+  @media (max-width: 640px) { .cflow { flex-direction: column; } .cflow .cfa { transform: rotate(90deg); align-self: flex-start; margin-left: 14px; } }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 16px; }
+  .pgrid .p { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 11px 13px; display: flex; gap: 9px; align-items: baseline; }
+  .pgrid .p .pn { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); flex: none; }
+  .pgrid .p .pt { font-size: 13px; font-weight: 640; line-height: 1.25; }
+  .pgrid .p .pt small { display: block; font-weight: 400; font-size: 11px; color: var(--ink-faint); margin-top: 3px; }
+  .bnote { margin-top: 8px; font-size: 11.5px; color: var(--ink-faint); font-style: italic; }
+  .obs-q { font-size: 12px; color: var(--accent); font-style: italic; margin: 2px 0 10px; }
+  .subh { font-size: 14px; font-weight: 660; margin: 30px 0 12px; letter-spacing: -0.01em; }
+  .subtabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-sunken); flex-wrap: wrap; }
+  .subtab { appearance: none; border: none; background: none; cursor: pointer; font-family: var(--sans); font-size: 14px; font-weight: 560; color: var(--ink-faint); padding: 8px 18px; border-radius: 999px; white-space: nowrap; }
+  .subtab:hover { color: var(--ink); }
+  .subtab[aria-selected="true"] { background: var(--bg-raised); color: var(--accent); box-shadow: 0 1px 2px rgba(20,23,31,0.08); }
+  .subtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .subpanel { display: none; }
+  .subpanel.active { display: block; }
+  .subpanel > section:first-child { padding-top: 24px; }
+  .autofit { display: grid; grid-template-columns: repeat(auto-fit, minmax(184px, 1fr)); gap: 14px; }
+  .obs-tools { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); line-height: 1.55; }
+  .gate.final { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .gate.final::before { color: rgba(255,255,255,0.7); }
+
+  /* ============================================================
+     Portfolio additions — three PM organisations + the GPM
+     evidence  = Evidence Intelligence   (maps to --product tone)
+     knowledge = Knowledge Intelligence  (maps to --business tone)
+     platform  = AI Platform             (maps to --platform tone)
+     gpm       = Group Product Manager   (new tone)
+     ============================================================ */
+  :root {
+    --evidence: #0e9a8a; --evidence-bg: #dff4f1;
+    --knowledge: #b5811b; --knowledge-bg: #f6ecd6;
+    --gpm: #a3455e; --gpm-bg: #f8e6ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --evidence: #4ccbba; --evidence-bg: #0f2d2a;
+      --knowledge: #dcaf52; --knowledge-bg: #2e2611;
+      --gpm: #ef8ab5; --gpm-bg: #35131f;
+    }
+  }
+  :root[data-theme="light"] {
+    --evidence: #0e9a8a; --evidence-bg: #dff4f1;
+    --knowledge: #b5811b; --knowledge-bg: #f6ecd6;
+    --gpm: #a3455e; --gpm-bg: #f8e6ec;
+  }
+  :root[data-theme="dark"] {
+    --evidence: #4ccbba; --evidence-bg: #0f2d2a;
+    --knowledge: #dcaf52; --knowledge-bg: #2e2611;
+    --gpm: #ef8ab5; --gpm-bg: #35131f;
+  }
+
+  .principle b.e { color: var(--evidence); }
+  .principle b.k { color: var(--knowledge); }
+  .principle b.g { color: var(--gpm); }
+
+  /* ownership columns — four-org variants */
+  .own.four { grid-template-columns: repeat(4, 1fr); }
+  .col.e .col-head { border-top: 3px solid var(--evidence); } .col.e .who::before { background: var(--evidence); } .col.e .kw { color: var(--evidence); } .col.e li::before { color: var(--evidence); }
+  .col.k .col-head { border-top: 3px solid var(--knowledge); } .col.k .who::before { background: var(--knowledge); } .col.k .kw { color: var(--knowledge); } .col.k li::before { color: var(--knowledge); }
+  .col.g .col-head { border-top: 3px solid var(--gpm); } .col.g .who::before { background: var(--gpm); } .col.g .kw { color: var(--gpm); } .col.g li::before { color: var(--gpm); }
+  @media (max-width: 1000px) { .own.four { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .own.four { grid-template-columns: 1fr; } }
+
+  table.matrix th.e, table.matrix td.e { --tone: var(--evidence); }
+  table.matrix th.k, table.matrix td.k { --tone: var(--knowledge); }
+  table.matrix th.g, table.matrix td.g { --tone: var(--gpm); }
+  table.matrix thead th.e { color: var(--evidence); }
+  table.matrix thead th.k { color: var(--knowledge); }
+  table.matrix thead th.g { color: var(--gpm); }
+
+  /* ---- value-chain spine (Exec summary) ---- */
+  .spine { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+  .spine-col { display: flex; flex-direction: column; }
+  .tier { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 17px; }
+  .tier .tt { font-weight: 660; font-size: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tier .tt .role { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tone, var(--accent)); border: 1px solid var(--line); padding: 1px 8px; border-radius: 999px; }
+  .tier .tc { margin-top: 6px; font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .tier .tchips { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tier .tchips span { font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  .tier-arrow { text-align: center; color: var(--ink-faint); font-size: 15px; line-height: 1.5; padding: 3px 0; }
+  @media (max-width: 900px) { .spine { grid-template-columns: 1fr; } }
+
+  /* ---- question triptych (Strategy) ---- */
+  .qcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .qcard { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 18px 20px; display: flex; flex-direction: column; }
+  .qcard .qwho { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); }
+  .qcard .qq { font-size: 20px; font-weight: 640; letter-spacing: -0.015em; margin: 8px 0 10px; line-height: 1.2; }
+  .qcard .qd { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .qcard .qfoot { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); border-top: 1px solid var(--line); margin-top: 14px; }
+  @media (max-width: 800px) { .qcards { grid-template-columns: 1fr; } }
+
+  /* ---- org tree (Portfolio) ---- */
+  .tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .tree-root { border: 1.5px solid var(--gpm); border-radius: 10px; background: var(--gpm-bg); padding: 13px 24px; text-align: center; min-width: 280px; }
+  .tree-root .r1 { font-weight: 680; font-size: 15px; color: var(--gpm); }
+  .tree-root .r2 { font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+  .tree-stem { width: 1.5px; height: 22px; background: var(--line-strong); }
+  .tree-bar { width: 100%; max-width: 760px; height: 1.5px; background: var(--line-strong); }
+  .tree-kids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  .tree-kid { border: 1.5px solid var(--tone); border-radius: 10px; background: var(--bg-raised); padding: 14px 16px; }
+  .tree-kid .k1 { font-weight: 660; font-size: 14.5px; color: var(--tone); }
+  .tree-kid .k2 { font-size: 11.5px; color: var(--ink-faint); font-family: var(--mono); margin-top: 4px; }
+  .tree-kid ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .tree-kid li { font-size: 12px; color: var(--ink-soft); padding-left: 13px; position: relative; line-height: 1.45; }
+  .tree-kid li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 2px; background: var(--tone); }
+  .tree-stems { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .tree-stems i { justify-self: center; width: 1.5px; height: 20px; background: var(--line-strong); display: block; }
+  @media (max-width: 800px) { .tree-kids, .tree-stems { grid-template-columns: 1fr; } .tree-stems { display: none; } .tree-bar { display: none; } }
+
+  /* ---- interaction model (signature page) ---- */
+  .imodel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-sunken); padding: 22px; }
+  .iflow { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 620px; margin: 0 auto; }
+  .inode { border: 1.5px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-raised); padding: 13px 17px; }
+  .inode .in { font-weight: 660; font-size: 14px; color: var(--tone, var(--accent)); }
+  .inode .id { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.5; }
+  .inode.artefact { border-style: dashed; background: var(--bg-sunken); }
+  .inode.artefact .in { color: var(--ink); }
+  .iedge { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+  .iedge .iline { width: 1.5px; height: 14px; background: var(--line-strong); }
+  .iedge .ilabel { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); padding: 3px 0; }
+  .iedge .iarrow { color: var(--ink-faint); font-size: 13px; line-height: 1; }
+  .irule { border: 0; border-top: 1px dashed var(--line-strong); margin: 24px 0 20px; }
+  .ibase { border: 1.5px solid var(--platform); border-radius: 10px; background: var(--bg-raised); padding: 15px 18px; }
+  .ibase .ibh { font-weight: 660; font-size: 14px; color: var(--platform); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .ibase .ibh small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 400; }
+  .ibase .ibgrid { margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ibase .ibgrid span { font-family: var(--mono); font-size: 11.5px; text-align: center; padding: 7px 6px; border-radius: 7px; background: var(--platform-bg); color: var(--platform); border: 1px solid var(--line); }
+  .ibase .ibfoot { margin-top: 11px; font-size: 12px; color: var(--ink-faint); text-align: center; }
+  @media (max-width: 640px) { .ibase .ibgrid { grid-template-columns: repeat(2, 1fr); } .imodel { padding: 16px 12px; } }
+
+  /* ---- capability map ---- */
+  .cmap { display: flex; flex-direction: column; gap: 0; }
+  .cband { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 18px; }
+  .cband .cbh { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; margin-bottom: 11px; }
+  .cband .cbh b { font-size: 15px; font-weight: 660; color: var(--tone, var(--accent)); }
+  .cband .cbh small { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .cband .cbg { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .cchip { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-sunken); padding: 9px 11px; }
+  .cchip .cn { font-size: 12.5px; font-weight: 620; }
+  .cchip .cd { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 3px; line-height: 1.45; }
+  .cband-arrow { text-align: center; color: var(--ink-faint); font-size: 15px; padding: 5px 0; }
+
+  /* ---- journey stage ownership strip ---- */
+  .jstages { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 4px 0 16px; }
+  .jstage { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-sunken); padding: 10px 12px; }
+  .jstage .js1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); }
+  .jstage .js2 { font-size: 12.5px; font-weight: 620; margin-top: 4px; line-height: 1.3; }
+  .jstage .js3 { font-size: 11px; color: var(--ink-faint); margin-top: 3px; line-height: 1.45; }
+
+  /* ---- roadmap horizons ---- */
+  .horizons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .hz { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+  .hz-h { padding: 12px 15px; border-bottom: 1px solid var(--line); border-top: 3px solid var(--hzt, var(--accent)); }
+  .hz-h .h1 { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--hzt, var(--accent)); }
+  .hz-h .h2 { font-weight: 660; font-size: 15px; margin-top: 3px; }
+  .hz-h .h3 { font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; }
+  .hz-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 13px; }
+  .hz-grp .g1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); margin-bottom: 5px; }
+  .hz-grp ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .hz-grp li { font-size: 12.5px; color: var(--ink-soft); padding-left: 13px; position: relative; line-height: 1.45; }
+  .hz-grp li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  @media (max-width: 860px) { .horizons { grid-template-columns: 1fr; } }
+
+  /* ---- metric tiles ---- */
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .mtile { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 13px 15px; }
+  .mtile .mn { font-size: 13.5px; font-weight: 640; line-height: 1.3; }
+  .mtile .mdef { font-size: 11.5px; color: var(--ink-soft); margin-top: 5px; line-height: 1.5; }
+  .mtile .mtar { margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--tone, var(--accent)); border-top: 1px solid var(--line); padding-top: 7px; }
+
+  /* ---- investment ---- */
+  .inv { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .icard { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 17px; display: flex; flex-direction: column; }
+  .icard-h { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 7px; }
+  .icard-h h3 { margin: 0; font-size: 14.5px; font-weight: 660; }
+  .prio { margin-left: auto; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .prio.now { color: #fff; background: var(--evidence); }
+  .prio.next { color: var(--knowledge); background: var(--knowledge-bg); border: 1px solid var(--knowledge); }
+  .prio.future { color: var(--ink-faint); background: var(--bg-sunken); border: 1px solid var(--line-strong); }
+  .icard .iwhy { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+  .icard .ifoot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 12px; font-size: 11.5px; color: var(--ink-faint); }
+  .icard .ifoot b { color: var(--ink-soft); font-weight: 600; }
+
+  /* ---- appendix pipeline ---- */
+  .apipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .apipe .an { flex: 1 1 120px; border: 1.5px solid var(--tone, var(--platform)); border-radius: 9px; background: var(--bg-raised); padding: 11px 12px; }
+  .apipe .an .t { font-weight: 640; font-size: 12.5px; color: var(--tone, var(--platform)); }
+  .apipe .an .d { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+  .apipe .ax { align-self: center; color: var(--ink-faint); font-size: 14px; flex: none; }
+  @media (max-width: 700px) { .apipe { flex-direction: column; } .apipe .ax { transform: rotate(90deg); align-self: flex-start; margin-left: 16px; } }
+
+  /* ---- flow reversal (nav / strategy) ---- */
+  .revflow { display: flex; flex-direction: column; gap: 0; max-width: 460px; }
+  .revflow .rf { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-raised); padding: 9px 13px; font-size: 13px; font-weight: 600; display: flex; align-items: baseline; gap: 10px; }
+  .revflow .rf small { font-weight: 400; font-size: 11px; color: var(--ink-faint); font-family: var(--mono); margin-left: auto; }
+  .revflow .rfa { text-align: center; color: var(--ink-faint); font-size: 12px; line-height: 1.5; padding: 2px 0; }
+
+  .callout { margin-top: 18px; padding: 15px 18px; border-left: 3px solid var(--gpm); background: var(--gpm-bg); border-radius: 0 var(--radius) var(--radius) 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; max-width: 78ch; }
+  .callout b { color: var(--ink); font-weight: 640; }
+
+  /* ---- journeys: chips inside flow nodes + wide flow ---- */
+  .iflow.wide { max-width: 760px; }
+  .inode .ichips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .inode .ichips span { font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  .inode .isub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); margin-top: 9px; }
+  .inode.customer { border-width: 2px; text-align: center; }
+  .inode.customer .in { font-size: 15px; }
+  .inode.customer .iq { font-size: 15px; font-style: italic; color: var(--ink); margin-top: 5px; }
+
+  /* ---- journey header block ---- */
+  .jhead { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 18px; margin-bottom: 18px; }
+  .jhead .jgoal-l { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); }
+  .jhead .jgoal { font-size: 16px; font-weight: 620; margin-top: 5px; line-height: 1.35; }
+  .jhead .jctx { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.55; max-width: 78ch; }
+
+  /* ---- compact horizontal journey chain ---- */
+  .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .chain .cnode { flex: 1 1 130px; border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 9px; background: var(--bg-raised); padding: 10px 12px; }
+  .chain .cnode .cn1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone, var(--accent)); }
+  .chain .cnode .cn2 { font-size: 12.5px; font-weight: 620; margin-top: 4px; line-height: 1.3; }
+  .chain .cnode .cn3 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.5; }
+  .chain .cax { align-self: center; color: var(--ink-faint); font-size: 14px; flex: none; }
+  @media (max-width: 760px) { .chain { flex-direction: column; } .chain .cax { transform: rotate(90deg); align-self: flex-start; margin-left: 16px; } }
+
+  /* ---- personas ---- */
+  .personas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .persona { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 18px 20px; display: flex; flex-direction: column; gap: 13px; }
+  .persona-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .persona-h h3 { margin: 0; font-size: 16px; font-weight: 660; }
+  .persona-h .ptag { margin-left: auto; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tone, var(--accent)); color: var(--tone, var(--accent)); white-space: nowrap; }
+  .persona .pquote { font-size: 13.5px; font-style: italic; color: var(--ink); line-height: 1.5; border-left: 3px solid var(--tone, var(--accent)); padding-left: 12px; }
+  .pfacets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pfacet .pl { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); margin-bottom: 5px; }
+  .pfacet ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .pfacet li { font-size: 12px; color: var(--ink-soft); padding-left: 12px; position: relative; line-height: 1.45; }
+  .pfacet li::before { content: ""; position: absolute; left: 0; top: 6.5px; width: 5px; height: 5px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  .puses { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+  .puses span { font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+  @media (max-width: 900px) { .personas { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .pfacets { grid-template-columns: 1fr; } }
+
+  /* ---- today / future state ---- */
+  .tf { display: grid; grid-template-columns: 1fr 46px 1fr; gap: 14px; align-items: stretch; }
+  .tfbox { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 16px 18px; }
+  .tfbox .tfl { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tone, var(--accent)); }
+  .tfbox .tfh { font-size: 15px; font-weight: 660; margin-top: 5px; line-height: 1.3; }
+  .tfbox ul { margin: 11px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .tfbox li { font-size: 13px; color: var(--ink-soft); padding-left: 14px; position: relative; line-height: 1.45; }
+  .tfbox li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  .tfarrow { align-self: center; text-align: center; color: var(--ink-faint); font-size: 20px; }
+  @media (max-width: 760px) { .tf { grid-template-columns: 1fr; } .tfarrow { transform: rotate(90deg); } }
+
+  /* ---- AI maturity model ---- */
+  .mat { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .mlev { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 15px; display: flex; flex-direction: column; }
+  .mlev .ml { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone, var(--accent)); }
+  .mlev .mt { font-size: 14.5px; font-weight: 660; margin-top: 5px; line-height: 1.25; }
+  .mlev .md { font-size: 12px; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
+  .mlev .mw { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 13px; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.5; }
+  .mlev.here { background: var(--bg-sunken); box-shadow: inset 0 0 0 1.5px var(--tone, var(--accent)); }
+  @media (max-width: 1000px) { .mat { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .mat { grid-template-columns: 1fr; } }
+
+  /* ---- capability evolution ---- */
+  .evo { display: flex; flex-direction: column; gap: 12px; }
+  .evorow { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center; border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 16px; }
+  .evorow .eo b { font-size: 14.5px; font-weight: 660; color: var(--tone, var(--accent)); display: block; line-height: 1.25; }
+  .evorow .eo small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); display: block; margin-top: 5px; line-height: 1.5; }
+  .evosteps { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .evostep { flex: 1 1 150px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-sunken); padding: 9px 11px; }
+  .evostep.now { background: var(--bg-raised); border-color: var(--tone, var(--accent)); }
+  .evostep .e1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); }
+  .evostep.now .e1 { color: var(--tone, var(--accent)); }
+  .evostep .e2 { font-size: 12.5px; font-weight: 620; margin-top: 4px; line-height: 1.35; }
+  .evostep .e3 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+  .evoax { align-self: center; color: var(--ink-faint); font-size: 13px; flex: none; }
+  @media (max-width: 900px) { .evorow { grid-template-columns: 1fr; align-items: start; } .evosteps { flex-direction: column; } .evoax { transform: rotate(90deg); align-self: flex-start; margin-left: 14px; } }
+
+  /* ---- business outcomes ---- */
+  .outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; }
+  .outcome { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-raised); padding: 11px 13px; }
+  .outcome .o1 { font-size: 13px; font-weight: 640; line-height: 1.3; }
+  .outcome .o2 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+
+  /* ---- portfolio scope boundary: consuming products outside the AI portfolio ---- */
+  .inode.external { border-style: dashed; background: var(--bg-sunken); }
+  .inode.external .in { color: var(--ink); }
+  .extag { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-faint); margin-left: 8px; vertical-align: middle; white-space: nowrap; font-weight: 400; }
+  .boundary { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+  .boundary::before, .boundary::after { content: ""; flex: 1; height: 0; border-top: 1.5px dashed var(--line-strong); }
+  .boundary span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-faint); white-space: nowrap; }
+  .tier.external { border-style: dashed; border-left-style: solid; background: var(--bg-sunken); }
+
+  /* ---- peer GPM org row ---- */
+  .peers { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 8px; }
+  .peer { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--runtime)); border-radius: 8px; background: var(--bg-raised); padding: 11px 12px; }
+  .peer .p1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .peer .p2 { font-size: 12.5px; font-weight: 640; margin-top: 4px; line-height: 1.3; }
+  .peer .p3 { font-size: 11px; color: var(--ink-faint); margin-top: 4px; line-height: 1.45; }
+  .peer.ours { border-color: var(--gpm); box-shadow: inset 0 0 0 1.5px var(--gpm); background: var(--gpm-bg); }
+  .peer.ours .p1, .peer.ours .p2 { color: var(--gpm); }
+
+  /* ---- portfolio risks ---- */
+  .sev { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 9px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .sev.high { color: #fff; background: var(--gpm); }
+  .sev.med { color: var(--knowledge); background: var(--knowledge-bg); border: 1px solid var(--knowledge); }
+  .sev.low { color: var(--ink-faint); background: var(--bg-sunken); border: 1px solid var(--line-strong); }
+  .risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .risk { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 15px 17px; display: flex; flex-direction: column; }
+  .risk-h { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 8px; }
+  .risk-h h3 { margin: 0; font-size: 14.5px; font-weight: 660; }
+  .risk-h .sev { margin-left: auto; }
+  .risk .rwhat { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+  .risk .rmit { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 12px; font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+  .risk .rmit b { color: var(--ink); font-weight: 640; }
+  .risk .rown { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 7px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ---- glossary ---- */
+  .gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .gterm { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: 8px; background: var(--bg-raised); padding: 11px 14px; }
+  .gterm .gt { font-size: 13px; font-weight: 640; line-height: 1.3; }
+  .gterm .gd { font-size: 12px; color: var(--ink-soft); margin-top: 5px; line-height: 1.55; }
+  .gterm .gd b { color: var(--ink); font-weight: 620; }
+
+  /* ---- talk tracks ---- */
+  .track { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-sunken); padding: 18px 20px; margin-bottom: 14px; }
+  .track .trh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .track .trh b { font-size: 15.5px; font-weight: 660; color: var(--tone, var(--accent)); }
+  .track .trh small { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+  .track p { margin: 0 0 11px; font-size: 14.5px; line-height: 1.68; color: var(--ink-soft); max-width: 76ch; }
+  .track p:last-child { margin-bottom: 0; }
+  .track b.hl { color: var(--ink); font-weight: 640; }
+  .track p b.hl { color: var(--ink); font-weight: 640; }
+  .beats { display: flex; flex-direction: column; gap: 12px; }
+  .beat { display: grid; grid-template-columns: 152px 1fr; gap: 18px; border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 16px 18px; align-items: start; }
+  .beat .bh .bn { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+  .beat .bh b { display: block; font-size: 15.5px; font-weight: 660; color: var(--tone, var(--accent)); margin-top: 4px; line-height: 1.25; }
+  .beat .bh .bt { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); margin-top: 6px; }
+  .beat .bs { font-size: 14px; color: var(--ink-soft); line-height: 1.68; }
+  .beat .bs b { color: var(--ink); font-weight: 640; }
+  .beat .bland { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-faint); }
+  .beat .bland b { color: var(--tone, var(--accent)); font-weight: 640; }
+  @media (max-width: 720px) { .beat { grid-template-columns: 1fr; gap: 10px; } }
+  .qa { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 16px; }
+  .qa + .qa { margin-top: 10px; }
+  .qa .qq2 { font-size: 14px; font-weight: 640; line-height: 1.4; }
+  .qa .qa2 { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; margin-top: 8px; }
+  .qa .qa2 b { color: var(--ink); font-weight: 640; }
+
+  /* ===================== TALK TRACKS ===================== */
+  .tt-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg-raised) 90%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+  .tt-nav .inner { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+  .tt-nav a { text-decoration: none; color: var(--ink-faint); font-size: 14px; font-weight: 560; padding: 14px 14px 12px; border-bottom: 2px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+  .tt-nav a:hover { color: var(--ink); }
+  .tt-nav a .tnum { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); }
+  section { scroll-margin-top: 60px; }
+  .tt-nav a em { font-family: var(--mono); font-size: 10px; font-style: normal; color: var(--ink-faint); border: 1px solid var(--line); padding: 1px 6px; border-radius: 999px; }
+  .sec-head .phase-owner { margin-left: auto; }
+  .sec-head { flex-wrap: wrap; }
+
+  /* ---- three-level answers ---- */
+  .levels { display: flex; flex-direction: column; gap: 12px; }
+  .lvl { border: 1px solid var(--line); border-left: 4px solid var(--tone, var(--accent)); border-radius: var(--radius); background: var(--bg-raised); padding: 17px 19px; }
+  .lvl-h { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; margin-bottom: 11px; }
+  .lvl-h .lb { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--tone, var(--accent)); color: var(--tone, var(--accent)); white-space: nowrap; }
+  .lvl-h .lt { font-size: 13px; font-weight: 640; color: var(--ink); }
+  .lvl-h .ltime { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); white-space: nowrap; }
+  .lvl p { font-size: 14.5px; line-height: 1.68; color: var(--ink-soft); margin: 0 0 11px; max-width: 76ch; }
+  .lvl p:last-child { margin-bottom: 0; }
+  .lvl p b { color: var(--ink); font-weight: 640; }
+  .lvl.l1 { background: var(--bg-sunken); }
+  .lvl.l1 p { font-size: 19px; font-weight: 560; letter-spacing: -0.012em; line-height: 1.5; color: var(--ink); }
+  .lvl.l1 p b { font-weight: 700; }
+  .lvl.l3 { border-left-style: dashed; }
+  .lvl ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .lvl li { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; padding-left: 17px; position: relative; max-width: 76ch; }
+  .lvl li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  .lvl li b { color: var(--ink); font-weight: 640; }
+  .cue { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-faint); }
+  .cue b { color: var(--tone, var(--accent)); font-weight: 640; }
+  .cue i { color: var(--ink-soft); }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+  .trio .tri { border: 1px solid var(--line); border-top: 3px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-sunken); padding: 15px 17px; }
+  .trio .tri .n1 { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); }
+  .trio .tri .n2 { font-size: 16px; font-weight: 660; margin-top: 7px; line-height: 1.3; letter-spacing: -0.012em; }
+  @media (max-width: 800px) { .trio { grid-template-columns: 1fr; } }
+
+  /* ---- level-3 stories ---- */
+  .story { border: 1px solid var(--line); border-left: 3px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-sunken); padding: 16px 18px; }
+  .story + .story { margin-top: 12px; }
+  .story .sth { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .story .sth b { font-size: 14.5px; font-weight: 660; color: var(--tone, var(--accent)); }
+  .story .sth small { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); white-space: nowrap; }
+  .story p { font-size: 14.5px; line-height: 1.68; color: var(--ink-soft); margin: 0 0 9px; max-width: 74ch; }
+  .story p:last-of-type { margin-bottom: 0; }
+  .story ul { margin: 9px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .story li { font-size: 14px; color: var(--ink-soft); padding-left: 16px; position: relative; line-height: 1.55; }
+  .story li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: var(--tone, var(--accent)); }
+  .story li b { color: var(--ink); font-weight: 640; }
+  .story .fin { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink); font-weight: 560; line-height: 1.55; }
+  .story .fin span { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tone, var(--accent)); display: block; margin-bottom: 5px; font-weight: 400; }
+
+  /* ---- simplified portfolio diagram ---- */
+  .sdg { display: flex; flex-direction: column; max-width: 620px; margin: 0 auto; }
+  .sdg .sn { border: 1.5px solid var(--tone, var(--accent)); border-radius: 10px; background: var(--bg-raised); padding: 13px 16px; text-align: center; }
+  .sdg .sn b { font-size: 14.5px; font-weight: 660; color: var(--tone, var(--accent)); display: block; }
+  .sdg .sn small { font-size: 12px; color: var(--ink-soft); display: block; margin-top: 4px; line-height: 1.45; }
+  .sdg .sn.ext { border-style: dashed; background: var(--bg-sunken); }
+  .sdg .sarrow { text-align: center; color: var(--ink-faint); font-family: var(--mono); font-size: 10.5px; padding: 7px 0; line-height: 1.5; }
+  .sdg .spair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .sdg .spair { grid-template-columns: 1fr; } }
+  .sdg .sn ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .sdg .sn li { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--bg-sunken); color: var(--ink-soft); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="masthead">
+    <p class="eyebrow">Interview Preparation &#183; Group Product Manager, AI</p>
+    <h1>Talk Tracks</h1>
+    <p class="lede">
+      Eight core questions answered at three depths, plus the short-answer questions and what to ask her.
+      Give the twenty-second version first and stop. Go deeper only when asked.
+    </p>
+    <p class="principle">
+      <b class="g">Business problem</b> &#8594; <b class="e">the decision you made</b> &#8594;
+      <b class="k">the solution</b> &#8594; <b class="h">the business outcome</b>. Never start with the technology.
+    </p>
+  </div>
+</header>
+
+<div class="tabbar">
+  <div class="tabs" role="tablist" aria-label="Talk track views">
+    <button class="tab" role="tab" id="tab-core" aria-controls="panel-core" aria-selected="true"><span class="tnum">01</span> Core Answers</button>
+    <button class="tab" role="tab" id="tab-rapid" aria-controls="panel-rapid" aria-selected="false" tabindex="-1"><span class="tnum">02</span> Rapid Fire &amp; Closing</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="panel active" id="panel-core" role="tabpanel" aria-labelledby="tab-core">
+<section id="cheat">
+      <div class="sec-head"><span class="sec-num">00</span><h2>Cheat sheet</h2><span class="phase-owner">read this 2 minutes before</span></div>
+      <p class="sec-sub">If you remember nothing else, remember the right-hand column. Everything below is an expansion of these five phrases.</p>
+
+      <div class="tbl-wrap" style="margin-top:0">
+        <table>
+          <thead><tr><th>Question</th><th>Remember this</th></tr></thead>
+          <tbody>
+            <tr><td>Tell me about yourself</td><td><span class="stk">Scale &#8594; AI &#8594; Why Nuix</span></td></tr>
+            <tr><td>Why Nuix?</td><td><span class="stk">Real problem &#8594; defensible AI &#8594; portfolio journey</span></td></tr>
+            <tr><td>Tell me about a platform you've built</td><td><span class="stk">Problem &#8594; Vision &#8594; Solution &#8594; Result</span></td></tr>
+            <tr><td>How would you structure the AI portfolio?</td><td><span class="stk">Three areas &#8594; what I own</span></td></tr>
+            <tr><td>Why is that the right operating model?</td><td><span class="stk">Ownership and reuse</span></td></tr>
+            <tr><td>How do you prioritise AI investments?</td><td><span class="stk">Customer value &#8594; leverage &#8594; risk</span></td></tr>
+            <tr><td>First 90 days</td><td><span class="stk">Assess &#8594; Define &#8594; Deliver</span></td></tr>
+            <tr><td>Success</td><td><span class="stk">Adoption &#8594; Outcomes</span></td></tr>
+            <tr><td>Short-answer questions</td><td><span class="stk">Say it, then stop &#183; tab 02</span></td></tr>
+            <tr><td>Questions to ask her</td><td><span class="stk">Pick 3&#8211;4 &#183; tab 02</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subh">The opening lines</div>
+      <p class="sec-sub" style="margin-top:0">Say one of these, then stop. Nothing else on this page needs to come out unless she asks.</p>
+      <div class="levels">
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Q1</span><span class="lt">Yourself</span><span class="ltime">2 min &#183; the one long answer</span></div>
+          <p>Director of AI Platform &amp; Product Engineering at Intellivetrix. 18 years across Motorola, Ericsson and Telstra building enterprise platforms. Focused on enterprise AI. Drawn to Nuix because these customers need AI that is <b>trusted, explainable and defensible</b>.</p>
+        </div>
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Q2</span><span class="lt">Why Nuix</span><span class="ltime">20 sec</span></div>
+          <p>Three reasons. Nuix is solving a <b>real customer problem</b>. The AI has to be <b>trusted, explainable and defensible</b>. And it's moving from individual AI capabilities to a <b>broader AI portfolio</b> &#8212; the same journey I led at Telstra.</p>
+        </div>
+        <div class="lvl l1" style="--tone:var(--knowledge)">
+          <div class="lvl-h"><span class="lb">Q3</span><span class="lt">A platform you've built</span><span class="ltime">20 sec</span></div>
+          <p>The <b>Enterprise AI Platform</b> at Telstra. Every team was doing AI independently &#8212; different models, different governance, a lot of duplication. We built AI as a <b>shared enterprise capability</b>.</p>
+        </div>
+        <div class="lvl l1" style="--tone:var(--evidence)">
+          <div class="lvl-h"><span class="lb">Q4</span><span class="lt">The design</span><span class="ltime">20 sec</span></div>
+          <p>Three product areas. <b>Evidence Intelligence</b> understands individual evidence. <b>Knowledge Intelligence</b> connects it into a complete investigation. The <b>AI Platform</b> provides shared AI for both. Together they support the Investigation Experience, while I own the strategy, roadmap and investment.</p>
+        </div>
+        <div class="lvl l1" style="--tone:var(--knowledge)">
+          <div class="lvl-h"><span class="lb">Q5</span><span class="lt">The defence</span><span class="ltime">20 sec</span></div>
+          <p>I considered one AI organisation, but separating them gives <b>clearer ownership</b> and <b>better scalability</b>. Different problems, different skills &#8212; and it <b>prevents duplication so we reuse AI across products</b>.</p>
+        </div>
+        <div class="lvl l1" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Q6</span><span class="lt">Prioritising investment</span><span class="ltime">20 sec</span></div>
+          <p>Five criteria. <b>Customer value. Business impact. Delivery feasibility. Strategic leverage.</b> And <b>risk</b> &#8212; explainability, governance and privacy.</p>
+        </div>
+        <div class="lvl l1" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Q7</span><span class="lt">First 90 days</span><span class="ltime">20 sec</span></div>
+          <p>First month, <b>assess</b> the business, customers and current AI landscape. Second month, <b>define</b> the portfolio and prioritise the roadmap. Third month, <b>demonstrate measurable progress</b> by delivering a validated customer capability or pilot.</p>
+        </div>
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Q8</span><span class="lt">Success</span><span class="ltime">20 sec</span></div>
+          <p>Five things. <b>Customer adoption. Investigation time. AI capability reuse. Trust and explainability.</b> And ultimately <b>business value</b>.</p>
+        </div>
+      </div>
+
+      <div class="subh">Three sentences to remember</div>
+      <p class="sec-sub" style="margin-top:0">If you forget everything else, keep coming back to these. They are what make you sound like a Group Product Manager rather than someone focused on AI technology.</p>
+      <div class="trio" style="margin-top:0;margin-bottom:22px">
+        <div class="tri" style="--tone:var(--gpm)"><div class="n1">One</div><div class="n2">&#8220;I always start with the customer problem, not the technology.&#8221;</div></div>
+        <div class="tri" style="--tone:var(--evidence)"><div class="n1">Two</div><div class="n2">&#8220;Product leadership is about making clear trade-offs.&#8221;</div></div>
+        <div class="tri" style="--tone:var(--knowledge)"><div class="n1">Three</div><div class="n2">&#8220;My job is to create customer outcomes, not just ship AI features.&#8221;</div></div>
+      </div>
+
+      <div class="callout">
+        <b>The one rule.</b> Lead with the short answer and stop talking. Level 2 and Level 3 exist so you can reach
+        for them &#8212; not so you can deliver them.
+        <br><br><b>And the pattern underneath every answer:</b> start with the business problem &#8594; explain the decision you
+        made &#8594; describe the solution &#8594; finish with the business outcome. Never start with the technology.
+      </div>
+    </section>
+
+    <section id="q1">
+      <div class="sec-head"><span class="sec-num">01</span><h2>&#8220;Tell me about yourself.&#8221;</h2><span class="phase-owner">2 minutes</span></div>
+      <p class="sec-sub">The framing question. Establish scale, then focus, then fit &#8212; and stop. Everything after this is a follow-up you have chosen to invite.</p>
+
+      <div class="track" style="--tone:var(--gpm)">
+        <div class="trh"><b>Say this</b><small>~2 minutes</small></div>
+        <p>I'm currently the Director of AI Platform &amp; Product Engineering at Intellivetrix, where I lead AI product strategy and engineering for AI-native SaaS products while building reusable AI platform capabilities.</p>
+        <p>Before that, I spent more than 18 years with Motorola, Ericsson and Telstra building and leading enterprise software platforms. At Telstra, I led the strategy and delivery of several enterprise platforms &#8212; including Enterprise Inventory, Enterprise Workflow Orchestration, the Internal Developer Platform and the Enterprise AI Platform &#8212; while leading a cross-functional organisation of more than 70 product owners, architects, engineers and delivery professionals.</p>
+        <p>Over the last few years my focus has been on enterprise AI platforms and Agentic AI. I've worked across capabilities such as AI orchestration, RAG, GraphRAG, MCP, governance and observability. What I enjoy most is bringing those capabilities together into products that solve real customer problems.</p>
+        <p>What attracted me to Nuix is the opportunity to lead an AI product portfolio for customers who need AI that is not only powerful, but also trusted, explainable and defensible. That feels like a natural fit with both my experience and what I enjoy doing.</p>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Tell me about Intellivetrix.&#8221;</div>
+        <div class="qa2">Intellivetrix is an AI technology company building enterprise AI solutions across industries &#8212; healthcare, hospitality and other enterprise sectors. We work with customers and partners to help organisations adopt AI securely. <b>As Director of AI Platform &amp; Product Engineering, I lead engineering and product strategy for the AI platform and the products built on it &#8212; reusable AI capabilities, agentic AI, and the engineering platform that lets us deliver consistently across industries.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;What do you build there, day to day?&#8221;</div>
+        <div class="qa2">AI-powered applications and the platform underneath them &#8212; conversational AI, knowledge assistants, agentic workflows, enterprise search, RAG-based solutions and industry-specific applications. Day to day I lead the AI engineering team, own the product and platform roadmap, work with customers and partners on requirements, and prioritise delivery. Customers span healthcare, hospitality and other enterprise sectors, often delivered alongside implementation partners.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;How does that compare to Telstra?&#8221;</div>
+        <div class="qa2">Intellivetrix is a smaller company, and that has been the value &#8212; working very closely with customers, moving quickly and building AI products from the ground up. <b>I've worked in both large enterprise environments and AI-focused product companies: scaling engineering organisations at Telstra, and building innovative AI products at Intellivetrix. That combination is what attracted me to this opportunity.</b></div>
+      </div>
+
+    </section>
+
+    <section id="q2">
+      <div class="sec-head"><span class="sec-num">02</span><h2>&#8220;Why Nuix?&#8221;</h2><span class="phase-owner">often asked early</span></div>
+
+      <div class="track" style="--tone:var(--gpm)">
+        <div class="trh"><b>Say this</b><small>~30 seconds</small></div>
+        <p>Three reasons. First, Nuix is solving a real customer problem. Second, the AI has to be trusted, explainable and defensible, which makes it much more interesting than typical enterprise AI. And third, Nuix is moving from individual AI capabilities to a broader AI portfolio. That's very similar to the journey I led at Telstra.</p>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Why is that interesting to you?&#8221;</div>
+        <div class="qa2">Because I enjoy building reusable AI capabilities that multiple products can leverage, rather than delivering isolated AI features. That's the transformation I helped lead at Telstra, and it's where I think I can add the most value.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Why are you looking, and why now?&#8221;</div>
+        <div class="qa2">I've really enjoyed my current role building AI products and platforms. However, it's a US-based role that requires frequent international travel, and I'm now looking to relocate back to Australia permanently. I'm looking for a long-term leadership opportunity where I can build and lead an engineering organisation, work closely with the executive team and help shape engineering strategy. <b>This role really appeals to me because it combines engineering leadership, AI transformation and the opportunity to build a high-performing engineering organisation.</b></div>
+      </div>
+    </section>
+
+<section id="q3">
+      <div class="sec-head"><span class="sec-num">03</span><h2>&#8220;Tell me about a platform you've built.&#8221;</h2><span class="phase-owner">Problem &#8594; Vision &#8594; Solution &#8594; Result</span></div>
+      <p class="sec-sub">Talk about <b>one</b> platform &#8212; Telstra's Enterprise AI Platform &#8212; not every platform you've ever built.</p>
+
+      <div class="peers" style="margin-bottom:18px">
+        <div class="peer" style="--tone:var(--runtime)"><div class="p1">1</div><div class="p2">Problem</div><div class="p3">Everyone building AI independently</div></div>
+        <div class="peer" style="--tone:var(--gpm)"><div class="p1">2</div><div class="p2">Vision</div><div class="p3">AI as a shared enterprise capability</div></div>
+        <div class="peer" style="--tone:var(--platform)"><div class="p1">3</div><div class="p2">Solution</div><div class="p3">One platform, consumed as services</div></div>
+        <div class="peer" style="--tone:var(--evidence)"><div class="p1">4</div><div class="p2">Result</div><div class="p3">Faster adoption, less duplication</div></div>
+      </div>
+
+      <div class="levels">
+
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Level 1</span><span class="lt">Lead with this</span><span class="ltime">20 seconds</span></div>
+          <p>The <b>Enterprise AI Platform</b> I led at Telstra. Before it, every delivery team was doing AI independently &#8212; different models, different governance, a lot of duplication. We built AI as a <b>shared enterprise capability</b> instead of a collection of individual projects.</p>
+          <div class="cue"><b>Then stop.</b> <i>One platform, one sentence of problem, one sentence of vision. Let her choose whether to go into it.</i></div>
+        </div>
+
+        <div class="lvl" style="--tone:var(--evidence)">
+          <div class="lvl-h"><span class="lb">Level 2</span><span class="lt">If she asks &#8220;tell me more&#8221;</span><span class="ltime">1 minute</span></div>
+          <ul>
+            <li><b>Problem.</b> Every delivery team was experimenting with AI on its own &#8212; different models, prompts, governance and integration patterns. That meant duplication, inconsistent security, and no way to scale AI across the organisation.</li>
+            <li><b>Vision.</b> Build AI as a shared enterprise capability rather than a collection of individual projects.</li>
+            <li><b>Solution.</b> A common platform giving standard access to foundation models, RAG, prompt management, evaluation, governance, observability, security controls and reusable APIs. Instead of every team solving those problems, they consumed them as platform services.</li>
+            <li><b>My role.</b> I owned the product strategy, the platform roadmap, investment priorities, stakeholder alignment and delivery across architecture, engineering and product teams.</li>
+            <li><b>Result.</b> Faster AI adoption across multiple teams, less duplicated engineering effort, better governance, and a consistent foundation for enterprise AI.</li>
+          </ul>
+          <div class="cue"><b>The line that matters most:</b> <i>&#8220;I owned the product strategy, the platform roadmap and investment priorities.&#8221; It's what separates a product leader from a delivery manager.</i></div>
+        </div>
+
+        <div class="lvl l3" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Level 3</span><span class="lt">The follow-up to expect</span><span class="ltime">45 seconds</span></div>
+          <div class="story" style="--tone:var(--knowledge)">
+            <div class="sth"><b>&#8220;Would you build exactly the same platform at Nuix?&#8221;</b><small>~45 sec</small></div>
+            <p><b>No.</b> Every platform reflects the business it's supporting.</p>
+            <p>At Nuix I'd start by understanding what already exists, where engineering teams experience friction, and where shared AI capabilities would create the greatest leverage.</p>
+            <div class="fin"><span>Why this answer works</span>It sounds like a product leader, not someone arriving with a predefined solution.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="q4">
+      <div class="sec-head"><span class="sec-num">04</span><h2>&#8220;How would you structure the AI portfolio?&#8221;</h2><span class="phase-owner">the design</span></div>
+      <p class="sec-sub">This is the architecture question. She wants to know what your portfolio would look like &#8212; the three areas, what each does, what you own, and how they fit together. <b>Don't justify it here.</b> That's question three.</p>
+
+      <div class="levels">
+
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Level 1</span><span class="lt">Lead with this</span><span class="ltime">20 seconds</span></div>
+          <p>I'd structure the AI portfolio around three product areas. <b>Evidence Intelligence</b> understands individual evidence. <b>Knowledge Intelligence</b> connects evidence into a complete investigation. The <b>AI Platform</b> provides shared AI capabilities for both. Together they support the Investigation Experience, while I own the AI portfolio strategy, roadmap and investment.</p>
+          <div class="cue"><b>Then stop.</b> <i>That is a complete answer to the question she asked. The moment you start explaining why, you've moved to question three uninvited.</i></div>
+        </div>
+
+        <div class="lvl" style="--tone:var(--evidence)">
+          <div class="lvl-h"><span class="lb">Level 2</span><span class="lt">If she asks &#8220;what does each one do?&#8221;</span><span class="ltime">1 minute</span></div>
+          <ul>
+            <li><b>Evidence Intelligence</b> reads every document and tells you what's in it &#8212; what's important, who's involved, what it says.</li>
+            <li><b>Knowledge Intelligence</b> takes all of that and builds the picture &#8212; how people are connected, what happened when, what looks unusual.</li>
+            <li><b>The AI Platform</b> gives both teams the same models, retrieval and governance, so neither has to solve those twice.</li>
+          </ul>
+          <p>Above them sits the <b>Investigation Experience</b> &#8212; the workspace the investigator actually uses. That's a different product team. My job is to produce the intelligence; theirs is to present it. And beneath everything, the <b>Core Nuix Platform</b> collects, stores and processes the evidence.</p>
+          <p>So what I own is those three product areas, the strategy and roadmap across them, where we invest, and the capabilities we publish to the teams that consume them.</p>
+          <div class="cue"><b>Pause here.</b> <i>The boundary line usually generates the next question &#8212; and it's the one you most want to be asked.</i></div>
+        </div>
+
+        <div class="lvl l3" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Level 3</span><span class="lt">If she wants you to draw it</span><span class="ltime">2&#8211;3 minutes</span></div>
+
+          <div class="sdg" style="margin:4px auto 0">
+            <div class="sn ext" style="--tone:var(--runtime)"><b>Investigation Experience</b><small>delivers everything to the customer &#183; another team</small></div>
+            <div class="sarrow">&#9650;<br>consumes</div>
+            <div class="spair">
+              <div class="sn" style="--tone:var(--evidence)"><b>Evidence Intelligence</b><small>understands each piece of evidence</small></div>
+              <div class="sn" style="--tone:var(--knowledge)"><b>Knowledge Intelligence</b><small>connects it into a complete investigation</small></div>
+            </div>
+            <div class="sarrow">&#9650;<br>both built on</div>
+            <div class="sn" style="--tone:var(--platform)"><b>AI Platform</b><small>shared AI services for every product</small></div>
+            <div class="sarrow">&#9650;<br>operates on</div>
+            <div class="sn ext" style="--tone:var(--runtime)"><b>Core Nuix Platform</b><small>collects, stores and processes evidence &#183; another team</small></div>
+          </div>
+
+          <div class="dg-legend" style="justify-content:center;margin-top:18px">
+            <span><i style="--tone:var(--evidence)"></i>Mine</span>
+            <span><i style="--tone:var(--knowledge)"></i>Mine</span>
+            <span><i style="--tone:var(--platform)"></i>Mine</span>
+            <span><i class="dash" style="--tone:var(--runtime)"></i>Another team</span>
+          </div>
+
+          <div class="story" style="--tone:var(--gpm);margin-top:20px">
+            <div class="sth"><b>Talk it through like this</b><small>~90 sec</small></div>
+            <p><b>Core Nuix Platform</b> collects, stores and processes evidence.<br>
+            <b>Evidence Intelligence</b> understands each piece of evidence.<br>
+            <b>Knowledge Intelligence</b> connects the evidence into a complete investigation.<br>
+            <b>AI Platform</b> provides shared AI services.<br>
+            <b>Investigation Experience</b> delivers everything to the customer.<br>
+            <b>And as Group Product Manager</b>, I own the strategy, roadmap and investment across the AI portfolio.</p>
+            <div class="fin"><span>Finish with</span>Together, these five layers turn raw evidence into trusted investigative outcomes.</div>
+          </div>
+
+          <div class="story" style="--tone:var(--knowledge)">
+            <div class="sth"><b>If she asks what your role actually is</b><small>~45 sec</small></div>
+            <p>My role isn't to build every AI feature. It's to make sure we're investing in the right AI capabilities, that the three products work together, and that they deliver measurable customer outcomes.</p>
+            <p>I also work closely with the other Group Product Managers, because customers experience one product even though multiple teams contribute to it.</p>
+            <div class="fin"><span>Finish with</span>My success is measured by customer outcomes, not by the number of AI features we deliver.</div>
+          </div>
+
+          <div class="cue"><b>Draw the two dashed boxes deliberately and say what they are.</b> <i>Most candidates draw everything they touch. Naming what you don't own is the move that reads as senior &#8212; and it sets up question three.</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="q5">
+      <div class="sec-head"><span class="sec-num">05</span><h2>&#8220;Why is that the right operating model?&#8221;</h2><span class="phase-owner">the defence</span></div>
+      <p class="sec-sub">A different conversation entirely. Question two was <i>here's my design</i>; this is <i>here's why I chose it</i>. Treat it like defending an architecture &#8212; name the alternatives you considered and why you rejected them.</p>
+
+      <div class="trio" style="margin-bottom:18px">
+        <div class="tri" style="--tone:var(--evidence)"><div class="n1">Reason 1</div><div class="n2">Different customer problems</div></div>
+        <div class="tri" style="--tone:var(--knowledge)"><div class="n1">Reason 2</div><div class="n2">Different teams and skills</div></div>
+        <div class="tri" style="--tone:var(--platform)"><div class="n1">Reason 3</div><div class="n2">Reuse AI instead of rebuilding it</div></div>
+      </div>
+
+      <div class="levels">
+
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Level 1</span><span class="lt">Lead with this</span><span class="ltime">20 seconds</span></div>
+          <p>I considered keeping everything in one AI organisation, but separating them creates <b>clearer ownership</b> and <b>better long-term scalability</b>. Evidence and Knowledge solve different problems, and the AI Platform serves internal product teams rather than investigators. Keeping those responsibilities separate <b>prevents duplication and lets us reuse AI across multiple products</b>.</p>
+          <div class="cue"><b>Then stop.</b> <i>Opening with &#8220;I considered&#8221; is what signals a design decision rather than a preference.</i></div>
+        </div>
+
+        <div class="lvl" style="--tone:var(--evidence)">
+          <div class="lvl-h"><span class="lb">Level 2</span><span class="lt">If she asks &#8220;can you expand?&#8221;</span><span class="ltime">1 minute</span></div>
+          <ul>
+            <li><b>Different problems.</b> Understanding a single document is very different from understanding an entire investigation. Customers experience them differently too &#8212; one saves review time, the other finds things nobody searched for.</li>
+            <li><b>Different teams.</b> The skills aren't the same. One team is deep in language and extraction quality; the other is deep in graphs, entity resolution and network analysis. Asking one team to be excellent at both usually means being average at both.</li>
+            <li><b>Reuse.</b> If the platform sat inside either product, it would get optimised for that product and stop being reusable. Keeping it separate is what lets a third product &#8212; or a partner &#8212; pick up the same capabilities tomorrow.</li>
+          </ul>
+          <div class="cue"><b>The honest add-on:</b> <i>&#8220;There is a coordination cost, and I wouldn't pretend otherwise &#8212; but I'd rather pay it in an interface than in a shared backlog.&#8221;</i></div>
+        </div>
+
+        <div class="lvl l3" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Level 3</span><span class="lt">If she pushes on the alternatives</span><span class="ltime">2&#8211;3 minutes</span></div>
+          <p>This is the part senior interviewers are actually listening for. Name the options, say what's attractive about each, then say why you didn't choose it.</p>
+          <div class="tbl-wrap" style="margin-top:14px">
+            <table>
+              <thead><tr><th>Option I considered</th><th>Why it's tempting</th><th>Why I didn't choose it</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>One AI team, one backlog</td>
+                  <td>Simplest to run; no handoffs</td>
+                  <td>Document-level work wins every planning cycle &#8212; it's easier to scope and demo. The graph work is where the differentiation is, and it's exactly what gets deferred.</td>
+                </tr>
+                <tr>
+                  <td>One product covering evidence and knowledge</td>
+                  <td>One roadmap, one owner, one story</td>
+                  <td>The skills genuinely differ. A team asked to be excellent at both extraction quality and network analysis usually ends up average at both.</td>
+                </tr>
+                <tr>
+                  <td>Embed AI engineers into every product team</td>
+                  <td>Fastest in the first six months</td>
+                  <td>Every product rebuilds models, retrieval and evaluation. Governance fragments, cost becomes unmeasurable, and there's no reuse &#8212; which is the whole point of a platform.</td>
+                </tr>
+                <tr>
+                  <td>A central AI platform only, with no AI products</td>
+                  <td>Clean separation; pure infrastructure</td>
+                  <td>Nobody owns the customer outcome. AI becomes infrastructure that nobody sells, and no one is accountable for whether extraction or the graph is actually good enough.</td>
+                </tr>
+                <tr>
+                  <td>Give AI the Investigation Experience as well</td>
+                  <td>End-to-end control of what the customer sees</td>
+                  <td>Every UI decision becomes an AI roadmap decision, and AI stops being horizontal. That's how a platform organisation quietly turns into a feature team that also runs models.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:16px"><b>If she asks how you manage the handoff:</b> Evidence Intelligence extracts trusted information from documents. Knowledge Intelligence builds on that information rather than repeating the work. That keeps responsibilities clear and avoids duplication.</p>
+          <p><b>The key dependency is simple:</b> if the evidence isn't accurate, the investigation won't be accurate. That's why I'd invest in the evidence foundation first.</p>
+          <div class="cue"><b>Close on the trade-off, not the win:</b> <i>&#8220;Every one of those options is defensible. I chose this one because reuse and clear ownership matter more to me than removing the handoff.&#8221;</i></div>
+        </div>
+      </div>
+    </section>
+
+        <section id="q6">
+      <div class="sec-head"><span class="sec-num">06</span><h2>&#8220;How do you prioritise AI investments?&#8221;</h2><span class="phase-owner">five criteria</span></div>
+      <p class="sec-sub">Probably the most important question in the set. Don't start with technology &#8212; start with business value.</p>
+
+      <div class="peers" style="margin-bottom:18px">
+        <div class="peer" style="--tone:var(--gpm)"><div class="p1">1</div><div class="p2">Customer value</div><div class="p3">Does it solve a real customer problem?</div></div>
+        <div class="peer" style="--tone:var(--evidence)"><div class="p1">2</div><div class="p2">Business impact</div><div class="p3">Adoption, revenue, retention, differentiation</div></div>
+        <div class="peer" style="--tone:var(--knowledge)"><div class="p1">3</div><div class="p2">Delivery feasibility</div><div class="p3">Capacity, dependencies, timing, readiness</div></div>
+        <div class="peer" style="--tone:var(--platform)"><div class="p1">4</div><div class="p2">Strategic leverage</div><div class="p3">Does it enable many products or just one?</div></div>
+        <div class="peer" style="--tone:var(--runtime)"><div class="p1">5</div><div class="p2">Risk</div><div class="p3">Explainability, governance, privacy, operations</div></div>
+      </div>
+
+      <div class="levels">
+
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Level 1</span><span class="lt">Lead with this</span><span class="ltime">20 seconds</span></div>
+          <p>Five criteria. <b>Customer value.</b> <b>Business impact.</b> <b>Delivery feasibility.</b> <b>Strategic leverage.</b> And <b>risk</b> &#8212; which for AI means explainability, governance and privacy.</p>
+          <div class="cue"><b>Then stop.</b> <i>Five words she can repeat to someone else.</i></div>
+        </div>
+
+        <div class="lvl" style="--tone:var(--evidence)">
+          <div class="lvl-h"><span class="lb">Level 2</span><span class="lt">If she asks &#8220;how do you weigh them?&#8221;</span><span class="ltime">1 minute</span></div>
+          <ul>
+            <li><b>Customer value</b> &#8212; does this solve a real customer problem?</li>
+            <li><b>Business impact</b> &#8212; will it improve adoption, revenue, retention or competitive differentiation?</li>
+            <li><b>Delivery feasibility</b> &#8212; can we realistically deliver it? That's not just the technology &#8212; it's engineering capacity, dependencies, release timing and whether the organisation is ready for it.</li>
+            <li><b>Strategic leverage</b> &#8212; does it create shared capability that enables multiple products, rather than solving a single problem?</li>
+            <li><b>Risk</b> &#8212; for AI especially, I look at explainability, governance, privacy and operational risk before committing significant investment.</li>
+          </ul>
+          <p>I don't expect every initiative to score highly in every area. Product leadership is about trade-offs &#8212; and the hardest decisions aren't choosing what to build, they're deciding what <i>not</i> to build, and why. Sometimes we invest in foundational platform capabilities because they'll accelerate many future products; other times we prioritise customer-facing features because they create immediate business value.</p>
+          <div class="cue"><b>Finish with:</b> <i>&#8220;My goal is a balanced portfolio across customer outcomes, platform capabilities and longer-term innovation.&#8221;</i></div>
+        </div>
+
+        <div class="lvl l3" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Level 3</span><span class="lt">If she asks for an example</span><span class="ltime">45 seconds</span></div>
+          <div class="story" style="--tone:var(--knowledge)">
+            <div class="sth"><b>&#8220;Can you give me an example?&#8221;</b><small>~45 sec</small></div>
+            <p>Suppose we have two proposals. One adds a new AI summarisation feature for investigators. The other improves evaluation, governance and model management across the platform.</p>
+            <p>The summarisation feature may generate faster customer value. But if multiple teams are building AI independently without consistent evaluation or governance, I'd prioritise the shared platform capability first &#8212; because it reduces duplication, improves quality and enables many future AI features.</p>
+            <div class="fin"><span>Finish with</span>That's the balance I look for &#8212; delivering customer value today while investing in capabilities that compound over time.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="q7">
+      <div class="sec-head"><span class="sec-num">07</span><h2>&#8220;What would your first 90 days look like?&#8221;</h2><span class="phase-owner">20 sec &#8594; 1 min &#8594; 3 min</span></div>
+      <p class="sec-sub">The credibility question. A Group Product Manager doesn't walk in on day one defining roadmaps &#8212; the first responsibility is to understand the current state. Three phases, three decisive words.</p>
+
+      <div class="trio" style="margin-bottom:18px">
+        <div class="tri" style="--tone:var(--evidence)"><div class="n1">Days 1&#8211;30</div><div class="n2">Assess</div></div>
+        <div class="tri" style="--tone:var(--knowledge)"><div class="n1">Days 31&#8211;60</div><div class="n2">Define</div></div>
+        <div class="tri" style="--tone:var(--platform)"><div class="n1">Days 61&#8211;90</div><div class="n2">Deliver</div></div>
+      </div>
+
+      <div class="levels">
+
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Level 1</span><span class="lt">Lead with this</span><span class="ltime">20 seconds</span></div>
+          <p>First month, <b>assess</b> the business, customers and current AI landscape. Second month, <b>define</b> the portfolio, align stakeholders and prioritise the roadmap. Third month, <b>demonstrate measurable progress</b> by delivering a validated customer capability or pilot.</p>
+          <div class="cue"><b>Then stop.</b> <i>Assess &#8594; Define &#8594; Deliver. Three words, and the easiest answer in the set to recall under pressure.</i></div>
+        </div>
+
+        <div class="lvl" style="--tone:var(--evidence)">
+          <div class="lvl-h"><span class="lb">Level 2</span><span class="lt">If she asks &#8220;what does that involve?&#8221;</span><span class="ltime">1 minute</span></div>
+          <ul>
+            <li><b>Assess and understand.</b> Understand the business strategy and the AI vision. Meet customers, engineering leaders, product managers, sales and customer success. Assess the current AI products, platform, architecture and roadmap &#8212; and work out where customers are getting value, and where they're not.</li>
+            <li><b>Define and align.</b> Only once I've assessed the landscape: define the portfolio boundaries, validate or refine the operating model, agree ownership, prioritise where we invest, and align the roadmap to the business priorities. Also identify any platform capabilities that need investment before we can scale AI.</li>
+            <li><b>Execute and validate.</b> Deliver an initial customer capability or pilot, validate its impact against the day-30 baselines, and put portfolio KPIs and governance in place so progress stays measurable from then on.</li>
+          </ul>
+          <div class="cue"><b>The line worth saying out loud:</b> <i>&#8220;I wouldn't reorganise in the first 90 days. Assess first &#8212; structure only if the assessment proves it's necessary.&#8221;</i></div>
+        </div>
+
+        <div class="lvl l3" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Level 3</span><span class="lt">Only if she wants specifics</span><span class="ltime">up to 3 minutes</span></div>
+          <div class="horizons" style="margin-top:4px">
+            <div class="hz" style="--hzt:var(--evidence)">
+              <div class="hz-h"><div class="h1">Days 1&#8211;30</div><div class="h2">Assess and understand</div></div>
+              <div class="hz-body">
+                <div class="hz-grp" style="--tone:var(--evidence)"><div class="g1">Understand</div><ul><li>The business strategy and the AI vision behind it</li><li>Where AI is expected to move revenue, and on what timeline</li></ul></div>
+                <div class="hz-grp" style="--tone:var(--knowledge)"><div class="g1">Meet</div><ul><li>Customers &#8212; at least ten, across three or more personas</li><li>Engineering leaders and the three AI product managers</li><li>Peer GPMs &#8212; Investigation Experience, Core Platform</li><li>Sales and customer success, on why AI deals stall</li></ul></div>
+                <div class="hz-grp" style="--tone:var(--platform)"><div class="g1">Assess</div><ul><li>Current AI products, platform, architecture and roadmap</li><li>Which capabilities have evidence they work &#8212; and which don't</li><li>Where teams are already working around the platform</li><li>What AI costs today per unit of work</li></ul></div>
+                <div class="hz-grp" style="--tone:var(--gpm)"><div class="g1">Identify</div><ul><li>Strengths, gaps, risks and opportunities</li><li>Where customers are getting value &#8212; and where they're not</li><li>The baselines everything later gets measured against</li></ul></div>
+              </div>
+            </div>
+            <div class="hz" style="--hzt:var(--knowledge)">
+              <div class="hz-h"><div class="h1">Days 31&#8211;60</div><div class="h2">Define and align</div></div>
+              <div class="hz-body">
+                <div class="hz-grp" style="--tone:var(--gpm)"><div class="g1">Define</div><ul><li>The portfolio boundaries &#8212; what we own, and what we don't</li><li>One named owner per capability</li><li>What we promise the teams who consume our capabilities</li></ul></div>
+                <div class="hz-grp" style="--tone:var(--knowledge)"><div class="g1">Align</div><ul><li>Validate or refine the operating model against what I found</li><li>Agree ownership with peer GPMs and engineering leaders</li><li>Align the roadmap with the business priorities, not just the backlog</li></ul></div>
+                <div class="hz-grp" style="--tone:var(--platform)"><div class="g1">Prioritise</div><ul><li>Where we invest &#8212; now, next and later</li><li>Platform capabilities that need investment <i>before</i> we scale AI</li><li>Quality thresholds for the capabilities that matter most</li></ul></div>
+              </div>
+            </div>
+            <div class="hz" style="--hzt:var(--platform)">
+              <div class="hz-h"><div class="h1">Days 61&#8211;90</div><div class="h2">Execute and validate</div></div>
+              <div class="hz-body">
+                <div class="hz-grp" style="--tone:var(--evidence)"><div class="g1">Deliver</div><ul><li>An initial customer capability, end to end</li><li>A pilot or validated AI capability, actually in front of a customer</li><li>Not the biggest one &#8212; the one that proves the whole chain works</li></ul></div>
+                <div class="hz-grp" style="--tone:var(--knowledge)"><div class="g1">Validate</div><ul><li>Measurable progress against the day-30 baselines</li><li>Evidence the capability works, attached to the release</li></ul></div>
+                <div class="hz-grp" style="--tone:var(--gpm)"><div class="g1">Establish</div><ul><li>Portfolio KPIs, and the cadence that reviews them</li><li>Governance for how AI capability gets approved and released</li><li>The risks, with named owners and what to watch for</li></ul></div>
+              </div>
+            </div>
+          </div>
+          <div class="cue"><b>If she asks whether 90 days is realistic:</b> <i>name the constraint out loud &#8212; engineering lead times, customer pilots and release cycles all run longer than a quarter. Month three is about proving the chain works end to end, not transforming customer outcomes.</i></div>
+          <div class="cue" style="--tone:var(--runtime)"><b>What I would not do:</b> <i>reorganise &#183; replace the model stack before assessing what exists &#183; promise a graph breakthrough before extraction accuracy earns it &#183; rewrite the roadmap on my own.</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="q8">
+      <div class="sec-head"><span class="sec-num">08</span><h2>&#8220;How would you measure success?&#8221;</h2><span class="phase-owner">20 sec &#8594; 1 min &#8594; 3 min</span></div>
+      <p class="sec-sub">The seniority question. Five business measures, in business language. The specific metrics only come out if she asks how you'd measure one of them.</p>
+
+      <div class="levels">
+
+        <div class="lvl l1" style="--tone:var(--gpm)">
+          <div class="lvl-h"><span class="lb">Level 1</span><span class="lt">Lead with this</span><span class="ltime">20 seconds</span></div>
+          <p>Five things. <b>Customer adoption.</b> <b>Investigation time.</b> <b>AI capability reuse.</b> <b>Trust and explainability.</b> And ultimately <b>business value</b> &#8212; revenue, retention and deals we win because of AI.</p>
+          <div class="cue"><b>Then stop.</b> <i>Five words she can repeat to someone else. That is the test of a good answer here.</i></div>
+        </div>
+
+        <div class="lvl" style="--tone:var(--evidence)">
+          <div class="lvl-h"><span class="lb">Level 2</span><span class="lt">If she asks &#8220;say more?&#8221;</span><span class="ltime">1 minute</span></div>
+          <ul>
+            <li><b>Customer adoption</b> &#8212; are customers actually using the AI in live matters, not just entitled to it? This one matters most to me, and I'll explain why in a second.</li>
+            <li><b>Investigation time</b> &#8212; how long it takes to get from opening a case to a conclusion the customer can defend. That's the number the whole portfolio exists to move.</li>
+            <li><b>AI capability reuse</b> &#8212; how much of what the platform builds gets used by more than one product. That's the test of whether it's a platform or just shared code.</li>
+            <li><b>Trust and explainability</b> &#8212; can every AI output be traced back to its source? In this market that isn't a nice-to-have; it's what makes the product sellable at all.</li>
+            <li><b>Business value</b> &#8212; revenue, retention, deals won or lost on AI capability.</li>
+          </ul>
+          <p>On adoption &#8212; the reason that's my headline is that I don't own the investigator's screen. So I could ship excellent capabilities that nobody ever surfaces, and those produce no value at all. Adoption is where my boundary becomes a risk, so that's where I put the metric.</p>
+          <div class="cue"><b>Be honest about one thing:</b> <i>&#8220;Investigation time is shared with the product teams who present the AI. I'd report our contribution to it, not claim it outright.&#8221;</i></div>
+        </div>
+
+        <div class="lvl l3" style="--tone:var(--platform)">
+          <div class="lvl-h"><span class="lb">Level 3</span><span class="lt">Only if she asks how you'd measure one of them</span><span class="ltime">up to 3 minutes</span></div>
+          <div class="mgrid" style="margin-top:4px">
+            <div class="mtile" style="--tone:var(--evidence)"><div class="mn">Review time reduction</div><div class="mdef">Reviewer hours per gigabyte against the pre-AI baseline for comparable matters.</div><div class="mtar">Evidence Intelligence</div></div>
+            <div class="mtile" style="--tone:var(--knowledge)"><div class="mn">Investigation time reduction</div><div class="mdef">Case open to first credible conclusion, against baseline.</div><div class="mtar">Knowledge Intelligence</div></div>
+            <div class="mtile" style="--tone:var(--knowledge)"><div class="mn">Leads found only by the graph</div><div class="mdef">Confirmed leads that search and review did not surface independently.</div><div class="mtar">the differentiation metric</div></div>
+            <div class="mtile" style="--tone:var(--platform)"><div class="mn">Time to first AI feature</div><div class="mdef">First platform contact to a governed feature in production.</div><div class="mtar">the platform's defining metric</div></div>
+            <div class="mtile" style="--tone:var(--gpm)"><div class="mn">Citation correctness</div><div class="mdef">Share of AI claims whose cited source actually supports the claim. A release gate, not a dashboard.</div><div class="mtar">trust</div></div>
+            <div class="mtile" style="--tone:var(--gpm)"><div class="mn">False-link rate</div><div class="mdef">Share of asserted relationships that turn out to be wrong. Trust is lost here first.</div><div class="mtar">trust</div></div>
+            <div class="mtile" style="--tone:var(--gpm)"><div class="mn">Cost per unit of AI work</div><div class="mdef">Per item classified, per summary, per graph query &#8212; attributed by product and customer.</div><div class="mtar">unit economics</div></div>
+            <div class="mtile" style="--tone:var(--gpm)"><div class="mn">Zero partitioning violations</div><div class="mdef">Cross-case intelligence is the highest-value capability and the highest risk. A floor, not a target.</div><div class="mtar">assurance</div></div>
+          </div>
+          <div class="cue"><b>The discipline:</b> <i>every product metric has to have a stated line to one of the five. A capability that improves without moving investigation time is a reason to re-examine the roadmap, not a result to celebrate.</i></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="panel" id="panel-rapid" role="tabpanel" aria-labelledby="tab-rapid" hidden>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">00</span><h2>Short answers, and what to ask her</h2><span class="phase-owner">30&#8211;45 seconds each</span></div>
+      <p class="sec-sub">These are the questions where a long answer hurts you. Say the short version, then stop &#8212; the same rule as the core answers. Each section below is one theme.</p>
+      <p class="principle" style="border-left-color:var(--gpm)">
+        <b class="g">Business problem</b> &#8594; <b class="e">the decision</b> &#8594; <b class="k">the solution</b> &#8594; <b class="h">the outcome</b>.
+      </p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">01</span><h2>Product judgement</h2></div>
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;You have three good ideas but can only fund one. How do you decide?&#8221;</div>
+        <div class="qa2">I start with the customer problem, not the technology. I look at customer value, business impact, delivery feasibility, strategic leverage and risk. If two ideas are similar, I'll usually prioritise the one that creates shared capability, because it enables future products as well. <b>Product leadership is really about making clear trade-offs and explaining why.</b></div>
+      </div>
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;Engineering wants infrastructure, Sales wants features, customers want accuracy. What do you do?&#8221;</div>
+        <div class="qa2">I wouldn't automatically choose one over the others &#8212; I'd look at the evidence. If customers don't trust the AI, new features won't matter. If the platform can't scale, delivery slows down. <b>My job is to balance short-term customer value with long-term platform capability so we can keep delivering consistently.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">02</span><h2>Failure and course correction</h2></div>
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;Tell me about a failure.&#8221;</div>
+        <div class="qa2">Early in my career, I helped deliver a new enterprise platform. Technically, it was successful, but customer adoption was slower than we expected because we assumed we knew what users wanted instead of validating it early. We went back to customers, simplified the roadmap and focused on solving their biggest problems. Adoption improved. <b>The biggest lesson I learned is that success isn't just about building the product right&#8212;it's about building the right product that customers actually want and use.</b></div>
+      </div>
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;Tell me about a roadmap you changed.&#8221;</div>
+        <div class="qa2">We originally planned several customer-facing AI features, but realised the platform foundations weren't mature enough. We paused some features and invested in shared capabilities like governance and reusable services first. <b>It delayed some releases, but it let multiple teams move faster afterwards.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">03</span><h2>Stakeholder conflict</h2></div>
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Engineering wants one thing, Sales wants another, Legal says no.&#8221;</div>
+        <div class="qa2">First I make sure everyone agrees on the problem we're solving. Then I use customer evidence, business priorities and risk to make the decision. I want stakeholders to understand <i>why</i> we made the choice, even if they don't completely agree. <b>Alignment is often more important than everyone getting exactly what they wanted.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">04</span><h2>Customer discovery</h2></div>
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;How do you know customers want this?&#8221;</div>
+        <div class="qa2">I don't assume. I combine customer interviews, design partners, usage analytics and pilot programs. <b>Customers describe their problems better than they describe solutions</b>, so I focus on understanding their workflow first, then validate whether the AI actually improves it before investing heavily.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">05</span><h2>Commercial thinking</h2></div>
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;How do you decide if an AI feature is worth building?&#8221;</div>
+        <div class="qa2">Five questions. Does it solve a real customer problem? Will it improve adoption? Will it help us win or retain customers? Does it differentiate us? And is it commercially worth the investment? <b>AI should create measurable business value, not just interesting technology.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">06</span><h2>Trust and explainability</h2><span class="phase-owner">the market's hardest constraint</span></div>
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;What makes AI trustworthy?&#8221;</div>
+        <div class="qa2">Five things: explainability, traceability, human review, evaluation and governance. Users need to understand where an answer came from, verify it against evidence, and trust that it's operating within clear controls. <b>In Nuix's market, trust is just as important as accuracy.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;How would you make AI explainable and defensible?&#8221;</div>
+        <div class="qa2">For Nuix's customers, trust is just as important as accuracy. Every AI answer should show where it came from, so investigators can check the evidence for themselves. I'd focus on four things: <b>source citations, human review, governance and regular evaluation</b>. The goal is simple &#8212; users should understand why the AI reached a conclusion, and be able to defend it if they're challenged.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;How would you reduce hallucinations?&#8221;</div>
+        <div class="qa2">The biggest step is grounding the AI in the customer's own data using RAG, instead of relying only on the model's knowledge. I'd also test the AI before release, monitor it in production, and make sure users can always verify answers against the original evidence. <b>The goal isn't to eliminate hallucinations completely &#8212; it's to reduce them and make them easy to detect.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;Can hallucinations be eliminated completely?&#8221;</div>
+        <div class="qa2">No. Every AI model has limitations. The goal is to reduce them through good design, evaluation and governance &#8212; and to make sure important answers can always be verified against the evidence.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;What's more important &#8212; accuracy or explainability?&#8221;</div>
+        <div class="qa2">Both matter, but for Nuix's customers <b>explainability is essential</b>. Even if an answer is accurate, investigators need to understand where it came from and be able to defend it.</div>
+      </div>
+
+      <div class="callout">
+        <b>One sentence to remember.</b> &#8220;Trust comes from <b>grounding, citations, governance and human review</b>.&#8221;
+        It's the easiest line in the interview to recall, and it answers almost any question about trustworthy AI.
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">07</span><h2>AI trends</h2></div>
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;What excites you most?&#8221;</div>
+        <div class="qa2">Agentic AI. We're moving beyond single prompts to systems that can plan, reason and collaborate. <b>But agents need governance, memory and orchestration to work reliably at enterprise scale</b> &#8212; which is where platform thinking becomes important.</div>
+      </div>
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;What do you think of MCP?&#8221;</div>
+        <div class="qa2">I see it becoming an important standard for connecting AI to enterprise tools. It lets models access business capabilities in a structured way, <b>without every integration being custom-built</b>.</div>
+      </div>
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;Open source or proprietary models?&#8221;</div>
+        <div class="qa2">I don't think it's either-or &#8212; I choose based on the use case. Frontier proprietary models are excellent for complex reasoning; open-source models offer cost, control and privacy advantages. <b>I like building platforms that allow both.</b></div>
+      </div>
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;Small models or large models?&#8221;</div>
+        <div class="qa2"><b>Use the smallest model that reliably solves the problem.</b> Smaller models are usually cheaper, faster and easier to operate. Reserve larger models for problems that genuinely need advanced reasoning.</div>
+      </div>
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;RAG or GraphRAG?&#8221;</div>
+        <div class="qa2">Traditional RAG is great for retrieving documents. GraphRAG becomes valuable when relationships matter &#8212; connecting people, events and evidence across an investigation. <b>I see them as complementary, not competing.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">08</span><h2>Explaining AI concepts</h2><span class="phase-owner">30&#8211;45 seconds each</span></div>
+      <p class="sec-sub">Simpler is better. You're being tested on whether you can <i>explain</i> it, not whether you know it. Every answer below follows the same pattern: <b>what it is &#8594; why it matters &#8594; what the customer gets</b>.</p>
+
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;Tell me about RAG.&#8221;</div>
+        <div class="qa2">RAG helps AI find the right information from your own data before it answers a question. <b>That makes the answer more accurate, because it's based on your documents rather than just the model's memory.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Tell me about GraphRAG.&#8221;</div>
+        <div class="qa2">GraphRAG builds on RAG. It not only finds documents, it also understands the relationships between people, organisations and events. <b>That helps investigators discover connections and patterns across a case, not just individual documents.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;What do you mean by AI orchestration?&#8221;</div>
+        <div class="qa2">AI orchestration is about coordinating how different AI components work together. It manages the workflow &#8212; retrieving information, calling the right tools or agents, and combining everything into a final result. <b>It makes AI solutions more reliable and reusable across multiple products.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;How did you approach governance?&#8221;</div>
+        <div class="qa2">Governance is about making AI safe and trustworthy. It includes controlling which models can be used, protecting sensitive data, managing prompts, evaluating quality and making sure AI decisions can be audited when needed. <b>The goal is to let teams build AI confidently while meeting security and compliance requirements.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;What do you mean by observability?&#8221;</div>
+        <div class="qa2">Observability is about understanding how AI performs in production. We monitor things like quality, speed, cost and usage <b>so we can continuously improve the customer experience</b>.</div>
+      </div>
+
+      <div class="subh">If she asks how they fit together</div>
+      <div class="story" style="--tone:var(--gpm)">
+        <div class="sth"><b>The one answer to memorise</b><small>~40 sec</small></div>
+        <p>I think of them as different parts of an enterprise AI platform.</p>
+        <ul>
+          <li><b>RAG</b> helps AI find the right information.</li>
+          <li><b>GraphRAG</b> helps AI understand relationships.</li>
+          <li><b>Orchestration</b> coordinates the workflow.</li>
+          <li><b>Governance</b> makes AI safe and trustworthy.</li>
+          <li><b>Observability</b> tells us how well it's performing.</li>
+        </ul>
+        <div class="fin"><span>Finish with</span>Together they help build AI products that customers can trust and use at scale.</div>
+      </div>
+
+      <div class="callout">
+        <b>The sentence that answers almost any technical follow-up.</b>
+        &#8220;I don't look at these as individual technologies. Together they form the capabilities of an enterprise AI
+        platform that product teams can use to build trusted AI products.&#8221;
+        <br><br>
+        Use it whenever a question goes deeper into a specific technology than you want to go. It brings the
+        conversation straight back to platform thinking &#8212; which is what the role is actually about.
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">09</span><h2>Designing an AI platform</h2><span class="phase-owner">three areas, not twenty-five components</span></div>
+      <p class="sec-sub">This is where your background is stronger than most product managers &#8212; you've actually built one. The trap is listing components. <b>Core Platform, RAG, Agents.</b> Everyone knows those three terms, so nobody spends the conversation on your vocabulary.</p>
+
+      <div class="dg" style="margin-bottom:22px">
+        <div class="sdg">
+          <div class="sn" style="--tone:var(--platform)">
+            <b>Core Platform</b>
+            <small>the shared capabilities every AI application needs</small>
+            <ul><li>SDK &amp; Runtime</li><li>AI Control Plane</li><li>Model Gateway</li><li>Foundation Models</li><li>Context &amp; Memory</li><li>Prompt Composition</li><li>Identity &amp; Guardrails</li><li>Evaluation</li><li>Observability</li><li>FinOps &amp; Operations</li></ul>
+          </div>
+          <div class="sarrow">&#9660;<br>provides shared services to</div>
+          <div class="spair">
+            <div class="sn" style="--tone:var(--evidence)">
+              <b>RAG Capabilities</b>
+              <small>ground AI in trusted enterprise data</small>
+              <ul><li>Structured Data Retrieval</li><li>Knowledge Platform</li><li>Enterprise Databases</li><li>Enterprise API Gateway</li></ul>
+            </div>
+            <div class="sn" style="--tone:var(--knowledge)">
+              <b>Agent Capabilities</b>
+              <small>automate multi-step business workflows</small>
+              <ul><li>Agent Runtime</li><li>Planner Agent</li><li>Specialist Agents</li><li>MCP Client / Server</li><li>Business Services</li><li>Human Approval</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bnote" style="text-align:center;margin-bottom:22px">On a whiteboard, this is three boxes and two lines &#8212; <b>Core Platform</b>, then <b>RAG</b> and <b>Agents</b> beneath it. Thirty seconds. Spend the rest of the time on customer outcomes, governance and reuse.</div>
+
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;What capabilities should an Enterprise AI Platform provide?&#8221;</div>
+        <div class="qa2">I think about an Enterprise AI Platform in three areas. <b>First is the Core Platform</b> &#8212; it provides the shared capabilities every AI application needs: model access, prompt management, context, governance and observability. <b>Second is RAG.</b> It provides the retrieval and grounding capabilities that connect AI to trusted enterprise data, so responses are based on the customer's information rather than the model's memory. <b>Third is agent capabilities</b> &#8212; they enable AI to plan, use enterprise tools and automate multi-step business processes. <b>Together they give product teams reusable capabilities instead of rebuilding the same functionality for every application.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;Which capabilities are most important?&#8221;</div>
+        <div class="qa2"><b>The Core Platform first</b> &#8212; model access, prompting, context, security and observability. Without those, every team solves the same problems differently and AI doesn't scale. Then RAG, because grounding is what makes AI trustworthy. <b>Agents come last</b>, once teams are already building successfully.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;What would version one of the platform include?&#8221;</div>
+        <div class="qa2">Version one would focus on the <b>Core Platform and the essential RAG capabilities</b> &#8212; model gateway, prompt management, context, retrieval, identity, guardrails, evaluation and observability. Once those foundations are in place, I'd introduce <b>agent capabilities</b> for more advanced automation.</div>
+      </div>
+
+      <div class="cue" style="--tone:var(--gpm);border-top:1px solid var(--line);padding-top:14px;margin-top:4px"><b>Don't list the Core Platform.</b> <i>Say the three areas &#8212; shared capabilities, retrieval and grounding, planning and automation &#8212; and stop. Expand into model gateway, prompt composition, context and memory, guardrails, evaluation and observability only if she asks &#8220;what's in the Core Platform?&#8221;</i></div>
+
+      <div class="subh">If she goes technical</div>
+      <p class="sec-sub" style="margin-top:0">One sentence each. Each of these is really a &#8220;why does this exist?&#8221; question, not a &#8220;how does it work?&#8221; question.</p>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Why isn't RAG part of the Core Platform?&#8221;</div>
+        <div class="qa2">Because I see RAG as a <b>reusable capability built on top of the Core Platform</b>. It consumes platform services like the model gateway, context platform and prompt composition, then adds retrieval and grounding for enterprise data.</div>
+      </div>
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Where do prompt management and context belong?&#8221;</div>
+        <div class="qa2">In the Core Platform. <b>Every AI application needs them</b> &#8212; whether it's RAG, an agent or a chatbot.</div>
+      </div>
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;Why do you need a Model Gateway?&#8221;</div>
+        <div class="qa2">Without one, every product team integrates directly with models. A gateway gives you one place to manage security, routing, monitoring, cost and model changes. <b>Teams integrate once instead of many times.</b></div>
+      </div>
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;Why do you need evaluation?&#8221;</div>
+        <div class="qa2">Because AI quality isn't guaranteed. Before releasing a model or a prompt, we need to test accuracy, safety and business performance. <b>Evaluation lets us measure quality instead of relying on assumptions.</b></div>
+      </div>
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">&#8220;Why observability?&#8221;</div>
+        <div class="qa2">Once AI is in production we need to know how it's performing &#8212; quality, speed, usage and cost. <b>Otherwise we can't improve it or spot problems.</b></div>
+      </div>
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;Why memory, if you already have RAG?&#8221;</div>
+        <div class="qa2">They're different capabilities. <b>RAG retrieves knowledge; memory stores interaction state and reasoning context</b> &#8212; what's happened so far and what the agent has already worked out. Agents need both.</div>
+      </div>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;Why MCP?&#8221;</div>
+        <div class="qa2">MCP is a standard way for AI to access enterprise tools and services. <b>Instead of every application building custom integrations, they reuse the same interfaces.</b></div>
+      </div>
+
+      <div class="callout">
+        <b>The question to be ready for.</b> There's a good chance she asks some version of
+        &#8220;if you were designing an enterprise AI platform from scratch, what would you build first, and why?&#8221;
+        It tests prioritisation, platform thinking, technical understanding and the ability to balance customer value
+        against engineering investment &#8212; all at once. <b>Answer with the three areas, then version one.</b>
+        That sequence shows you'd build the shared foundation before the capabilities that sit on it.
+        <br><br>
+        <b>And if she pushes on the framing:</b> RAG is itself built on shared platform services &#8212; retrieval, context,
+        the model gateway. Saying so shows the layering is deliberate, without turning the conversation into a debate
+        about terminology.
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">10</span><h2>The Linkurious acquisition</h2><span class="phase-owner">a capability, not a product</span></div>
+      <p class="sec-sub">The whole answer turns on one move: <b>treat it as a strategic capability that strengthens the portfolio, not as another product in it</b>. Everything else follows from that.</p>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;How would you leverage the Linkurious acquisition?&#8221;</div>
+        <div class="qa2">I'd treat Linkurious as a <b>strategic capability rather than a standalone product</b>. I'd embed graph intelligence across the AI portfolio, make it available through APIs and MCP, and focus on customer outcomes &#8212; faster investigations, better insights and more trusted AI.
+        <div class="cue" style="--tone:var(--knowledge)"><b>Lead with this one.</b> <i>Thirty seconds, business-focused, and easy to expand if she wants more.</i></div></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">&#8220;Can you expand on that?&#8221;</div>
+        <div class="qa2">I wouldn't see Linkurious as just another product &#8212; I'd see it as a capability that strengthens the whole AI portfolio. I'd integrate graph intelligence into the investigation workflow, expose it through APIs and MCP so AI features and agents can use it, and focus on customer outcomes. <b>If it helps investigators find connections faster, reduce investigation time and increase confidence in their findings, that's where I'd invest.</b></div>
+      </div>
+
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;How does the acquisition reshape your product strategy?&#8221;</div>
+        <div class="qa2">It makes graph intelligence a <b>core capability across the AI portfolio</b>, not just a standalone product. I'd use it to help AI understand trusted relationships &#8212; giving customers more accurate, explainable and defensible insights.</div>
+      </div>
+
+      <div class="callout">
+        <b>Why this framing wins.</b> Anyone can say &#8220;we'd integrate it.&#8221; Saying <i>capability, not product</i> shows you're
+        thinking about reuse across the portfolio rather than about one more roadmap. And it connects to everything
+        else you've said: it's the same argument as Core Platform before RAG before agents, and the same reason the
+        AI Platform sits alongside the products rather than inside one of them.
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">11</span><h2>Leadership</h2></div>
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;Describe your leadership style.&#8221;</div>
+        <div class="qa2">I give teams clear outcomes rather than detailed instructions. My role is to provide direction, remove ambiguity, align stakeholders and help teams make good decisions. <b>I trust experienced people to determine the best technical solution while I stay focused on customer and business outcomes.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">12</span><h2>The closer</h2></div>
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;Why should we hire you?&#8221;</div>
+        <div class="qa2">Three strengths. First, I've built enterprise platforms at scale. Second, I've spent the last several years leading enterprise AI platform and product engineering. Third, I naturally work across engineering, product and business, helping turn strategy into customer outcomes. <b>That combination aligns well with what this role is looking for.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">13</span><h2>One-liners</h2></div>
+      <p class="sec-sub">One sentence each. Resist the urge to expand unless she asks.</p>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;Why AI?&#8221;</div>
+        <div class="qa2">It's the biggest shift in enterprise software I've seen. I'm excited by using it to solve real business problems through products and platforms &#8212; not just experiments.</div>
+      </div>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;Biggest product you've built?&#8221;</div>
+        <div class="qa2">Telstra's Enterprise AI Platform. It turned AI from isolated experiments into a shared enterprise capability.</div>
+      </div>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;Biggest success?&#8221;</div>
+        <div class="qa2">Building enterprise platforms that multiple teams adopted &#8212; reducing duplication, accelerating delivery and giving the business reusable capabilities at enterprise scale.</div>
+      </div>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;Why platform thinking?&#8221;</div>
+        <div class="qa2">Platforms create leverage. Instead of solving the same problem several times, you build shared capabilities once and enable many products.</div>
+      </div>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;Build or buy?&#8221;</div>
+        <div class="qa2">I start with customer value. If buying gets us there faster without losing differentiation, I'll buy. If the capability is core to our competitive advantage, I'll build.</div>
+      </div>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;What's overrated in AI?&#8221;</div>
+        <div class="qa2">Chasing the newest model. Long-term success comes from solving customer problems, strong governance and good product design.</div>
+      </div>
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;What's underrated in AI?&#8221;</div>
+        <div class="qa2">Evaluation and adoption. <b>The best model doesn't matter if customers don't trust it or don't use it.</b></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">14</span><h2>Questions to ask Becky</h2><span class="phase-owner">eight to choose from, ask five or six</span></div>
+      <p class="sec-sub">Order matters. Landscape first, then organisation, then ownership, then outcomes &#8212; each one sets up the next. Together they show you're thinking about <b>strategy, organisation, ownership and outcomes</b> rather than the job description. <b>Realistically you'll ask five:</b> 1, 2, 4, 5 and 6. If there's time, add 7 and the closing question. If there isn't, skip them.</p>
+
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">1 &#183; &#8220;I'd love to understand the current AI landscape at Nuix. What AI products or platform capabilities already exist today, and where do you see the biggest opportunities over the next 12&#8211;18 months?&#8221;</div>
+        <div class="qa2"><b>Why it works:</b> shows curiosity, doesn't assume nothing exists, and gives you context for the rest of the interview. Ask it first for that reason.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">2 &#183; &#8220;What does the AI product organisation look like today? Are there dedicated AI Product Managers reporting into this role, or would part of the opportunity be building that organisation over time?&#8221;</div>
+        <div class="qa2"><b>Why it works:</b> the second half is what makes it strategic rather than a headcount question &#8212; and it signals you'd be comfortable either way. It also leads naturally into the next question.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">3 &#183; &#8220;Where does this role sit within the organisation, and who would I be reporting to?&#8221;</div>
+        <div class="qa2"><b>Follow up with:</b> &#8220;How closely does this role partner with Engineering, Research and the other Product leaders?&#8221; &#8212; that second half tells you whether the role has real influence or only a backlog.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--platform)">
+        <div class="qq2">4 &#183; &#8220;How much ownership does this role have over the AI strategy, portfolio prioritisation and investment decisions? Does it also own the AI product budget?&#8221;</div>
+        <div class="qa2"><b>The order matters.</b> Strategy &#8594; prioritisation &#8594; investment &#8594; budget is the order people naturally answer in. And say it this way, not &#8220;P&amp;L&#8221; &#8212; unless you already know it's a GM role, P&amp;L sounds finance-heavy and reads as asking about seniority rather than scope.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">5 &#183; &#8220;What would success look like after the first 12 months?&#8221;</div>
+        <div class="qa2"><b>The most useful question in the set.</b> If you only get to ask one, ask this. It also gives you something concrete to reconnect to at the end.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">6 &#183; &#8220;What's the biggest challenge you'd like this person to solve in the first year?&#8221;</div>
+        <div class="qa2"><b>Invites candour.</b> Listen for whether the challenge is technical, organisational or commercial &#8212; that tells you which of your answers matters most.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">7 &#183; &#8220;How are AI product decisions made today? Is roadmap prioritisation largely driven by customer demand, engineering innovation, or executive strategy?&#8221;</div>
+        <div class="qa2"><b>The portfolio-leader question.</b> It reveals the company's product culture and how decisions actually get made &#8212; and it leads straight into a conversation about trade-offs, which is the centre of your own narrative.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--knowledge)">
+        <div class="qq2">8 &#183; &#8220;I've been thinking about the Linkurious acquisition. How do you see it shaping the AI portfolio over the next 12&#8211;24 months?&#8221;</div>
+        <div class="qa2"><b>The opener does the work.</b> &#8220;I've been thinking about&#8230;&#8221; tells her you've done your homework without sounding rehearsed. And ask about the <b>portfolio</b>, not the strategy &#8212; the role owns the AI portfolio, not corporate AI strategy or research &#8212; and &#8220;portfolio&#8221; naturally leads her to products, roadmap, customer value, investment priorities and integration across products. Exactly the ground you want to be on.<br><br><b>This one also sets up an answer.</b> If she says something like <i>&#8220;we're embedding it across the platform&#8230;&#8221;</i>, respond naturally: &#8220;That aligns with how I'd think about it as well. I'd see graph intelligence becoming a <b>shared capability that enables multiple AI products and customer workflows</b>, rather than remaining a standalone product.&#8221; That's the diagnostic pattern working as intended &#8212; ask, listen, then connect it to how you think.</div>
+      </div>
+
+      <div class="story" style="--tone:var(--gpm)">
+        <div class="sth"><b>If she turns it back on you &#8212; &#8220;Interesting. How would you think about it?&#8221;</b><small>~35 sec</small></div>
+        <ul>
+          <li><b>First</b>, I'd identify where graph intelligence creates the greatest customer value across the investigation workflow.</li>
+          <li><b>Second</b>, I'd embed it where it improves investigator outcomes, rather than treating it as a separate destination.</li>
+          <li><b>Third</b>, if multiple AI products can reuse that capability, it becomes a strategic platform investment rather than a single product feature.</li>
+        </ul>
+        <div class="fin"><span>Three beats to remember</span>Value &#8594; workflow &#8594; reuse.</div>
+      </div>
+
+      <div class="subh">Hold in reserve</div>
+      <p class="sec-sub" style="margin-top:0">Use these if the conversation is flowing and there's time. Don't force them in.</p>
+
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;How mature would you say Nuix's AI organisation is today? Are you primarily scaling existing AI products, or building new AI capabilities?&#8221;</div>
+        <div class="qa2"><b>A very executive question.</b> Scaling and building need different leadership, and her answer tells you which one she's actually hiring for.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;If I joined, where do you think I could make the biggest impact in the first six months?&#8221;</div>
+        <div class="qa2"><b>This often reveals exactly why they're hiring</b> &#8212; more directly than the job description does.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--runtime)">
+        <div class="qq2">&#8220;What excites you most about Nuix's AI strategy over the next few years?&#8221;</div>
+        <div class="qa2"><b>Ends on her enthusiasm.</b> People enjoy answering it because it lets them talk about the future rather than the hiring process, and it leaves the conversation forward-looking rather than on your pitch.</div>
+      </div>
+
+      <div class="subh">If she opens the door</div>
+      <p class="sec-sub" style="margin-top:0">Don't plan this one. Ask it only if she raises working with Engineering.</p>
+      <div class="qa" style="--tone:var(--evidence)">
+        <div class="qq2">&#8220;How would you describe the relationship between Product and Engineering today? Is it already operating as a strong partnership, or is that something you're looking for this role to strengthen?&#8221;</div>
+        <div class="qa2"><b>Why the second half matters.</b> It gives her a way to be honest without criticising anyone. Either answer is useful &#8212; building on a working partnership and repairing a strained one need very different first 90 days.</div>
+      </div>
+
+      <div class="subh">The closing question</div>
+      <div class="qa" style="--tone:var(--gpm)">
+        <div class="qq2">&#8220;From everything we've discussed today, is there anything in my background that you'd like me to expand on, or any concerns I can address?&#8221;</div>
+        <div class="qa2">Ask this last, if there's time. It lets you <b>clarify a concern, reinforce your fit, or answer a question she hadn't got to</b>. Most candidates leave without ever finding out what's holding them back &#8212; this is the one question that gives you the chance to fix it in the room.</div>
+      </div>
+
+      <div class="subh">Save for the second interview <span class="extag">not this one</span></div>
+      <p class="sec-sub" style="margin-top:0">Becky is screening for product leadership, AI strategy, communication and fit &#8212; whether you're someone she wants to progress. A detailed deployment question is too deep for that stage. Ask these once you're in front of the <b>GM, Head of Product or CTO</b>, when you already understand the portfolio, the organisation and the roadmap.</p>
+
+      <div class="qa" style="--tone:var(--runtime);border-left-style:dashed">
+        <div class="qq2">&#8220;One thing I'm curious about is Nuix's deployment strategy. I know customers can run Nuix as SaaS, in their own cloud, or on-premises. From an AI product perspective, is the goal to provide a consistent AI experience across all deployment models, or does the roadmap vary depending on where customers deploy the platform?&#8221;</div>
+        <div class="qa2"><b>What it signals:</b> customer segmentation, product strategy, enterprise architecture and long-term platform evolution &#8212; without getting into implementation detail. It's the kind of question that opens a genuine executive discussion once you've already established fit.</div>
+      </div>
+
+      <div class="qa" style="--tone:var(--runtime);border-left-style:dashed">
+        <div class="qq2">&#8220;I imagine supporting highly regulated customers introduces interesting challenges around model hosting and governance. I'm interested in how you're thinking about that strategically.&#8221;</div>
+        <div class="qa2"><b>Only if it's the CTO.</b> Note the phrasing &#8212; you're inviting discussion rather than assuming a particular technical solution. That's the difference between curiosity and a diagnosis you can't support yet.</div>
+      </div>
+
+      <div class="callout">
+        <b>Don't think of these as questions. Think of them as diagnostics.</b> Every answer she gives should change how
+        you deliver the rest of yours &#8212; note it, and connect back to it later rather than jumping on it immediately.
+        <br><br>
+        If she says <i>&#8220;we're struggling with AI adoption&#8221;</i>, then when you get to success:
+        &#8220;That's interesting, because you mentioned adoption earlier. I'd make customer adoption one of my primary
+        success measures&#8230;&#8221;
+        <br><br>
+        If she says <i>&#8220;the biggest issue is too many disconnected AI initiatives&#8221;</i>:
+        &#8220;That resonates with my experience at Telstra, where we moved from isolated AI experiments to a shared
+        enterprise platform&#8230;&#8221;
+        <br><br>
+        If she says <i>&#8220;we're trying to get AI adopted across multiple products&#8221;</i>:
+        &#8220;Earlier you mentioned adoption across multiple products. That's exactly why I emphasise platform
+        capabilities and shared services rather than isolated AI features&#8230;&#8221;
+        <br><br>
+        Those connections are what make the conversation feel authentic rather than rehearsed.
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Talk Tracks &#8212; delivery aid for the Enterprise AI Product Portfolio &amp; Operating Model.</div>
+    <div>Lead with the short answer and stop. Level 2 and Level 3 exist so you can reach for them, not so you can deliver them.</div>
+    <div>Companion files: <i>Enterprise AI Product Portfolio &amp; Operating Model</i> (the full playbook) &#183; <i>Executive Brief</i> (13 pages, 30&#8211;45 minutes).</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var ids = ['core', 'rapid'];
+    function activate(id, push) {
+      if (ids.indexOf(id) === -1) id = 'core';
+      tabs.forEach(function (t) {
+        var on = t.id === 'tab-' + id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('.panel').forEach(function (p) {
+        var on = p.id === 'panel-' + id;
+        p.classList.toggle('active', on);
+        if (on) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+      });
+      if (push && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    }
+    tabs.forEach(function (t, i) {
+      var id = t.id.replace('tab-', '');
+      t.addEventListener('click', function () { activate(id, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (n) { e.preventDefault(); n.focus(); activate(n.id.replace('tab-', ''), true); }
+      });
+    });
+    window.addEventListener('hashchange', function () { activate(location.hash.replace('#', ''), false); });
+    activate(location.hash.replace('#', ''), false);
+  })();
+</script>
+</body>
+</html>

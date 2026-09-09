@@ -1,0 +1,232 @@
+# RESUME HERE — Paper 1 public-artifact study
+
+**Last updated: 9 September 2026 (second session: Stratum C completed and frozen).** Read this first. Everything is reconstructable from files on
+disk; nothing depends on a chat session.
+
+**Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
+two published papers before progressing the PhD discussion, so publication is priority 1.
+Working venue **JSS** (A-4); final venue decided after results.
+
+---
+
+## 1. Governing documents
+
+| | |
+|---|---|
+| **Protocol in force** | `../public-artifact-study-protocol-v3.7.md` |
+| Superseded, preserved | v1, v2, v3, v3.1, v3.2, v3.3, v3.4, v3.5, v3.6 — **never edit a frozen version; create the next** |
+| Amendments A-1 … A-12 | `records/amendment-A*.md` and §19 of each version |
+| Execution clarification EC-1 | `records/execution-clarification-EC1-screening-evidence.md` |
+| Execution record | `records/execution-record-2026-09-06.md` |
+| A-12 position mapping | `records/A12-position-mapping.json` (old→new positions) |
+| EC-1 audit | `records/EC1-audit-stratum-C.json` |
+
+**Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
+
+## 2. State: corpus 14 of 40 — **Stratum C COMPLETE (12/12), frozen**
+
+| Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
+|---|--:|---|---|--:|--:|--:|
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | 50 | **2** | 51 (**PAUSED**) |
+| B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 0 | 0 | 1 (not started) |
+| C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
+| D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | 60 | **0** | 61 |
+
+All eight hashes were re-verified on 9 Sep 2026 and match.
+
+Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
+per A-8). Verify all eight hashes on resume before doing anything.
+
+**Stratum C freeze record: `records/stratum-C-freeze.json`.** Stopping position **766**; 766
+positions screened; 754 exclusions (I1 420, I2 251, I3 68, I7 13, I5 2); **zero pending positions
+below the 12th inclusion**. The seven remaining PENDING positions (818, 3610, 3657, 3849, 4174,
+4218, 4962) all sit above the stopping position and are out of scope under the §8 stopping rule.
+
+## 3. The 14 included artifacts
+
+**Stratum A (2) — NOT YET CAPTURED. Must create `corpus/A-013/` and `corpus/A-033/` with files,
+SHA-256 and boundary manifests before corpus freeze.**
+
+| pos | What |
+|---|---|
+| A/13 | *Neural Graph-Augmented Retrieval for Generative Voice AI in Healthcare Insurance* — South African Computer Journal 38(2) |
+| A/33 | *Engineering Scalable and Compliant Payment Systems for Autonomous Agentic Commerce* — JISEM |
+
+**Stratum C (12) — FINAL, frozen 9 Sep 2026.** All twelve are captured in `corpus/` with files,
+SHA-256 and boundary manifests. ⚠️ Artifact IDs encode PRE-A12 positions for C-022 and C-009;
+the post-A12 position is what the stopping rule used.
+
+| Artifact ID | pos | Title |
+|---|--:|---|
+| C-027 | 27 | Microsoft Copilot Studio + MCP Gateway in SAP Integration Suite |
+| C-070 | 70 | Automating Background Checks for Reporting & Audits (marginal, I3 limb c) |
+| C-101 | 101 | Improving Workforce Health and Safety |
+| C-022 | 377 | Retail Pricing Agent (supervisor + 3 agents) |
+| C-009 | 394 | Connected Lodging Properties (edge ML actuation) |
+| C-395 | 395 | Automotive Technician, Multimodal Agentic AI (supervisor + 6 agents) |
+| **C-400** | **400** | **Building Travel Assistants Using Amazon Bedrock Agents — agent completes real bookings** |
+| C-445 | 445 | Content Moderation (A2I human-in-the-loop) |
+| C-464 | 464 | Physical AI / autonomous machines |
+| **C-628** | **628** | **SAP Safety Inspection — embodied AI agents, results to S/4HANA EHS** |
+| **C-706** | **706** | **Live Chat Content Moderation with Generative AI (Bedrock Guardrails + Claude Haiku)** |
+| **C-766** | **766** | **Predictive Maintenance with Amazon Monitron — IoT Events raises an ERP work order (marginal)** |
+
+**Displaced out of the corpus, exactly as A-12 anticipated.** These were inclusions found outside
+the in-order prefix and are NOT part of the 12. Their `corpus/` directories are retained for
+provenance only:
+
+| Artifact ID | pos | Why it is out |
+|---|--:|---|
+| C-778 | 778 | Real-Time Casino Player Analytics — a genuine INCLUDE, but found *after* the 12th |
+| C-057 | 1507 | Problematic Betting & Gaming — cached from the pre-A12 order |
+| C-308 | 3469 | Health-insurance prior authorization — cached from the pre-A12 order |
+| C-167 | 4872 | Dynamic Pricing for Airlines — cached from the pre-A12 order |
+| C-372 | 4914 | Automating Non-Conformance Reviews — cached from the pre-A12 order |
+
+## 4. Immediate next steps, in order
+
+1. ~~C: 8 → 12~~ **DONE 9 Sep 2026.** C is frozen at 12; see §2 and `records/stratum-C-freeze.json`.
+2. **D: 0 → 8.** Frame already enumerated. Expect a §8 **shortfall** — 60 consecutive exclusions so
+   far (D-FRAME 37, I3 14, I1 9). See the open decision in §5.
+3. **B: 0 → 8.** GOV.UK 8,146 + 288 HTML items already enumerated and frozen. Not started.
+4. **A: 2 → 12.** Paused; see §5. **Re-test the publisher-access assumption first** — see the
+   Microsoft Learn correction in §10, which showed a recorded access wall was not real.
+5. **Capture A-013 and A-033** into `corpus/` before any corpus freeze.
+6. **Freeze the 40-artifact corpus** → draw the 8 reconstruction artifacts (2/stratum) **before any
+   coding** → R1–R5 coding → reconstruction → analysis → JSS rewrite.
+
+## 5. Open decisions needing the author
+
+1. **Stratum A publisher access.** Seven exclusions recorded `I7-ACCESS` are probably mislabelled:
+   I7 permits "standard institutional access", so a paywalled IEEE/ACM/Elsevier paper may PASS I7
+   while being unacquirable here. Quantify how many have a legitimate equivalent copy (author
+   manuscript, institutional repository, accepted manuscript) before drafting any acquisition
+   amendment. **A is paused at position 50.**
+2. **Stratum D.** Continue its remaining 301 positions, or declare the §8 shortfall now? The
+   shortfall may itself be the finding: open-source AI repositories document frameworks and
+   infrastructure, not systems with consequential decision paths.
+
+## 6. Pending positions (blocked, not decided)
+
+- **A:** 32, 37, 50
+- **C:** none below the stopping position. Seven remain above it (818, 3610, 3657, 3849, 4174,
+  4218, 4962) and are out of scope — screening stopped at 766.
+- **D:** none
+
+**All ten C pendings below the stopping position were resolved on 9 Sep 2026 by simply retrying
+retrieval.** Every one returned HTTP 200 on the first re-attempt, including the three Microsoft
+Learn pages previously recorded as authorization walls (POS 273, 423, 585) and the AWS
+Prescriptive Guidance pages recorded as "no usable data". One of the ten (POS 400) turned out to
+be an INCLUDE and displaced C-778 out of the corpus. See §10.
+
+## 7. Cumulative exclusion profile (the emerging result — do NOT write it up yet)
+
+- **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
+- **D (60):** D-FRAME 37, I3 14, I1 9
+- **A (50):** I1 30, I7-ACCESS 7, A0-NOT-PEER-REVIEWED 5, A0-PEER-REVIEW-UNVERIFIED 3
+
+Recurring shapes worth remembering when coding: AI systems whose represented outcome is an
+**insight, a query result, a generated artefact, or a trained model** fail I3; and repeatedly a
+**consequential path contains no AI** (Perfect Order, SAP CAP events-to-business-actions, retail
+marketplace, SWIFT, and now the Temenos Payments Hub at POS 640) or **AI-adjacent framing conceals
+rule-based logic** (fraud detection by Timestream queries, threshold-based anomaly flagging, SAP
+ETD pattern analysis, and MHP FleetExecuter at POS 798, whose "unique combination of artificial
+intelligence" appears only in marketing prose while the six architecture steps name EKS, Aurora,
+EFS, IoT Core, PrivateLink and a bastion host).
+
+The I3 exclusions that most sharpen the paper's claim are the **chat and RAG reference
+architectures**: POS 273 and 423 (Microsoft Foundry chat, baseline and basic), POS 717 (GraphRAG),
+POS 718 (RAG on Bedrock), POS 749 (investment analysis). These are the industry's most-published
+AI architectures and every one of them terminates at a response to a user.
+
+## 8. Recorded consistency pairs — a reviewer may re-decide these together
+
+| Included | Excluded | The line drawn |
+|---|---|---|
+| C-009 (hotel) | POS 212 (airports) | Structurally near-identical IoT+edge-ML. C-009's guidance describes "intelligent room controls" and its diagram shows arrows back into device groups; 212's outcome is monitoring, dashboards and notification. |
+| C-372 (NCR disposition) | POS 349 (Maximo), POS 131 (Tulip Vision) | C-372: a human selects a final disposition and agents queue rework. 349/131 terminate at operator review — even though 131's model classifies "pass or fail". |
+| C-070 (background checks) | POS 141 (ReadForMe), POS 615 (doc processing) | C-070's AI output becomes an immutable, contestable compliance record about a person; the others produce audio/extracted content for a user. |
+| — | POS 324 (loan defaults), 100, 274 | Excluded as AutoML/MLOps pipelines terminating in a deployed model, despite highly consequential subject matter. |
+| C-706 (live chat moderation) | POS 273, 423 (Foundry chat) | All three are LLM chat architectures. C-706's model verdict withholds a message from other users and is retained as a record; the Foundry architectures return a grounded answer and stop. |
+| C-400 (travel assistant) | POS 749 (investment analysis), 718 (RAG) | C-400's agent action group "connects to booking systems to complete the booking". 749 and 718 terminate at a summary or a generated response for a human to read. |
+| C-766 (Monitron → ERP work order) | POS 778 (casino analytics, out of corpus) | Both are ML-over-telemetry. C-766 raises an ERP work order at Step 7; 778's second path only "recommends" maintenance — 778 was included on its *offer* path, not its maintenance path. |
+| C-778 (casino offers) | C-057 (problematic betting) | Same industry, comparable ML, opposite ends: one targets the player, the other protects them. A reviewer may wish to re-decide these together. |
+
+## 9. How to screen (EC-1)
+
+```
+position → cached artifact judgment? replay
+        → unambiguous I1/I2 failure? record immediately
+        → otherwise RETRIEVE and assess
+```
+Gates in order: **A0 (Stratum A only) → I1 → I2 → I3 → I4 → I5 → I6 → I7 → X1 → X2 → X3.**
+
+- Title/URL exclusion **only** where unambiguous: marketplace/partner/video cards, or purely
+  infrastructural concerns (networking, migration, storage, certificates, tagging). A
+  **business-domain system title is NOT unambiguous** — the Tulip MES correction proved a title with
+  no AI vocabulary can still contain SageMaker, Lookout for Vision and Rekognition.
+- **Ambiguity always resolves toward retrieval**, never exclusion.
+- **Inclusions are never decided on title/URL.** For Stratum C that means READING THE DIAGRAM:
+  `sips -s format png diagram.pdf --out diagram.png`, then view it. C-009 and POS 212 both turned on
+  the diagram rather than the prose.
+- On inclusion: capture per §6.5 into `corpus/<ID>/` with files, SHA-256, boundary manifest.
+- Record every decision with `first_failing`, `basis` and `ec1_audit`.
+- **Screening and coding stay separate.** Observations about an artifact's apparent R4 structure are
+  notes only. **No R1–R5 score exists for anything.** Corpus freezes before coding (§18).
+
+## 10. Environment gotchas (hard-won; do not rediscover)
+
+- **A recorded retrieval failure is not proof of a permanent block. RETRY BEFORE RECORDING ONE.**
+  On 9 Sep 2026 all ten C pendings below the stopping position returned HTTP 200 on the first
+  re-attempt with an ordinary desktop User-Agent plus `Accept-Language: en-US`. That included the
+  three Microsoft Learn pages recorded as authorization walls. **The earlier note that Microsoft
+  Learn "systematically removes Azure AI architecture content" was wrong**, and it was about to
+  become a §16 threat-to-validity claim in the paper. Microsoft Learn pages do render an
+  "Access to this page requires authorization" banner *as boilerplate above real content* — the
+  banner is not evidence of a block. One of the ten re-retrievals (POS 400) was an INCLUDE that
+  changed the corpus. Any remaining `I7-ACCESS` exclusion in Stratum A should be re-tested the
+  same way before §5's acquisition amendment is drafted.
+- **Watch for over-narrow regex when detecting AI vocabulary.** A detector written as
+  `\b(...|predict)\b` silently misses "predictive", which made Amazon Monitron predictive
+  maintenance and retail video analytics look AI-free. Two genuine candidates were nearly excluded
+  at I2 on that bug. Verify a no-AI verdict against the artifact body, not a keyword count.
+- **AWS Prescriptive Guidance URLs without a trailing `.html` return a meta-refresh shell** of
+  ~1.1-1.3 kB carrying only `subtitle`/`abstract` meta tags. Follow the `URL=` target
+  (usually `introduction.html` or `welcome.html`) against the URL's *directory*, not the URL
+  itself, or you will fetch a 404 and record a false I7.
+- **`docs.aws.amazon.com/solutions/` pages are server-rendered**, so the guidance prose and the
+  numbered steps ARE in the initial HTML. Do not assume a JS shell.
+- **Never launch long jobs with `nohup`** — they get reaped, and the harness reports the launcher's
+  exit as the job's. Use harness background mode. `pgrep -fc` is not valid BSD syntax and silently
+  returns 0.
+- **DBLP** 503s for ~an hour if hit harder than ~8 s spacing.
+- **GitHub** unauthenticated: 60 core calls/hour. `raw.githubusercontent.com` isn't API-limited but
+  only probes known paths — use `git/trees?recursive=1` for a definitive answer. `gh auth login`
+  would lift the limit to 5,000/hour and make Stratum D fast. (`gh` IS authenticated on this
+  machine as of 9 Sep 2026 — scopes gist, read:org, repo, workflow.)
+- **Publisher blocks:** IEEE returns an empty HTTP 202 bot challenge; ACM, T&F, MDPI and Zenodo
+  return 403 to curl *and* WebFetch. **Unpaywall** (`api.unpaywall.org/v2/<doi>?email=…`) gives an
+  authoritative `is_oa` and is how genuinely-closed was distinguished from merely-blocked.
+- **A relevance search is never a sampling frame.** Rejected for that reason: Crossref (A-6),
+  Microsoft Learn generic search, GOV.UK `q=`. Enumerate categories, not queries.
+- **OpenAlex lacks abstracts for 22% of works**, publisher-correlated (Elsevier 38.8%, Springer
+  1.0%), so TITLE-ABS queries silently degrade to title-only. Recorded as a §16 threat; query NOT
+  rewritten.
+- PDF text: a venv with `pypdf` is at
+  `/private/tmp/claude-501/-Users-nusrat-Desktop-AI-Projects-sample-research-paper-1---ieee-software/815bf371-37ec-4f63-805c-4917ca8c1050/scratchpad/venv/bin/python`
+  (system python3 does NOT have pypdf). PDF→PNG: `sips`. SAP Architecture Center diagrams are
+  fetchable as `.svg` and `.drawio` from the page's own asset links, and the SVG's text labels
+  extract cleanly with a regex — that is how C-628's I4 was verified.
+- Batch retrieval pattern that works: write `pos\turl` lines to a tsv, then
+  `while IFS=$'\t' read -r pos url; do curl -sL -m 18 -A "$UA" -o "x$pos.bin" "$url" & done < f.tsv; wait`
+
+## 11. Standing rules
+
+- Uncertainty resolves to **retention**, never silent exclusion (A-8).
+- Inclusion is mechanical. The diversity of the C artifacts is an outcome of the randomised order,
+  never a reason any of them is in.
+- Don't change a frame because its yield is inconvenient. §8: quota reached or frame exhausted.
+- **No further amendments** unless execution is blocked or a genuine validity defect appears. Twelve
+  is enough; A-12 was justified only because it was a real unequal-sampling defect.
+- Six of ten §6.3 vendor registry sources and several §6.2 institutional sources could not be
+  enumerated for an architecture category. Must be reported with the results.

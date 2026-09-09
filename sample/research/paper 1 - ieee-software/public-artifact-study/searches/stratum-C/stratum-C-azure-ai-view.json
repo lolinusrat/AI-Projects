@@ -1,0 +1,540 @@
+[
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Measure Azure app sustainability by using the SCI score",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/apps/measure-azure-app-sustainability-sci-score",
+    "summary": "Create a sustainability model based on available proxies that scores the carbon impact of an application by using the SCI score.",
+    "last_modified": "2026-01-15T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "databases",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-monitor",
+      "azure-automation",
+      "azure-logic-apps",
+      "power-platform",
+      "power-bi"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build and deploy custom document processing models on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/build-deploy-custom-models",
+    "summary": "Learn more about Azure options for orchestrating, storing, building, deploying, and using custom document processing models.",
+    "last_modified": "2026-07-29T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "document-intelligence",
+      "foundry-tools",
+      "azure-logic-apps",
+      "azure-machine-learning-studio",
+      "microsoft-foundry",
+      "azure-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build a conversation knowledge mining solution by using Foundry Tools",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
+    "summary": "Learn how to design a scalable conversation analytics system that extracts insights from conversational data by using Foundry Tools and Microsoft Foundry.",
+    "last_modified": "2026-06-09T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-container-apps",
+      "azure-cosmos-db",
+      "agent-framework",
+      "microsoft-foundry"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extract and analyze call center data",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/openai/architecture/call-center-openai-analytics",
+    "summary": "Learn how to extract insights from customer conversations at a call center by using Foundry Tools and Foundry Models.",
+    "last_modified": "2026-04-30T00:00:00Z",
+    "categories": [
+      "analytics",
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-blob-storage",
+      "azure-speech",
+      "microsoft-foundry",
+      "foundry-tools",
+      "power-platform",
+      "power-bi"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Baseline Microsoft Foundry chat reference architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
+    "summary": "Learn how to build network-secured, highly available, and zone-redundant enterprise chat applications by using Microsoft Foundry tools and Azure App Service.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "web",
+      "networking",
+      "security",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-app-service",
+      "azure-monitor",
+      "microsoft-foundry",
+      "foundry-agent-service"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Create an Azure AI Search index based on file content and metadata",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/search-blob-metadata",
+    "summary": "Build an Azure AI Search index to search for documents by using file content from Azure Blob Storage and metadata from Azure Table Storage.",
+    "last_modified": "2025-01-09T00:00:00Z",
+    "categories": [
+      "databases",
+      "ai-machine-learning",
+      "storage"
+    ],
+    "products": [
+      "azure",
+      "azure-cognitive-search",
+      "azure-blob-storage",
+      "azure-table-storage"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Provide custom authentication to Foundry Models through a gateway",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/azure-openai-gateway-custom-authentication",
+    "summary": "Learn how to implement alternative authentication mechanisms for client applications that communicate with Foundry Models through a gateway.",
+    "last_modified": "2024-12-16T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-openai",
+      "microsoft-foundry",
+      "azure-api-management",
+      "entra",
+      "entra-id"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Basic Microsoft Foundry chat reference architecture",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
+    "summary": "Establish foundational knowledge for how to build and deploy enterprise chat applications by using Microsoft Foundry and Azure App Service.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "web",
+      "security",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-monitor",
+      "microsoft-foundry",
+      "foundry-agent-service",
+      "foundry-tools",
+      "foundry-sdk"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extract text from objects using Power Automate and AI Builder",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/ai/extract-object-text",
+    "summary": "Use AI Builder and Azure Document Intelligence in Foundry Tools in a Power Automate workflow to extract text from images for indexing and retrieval.",
+    "last_modified": "2026-08-27T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "power-platform",
+      "ai-builder",
+      "azure",
+      "document-intelligence",
+      "power-automate",
+      "azure-functions"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use AI to forecast customer orders",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/next-order-forecasting",
+    "summary": "Learn how to use AI and machine learning to forecast a customer's future order quantity for a specific SKU. See the Azure services that you can use in this solution.",
+    "last_modified": "2026-02-09T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-machine-learning",
+      "fabric",
+      "azure-data-lake",
+      "azure-sql-database",
+      "power-platform",
+      "power-apps"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Generate documents from your data",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/generate-documents-from-your-data",
+    "summary": "Learn how to build a simple system to generate documents. It combines retrieval, summarization, and generation to support faster document drafting by using AI.",
+    "last_modified": "2025-12-01T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-cognitive-search",
+      "azure-cosmos-db",
+      "microsoft-foundry"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Automate video analysis by using Azure Machine Learning and Azure Vision in Foundry Tools",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/analyze-video-computer-vision-machine-learning",
+    "summary": "Learn how to implement an architecture that automates video analysis by using Azure Machine Learning and Azure Vision in Foundry Tools.",
+    "last_modified": "2025-10-01T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "media",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-machine-learning",
+      "foundry-tools",
+      "azure-logic-apps",
+      "azure-data-lake-storage",
+      "fabric"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Extract and map information from unstructured content",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/multi-modal-content-processing",
+    "summary": "Learn how to build scalable systems for processing text, images, tables, and graphs with quality checks and human review for professional content workflows.",
+    "last_modified": "2025-12-19T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "azure-cosmos-db",
+      "azure-container-apps",
+      "microsoft-foundry"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Implement advanced monitoring for Foundry Models through a gateway",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/azure-openai-gateway-monitoring",
+    "summary": "Learn how to implement advanced monitoring scenarios for Foundry Models, like chargeback and auditing, through a gateway.",
+    "last_modified": "2025-03-28T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "management-and-governance"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "microsoft-foundry",
+      "azure-api-management",
+      "entra",
+      "entra-id",
+      "azure-monitor"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Create a modern analytics architecture by using Azure Databricks",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
+    "summary": "Learn how to create a modern analytics architecture by using Azure Databricks and Data Lake Storage. Unify data, analytics, and AI workloads at any scale.",
+    "last_modified": "2026-03-31T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "analytics",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-databricks",
+      "fabric",
+      "power-platform",
+      "power-bi",
+      "azure-data-lake-storage"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use the many-models architecture approach to scale machine learning models",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
+    "summary": "Learn how to manage and deploy a many-models architecture by using Azure Machine Learning and compute clusters to scale machine learning models.",
+    "last_modified": "2025-01-28T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-data-factory",
+      "azure-data-lake",
+      "azure-databricks",
+      "azure-machine-learning",
+      "azure-synapse-analytics"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Enable machine learning inference on an Azure IoT Edge device",
+    "url": "https://learn.microsoft.com/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
+    "summary": "Enable machine learning inference on an IoT Edge device. Scenarios include image classification, object detection, and body, face, and gesture analysis.",
+    "last_modified": "2024-10-29T00:00:00Z",
+    "categories": [
+      "iot",
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-iot-edge",
+      "azure-iot-hub"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use AI enrichment with image and text processing",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/ai-search-skillsets",
+    "summary": "Learn how to transform unstructured image and text data into full-text searchable content with Azure AI Search prebuilt skills and custom skills.",
+    "last_modified": "2025-09-30T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-app-service",
+      "azure-blob-storage",
+      "azure-cognitive-search",
+      "azure-functions"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Use Azure Databricks to orchestrate MLOps",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/orchestrate-machine-learning-azure-databricks",
+    "summary": "Learn about an approach for machine learning operations (MLOps) that uses Azure Databricks to run model training and batch scoring.",
+    "last_modified": "2026-04-02T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-databricks"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Automate document classification in Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/automate-document-classification-durable-functions",
+    "summary": "Learn how to use the durable functions feature of Azure Functions as an automated document processing pipeline to classify documents by type.",
+    "last_modified": "2026-06-03T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-functions",
+      "microsoft-foundry",
+      "foundry-sdk",
+      "foundry-tools",
+      "azure-cognitive-search",
+      "document-intelligence"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Baseline Microsoft Foundry chat reference architecture in an Azure landing zone",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
+    "summary": "Learn about deploying the baseline Microsoft Foundry, Foundry Agent Service, Azure OpenAI in Foundry Models, and Azure App Service chat architecture in an Azure landing zone.",
+    "last_modified": "2026-06-17T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "web",
+      "networking",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-openai",
+      "foundry-tools",
+      "azure-app-service",
+      "azure-key-vault",
+      "azure-monitor",
+      "microsoft-foundry"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Design a secure research environment for regulated data",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/secure-compute-for-research",
+    "summary": "Learn how to design an architecture on Azure for a regulated environment that allows researchers to access sensitive data.",
+    "last_modified": "2026-06-16T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "compute",
+      "security"
+    ],
+    "products": [
+      "azure",
+      "azure-data-science-vm",
+      "azure-machine-learning",
+      "fabric"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Image classification on Azure",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/intelligent-apps-image-processing",
+    "summary": "Learn how to build image classification into your applications by using Azure services such as Azure Content Understanding and Azure Functions.",
+    "last_modified": "2026-04-29T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "media"
+    ],
+    "products": [
+      "azure",
+      "foundry-tools",
+      "foundry-sdk",
+      "azure-blob-storage",
+      "azure-cosmos-db",
+      "azure-event-grid",
+      "azure-functions"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Dynamic AI agents at scale pattern",
+    "url": "https://learn.microsoft.com/azure/architecture/solution-ideas/articles/ai-agents-at-scale",
+    "summary": "Learn how to dynamically select and orchestrate AI agents from a pool by using Microsoft Foundry, Azure AI Search, and Azure OpenAI to build multiagent systems.",
+    "last_modified": "2026-05-20T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-cognitive-search",
+      "azure-openai",
+      "microsoft-foundry",
+      "azure-cache-redis",
+      "azure-monitor"
+    ],
+    "content_type": "solution-idea"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "AI inferencing with Silk virtual SAN",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
+    "summary": "Run real-time AI inferencing on live data without compromising stability or performance by using a Silk Cloud Data Platform virtual SAN deployed on Azure IaaS.",
+    "last_modified": "2026-08-31T00:00:00Z",
+    "categories": [
+      "ai-machine-learning"
+    ],
+    "products": [
+      "azure",
+      "azure-machine-learning",
+      "fabric",
+      "azure-kubernetes-service",
+      "azure-virtual-machines"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build real-time monitoring and observable systems for media",
+    "url": "https://learn.microsoft.com/azure/architecture/example-scenario/monitoring/monitoring-observable-systems-media",
+    "summary": "Learn how to build scalable real-time monitoring architecture for media streaming by using Azure Event Hubs, Fabric eventstreams, and Data Activator.",
+    "last_modified": "2024-06-07T00:00:00Z",
+    "categories": [
+      "media",
+      "ai-machine-learning",
+      "analytics"
+    ],
+    "products": [
+      "azure",
+      "azure-data-explorer",
+      "azure-functions",
+      "fabric",
+      "azure-blob-storage",
+      "azure-event-hubs"
+    ],
+    "content_type": "architecture"
+  },
+  {
+    "source": "Microsoft Azure Architecture Center",
+    "title": "Build a multiple-agent workflow automation solution by using Microsoft Agent Framework",
+    "url": "https://learn.microsoft.com/azure/architecture/ai-ml/idea/multiple-agent-workflow-automation",
+    "summary": "Learn how to design and deploy scalable multi\u2011agent automation infrastructure by using Microsoft Agent Framework, Azure Container Apps, and Foundry Tools.",
+    "last_modified": "2026-06-08T00:00:00Z",
+    "categories": [
+      "ai-machine-learning",
+      "open-source"
+    ],
+    "products": [
+      "azure",
+      "azure-container-apps",
+      "foundry-tools",
+      "azure-cosmos-db",
+      "microsoft-foundry",
+      "agent-framework"
+    ],
+    "content_type": "solution-idea"
+  }
+]

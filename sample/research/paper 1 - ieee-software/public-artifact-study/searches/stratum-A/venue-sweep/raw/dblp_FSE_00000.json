@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/conf/sigsoft\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"209.94"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"3951",
+"@dc":"3951",
+"@oc":"3951",
+"@id":"58106410",
+"text":":facetid:stream:streams/conf/sigsoft"
+}
+},
+"hits":{
+"@total":"3951",
+"@computed":"100",
+"@sent":"100",
+"@first":"0",
+"hit":[{
+"@score":"1",
+"@id":"109040",
+"info":{"authors":{"author":[{"@pid":"415/1732","text":"Arshia Akhavan"},{"@pid":"442/1613","text":"Alireza Hoseinpour"},{"@pid":"h/AbbasHeydarnoori","text":"Abbas Heydarnoori"},{"@pid":"88/2247","text":"Hamid Bagheri"},{"@pid":"243/3156","text":"Mehdi Keshani"}]},"title":"LinkAnchor: An Autonomous LLM-Based Agent for Issue-to-Commit Link Recovery.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4184-4207","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/AkhavanHHBK26","doi":"10.1145/3808191","ee":"https://doi.org/10.1145/3808191","url":"https://dblp.org/rec/journals/pacmse/AkhavanHHBK26"},
+"url":"URL#109040"
+},
+{
+"@score":"1",
+"@id":"109041",
+"info":{"authors":{"author":[{"@pid":"355/4417","text":"Ajmain Inqiad Alam"},{"@pid":"355/4465","text":"Palash Ranjan Roy"},{"@pid":"03/5761","text":"Chanchal K. Roy"},{"@pid":"99/2750","text":"Banani Roy"},{"@pid":"79/3635","text":"Kevin A. Schneider"}]},"title":"Carbon-Taxed Transformers: A Green Compression Pipeline for Overgrown Language Models.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1035-1058","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/AlamRRRS26","doi":"10.1145/3797075","ee":"https://doi.org/10.1145/3797075","url":"https://dblp.org/rec/journals/pacmse/AlamRRRS26"},
+"url":"URL#109041"
+},
+{
+"@score":"1",
+"@id":"109042",
+"info":{"authors":{"author":[{"@pid":"385/7323","text":"Saleh Amareen"},{"@pid":"19/6166","text":"Arif Rahman"},{"@pid":"208/7323","text":"Sazzadur Rahaman"},{"@pid":"18/11159","text":"Amiangshu Bosu"}]},"title":"GraphQLify: Automated and Type Safety-Preserving GraphQL API Adoption.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"299-320","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/AmareenRRB26","doi":"10.1145/3797141","ee":"https://doi.org/10.1145/3797141","url":"https://dblp.org/rec/journals/pacmse/AmareenRRB26"},
+"url":"URL#109042"
+},
+{
+"@score":"1",
+"@id":"109043",
+"info":{"authors":{"author":[{"@pid":"376/2330","text":"Md Awsaf Alam Anindya"},{"@pid":"435/1477","text":"Showvik Biswas"},{"@pid":"98/7632","text":"Anindya Iqbal"},{"@pid":"274/7065","text":"Jaydeb Sarker"},{"@pid":"18/11159","text":"Amiangshu Bosu"}]},"title":"ToxiShield: Promoting Inclusive Developer Communication through Real-Time Toxicity Filtering.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2767-2789","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/AnindyaBISB26","doi":"10.1145/3808130","ee":"https://doi.org/10.1145/3808130","url":"https://dblp.org/rec/journals/pacmse/AnindyaBISB26"},
+"url":"URL#109043"
+},
+{
+"@score":"1",
+"@id":"109044",
+"info":{"authors":{"author":[{"@pid":"283/5213","text":"Yeaseen Arafat"},{"@pid":"168/9038","text":"Stefan Nagy"}]},"title":"PROGnosticator: Testing Source-to-Source Code Translators via Construct-Oriented Fuzzing.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"876-898","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ArafatN26","doi":"10.1145/3797135","ee":"https://doi.org/10.1145/3797135","url":"https://dblp.org/rec/journals/pacmse/ArafatN26"},
+"url":"URL#109044"
+},
+{
+"@score":"1",
+"@id":"109045",
+"info":{"authors":{"author":[{"@pid":"242/3911","text":"Aren A. Babikian"},{"@pid":"08/9739","text":"Alessio Di Sandro"},{"@pid":"310/4638","text":"Federico Formica"},{"@pid":"121/2789","text":"Claudio Menghi"},{"@pid":"c/MarshaChechik","text":"Marsha Chechik"}]},"title":"Automated Repair of Requirements for Cyber-Physical Systems in Simulink Requirements Tables.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4575-4598","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/BabikianSFMC26","doi":"10.1145/3808208","ee":"https://doi.org/10.1145/3808208","url":"https://dblp.org/rec/journals/pacmse/BabikianSFMC26"},
+"url":"URL#109045"
+},
+{
+"@score":"1",
+"@id":"109046",
+"info":{"authors":{"author":[{"@pid":"386/4878","text":"Yuyang Bi"},{"@pid":"246/8122","text":"Junming Cao"},{"@pid":"48/7828-5","text":"You Lu 0005"},{"@pid":"61/9197","text":"Bihuan Chen 0001"},{"@pid":"443/7620","text":"Tianwei Gan"},{"@pid":"360/7443","text":"Dingji Wang"},{"@pid":"14/6370-1","text":"Xin Peng 0001"}]},"title":"Understanding Performance Problems in CUDA Programs.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"344-365","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/BiCLCGWP26","doi":"10.1145/3797143","ee":"https://doi.org/10.1145/3797143","url":"https://dblp.org/rec/journals/pacmse/BiCLCGWP26"},
+"url":"URL#109046"
+},
+{
+"@score":"1",
+"@id":"109047",
+"info":{"authors":{"author":[{"@pid":"348/9781","text":"Luca Brodo"},{"@pid":"441/2174","text":"Giuseppe Scalora"},{"@pid":"45/3189","text":"Stefan Henkler"}]},"title":"Property Refinement in Linear Temporal Logic: Formal Semantics and Algorithms for Software Verification.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2698-2719","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/BrodoSH26","doi":"10.1145/3808127","ee":"https://doi.org/10.1145/3808127","url":"https://dblp.org/rec/journals/pacmse/BrodoSH26"},
+"url":"URL#109047"
+},
+{
+"@score":"1",
+"@id":"109048",
+"info":{"authors":{"author":[{"@pid":"408/0758","text":"Christoph Bühler"},{"@pid":"205/1273","text":"Matteo Biagiola"},{"@pid":"318/0995","text":"Luca Di Grazia"},{"@pid":"14/7915","text":"Guido Salvaneschi"}]},"title":"AgentBound: Securing Execution Boundaries of AI Agents.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2141-2164","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/BuhlerBGS26","doi":"10.1145/3808103","ee":"https://doi.org/10.1145/3808103","url":"https://dblp.org/rec/journals/pacmse/BuhlerBGS26"},
+"url":"URL#109048"
+},
+{
+"@score":"1",
+"@id":"109049",
+"info":{"authors":{"author":[{"@pid":"375/6920","text":"Shaoheng Cao"},{"@pid":"42/7085","text":"Minxue Pan"},{"@pid":"76/5446","text":"Xuandong Li"}]},"title":"TUSR: A Test Unit-Based Framework for Repairing Obsolete GUI Test Scripts.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4714-4736","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/CaoPL26","doi":"10.1145/3808214","ee":"https://doi.org/10.1145/3808214","url":"https://dblp.org/rec/journals/pacmse/CaoPL26"},
+"url":"URL#109049"
+},
+{
+"@score":"1",
+"@id":"109050",
+"info":{"authors":{"author":[{"@pid":"48/4792-59","text":"Yang Chen 0059"},{"@pid":"183/1406","text":"Toufique Ahmed"},{"@pid":"18/10505","text":"Reyhaneh Jabbarvand"},{"@pid":"34/6431","text":"Martin Hirzel"}]},"title":"Can Old Tests Do New Tricks for Resolving SWE Issues?","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3186-3207","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenAJH26","doi":"10.1145/3808148","ee":"https://doi.org/10.1145/3808148","url":"https://dblp.org/rec/journals/pacmse/ChenAJH26"},
+"url":"URL#109050"
+},
+{
+"@score":"1",
+"@id":"109051",
+"info":{"authors":{"author":[{"@pid":"149/3685","text":"Chu Chen"},{"@pid":"443/8272","text":"Qianxin Cheng"},{"@pid":"283/5142","text":"Pinghong Ren"},{"@pid":"45/2777","text":"Hairong Yu"},{"@pid":"00/5365-1","text":"Cong Tian 0001"},{"@pid":"39/6857","text":"Zhenhua Duan"},{"@pid":"53/6317-3","text":"Xu Lu 0003"},{"@pid":"27/116-8","text":"Bin Yu 0008"},{"@pid":"36/6545","text":"Wensheng Wang"},{"@pid":"01/2537","text":"Jin Liu"}]},"title":"RAT: Retrieval-Augmented Testing of Certificate Revocation List Parsers in TLS Implementations.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4666-4689","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenCRYTDLYWL26","doi":"10.1145/3808212","ee":"https://doi.org/10.1145/3808212","url":"https://dblp.org/rec/journals/pacmse/ChenCRYTDLYWL26"},
+"url":"URL#109051"
+},
+{
+"@score":"1",
+"@id":"109052",
+"info":{"authors":{"author":[{"@pid":"347/9020","text":"Mengzhuo Chen"},{"@pid":"70/1220-25","text":"Zhe Liu 0025"},{"@pid":"180/7246","text":"Chunyang Chen 0001"},{"@pid":"14/1915-1","text":"Junjie Wang 0001"},{"@pid":"274/1316","text":"Yuekai Huang"},{"@pid":"339/5610","text":"Boyu Wu"},{"@pid":"28/441-15","text":"Jun Hu 0015"},{"@pid":"97/6505-1","text":"Qing Wang 0001"}]},"title":"From Suspicious Signals to Crashes: Guiding Bug-Driven GUI Testing via Code-Inspired Tracing.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3415-3438","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenLCWHWHW26","doi":"10.1145/3808158","ee":"https://doi.org/10.1145/3808158","url":"https://dblp.org/rec/journals/pacmse/ChenLCWHWHW26"},
+"url":"URL#109052"
+},
+{
+"@score":"1",
+"@id":"109053",
+"info":{"authors":{"author":[{"@pid":"400/4687","text":"Zaoyu Chen"},{"@pid":"258/9885","text":"Haoran Qin"},{"@pid":"135/5622-4","text":"Nuo Chen 0004"},{"@pid":"08/890","text":"Xiangyu Zhao"},{"@pid":"68/2052-1","text":"Lei Xue 0001"},{"@pid":"53/1565","text":"Xiapu Luo"},{"@pid":"98/2898-3","text":"Xiao-Ming Wu 0003"}]},"title":"Towards Automated Smart Contract Generation: Evaluation, Benchmarking, and Retrieval-Augmented Repair.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"116-137","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenQCZXLW26","doi":"10.1145/3797068","ee":"https://doi.org/10.1145/3797068","url":"https://dblp.org/rec/journals/pacmse/ChenQCZXLW26"},
+"url":"URL#109053"
+},
+{
+"@score":"1",
+"@id":"109054",
+"info":{"authors":{"author":[{"@pid":"05/3054","text":"Xiao Chen"},{"@pid":"120/6867","text":"Qiuyun Wang"},{"@pid":"65/7894","text":"Shuwei Wang"},{"@pid":"62/811","text":"Weize Zhang"},{"@pid":"20/5225","text":"Yuling Liu"},{"@pid":"10/8471","text":"Baoxu Liu"},{"@pid":"55/8606","text":"Zhengwei Jiang"}]},"title":"Large Language Models for Opaque Predicate Resolution: A Universal Control Flow Deobfuscation Framework.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2049-2071","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenWWZLLJ26","doi":"10.1145/3808099","ee":"https://doi.org/10.1145/3808099","url":"https://dblp.org/rec/journals/pacmse/ChenWWZLLJ26"},
+"url":"URL#109054"
+},
+{
+"@score":"1",
+"@id":"109055",
+"info":{"authors":{"author":[{"@pid":"33/8253","text":"Yuchen Chen"},{"@pid":"152/3962-3","text":"Yuan Xiao 0003"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"86/541-1","text":"Zhenyu Chen 0001"},{"@pid":"46/5742","text":"Baowen Xu"}]},"title":"DuCodeMark: Dual-Purpose Code Dataset Watermarking via Style-Aware Watermark-Poison Design.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1059-1081","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenXFCX26","doi":"10.1145/3797076","ee":"https://doi.org/10.1145/3797076","url":"https://dblp.org/rec/journals/pacmse/ChenXFCX26"},
+"url":"URL#109055"
+},
+{
+"@score":"1",
+"@id":"109056",
+"info":{"authors":{"author":[{"@pid":"06/8496","text":"Kaichen Chen"},{"@pid":"40/9479-2","text":"Yi Xiang 0002"},{"@pid":"81/4036-6","text":"Haining Wang 0006"},{"@pid":"402/7206","text":"Jiatong Ma"},{"@pid":"222/0338","text":"Fujian Feng"},{"@pid":"05/3393","text":"Miqing Li"},{"@pid":"15/6159-2","text":"Han Huang 0002"}]},"title":"A Tuple-Oriented Sampling Method for Generating Small Pairwise Covering Arrays in Configurable Software Systems.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3839-3862","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenXWMFLH26","doi":"10.1145/3808176","ee":"https://doi.org/10.1145/3808176","url":"https://dblp.org/rec/journals/pacmse/ChenXWMFLH26"},
+"url":"URL#109056"
+},
+{
+"@score":"1",
+"@id":"109057",
+"info":{"authors":{"author":[{"@pid":"443/7870","text":"Dongjin Chen"},{"@pid":"21/11181-1","text":"Wenhua Yang 0001"},{"@pid":"42/7085","text":"Minxue Pan"},{"@pid":"36/2728-10","text":"Yu Zhou 0010"}]},"title":"Automating Dockerfile Refactoring to Multi-stage Builds.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1560-1581","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenYPZ26","doi":"10.1145/3797098","ee":"https://doi.org/10.1145/3797098","url":"https://dblp.org/rec/journals/pacmse/ChenYPZ26"},
+"url":"URL#109057"
+},
+{
+"@score":"1",
+"@id":"109058",
+"info":{"authors":{"author":[{"@pid":"87/7674","text":"Mingjie Chen"},{"@pid":"339/5949","text":"Tiancheng Zhu"},{"@pid":"227/7173-1","text":"Mingxue Zhang 0001"},{"@pid":"347/7148","text":"Yiling He"},{"@pid":"191/6849","text":"Minghao Lin"},{"@pid":"81/8013-1","text":"Penghui Li 0001"},{"@pid":"20/6179-1","text":"Kui Ren 0001"}]},"title":"Unveiling the Fragility of Binary Code Similarity Detection via Targeted Attacks with Model Explanations.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4116-4139","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChenZZHLLR26","doi":"10.1145/3808188","ee":"https://doi.org/10.1145/3808188","url":"https://dblp.org/rec/journals/pacmse/ChenZZHLLR26"},
+"url":"URL#109058"
+},
+{
+"@score":"1",
+"@id":"109059",
+"info":{"authors":{"author":[{"@pid":"73/1713-2","text":"Xiao Cheng 0002"},{"@pid":"92/6044","text":"Zhihao Guo"},{"@pid":"35/2637","text":"Huan Huo"},{"@pid":"58/10567","text":"Yulei Sui"}]},"title":"TLR: Codebase-Level C Memory Management Error Repair with Large Language Models.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1264-1287","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChengGHS26","doi":"10.1145/3797085","ee":"https://doi.org/10.1145/3797085","url":"https://dblp.org/rec/journals/pacmse/ChengGHS26"},
+"url":"URL#109059"
+},
+{
+"@score":"1",
+"@id":"109060",
+"info":{"authors":{"author":[{"@pid":"190/5899","text":"Yi-Hung Chou"},{"@pid":"225/7721","text":"Boyuan Jiang"},{"@pid":"424/9155","text":"Yi Wen Chen"},{"@pid":"416/1395","text":"Mingyue Weng"},{"@pid":"27/10099","text":"Victoria Jackson"},{"@pid":"19/3622-1","text":"Thomas Zimmermann 0001"},{"@pid":"57/6158","text":"James A. Jones"}]},"title":"Building Software by Rolling the Dice: A Qualitative Study of Vibe Coding.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1712-1734","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/ChouJCWJZJ26","doi":"10.1145/3797105","ee":"https://doi.org/10.1145/3797105","url":"https://dblp.org/rec/journals/pacmse/ChouJCWJZJ26"},
+"url":"URL#109060"
+},
+{
+"@score":"1",
+"@id":"109061",
+"info":{"authors":{"author":[{"@pid":"269/4778","text":"Jinku Cui"},{"@pid":"284/4633","text":"Yueming Hao"},{"@pid":"252/4634","text":"Shuyin Jiao"},{"@pid":"89/9032-1","text":"Jiajia Li 0001"},{"@pid":"93/3167-1","text":"Xu Liu 0001"}]},"title":"SmartDispatch: Dynamic Substitution of NumPy-Style APIs on Heterogeneous CPU-GPU Systems.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4140-4160","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/CuiHJLL26","doi":"10.1145/3808189","ee":"https://doi.org/10.1145/3808189","url":"https://dblp.org/rec/journals/pacmse/CuiHJLL26"},
+"url":"URL#109061"
+},
+{
+"@score":"1",
+"@id":"109062",
+"info":{"authors":{"author":[{"@pid":"391/3421","text":"Farbod Daneshyan"},{"@pid":"299/8748","text":"Runzhi He"},{"@pid":"262/2524","text":"Jianyu Wu"},{"@pid":"07/4732-1","text":"Minghui Zhou 0001"}]},"title":"Corrigendum: SmartNote: An LLM-Powered, Personalised Release Note Generator That Just Works.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4827","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DaneshyanHWZ26","doi":"10.1145/3771920","ee":"https://doi.org/10.1145/3771920","url":"https://dblp.org/rec/journals/pacmse/DaneshyanHWZ26"},
+"url":"URL#109062"
+},
+{
+"@score":"1",
+"@id":"109063",
+"info":{"authors":{"author":[{"@pid":"379/6216","text":"I Putu Arya Dharmaadi"},{"@pid":"140/7942","text":"Van-Thuan Pham"},{"@pid":"139/2275","text":"Fadi Mohsen"},{"@pid":"22/2474","text":"Fatih Turkmen"}]},"title":"SQLiFuzz: Uncovering SQL Injection in Any Web Applications.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3208-3229","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DharmaadiPMT26","doi":"10.1145/3808149","ee":"https://doi.org/10.1145/3808149","url":"https://dblp.org/rec/journals/pacmse/DharmaadiPMT26"},
+"url":"URL#109063"
+},
+{
+"@score":"1",
+"@id":"109064",
+"info":{"authors":{"author":[{"@pid":"331/7878","text":"Chunhao Dong"},{"@pid":"57/4768","text":"Yanjie Jiang"},{"@pid":"06/6785-37","text":"Yang Zhang 0037"},{"@pid":"119/3246","text":"Yuxia Zhang"},{"@pid":"93/4010-3","text":"Hui Liu 0003"}]},"title":"Cross-Refactoring-Type Test Program Migration for Refactoring Engines.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3253-3274","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DongJZZL26","doi":"10.1145/3808151","ee":"https://doi.org/10.1145/3808151","url":"https://dblp.org/rec/journals/pacmse/DongJZZL26"},
+"url":"URL#109064"
+},
+{
+"@score":"1",
+"@id":"109065",
+"info":{"authors":{"author":[{"@pid":"407/9580","text":"Taha Draoui"},{"@pid":"140/0883","text":"Mohamed Wiem Mkaouer"},{"@pid":"38/10404","text":"Christian D. Newman"}]},"title":"Improving Data Leakage Detection in Machine Learning Notebooks through Static Slicing and Structured LLM Prompts.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4371-4392","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DraouiMN26","doi":"10.1145/3808199","ee":"https://doi.org/10.1145/3808199","url":"https://dblp.org/rec/journals/pacmse/DraouiMN26"},
+"url":"URL#109065"
+},
+{
+"@score":"1",
+"@id":"109066",
+"info":{"authors":{"author":[{"@pid":"417/7360","text":"Simantika Bhattacharjee Dristi"},{"@pid":"d/MatthewBDwyer","text":"Matthew B. Dwyer"}]},"title":"LoCaL: Countering Surface Bias in Code Evaluation Metrics.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1357-1380","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DristiD26","doi":"10.1145/3797089","ee":"https://doi.org/10.1145/3797089","url":"https://dblp.org/rec/journals/pacmse/DristiD26"},
+"url":"URL#109066"
+},
+{
+"@score":"1",
+"@id":"109067",
+"info":{"authors":{"author":[{"@pid":"305/1043","text":"Georgios-Petros Drosos"},{"@pid":"185/0347","text":"Georgios Alexopoulos"},{"@pid":"234/7643","text":"Thodoris Sotiropoulos"},{"@pid":"29/8061","text":"Dimitris Mitropoulos"},{"@pid":"s/ZhendongSu","text":"Zhendong Su 0001"}]},"title":"Unfulfilled Promises: LLM-Based Detection of OS Compatibility Issues in Infrastructure as Code.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1536-1559","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DrososASMS26","doi":"10.1145/3797097","ee":"https://doi.org/10.1145/3797097","url":"https://dblp.org/rec/journals/pacmse/DrososASMS26"},
+"url":"URL#109067"
+},
+{
+"@score":"1",
+"@id":"109068",
+"info":{"authors":{"author":[{"@pid":"33/6281","text":"Hang Du"},{"@pid":"116/6842","text":"Vijay Krishna Palepu"},{"@pid":"57/6158","text":"James A. Jones"}]},"title":"Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1757-1780","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DuPJ26","doi":"10.1145/3797107","ee":"https://doi.org/10.1145/3797107","url":"https://dblp.org/rec/journals/pacmse/DuPJ26"},
+"url":"URL#109068"
+},
+{
+"@score":"1",
+"@id":"109069",
+"info":{"authors":{"author":[{"@pid":"322/8139","text":"Hai Duong"},{"@pid":"230/9643","text":"Thanh Tien Le 0001"},{"@pid":"23/7347","text":"Lam Nguyen"},{"@pid":"19/7057","text":"ThanhVu Nguyen"}]},"title":"Verifying Structural Robustness of Deep Neural Network.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1492-1514","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/DuongLNN26","doi":"10.1145/3797095","ee":"https://doi.org/10.1145/3797095","url":"https://dblp.org/rec/journals/pacmse/DuongLNN26"},
+"url":"URL#109069"
+},
+{
+"@score":"1",
+"@id":"109070",
+"info":{"authors":{"author":[{"@pid":"220/3069","text":"Aryaz Eghbali"},{"@pid":"15/3235-2","text":"Zhongxin Liu 0002"},{"@pid":"25/2188","text":"Michael Pradel"}]},"title":"Natural Language-Focused Software Engineering via Code-Documentation Equivalence.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4644-4665","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/EghbaliLP26","doi":"10.1145/3808211","ee":"https://doi.org/10.1145/3808211","url":"https://dblp.org/rec/journals/pacmse/EghbaliLP26"},
+"url":"URL#109070"
+},
+{
+"@score":"1",
+"@id":"109071",
+"info":{"authors":{"author":[{"@pid":"353/2670","text":"Mohammadali Sefidi Esfahani"},{"@pid":"20/1971","text":"Peter C. Rigby"}]},"title":"Mitigating the Risk of Defects and Improving Knowledge Distribution with Code Reviewer Recommenders.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"160-181","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/EsfahaniR26","doi":"10.1145/3797070","ee":"https://doi.org/10.1145/3797070","url":"https://dblp.org/rec/journals/pacmse/EsfahaniR26"},
+"url":"URL#109071"
+},
+{
+"@score":"1",
+"@id":"109072",
+"info":{"authors":{"author":[{"@pid":"201/4865","text":"Alexandros Evangelidis"},{"@pid":"305/3970","text":"Gricel Vázquez"},{"@pid":"117/6142","text":"Simos Gerasimou"}]},"title":"Accelerating Policy Synthesis in Large-Scale MDPs via Hierarchical Adaptive Refinement.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4459-4481","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/EvangelidisVG26","doi":"10.1145/3808203","ee":"https://doi.org/10.1145/3808203","url":"https://dblp.org/rec/journals/pacmse/EvangelidisVG26"},
+"url":"URL#109072"
+},
+{
+"@score":"1",
+"@id":"109073",
+"info":{"authors":{"author":[{"@pid":"321/4955","text":"Ximing Fan"},{"@pid":"41/3085-2","text":"Yong Fang 0002"},{"@pid":"02/5530-5","text":"Peng Jia 0005"},{"@pid":"51/3710-3","text":"Yang Liu 0003"},{"@pid":"97/445-1","text":"Yijia Xu 0001"},{"@pid":"149/7762","text":"Xi Peng"},{"@pid":"121/6722-5","text":"Yuhao Zhou 0005"}]},"title":"CuFuzz: An API-Knowledge-Graph Coverage-Driven Fuzzing Framework for CUDA Libraries.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3699-3721","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/FanFJLXPZ26","doi":"10.1145/3808170","ee":"https://doi.org/10.1145/3808170","url":"https://dblp.org/rec/journals/pacmse/FanFJLXPZ26"},
+"url":"URL#109073"
+},
+{
+"@score":"1",
+"@id":"109074",
+"info":{"authors":{"author":[{"@pid":"41/4923","text":"Ye Fan"},{"@pid":"128/5781","text":"Jidong Ge"},{"@pid":"142/1532","text":"Chuanyi Li"},{"@pid":"28/3956","text":"LiGuo Huang"},{"@pid":"36/4256-3","text":"Bin Luo 0003"}]},"title":"UNICS: Multilingual Code Search via Unified Pseudocode and Contrastive Transfer Learning.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"92-115","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/FanGLHL26","doi":"10.1145/3797067","ee":"https://doi.org/10.1145/3797067","url":"https://dblp.org/rec/journals/pacmse/FanGLHL26"},
+"url":"URL#109074"
+},
+{
+"@score":"1",
+"@id":"109075",
+"info":{"authors":{"author":[{"@pid":"136/5449","text":"Guangrui Fan"},{"@pid":"33/3782","text":"Dandan Liu"},{"@pid":"99/3887-1","text":"Lihu Pan 0001"},{"@pid":"60/2536-82","text":"Rui Zhang 0082"},{"@pid":"22/2222-5","text":"Qian Guo 0005"}]},"title":"Multi-LLM Persona Generation for Virtual Focus Groups in Software Engineering: A Controlled, Multi-domain Study of Emotional Requirements Elicitation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2027-2048","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/FanLPZG26","doi":"10.1145/3808098","ee":"https://doi.org/10.1145/3808098","url":"https://dblp.org/rec/journals/pacmse/FanLPZG26"},
+"url":"URL#109075"
+},
+{
+"@score":"1",
+"@id":"109076",
+"info":{"authors":{"author":[{"@pid":"360/7199","text":"Aoyang Fang"},{"@pid":"267/6057","text":"Songhan Zhang"},{"@pid":"83/89","text":"Yifan Yang"},{"@pid":"419/5659","text":"Haotong Wu"},{"@pid":"352/5795","text":"Junjielong Xu"},{"@pid":"62/1463","text":"Xuyang Wang"},{"@pid":"06/2293","text":"Rui Wang"},{"@pid":"155/5700","text":"Manyi Wang"},{"@pid":"278/6318","text":"Qisheng Lu"},{"@pid":"147/1619","text":"Pinjia He"}]},"title":"Rethinking the Evaluation of Microservice RCA with a Fault Propagation-Aware Benchmark.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1605-1627","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/FangZYWXWWWLH26","doi":"10.1145/3797100","ee":"https://doi.org/10.1145/3797100","url":"https://dblp.org/rec/journals/pacmse/FangZYWXWWWLH26"},
+"url":"URL#109076"
+},
+{
+"@score":"1",
+"@id":"109077",
+"info":{"authors":{"author":[{"@pid":"336/8831","text":"Negar Fathi"},{"@pid":"24/6058","text":"Hiroshi Unno 0001"},{"@pid":"96/889","text":"Tachio Terauchi"},{"@pid":"65/5006","text":"Rahul Purandare"}]},"title":"Sound Termination and Non-termination Analysis of C Programs with Bit-Precise Bounded Semantics and Advanced Constructs.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4505-4528","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/FathiUTP26","doi":"10.1145/3808205","ee":"https://doi.org/10.1145/3808205","url":"https://dblp.org/rec/journals/pacmse/FathiUTP26"},
+"url":"URL#109077"
+},
+{
+"@score":"1",
+"@id":"109078",
+"info":{"authors":{"author":[{"@pid":"252/6246","text":"Sidong Feng"},{"@pid":"360/8151","text":"Dingbang Wang"},{"@pid":"435/8713","text":"Nikola Tomic"},{"@pid":"51/8403-1","text":"Tingting Yu 0001"},{"@pid":"61/7634","text":"Aldeida Aleti"},{"@pid":"180/7246","text":"Chunyang Chen 0001"}]},"title":"ViBR: Automated Bug Replay from Video-Based Reports using Vision-Language Models.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3275-3297","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/FengWTYAC26","doi":"10.1145/3808152","ee":"https://doi.org/10.1145/3808152","url":"https://dblp.org/rec/journals/pacmse/FengWTYAC26"},
+"url":"URL#109078"
+},
+{
+"@score":"1",
+"@id":"109079",
+"info":{"authors":{"author":[{"@pid":"169/1723","text":"Xiaoqin Fu"},{"@pid":"117/7062","text":"Haipeng Cai"}]},"title":"Two-Level Adaptation for Budget-Constrained Continuous Dynamic Dependence Analysis.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3627-3650","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/FuC26","doi":"10.1145/3808167","ee":"https://doi.org/10.1145/3808167","url":"https://dblp.org/rec/journals/pacmse/FuC26"},
+"url":"URL#109079"
+},
+{
+"@score":"1",
+"@id":"109080",
+"info":{"authors":{"author":[{"@pid":"219/7200","text":"Kishan Kumar Ganguly"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"How Low Can You Go? The Data-Light SE Challenge.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4208-4230","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GangulyM26","doi":"10.1145/3808192","ee":"https://doi.org/10.1145/3808192","url":"https://dblp.org/rec/journals/pacmse/GangulyM26"},
+"url":"URL#109080"
+},
+{
+"@score":"1",
+"@id":"109081",
+"info":{"authors":{"author":[{"@pid":"38/4304","text":"Yi Gao"},{"@pid":"49/10052-8","text":"Xing Hu 0008"},{"@pid":"95/6761","text":"Xiaohu Yang 0001"},{"@pid":"06/2072-1","text":"Xin Xia 0001"}]},"title":"GUIMigrator: Semantics-Preserving Transpilation from Android XML to Compose and SwiftUI.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4737-4759","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GaoHYX26","doi":"10.1145/3808215","ee":"https://doi.org/10.1145/3808215","url":"https://dblp.org/rec/journals/pacmse/GaoHYX26"},
+"url":"URL#109081"
+},
+{
+"@score":"1",
+"@id":"109082",
+"info":{"authors":{"author":[{"@pid":"42/7649","text":"Yazhuo Gao"},{"@pid":"20/2970-31","text":"Lin Yang 0031"},{"@pid":"263/9639","text":"Lianxiao Meng"},{"@pid":"31/10608","text":"Ran Zhu"},{"@pid":"12/7722","text":"Yining Cao"}]},"title":"Towards the Localization of Multi-Root-Cause Failures in Microservice Systems: An Active Intervention Framework.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3931-3953","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GaoYMZC26","doi":"10.1145/3808180","ee":"https://doi.org/10.1145/3808180","url":"https://dblp.org/rec/journals/pacmse/GaoYMZC26"},
+"url":"URL#109082"
+},
+{
+"@score":"1",
+"@id":"109083",
+"info":{"authors":{"author":[{"@pid":"38/4304","text":"Yi Gao"},{"@pid":"131/3921","text":"Ziyuan Zhang"},{"@pid":"49/10052-8","text":"Xing Hu 0008"},{"@pid":"95/6761","text":"Xiaohu Yang 0001"},{"@pid":"06/2072-1","text":"Xin Xia 0001"}]},"title":"IntentTester: Intent-Driven Multi-agent Framework for Cross-Library Test Migration.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1515-1535","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GaoZHYX26","doi":"10.1145/3797096","ee":"https://doi.org/10.1145/3797096","url":"https://dblp.org/rec/journals/pacmse/GaoZHYX26"},
+"url":"URL#109083"
+},
+{
+"@score":"1",
+"@id":"109084",
+"info":{"authors":{"author":[{"@pid":"184/8092","text":"Fengjuan Gao"},{"@pid":"36/8538","text":"Qingjie Zhu"},{"@pid":"64/6544-153","text":"Yi Zhang 0153"},{"@pid":"02/5889-93","text":"Yu Wang 0093"},{"@pid":"76/5446","text":"Xuandong Li"},{"@pid":"181/2613-22","text":"Ke Wang 0022"}]},"title":"Semantics-Guided Control-Flow Reconstruction for Firmware Binaries via Static Analysis.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"766-785","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GaoZZWLW26","doi":"10.1145/3797130","ee":"https://doi.org/10.1145/3797130","url":"https://dblp.org/rec/journals/pacmse/GaoZZWLW26"},
+"url":"URL#109084"
+},
+{
+"@score":"1",
+"@id":"109085",
+"info":{"authors":{"author":[{"@pid":"14/1833","text":"Yu Ge"},{"@pid":"297/8074","text":"Linna Xie"},{"@pid":"70/3488","text":"Zhong Li"},{"@pid":"76/8304-1","text":"Yu Pei 0001"},{"@pid":"13/2913-1","text":"Tian Zhang 0001"}]},"title":"Spectrum-Based Failure Attribution for Multi-agent Systems.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1888-1909","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GeXLPZ26","doi":"10.1145/3797113","ee":"https://doi.org/10.1145/3797113","url":"https://dblp.org/rec/journals/pacmse/GeXLPZ26"},
+"url":"URL#109085"
+},
+{
+"@score":"1",
+"@id":"109086",
+"info":{"authors":{"author":[{"@pid":"280/7837","text":"Philipp Görz"},{"@pid":"277/2071","text":"Joschua Schilling"},{"@pid":"11/8506","text":"Nicolai Bissantz"},{"@pid":"h/ThorstenHolz","text":"Thorsten Holz"}]},"title":"An Empirical Study of Fuzz Harness Degradation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3746-3768","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GorzSBH26","doi":"10.1145/3808172","ee":"https://doi.org/10.1145/3808172","url":"https://dblp.org/rec/journals/pacmse/GorzSBH26"},
+"url":"URL#109086"
+},
+{
+"@score":"1",
+"@id":"109087",
+"info":{"authors":{"author":[{"@pid":"172/8050","text":"Min Gou"},{"@pid":"230/4609","text":"Zhiyu Yao"},{"@pid":"307/2737","text":"Hualong Ma"},{"@pid":"40/1568","text":"Ende Zhang"},{"@pid":"97/97","text":"Jian Zhou"},{"@pid":"13/6794-1","text":"Fei He 0001"}]},"title":"CertiCoder: Towards MISRA-Compliant C Code Generation with LLMs.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"547-567","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GouYMZZH26","doi":"10.1145/3797120","ee":"https://doi.org/10.1145/3797120","url":"https://dblp.org/rec/journals/pacmse/GouYMZZH26"},
+"url":"URL#109087"
+},
+{
+"@score":"1",
+"@id":"109088",
+"info":{"authors":{"author":[{"@pid":"343/9945","text":"Jingdong Guo"},{"@pid":"337/2228","text":"Chaopeng Dong"},{"@pid":"301/6126","text":"Yimo Ren"},{"@pid":"63/9705-14","text":"Siyuan Li 0014"},{"@pid":"03/2134-79","text":"Jie Liu 0079"},{"@pid":"93/6234-4","text":"Hong Li 0004"},{"@pid":"57/5368","text":"Hongsong Zhu"}]},"title":"Understanding Binary Code Similarity for Real-World Vulnerability Detection: A Large-Scale Empirical Study.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"657-677","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GuoDRLLLZ26","doi":"10.1145/3797125","ee":"https://doi.org/10.1145/3797125","url":"https://dblp.org/rec/journals/pacmse/GuoDRLLLZ26"},
+"url":"URL#109088"
+},
+{
+"@score":"1",
+"@id":"109089",
+"info":{"authors":{"author":[{"@pid":"347/8556","text":"Lianghong Guo"},{"@pid":"41/3458-1","text":"Yanlin Wang 0001"},{"@pid":"77/8119","text":"Caihua Li"},{"@pid":"17/6159-3","text":"Wei Tao 0003"},{"@pid":"218/6076","text":"Pengyu Yang"},{"@pid":"181/3422","text":"Jiachi Chen"},{"@pid":"55/5450-2","text":"Haoyu Song 0002"},{"@pid":"135/6318","text":"Duyu Tang"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"}]},"title":"SWE Data Construction, Automatically!","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"525-546","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/GuoWLTYCSTZ26","doi":"10.1145/3797119","ee":"https://doi.org/10.1145/3797119","url":"https://dblp.org/rec/journals/pacmse/GuoWLTYCSTZ26"},
+"url":"URL#109089"
+},
+{
+"@score":"1",
+"@id":"109090",
+"info":{"authors":{"author":[{"@pid":"183/7124","text":"Jiaqi He"},{"@pid":"22/7271-1","text":"Karim Ali 0001"}]},"title":"GPU-Accelerated Flow-Sensitive Pointer Analysis for C/C++ Programs.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3116-3137","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HeA26","doi":"10.1145/3808145","ee":"https://doi.org/10.1145/3808145","url":"https://dblp.org/rec/journals/pacmse/HeA26"},
+"url":"URL#109090"
+},
+{
+"@score":"1",
+"@id":"109091",
+"info":{"authors":{"author":[{"@pid":"395/3171","text":"Yirui He"},{"@pid":"344/8765","text":"Ziyao He"},{"@pid":"256/1881","text":"Syed Fatiul Huq"},{"@pid":"88/4685","text":"Sam Malek"}]},"title":"ReFLAIR: Detecting Responsive Layout Reflow Issues using Multimodal Generative AI.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2905-2927","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HeHHM26","doi":"10.1145/3808136","ee":"https://doi.org/10.1145/3808136","url":"https://dblp.org/rec/journals/pacmse/HeHHM26"},
+"url":"URL#109091"
+},
+{
+"@score":"1",
+"@id":"109092",
+"info":{"authors":{"author":[{"@pid":"402/4019","text":"Kaifeng He"},{"@pid":"136/5528-2","text":"Mingwei Liu 0002"},{"@pid":"72/1334-13","text":"Chong Wang 0013"},{"@pid":"387/8304","text":"Zike Li"},{"@pid":"41/3458-1","text":"Yanlin Wang 0001"},{"@pid":"14/6370-1","text":"Xin Peng 0001"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"}]},"title":"AdaDec: A Uncertainty-Guided Lookahead Decoding Framework for LLM-Based Code Generation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3047-3069","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HeLWLWPZ26","doi":"10.1145/3808142","ee":"https://doi.org/10.1145/3808142","url":"https://dblp.org/rec/journals/pacmse/HeLWLWPZ26"},
+"url":"URL#109092"
+},
+{
+"@score":"1",
+"@id":"109093",
+"info":{"authors":{"author":[{"@pid":"443/8497","text":"Jongchan Hong"},{"@pid":"00/4936","text":"Jaewon Kim"},{"@pid":"86/2055","text":"Sungjae Hwang"}]},"title":"OCPPuzz: Specification-Driven Fuzzing of Charging Station Management Systems with Large Language Model.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1404-1423","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HongKH26","doi":"10.1145/3797091","ee":"https://doi.org/10.1145/3797091","url":"https://dblp.org/rec/journals/pacmse/HongKH26"},
+"url":"URL#109093"
+},
+{
+"@score":"1",
+"@id":"109094",
+"info":{"authors":{"author":[{"@pid":"67/604","text":"Xiaohui Hu"},{"@pid":"228/1460","text":"Ningyu He"},{"@pid":"50/8499-1","text":"Haoyu Wang 0001"}]},"title":"WalleTruth: Visual-Oriented Software Testing for Web3 Wallet Browser Extensions.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"182-204","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HuHW26","doi":"10.1145/3797150","ee":"https://doi.org/10.1145/3797150","url":"https://dblp.org/rec/journals/pacmse/HuHW26"},
+"url":"URL#109094"
+},
+{
+"@score":"1",
+"@id":"109095",
+"info":{"authors":{"author":[{"@pid":"95/7076","text":"Wenbo Hu"},{"@pid":"39/2936-9","text":"Jie Lu 0009"},{"@pid":"325/0889","text":"Jingting Chen"},{"@pid":"92/2954-45","text":"Feng Li 0045"},{"@pid":"360/7695","text":"Chenghang Shi"},{"@pid":"167/6882","text":"Xiaonan Shi"},{"@pid":"246/5454","text":"Jinchen Wang"},{"@pid":"24/679-5","text":"Wei Huo 0005"}]},"title":"SpecWeaver: End-to-End HTTP API Specification Inference across Multi-layer Routing in Production Web Services.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4437-4458","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HuLCLSSWH26","doi":"10.1145/3808202","ee":"https://doi.org/10.1145/3808202","url":"https://dblp.org/rec/journals/pacmse/HuLCLSSWH26"},
+"url":"URL#109095"
+},
+{
+"@score":"1",
+"@id":"109096",
+"info":{"authors":{"author":[{"@pid":"73/6116","text":"Chao Hu"},{"@pid":"343/7212","text":"Wenhao Zeng"},{"@pid":"43/9542","text":"Yuling Shi"},{"@pid":"83/2622","text":"Beijun Shen"},{"@pid":"71/4467-2","text":"Xiaodong Gu 0002"}]},"title":"In Line with Context: Repository-Level Code Generation via Context Inlining.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1469-1491","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HuZSSG26","doi":"10.1145/3797094","ee":"https://doi.org/10.1145/3797094","url":"https://dblp.org/rec/journals/pacmse/HuZSSG26"},
+"url":"URL#109096"
+},
+{
+"@score":"1",
+"@id":"109097",
+"info":{"authors":{"author":[{"@pid":"181/7514","text":"Haocheng Huang"},{"@pid":"33/8253","text":"Yuchen Chen"},{"@pid":"183/2642","text":"Weisong Sun"},{"@pid":"289/1355","text":"Peizhuo Lv"},{"@pid":"152/3962-3","text":"Yuan Xiao 0003"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"51/3710-3","text":"Yang Liu 0003"},{"@pid":"08/1043","text":"Xiaofang Zhang"}]},"title":"PuzzleMark: Implicit Jigsaw Learning for Robust Code Dataset Watermarking in Neural Code Completion Models.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"590-612","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HuangCSLXFLZ26","doi":"10.1145/3797122","ee":"https://doi.org/10.1145/3797122","url":"https://dblp.org/rec/journals/pacmse/HuangCSLXFLZ26"},
+"url":"URL#109097"
+},
+{
+"@score":"1",
+"@id":"109098",
+"info":{"authors":{"author":[{"@pid":"52/4486","text":"Yifan Huang"},{"@pid":"57/5656","text":"Xiaojun Jia"},{"@pid":"303/7316","text":"Wenbo Guo 0011"},{"@pid":"36/7625-1","text":"Yuqiang Sun 0001"},{"@pid":"255/5085","text":"Yihao Huang 0001"},{"@pid":"72/1334-13","text":"Chong Wang 0013"},{"@pid":"51/3710-3","text":"Yang Liu 0003"}]},"title":"Casting a SPELL: Sentence Pairing Exploration for LLM Limitation-Breaking.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"FSE001:1-FSE001:22","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HuangJGSHWL26","doi":"10.1145/3797063","ee":"https://doi.org/10.1145/3797063","url":"https://dblp.org/rec/journals/pacmse/HuangJGSHWL26"},
+"url":"URL#109098"
+},
+{
+"@score":"1",
+"@id":"109099",
+"info":{"authors":{"author":[{"@pid":"15/8391-2","text":"Yuan Huang 0002"},{"@pid":"194/7345","text":"Yukang Zhou"},{"@pid":"45/2913","text":"Xiangping Chen"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"}]},"title":"Comment Traps: How Defective Commented-Out Code Augment Defects in AI-Assisted Code Generation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1650-1670","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/HuangZCZ26","doi":"10.1145/3797102","ee":"https://doi.org/10.1145/3797102","url":"https://dblp.org/rec/journals/pacmse/HuangZCZ26"},
+"url":"URL#109099"
+},
+{
+"@score":"1",
+"@id":"109100",
+"info":{"authors":{"author":[{"@pid":"356/3902","text":"Rakhshanda Jabeen"},{"@pid":"11/565","text":"Morgan Ericsson"},{"@pid":"215/3893","text":"Jonas Nordqvist"},{"@pid":"55/7247","text":"Anna Wingkvist"}]},"title":"GAER: Graph Auto-encoders for Unsupervised Software Architecture Recovery.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4094-4115","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/JabeenENW26","doi":"10.1145/3808187","ee":"https://doi.org/10.1145/3808187","url":"https://dblp.org/rec/journals/pacmse/JabeenENW26"},
+"url":"URL#109100"
+},
+{
+"@score":"1",
+"@id":"109101",
+"info":{"authors":{"author":[{"@pid":"08/7315","text":"Hao Jia"},{"@pid":"144/1634","text":"Haoyu Ma"},{"@pid":"259/3697","text":"Changfeng Ding"},{"@pid":"06/8291","text":"Jinku Li"}]},"title":"Exorcist: Enabling Atomic-Level Runtime Detection of Spectre Attacks using Precise Event Based Sampling.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2235-2258","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/JiaMDL26","doi":"10.1145/3808107","ee":"https://doi.org/10.1145/3808107","url":"https://dblp.org/rec/journals/pacmse/JiaMDL26"},
+"url":"URL#109101"
+},
+{
+"@score":"1",
+"@id":"109102",
+"info":{"authors":{"author":[{"@pid":"68/1974-5","text":"Jing Jiang 0005"},{"@pid":"417/6504","text":"Liehao Li"},{"@pid":"427/8952","text":"Jinyun Hou"},{"@pid":"89/6413-3","text":"Xin Tan 0003"},{"@pid":"89/5992-29","text":"Li Zhang 0029"}]},"title":"Understanding and Predicting Accepted Code Suggestions in AI-Assisted Programming.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2652-2674","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/JiangLHTZ26","doi":"10.1145/3808125","ee":"https://doi.org/10.1145/3808125","url":"https://dblp.org/rec/journals/pacmse/JiangLHTZ26"},
+"url":"URL#109102"
+},
+{
+"@score":"1",
+"@id":"109103",
+"info":{"authors":{"author":[{"@pid":"320/8787","text":"Yuancheng Jiang"},{"@pid":"85/1466","text":"Jianing Wang"},{"@pid":"332/2906","text":"Chuqi Zhang"},{"@pid":"y/RolandHCYap","text":"Roland H. C. Yap"},{"@pid":"99/4951","text":"Zhenkai Liang"},{"@pid":"133/8711","text":"Manuel Rigger"}]},"title":"ACME: Automated Clause Mapping Engine for Testing Emerging Database Systems.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"853-875","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/JiangWZYLR26","doi":"10.1145/3797134","ee":"https://doi.org/10.1145/3797134","url":"https://dblp.org/rec/journals/pacmse/JiangWZYLR26"},
+"url":"URL#109103"
+},
+{
+"@score":"1",
+"@id":"109104",
+"info":{"authors":{"author":[{"@pid":"256/6216","text":"Shuyao Jiang"},{"@pid":"357/3589","text":"Ruiying Zeng"},{"@pid":"27/6390-2","text":"Yangfan Zhou 0002"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"Bringing Managed Language Support to WebAssembly with External Library Linking.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3977-4000","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/JiangZZL26","doi":"10.1145/3808182","ee":"https://doi.org/10.1145/3808182","url":"https://dblp.org/rec/journals/pacmse/JiangZZL26"},
+"url":"URL#109104"
+},
+{
+"@score":"1",
+"@id":"109105",
+"info":{"authors":{"author":[{"@pid":"342/6974","text":"Tianyi Jing"},{"@pid":"268/3452","text":"Pengyu Ding"},{"@pid":"75/4287-25","text":"Meng Xu 0025"},{"@pid":"286/9378","text":"Yinhao Hu"},{"@pid":"28/4466-3","text":"Zheng Yu 0003"},{"@pid":"187/8991","text":"Dongliang Mu"}]},"title":"pPatch: Automated Vulnerability Unpatching.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4415-4436","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/JingDXHYM26","doi":"10.1145/3808201","ee":"https://doi.org/10.1145/3808201","url":"https://dblp.org/rec/journals/pacmse/JingDXHYM26"},
+"url":"URL#109105"
+},
+{
+"@score":"1",
+"@id":"109106",
+"info":{"authors":{"author":[{"@pid":"417/5312","text":"Pascal Joos"},{"@pid":"324/8017","text":"Islem Bouzenia"},{"@pid":"25/2188","text":"Michael Pradel"}]},"title":"CodeCureAgent: Automatic Classification and Repair of Static Analysis Warnings.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3000-3022","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/JoosBP26","doi":"10.1145/3808140","ee":"https://doi.org/10.1145/3808140","url":"https://dblp.org/rec/journals/pacmse/JoosBP26"},
+"url":"URL#109106"
+},
+{
+"@score":"1",
+"@id":"109107",
+"info":{"authors":{"author":[{"@pid":"393/9249","text":"David Kaindlstorfer"},{"@pid":"203/9214","text":"Anastasia Isychev"},{"@pid":"28/9798","text":"Valentin Wüstholz"},{"@pid":"05/7730","text":"Maria Christakis"}]},"title":"Interrogation Testing of CHC Solvers.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1692-1711","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/KaindlstorferIW26","doi":"10.1145/3797104","ee":"https://doi.org/10.1145/3797104","url":"https://dblp.org/rec/journals/pacmse/KaindlstorferIW26"},
+"url":"URL#109107"
+},
+{
+"@score":"1",
+"@id":"109108",
+"info":{"authors":{"author":[{"@pid":"443/7607","text":"Miryeong Kang"},{"@pid":"28/694","text":"Wonseok Oh"},{"@pid":"225/3675","text":"Gabin An"},{"@pid":"13/7537","text":"Hakjoo Oh"}]},"title":"Pig: Leveraging Large Language Models for Python Library Migrations.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"967-988","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/KangOAO26","doi":"10.1145/3797072","ee":"https://doi.org/10.1145/3797072","url":"https://dblp.org/rec/journals/pacmse/KangOAO26"},
+"url":"URL#109108"
+},
+{
+"@score":"1",
+"@id":"109109",
+"info":{"authors":{"author":[{"@pid":"47/2109-3","text":"Ning Kang 0003"},{"@pid":"21/1048-11","text":"Peng Zhang 0011"},{"@pid":"139/5797","text":"Jianyuan Zhang"},{"@pid":"17/5705-11","text":"Hao Li 0011"},{"@pid":"23/2060","text":"Dan Wang"},{"@pid":"410/9339","text":"Zhenrong Gu"},{"@pid":"134/4462","text":"Weibo Lin"},{"@pid":"292/4096","text":"Shibiao Jiang"},{"@pid":"80/4569","text":"Zhu He"},{"@pid":"08/2376","text":"Xu Du"},{"@pid":"62/8898","text":"Longfei Chen"},{"@pid":"116/1011","text":"Jun Li"},{"@pid":"45/503","text":"Xiaohong Guan"}]},"title":"AccessRefinery: Fast Mining Concise Access Control Intents on Public Cloud.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1312-1334","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/KangZZLWGLJHDCL26","doi":"10.1145/3797087","ee":"https://doi.org/10.1145/3797087","url":"https://dblp.org/rec/journals/pacmse/KangZZLWGLJHDCL26"},
+"url":"URL#109109"
+},
+{
+"@score":"1",
+"@id":"109110",
+"info":{"authors":{"author":[{"@pid":"51/7838","text":"Qiang Ke"},{"@pid":"40/622-1","text":"Yanjie Zhao 0001"},{"@pid":"437/8196","text":"Hongjin Leng"},{"@pid":"366/2862","text":"Shengming Zhao"},{"@pid":"50/8499-1","text":"Haoyu Wang 0001"}]},"title":"Not All RAGs Are Created Equal: A Component-Wise Empirical Study for Software Engineering Tasks.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4161-4183","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/KeZLZW26","doi":"10.1145/3808190","ee":"https://doi.org/10.1145/3808190","url":"https://dblp.org/rec/journals/pacmse/KeZLZW26"},
+"url":"URL#109110"
+},
+{
+"@score":"1",
+"@id":"109111",
+"info":{"authors":{"author":[{"@pid":"426/4328","text":"Tobias Kiecker"},{"@pid":"347/2826","text":"Jan Arne Sparka"},{"@pid":"435/7470","text":"Martin Reuter 0005"},{"@pid":"61/607","text":"Albert Ziegler 0001"},{"@pid":"55/4092","text":"Lars Grunske"}]},"title":"CASCADE: Detecting Inconsistencies between Code and Documentation with Automatic Test Generation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3816-3838","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/KieckerSRZG26","doi":"10.1145/3808175","ee":"https://doi.org/10.1145/3808175","url":"https://dblp.org/rec/journals/pacmse/KieckerSRZG26"},
+"url":"URL#109111"
+},
+{
+"@score":"1",
+"@id":"109112",
+"info":{"authors":{"author":[{"@pid":"381/5869","text":"Yoel Kim"},{"@pid":"63/3195","text":"Yunja Choi"}]},"title":"Active Learning of Symbolic Automata for Reactive Programs via Dynamic Symbolic Mapper.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3321-3343","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/KimC26","doi":"10.1145/3808154","ee":"https://doi.org/10.1145/3808154","url":"https://dblp.org/rec/journals/pacmse/KimC26"},
+"url":"URL#109112"
+},
+{
+"@score":"1",
+"@id":"109113",
+"info":{"authors":{"author":[{"@pid":"408/3271","text":"Minh Le-Anh"},{"@pid":"116/4350","text":"Huyen Nguyen"},{"@pid":"430/9626","text":"Khanh An Tran"},{"@pid":"320/3485","text":"Nam Le Hai"},{"@pid":"125/3578","text":"Linh Ngo Van 0001"},{"@pid":"207/7870","text":"Nghi D. Q. Bui"},{"@pid":"304/2501-1","text":"Bach Le 0001"}]},"title":"Do Not Treat Code as Natural Language: Implications for Repository-Level Code Generation and Beyond.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"366-389","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/Le-AnhNTHVBL26","doi":"10.1145/3797144","ee":"https://doi.org/10.1145/3797144","url":"https://dblp.org/rec/journals/pacmse/Le-AnhNTHVBL26"},
+"url":"URL#109113"
+},
+{
+"@score":"1",
+"@id":"109114",
+"info":{"authors":{"author":[{"@pid":"193/8266","text":"Jaehyun Lee"},{"@pid":"443/8377","text":"Seokhun Jeong"},{"@pid":"03/2760","text":"Sukyoung Ryu"}]},"title":"Failing with Purpose: Dangling Coverage-Guided Negative Test Generation from a Mechanized P4 Type System.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1802-1822","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LeeJR26","doi":"10.1145/3797109","ee":"https://doi.org/10.1145/3797109","url":"https://dblp.org/rec/journals/pacmse/LeeJR26"},
+"url":"URL#109114"
+},
+{
+"@score":"1",
+"@id":"109115",
+"info":{"authors":{"author":[{"@pid":"234/2253","text":"Minki Lee"},{"@pid":"266/8883","text":"Seojin Lee"},{"@pid":"201/9255","text":"Seulbae Kim"}]},"title":"SwarmBox: A Plug-and-Play Drone Swarm Framework for Streamlined Development and Comprehensive Analysis.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2072-2093","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LeeLK26","doi":"10.1145/3808100","ee":"https://doi.org/10.1145/3808100","url":"https://dblp.org/rec/journals/pacmse/LeeLK26"},
+"url":"URL#109115"
+},
+{
+"@score":"1",
+"@id":"109116",
+"info":{"authors":{"author":[{"@pid":"176/2393","text":"Haolin Li"},{"@pid":"74/3855","text":"Michael Coblenz"}]},"title":"A Grounded Theory of Debugging in Professional Software Engineering Practice.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1082-1103","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiC26","doi":"10.1145/3797077","ee":"https://doi.org/10.1145/3797077","url":"https://dblp.org/rec/journals/pacmse/LiC26"},
+"url":"URL#109116"
+},
+{
+"@score":"1",
+"@id":"109117",
+"info":{"authors":{"author":[{"@pid":"23/6950","text":"Jia Li"},{"@pid":"195/1927","text":"Zhuangbin Chen"},{"@pid":"47/2603-1","text":"Yuxin Su 0001"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"VulKey: Automated Vulnerability Repair Guided by Domain-Specific Repair Patterns.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2465-2487","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiCSL26","doi":"10.1145/3808117","ee":"https://doi.org/10.1145/3808117","url":"https://dblp.org/rec/journals/pacmse/LiCSL26"},
+"url":"URL#109117"
+},
+{
+"@score":"1",
+"@id":"109118",
+"info":{"authors":{"author":[{"@pid":"33/5667","text":"Xinyue Li"},{"@pid":"200/8104","text":"Zhenpeng Chen 0001"},{"@pid":"84/6889-50","text":"Jie M. Zhang"},{"@pid":"26/18","text":"Ying Xiao"},{"@pid":"137/8830","text":"Tianlin Li"},{"@pid":"183/2642","text":"Weisong Sun"},{"@pid":"51/3710-3","text":"Yang Liu 0003"},{"@pid":"174/3394","text":"Yiling Lou"},{"@pid":"08/2161","text":"Xuanzhe Liu"}]},"title":"Fairness Testing of Large Language Models in Role-Playing.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2211-2234","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiCZXLSLLL26","doi":"10.1145/3808106","ee":"https://doi.org/10.1145/3808106","url":"https://dblp.org/rec/journals/pacmse/LiCZXLSLLL26"},
+"url":"URL#109118"
+},
+{
+"@score":"1",
+"@id":"109119",
+"info":{"authors":{"author":[{"@pid":"23/6950-12","text":"Jia Li 0012"},{"@pid":"420/0808","text":"Hongyi Deng"},{"@pid":"59/10222","text":"Yiran Zhang"},{"@pid":"280/3262","text":"Kechi Zhang"},{"@pid":"302/1620","text":"Tianqi Shao"},{"@pid":"423/5143","text":"Tiankuo Zhao"},{"@pid":"35/4047","text":"Weinan Wang"},{"@pid":"22/3510-1","text":"Zhi Jin 0001"},{"@pid":"24/712-1","text":"Ge Li 0001"},{"@pid":"51/3710-3","text":"Yang Liu 0003"},{"@pid":"371/4891","text":"Yingtao Fang"},{"@pid":"64/11335","text":"Yihong Dong"}]},"title":"RealBench: A Repo-Level Code Generation Benchmark Aligned with Real-World Software Development Practices.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1735-1756","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiDZZSZWJLLFD26","doi":"10.1145/3797106","ee":"https://doi.org/10.1145/3797106","url":"https://dblp.org/rec/journals/pacmse/LiDZZSZWJLLFD26"},
+"url":"URL#109119"
+},
+{
+"@score":"1",
+"@id":"109120",
+"info":{"authors":{"author":[{"@pid":"24/7513-1","text":"Shuqing Li 0001"},{"@pid":"387/5565","text":"Binchang Li"},{"@pid":"125/1824","text":"Yepang Liu 0001"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"},{"@pid":"03/2548-2","text":"Jianping Zhang 0002"},{"@pid":"c/SCCheung","text":"Shing-Chi Cheung"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"Look Before You Leap: Context-Sensitive GUI Grounding for Boosting Automated Extended Reality (XR) Testing.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2858-2881","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiLLGZCL26","doi":"10.1145/3808134","ee":"https://doi.org/10.1145/3808134","url":"https://dblp.org/rec/journals/pacmse/LiLLGZCL26"},
+"url":"URL#109120"
+},
+{
+"@score":"1",
+"@id":"109121",
+"info":{"authors":{"author":[{"@pid":"27/2248-3","text":"Yichen Li 0003"},{"@pid":"389/1324","text":"Qiye Lin"},{"@pid":"86/1825-3","text":"Yun Peng 0003"},{"@pid":"238/9462","text":"Zhihan Jiang"},{"@pid":"36/1731-2","text":"Jinyang Liu 0002"},{"@pid":"217/1869","text":"Chaozheng Wang"},{"@pid":"281/6760","text":"Yintong Huo"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"}]},"title":"One Size Does Not Fit All: Revisiting Code Context Engineering for Repository-Level Code Generation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2952-2975","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiLPJLWHG26","doi":"10.1145/3808138","ee":"https://doi.org/10.1145/3808138","url":"https://dblp.org/rec/journals/pacmse/LiLPJLWHG26"},
+"url":"URL#109121"
+},
+{
+"@score":"1",
+"@id":"109122",
+"info":{"authors":{"author":[{"@pid":"318/2864","text":"Zhengdao Li"},{"@pid":"338/7052","text":"Xiuwei Shang"},{"@pid":"388/1675","text":"Zhenkan Fu"},{"@pid":"186/6586","text":"Shikai Guo"},{"@pid":"20/612-1","text":"Weiming Zhang 0001"},{"@pid":"96/5144","text":"Nenghai Yu"},{"@pid":"193/7669","text":"Kejiang Chen"}]},"title":"DualCodeDetect: Zero-Shot LLM-Generated Code Detection via Dual-Channel Perturbation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3604-3626","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiSFGZYC26","doi":"10.1145/3808166","ee":"https://doi.org/10.1145/3808166","url":"https://dblp.org/rec/journals/pacmse/LiSFGZYC26"},
+"url":"URL#109122"
+},
+{
+"@score":"1",
+"@id":"109123",
+"info":{"authors":{"author":[{"@pid":"189/1349","text":"Kunyi Li"},{"@pid":"30/1186","text":"Sai Wu"},{"@pid":"286/8472","text":"Xiu Tang"},{"@pid":"57/3817-1","text":"Chang Yao 0001"},{"@pid":"443/8268","text":"Songhao Bu"},{"@pid":"29/4131","text":"Quanqing Xu"},{"@pid":"67/6383-1","text":"Gang Chen 0001"}]},"title":"Debugging Engine Enhanced by Prior Knowledge: Can We Teach LLM How to Debug?","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1823-1843","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiWTYBXC26","doi":"10.1145/3797110","ee":"https://doi.org/10.1145/3797110","url":"https://dblp.org/rec/journals/pacmse/LiWTYBXC26"},
+"url":"URL#109123"
+},
+{
+"@score":"1",
+"@id":"109124",
+"info":{"authors":{"author":[{"@pid":"24/7513-1","text":"Shuqing Li 0001"},{"@pid":"235/2222","text":"Chenran Zhang"},{"@pid":"387/5565","text":"Binchang Li"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"When Shared Worlds Break: Demystifying Defects in Multi-user Extended Reality Software Systems.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"786-809","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiZLGL26","doi":"10.1145/3797131","ee":"https://doi.org/10.1145/3797131","url":"https://dblp.org/rec/journals/pacmse/LiZLGL26"},
+"url":"URL#109124"
+},
+{
+"@score":"1",
+"@id":"109125",
+"info":{"authors":{"author":[{"@pid":"202/2279","text":"Zhaoxuan Li"},{"@pid":"237/1429","text":"Qionglu Zhang"},{"@pid":"222/6690","text":"Hengyuan Liu"},{"@pid":"74/8908-1","text":"Xiaoyan Gu 0001"},{"@pid":"40/7264","text":"Xianhui Lu"},{"@pid":"78/6365","text":"Hongbo Liu"},{"@pid":"96/4324","text":"Bingzheng Wang"},{"@pid":"301/5738","text":"Haihui Fan"},{"@pid":"331/8204","text":"Ziming Zhao 0008"},{"@pid":"60/2536-16","text":"Rui Zhang 0016"},{"@pid":"54/40-13","text":"Li Zhou 0013"}]},"title":"CrypFormBench: Benchmarking Formal Analysis Capability of Large Language Models for Cryptographic Schemes.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4025-4047","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiZLGLLWFZZZ26","doi":"10.1145/3808184","ee":"https://doi.org/10.1145/3808184","url":"https://dblp.org/rec/journals/pacmse/LiZLGLLWFZZZ26"},
+"url":"URL#109125"
+},
+{
+"@score":"1",
+"@id":"109126",
+"info":{"authors":{"author":[{"@pid":"219/9925-2","text":"Kaixuan Li 0002"},{"@pid":"07/314-87","text":"Jian Zhang 0087"},{"@pid":"72/1334-13","text":"Chong Wang 0013"},{"@pid":"180/8218-1","text":"Sen Chen 0001"},{"@pid":"433/2084","text":"Zong Cao"},{"@pid":"83/5342-7","text":"Min Zhang 0007"},{"@pid":"51/3710-3","text":"Yang Liu 0003"}]},"title":"GadgetHunter: Region-Based Neuro-symbolic Detection of Java Deserialization Vulnerabilities.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"46-68","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiZWCCZL26","doi":"10.1145/3797065","ee":"https://doi.org/10.1145/3797065","url":"https://dblp.org/rec/journals/pacmse/LiZWCCZL26"},
+"url":"URL#109126"
+},
+{
+"@score":"1",
+"@id":"109127",
+"info":{"authors":{"author":[{"@pid":"130/9886","text":"Linfeng Liang"},{"@pid":"73/1713-2","text":"Xiao Cheng 0002"},{"@pid":"88/612","text":"Tsong Yueh Chen"},{"@pid":"224/0761","text":"Xi Zheng 0001"}]},"title":"From Particles to Perils: SVGD-Based Hazardous Scenario Generation for Autonomous Driving Systems Testing.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3298-3320","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiangCCZ26","doi":"10.1145/3808153","ee":"https://doi.org/10.1145/3808153","url":"https://dblp.org/rec/journals/pacmse/LiangCCZ26"},
+"url":"URL#109127"
+},
+{
+"@score":"1",
+"@id":"109128",
+"info":{"authors":{"author":[{"@pid":"152/1077","text":"Shuai Liang"},{"@pid":"13/3788-2","text":"Pengfei Chen 0002"},{"@pid":"431/9326","text":"Bozhe Tian"},{"@pid":"366/3263","text":"Gou Tan"},{"@pid":"372/5698","text":"Maohong Xu"},{"@pid":"431/9139","text":"Youjun Qu"},{"@pid":"153/7718","text":"Yahui Zhao"},{"@pid":"340/8987","text":"Yiduo Shang"},{"@pid":"179/2096","text":"Chongkang Tan"}]},"title":"MetaRCA: A Generalizable Root Cause Analysis Framework for Cloud-Native Systems Powered by Meta Causal Knowledge.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"138-159","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiangCTTXQZST26","doi":"10.1145/3797069","ee":"https://doi.org/10.1145/3797069","url":"https://dblp.org/rec/journals/pacmse/LiangCTTXQZST26"},
+"url":"URL#109128"
+},
+{
+"@score":"1",
+"@id":"109129",
+"info":{"authors":{"author":[{"@pid":"269/5198","text":"Wentao Liang"},{"@pid":"01/3269","text":"Yanjun Wu"},{"@pid":"26/5329-1","text":"Xiang Ling 0001"},{"@pid":"168/9558","text":"Tianyue Luo"},{"@pid":"306/1136","text":"Dinghao Liu"},{"@pid":"83/4184","text":"Haotian Zhang"},{"@pid":"96/10278","text":"Jingzheng Wu"}]},"title":"Mining Long Tail Bugs: Identifying Rare and Overlooked Issues in Code.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"943-966","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiangWLLLZW26","doi":"10.1145/3797071","ee":"https://doi.org/10.1145/3797071","url":"https://dblp.org/rec/journals/pacmse/LiangWLLLZW26"},
+"url":"URL#109129"
+},
+{
+"@score":"1",
+"@id":"109130",
+"info":{"authors":{"author":[{"@pid":"434/8441","text":"Teyu Lin"},{"@pid":"283/3607","text":"Minghao Fan"},{"@pid":"225/0242","text":"Huaxun Huang"},{"@pid":"20/2488","text":"Zhirong Shen"},{"@pid":"92/9102","text":"Rongxin Wu"}]},"title":"TypePro: Boosting LLM-Based Type Inference via Inter-Procedural Slicing.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2630-2651","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LinFHSW26","doi":"10.1145/3808124","ee":"https://doi.org/10.1145/3808124","url":"https://dblp.org/rec/journals/pacmse/LinFHSW26"},
+"url":"URL#109130"
+},
+{
+"@score":"1",
+"@id":"109131",
+"info":{"authors":{"author":[{"@pid":"187/2136","text":"Weibin Lin"},{"@pid":"38/5280","text":"Jiangtao Meng"},{"@pid":"35/2837-1","text":"Zheng Zheng 0001"}]},"title":"Failure-Based Testing for Deep Reinforcement Learning Agents.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"4048-4069","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LinMZ26","doi":"10.1145/3808185","ee":"https://doi.org/10.1145/3808185","url":"https://dblp.org/rec/journals/pacmse/LinMZ26"},
+"url":"URL#109131"
+},
+{
+"@score":"1",
+"@id":"109132",
+"info":{"authors":{"author":[{"@pid":"38/4000","text":"Li Lin"},{"@pid":"31/7572","text":"Qinglin Zhu"},{"@pid":"443/8459","text":"Jintai Hong"},{"@pid":"72/1334-13","text":"Chong Wang 0013"},{"@pid":"51/3710-3","text":"Yang Liu 0003"},{"@pid":"92/9102","text":"Rongxin Wu"}]},"title":"Validating LLM-Generated SQL Queries through Metamorphic Prompting.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"411-434","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LinZHWLW26","doi":"10.1145/3797146","ee":"https://doi.org/10.1145/3797146","url":"https://dblp.org/rec/journals/pacmse/LinZHWLW26"},
+"url":"URL#109132"
+},
+{
+"@score":"1",
+"@id":"109133",
+"info":{"authors":{"author":[{"@pid":"134/1868","text":"Zhihao Lin"},{"@pid":"238/4774","text":"Mingyi Zhou"},{"@pid":"35/892-15","text":"Bo Sun 0015"},{"@pid":"59/3754-11","text":"Han Hu 0011"},{"@pid":"24/1495","text":"Gang Fan"},{"@pid":"53/2189-29","text":"Li Li 0029"}]},"title":"Phantom Rendering Detection: Identifying and Analyzing Unnecessary UI Computations.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1628-1649","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LinZSHFL26","doi":"10.1145/3797101","ee":"https://doi.org/10.1145/3797101","url":"https://dblp.org/rec/journals/pacmse/LinZSHFL26"},
+"url":"URL#109133"
+},
+{
+"@score":"1",
+"@id":"109134",
+"info":{"authors":{"author":[{"@pid":"90/5130-4","text":"Weijie Liu 0004"},{"@pid":"62/4375","text":"Hongbo Chen"},{"@pid":"241/4348","text":"Shuo Huai"},{"@pid":"02/6332","text":"Zhen Xu"},{"@pid":"57/9813-1","text":"Wenhao Wang 0001"},{"@pid":"06/6268","text":"XiaoFeng Wang 0001"},{"@pid":"23/3719","text":"Danfeng Zhang"},{"@pid":"43/3166-48","text":"Zhi Li 0048"},{"@pid":"90/3951","text":"Haixu Tang"},{"@pid":"22/8078","text":"Zheli Liu"}]},"title":"Characterizing Trust Boundary Vulnerabilities in TEE Container Systems: An Empirical Study.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"3439-3462","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiuCHXWWZLTL26","doi":"10.1145/3808159","ee":"https://doi.org/10.1145/3808159","url":"https://dblp.org/rec/journals/pacmse/LiuCHXWWZLTL26"},
+"url":"URL#109134"
+},
+{
+"@score":"1",
+"@id":"109135",
+"info":{"authors":{"author":[{"@pid":"188/1100","text":"Zixi Liu"},{"@pid":"07/6095-3","text":"Yang Feng 0003"},{"@pid":"218/5501","text":"Jialiang Jiang"},{"@pid":"46/5742","text":"Baowen Xu"}]},"title":"Detecting Bugs in Rust Compiler Fix Suggestions via Constraint-Violation-Guided Mutation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"723-744","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiuFJX26","doi":"10.1145/3797128","ee":"https://doi.org/10.1145/3797128","url":"https://dblp.org/rec/journals/pacmse/LiuFJX26"},
+"url":"URL#109135"
+},
+{
+"@score":"1",
+"@id":"109136",
+"info":{"authors":{"author":[{"@pid":"72/2590","text":"Jing Liu"},{"@pid":"186/1126-1","text":"Seongmin Lee 0001"},{"@pid":"166/7925","text":"Eleonora Losiouk"},{"@pid":"91/7541","text":"Marcel Böhme"}]},"title":"Evaluating LLM-Based Regression Test Generation.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2744-2766","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiuLLB26","doi":"10.1145/3808129","ee":"https://doi.org/10.1145/3808129","url":"https://dblp.org/rec/journals/pacmse/LiuLLB26"},
+"url":"URL#109136"
+},
+{
+"@score":"1",
+"@id":"109137",
+"info":{"authors":{"author":[{"@pid":"49/3283-189","text":"Wei Liu 0189"},{"@pid":"85/6436-2","text":"Chao Peng 0002"},{"@pid":"147/0949","text":"Pengfei Gao"},{"@pid":"400/5046","text":"Aofan Liu"},{"@pid":"10/4661-4","text":"Wei Zhang 0004"},{"@pid":"23/2644-1","text":"Haiyan Zhao 0001"},{"@pid":"22/3510-1","text":"Zhi Jin 0001"}]},"title":"GraphLocator: Graph-Guided Causal Reasoning for Issue Localization.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"1128-1149","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiuPGLZZJ26","doi":"10.1145/3797079","ee":"https://doi.org/10.1145/3797079","url":"https://dblp.org/rec/journals/pacmse/LiuPGLZZJ26"},
+"url":"URL#109137"
+},
+{
+"@score":"1",
+"@id":"109138",
+"info":{"authors":{"author":[{"@pid":"136/5528-2","text":"Mingwei Liu 0002"},{"@pid":"67/6705","text":"Zheng Pei"},{"@pid":"41/3458-1","text":"Yanlin Wang 0001"},{"@pid":"148/9655","text":"Zihao Wang"},{"@pid":"256/4604","text":"Zikang Li"},{"@pid":"424/1622","text":"Enci Lin"},{"@pid":"14/6370-1","text":"Xin Peng 0001"},{"@pid":"z/ZibinZheng","text":"Zibin Zheng"}]},"title":"Knowledge-Graph-Driven Data Synthesis for Low-Resource Software Development: A HarmonyOS Case Study.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"2835-2857","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiuPWWLLPZ26","doi":"10.1145/3808133","ee":"https://doi.org/10.1145/3808133","url":"https://dblp.org/rec/journals/pacmse/LiuPWWLLPZ26"},
+"url":"URL#109138"
+},
+{
+"@score":"1",
+"@id":"109139",
+"info":{"authors":{"author":[{"@pid":"18/5833","text":"Yuhong Liu"},{"@pid":"438/2583","text":"Yunhe Su"},{"@pid":"07/10894","text":"Zhipeng Peng"},{"@pid":"220/3430","text":"Zhiwen Luo"},{"@pid":"15/5412-6","text":"Lin Shi 0006"},{"@pid":"22/3510-1","text":"Zhi Jin 0001"},{"@pid":"89/5992-29","text":"Li Zhang 0029"}]},"title":"On the Road to Personalized Code Intelligence: Portraiting and Assisting Developers Based on Their In-IDE Behaviors.","venue":"Proc. ACM Softw. Eng.","volume":"3","number":"FSE","pages":"435-458","year":"2026","type":"Journal Articles","access":"closed","key":"journals/pacmse/LiuSPLSJZ26","doi":"10.1145/3797147","ee":"https://doi.org/10.1145/3797147","url":"https://dblp.org/rec/journals/pacmse/LiuSPLSJZ26"},
+"url":"URL#109139"
+}
+]
+}
+}
+}

@@ -1,0 +1,20 @@
+{
+  "reference_set": "DBLP venue sweep, in-window, records carrying a DOI",
+  "a_unique_reference_records": 8024,
+  "b_present_in_openalex_frame": 28,
+  "c_reference_set_only": 7996,
+  "figure_1_indexing_coverage": {
+    "indexed_by_openalex": 7950,
+    "of": 8024,
+    "pct": 99.08,
+    "means": "property of the OpenAlex index"
+  },
+  "figure_2_query_recall_within_index": {
+    "returned_by_frozen_query": 28,
+    "of_indexed": 7950,
+    "pct": 0.35,
+    "means": "property of the frozen \u00a76.1 query, not of OpenAlex"
+  },
+  "interpretation_rule": "Bibliographic overlap only. Reference-set-only records were NOT screened for \u00a77 eligibility. PERMITTED: 'N bibliographic records in the audit reference set were not represented in the OpenAlex frame.' FORBIDDEN: 'OpenAlex missed N relevant architecture papers.'",
+  "does_not_answer": "Coverage relative to Scopus, IEEE Xplore or the ACM Digital Library. Those were inaccessible; the difference cannot be quantified from this study."
+}

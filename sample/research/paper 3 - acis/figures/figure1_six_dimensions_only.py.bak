@@ -1,0 +1,125 @@
+"""Figure 1 — multi-dimensional enterprise AI evaluation framework (APSEC ERA).
+
+Drawn to the structure specified in the writing plan: six grouped evaluation
+dimensions under a single root, with the continuous evaluation lifecycle beneath
+them. Sized for the full 7in width of the IEEE two-column page.
+
+Run with the interpreter that has matplotlib:
+  "…/Adaptive_Multi-Agent_Code_Review_System/.venv/bin/python3" figure1_framework.py
+"""
+import pathlib
+import textwrap
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+SLATE, SLATE_LIGHT, INK = "#3f4b5b", "#6b7686", "#1c232d"
+BLUE, BLUE_FILL = "#1f5faa", "#e8f0fe"
+AMBER, AMBER_FILL = "#b45309", "#fef3c7"
+GREEN, GREEN_FILL = "#15803d", "#dcfce7"
+GREY, GREY_FILL = "#475569", "#f1f5f9"
+
+for fam in ("Arial", "DejaVu Sans"):
+    try:
+        matplotlib.font_manager.findfont(fam, fallback_to_default=False)
+        plt.rcParams["font.family"] = fam
+        break
+    except Exception:
+        continue
+
+fig, ax = plt.subplots(figsize=(7.0, 2.9))
+ax.set_xlim(0, 100)
+ax.set_ylim(0, 100)
+ax.axis("off")
+
+# root
+ax.add_patch(FancyBboxPatch(
+    (32, 86), 36, 12, boxstyle="round,pad=0,rounding_size=1.4",
+    linewidth=1.2, edgecolor=SLATE, facecolor="white"))
+ax.text(50, 92, "ENTERPRISE AI EVALUATION", ha="center", va="center",
+        fontsize=7.4, color=INK, fontweight="bold")
+
+DIMS = [
+    ("Quality", BLUE, BLUE_FILL),
+    ("Knowledge &\nEvidence", BLUE, BLUE_FILL),
+    ("Trust &\nControl", AMBER, AMBER_FILL),
+    ("Performance", GREEN, GREEN_FILL),
+    ("Reliability", GREEN, GREEN_FILL),
+    ("Economic &\nBusiness Value", GREY, GREY_FILL),
+]
+
+# two rows of three
+w, h, gx, gy = 28.0, 15.0, 3.0, 6.0
+x0 = (100 - (3 * w + 2 * gx)) / 2
+rows_y = (62.0, 41.0)
+centres = []
+for i, (name, edge, fill) in enumerate(DIMS):
+    r, c = divmod(i, 3)
+    x = x0 + c * (w + gx)
+    y = rows_y[r]
+    ax.add_patch(FancyBboxPatch(
+        (x, y), w, h, boxstyle="round,pad=0,rounding_size=1.4",
+        linewidth=1.0, edgecolor=edge, facecolor=fill))
+    ax.text(x + w / 2, y + h / 2, name, ha="center", va="center", fontsize=7.0,
+            color=INK, fontweight="bold", linespacing=1.25)
+    centres.append((x + w / 2, y, y + h))
+
+# root to both rows: six sibling dimensions hanging from one spine
+LEFT, RIGHT = 2.5, 97.5
+ax.plot([50, 50], [86, 82], color=SLATE_LIGHT, lw=1.0)
+ax.plot([LEFT, RIGHT], [82, 82], color=SLATE_LIGHT, lw=1.0)
+for i in range(3):
+    ax.add_patch(FancyArrowPatch(
+        (centres[i][0], 82), (centres[i][0], centres[i][2] + 0.3),
+        arrowstyle="-|>", mutation_scale=6, linewidth=1.0, color=SLATE_LIGHT,
+        shrinkA=0, shrinkB=0))
+# carry the spine down the outside of the boxes to the second row
+for xv in (LEFT, RIGHT):
+    ax.plot([xv, xv], [82, 57.5], color=SLATE_LIGHT, lw=1.0)
+ax.plot([LEFT, RIGHT], [57.5, 57.5], color=SLATE_LIGHT, lw=1.0)
+for i in range(3, 6):
+    ax.add_patch(FancyArrowPatch(
+        (centres[i][0], 57.5), (centres[i][0], centres[i][2] + 0.3),
+        arrowstyle="-|>", mutation_scale=6, linewidth=1.0, color=SLATE_LIGHT,
+        shrinkA=0, shrinkB=0))
+
+# continuous lifecycle beneath
+ax.text(50, 32.0, "E V A L U A T I O N   I S   C O N T I N U O U S",
+        ha="center", va="center", fontsize=5.8, color=SLATE_LIGHT,
+        fontweight="bold")
+stages = ["Development", "Testing", "Pre-Production", "Production", "Monitoring"]
+sw, sgap = 17.0, 2.5
+sx = (100 - (len(stages) * sw + (len(stages) - 1) * sgap)) / 2
+for i, s in enumerate(stages):
+    x = sx + i * (sw + sgap)
+    ax.add_patch(FancyBboxPatch(
+        (x, 12.0), sw, 11.0, boxstyle="round,pad=0,rounding_size=1.2",
+        linewidth=0.9, edgecolor=SLATE, facecolor="white"))
+    ax.text(x + sw / 2, 17.5, textwrap.fill(s, 12), ha="center", va="center",
+            fontsize=6.2, color=INK, linespacing=1.15)
+    if i < len(stages) - 1:
+        ax.add_patch(FancyArrowPatch(
+            (x + sw, 17.5), (x + sw + sgap - 0.3, 17.5), arrowstyle="-|>",
+            mutation_scale=6, linewidth=0.9, color=SLATE_LIGHT,
+            shrinkA=0, shrinkB=0))
+
+# feedback loop from monitoring back to development
+ax.plot([sx + 4 * (sw + sgap) + sw / 2, sx + 4 * (sw + sgap) + sw / 2],
+        [12.0, 5.5], color=SLATE_LIGHT, lw=0.9, ls=(0, (3.2, 2.2)))
+ax.plot([sx + 4 * (sw + sgap) + sw / 2, sx + sw / 2], [5.5, 5.5],
+        color=SLATE_LIGHT, lw=0.9, ls=(0, (3.2, 2.2)))
+ax.add_patch(FancyArrowPatch(
+    (sx + sw / 2, 5.5), (sx + sw / 2, 11.7), arrowstyle="-|>", mutation_scale=6,
+    linewidth=0.9, color=SLATE_LIGHT, shrinkA=0, shrinkB=0,
+    linestyle=(0, (3.2, 2.2))))
+
+OUT = pathlib.Path(__file__).resolve().parent
+DOC = OUT.parent / "media"
+DOC.mkdir(exist_ok=True)
+fig.tight_layout(pad=0.12)
+fig.savefig(DOC / "figure1_framework.png", dpi=400, facecolor="white")
+fig.savefig(OUT / "figure1_framework.pdf", facecolor="white")
+fig.savefig(OUT / "figure1_framework.svg", facecolor="white")
+print("wrote figure1_framework (png/pdf/svg)")

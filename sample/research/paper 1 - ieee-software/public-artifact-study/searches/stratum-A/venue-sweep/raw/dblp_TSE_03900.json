@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/tse\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"211.39"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4924",
+"@dc":"4924",
+"@oc":"4924",
+"@id":"58109270",
+"text":":facetid:stream:streams/journals/tse"
+}
+},
+"hits":{
+"@total":"4924",
+"@computed":"4000",
+"@sent":"100",
+"@first":"3900",
+"hit":[{
+"@score":"1",
+"@id":"8570016",
+"info":{"authors":{"author":[{"@pid":"99/4094","text":"Yaoxue Zhang"},{"@pid":"07/5555","text":"Kaoru Takahashi"},{"@pid":"03/5898","text":"Norio Shiratori"},{"@pid":"44/1078","text":"Shoichi Noguchi"}]},"title":"An Interactive Protocol Synthesis Algorithm Using a Global State Transition Graph.","venue":"IEEE Trans. Software Eng.","volume":"14","number":"3","pages":"394-404","year":"1988","type":"Journal Articles","access":"closed","key":"journals/tse/ZhangTSN88","doi":"10.1109/32.4659","ee":"https://doi.org/10.1109/32.4659","url":"https://dblp.org/rec/journals/tse/ZhangTSN88"},
+"url":"URL#8570016"
+},
+{
+"@score":"1",
+"@id":"8570017",
+"info":{"authors":{"author":{"@pid":"z/SNZhou","text":"Songnian Zhou"}},"title":"A Trace-Driven Simulation Study of Dynamic Load Balancing.","venue":"IEEE Trans. Software Eng.","volume":"14","number":"9","pages":"1327-1341","year":"1988","type":"Journal Articles","access":"closed","key":"journals/tse/Zhou88","doi":"10.1109/32.6176","ee":"https://doi.org/10.1109/32.6176","url":"https://dblp.org/rec/journals/tse/Zhou88"},
+"url":"URL#8570017"
+},
+{
+"@score":"1",
+"@id":"8590502",
+"info":{"authors":{"author":[{"@pid":"05/1498","text":"Sudhir Aggarwal"},{"@pid":"b/DBarbara","text":"Daniel Barbará"},{"@pid":"69/2455","text":"Kalman Z. Meth"}]},"title":"SPANNER: A Tool for the Specification, Analysis, and Evaluation of Protocols.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1218-1237","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/AggarwalBM87","doi":"10.1109/TSE.1987.232877","ee":"https://doi.org/10.1109/TSE.1987.232877","url":"https://dblp.org/rec/journals/tse/AggarwalBM87"},
+"url":"URL#8590502"
+},
+{
+"@score":"1",
+"@id":"8590503",
+"info":{"authors":{"author":[{"@pid":"a/RAgrawal","text":"Rakesh Agrawal 0001"},{"@pid":"31/3455","text":"Michael J. Carey 0001"},{"@pid":"68/6273","text":"Lawrence W. McVoy"}]},"title":"The Performance of Alternative Strategies for Dealing with Deadlocks in Database Management Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1348-1363","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/AgrawalCM87","doi":"10.1109/TSE.1987.233145","ee":"https://doi.org/10.1109/TSE.1987.233145","url":"https://dblp.org/rec/journals/tse/AgrawalCM87"},
+"url":"URL#8590503"
+},
+{
+"@score":"1",
+"@id":"8590504",
+"info":{"authors":{"author":[{"@pid":"a/RAgrawal","text":"Rakesh Agrawal 0001"},{"@pid":"87/1708","text":"Ahmed K. Ezzat"}]},"title":"Location Independent Remote Execution in NEST.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"8","pages":"905-912","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/AgrawalE87","doi":"10.1109/TSE.1987.233509","ee":"https://doi.org/10.1109/TSE.1987.233509","url":"https://dblp.org/rec/journals/tse/AgrawalE87"},
+"url":"URL#8590504"
+},
+{
+"@score":"1",
+"@id":"8590505",
+"info":{"authors":{"author":[{"@pid":"96/4475","text":"Guy T. Almes"},{"@pid":"26/4140","text":"Cara L. Holman"}]},"title":"Edmas: An Object-Oriented, Locally Distributed Mail System.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"9","pages":"1001-1009","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/AlmesH87","doi":"10.1109/TSE.1987.233522","ee":"https://doi.org/10.1109/TSE.1987.233522","url":"https://dblp.org/rec/journals/tse/AlmesH87"},
+"url":"URL#8590505"
+},
+{
+"@score":"1",
+"@id":"8590506",
+"info":{"authors":{"author":[{"@pid":"a/GregoryRAndrews","text":"Gregory R. Andrews"},{"@pid":"s/RichardDSchlichting","text":"Richard D. Schlichting"},{"@pid":"84/5041","text":"Roger Hayes"},{"@pid":"12/6482","text":"Titus D. M. Purdin"}]},"title":"The Design of the Saguaro Distributed Operating System.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"1","pages":"104-118","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/AndrewsSHP87","doi":"10.1109/TSE.1987.232839","ee":"https://doi.org/10.1109/TSE.1987.232839","url":"https://dblp.org/rec/journals/tse/AndrewsSHP87"},
+"url":"URL#8590506"
+},
+{
+"@score":"1",
+"@id":"8590507",
+"info":{"authors":{"author":{"@pid":"08/2084","text":"Mark A. Ardis"}},"title":"The Evolution of Wang Institute&apos;s Master of Software Engineering Program.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"11","pages":"1149-1155","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Ardis87","doi":"10.1109/TSE.1987.232863","ee":"https://doi.org/10.1109/TSE.1987.232863","url":"https://dblp.org/rec/journals/tse/Ardis87"},
+"url":"URL#8590507"
+},
+{
+"@score":"1",
+"@id":"8590508",
+"info":{"authors":{"author":[{"@pid":"b/RBagrodia","text":"Rajive L. Bagrodia"},{"@pid":"c/KManiChandy","text":"K. Mani Chandy"},{"@pid":"m/JayadevMisra","text":"Jayadev Misra"}]},"title":"A Message-Based Approach to Discrete-Event Simulation.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"654-665","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BagrodiaCM87","doi":"10.1109/TSE.1987.233203","ee":"https://doi.org/10.1109/TSE.1987.233203","url":"https://dblp.org/rec/journals/tse/BagrodiaCM87"},
+"url":"URL#8590508"
+},
+{
+"@score":"1",
+"@id":"8590509",
+"info":{"authors":{"author":[{"@pid":"b/VRBasili","text":"Victor R. Basili"},{"@pid":"47/3137","text":"Richard W. Selby"}]},"title":"Comparing the Effectiveness of Software Testing Strategies.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1278-1296","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BasiliS87","doi":"10.1109/TSE.1987.232881","ee":"https://doi.org/10.1109/TSE.1987.232881","url":"https://dblp.org/rec/journals/tse/BasiliS87"},
+"url":"URL#8590509"
+},
+{
+"@score":"1",
+"@id":"8590510",
+"info":{"authors":{"author":[{"@pid":"64/3616","text":"Salah Bendifallah"},{"@pid":"s/WaltScacchi","text":"Walt Scacchi"}]},"title":"Understanding Software Maintenance Work.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"3","pages":"311-323","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BendifallahS87","doi":"10.1109/TSE.1987.233162","ee":"https://doi.org/10.1109/TSE.1987.233162","url":"https://dblp.org/rec/journals/tse/BendifallahS87"},
+"url":"URL#8590510"
+},
+{
+"@score":"1",
+"@id":"8590511",
+"info":{"authors":{"author":{"@pid":"72/4150","text":"Neal M. Bengtson"}},"title":"Measuring Errors in Operational Analysis Assumptions.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"767-776","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Bengtson87","doi":"10.1109/TSE.1987.233488","ee":"https://doi.org/10.1109/TSE.1987.233488","url":"https://dblp.org/rec/journals/tse/Bengtson87"},
+"url":"URL#8590511"
+},
+{
+"@score":"1",
+"@id":"8590512",
+"info":{"authors":{"author":[{"@pid":"84/2910","text":"Jon Louis Bentley"},{"@pid":"92/2238","text":"John A. Dallen"}]},"title":"Exercises in Software Design.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"11","pages":"1164-1169","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BentleyD87","doi":"10.1109/TSE.1987.232865","ee":"https://doi.org/10.1109/TSE.1987.232865","url":"https://dblp.org/rec/journals/tse/BentleyD87"},
+"url":"URL#8590512"
+},
+{
+"@score":"1",
+"@id":"8590513",
+"info":{"authors":{"author":{"@pid":"07/5447","text":"Daniel M. Berry"}},"title":"Towards a Formal Basis for the Formal Development Method and the Ina Jo Specification Language.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"184-201","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Berry87","doi":"10.1109/TSE.1987.232891","ee":"https://doi.org/10.1109/TSE.1987.232891","url":"https://dblp.org/rec/journals/tse/Berry87"},
+"url":"URL#8590513"
+},
+{
+"@score":"1",
+"@id":"8590514",
+"info":{"authors":{"author":[{"@pid":"b/BNBershad","text":"Brian N. Bershad"},{"@pid":"94/6719","text":"Dennis T. Ching"},{"@pid":"l/EDLazowska","text":"Edward D. Lazowska"},{"@pid":"28/2782","text":"Jan Sanislo"},{"@pid":"12/359","text":"Michael F. Schwartz"}]},"title":"A Remote Procedure Call Facility for Interconnecting Heterogeneous Computer Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"8","pages":"880-894","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BershadCLSS87","doi":"10.1109/TSE.1987.233507","ee":"https://doi.org/10.1109/TSE.1987.233507","url":"https://dblp.org/rec/journals/tse/BershadCLSS87"},
+"url":"URL#8590514"
+},
+{
+"@score":"1",
+"@id":"8590515",
+"info":{"authors":{"author":[{"@pid":"b/SomenathBiswas","text":"Somenath Biswas"},{"@pid":"81/5698","text":"V. Rajaraman"}]},"title":"An Algorithm to Decide Feasibility of Linear Integer Constraints Occurring in Decision Tables.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1340-1347","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BiswasR87","doi":"10.1109/TSE.1987.233144","ee":"https://doi.org/10.1109/TSE.1987.233144","url":"https://dblp.org/rec/journals/tse/BiswasR87"},
+"url":"URL#8590515"
+},
+{
+"@score":"1",
+"@id":"8590516",
+"info":{"authors":{"author":[{"@pid":"b/APBlack","text":"Andrew P. Black"},{"@pid":"40/920","text":"Norman C. Hutchinson"},{"@pid":"95/1442","text":"Eric Jul"},{"@pid":"l/HenryMLevy","text":"Henry M. Levy"},{"@pid":"c/LarryCarter","text":"Larry Carter"}]},"title":"Distribution and Abstract Types in Emerald.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"1","pages":"65-76","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BlackHJLC87","doi":"10.1109/TSE.1987.232836","ee":"https://doi.org/10.1109/TSE.1987.232836","url":"https://dblp.org/rec/journals/tse/BlackHJLC87"},
+"url":"URL#8590516"
+},
+{
+"@score":"1",
+"@id":"8590517",
+"info":{"authors":{"author":{"@pid":"54/107","text":"Bruce I. Blum"}},"title":"A Paradigm for Developing Information Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"432-439","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Blum87","doi":"10.1109/TSE.1987.233180","ee":"https://doi.org/10.1109/TSE.1987.233180","url":"https://dblp.org/rec/journals/tse/Blum87"},
+"url":"URL#8590517"
+},
+{
+"@score":"1",
+"@id":"8590518",
+"info":{"authors":{"author":[{"@pid":"b/GvBochmann","text":"Gregor von Bochmann"},{"@pid":"59/52","text":"George Walter Gerber"},{"@pid":"41/6962","text":"Jean-Marc Serre"}]},"title":"Semiautomatic Implementation of Communication Protocols.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"9","pages":"989-1000","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BochmannGS87","doi":"10.1109/TSE.1987.233521","ee":"https://doi.org/10.1109/TSE.1987.233521","url":"https://dblp.org/rec/journals/tse/BochmannGS87"},
+"url":"URL#8590518"
+},
+{
+"@score":"1",
+"@id":"8590519",
+"info":{"authors":{"author":[{"@pid":"b/GvBochmann","text":"Gregor von Bochmann"},{"@pid":"00/851","text":"Jean-Pierre Verjus"}]},"title":"Some Comments on &quot;Transition-Oriented&quot; Versus &quot;Structured&quot; Specification of Distributed Algorithms and Protocols.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"501-505","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BochmannV87","doi":"10.1109/TSE.1987.233188","ee":"https://doi.org/10.1109/TSE.1987.233188","url":"https://dblp.org/rec/journals/tse/BochmannV87"},
+"url":"URL#8590519"
+},
+{
+"@score":"1",
+"@id":"8590520",
+"info":{"authors":{"author":[{"@pid":"01/3107","text":"Claude Boksenbaum"},{"@pid":"09/2345","text":"Michèle Cart"},{"@pid":"08/3501","text":"Jean Ferrié"},{"@pid":"89/2400","text":"Jean-François Pons"}]},"title":"Concurrent Certifications by Intervals of Timestamps in Distributed Database Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"409-419","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BoksenbaumCFP87","doi":"10.1109/TSE.1987.233178","ee":"https://doi.org/10.1109/TSE.1987.233178","url":"https://dblp.org/rec/journals/tse/BoksenbaumCFP87"},
+"url":"URL#8590520"
+},
+{
+"@score":"1",
+"@id":"8590521",
+"info":{"authors":{"author":[{"@pid":"22/2067","text":"James E. Burns"},{"@pid":"r/ELRobertson","text":"Edward L. Robertson"}]},"title":"Two Complementary Course Sequences on the Design and Implementation of Software Products.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"11","pages":"1170-1175","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BurnsR87","doi":"10.1109/TSE.1987.232866","ee":"https://doi.org/10.1109/TSE.1987.232866","url":"https://dblp.org/rec/journals/tse/BurnsR87"},
+"url":"URL#8590521"
+},
+{
+"@score":"1",
+"@id":"8590522",
+"info":{"authors":{"author":[{"@pid":"b/FWBurton","text":"F. Warren Burton"},{"@pid":"53/3342","text":"Dieter Maurer"},{"@pid":"97/3256","text":"Hans-Georg Oberhauser"},{"@pid":"w/ReinhardWilhelm","text":"Reinhard Wilhelm"}]},"title":"A Space-Efficient Optimization of Call-by-Need.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"636-642","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/BurtonMOW87","doi":"10.1109/TSE.1987.233474","ee":"https://doi.org/10.1109/TSE.1987.233474","url":"https://dblp.org/rec/journals/tse/BurtonMOW87"},
+"url":"URL#8590522"
+},
+{
+"@score":"1",
+"@id":"8590523",
+"info":{"authors":{"author":[{"@pid":"99/2753","text":"David N. Card"},{"@pid":"70/731","text":"Frank E. McGarry"},{"@pid":"91/1602","text":"Gerald T. Page"}]},"title":"Evaluating Software Engineering Technologies.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"845-851","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/CardMP87","doi":"10.1109/TSE.1987.233495","ee":"https://doi.org/10.1109/TSE.1987.233495","url":"https://dblp.org/rec/journals/tse/CardMP87"},
+"url":"URL#8590523"
+},
+{
+"@score":"1",
+"@id":"8590524",
+"info":{"authors":{"author":{"@pid":"31/3455","text":"Michael J. Carey 0001"}},"title":"Improving the Performance of an Optimistic Concurrency Control Algorithm Through Timestamps and Versions.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"746-760","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Carey87","doi":"10.1109/TSE.1987.233479","ee":"https://doi.org/10.1109/TSE.1987.233479","url":"https://dblp.org/rec/journals/tse/Carey87"},
+"url":"URL#8590524"
+},
+{
+"@score":"1",
+"@id":"8590525",
+"info":{"authors":{"author":[{"@pid":"83/6748","text":"John C. Cherniavsky"},{"@pid":"s/CarlHSmith","text":"Carl H. Smith 0001"}]},"title":"A Recursion Theoretic Approach to Program Testing.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"777-784","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/CherniavskyS87","doi":"10.1109/TSE.1987.233489","ee":"https://doi.org/10.1109/TSE.1987.233489","url":"https://dblp.org/rec/journals/tse/CherniavskyS87"},
+"url":"URL#8590525"
+},
+{
+"@score":"1",
+"@id":"8590526",
+"info":{"authors":{"author":[{"@pid":"32/6999","text":"Y. H. Chin"},{"@pid":"16/1610","text":"Weng-Ling Peng"}]},"title":"An Evaluation of Two New Inference Control Methods.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1329-1339","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/ChinP87","doi":"10.1109/TSE.1987.233143","ee":"https://doi.org/10.1109/TSE.1987.233143","url":"https://dblp.org/rec/journals/tse/ChinP87"},
+"url":"URL#8590526"
+},
+{
+"@score":"1",
+"@id":"8590527",
+"info":{"authors":{"author":[{"@pid":"c/FrancisYLChin","text":"Francis Y. L. Chin"},{"@pid":"89/1998","text":"K. V. S. Ramarao"}]},"title":"An Information-Based Model for Failure-Handling in Distributed Database Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"420-431","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/ChinR87","doi":"10.1109/TSE.1987.233179","ee":"https://doi.org/10.1109/TSE.1987.233179","url":"https://dblp.org/rec/journals/tse/ChinR87"},
+"url":"URL#8590527"
+},
+{
+"@score":"1",
+"@id":"8590528",
+"info":{"authors":{"author":{"@pid":"48/1386","text":"Takeshi Chusho"}},"title":"Test Data Selection and Quality Estimation Based on the Concept of Esssential Branches for Path Testing.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"5","pages":"509-517","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Chusho87","doi":"10.1109/TSE.1987.233196","ee":"https://doi.org/10.1109/TSE.1987.233196","url":"https://dblp.org/rec/journals/tse/Chusho87"},
+"url":"URL#8590528"
+},
+{
+"@score":"1",
+"@id":"8590529",
+"info":{"authors":{"author":[{"@pid":"58/2164","text":"Israel Cidon"},{"@pid":"00/5350","text":"Jeffrey M. Jaffe"},{"@pid":"s/MosheSidi","text":"Moshe Sidi"}]},"title":"Local Distributed Deadlock Detection by Cycle Detection and Clustering.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"1","pages":"3-14","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/CidonJS87","doi":"10.1109/TSE.1987.232560","ee":"https://doi.org/10.1109/TSE.1987.232560","url":"https://dblp.org/rec/journals/tse/CidonJS87"},
+"url":"URL#8590529"
+},
+{
+"@score":"1",
+"@id":"8590530",
+"info":{"authors":{"author":{"@pid":"42/1261","text":"Yogen K. Dalal"}},"title":"A Distributed Algorithm for Constructing Minimal Spanning Trees.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"3","pages":"398-405","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Dalal87","doi":"10.1109/TSE.1987.233171","ee":"https://doi.org/10.1109/TSE.1987.233171","url":"https://dblp.org/rec/journals/tse/Dalal87"},
+"url":"URL#8590530"
+},
+{
+"@score":"1",
+"@id":"8590531",
+"info":{"authors":{"author":[{"@pid":"d/SajalKDas","text":"Sajal K. Das 0001"},{"@pid":"32/4964","text":"V. K. Agrawal"},{"@pid":"s/DilipSarkar","text":"Dilip Sarkar"},{"@pid":"54/3051","text":"Lalit M. Patnaik"},{"@pid":"63/6516","text":"Prem Shankar Goel"}]},"title":"Reflexive Incidence Matrix (RIM) Representation of Petri Nets.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"643-653","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/DasASPG87","doi":"10.1109/TSE.1987.233202","ee":"https://doi.org/10.1109/TSE.1987.233202","url":"https://dblp.org/rec/journals/tse/DasASPG87"},
+"url":"URL#8590531"
+},
+{
+"@score":"1",
+"@id":"8590532",
+"info":{"authors":{"author":{"@pid":"27/705","text":"Colin M. Davidson"}},"title":"A Note on Concurrent Programming Control.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"865-866","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Davidson87","doi":"10.1109/TSE.1987.233498","ee":"https://doi.org/10.1109/TSE.1987.233498","url":"https://dblp.org/rec/journals/tse/Davidson87"},
+"url":"URL#8590532"
+},
+{
+"@score":"1",
+"@id":"8590533",
+"info":{"authors":{"author":[{"@pid":"d/DJDeWitt","text":"David J. DeWitt"},{"@pid":"f/RAFinkel","text":"Raphael A. Finkel"},{"@pid":"s/MarvinHSolomon","text":"Marvin H. Solomon"}]},"title":"The Crystal Multicomputer: Design and Implementation Experience.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"8","pages":"953-966","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/DeWittFS87","doi":"10.1109/TSE.1987.233513","ee":"https://doi.org/10.1109/TSE.1987.233513","url":"https://dblp.org/rec/journals/tse/DeWittFS87"},
+"url":"URL#8590533"
+},
+{
+"@score":"1",
+"@id":"8590534",
+"info":{"authors":{"author":[{"@pid":"42/3495","text":"S. Misbah Deen"},{"@pid":"13/2663","text":"R. R. Amin"},{"@pid":"90/2958","text":"Malcolm C. Taylor"}]},"title":"Data Integration in Distributed Databases.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"860-864","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/DeenAT87","doi":"10.1109/TSE.1987.233497","ee":"https://doi.org/10.1109/TSE.1987.233497","url":"https://dblp.org/rec/journals/tse/DeenAT87"},
+"url":"URL#8590534"
+},
+{
+"@score":"1",
+"@id":"8590535",
+"info":{"authors":{"author":{"@pid":"d/DorothyEDenning","text":"Dorothy E. Denning"}},"title":"An Intrusion-Detection Model.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"222-232","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Denning87","doi":"10.1109/TSE.1987.232894","ee":"https://doi.org/10.1109/TSE.1987.232894","url":"https://dblp.org/rec/journals/tse/Denning87"},
+"url":"URL#8590535"
+},
+{
+"@score":"1",
+"@id":"8590536",
+"info":{"authors":{"author":[{"@pid":"d/DorothyEDenning","text":"Dorothy E. Denning"},{"@pid":"a/SGAkl","text":"Selim G. Akl"},{"@pid":"78/6085","text":"Mark R. Heckman"},{"@pid":"66/3816","text":"Teresa F. Lunt"},{"@pid":"13/4481","text":"Matthew Morgenstern"},{"@pid":"n/PeterGNeumann","text":"Peter G. Neumann"},{"@pid":"65/3376","text":"Roger R. Schell"}]},"title":"Views for Multilevel Database Security.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"129-140","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/DenningAHLMNS87","doi":"10.1109/TSE.1987.232889","ee":"https://doi.org/10.1109/TSE.1987.232889","url":"https://dblp.org/rec/journals/tse/DenningAHLMNS87"},
+"url":"URL#8590536"
+},
+{
+"@score":"1",
+"@id":"8590537",
+"info":{"authors":{"author":{"@pid":"e/DeborahEstrin","text":"Deborah Estrin"}},"title":"Controls for Interorganization Networks.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"249-261","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Estrin87","doi":"10.1109/TSE.1987.233149","ee":"https://doi.org/10.1109/TSE.1987.233149","url":"https://dblp.org/rec/journals/tse/Estrin87"},
+"url":"URL#8590537"
+},
+{
+"@score":"1",
+"@id":"8590538",
+"info":{"authors":{"author":[{"@pid":"70/4536","text":"Abdel Aziz Farrag"},{"@pid":"o/MTamerOzsu","text":"M. Tamer Özsu"}]},"title":"Towards a General Concurrency Control Algorithm for Database Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"10","pages":"1073-1079","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/FarragO87","doi":"10.1109/TSE.1987.232849","ee":"https://doi.org/10.1109/TSE.1987.232849","url":"https://dblp.org/rec/journals/tse/FarragO87"},
+"url":"URL#8590538"
+},
+{
+"@score":"1",
+"@id":"8590539",
+"info":{"authors":{"author":[{"@pid":"57/2645","text":"Kay-Ulrich Felgentreu"},{"@pid":"61/2132","text":"Wolfram-Manfred Lippe"},{"@pid":"37/864","text":"Friedemann H. Simon"}]},"title":"Optimizing Static Scope Lisp by Repetitive Interpretation of Recursive Function Calls.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"628-635","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/FelgentreuLS87","doi":"10.1109/TSE.1987.233473","ee":"https://doi.org/10.1109/TSE.1987.233473","url":"https://dblp.org/rec/journals/tse/FelgentreuLS87"},
+"url":"URL#8590539"
+},
+{
+"@score":"1",
+"@id":"8590540",
+"info":{"authors":{"author":{"@pid":"f/NormanYFoo","text":"Norman Y. Foo"}},"title":"Algebraic Specifications as Solutions of Implementation Equations.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1364-1369","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Foo87","doi":"10.1109/TSE.1987.233146","ee":"https://doi.org/10.1109/TSE.1987.233146","url":"https://dblp.org/rec/journals/tse/Foo87"},
+"url":"URL#8590540"
+},
+{
+"@score":"1",
+"@id":"8590541",
+"info":{"authors":{"author":{"@pid":"f/PeterFreeman","text":"Peter Freeman 0001"}},"title":"A Conceptual Analysis of the Draco Approach to Constructing Software Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"830-844","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Freeman87","doi":"10.1109/TSE.1987.233494","ee":"https://doi.org/10.1109/TSE.1987.233494","url":"https://dblp.org/rec/journals/tse/Freeman87"},
+"url":"URL#8590541"
+},
+{
+"@score":"1",
+"@id":"8590542",
+"info":{"authors":{"author":{"@pid":"f/PeterFreeman","text":"Peter Freeman 0001"}},"title":"Essential Elements of Software Engineering Education Revisited.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"11","pages":"1143-1148","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Freeman87a","doi":"10.1109/TSE.1987.232862","ee":"https://doi.org/10.1109/TSE.1987.232862","url":"https://dblp.org/rec/journals/tse/Freeman87a"},
+"url":"URL#8590542"
+},
+{
+"@score":"1",
+"@id":"8590543",
+"info":{"authors":{"author":[{"@pid":"f/WKentFuchs","text":"W. Kent Fuchs"},{"@pid":"85/3566","text":"Kun-Lung Wu"},{"@pid":"a/JacobAAbraham","text":"Jacob A. Abraham"}]},"title":"Comparison and Diagnosis of Large Replicated Files.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"1","pages":"15-22","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/FuchsWA87","doi":"10.1109/TSE.1987.232561","ee":"https://doi.org/10.1109/TSE.1987.232561","url":"https://dblp.org/rec/journals/tse/FuchsWA87"},
+"url":"URL#8590543"
+},
+{
+"@score":"1",
+"@id":"8590544",
+"info":{"authors":{"author":[{"@pid":"g/JohnDGannon","text":"John D. Gannon"},{"@pid":"h/RichardGHamlet","text":"Richard G. Hamlet"},{"@pid":"95/5254","text":"Harlan D. Mills"}]},"title":"Theory of Modules.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"820-829","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/GannonHM87","doi":"10.1109/TSE.1987.233493","ee":"https://doi.org/10.1109/TSE.1987.233493","url":"https://dblp.org/rec/journals/tse/GannonHM87"},
+"url":"URL#8590544"
+},
+{
+"@score":"1",
+"@id":"8590545",
+"info":{"authors":{"author":{"@pid":"g/PhillipBGibbons","text":"Phillip B. Gibbons"}},"title":"A Stub Generator for Multilanguage RPC in Heterogeneous Environments.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"1","pages":"77-87","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Gibbons87","doi":"10.1109/TSE.1987.232837","ee":"https://doi.org/10.1109/TSE.1987.232837","url":"https://dblp.org/rec/journals/tse/Gibbons87"},
+"url":"URL#8590545"
+},
+{
+"@score":"1",
+"@id":"8590546",
+"info":{"authors":{"author":{"@pid":"32/1381","text":"C. Gray Girling"}},"title":"Covert Channels in LAN&apos;s.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"292-296","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Girling87","doi":"10.1109/TSE.1987.233153","ee":"https://doi.org/10.1109/TSE.1987.233153","url":"https://dblp.org/rec/journals/tse/Girling87"},
+"url":"URL#8590546"
+},
+{
+"@score":"1",
+"@id":"8590547",
+"info":{"authors":{"author":[{"@pid":"20/2659","text":"Virgil D. Gligor"},{"@pid":"03/1178","text":"C. Sekar Chandersekaran"},{"@pid":"18/3219","text":"Robert S. Chapman"},{"@pid":"13/6810","text":"Leslie J. Dotterer"},{"@pid":"01/6516","text":"Matthew S. Hecht"},{"@pid":"38/2504","text":"Wen-Der Jiang"},{"@pid":"87/4340","text":"Abhai Johri"},{"@pid":"99/6785","text":"Gary L. Luckenbaugh"},{"@pid":"71/3026","text":"N. Vasudevan"}]},"title":"Design and Implementation of Secure Xenix.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"208-221","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/GligorCCDHJJLV87","doi":"10.1109/TSE.1987.232893","ee":"https://doi.org/10.1109/TSE.1987.232893","url":"https://dblp.org/rec/journals/tse/GligorCCDHJJLV87"},
+"url":"URL#8590547"
+},
+{
+"@score":"1",
+"@id":"8590548",
+"info":{"authors":{"author":[{"@pid":"20/2659","text":"Virgil D. Gligor"},{"@pid":"03/1178","text":"C. Sekar Chandersekaran"},{"@pid":"38/2504","text":"Wen-Der Jiang"},{"@pid":"87/4340","text":"Abhai Johri"},{"@pid":"99/6785","text":"Gary L. Luckenbaugh"},{"@pid":"90/314","text":"L. Edward Reich"}]},"title":"A New Security Testing Method and Its Application to the Secure Xenix Kernel.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"169-183","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/GligorCJJLR87","doi":"10.1109/TSE.1987.232890","ee":"https://doi.org/10.1109/TSE.1987.232890","url":"https://dblp.org/rec/journals/tse/GligorCJJLR87"},
+"url":"URL#8590548"
+},
+{
+"@score":"1",
+"@id":"8590549",
+"info":{"authors":{"author":[{"@pid":"59/3612","text":"Vijay Gurbaxani"},{"@pid":"87/1537","text":"Haim Mendelson"}]},"title":"Software and Hardware in Data Processing Budgets.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"9","pages":"1010-1017","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/GurbaxaniM87","doi":"10.1109/TSE.1987.233523","ee":"https://doi.org/10.1109/TSE.1987.233523","url":"https://dblp.org/rec/journals/tse/GurbaxaniM87"},
+"url":"URL#8590549"
+},
+{
+"@score":"1",
+"@id":"8590550",
+"info":{"authors":{"author":[{"@pid":"20/1155","text":"J. Thomas Haigh"},{"@pid":"k/RAKemmerer","text":"Richard A. Kemmerer"},{"@pid":"66/4447","text":"John McHugh"},{"@pid":"10/247","text":"William D. Young"}]},"title":"An Experience Using Two Covert Channel Analysis Techniques on a Real System Design.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"157-168","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/HaighKMY87","doi":"10.1109/TSE.1987.226479","ee":"https://doi.org/10.1109/TSE.1987.226479","url":"https://dblp.org/rec/journals/tse/HaighKMY87"},
+"url":"URL#8590550"
+},
+{
+"@score":"1",
+"@id":"8590551",
+"info":{"authors":{"author":[{"@pid":"20/1155","text":"J. Thomas Haigh"},{"@pid":"10/247","text":"William D. Young"}]},"title":"Extending the Noninterference Version of MLS for SAT.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"141-150","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/HaighY87","doi":"10.1109/TSE.1987.226478","ee":"https://doi.org/10.1109/TSE.1987.226478","url":"https://dblp.org/rec/journals/tse/HaighY87"},
+"url":"URL#8590551"
+},
+{
+"@score":"1",
+"@id":"8590552",
+"info":{"authors":{"author":[{"@pid":"83/5257","text":"J. Daniel Halpern"},{"@pid":"06/503","text":"Sam Owre"},{"@pid":"85/938","text":"Norman Proctor"},{"@pid":"94/6950","text":"William F. Wilson"}]},"title":"Muse - A Computer Assisted Verification System.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"151-156","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/HalpernOPW87","doi":"10.1109/TSE.1987.226477","ee":"https://doi.org/10.1109/TSE.1987.226477","url":"https://dblp.org/rec/journals/tse/HalpernOPW87"},
+"url":"URL#8590552"
+},
+{
+"@score":"1",
+"@id":"8590553",
+"info":{"authors":{"author":[{"@pid":"84/5041","text":"Roger Hayes"},{"@pid":"s/RichardDSchlichting","text":"Richard D. Schlichting"}]},"title":"Facilitating Mixed Language Programming in Distributed Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1254-1264","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/HayesS87","doi":"10.1109/TSE.1987.232879","ee":"https://doi.org/10.1109/TSE.1987.232879","url":"https://dblp.org/rec/journals/tse/HayesS87"},
+"url":"URL#8590553"
+},
+{
+"@score":"1",
+"@id":"8590554",
+"info":{"authors":{"author":[{"@pid":"h/MarkAHolliday","text":"Mark A. Holliday"},{"@pid":"v/MaryKVernon","text":"Mary K. Vernon"}]},"title":"A Generalized Times Petri Net Model for Performance Analysis.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1297-1310","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/HollidayV87","doi":"10.1109/TSE.1987.233141","ee":"https://doi.org/10.1109/TSE.1987.233141","url":"https://dblp.org/rec/journals/tse/HollidayV87"},
+"url":"URL#8590554"
+},
+{
+"@score":"1",
+"@id":"8590555",
+"info":{"authors":{"author":{"@pid":"h/GerardJHolzmann","text":"Gerard J. Holzmann"}},"title":"Automated Protocol Validation in Argos:  Assertion Proving and Scatter Searching.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"683-696","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Holzmann87","doi":"10.1109/TSE.1987.233206","ee":"https://doi.org/10.1109/TSE.1987.233206","url":"https://dblp.org/rec/journals/tse/Holzmann87"},
+"url":"URL#8590555"
+},
+{
+"@score":"1",
+"@id":"8590556",
+"info":{"authors":{"author":{"@pid":"39/1500","text":"Hemant K. Jain 0001"}},"title":"A Comprehensive Model for the Design of Distributed Computer Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"10","pages":"1092-1104","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Jain87","doi":"10.1109/TSE.1987.232851","ee":"https://doi.org/10.1109/TSE.1987.232851","url":"https://dblp.org/rec/journals/tse/Jain87"},
+"url":"URL#8590556"
+},
+{
+"@score":"1",
+"@id":"8590557",
+"info":{"authors":{"author":[{"@pid":"00/2041","text":"Pradeep Jain"},{"@pid":"l/SimonSLam","text":"Simon S. Lam"}]},"title":"Modeling and Verification of Real-Time Protocols for Broadcast Networks.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"8","pages":"924-937","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/JainL87","doi":"10.1109/TSE.1987.233511","ee":"https://doi.org/10.1109/TSE.1987.233511","url":"https://dblp.org/rec/journals/tse/JainL87"},
+"url":"URL#8590557"
+},
+{
+"@score":"1",
+"@id":"8590558",
+"info":{"authors":{"author":{"@pid":"j/SushilJajodia","text":"Sushil Jajodia"}},"title":"An Extension of &quot;Representative Instances and gamma-Acyclic Relational Schemes&quot;.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"9","pages":"1047-1048","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Jajodia87","doi":"10.1109/TSE.1987.233792","ee":"https://doi.org/10.1109/TSE.1987.233792","url":"https://dblp.org/rec/journals/tse/Jajodia87"},
+"url":"URL#8590558"
+},
+{
+"@score":"1",
+"@id":"8590559",
+"info":{"authors":{"author":[{"@pid":"j/SushilJajodia","text":"Sushil Jajodia"},{"@pid":"57/778","text":"Frederick N. Springsteel"}]},"title":"Construction of Universal Instances for Loop-Free Network Databases Using a Join-Like Operation.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"811-819","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/JajodiaS87","doi":"10.1109/TSE.1987.233492","ee":"https://doi.org/10.1109/TSE.1987.233492","url":"https://dblp.org/rec/journals/tse/JajodiaS87"},
+"url":"URL#8590559"
+},
+{
+"@score":"1",
+"@id":"8590560",
+"info":{"authors":{"author":{"@pid":"99/2957","text":"D. Ross Jeffery"}},"title":"Time-Sensitive Cost Models in the Commercial MIS Environment.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"852-859","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Jeffery87","doi":"10.1109/TSE.1987.233496","ee":"https://doi.org/10.1109/TSE.1987.233496","url":"https://dblp.org/rec/journals/tse/Jeffery87"},
+"url":"URL#8590560"
+},
+{
+"@score":"1",
+"@id":"8590561",
+"info":{"authors":{"author":[{"@pid":"j/WiebrendeJonge","text":"Wiebren de Jonge"},{"@pid":"t/AndrewSTanenbaum","text":"Andrew S. Tanenbaum"},{"@pid":"r/RPvandeRiet","text":"Reind P. van de Riet"}]},"title":"Two Access Methods Using Compact Binary Trees.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"799-810","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/JongeTR87","doi":"10.1109/TSE.1987.233491","ee":"https://doi.org/10.1109/TSE.1987.233491","url":"https://dblp.org/rec/journals/tse/JongeTR87"},
+"url":"URL#8590561"
+},
+{
+"@score":"1",
+"@id":"8590562",
+"info":{"authors":{"author":[{"@pid":"71/6910","text":"Dennis G. Kafura"},{"@pid":"07/243","text":"Geereddy R. Reddy"}]},"title":"The Use of Software Complexity Metrics in Software Maintenance.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"3","pages":"335-343","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/KafuraR87","doi":"10.1109/TSE.1987.233164","ee":"https://doi.org/10.1109/TSE.1987.233164","url":"https://dblp.org/rec/journals/tse/KafuraR87"},
+"url":"URL#8590562"
+},
+{
+"@score":"1",
+"@id":"8590563",
+"info":{"authors":{"author":[{"@pid":"33/4788","text":"Richard Y. Kain"},{"@pid":"04/4402","text":"Carl E. Landwehr"}]},"title":"On Access Checking in Capability-Based Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"202-207","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/KainL87","doi":"10.1109/TSE.1987.232892","ee":"https://doi.org/10.1109/TSE.1987.232892","url":"https://dblp.org/rec/journals/tse/KainL87"},
+"url":"URL#8590563"
+},
+{
+"@score":"1",
+"@id":"8590564",
+"info":{"authors":{"author":[{"@pid":"29/4437","text":"Yogeesh H. Kamath"},{"@pid":"83/4594","text":"Manton M. Matthews"}]},"title":"Implementation of an FP-Shell.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"5","pages":"532-539","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/KamathM87","doi":"10.1109/TSE.1987.233198","ee":"https://doi.org/10.1109/TSE.1987.233198","url":"https://dblp.org/rec/journals/tse/KamathM87"},
+"url":"URL#8590564"
+},
+{
+"@score":"1",
+"@id":"8590565",
+"info":{"authors":{"author":[{"@pid":"k/ShmuelKatz","text":"Shmuel Katz"},{"@pid":"s/OShmueli","text":"Oded Shmueli"}]},"title":"Cooperative Distributed Algorithms for Dynamic Cycle Prevention.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"5","pages":"540-552","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/KatzS87","doi":"10.1109/TSE.1987.233199","ee":"https://doi.org/10.1109/TSE.1987.233199","url":"https://dblp.org/rec/journals/tse/KatzS87"},
+"url":"URL#8590565"
+},
+{
+"@score":"1",
+"@id":"8590566",
+"info":{"authors":{"author":[{"@pid":"k/KrishnaMKavi","text":"Krishna M. Kavi"},{"@pid":"b/BillPBuckles","text":"Bill P. Buckles"},{"@pid":"41/2693","text":"U. Narayan Bhat"}]},"title":"Isomorphisms Between Petri Nets and Dataflow Graphs.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"10","pages":"1127-1134","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/KaviBB87","doi":"10.1109/TSE.1987.232854","ee":"https://doi.org/10.1109/TSE.1987.232854","url":"https://dblp.org/rec/journals/tse/KaviBB87"},
+"url":"URL#8590566"
+},
+{
+"@score":"1",
+"@id":"8590567",
+"info":{"authors":{"author":[{"@pid":"87/4375","text":"John C. Knight"},{"@pid":"69/3085","text":"John I. A. Urquhart"}]},"title":"On the Implementation and Use of Ada on Fault-Tolerant Distributed Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"5","pages":"553-563","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/KnightU87","doi":"10.1109/TSE.1987.233200","ee":"https://doi.org/10.1109/TSE.1987.233200","url":"https://dblp.org/rec/journals/tse/KnightU87"},
+"url":"URL#8590567"
+},
+{
+"@score":"1",
+"@id":"8590568",
+"info":{"authors":{"author":[{"@pid":"52/623","text":"Richard Koo"},{"@pid":"t/SamToueg","text":"Sam Toueg"}]},"title":"Checkpointing and Rollback-Recovery for Distributed Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"1","pages":"23-31","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/KooT87","doi":"10.1109/TSE.1987.232562","ee":"https://doi.org/10.1109/TSE.1987.232562","url":"https://dblp.org/rec/journals/tse/KooT87"},
+"url":"URL#8590568"
+},
+{
+"@score":"1",
+"@id":"8590569",
+"info":{"authors":{"author":[{"@pid":"69/404","text":"Jonah Z. Lavi"},{"@pid":"95/2627","text":"Moshe I. Ben-Porat"},{"@pid":"94/6482","text":"Amram Ben-David"}]},"title":"IAI Corporate Software Engineering Training and Education Program.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"11","pages":"1207-1216","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/LaviBB87","doi":"10.1109/TSE.1987.232871","ee":"https://doi.org/10.1109/TSE.1987.232871","url":"https://dblp.org/rec/journals/tse/LaviBB87"},
+"url":"URL#8590569"
+},
+{
+"@score":"1",
+"@id":"8590570",
+"info":{"authors":{"author":{"@pid":"72/5311","text":"Tony T. Lee"}},"title":"An Information-Theoretic Analysis of Relational Databases - Part I: Data Dependencies and Information Metric.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"10","pages":"1049-1061","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Lee87","doi":"10.1109/TSE.1987.232847","ee":"https://doi.org/10.1109/TSE.1987.232847","url":"https://dblp.org/rec/journals/tse/Lee87"},
+"url":"URL#8590570"
+},
+{
+"@score":"1",
+"@id":"8590571",
+"info":{"authors":{"author":{"@pid":"72/5311","text":"Tony T. Lee"}},"title":"An Information-Theoretic Analysis of Relational Databases - Part II: Information Structures of Database Schemas.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"10","pages":"1061-1072","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Lee87a","doi":"10.1109/TSE.1987.232848","ee":"https://doi.org/10.1109/TSE.1987.232848","url":"https://dblp.org/rec/journals/tse/Lee87a"},
+"url":"URL#8590571"
+},
+{
+"@score":"1",
+"@id":"8590572",
+"info":{"authors":{"author":[{"@pid":"84/2770","text":"Pei-Jyun Leu"},{"@pid":"b/BKBhargava","text":"Bharat K. Bhargava"}]},"title":"Multidimensional Timestamp Protocols for Concurrency Control.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1238-1253","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/LeuB87","doi":"10.1109/TSE.1987.232878","ee":"https://doi.org/10.1109/TSE.1987.232878","url":"https://dblp.org/rec/journals/tse/LeuB87"},
+"url":"URL#8590572"
+},
+{
+"@score":"1",
+"@id":"8590573",
+"info":{"authors":{"author":[{"@pid":"l/HaretonKNLeung","text":"Hareton K. N. Leung"},{"@pid":"65/3369","text":"Hassan K. Reghbati"}]},"title":"Comments on Program Slicing.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1370-1371","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/LeungR87","doi":"10.1109/TSE.1987.233147","ee":"https://doi.org/10.1109/TSE.1987.233147","url":"https://dblp.org/rec/journals/tse/LeungR87"},
+"url":"URL#8590573"
+},
+{
+"@score":"1",
+"@id":"8590574",
+"info":{"authors":{"author":[{"@pid":"41/3922","text":"Laura M. Leventhal"},{"@pid":"03/5939","text":"Barbee T. Mynatt"}]},"title":"Components of Typical Undergraduate Software Engineering Courses: Results from a Survey.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"11","pages":"1193-1198","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/LeventhalM87","doi":"10.1109/TSE.1987.232869","ee":"https://doi.org/10.1109/TSE.1987.232869","url":"https://dblp.org/rec/journals/tse/LeventhalM87"},
+"url":"URL#8590574"
+},
+{
+"@score":"1",
+"@id":"8590575",
+"info":{"authors":{"author":[{"@pid":"l/NGLeveson","text":"Nancy G. Leveson"},{"@pid":"42/376","text":"Janice L. Stolzy"}]},"title":"Safety Analysis Using Petri Nets.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"3","pages":"386-397","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/LevesonS87","doi":"10.1109/TSE.1987.233170","ee":"https://doi.org/10.1109/TSE.1987.233170","url":"https://dblp.org/rec/journals/tse/LevesonS87"},
+"url":"URL#8590575"
+},
+{
+"@score":"1",
+"@id":"8590576",
+"info":{"authors":{"author":[{"@pid":"83/3279","text":"Hon Fung Li"},{"@pid":"38/6589","text":"W. K. Cheung"}]},"title":"An Empirical Study of Software Metrics.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"697-708","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/LiC87","doi":"10.1109/TSE.1987.233475","ee":"https://doi.org/10.1109/TSE.1987.233475","url":"https://dblp.org/rec/journals/tse/LiC87"},
+"url":"URL#8590576"
+},
+{
+"@score":"1",
+"@id":"8590577",
+"info":{"authors":{"author":[{"@pid":"54/2359","text":"Frank C. H. Lin"},{"@pid":"k/RobertMKeller","text":"Robert M. Keller"}]},"title":"The Gradient Model Load Balancing Method.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"1","pages":"32-38","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/LinK87","doi":"10.1109/TSE.1987.232563","ee":"https://doi.org/10.1109/TSE.1987.232563","url":"https://dblp.org/rec/journals/tse/LinK87"},
+"url":"URL#8590577"
+},
+{
+"@score":"1",
+"@id":"8590578",
+"info":{"authors":{"author":{"@pid":"12/3132","text":"Jan Magott"}},"title":"New NP-Complete Problems in Performance Evaluation of Concurrent Systems Using Petri Nets.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"5","pages":"578-581","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Magott87","doi":"10.1109/TSE.1987.233462","ee":"https://doi.org/10.1109/TSE.1987.233462","url":"https://dblp.org/rec/journals/tse/Magott87"},
+"url":"URL#8590578"
+},
+{
+"@score":"1",
+"@id":"8590579",
+"info":{"authors":{"author":[{"@pid":"98/5779","text":"Shigeru Masuyama"},{"@pid":"72/3560","text":"Toshihide Ibaraki"},{"@pid":"n/ShojiroNishio","text":"Shojiro Nishio"},{"@pid":"72/3440","text":"Toshiharu Hasegawa"}]},"title":"Shortest Semijoin Schedule for a Local Area Distributed Database System.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"5","pages":"602-606","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MasuyamaINH87","doi":"10.1109/TSE.1987.233465","ee":"https://doi.org/10.1109/TSE.1987.233465","url":"https://dblp.org/rec/journals/tse/MasuyamaINH87"},
+"url":"URL#8590579"
+},
+{
+"@score":"1",
+"@id":"8590580",
+"info":{"authors":{"author":{"@pid":"14/2960","text":"Raghubir N. Mathur"}},"title":"Methodology for Business System Development.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"5","pages":"593-601","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Mathur87","doi":"10.1109/TSE.1987.233464","ee":"https://doi.org/10.1109/TSE.1987.233464","url":"https://dblp.org/rec/journals/tse/Mathur87"},
+"url":"URL#8590580"
+},
+{
+"@score":"1",
+"@id":"8590581",
+"info":{"authors":{"author":[{"@pid":"80/6620","text":"Kazuo Matsumura"},{"@pid":"47/6900","text":"Hiroyuki Mizutani"},{"@pid":"10/1015","text":"Masahiko Arai"}]},"title":"An Application of Structural Modeling to Software Requirements Analysis and Design.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"461-471","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MatsumuraMA87","doi":"10.1109/TSE.1987.233182","ee":"https://doi.org/10.1109/TSE.1987.233182","url":"https://dblp.org/rec/journals/tse/MatsumuraMA87"},
+"url":"URL#8590581"
+},
+{
+"@score":"1",
+"@id":"8590582",
+"info":{"authors":{"author":{"@pid":"40/4856","text":"William M. McKeeman"}},"title":"Experience with a Software Engineering Project Course.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"11","pages":"1182-1192","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/McKeeman87","doi":"10.1109/TSE.1987.232868","ee":"https://doi.org/10.1109/TSE.1987.232868","url":"https://dblp.org/rec/journals/tse/McKeeman87"},
+"url":"URL#8590582"
+},
+{
+"@score":"1",
+"@id":"8590583",
+"info":{"authors":{"author":[{"@pid":"99/395","text":"Catherine Meadows 0001"},{"@pid":"99/479","text":"David Mutchler"}]},"title":"Matching Secrets in the Absence of a Continuously Available Trusted Authority.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"289-292","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MeadowsM87","doi":"10.1109/TSE.1987.233152","ee":"https://doi.org/10.1109/TSE.1987.233152","url":"https://dblp.org/rec/journals/tse/MeadowsM87"},
+"url":"URL#8590583"
+},
+{
+"@score":"1",
+"@id":"8590584",
+"info":{"authors":{"author":[{"@pid":"73/5168","text":"Jonathan K. Millen"},{"@pid":"96/3139","text":"Sidney C. Clark"},{"@pid":"82/2898","text":"Sheryl B. Freedman"}]},"title":"The Interrogator: Protocol Security Analysis.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"274-288","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MillenCF87","doi":"10.1109/TSE.1987.233151","ee":"https://doi.org/10.1109/TSE.1987.233151","url":"https://dblp.org/rec/journals/tse/MillenCF87"},
+"url":"URL#8590584"
+},
+{
+"@score":"1",
+"@id":"8590585",
+"info":{"authors":{"author":{"@pid":"77/103","text":"Veljko M. Milutinovic"}},"title":"A Simulation Study of the Vertical-Migration Microprocessor Architecture.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1265-1277","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Milutinovic87","doi":"10.1109/TSE.1987.232880","ee":"https://doi.org/10.1109/TSE.1987.232880","url":"https://dblp.org/rec/journals/tse/Milutinovic87"},
+"url":"URL#8590585"
+},
+{
+"@score":"1",
+"@id":"8590586",
+"info":{"authors":{"author":[{"@pid":"m/RolandMittermeir","text":"Roland T. Mittermeir"},{"@pid":"35/5133","text":"Marcus Oppitz"}]},"title":"Software Bases for the Flexible Composition of Application Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"440-460","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MittermeirO87","doi":"10.1109/TSE.1987.233181","ee":"https://doi.org/10.1109/TSE.1987.233181","url":"https://dblp.org/rec/journals/tse/MittermeirO87"},
+"url":"URL#8590586"
+},
+{
+"@score":"1",
+"@id":"8590587",
+"info":{"authors":{"author":[{"@pid":"51/2117","text":"Judy H. Moore"},{"@pid":"12/4161","text":"Gustavus J. Simmons"}]},"title":"Cycle Structure of the DES for Keys Having Palindromic (or Antipalindromic) Sequences of Round Keys.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"262-273","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MooreS87","doi":"10.1109/TSE.1987.233150","ee":"https://doi.org/10.1109/TSE.1987.233150","url":"https://dblp.org/rec/journals/tse/MooreS87"},
+"url":"URL#8590587"
+},
+{
+"@score":"1",
+"@id":"8590588",
+"info":{"authors":{"author":[{"@pid":"24/4793","text":"E. Timothy Morgan"},{"@pid":"88/1361","text":"Rami R. Razouk"}]},"title":"Interactive State-Space Analysis of Concurrent Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"10","pages":"1080-1091","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MorganR87","doi":"10.1109/TSE.1987.232850","ee":"https://doi.org/10.1109/TSE.1987.232850","url":"https://dblp.org/rec/journals/tse/MorganR87"},
+"url":"URL#8590588"
+},
+{
+"@score":"1",
+"@id":"8590589",
+"info":{"authors":{"author":{"@pid":"m/AmihaiMotro","text":"Amihai Motro"}},"title":"Superviews: Virtual Integration of Multiple Databases.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"785-798","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Motro87","doi":"10.1109/TSE.1987.233490","ee":"https://doi.org/10.1109/TSE.1987.233490","url":"https://dblp.org/rec/journals/tse/Motro87"},
+"url":"URL#8590589"
+},
+{
+"@score":"1",
+"@id":"8590590",
+"info":{"authors":{"author":[{"@pid":"82/4317","text":"Samiha Mourad"},{"@pid":"66/6184","text":"Dorothy Andrews"}]},"title":"On the Reliability of the IBM MVS/XA Operating.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"10","pages":"1135-1139","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/MouradA87","doi":"10.1109/TSE.1987.232855","ee":"https://doi.org/10.1109/TSE.1987.232855","url":"https://dblp.org/rec/journals/tse/MouradA87"},
+"url":"URL#8590590"
+},
+{
+"@score":"1",
+"@id":"8590591",
+"info":{"authors":{"author":[{"@pid":"47/1143","text":"K. Narayanaswamy"},{"@pid":"s/WaltScacchi","text":"Walt Scacchi"}]},"title":"Maintaining Configurations of Evolving Software Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"3","pages":"324-334","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/NarayanaswamyS87","doi":"10.1109/TSE.1987.233163","ee":"https://doi.org/10.1109/TSE.1987.233163","url":"https://dblp.org/rec/journals/tse/NarayanaswamyS87"},
+"url":"URL#8590591"
+},
+{
+"@score":"1",
+"@id":"8590592",
+"info":{"authors":{"author":[{"@pid":"n/JurgenNehmer","text":"Jürgen Nehmer"},{"@pid":"64/1955","text":"Dieter Haban"},{"@pid":"m/FMattern","text":"Friedemann Mattern"},{"@pid":"77/4460","text":"Dieter Wybranietz"},{"@pid":"r/HDRombach","text":"H. Dieter Rombach"}]},"title":"Key Concepts of the INCAS Multicomputer Project.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"8","pages":"913-923","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/NehmerHMWR87","doi":"10.1109/TSE.1987.233510","ee":"https://doi.org/10.1109/TSE.1987.233510","url":"https://dblp.org/rec/journals/tse/NehmerHMWR87"},
+"url":"URL#8590592"
+},
+{
+"@score":"1",
+"@id":"8590593",
+"info":{"authors":{"author":{"@pid":"93/3651","text":"Dan M. Nessett"}},"title":"Factors Affecting Distributed System Security.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"2","pages":"233-248","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Nessett87","doi":"10.1109/TSE.1987.233148","ee":"https://doi.org/10.1109/TSE.1987.233148","url":"https://dblp.org/rec/journals/tse/Nessett87"},
+"url":"URL#8590593"
+},
+{
+"@score":"1",
+"@id":"8590594",
+"info":{"authors":{"author":[{"@pid":"58/5933","text":"Victor F. Nicola"},{"@pid":"k/VGKulkarni","text":"Vidyadhar G. Kulkarni"},{"@pid":"t/KishorSTrivedi","text":"Kishor S. Trivedi"}]},"title":"Queueing Analysis of Fault-Tolerant Computer Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"3","pages":"363-375","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/NicolaKT87","doi":"10.1109/TSE.1987.233168","ee":"https://doi.org/10.1109/TSE.1987.233168","url":"https://dblp.org/rec/journals/tse/NicolaKT87"},
+"url":"URL#8590594"
+},
+{
+"@score":"1",
+"@id":"8590595",
+"info":{"authors":{"author":{"@pid":"50/5824","text":"Frank G. Pagan"}},"title":"Program Structure Charts for Applicative Languages.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"490-497","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Pagan87","doi":"10.1109/TSE.1987.233185","ee":"https://doi.org/10.1109/TSE.1987.233185","url":"https://dblp.org/rec/journals/tse/Pagan87"},
+"url":"URL#8590595"
+},
+{
+"@score":"1",
+"@id":"8590596",
+"info":{"authors":{"author":[{"@pid":"14/67","text":"Ronald E. Prather"},{"@pid":"03/3411","text":"J. Paul Myers Jr."}]},"title":"The Path Prefix Software Testing Strategy.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"7","pages":"761-766","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/PratherM87","doi":"10.1109/TSE.1987.233487","ee":"https://doi.org/10.1109/TSE.1987.233487","url":"https://dblp.org/rec/journals/tse/PratherM87"},
+"url":"URL#8590596"
+},
+{
+"@score":"1",
+"@id":"8590597",
+"info":{"authors":{"author":[{"@pid":"33/4525","text":"K. H. Pun"},{"@pid":"52/6441","text":"Geneva G. Belford"}]},"title":"Performance Study of Two Phase Locking in Single-Site Database Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"12","pages":"1311-1328","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/PunB87","doi":"10.1109/TSE.1987.233142","ee":"https://doi.org/10.1109/TSE.1987.233142","url":"https://dblp.org/rec/journals/tse/PunB87"},
+"url":"URL#8590597"
+},
+{
+"@score":"1",
+"@id":"8590598",
+"info":{"authors":{"author":[{"@pid":"i/SPurushothamanIyer","text":"S. Purushothaman"},{"@pid":"58/3701","text":"P. A. Subrahmanyam"}]},"title":"Reasoning About Probabilistic Behavior in Concurrent Systems.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"6","pages":"740-745","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/PurushothamanS87","doi":"10.1109/TSE.1987.233478","ee":"https://doi.org/10.1109/TSE.1987.233478","url":"https://dblp.org/rec/journals/tse/PurushothamanS87"},
+"url":"URL#8590598"
+},
+{
+"@score":"1",
+"@id":"8590599",
+"info":{"authors":{"author":{"@pid":"r/VaclavRajlich","text":"Václav Rajlich"}},"title":"Refinement Methodology for Ada.","venue":"IEEE Trans. Software Eng.","volume":"13","number":"4","pages":"472-478","year":"1987","type":"Journal Articles","access":"closed","key":"journals/tse/Rajlich87","doi":"10.1109/TSE.1987.233183","ee":"https://doi.org/10.1109/TSE.1987.233183","url":"https://dblp.org/rec/journals/tse/Rajlich87"},
+"url":"URL#8590599"
+}
+]
+}
+}
+}

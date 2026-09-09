@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/conf/icse\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"4.11"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"7894",
+"@dc":"7894",
+"@oc":"7894",
+"@id":"58103789",
+"text":":facetid:stream:streams/conf/icse"
+}
+},
+"hits":{
+"@total":"7894",
+"@computed":"1000",
+"@sent":"100",
+"@first":"900",
+"hit":[{
+"@score":"1",
+"@id":"1885475",
+"info":{"authors":{"author":[{"@pid":"196/7895","text":"Andreas Dann"},{"@pid":"147/7971","text":"Ben Hermann"},{"@pid":"94/5744","text":"Eric Bodden"}]},"title":"UPCY: Safely Updating Outdated Dependencies.","venue":"ICSE","pages":"233-244","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/DannHB23","doi":"10.1109/ICSE48619.2023.00031","ee":"https://doi.org/10.1109/ICSE48619.2023.00031","url":"https://dblp.org/rec/conf/icse/DannHB23"},
+"url":"URL#1885475"
+},
+{
+"@score":"1",
+"@id":"1885477",
+"info":{"authors":{"author":{"@pid":"240/8923","text":"Wenjing Deng"}},"title":"AIGROW: A Feedback-Driven Test Generation Framework for Hardware Model Checkers.","venue":"ICSE Companion","pages":"314-316","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Deng23","doi":"10.1109/ICSE-COMPANION58688.2023.00085","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00085","url":"https://dblp.org/rec/conf/icse/Deng23"},
+"url":"URL#1885477"
+},
+{
+"@score":"1",
+"@id":"1885478",
+"info":{"authors":{"author":[{"@pid":"351/8408","text":"Chandan Dhal"},{"@pid":"169/1723","text":"Xiaoqin Fu"},{"@pid":"117/7062","text":"Haipeng Cai"}]},"title":"A Control-Theoretic Approach to Auto-Tuning Dynamic Analysis for Distributed Services.","venue":"ICSE Companion","pages":"330-331","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/DhalFC23","doi":"10.1109/ICSE-COMPANION58688.2023.00092","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00092","url":"https://dblp.org/rec/conf/icse/DhalFC23"},
+"url":"URL#1885478"
+},
+{
+"@score":"1",
+"@id":"1885479",
+"info":{"authors":{"author":[{"@pid":"223/3868","text":"Malinda Dilhara"},{"@pid":"36/5445","text":"Danny Dig"},{"@pid":"207/6554","text":"Ameya Ketkar"}]},"title":"PYEVOLVE: Automating Frequent Code Changes in Python ML Systems.","venue":"ICSE","pages":"995-1007","year":"2023","type":"Conference and Workshop Papers","access":"open","key":"conf/icse/DilharaDK23","doi":"10.1109/ICSE48619.2023.00091","ee":"https://doi.org/10.1109/ICSE48619.2023.00091","url":"https://dblp.org/rec/conf/icse/DilharaDK23"},
+"url":"URL#1885479"
+},
+{
+"@score":"1",
+"@id":"1885481",
+"info":{"authors":{"author":{"@pid":"276/3298","text":"Zishuo Ding"}},"title":"Towards Utilizing Natural Language Processing Techniques to Assist in Software Engineering Tasks.","venue":"ICSE Companion","pages":"286-290","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Ding23","doi":"10.1109/ICSE-COMPANION58688.2023.00077","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00077","url":"https://dblp.org/rec/conf/icse/Ding23"},
+"url":"URL#1885481"
+},
+{
+"@score":"1",
+"@id":"1885482",
+"info":{"authors":{"author":[{"@pid":"276/3298","text":"Zishuo Ding"},{"@pid":"98/5588-2","text":"Yiming Tang 0002"},{"@pid":"37/4190","text":"Yang Li"},{"@pid":"02/3672-7","text":"Heng Li 0007"},{"@pid":"96/7305","text":"Weiyi Shang"}]},"title":"On the Temporal Relations between Logging and Code.","venue":"ICSE","pages":"843-854","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/DingTLLS23","doi":"10.1109/ICSE48619.2023.00079","ee":"https://doi.org/10.1109/ICSE48619.2023.00079","url":"https://dblp.org/rec/conf/icse/DingTLLS23"},
+"url":"URL#1885482"
+},
+{
+"@score":"1",
+"@id":"1885483",
+"info":{"authors":{"author":[{"@pid":"255/7026","text":"Jinhao Dong"},{"@pid":"174/3394","text":"Yiling Lou"},{"@pid":"50/456","text":"Dan Hao 0001"},{"@pid":"13/3957-1","text":"Lin Tan 0001"}]},"title":"Revisiting Learning-based Commit Message Generation.","venue":"ICSE","pages":"794-805","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/DongLHT23","doi":"10.1109/ICSE48619.2023.00075","ee":"https://doi.org/10.1109/ICSE48619.2023.00075","url":"https://dblp.org/rec/conf/icse/DongLHT23"},
+"url":"URL#1885483"
+},
+{
+"@score":"1",
+"@id":"1885484",
+"info":{"authors":{"author":[{"@pid":"167/8963","text":"Wensheng Dou"},{"@pid":"337/0642","text":"Ziyu Cui"},{"@pid":"322/8157","text":"Qianwang Dai"},{"@pid":"337/1067","text":"Jiansen Song"},{"@pid":"40/3934-48","text":"Dong Wang 0048"},{"@pid":"46/2974-2","text":"Yu Gao 0002"},{"@pid":"35/7092-49","text":"Wei Wang 0049"},{"@pid":"68/6546-1","text":"Jun Wei 0001"},{"@pid":"09/3666","text":"Lei Chen"},{"@pid":"160/9941","text":"Hanmo Wang"},{"@pid":"65/569-1","text":"Hua Zhong 0001"},{"@pid":"34/808-1","text":"Tao Huang 0001"}]},"title":"Detecting Isolation Bugs via Transaction Oracle Construction.","venue":"ICSE","pages":"1123-1135","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/DouCDSWGWWCWZH23","doi":"10.1109/ICSE48619.2023.00101","ee":"https://doi.org/10.1109/ICSE48619.2023.00101","url":"https://dblp.org/rec/conf/icse/DouCDSWGWWCWZH23"},
+"url":"URL#1885484"
+},
+{
+"@score":"1",
+"@id":"1885486",
+"info":{"authors":{"author":[{"@pid":"81/6559","text":"Dehui Du"},{"@pid":"50/3402","text":"Bo Li"},{"@pid":"337/1047","text":"Chenghang Zheng"},{"@pid":"22/4397","text":"Xinyuan Zhang"}]},"title":"A Novel and Pragmatic Scenario Modeling Framework with Verification-in-the-loop for Autonomous Driving Systems.","venue":"ICSE","pages":"84-89","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/DuLZZ23","doi":"10.1109/ICSE-NIER58687.2023.00021","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00021","url":"https://dblp.org/rec/conf/icse/DuLZZ23"},
+"url":"URL#1885486"
+},
+{
+"@score":"1",
+"@id":"1885488",
+"info":{"authors":{"author":[{"@pid":"339/6695","text":"Riya Dutta"},{"@pid":"01/11078-1","text":"Diego Elias Costa"},{"@pid":"05/5996","text":"Emad Shihab"},{"@pid":"339/6683","text":"Tanja Tajmel"}]},"title":"Diversity Awareness in Software Engineering Participant Research.","venue":"ICSE","pages":"120-131","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/DuttaCST23","doi":"10.1109/ICSE-SEIS58686.2023.00017","ee":"https://doi.org/10.1109/ICSE-SEIS58686.2023.00017","url":"https://dblp.org/rec/conf/icse/DuttaCST23"},
+"url":"URL#1885488"
+},
+{
+"@score":"1",
+"@id":"1885490",
+"info":{"authors":{"author":[{"@pid":"216/8359","text":"Saad Ezzini"},{"@pid":"146/0408","text":"Sallam Abualhaija"},{"@pid":"19/1006-2","text":"Chetan Arora 0002"},{"@pid":"25/6367","text":"Mehrdad Sabetzadeh"}]},"title":"AI-based Question Answering Assistance for Analyzing Natural-language Requirements.","venue":"ICSE","pages":"1277-1289","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/EzziniAAS23","doi":"10.1109/ICSE48619.2023.00113","ee":"https://doi.org/10.1109/ICSE48619.2023.00113","url":"https://dblp.org/rec/conf/icse/EzziniAAS23"},
+"url":"URL#1885490"
+},
+{
+"@score":"1",
+"@id":"1885492",
+"info":{"authors":{"author":[{"@pid":"158/8687","text":"Zhiyu Fan"},{"@pid":"14/3881-12","text":"Xiang Gao 0012"},{"@pid":"351/7622","text":"Martin Mirchev"},{"@pid":"04/5884","text":"Abhik Roychoudhury"},{"@pid":"16/9656","text":"Shin Hwei Tan"}]},"title":"Automated Repair of Programs from Large Language Models.","venue":"ICSE","pages":"1469-1481","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/FanGMRT23","doi":"10.1109/ICSE48619.2023.00128","ee":"https://doi.org/10.1109/ICSE48619.2023.00128","url":"https://dblp.org/rec/conf/icse/FanGMRT23"},
+"url":"URL#1885492"
+},
+{
+"@score":"1",
+"@id":"1885493",
+"info":{"authors":{"author":[{"@pid":"290/0510","text":"Sen Fang"},{"@pid":"15/4777-1","text":"Tao Zhang 0001"},{"@pid":"264/5465","text":"Youshuai Tan"},{"@pid":"30/3790-1","text":"He Jiang 0001"},{"@pid":"06/2072-1","text":"Xin Xia 0001"},{"@pid":"30/4077-1","text":"Xiaobing Sun 0001"}]},"title":"RepresentThemAll: A Universal Learning Representation of Bug Reports.","venue":"ICSE","pages":"602-614","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/FangZTJXS23","doi":"10.1109/ICSE48619.2023.00060","ee":"https://doi.org/10.1109/ICSE48619.2023.00060","url":"https://dblp.org/rec/conf/icse/FangZTJXS23"},
+"url":"URL#1885493"
+},
+{
+"@score":"1",
+"@id":"1885494",
+"info":{"authors":{"author":[{"@pid":"252/6246","text":"Sidong Feng"},{"@pid":"272/5233","text":"Mulong Xie"},{"@pid":"180/7246","text":"Chunyang Chen 0001"}]},"title":"Efficiency Matters: Speeding Up Automated Testing with GUI Rendering Inference.","venue":"ICSE","pages":"906-918","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/FengXC23","doi":"10.1109/ICSE48619.2023.00084","ee":"https://doi.org/10.1109/ICSE48619.2023.00084","url":"https://dblp.org/rec/conf/icse/FengXC23"},
+"url":"URL#1885494"
+},
+{
+"@score":"1",
+"@id":"1885495",
+"info":{"authors":{"author":[{"@pid":"252/6246","text":"Sidong Feng"},{"@pid":"272/5233","text":"Mulong Xie"},{"@pid":"73/7055","text":"Yinxing Xue"},{"@pid":"180/7246","text":"Chunyang Chen 0001"}]},"title":"Read It, Don&apos;t Watch It: Captioning Bug Recordings Automatically.","venue":"ICSE","pages":"2349-2361","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/FengXXC23","doi":"10.1109/ICSE48619.2023.00197","ee":"https://doi.org/10.1109/ICSE48619.2023.00197","url":"https://dblp.org/rec/conf/icse/FengXXC23"},
+"url":"URL#1885495"
+},
+{
+"@score":"1",
+"@id":"1885498",
+"info":{"authors":{"author":[{"@pid":"62/10788","text":"Niroshinie Fernando"},{"@pid":"19/1006-2","text":"Chetan Arora 0002"},{"@pid":"l/SengWaiLoke","text":"Seng W. Loke"},{"@pid":"67/10768","text":"Lubna Alam"},{"@pid":"340/3770","text":"Stephen La Macchia"},{"@pid":"340/3715","text":"Helen Graesser"}]},"title":"Towards Human-Centred Crowd Computing: Software for Better Use of Computational Resources.","venue":"ICSE","pages":"90-94","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/FernandoALAMG23","doi":"10.1109/ICSE-NIER58687.2023.00022","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00022","url":"https://dblp.org/rec/conf/icse/FernandoALAMG23"},
+"url":"URL#1885498"
+},
+{
+"@score":"1",
+"@id":"1885499",
+"info":{"authors":{"author":[{"@pid":"21/7271","text":"Alessio Ferrari 0001"},{"@pid":"92/1332","text":"Paola Spoletini"}]},"title":"Strategies, Benefits and Challenges of App Store-inspired Requirements Elicitation.","venue":"ICSE","pages":"1290-1302","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/FerrariS23","doi":"10.1109/ICSE48619.2023.00114","ee":"https://doi.org/10.1109/ICSE48619.2023.00114","url":"https://dblp.org/rec/conf/icse/FerrariS23"},
+"url":"URL#1885499"
+},
+{
+"@score":"1",
+"@id":"1885501",
+"info":{"authors":{"author":{"@pid":"94/5283","text":"Michael Fu"}},"title":"Toward More Effective Deep Learning-based Automated Software Vulnerability Prediction, Classification, and Repair.","venue":"ICSE Companion","pages":"208-212","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Fu23","doi":"10.1109/ICSE-COMPANION58688.2023.00057","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00057","url":"https://dblp.org/rec/conf/icse/Fu23"},
+"url":"URL#1885501"
+},
+{
+"@score":"1",
+"@id":"1885502",
+"info":{"authors":{"author":[{"@pid":"46/3866","text":"Kiev Gama"},{"@pid":"67/4885","text":"George Valença"},{"@pid":"352/0069","text":"Candy Estelle Marques Laurendon"},{"@pid":"352/0846","text":"Ájò Nasidí Marques"},{"@pid":"352/0808","text":"Luís Eduardo Ramos"},{"@pid":"352/0568","text":"Ravena Amaral"},{"@pid":"352/0556","text":"Clarissa Maria Dubeux Lopes Barros"},{"@pid":"160/8452","text":"Guilherme Xavier"}]},"title":"Hackathons as Inclusive Spaces for Prototyping Software in Open Social Innovation with NGOs.","venue":"ICSE","pages":"58-70","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GamaVLMRABX23","doi":"10.1109/ICSE-SEIS58686.2023.00012","ee":"https://doi.org/10.1109/ICSE-SEIS58686.2023.00012","url":"https://dblp.org/rec/conf/icse/GamaVLMRABX23"},
+"url":"URL#1885502"
+},
+{
+"@score":"1",
+"@id":"1885504",
+"info":{"authors":{"author":[{"@pid":"304/2171","text":"Catarina Gamboa"},{"@pid":"331/0605","text":"Paulo Canelas"},{"@pid":"205/1113","text":"Christopher Steven Timperley"},{"@pid":"144/6172","text":"Alcides Fonseca"}]},"title":"Usability-Oriented Design of Liquid Types for Java.","venue":"ICSE","pages":"1520-1532","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GamboaCTF23","doi":"10.1109/ICSE48619.2023.00132","ee":"https://doi.org/10.1109/ICSE48619.2023.00132","url":"https://dblp.org/rec/conf/icse/GamboaCTF23"},
+"url":"URL#1885504"
+},
+{
+"@score":"1",
+"@id":"1885505",
+"info":{"authors":{"author":[{"@pid":"46/2974-2","text":"Yu Gao 0002"},{"@pid":"167/8963","text":"Wensheng Dou"},{"@pid":"40/3934-48","text":"Dong Wang 0048"},{"@pid":"286/9882","text":"Wenhan Feng"},{"@pid":"68/6546-1","text":"Jun Wei 0001"},{"@pid":"65/569-1","text":"Hua Zhong 0001"},{"@pid":"34/808-1","text":"Tao Huang 0001"}]},"title":"Coverage Guided Fault Injection for Cloud Systems.","venue":"ICSE","pages":"2211-2223","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GaoDWFWZH23","doi":"10.1109/ICSE48619.2023.00186","ee":"https://doi.org/10.1109/ICSE48619.2023.00186","url":"https://dblp.org/rec/conf/icse/GaoDWFWZH23"},
+"url":"URL#1885505"
+},
+{
+"@score":"1",
+"@id":"1885506",
+"info":{"authors":{"author":[{"@pid":"290/7907","text":"Shuzheng Gao"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"},{"@pid":"217/1869","text":"Chaozheng Wang"},{"@pid":"s/JunSun1","text":"Jun Sun 0001"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"55/2008-1","text":"Yue Yu 0001"}]},"title":"Two Sides of the Same Coin: Exploiting the Impact of Identifiers in Neural Code Comprehension.","venue":"ICSE","pages":"1933-1945","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GaoGWSLY23","doi":"10.1109/ICSE48619.2023.00164","ee":"https://doi.org/10.1109/ICSE48619.2023.00164","url":"https://dblp.org/rec/conf/icse/GaoGWSLY23"},
+"url":"URL#1885506"
+},
+{
+"@score":"1",
+"@id":"1885509",
+"info":{"authors":{"author":[{"@pid":"290/7907","text":"Shuzheng Gao"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"},{"@pid":"217/1869","text":"Chaozheng Wang"}]},"title":"Keeping Pace with Ever-Increasing Data: Towards Continual Learning of Code Intelligence Models.","venue":"ICSE","pages":"30-42","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GaoZGW23","doi":"10.1109/ICSE48619.2023.00015","ee":"https://doi.org/10.1109/ICSE48619.2023.00015","url":"https://dblp.org/rec/conf/icse/GaoZGW23"},
+"url":"URL#1885509"
+},
+{
+"@score":"1",
+"@id":"1885510",
+"info":{"authors":{"author":[{"@pid":"06/6932","text":"Joshua Garcia"},{"@pid":"31/1403","text":"Mehdi Mirakhorli"},{"@pid":"78/5386-1","text":"Lu Xiao 0001"},{"@pid":"88/4685","text":"Sam Malek"},{"@pid":"90/3774","text":"Rick Kazman"},{"@pid":"45/6816","text":"Yuanfang Cai"},{"@pid":"65/1728","text":"Nenad Medvidovic"}]},"title":"SAIN: A Community-Wide Software Architecture INfrastructure.","venue":"ICSE Companion","pages":"336-337","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GarciaM0MKCM23","doi":"10.1109/ICSE-COMPANION58688.2023.00095","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00095","url":"https://dblp.org/rec/conf/icse/GarciaM0MKCM23"},
+"url":"URL#1885510"
+},
+{
+"@score":"1",
+"@id":"1885511",
+"info":{"authors":{"author":[{"@pid":"303/5055","text":"Jiri Gesi"},{"@pid":"351/9232","text":"Xinyun Shen"},{"@pid":"351/8672","text":"Yunfan Geng"},{"@pid":"05/1861","text":"Qihong Chen"},{"@pid":"57/5553","text":"Iftekhar Ahmed 0001"}]},"title":"Leveraging Feature Bias for Scalable Misprediction Explanation of Machine Learning Models.","venue":"ICSE","pages":"1559-1570","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GesiSGCA23","doi":"10.1109/ICSE48619.2023.00135","ee":"https://doi.org/10.1109/ICSE48619.2023.00135","url":"https://dblp.org/rec/conf/icse/GesiSGCA23"},
+"url":"URL#1885511"
+},
+{
+"@score":"1",
+"@id":"1885512",
+"info":{"authors":{"author":[{"@pid":"197/6070","text":"Asem Ghaleb"},{"@pid":"26/4417","text":"Julia Rubin"},{"@pid":"91/5344","text":"Karthik Pattabiraman"}]},"title":"AChecker: Statically Detecting Smart Contract Access Control Vulnerabilities.","venue":"ICSE","pages":"945-956","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GhalebRP23","doi":"10.1109/ICSE48619.2023.00087","ee":"https://doi.org/10.1109/ICSE48619.2023.00087","url":"https://dblp.org/rec/conf/icse/GhalebRP23"},
+"url":"URL#1885512"
+},
+{
+"@score":"1",
+"@id":"1885513",
+"info":{"authors":{"author":[{"@pid":"339/8862","text":"Amir Ghorbani"},{"@pid":"211/7643","text":"Nathan Cassee"},{"@pid":"214/5507","text":"Derek Robinson"},{"@pid":"223/2634","text":"Adam Alami"},{"@pid":"68/3691","text":"Neil A. Ernst"},{"@pid":"s/AlexanderSerebrenik","text":"Alexander Serebrenik"},{"@pid":"18/3339","text":"Andrzej Wasowski"}]},"title":"Autonomy Is An Acquired Taste: Exploring Developer Preferences for GitHub Bots.","venue":"ICSE","pages":"1405-1417","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GhorbaniCRAESW23","doi":"10.1109/ICSE48619.2023.00123","ee":"https://doi.org/10.1109/ICSE48619.2023.00123","url":"https://dblp.org/rec/conf/icse/GhorbaniCRAESW23"},
+"url":"URL#1885513"
+},
+{
+"@score":"1",
+"@id":"1885514",
+"info":{"authors":{"author":[{"@pid":"329/8121","text":"Luca Giamattei"},{"@pid":"07/504","text":"Roberto Pietrantuono"},{"@pid":"20/665","text":"Stefano Russo 0001"}]},"title":"Reasoning-Based Software Testing.","venue":"ICSE","pages":"66-71","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GiamatteiPR23","doi":"10.1109/ICSE-NIER58687.2023.00018","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00018","url":"https://dblp.org/rec/conf/icse/GiamatteiPR23"},
+"url":"URL#1885514"
+},
+{
+"@score":"1",
+"@id":"1885515",
+"info":{"authors":{"author":[{"@pid":"283/9040","text":"Waris Gill"},{"@pid":"69/9027-1","text":"Ali Anwar 0001"},{"@pid":"172/6776","text":"Muhammad Ali Gulzar"}]},"title":"FedDebug: Systematic Debugging for Federated Learning Applications.","venue":"ICSE","pages":"512-523","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GillAG23","doi":"10.1109/ICSE48619.2023.00053","ee":"https://doi.org/10.1109/ICSE48619.2023.00053","url":"https://dblp.org/rec/conf/icse/GillAG23"},
+"url":"URL#1885515"
+},
+{
+"@score":"1",
+"@id":"1885516",
+"info":{"authors":{"author":[{"@pid":"336/1779","text":"Usman Gohar"},{"@pid":"243/2605","text":"Sumon Biswas"},{"@pid":"r/HrideshRajan","text":"Hridesh Rajan"}]},"title":"Towards Understanding Fairness and its Composition in Ensemble Machine Learning.","venue":"ICSE","pages":"1533-1545","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GoharBR23","doi":"10.1109/ICSE48619.2023.00133","ee":"https://doi.org/10.1109/ICSE48619.2023.00133","url":"https://dblp.org/rec/conf/icse/GoharBR23"},
+"url":"URL#1885516"
+},
+{
+"@score":"1",
+"@id":"1885517",
+"info":{"authors":{"author":{"@pid":"13/2724","text":"Lorenz Graf-Vlachy"}},"title":"The Risk-Taking Software Engineer: A Framed Portrait.","venue":"ICSE","pages":"25-30","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GrafVlachy23","doi":"10.1109/ICSE-NIER58687.2023.00011","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00011","url":"https://dblp.org/rec/conf/icse/GrafVlachy23"},
+"url":"URL#1885517"
+},
+{
+"@score":"1",
+"@id":"1885518",
+"info":{"authors":{"author":[{"@pid":"334/6080","text":"Daniela Grassi"},{"@pid":"29/4646","text":"Filippo Lanubile"},{"@pid":"09/1798","text":"Nicole Novielli"},{"@pid":"s/AlexanderSerebrenik","text":"Alexander Serebrenik"}]},"title":"Towards Supporting Emotion Awareness in Retrospective Meetings.","venue":"ICSE","pages":"101-105","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GrassiLNS23","doi":"10.1109/ICSE-NIER58687.2023.00024","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00024","url":"https://dblp.org/rec/conf/icse/GrassiLNS23"},
+"url":"URL#1885518"
+},
+{
+"@score":"1",
+"@id":"1885521",
+"info":{"authors":{"author":[{"@pid":"339/7401","text":"Elisabeth Griebl"},{"@pid":"324/0477","text":"Benedikt Fein"},{"@pid":"267/2529","text":"Florian Obermüller"},{"@pid":"74/2259","text":"Gordon Fraser 0001"},{"@pid":"75/10029","text":"René Just"}]},"title":"On the Applicability of Language Models to Block-Based Programs.","venue":"ICSE","pages":"2374-2386","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GrieblFOFJ23","doi":"10.1109/ICSE48619.2023.00199","ee":"https://doi.org/10.1109/ICSE48619.2023.00199","url":"https://dblp.org/rec/conf/icse/GrieblFOFJ23"},
+"url":"URL#1885521"
+},
+{
+"@score":"1",
+"@id":"1885522",
+"info":{"authors":{"author":[{"@pid":"44/6063","text":"Martin Gruber"},{"@pid":"74/2259","text":"Gordon Fraser 0001"}]},"title":"FlaPy: Mining Flaky Python Tests at Scale.","venue":"ICSE Companion","pages":"127-131","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Gruber023","doi":"10.1109/ICSE-COMPANION58688.2023.00039","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00039","url":"https://dblp.org/rec/conf/icse/Gruber023"},
+"url":"URL#1885522"
+},
+{
+"@score":"1",
+"@id":"1885523",
+"info":{"authors":{"author":[{"@pid":"39/9508-1","text":"Hao Guan 0001"},{"@pid":"26/18","text":"Ying Xiao"},{"@pid":"174/4939-1","text":"Jiaying Li 0001"},{"@pid":"125/1824","text":"Yepang Liu 0001"},{"@pid":"86/9673","text":"Guangdong Bai"}]},"title":"A Comprehensive Study of Real-World Bugs in Machine Learning Model Optimization.","venue":"ICSE","pages":"147-158","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GuanXLLB23","doi":"10.1109/ICSE48619.2023.00024","ee":"https://doi.org/10.1109/ICSE48619.2023.00024","url":"https://dblp.org/rec/conf/icse/GuanXLLB23"},
+"url":"URL#1885523"
+},
+{
+"@score":"1",
+"@id":"1885524",
+"info":{"authors":{"author":[{"@pid":"230/2158","text":"Antonio Guerriero"},{"@pid":"07/504","text":"Roberto Pietrantuono"},{"@pid":"20/665","text":"Stefano Russo 0001"}]},"title":"Iterative Assessment and Improvement of DNN Operational Accuracy.","venue":"ICSE","pages":"43-48","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GuerrieroPR23","doi":"10.1109/ICSE-NIER58687.2023.00014","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00014","url":"https://dblp.org/rec/conf/icse/GuerrieroPR23"},
+"url":"URL#1885524"
+},
+{
+"@score":"1",
+"@id":"1885525",
+"info":{"authors":{"author":[{"@pid":"277/8977","text":"Mariam Guizani"},{"@pid":"314/6457","text":"Aileen Abril Castro-Guzman"},{"@pid":"26/6565","text":"Anita Sarma"},{"@pid":"70/3474","text":"Igor Steinmacher"}]},"title":"Rules of Engagement: Why and How Companies Participate in OSS.","venue":"ICSE","pages":"2617-2629","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GuizaniCSS23","doi":"10.1109/ICSE48619.2023.00218","ee":"https://doi.org/10.1109/ICSE48619.2023.00218","url":"https://dblp.org/rec/conf/icse/GuizaniCSS23"},
+"url":"URL#1885525"
+},
+{
+"@score":"1",
+"@id":"1885526",
+"info":{"authors":{"author":[{"@pid":"351/8884","text":"Suyue Guo"},{"@pid":"156/8672","text":"Xinyu Wan"},{"@pid":"87/6465-1","text":"Wei You 0001"},{"@pid":"71/6053-2","text":"Bin Liang 0002"},{"@pid":"74/2181","text":"Wenchang Shi"},{"@pid":"86/1695","text":"Yiwei Zhang"},{"@pid":"41/2181-1","text":"Jianjun Huang 0001"},{"@pid":"07/314-1","text":"Jian Zhang 0001"}]},"title":"Operand-Variation-Oriented Differential Analysis for Fuzzing Binding Calls in PDF Readers.","venue":"ICSE","pages":"95-107","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GuoWYLSZHZ23","doi":"10.1109/ICSE48619.2023.00020","ee":"https://doi.org/10.1109/ICSE48619.2023.00020","url":"https://dblp.org/rec/conf/icse/GuoWYLSZHZ23"},
+"url":"URL#1885526"
+},
+{
+"@score":"1",
+"@id":"1885527",
+"info":{"authors":{"author":[{"@pid":"200/7837","text":"Saksham Gupta"},{"@pid":"211/8137","text":"Gust Verbruggen"},{"@pid":"291/1609","text":"Mukul Singh"},{"@pid":"g/SumitGulwani","text":"Sumit Gulwani"},{"@pid":"00/2651-2","text":"Vu Le 0002"}]},"title":"Personalized action suggestions in low-code automation platforms.","venue":"ICSE Companion","pages":"346-350","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/GuptaVSG023","doi":"10.1109/ICSE-COMPANION58688.2023.00100","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00100","url":"https://dblp.org/rec/conf/icse/GuptaVSG023"},
+"url":"URL#1885527"
+},
+{
+"@score":"1",
+"@id":"1885529",
+"info":{"authors":{"author":[{"@pid":"305/7244","text":"Zhilei Han"},{"@pid":"13/6794-1","text":"Fei He 0001"}]},"title":"Data-driven Recurrent Set Learning For Non-termination Analysis.","venue":"ICSE","pages":"1303-1315","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HanH23","doi":"10.1109/ICSE48619.2023.00115","ee":"https://doi.org/10.1109/ICSE48619.2023.00115","url":"https://dblp.org/rec/conf/icse/HanH23"},
+"url":"URL#1885529"
+},
+{
+"@score":"1",
+"@id":"1885530",
+"info":{"authors":{"author":[{"@pid":"253/6267","text":"Fitash Ul Haq"},{"@pid":"118/8296","text":"Donghwan Shin 0001"},{"@pid":"93/1501","text":"Lionel C. Briand"}]},"title":"Many-Objective Reinforcement Learning for Online Testing of DNN-Enabled Systems.","venue":"ICSE","pages":"1814-1826","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HaqSB23","doi":"10.1109/ICSE48619.2023.00155","ee":"https://doi.org/10.1109/ICSE48619.2023.00155","url":"https://dblp.org/rec/conf/icse/HaqSB23"},
+"url":"URL#1885530"
+},
+{
+"@score":"1",
+"@id":"1885533",
+"info":{"authors":{"author":[{"@pid":"351/8458","text":"Austin Hoag"},{"@pid":"236/4207","text":"James E. Kostas"},{"@pid":"75/3139","text":"Bruno Castro da Silva"},{"@pid":"46/11107","text":"Philip S. Thomas"},{"@pid":"51/1518","text":"Yuriy Brun"}]},"title":"Seldonian Toolkit: Building Software with Safe and Fair Machine Learning.","venue":"ICSE Companion","pages":"107-111","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HoagKSTB23","doi":"10.1109/ICSE-COMPANION58688.2023.00035","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00035","url":"https://dblp.org/rec/conf/icse/HoagKSTB23"},
+"url":"URL#1885533"
+},
+{
+"@score":"1",
+"@id":"1885534",
+"info":{"authors":{"author":{"@pid":"33/4346","text":"Rashina Hoda"}},"title":"Technical Briefing on Socio-Technical Grounded Theory for Qualitative Data Analysis.","venue":"ICSE Companion","pages":"344-345","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Hoda23","doi":"10.1109/ICSE-COMPANION58688.2023.00099","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00099","url":"https://dblp.org/rec/conf/icse/Hoda23"},
+"url":"URL#1885534"
+},
+{
+"@score":"1",
+"@id":"1885535",
+"info":{"authors":{"author":{"@pid":"215/6011","text":"Jaemin Hong"}},"title":"Improving Automatic C-to-Rust Translation with Static Analysis.","venue":"ICSE Companion","pages":"273-277","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Hong23","doi":"10.1109/ICSE-COMPANION58688.2023.00074","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00074","url":"https://dblp.org/rec/conf/icse/Hong23"},
+"url":"URL#1885535"
+},
+{
+"@score":"1",
+"@id":"1885536",
+"info":{"authors":{"author":[{"@pid":"215/6011","text":"Jaemin Hong"},{"@pid":"03/2760","text":"Sukyoung Ryu"}]},"title":"Concrat: An Automatic C-to-Rust Lock API Translator for Concurrent Programs.","venue":"ICSE","pages":"716-728","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HongR23","doi":"10.1109/ICSE48619.2023.00069","ee":"https://doi.org/10.1109/ICSE48619.2023.00069","url":"https://dblp.org/rec/conf/icse/HongR23"},
+"url":"URL#1885536"
+},
+{
+"@score":"1",
+"@id":"1885537",
+"info":{"authors":{"author":[{"@pid":"336/3396","text":"Soneya Binta Hossain"},{"@pid":"d/MatthewBDwyer","text":"Matthew B. Dwyer"},{"@pid":"e/SebastianGElbaum","text":"Sebastian G. Elbaum"},{"@pid":"06/6439","text":"Anh Nguyen-Tuong"}]},"title":"Measuring and Mitigating Gaps in Structural Testing.","venue":"ICSE","pages":"1712-1723","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HossainDEN23","doi":"10.1109/ICSE48619.2023.00147","ee":"https://doi.org/10.1109/ICSE48619.2023.00147","url":"https://dblp.org/rec/conf/icse/HossainDEN23"},
+"url":"URL#1885537"
+},
+{
+"@score":"1",
+"@id":"1885538",
+"info":{"authors":{"author":[{"@pid":"93/5629","text":"Qiang Hu"},{"@pid":"151/4762","text":"Yuejun Guo 0001"},{"@pid":"127/0713","text":"Xiaofei Xie"},{"@pid":"73/10839","text":"Maxime Cordy"},{"@pid":"00/7677","text":"Mike Papadakis"},{"@pid":"20/6534-3","text":"Lei Ma 0003"},{"@pid":"95/5206","text":"Yves Le Traon"}]},"title":"Aries: Efficient Testing of Deep Neural Networks via Labeling-Free Accuracy Estimation.","venue":"ICSE","pages":"1776-1787","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuGXCPMT23","doi":"10.1109/ICSE48619.2023.00152","ee":"https://doi.org/10.1109/ICSE48619.2023.00152","url":"https://dblp.org/rec/conf/icse/HuGXCPMT23"},
+"url":"URL#1885538"
+},
+{
+"@score":"1",
+"@id":"1885539",
+"info":{"authors":{"author":[{"@pid":"93/5629","text":"Qiang Hu"},{"@pid":"151/4762","text":"Yuejun Guo 0001"},{"@pid":"127/0713","text":"Xiaofei Xie"},{"@pid":"73/10839","text":"Maxime Cordy"},{"@pid":"00/7677","text":"Mike Papadakis"},{"@pid":"20/6534-3","text":"Lei Ma 0003"},{"@pid":"95/5206","text":"Yves Le Traon"}]},"title":"CodeS: Towards Code Model Generalization Under Distribution Shift.","venue":"ICSE","pages":"1-6","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuGXCPMT23a","doi":"10.1109/ICSE-NIER58687.2023.00007","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00007","url":"https://dblp.org/rec/conf/icse/HuGXCPMT23a"},
+"url":"URL#1885539"
+},
+{
+"@score":"1",
+"@id":"1885540",
+"info":{"authors":{"author":[{"@pid":"309/6095","text":"Yuqi Huai"},{"@pid":"256/1948","text":"Yuntianyi Chen"},{"@pid":"243/5980","text":"Sumaya Almanee"},{"@pid":"179/8142","text":"Tuan Ngo"},{"@pid":"04/6528","text":"Xiang Liao"},{"@pid":"311/3952","text":"Ziwen Wan"},{"@pid":"150/3272","text":"Qi Alfred Chen"},{"@pid":"06/6932","text":"Joshua Garcia"}]},"title":"Doppelgänger Test Generation for Revealing Bugs in Autonomous Driving Software.","venue":"ICSE","pages":"2591-2603","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuaiCANLWCG23","doi":"10.1109/ICSE48619.2023.00216","ee":"https://doi.org/10.1109/ICSE48619.2023.00216","url":"https://dblp.org/rec/conf/icse/HuaiCANLWCG23"},
+"url":"URL#1885540"
+},
+{
+"@score":"1",
+"@id":"1885541",
+"info":{"authors":{"author":[{"@pid":"220/2105","text":"Sunzhou Huang"},{"@pid":"31/6028","text":"Xiaoyin Wang"}]},"title":"PExReport: Automatic Creation of Pruned Executable Cross-Project Failure Reports.","venue":"ICSE","pages":"184-195","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuangW23","doi":"10.1109/ICSE48619.2023.00027","ee":"https://doi.org/10.1109/ICSE48619.2023.00027","url":"https://dblp.org/rec/conf/icse/HuangW23"},
+"url":"URL#1885541"
+},
+{
+"@score":"1",
+"@id":"1885542",
+"info":{"authors":{"author":[{"@pid":"295/8861","text":"Yuchao Huang"},{"@pid":"14/1915-1","text":"Junjie Wang 0001"},{"@pid":"70/1220-25","text":"Zhe Liu 0025"},{"@pid":"62/3151-9","text":"Song Wang 0009"},{"@pid":"180/7246","text":"Chunyang Chen 0001"},{"@pid":"85/7189-5","text":"Mingyang Li 0005"},{"@pid":"97/6505-1","text":"Qing Wang 0001"}]},"title":"Context-aware Bug Reproduction for Mobile Apps.","venue":"ICSE","pages":"2336-2348","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuangWLWCLW23","doi":"10.1109/ICSE48619.2023.00196","ee":"https://doi.org/10.1109/ICSE48619.2023.00196","url":"https://dblp.org/rec/conf/icse/HuangWLWCLW23"},
+"url":"URL#1885542"
+},
+{
+"@score":"1",
+"@id":"1885543",
+"info":{"authors":{"author":[{"@pid":"12/2491","text":"Qing Huang"},{"@pid":"44/7484","text":"Jiahui Zhu"},{"@pid":"34/10577","text":"Zhilong Li"},{"@pid":"52/6482","text":"Zhenchang Xing"},{"@pid":"39/7078","text":"Changjing Wang"},{"@pid":"47/3196-1","text":"Xiwei Xu 0001"}]},"title":"PCR-Chain: Partial Code Reuse Assisted by Hierarchical Chaining of Prompts on Frozen Copilot.","venue":"ICSE Companion","pages":"1-5","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuangZLXW023","doi":"10.1109/ICSE-COMPANION58688.2023.00013","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00013","url":"https://dblp.org/rec/conf/icse/HuangZLXW023"},
+"url":"URL#1885543"
+},
+{
+"@score":"1",
+"@id":"1885544",
+"info":{"authors":{"author":[{"@pid":"251/5495","text":"Nargiz Humbatova"},{"@pid":"183/0177","text":"Gunel Jahangirova"},{"@pid":"54/2734","text":"Paolo Tonella"}]},"title":"DeepCrime: from Real Faults to Mutation Testing Tool for Deep Learning.","venue":"ICSE Companion","pages":"68-72","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HumbatovaJT23","doi":"10.1109/ICSE-COMPANION58688.2023.00027","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00027","url":"https://dblp.org/rec/conf/icse/HumbatovaJT23"},
+"url":"URL#1885544"
+},
+{
+"@score":"1",
+"@id":"1885546",
+"info":{"authors":{"author":[{"@pid":"281/6760","text":"Yintong Huo"},{"@pid":"47/2603-1","text":"Yuxin Su 0001"},{"@pid":"87/11242","text":"Cheryl Lee"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"SemParser: A Semantic Parser for Log Analytics.","venue":"ICSE","pages":"881-893","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/HuoSLL23","doi":"10.1109/ICSE48619.2023.00082","ee":"https://doi.org/10.1109/ICSE48619.2023.00082","url":"https://dblp.org/rec/conf/icse/HuoSLL23"},
+"url":"URL#1885546"
+},
+{
+"@score":"1",
+"@id":"1885550",
+"info":{"authors":{"author":[{"@pid":"228/5729","text":"Sayem Mohammad Imtiaz"},{"@pid":"336/3581","text":"Fraol Batole"},{"@pid":"226/1986","text":"Astha Singh"},{"@pid":"241/9733","text":"Rangeet Pan"},{"@pid":"193/4176","text":"Breno Dantas Cruz"},{"@pid":"r/HrideshRajan","text":"Hridesh Rajan"}]},"title":"Decomposing a Recurrent Neural Network into Modules for Enabling Reusability and Replacement.","venue":"ICSE","pages":"1020-1032","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/ImtiazBSPCR23","doi":"10.1109/ICSE48619.2023.00093","ee":"https://doi.org/10.1109/ICSE48619.2023.00093","url":"https://dblp.org/rec/conf/icse/ImtiazBSPCR23"},
+"url":"URL#1885550"
+},
+{
+"@score":"1",
+"@id":"1885551",
+"info":{"authors":{"author":[{"@pid":"122/1439","text":"Dmitry Ivanov"},{"@pid":"351/7646","text":"Alexey Babushkin"},{"@pid":"351/7654","text":"Saveliy Grigoryev"},{"@pid":"351/7898","text":"Pavel Iatchenii"},{"@pid":"351/7352","text":"Vladislav Kalugin"},{"@pid":"351/8207","text":"Egor Kichin"},{"@pid":"324/3434","text":"Egor Kulikov"},{"@pid":"243/5836","text":"Aleksandr Misonizhnik"},{"@pid":"199/2300","text":"Dmitry Mordvinov"},{"@pid":"351/8131","text":"Sergey Morozov 0004"},{"@pid":"351/8500","text":"Olga Naumenko"},{"@pid":"351/7884","text":"Alexey Pleshakov"},{"@pid":"129/9170","text":"Pavel Ponomarev"},{"@pid":"351/8429","text":"Svetlana Shmidt"},{"@pid":"351/8039","text":"Alexey Utkin"},{"@pid":"269/5635","text":"Vadim Volodin"},{"@pid":"351/7486","text":"Arseniy Volynets"}]},"title":"UnitTestBot: Automated Unit Test Generation for C Code in Integrated Development Environments.","venue":"ICSE Companion","pages":"380-384","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/IvanovBGIKKKMMM23","doi":"10.1109/ICSE-COMPANION58688.2023.00107","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00107","url":"https://dblp.org/rec/conf/icse/IvanovBGIKKKMMM23"},
+"url":"URL#1885551"
+},
+{
+"@score":"1",
+"@id":"1885554",
+"info":{"authors":{"author":[{"@pid":"272/8251","text":"Zhenlan Ji"},{"@pid":"239/4327","text":"Pingchuan Ma 0004"},{"@pid":"295/5277-1","text":"Yuanyuan Yuan 0001"},{"@pid":"42/1503-11","text":"Shuai Wang 0011"}]},"title":"CC: Causality-Aware Coverage Criterion for Deep Neural Networks.","venue":"ICSE","pages":"1788-1800","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JiMYW23","doi":"10.1109/ICSE48619.2023.00153","ee":"https://doi.org/10.1109/ICSE48619.2023.00153","url":"https://dblp.org/rec/conf/icse/JiMYW23"},
+"url":"URL#1885554"
+},
+{
+"@score":"1",
+"@id":"1885556",
+"info":{"authors":{"author":[{"@pid":"351/6716","text":"Haoxiang Jia"},{"@pid":"99/1109-1","text":"Ming Wen 0001"},{"@pid":"345/0981","text":"Zifan Xie"},{"@pid":"50/8277","text":"Xiaochen Guo"},{"@pid":"92/9102","text":"Rongxin Wu"},{"@pid":"233/2019","text":"Maolin Sun"},{"@pid":"91/6670","text":"Kang Chen"},{"@pid":"98/4156","text":"Hai Jin 0001"}]},"title":"Detecting JVM JIT Compiler Bugs via Exploring Two-Dimensional Input Spaces.","venue":"ICSE","pages":"43-55","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JiaWXGWSCJ23","doi":"10.1109/ICSE48619.2023.00016","ee":"https://doi.org/10.1109/ICSE48619.2023.00016","url":"https://dblp.org/rec/conf/icse/JiaWXGWSCJ23"},
+"url":"URL#1885556"
+},
+{
+"@score":"1",
+"@id":"1885557",
+"info":{"authors":{"author":[{"@pid":"06/4489-12","text":"Nan Jiang 0012"},{"@pid":"01/1638","text":"Kevin Liu"},{"@pid":"143/6569","text":"Thibaud Lutellier"},{"@pid":"13/3957-1","text":"Lin Tan 0001"}]},"title":"Impact of Code Language Models on Automated Program Repair.","venue":"ICSE","pages":"1430-1442","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JiangLLT23","doi":"10.1109/ICSE48619.2023.00125","ee":"https://doi.org/10.1109/ICSE48619.2023.00125","url":"https://dblp.org/rec/conf/icse/JiangLLT23"},
+"url":"URL#1885557"
+},
+{
+"@score":"1",
+"@id":"1885558",
+"info":{"authors":{"author":[{"@pid":"06/4489-12","text":"Nan Jiang 0012"},{"@pid":"143/6569","text":"Thibaud Lutellier"},{"@pid":"174/3394","text":"Yiling Lou"},{"@pid":"13/3957-1","text":"Lin Tan 0001"},{"@pid":"38/3382","text":"Dan Goldwasser"},{"@pid":"95/3760-1","text":"Xiangyu Zhang 0001"}]},"title":"KNOD: Domain Knowledge Distilled Tree Decoder for Automated Program Repair.","venue":"ICSE","pages":"1251-1263","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JiangLLTGZ23","doi":"10.1109/ICSE48619.2023.00111","ee":"https://doi.org/10.1109/ICSE48619.2023.00111","url":"https://dblp.org/rec/conf/icse/JiangLLTGZ23"},
+"url":"URL#1885558"
+},
+{
+"@score":"1",
+"@id":"1885559",
+"info":{"authors":{"author":[{"@pid":"71/2402-1","text":"Wenxin Jiang 0001"},{"@pid":"325/4461","text":"Nicholas Synovic"},{"@pid":"325/4826","text":"Matt Hyatt"},{"@pid":"332/7264","text":"Taylor R. Schorlemmer"},{"@pid":"325/4345","text":"Rohan Sethi"},{"@pid":"12/5138","text":"Yung-Hsiang Lu"},{"@pid":"97/6279","text":"George K. Thiruvathukal"},{"@pid":"182/5618-1","text":"James C. Davis 0001"}]},"title":"An Empirical Study of Pre-Trained Model Reuse in the Hugging Face Deep Learning Model Registry.","venue":"ICSE","pages":"2463-2475","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JiangSHSSLTD23","doi":"10.1109/ICSE48619.2023.00206","ee":"https://doi.org/10.1109/ICSE48619.2023.00206","url":"https://dblp.org/rec/conf/icse/JiangSHSSLTD23"},
+"url":"URL#1885559"
+},
+{
+"@score":"1",
+"@id":"1885560",
+"info":{"authors":{"author":[{"@pid":"95/1787","text":"Ling Jiang"},{"@pid":"351/6812","text":"Hengchen Yuan"},{"@pid":"141/3862","text":"Mingyuan Wu"},{"@pid":"27/7057-1","text":"Lingming Zhang 0001"},{"@pid":"65/8968","text":"Yuqun Zhang"}]},"title":"Evaluating and Improving Hybrid Fuzzing.","venue":"ICSE","pages":"410-422","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JiangYWZZ23","doi":"10.1109/ICSE48619.2023.00045","ee":"https://doi.org/10.1109/ICSE48619.2023.00045","url":"https://dblp.org/rec/conf/icse/JiangYWZZ23"},
+"url":"URL#1885560"
+},
+{
+"@score":"1",
+"@id":"1885561",
+"info":{"authors":{"author":[{"@pid":"192/6334","text":"Wuxia Jin"},{"@pid":"313/5981","text":"Yitong Dai"},{"@pid":"23/2179","text":"Jianguo Zheng"},{"@pid":"70/7820","text":"Yu Qu"},{"@pid":"63/6525-2","text":"Ming Fan 0002"},{"@pid":"181/2445","text":"Zhenyu Huang"},{"@pid":"31/1271","text":"Dezhi Huang"},{"@pid":"52/5150-2","text":"Ting Liu 0002"}]},"title":"Dependency Facade: The Coupling and Conflicts between Android Framework and Its Customization.","venue":"ICSE","pages":"1674-1686","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/JinDZQFHHL23","doi":"10.1109/ICSE48619.2023.00144","ee":"https://doi.org/10.1109/ICSE48619.2023.00144","url":"https://dblp.org/rec/conf/icse/JinDZQFHHL23"},
+"url":"URL#1885561"
+},
+{
+"@score":"1",
+"@id":"1885563",
+"info":{"authors":{"author":[{"@pid":"34/3815","text":"Sungmin Kang"},{"@pid":"06/1626","text":"Shin Yoo"}]},"title":"GLAD: Neural Predicate Synthesis to Repair Omission Faults.","venue":"ICSE Companion","pages":"320-321","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KangY23","doi":"10.1109/ICSE-COMPANION58688.2023.00087","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00087","url":"https://dblp.org/rec/conf/icse/KangY23"},
+"url":"URL#1885563"
+},
+{
+"@score":"1",
+"@id":"1885564",
+"info":{"authors":{"author":[{"@pid":"34/3815","text":"Sungmin Kang"},{"@pid":"241/2412","text":"Juyeon Yoon"},{"@pid":"06/1626","text":"Shin Yoo"}]},"title":"Large Language Models are Few-shot Testers: Exploring LLM-based General Bug Reproduction.","venue":"ICSE","pages":"2312-2323","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KangYY23","doi":"10.1109/ICSE48619.2023.00194","ee":"https://doi.org/10.1109/ICSE48619.2023.00194","url":"https://dblp.org/rec/conf/icse/KangYY23"},
+"url":"URL#1885564"
+},
+{
+"@score":"1",
+"@id":"1885565",
+"info":{"authors":{"author":[{"@pid":"99/10608","text":"Tanjila Kanij"},{"@pid":"121/9875","text":"Misita Anwar"},{"@pid":"322/2201","text":"Gillian C. Oliver"},{"@pid":"392/2272","text":"Md Khalid Hossain"}]},"title":"Developing Software for Low Socio-Economic End Users: Lessons Learned from A Case Study of Fisherfolk Communities in Bangladesh.","venue":"ICSE","pages":"96-107","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KanijAOH23","doi":"10.1109/ICSE-SEIS58686.2023.00015","ee":"https://doi.org/10.1109/ICSE-SEIS58686.2023.00015","url":"https://dblp.org/rec/conf/icse/KanijAOH23"},
+"url":"URL#1885565"
+},
+{
+"@score":"1",
+"@id":"1885566",
+"info":{"authors":{"author":[{"@pid":"143/7446","text":"Vini Kanvar"},{"@pid":"223/4549","text":"Ridhi Jain"},{"@pid":"138/3209","text":"Srikanth Tamilselvam"}]},"title":"Handling Communication via APIs for Microservices.","venue":"ICSE","pages":"37-42","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KanvarJT23","doi":"10.1109/ICSE-NIER58687.2023.00013","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00013","url":"https://dblp.org/rec/conf/icse/KanvarJT23"},
+"url":"URL#1885566"
+},
+{
+"@score":"1",
+"@id":"1885567",
+"info":{"authors":{"author":{"@pid":"351/8177","text":"Eileen Kapel"}},"title":"Incident Prevention Through Reliable Changes Deployment.","venue":"ICSE Companion","pages":"200-202","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Kapel23","doi":"10.1109/ICSE-COMPANION58688.2023.00055","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00055","url":"https://dblp.org/rec/conf/icse/Kapel23"},
+"url":"URL#1885567"
+},
+{
+"@score":"1",
+"@id":"1885568",
+"info":{"authors":{"author":{"@pid":"342/8311","text":"Mugdha Khedkar"}},"title":"Static Analysis for Android GDPR Compliance Assurance.","venue":"ICSE Companion","pages":"197-199","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Khedkar23","doi":"10.1109/ICSE-COMPANION58688.2023.00054","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00054","url":"https://dblp.org/rec/conf/icse/Khedkar23"},
+"url":"URL#1885568"
+},
+{
+"@score":"1",
+"@id":"1885569",
+"info":{"authors":{"author":[{"@pid":"46/6697","text":"Taeyoung Kim"},{"@pid":"243/0046","text":"Yunhee Jang"},{"@pid":"344/1639","text":"Chanjong Lee"},{"@pid":"169/8810","text":"Hyungjoon Koo"},{"@pid":"64/5383","text":"Hyoungshick Kim"}]},"title":"Smartmark: Software Watermarking Scheme for Smart Contracts.","venue":"ICSE","pages":"283-294","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimJLKK23","doi":"10.1109/ICSE48619.2023.00035","ee":"https://doi.org/10.1109/ICSE48619.2023.00035","url":"https://dblp.org/rec/conf/icse/KimJLKK23"},
+"url":"URL#1885569"
+},
+{
+"@score":"1",
+"@id":"1885571",
+"info":{"authors":{"author":[{"@pid":"16/2486","text":"Jongwook Kim"},{"@pid":"187/9138","text":"Sunbeom So"},{"@pid":"13/7537","text":"Hakjoo Oh"}]},"title":"Diver: Oracle-Guided SMT Solver Testing with Unrestricted Random Mutations.","venue":"ICSE","pages":"2224-2236","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimSO23","doi":"10.1109/ICSE48619.2023.00187","ee":"https://doi.org/10.1109/ICSE48619.2023.00187","url":"https://dblp.org/rec/conf/icse/KimSO23"},
+"url":"URL#1885571"
+},
+{
+"@score":"1",
+"@id":"1885572",
+"info":{"authors":{"author":[{"@pid":"174/2864","text":"I Luk Kim"},{"@pid":"57/7210-1","text":"Weihang Wang 0001"},{"@pid":"139/7034","text":"Yonghwi Kwon 0001"},{"@pid":"95/3760-1","text":"Xiangyu Zhang 0001"}]},"title":"BFTDETECTOR: Automatic Detection of Business Flow Tampering for Digital Content Service.","venue":"ICSE","pages":"448-459","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KimWKZ23","doi":"10.1109/ICSE48619.2023.00048","ee":"https://doi.org/10.1109/ICSE48619.2023.00048","url":"https://dblp.org/rec/conf/icse/KimWKZ23"},
+"url":"URL#1885572"
+},
+{
+"@score":"1",
+"@id":"1885574",
+"info":{"authors":{"author":[{"@pid":"144/0267","text":"Antti Knutas"},{"@pid":"145/1148","text":"Dominik Siemon"},{"@pid":"296/4042","text":"Natasha Tylosky"},{"@pid":"135/9857","text":"Giovanni Maccani"}]},"title":"Contradicting Motivations in Civic Tech Software Development: Analysis of a Grassroots Project.","venue":"ICSE","pages":"157-163","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KnutasSTM23","doi":"10.1109/ICSE-SEIS58686.2023.00021","ee":"https://doi.org/10.1109/ICSE-SEIS58686.2023.00021","url":"https://dblp.org/rec/conf/icse/KnutasSTM23"},
+"url":"URL#1885574"
+},
+{
+"@score":"1",
+"@id":"1885575",
+"info":{"authors":{"author":[{"@pid":"155/1023","text":"Yoonseok Ko"},{"@pid":"13/7537","text":"Hakjoo Oh"}]},"title":"Learning to Boost Disjunctive Static Bug-Finders.","venue":"ICSE","pages":"1097-1109","year":"2023","type":"Conference and Workshop Papers","access":"open","key":"conf/icse/KoO23","doi":"10.1109/ICSE48619.2023.00099","ee":"https://doi.org/10.1109/ICSE48619.2023.00099","url":"https://dblp.org/rec/conf/icse/KoO23"},
+"url":"URL#1885575"
+},
+{
+"@score":"1",
+"@id":"1885576",
+"info":{"authors":{"author":[{"@pid":"323/0687","text":"Ella Kokinda"},{"@pid":"278/0537","text":"Makayla Moster"},{"@pid":"265/2299","text":"James Dominic"},{"@pid":"145/4090","text":"Paige Rodeghero"}]},"title":"Under the Bridge: Trolling and the Challenges of Recruiting Software Developers for Empirical Research Studies.","venue":"ICSE","pages":"55-59","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KokindaMDR23","doi":"10.1109/ICSE-NIER58687.2023.00016","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00016","url":"https://dblp.org/rec/conf/icse/KokindaMDR23"},
+"url":"URL#1885576"
+},
+{
+"@score":"1",
+"@id":"1885577",
+"info":{"authors":{"author":[{"@pid":"304/8609","text":"Viktoria Koscinski"},{"@pid":"19/8457","text":"Sara Hashemi"},{"@pid":"31/1403","text":"Mehdi Mirakhorli"}]},"title":"On-Demand Security Requirements Synthesis with Relational Generative Adversarial Networks.","venue":"ICSE","pages":"1609-1621","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KoscinskiHM23","doi":"10.1109/ICSE48619.2023.00139","ee":"https://doi.org/10.1109/ICSE48619.2023.00139","url":"https://dblp.org/rec/conf/icse/KoscinskiHM23"},
+"url":"URL#1885577"
+},
+{
+"@score":"1",
+"@id":"1885578",
+"info":{"authors":{"author":[{"@pid":"322/8818","text":"Bonan Kou"},{"@pid":"173/2608","text":"Muhao Chen 0001"},{"@pid":"17/322-1","text":"Tianyi Zhang 0001"}]},"title":"Automated Summarization of Stack Overflow Posts.","venue":"ICSE","pages":"1853-1865","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KouCZ23","doi":"10.1109/ICSE48619.2023.00158","ee":"https://doi.org/10.1109/ICSE48619.2023.00158","url":"https://dblp.org/rec/conf/icse/KouCZ23"},
+"url":"URL#1885578"
+},
+{
+"@score":"1",
+"@id":"1885579",
+"info":{"authors":{"author":{"@pid":"208/6990","text":"Rrezarta Krasniqi"}},"title":"Detecting Scattered and Tangled Quality Concerns in Source Code to Aid Maintenance and Evolution Tasks.","venue":"ICSE Companion","pages":"184-188","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Krasniqi23","doi":"10.1109/ICSE-COMPANION58688.2023.00051","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00051","url":"https://dblp.org/rec/conf/icse/Krasniqi23"},
+"url":"URL#1885579"
+},
+{
+"@score":"1",
+"@id":"1885580",
+"info":{"authors":{"author":[{"@pid":"217/1002","text":"Peng Kuang"},{"@pid":"42/9170","text":"Emma Söderberg"},{"@pid":"200/5676","text":"Diederick C. Niehorster"},{"@pid":"07/6594","text":"Martin Höst"}]},"title":"Toward Gaze-assisted Developer Tools.","venue":"ICSE","pages":"49-54","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KuangSNH23","doi":"10.1109/ICSE-NIER58687.2023.00015","ee":"https://doi.org/10.1109/ICSE-NIER58687.2023.00015","url":"https://dblp.org/rec/conf/icse/KuangSNH23"},
+"url":"URL#1885580"
+},
+{
+"@score":"1",
+"@id":"1885582",
+"info":{"authors":{"author":[{"@pid":"334/1927","text":"Joel Kuepper"},{"@pid":"56/2742","text":"David Wu"},{"@pid":"222/4224","text":"Andres Erbsen"},{"@pid":"140/7502","text":"Jason Gross"},{"@pid":"334/1972","text":"Owen Conoly"},{"@pid":"334/0722","text":"Chuyue Sun"},{"@pid":"334/0907","text":"Samuel Tian"},{"@pid":"52/796","text":"Adam Chlipala"},{"@pid":"124/1916","text":"Chitchanok Chuengsatiansup"},{"@pid":"98/8283","text":"Daniel Genkin"},{"@pid":"94/7030-7","text":"Markus Wagner 0007"},{"@pid":"90/10901","text":"Yuval Yarom"}]},"title":"CryptOpt: Automatic Optimization of Straightline Code.","venue":"ICSE Companion","pages":"141-145","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/KuepperWEGCSTCC23","doi":"10.1109/ICSE-COMPANION58688.2023.00042","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00042","url":"https://dblp.org/rec/conf/icse/KuepperWEGCSTCC23"},
+"url":"URL#1885582"
+},
+{
+"@score":"1",
+"@id":"1885584",
+"info":{"authors":{"author":[{"@pid":"198/7544","text":"Christoph Laaber"},{"@pid":"40/7423-2","text":"Tao Yue 0002"},{"@pid":"25/5352-1","text":"Shaukat Ali 0001"},{"@pid":"133/9695","text":"Thomas Schwitalla"},{"@pid":"154/4319","text":"Jan F. Nygård"}]},"title":"Challenges of Testing an Evolving Cancer Registration Support System in Practice.","venue":"ICSE Companion","pages":"355-359","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Laaber00SN23","doi":"10.1109/ICSE-COMPANION58688.2023.00102","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00102","url":"https://dblp.org/rec/conf/icse/Laaber00SN23"},
+"url":"URL#1885584"
+},
+{
+"@score":"1",
+"@id":"1885585",
+"info":{"authors":{"author":[{"@pid":"313/4226","text":"Zhongzheng Lai"},{"@pid":"15/2771-1","text":"Dong Yuan 0001"},{"@pid":"139/3914","text":"Huaming Chen"},{"@pid":"50/671-177","text":"Yu Zhang 0177"},{"@pid":"72/3664-1","text":"Wei Bao 0001"}]},"title":"WirelessDT: A Digital Twin Platform for Real- Time Evaluation of Wireless Software Applications.","venue":"ICSE Companion","pages":"146-150","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LaiYCZB23","doi":"10.1109/ICSE-COMPANION58688.2023.00043","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00043","url":"https://dblp.org/rec/conf/icse/LaiYCZB23"},
+"url":"URL#1885585"
+},
+{
+"@score":"1",
+"@id":"1885587",
+"info":{"authors":{"author":[{"@pid":"247/5107","text":"Gennaro Laudato"},{"@pid":"183/2560","text":"Simone Scalabrino"},{"@pid":"09/1798","text":"Nicole Novielli"},{"@pid":"29/4646","text":"Filippo Lanubile"},{"@pid":"18/6986","text":"Rocco Oliveto"}]},"title":"Predicting Bugs by Monitoring Developers During Task Execution.","venue":"ICSE","pages":"1-13","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LaudatoSNLO23","doi":"10.1109/ICSE48619.2023.00100","ee":"https://doi.org/10.1109/ICSE48619.2023.00100","url":"https://dblp.org/rec/conf/icse/LaudatoSNLO23"},
+"url":"URL#1885587"
+},
+{
+"@score":"1",
+"@id":"1885588",
+"info":{"authors":{"author":[{"@pid":"244/2869","text":"Van-Hoang Le"},{"@pid":"29/2726-2","text":"Hongyu Zhang 0002"}]},"title":"Log Parsing with Prompt-based Few-shot Learning.","venue":"ICSE","pages":"2438-2449","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LeZ23","doi":"10.1109/ICSE48619.2023.00204","ee":"https://doi.org/10.1109/ICSE48619.2023.00204","url":"https://dblp.org/rec/conf/icse/LeZ23"},
+"url":"URL#1885588"
+},
+{
+"@score":"1",
+"@id":"1885589",
+"info":{"authors":{"author":[{"@pid":"61/107","text":"Myungho Lee"},{"@pid":"187/3120","text":"Sooyoung Cha"},{"@pid":"13/7537","text":"Hakjoo Oh"}]},"title":"Learning Seed-Adaptive Mutation Strategies for Greybox Fuzzing.","venue":"ICSE","pages":"384-396","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LeeCO23","doi":"10.1109/ICSE48619.2023.00043","ee":"https://doi.org/10.1109/ICSE48619.2023.00043","url":"https://dblp.org/rec/conf/icse/LeeCO23"},
+"url":"URL#1885589"
+},
+{
+"@score":"1",
+"@id":"1885590",
+"info":{"authors":{"author":[{"@pid":"87/11242","text":"Cheryl Lee"},{"@pid":"140/4014","text":"Tianyi Yang"},{"@pid":"195/1927","text":"Zhuangbin Chen"},{"@pid":"47/2603-1","text":"Yuxin Su 0001"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"Eadro: An End-to-End Troubleshooting Framework for Microservices on Multi-source Data.","venue":"ICSE","pages":"1750-1762","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LeeYCSL23","doi":"10.1109/ICSE48619.2023.00150","ee":"https://doi.org/10.1109/ICSE48619.2023.00150","url":"https://dblp.org/rec/conf/icse/LeeYCSL23"},
+"url":"URL#1885590"
+},
+{
+"@score":"1",
+"@id":"1885591",
+"info":{"authors":{"author":[{"@pid":"87/11242","text":"Cheryl Lee"},{"@pid":"140/4014","text":"Tianyi Yang"},{"@pid":"195/1927","text":"Zhuangbin Chen"},{"@pid":"47/2603-1","text":"Yuxin Su 0001"},{"@pid":"23/10161","text":"Yongqiang Yang"},{"@pid":"l/MichaelRLyu","text":"Michael R. Lyu"}]},"title":"Heterogeneous Anomaly Detection for Software Systems via Semi-supervised Cross-modal Attention.","venue":"ICSE","pages":"1724-1736","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LeeYCSYL23","doi":"10.1109/ICSE48619.2023.00148","ee":"https://doi.org/10.1109/ICSE48619.2023.00148","url":"https://dblp.org/rec/conf/icse/LeeYCSYL23"},
+"url":"URL#1885591"
+},
+{
+"@score":"1",
+"@id":"1885592",
+"info":{"authors":{"author":[{"@pid":"312/5752","text":"Will Leeson"},{"@pid":"d/MatthewBDwyer","text":"Matthew B. Dwyer"},{"@pid":"40/8264","text":"Antonio Filieri"}]},"title":"Sibyl: Improving Software Engineering Tools with SMT Selection.","venue":"ICSE","pages":"2185-2197","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LeesonDF23","doi":"10.1109/ICSE48619.2023.00184","ee":"https://doi.org/10.1109/ICSE48619.2023.00184","url":"https://dblp.org/rec/conf/icse/LeesonDF23"},
+"url":"URL#1885592"
+},
+{
+"@score":"1",
+"@id":"1885593",
+"info":{"authors":{"author":[{"@pid":"167/0227","text":"Caroline Lemieux"},{"@pid":"166/1342","text":"Jeevana Priya Inala"},{"@pid":"32/2903","text":"Shuvendu K. Lahiri"},{"@pid":"58/968","text":"Siddhartha Sen 0001"}]},"title":"CodaMosa: Escaping Coverage Plateaus in Test Generation with Pre-trained Large Language Models.","venue":"ICSE","pages":"919-931","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LemieuxILS23","doi":"10.1109/ICSE48619.2023.00085","ee":"https://doi.org/10.1109/ICSE48619.2023.00085","url":"https://dblp.org/rec/conf/icse/LemieuxILS23"},
+"url":"URL#1885593"
+},
+{
+"@score":"1",
+"@id":"1885594",
+"info":{"authors":{"author":[{"@pid":"05/3393","text":"Miqing Li"},{"@pid":"69/510-1","text":"Tao Chen 0001"}]},"title":"Methodology and Guidelines for Evaluating Multi-Objective Search-Based Software Engineering.","venue":"ICSE Companion","pages":"338-339","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Li023","doi":"10.1109/ICSE-COMPANION58688.2023.00096","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00096","url":"https://dblp.org/rec/conf/icse/Li023"},
+"url":"URL#1885594"
+},
+{
+"@score":"1",
+"@id":"1885595",
+"info":{"authors":{"author":[{"@pid":"12/3242-13","text":"Jiawei Li 0013"},{"@pid":"57/5553","text":"Iftekhar Ahmed 0001"}]},"title":"Commit Message Matters: Investigating Impact and Evolution of Commit Message Quality.","venue":"ICSE","pages":"806-817","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiA23","doi":"10.1109/ICSE48619.2023.00076","ee":"https://doi.org/10.1109/ICSE48619.2023.00076","url":"https://dblp.org/rec/conf/icse/LiA23"},
+"url":"URL#1885595"
+},
+{
+"@score":"1",
+"@id":"1885597",
+"info":{"authors":{"author":[{"@pid":"46/10202-2","text":"Zhenhao Li 0002"},{"@pid":"98/10657-2","text":"Chuan Luo 0002"},{"@pid":"116/6782","text":"Tse-Hsun Chen"},{"@pid":"96/7305","text":"Weiyi Shang"},{"@pid":"187/0843","text":"Shilin He"},{"@pid":"120/0743","text":"Qingwei Lin"},{"@pid":"87/461-1","text":"Dongmei Zhang 0001"}]},"title":"Did We Miss Something Important? Studying and Exploring Variable-Aware Log Abstraction.","venue":"ICSE","pages":"830-842","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiLCSHLZ23","doi":"10.1109/ICSE48619.2023.00078","ee":"https://doi.org/10.1109/ICSE48619.2023.00078","url":"https://dblp.org/rec/conf/icse/LiLCSHLZ23"},
+"url":"URL#1885597"
+},
+{
+"@score":"1",
+"@id":"1885598",
+"info":{"authors":{"author":[{"@pid":"23/6950-11","text":"Jia Li 0011"},{"@pid":"253/0640-4","text":"Yongmin Li 0004"},{"@pid":"24/712-1","text":"Ge Li 0001"},{"@pid":"22/3510-1","text":"Zhi Jin 0001"},{"@pid":"127/0513","text":"Yiyang Hao"},{"@pid":"49/10052-8","text":"Xing Hu 0008"}]},"title":"SkCoder: A Sketch-based Approach for Automatic Code Generation.","venue":"ICSE","pages":"2124-2135","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiLLJHH23","doi":"10.1109/ICSE48619.2023.00179","ee":"https://doi.org/10.1109/ICSE48619.2023.00179","url":"https://dblp.org/rec/conf/icse/LiLLJHH23"},
+"url":"URL#1885598"
+},
+{
+"@score":"1",
+"@id":"1885599",
+"info":{"authors":{"author":[{"@pid":"23/11193","text":"Zongjie Li"},{"@pid":"217/1869","text":"Chaozheng Wang"},{"@pid":"193/9286-1","text":"Zhibo Liu 0001"},{"@pid":"247/8177","text":"Haoxuan Wang"},{"@pid":"44/3371","text":"Dong Chen"},{"@pid":"42/1503-11","text":"Shuai Wang 0011"},{"@pid":"46/10222-1","text":"Cuiyun Gao 0001"}]},"title":"CCTEST: Testing and Repairing Code Completion Systems.","venue":"ICSE","pages":"1238-1250","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiWLWCWG23","doi":"10.1109/ICSE48619.2023.00110","ee":"https://doi.org/10.1109/ICSE48619.2023.00110","url":"https://dblp.org/rec/conf/icse/LiWLWCWG23"},
+"url":"URL#1885599"
+},
+{
+"@score":"1",
+"@id":"1885601",
+"info":{"authors":{"author":[{"@pid":"99/4340-1","text":"Linyi Li 0001"},{"@pid":"139/5876-5","text":"Yuhao Zhang 0005"},{"@pid":"221/1687","text":"Luyao Ren"},{"@pid":"82/2673","text":"Yingfei Xiong 0001"},{"@pid":"x/TaoXie","text":"Tao Xie 0001"}]},"title":"Reliability Assurance for Deep Neural Network Architectures Against Numerical Defects.","venue":"ICSE","pages":"1827-1839","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiZRXX23","doi":"10.1109/ICSE48619.2023.00156","ee":"https://doi.org/10.1109/ICSE48619.2023.00156","url":"https://dblp.org/rec/conf/icse/LiZRXX23"},
+"url":"URL#1885601"
+},
+{
+"@score":"1",
+"@id":"1885602",
+"info":{"authors":{"author":[{"@pid":"242/2285","text":"Zenan Li"},{"@pid":"351/9364","text":"Maorun Zhang"},{"@pid":"148/9997-1","text":"Jingwei Xu 0001"},{"@pid":"25/4120-1","text":"Yuan Yao 0001"},{"@pid":"16/1889","text":"Chun Cao"},{"@pid":"28/4743","text":"Taolue Chen 0001"},{"@pid":"67/3058","text":"Xiaoxing Ma"},{"@pid":"38/5132","text":"Jian Lu 0001"}]},"title":"Lightweight Approaches to DNN Regression Error Reduction: An Uncertainty Alignment Perspective.","venue":"ICSE","pages":"1187-1199","year":"2023","type":"Conference and Workshop Papers","access":"open","key":"conf/icse/LiZXYCCML23","doi":"10.1109/ICSE48619.2023.00106","ee":"https://doi.org/10.1109/ICSE48619.2023.00106","url":"https://dblp.org/rec/conf/icse/LiZXYCCML23"},
+"url":"URL#1885602"
+},
+{
+"@score":"1",
+"@id":"1885603",
+"info":{"authors":{"author":[{"@pid":"315/0300","text":"Jenny T. Liang"},{"@pid":"166/2471","text":"Maryam Arab"},{"@pid":"87/11522","text":"Minhyuk Ko"},{"@pid":"181/2345","text":"Amy J. Ko"},{"@pid":"31/3605","text":"Thomas D. LaToza"}]},"title":"A Qualitative Study on the Implementation Design Decisions of Developers.","venue":"ICSE","pages":"435-447","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiangAKKL23","doi":"10.1109/ICSE48619.2023.00047","ee":"https://doi.org/10.1109/ICSE48619.2023.00047","url":"https://dblp.org/rec/conf/icse/LiangAKKL23"},
+"url":"URL#1885603"
+},
+{
+"@score":"1",
+"@id":"1885604",
+"info":{"authors":{"author":{"@pid":"273/6626","text":"Lizhi Liao"}},"title":"Addressing Performance Regressions in DevOps: Can We Escape from System Performance Testing?","venue":"ICSE Companion","pages":"203-207","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/Liao23","doi":"10.1109/ICSE-COMPANION58688.2023.00056","ee":"https://doi.org/10.1109/ICSE-Companion58688.2023.00056","url":"https://dblp.org/rec/conf/icse/Liao23"},
+"url":"URL#1885604"
+},
+{
+"@score":"1",
+"@id":"1885605",
+"info":{"authors":{"author":[{"@pid":"36/9954","text":"Cynthia C. S. Liem"},{"@pid":"185/2885","text":"Andrew M. Demetriou"}]},"title":"Treat societally impactful scientific insights as open-source software artifacts.","venue":"ICSE","pages":"150-156","year":"2023","type":"Conference and Workshop Papers","access":"open","key":"conf/icse/LiemD23","doi":"10.1109/ICSE-SEIS58686.2023.00020","ee":"https://doi.org/10.1109/ICSE-SEIS58686.2023.00020","url":"https://dblp.org/rec/conf/icse/LiemD23"},
+"url":"URL#1885605"
+},
+{
+"@score":"1",
+"@id":"1885606",
+"info":{"authors":{"author":[{"@pid":"70/1220-25","text":"Zhe Liu 0025"},{"@pid":"180/7246","text":"Chunyang Chen 0001"},{"@pid":"14/1915-1","text":"Junjie Wang 0001"},{"@pid":"328/8558","text":"Xing Che"},{"@pid":"274/1316","text":"Yuekai Huang"},{"@pid":"28/441-15","text":"Jun Hu 0015"},{"@pid":"97/6505-1","text":"Qing Wang 0001"}]},"title":"Fill in the Blank: Context-aware Automated Text Input Generation for Mobile GUI Testing.","venue":"ICSE","pages":"1355-1367","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/icse/LiuCWCHHW23","doi":"10.1109/ICSE48619.2023.00119","ee":"https://doi.org/10.1109/ICSE48619.2023.00119","url":"https://dblp.org/rec/conf/icse/LiuCWCHHW23"},
+"url":"URL#1885606"
+}
+]
+}
+}
+}

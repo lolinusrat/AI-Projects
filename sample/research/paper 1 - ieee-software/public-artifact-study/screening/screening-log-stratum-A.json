@@ -1,0 +1,692 @@
+[
+ {
+  "pos": 1,
+  "doi": "10.59573/emsj.9(5).2025.101",
+  "title": "Architecting AI Agents: A Comprehensive Technical Guide",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "title+abstract",
+  "reason": "A general technical guide to agent-architecture design considerations across the field, not an architecture description of a system or system class. I1 excludes tutorials and overview treatments.",
+  "uncertain_earlier": null,
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "European Modern Studies Journal; peer-review process not establishable from saved metadata or publication record",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 2,
+  "doi": "10.5281/zenodo.21849222",
+  "title": "Hybrid Data Architecture Patterns For Enterprise Integration Using Oracle And Cloud Platforms",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-NOT-PEER-REVIEWED",
+  "basis": "title+abstract",
+  "reason": "No AI/ML/LLM/agentic component appears anywhere in the described system; the subject is Oracle-to-cloud data integration, consistency and analytics.",
+  "uncertain_earlier": "I1 uncertain from abstract (a patterns framework may or may not constitute an architecture description); I2 fails regardless, and is recorded as the first CONFIRMED failure.",
+  "A0": "A0-NOT-PEER-REVIEWED",
+  "A0_basis": "Zenodo self-deposit; no corresponding peer-reviewed publication of record",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I2"
+  }
+ },
+ {
+  "pos": 3,
+  "doi": "10.5281/zenodo.21504836",
+  "title": "SPECTER OBLIVION: Empirical Capability Gap Analysis of AI Security Vendor Defensive Claims",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-NOT-PEER-REVIEWED",
+  "basis": "title+abstract",
+  "reason": "An empirical assessment of vendor claims against a framework. Its purpose is evaluation, not architecture description.",
+  "uncertain_earlier": null,
+  "A0": "A0-NOT-PEER-REVIEWED",
+  "A0_basis": "Zenodo self-deposit; no corresponding peer-reviewed publication of record",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 4,
+  "doi": "10.1109/ms.2022.3213228",
+  "title": "Infrastructure as Code as a Foundational Technique for Increasing the DevOps Maturity Level: Two Case Studies",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Case studies of a practice and its maturity effects, not an architecture description of a system.",
+  "uncertain_earlier": "No abstract in frame (IEEE Softw. via DBLP); decided on title, which is unambiguous as to document type.",
+  "A0": "PASS",
+  "A0_basis": "IEEE Software, DBLP journals/software stream",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 5,
+  "doi": "10.52783/jisem.v10i61s.13482",
+  "title": "Integrating Generative AI into Enterprise Resource Planning Systems for Enhanced Business Intelligence",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "full text retrieved (14pp PDF)",
+  "reason": "Review article that 'examines architectural frameworks for embedding AI capabilities within ERP ecosystems'. Discursive treatment, not an architecture description of a system or system class: zero figures, four occurrences of 'component', no named components or interactions. Would also fail I4.",
+  "uncertain_earlier": null,
+  "retrieval": "https://jisem-journal.com/index.php/journal/article/download/13482/6340 (262,400 bytes, 59,937 chars extracted)",
+  "A0": "PASS",
+  "A0_basis": "Journal of Information Systems Engineering & Management; journal route with ISSN and review dates",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 6,
+  "doi": "10.1177/14727978251371208",
+  "title": "An interpretable analytical prediction method for heterogeneous tabular data of electricity load based on TabTransformer",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+abstract",
+  "reason": "A forecasting method paper. 'Architecture' here denotes a neural-network architecture, not a software architecture description.",
+  "uncertain_earlier": null,
+  "A0": "PASS",
+  "A0_basis": "Journal of Computational Methods in Sciences and Engineering (IOS Press)",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 7,
+  "doi": "10.1016/j.infsof.2025.107852",
+  "title": "Burnout in agile teams: The role of mindful software development",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Human-factors empirical study; not an architecture description.",
+  "uncertain_earlier": null,
+  "A0": "PASS",
+  "A0_basis": "Information and Software Technology, DBLP journals/infsof",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 8,
+  "doi": "10.1145/3803437.3805245",
+  "title": "Reflex: Event-Driven Automated Fault Localization for Large-Scale LLM Training",
+  "decision": "EXCLUDE",
+  "first_failing": "I7-ACCESS",
+  "basis": "retrieval attempt",
+  "reason": "ACM Digital Library returns HTTP 403 to this researcher. NOTE: this records THIS STUDY'S inability to retrieve, not the artifact's public availability. See the systematic-access note in the execution record.",
+  "uncertain_earlier": null,
+  "retrieval": "https://doi.org/10.1145/3803437.3805245 -> HTTP 403",
+  "A0": "PASS",
+  "A0_basis": "FSE Companion, DBLP conf/sigsoft",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I7-ACCESS"
+  }
+ },
+ {
+  "pos": 9,
+  "doi": "10.1109/tse.2024.3367488",
+  "title": "On the Understandability of MLOps System Architectures",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+abstract",
+  "reason": "An empirical study ABOUT architectural descriptions and their understandability. It analyses architecture descriptions rather than presenting one.",
+  "uncertain_earlier": null,
+  "A0": "PASS",
+  "A0_basis": "IEEE Transactions on Software Engineering",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 10,
+  "doi": "10.5281/zenodo.21198077",
+  "title": "Cryptographic Separation of Orchestration and Execution: A Provenance-First Architecture for High-Assurance Systems",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-NOT-PEER-REVIEWED",
+  "basis": "retrieval blocked",
+  "reason": "Zenodo returned HTTP 504 on three attempts including the API endpoint. A transient host outage is not a screening verdict; retained pending retry.",
+  "uncertain_earlier": null,
+  "retrieval": "zenodo.org/records/21198077 and /api/records/21198077 -> HTTP 504 x3",
+  "A0": "A0-NOT-PEER-REVIEWED",
+  "A0_basis": "Front matter reads 'WHITEPAPER'; Zenodo self-deposit; no journal or conference route",
+  "pre_A9_decision": {
+   "decision": "PENDING-RETRIEVAL",
+   "first_failing": null
+  }
+ },
+ {
+  "pos": 11,
+  "doi": "10.55041/ijsrem32878",
+  "title": "Enhanced Accessibility for Visually Impaired & Blind Artists (EAVIBA) using Machine Learning",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "retrieval attempt",
+  "reason": "Landing page exposes no full-text or PDF link of any kind; only site navigation. Full text not publicly retrievable.",
+  "uncertain_earlier": null,
+  "retrieval": "https://doi.org/10.55041/ijsrem32878 -> landing page only, 1,776 chars, no galley link",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "IJSREM; peer-review process not establishable, and no full text retrievable",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I7"
+  }
+ },
+ {
+  "pos": 12,
+  "doi": "10.1109/tse.2020.3014960",
+  "title": "Orderly Generation of Test Data via Sorting Mutant Branches Based on Their Dominance Degrees for Weak Mutation Testing",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Test-generation technique; not an architecture description.",
+  "uncertain_earlier": null,
+  "A0": "PASS",
+  "A0_basis": "IEEE Transactions on Software Engineering",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 13,
+  "doi": "10.5281/zenodo.21362708",
+  "title": "Neural Graph-Augmented Retrieval for Trustworthy Generative Voice AI in Healthcare Insurance",
+  "decision": "INCLUDE",
+  "first_failing": null,
+  "basis": "title+abstract",
+  "reason": "A0 pass (SACJ). I1: presents an architectural framework for a named system (RAG-VAI). I2: LLM/generative. I3: healthcare-insurance coverage and eligibility determination affects access and money. I4: names semantic retrieval, neural knowledge-graph layer, constrained generative response generation and real-time voice execution, with interactions. 12pp, 44,835 chars.",
+  "note": "Venue recorded as South African Computer Journal but DOI is a Zenodo deposit; provenance to check at retrieval.",
+  "A0": "PASS",
+  "A0_basis": "Zenodo deposit corresponds to South African Computer Journal 38(2):22-33, ISSN 1015-7999/2313-7835, 'Research Article', Received/Accepted present. SACJ is the publication of record; deposit used as the accessible copy.",
+  "pre_A9_decision": {
+   "decision": "PENDING-RETRIEVAL",
+   "first_failing": null
+  },
+  "retrieval": "zenodo.org/api/records/21362709/files/SACJ38426.pdf (786,259 bytes)",
+  "publication_of_record": "South African Computer Journal 38(2), 22-33 (SACJ). ISSN 1015-7999 (print) / 2313-7835 (online).",
+  "accessible_copy": "Zenodo deposit 21362708 -> file SACJ38426.pdf (786,259 bytes), retrieved 7 Sep 2026.",
+  "peer_review_evidence": "PDF front matter: journal name, volume/issue/page range, both ISSNs, 'Research Article' designation, Received and Accepted date markers, CC-NC licence statement. Bibliographic equivalence of deposit to publication of record established from this front matter.",
+  "note_year": "Front matter reads 'SACJ 38(2) July 2025' while the citation line and index metadata give 2026; recorded, both in the \u00a74 window."
+ },
+ {
+  "pos": 14,
+  "doi": "10.21005/pif.2026.66.b-03",
+  "title": "OPTIMIZATION METHODS IN PERFORMANCE-DRIVEN ARCHITECTURAL DESIGN APPROACHES",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+abstract",
+  "reason": "Building architecture, not software: energy efficiency, daylight access, building envelope, spatial layout. Also a systematic literature review.",
+  "A0": "PASS",
+  "A0_basis": "space&FORM (Przestrzen i FORMa), journal route",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 15,
+  "doi": "10.36893/jes.2024.v15i10.022",
+  "title": "MADNET: A FAST AND LIGHTWEIGHT NETWORK FOR SINGLE-IMAGE SUPER RESOLUTION",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "title+abstract",
+  "reason": "'Architecture' denotes a neural-network topology. No software architecture description.",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "Journal of Engineering Sciences (jes.2024.v15i10); peer review not establishable",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 16,
+  "doi": "10.1145/3510003.3510084",
+  "title": "Control Parameters Considered Harmful: Detecting Range Specification Bugs in Drone Configuration Modules",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Bug-detection technique paper (ICSE). Not an architecture description.",
+  "A0": "PASS",
+  "A0_basis": "ICSE, DBLP conf/icse",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 17,
+  "doi": "10.1145/3597503.3649398",
+  "title": "Challenges and Opportunities in Model Checking Large-scale Distributed Systems",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Challenges/position paper, explicitly excluded by I1.",
+  "A0": "PASS",
+  "A0_basis": "ICSE, DBLP conf/icse",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 18,
+  "doi": "10.1016/j.jss.2021.111197",
+  "title": "Changes in perceived productivity of software engineers during COVID-19 pandemic",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Human-factors empirical study.",
+  "A0": "PASS",
+  "A0_basis": "Journal of Systems and Software",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 19,
+  "doi": "10.1145/3611643.3613894",
+  "title": "Test Case Generation for Drivability Requirements of an Automotive Cruise Controller",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Test-generation experience report; not an architecture description.",
+  "A0": "PASS",
+  "A0_basis": "ESEC/FSE, DBLP conf/sigsoft",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 20,
+  "doi": "10.1016/j.jss.2022.111546",
+  "title": "A mobile intelligent guide system for visually impaired pedestrian",
+  "decision": "EXCLUDE",
+  "first_failing": "I7-ACCESS",
+  "basis": "title only",
+  "reason": "A0 pass (JSS). Full text redirects to ScienceDirect paywall; not retrievable by this researcher. Records THIS STUDY'S access, not public availability.",
+  "A0": "PASS",
+  "A0_basis": "Journal of Systems and Software",
+  "pre_A9_decision": {
+   "decision": "PENDING-RETRIEVAL",
+   "first_failing": null
+  },
+  "retrieval": "doi.org/10.1016/j.jss.2022.111546 -> Elsevier redirect, no full text"
+ },
+ {
+  "pos": 21,
+  "doi": "10.1109/tse.2022.3187811",
+  "title": "A Comprehensive Study on ARM Disassembly Tools",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Comparative tool study; not an architecture description.",
+  "A0": "PASS",
+  "A0_basis": "IEEE TSE",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 22,
+  "doi": "10.5281/zenodo.18223569",
+  "title": "Generative AI in Power Platform CRM: Transforming Sales Pipelines with Copilot and Adaptive Sequences",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+abstract",
+  "reason": "A0 pass (JISEM). I1 fails: an analytical article examining how Dynamics 365 Sales / Copilot features reshape sales pipeline management, not an architecture description of a system. Names vendor products rather than presenting an architecture.",
+  "A0": "PASS",
+  "A0_basis": "Zenodo deposit carries JISEM front matter, 2026 11(1s), e-ISSN 2468-4376, 'Research Article', Received/Accepted present",
+  "pre_A9_decision": {
+   "decision": "PENDING-RETRIEVAL",
+   "first_failing": null
+  },
+  "retrieval": "zenodo.org/api/records/18223570/files/JISEM-13.pdf (229,303 bytes)"
+ },
+ {
+  "pos": 23,
+  "doi": "10.1007/978-3-031-71246-3_7",
+  "title": "Evaluating the Effect of Team Ownership of Microservices",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Empirical evaluation of an organisational strategy (ECSA). Not an architecture description; no AI component either.",
+  "A0": "PASS",
+  "A0_basis": "ECSA, Springer LNCS",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 24,
+  "doi": "10.1145/3715753",
+  "title": "LLM-Based Method Name Suggestion with Automatically Generated Context-Rich Prompts",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Technique paper for a developer-assist task.",
+  "A0": "PASS",
+  "A0_basis": "Proc. ACM Softw. Eng.",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 25,
+  "doi": "10.5281/zenodo.17823781",
+  "title": "Field-Coherent Alignment of the Universal Holarchic Engine with the DeltaSyn / GUFT Framework",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-NOT-PEER-REVIEWED",
+  "basis": "title+abstract",
+  "reason": "Speculative metaphysical treatise interpreting scriptural traditions as technical documentation. Not an architecture description of a software system.",
+  "A0": "A0-NOT-PEER-REVIEWED",
+  "A0_basis": "Zenodo self-deposit; speculative treatise, no publication of record",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 26,
+  "doi": "10.5194/isprs-annals-xi-2-2026-259-2026",
+  "title": "EMVSNet: Evidential Multi-View Stereo Reconstruction",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+abstract",
+  "reason": "Neural-network method for depth estimation; 'architecture' denotes a CNN backbone.",
+  "A0": "PASS",
+  "A0_basis": "ISPRS Annals, peer-reviewed",
+  "pre_A9_decision": {
+   "decision": "EXCLUDE",
+   "first_failing": "I1"
+  }
+ },
+ {
+  "pos": 27,
+  "doi": "10.1016/j.infsof.2026.108016",
+  "title": "Beyond platforms - Growing distributed transaction networks for digital commerce",
+  "A0": "PASS",
+  "A0_basis": "Information and Software Technology",
+  "decision": "EXCLUDE",
+  "first_failing": "I7-ACCESS",
+  "basis": "retrieval attempt",
+  "reason": "Elsevier redirect page only (2,701 bytes); full text behind ScienceDirect paywall. Records THIS STUDY'S access, not public availability.",
+  "retrieval": "doi.org/10.1016/j.infsof.2026.108016 -> redirect, no full text"
+ },
+ {
+  "pos": 28,
+  "doi": "10.1109/icse48619.2023.00157",
+  "title": "Demystifying Issues, Challenges, and Solutions for Multilingual Software Development",
+  "A0": "PASS",
+  "A0_basis": "ICSE",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Empirical study of issues and challenges; not an architecture description."
+ },
+ {
+  "pos": 29,
+  "doi": "10.1145/3510003.3510159",
+  "title": "CLEAR: Contrastive Learning for API Recommendation",
+  "A0": "PASS",
+  "A0_basis": "ICSE",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Technique paper for API recommendation."
+ },
+ {
+  "pos": 30,
+  "doi": "10.1016/j.infsof.2026.108204",
+  "title": "LLM4SCREENLIT: Recommendations on assessing the performance of large language models for screening literature",
+  "A0": "PASS",
+  "A0_basis": "Information and Software Technology",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Methodological recommendations for evaluating LLMs in systematic reviews; not an architecture description."
+ },
+ {
+  "pos": 31,
+  "doi": "10.1145/3510454.3517067",
+  "title": "Quality-Driven Machine Learning-based Data Science Pipeline Realization: a software engineering approach",
+  "A0": "PASS",
+  "A0_basis": "ICSE Companion",
+  "decision": "EXCLUDE",
+  "first_failing": "I7-ACCESS",
+  "basis": "retrieval attempt",
+  "reason": "ACM Digital Library HTTP 403. Records THIS STUDY'S access, not public availability.",
+  "retrieval": "doi.org/10.1145/3510454.3517067 -> HTTP 403"
+ },
+ {
+  "pos": 32,
+  "doi": "10.3390/electronics14163178",
+  "title": "Building a Self-Explanatory Social Robot on the Basis of an Explanation-Oriented Runtime Knowledge Model",
+  "A0": "PASS",
+  "A0_basis": "Electronics (MDPI), peer-reviewed open access",
+  "decision": "PENDING-RETRIEVAL",
+  "first_failing": null,
+  "basis": "retrieval blocked",
+  "reason": "Unpaywall confirms is_oa=TRUE with a publisher PDF URL. Retrieval nonetheless blocked: HTTP 403 from curl (two user agents, with referer) and from WebFetch. The artifact is publicly available; THIS ENVIRONMENT cannot fetch it. Explicitly NOT an I7 eligibility failure.",
+  "retrieval": "mdpi.com/.../3178 and /pdf?version=... -> 403 x4; WebFetch -> 403"
+ },
+ {
+  "pos": 33,
+  "doi": "10.52783/jisem.v11i1s.14197",
+  "title": "Engineering Scalable and Compliant Payment Systems for Autonomous Agentic Commerce",
+  "A0": "PASS",
+  "A0_basis": "JISEM journal route",
+  "decision": "INCLUDE",
+  "first_failing": null,
+  "basis": "full text retrieved (14pp PDF)",
+  "reason": "A0 pass (JISEM journal route, front matter with e-ISSN and licence). I1: presents an architectural design across sections 'Scalable Transaction Processing Architecture', 'System Architecture', 'Regulatory Compliance Framework' and 'Verifiable Agent Credential Protocol'. I2: autonomous software agents ('agent' x105). I3: payments, sanctions screening and dispute resolution affect money and are externally auditable. I4: satisfied via the alternative limb - structured Component/Function tables naming distributed event-streaming, parallel pipeline stages, authorization logic, attestation services, timeline generation, intent-mandate recording and agent-interpretation logging, with event-driven flow described in prose. NOTE: the artifact contains ZERO figures; I4 rests entirely on the structured component description, and that is recorded here rather than glossed.",
+  "retrieval": "jisem-journal.com/index.php/journal/article/download/14197/6791 (528,057 bytes, 45,223 chars)",
+  "publication_of_record": "Journal of Information Systems Engineering and Management 2026, 11(1s), e-ISSN 2468-4376",
+  "accessible_copy": "Publisher PDF, retrieved 7 Sep 2026",
+  "peer_review_evidence": "Journal front matter: title, volume/issue, e-ISSN, CC-BY licence statement, 'Research Article' presentation. Journal route established; venue quality is expressly NOT assessed, per A-9."
+ },
+ {
+  "pos": 34,
+  "doi": "10.1109/icse-companion58688.2023",
+  "title": "ICSE 2023 Companion Proceedings (whole volume)",
+  "A0": "PASS",
+  "A0_basis": "ICSE Companion",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "DBLP type=Editorship",
+  "reason": "An entire proceedings volume, not a document presenting an architecture."
+ },
+ {
+  "pos": 35,
+  "doi": "10.1016/j.jss.2025.112537",
+  "title": "Domain-Driven Design in software development: A systematic literature review",
+  "A0": "PASS",
+  "A0_basis": "Journal of Systems and Software",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Systematic literature review, explicitly excluded by I1."
+ },
+ {
+  "pos": 36,
+  "doi": "10.1016/j.jss.2025.112389",
+  "title": "KPAMA: A Kubernetes based tool for Mitigating ML system Aging",
+  "A0": "PASS",
+  "A0_basis": "Journal of Systems and Software",
+  "decision": "EXCLUDE",
+  "first_failing": "I7-ACCESS",
+  "basis": "retrieval attempt",
+  "reason": "Elsevier redirect page only (2,676 bytes); full text behind ScienceDirect paywall.",
+  "retrieval": "doi.org/10.1016/j.jss.2025.112389 -> redirect, no full text"
+ },
+ {
+  "pos": 37,
+  "doi": "10.5281/zenodo.19075682",
+  "title": "Event-Driven Document Processing: MongoDB, Flink, and AI Schema Evolution",
+  "A0": "PENDING-VERIFICATION",
+  "A0_basis": "Indexed venue is JISEM but the DOI is a Zenodo deposit; publication of record must be established from front matter as for POS 13/22",
+  "decision": "PENDING-RETRIEVAL",
+  "first_failing": null,
+  "basis": "title+abstract",
+  "reason": "A0 verification and I1/I2 assessment both blocked: Zenodo returned HTTP 403 after the day's request volume. Transient host/rate condition, not an eligibility outcome. Retained pending retry.",
+  "retrieval": "zenodo.org/records/19075682 -> HTTP 302 then 403"
+ },
+ {
+  "pos": 38,
+  "doi": "10.1145/3696630.3728525",
+  "title": "Drop the Golden Apples: Identifying Third-Party Reuse by DB-Less Software Composition Analysis",
+  "A0": "PASS",
+  "A0_basis": "FSE Companion",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Software composition analysis technique."
+ },
+ {
+  "pos": 39,
+  "doi": "10.1016/j.jss.2023.111797",
+  "title": "Snapshot testing in practice: Benefits and drawbacks",
+  "A0": "PASS",
+  "A0_basis": "Journal of Systems and Software",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Empirical study of a testing practice."
+ },
+ {
+  "pos": 40,
+  "doi": "10.5753/ijcae.2025.6540",
+  "title": "Retrieval-Augmented Large Language Models for Computer Architecture Learning and Design Assistance",
+  "A0": "PASS",
+  "A0_basis": "International Journal of Computer Architecture Education",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+abstract",
+  "reason": "Proposes an LLM+RAG assistant for learning COMPUTER architecture (hardware). Not a software architecture description."
+ },
+ {
+  "pos": 41,
+  "doi": "10.1109/icse-seip55303.2022.9793880",
+  "title": "Message from the ICSE 2022 General Chair",
+  "A0": "PASS",
+  "A0_basis": "ICSE-SEIP",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Conference front matter."
+ },
+ {
+  "pos": 42,
+  "doi": "10.1109/tse.2020.2982638",
+  "title": "Enabling Mutant Generation for Open- and Closed-Source Android Apps",
+  "A0": "PASS",
+  "A0_basis": "IEEE TSE",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Mutation-testing technique."
+ },
+ {
+  "pos": 43,
+  "doi": "10.5281/zenodo.20046610",
+  "title": "EventMS: An Effective Smart Event Planner and Cost Management System",
+  "A0": "A0-NOT-PEER-REVIEWED",
+  "A0_basis": "Zenodo self-deposit; no publication of record evident in indexed metadata",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-NOT-PEER-REVIEWED",
+  "basis": "title+abstract",
+  "reason": "Repository deposit without a peer-reviewed publication route."
+ },
+ {
+  "pos": 44,
+  "doi": "10.1145/3696630.3728712",
+  "title": "A Systematic Threat Modeling of LLM Applications",
+  "A0": "PASS",
+  "A0_basis": "FSE Companion",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Threat-modelling analysis, not an architecture description."
+ },
+ {
+  "pos": 45,
+  "doi": "10.1145/3510003.3510209",
+  "title": "Collaboration Challenges in Building ML-Enabled Systems",
+  "A0": "PASS",
+  "A0_basis": "ICSE",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Empirical study of collaboration challenges."
+ },
+ {
+  "pos": 46,
+  "doi": "10.1109/icse-seip55303.2022.9794062",
+  "title": "Mining Idioms in the Wild",
+  "A0": "PASS",
+  "A0_basis": "ICSE-SEIP",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+venue",
+  "reason": "Code-mining technique."
+ },
+ {
+  "pos": 47,
+  "doi": "10.1109/icse-seip58684.2023.00026",
+  "title": "Aegis: Attribution of Control Plane Change Impact across Layers and Components for Cloud Systems",
+  "A0": "PASS",
+  "A0_basis": "ICSE-SEIP",
+  "decision": "EXCLUDE",
+  "first_failing": "I7-ACCESS",
+  "basis": "Unpaywall determination",
+  "reason": "Unpaywall reports is_oa=false: no open-access copy exists. IEEE returns an empty HTTP 202 bot challenge. Genuinely closed access; not retrievable by this researcher.",
+  "retrieval": "unpaywall v2 10.1109/icse-seip58684.2023.00026 -> is_oa=false, no oa_locations"
+ },
+ {
+  "pos": 48,
+  "doi": "10.1109/ms.2022.3189904",
+  "title": "Engineering AI-Enabled Computer Vision Systems: Lessons From Manufacturing",
+  "A0": "PASS",
+  "A0_basis": "IEEE Software",
+  "decision": "EXCLUDE",
+  "first_failing": "I7-ACCESS",
+  "basis": "Unpaywall determination",
+  "reason": "Unpaywall reports is_oa=false: no open-access copy exists. Genuinely closed access.",
+  "retrieval": "unpaywall v2 10.1109/ms.2022.3189904 -> is_oa=false, no oa_locations"
+ },
+ {
+  "pos": 49,
+  "doi": "10.1049/smc2.12030",
+  "title": "Smart cities, metaverses, and the relevance of place",
+  "A0": "PASS",
+  "A0_basis": "IET Smart Cities",
+  "decision": "EXCLUDE",
+  "first_failing": "I1",
+  "basis": "title+abstract",
+  "reason": "Essay on urban design, place and heritage; not a software architecture description."
+ },
+ {
+  "pos": 50,
+  "doi": "10.1080/0951192x.2022.2121425",
+  "title": "Architecture and knowledge modelling for self-organized reconfiguration management of cyber-physical production systems",
+  "A0": "PASS",
+  "A0_basis": "International Journal of Computer Integrated Manufacturing",
+  "decision": "PENDING-RETRIEVAL",
+  "first_failing": null,
+  "basis": "title only",
+  "reason": "Unpaywall confirms is_oa=TRUE (publisher, publishedVersion) but lists only the DOI landing page, which returns 403. Open access, retrieval blocked by bot protection. NOT an I7 eligibility failure.",
+  "retrieval": "unpaywall -> is_oa=true; doi.org/10.1080/... -> 403"
+ }
+]

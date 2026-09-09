@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/software\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"194.05"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4384",
+"@dc":"4384",
+"@oc":"4384",
+"@id":"58109092",
+"text":":facetid:stream:streams/journals/software"
+}
+},
+"hits":{
+"@total":"4384",
+"@computed":"400",
+"@sent":"100",
+"@first":"300",
+"hit":[{
+"@score":"1",
+"@id":"1144855",
+"info":{"authors":{"author":[{"@pid":"150/4076","text":"Zhili Zeng"},{"@pid":"49/6441-1","text":"Tao Xiao 0001"},{"@pid":"223/4602","text":"Maxime Lamothe"},{"@pid":"57/4288","text":"Hideaki Hata"},{"@pid":"31/8127","text":"Shane McIntosh"}]},"title":"How Trustworthy Is Your Continuous Integration (CI) Accelerator?: A Comparison of the Trustworthiness of CI Acceleration Products.","venue":"IEEE Softw.","volume":"41","number":"6","pages":"82-90","year":"2024","type":"Journal Articles","access":"closed","key":"journals/software/ZengXLHM24","doi":"10.1109/MS.2024.3395616","ee":"https://doi.org/10.1109/MS.2024.3395616","url":"https://dblp.org/rec/journals/software/ZengXLHM24"},
+"url":"URL#1144855"
+},
+{
+"@score":"1",
+"@id":"1144856",
+"info":{"authors":{"author":[{"@pid":"47/5013","text":"Olaf Zimmermann"},{"@pid":"p/CesarePautasso","text":"Cesare Pautasso"},{"@pid":"262/9431","text":"Stefan Kapferer"},{"@pid":"46/1088","text":"Mirko Stocker"}]},"title":"Continuous Integration and Delivery in Open Source Development and Pattern Publishing: Lessons Learned With Tool Setup and Pipeline Evolution.","venue":"IEEE Softw.","volume":"41","number":"1","pages":"9-18","year":"2024","type":"Journal Articles","access":"closed","key":"journals/software/ZimmermannPKS24","doi":"10.1109/MS.2023.3322312","ee":"https://doi.org/10.1109/MS.2023.3322312","url":"https://dblp.org/rec/journals/software/ZimmermannPKS24"},
+"url":"URL#1144856"
+},
+{
+"@score":"1",
+"@id":"1724389",
+"info":{"authors":{"author":[{"@pid":"a/SilviaMaraAbrahao","text":"Silvia Abrahão"},{"@pid":"16/5647","text":"Miroslaw Staron"},{"@pid":"s/AlexanderSerebrenik","text":"Alexander Serebrenik"},{"@pid":"92/3113","text":"Birgit Penzenstadler"},{"@pid":"05/4705","text":"Rafael Capilla"}]},"title":"Open Source Software: Communities and Quality.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"96-99","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/AbrahaoSSPC23","doi":"10.1109/MS.2023.3270779","ee":"https://doi.org/10.1109/MS.2023.3270779","url":"https://dblp.org/rec/journals/software/AbrahaoSSPC23"},
+"url":"URL#1724389"
+},
+{
+"@score":"1",
+"@id":"1724390",
+"info":{"authors":{"author":[{"@pid":"a/SilviaMaraAbrahao","text":"Silvia Abrahão"},{"@pid":"16/5647","text":"Miroslaw Staron"},{"@pid":"s/AlexanderSerebrenik","text":"Alexander Serebrenik"},{"@pid":"92/3113","text":"Birgit Penzenstadler"},{"@pid":"39/5605","text":"Rafael Prikladnicki"},{"@pid":"m/HenryMuccini","text":"Henry Muccini"}]},"title":"Focusing on Developers in the Era of AI and ML.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"126-129","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/AbrahaoSSPPM23","doi":"10.1109/MS.2023.3302884","ee":"https://doi.org/10.1109/MS.2023.3302884","url":"https://dblp.org/rec/journals/software/AbrahaoSSPPM23"},
+"url":"URL#1724390"
+},
+{
+"@score":"1",
+"@id":"1724391",
+"info":{"authors":{"author":[{"@pid":"45/10224","text":"Juncal Alonso"},{"@pid":"139/9167","text":"Radoslaw Piliszek"},{"@pid":"130/2412","text":"Matija Cankar"}]},"title":"Embracing IaC Through the DevSecOps Philosophy: Concepts, Challenges, and a Reference Framework.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"56-62","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/AlonsoPC23","doi":"10.1109/MS.2022.3212194","ee":"https://doi.org/10.1109/MS.2022.3212194","url":"https://dblp.org/rec/journals/software/AlonsoPC23"},
+"url":"URL#1724391"
+},
+{
+"@score":"1",
+"@id":"1724392",
+"info":{"authors":{"author":[{"@pid":"259/4726","text":"Lauren Alvarez"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Don&apos;t Lie to Me: Avoiding Malicious Explanations With STEALTH.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"43-53","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/AlvarezM23","doi":"10.1109/MS.2023.3244713","ee":"https://doi.org/10.1109/MS.2023.3244713","url":"https://dblp.org/rec/journals/software/AlvarezM23"},
+"url":"URL#1724392"
+},
+{
+"@score":"1",
+"@id":"1724393",
+"info":{"authors":{"author":{"@pid":"346/0042","text":"Brijesh Ammanath"}},"title":"Jon Smart on Patterns and Antipatterns for Enterprise Software Success.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"98-100","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Ammanath23","doi":"10.1109/MS.2023.3248899","ee":"https://doi.org/10.1109/MS.2023.3248899","url":"https://dblp.org/rec/journals/software/Ammanath23"},
+"url":"URL#1724393"
+},
+{
+"@score":"1",
+"@id":"1724394",
+"info":{"authors":{"author":{"@pid":"142/9991","text":"Vard Antinyan"}},"title":"Seven Lessons Learned From Automotive Software Supplier Collaborations.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"77-85","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Antinyan23","doi":"10.1109/MS.2022.3151166","ee":"https://doi.org/10.1109/MS.2022.3151166","url":"https://dblp.org/rec/journals/software/Antinyan23"},
+"url":"URL#1724394"
+},
+{
+"@score":"1",
+"@id":"1724395",
+"info":{"authors":{"author":[{"@pid":"71/10680","text":"Itzhak Aviv"},{"@pid":"222/2009","text":"Ruti Gafni"},{"@pid":"74/9961","text":"Sofia Sherman"},{"@pid":"336/8443","text":"Berta Aviv"},{"@pid":"73/5911","text":"Asher Sterkin"},{"@pid":"336/7763","text":"Etzik Bega"}]},"title":"Infrastructure From Code: The Next Generation of Cloud Lifecycle Automation.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"42-49","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/AvivGSASB23","doi":"10.1109/MS.2022.3209958","ee":"https://doi.org/10.1109/MS.2022.3209958","url":"https://dblp.org/rec/journals/software/AvivGSASB23"},
+"url":"URL#1724395"
+},
+{
+"@score":"1",
+"@id":"1724396",
+"info":{"authors":{"author":[{"@pid":"358/3895","text":"Iñigo Luja Beraza"},{"@pid":"15/5055","text":"Juan Manuel Vara"},{"@pid":"151/1360","text":"David Granada"},{"@pid":"334/1578","text":"Cristian Gómez Macías"},{"@pid":"210/7576","text":"Francisco Javier Pérez-Blanco"}]},"title":"On the Impact of Project Management Certification for Software Projects and Practitioners.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"100-107","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/BerazaVGMB23","doi":"10.1109/MS.2023.3286118","ee":"https://doi.org/10.1109/MS.2023.3286118","url":"https://dblp.org/rec/journals/software/BerazaVGMB23"},
+"url":"URL#1724396"
+},
+{
+"@score":"1",
+"@id":"1724397",
+"info":{"authors":{"author":{"@pid":"47/9384","text":"Markus Borg"}},"title":"Pipeline Infrastructure Required to Meet the Requirements on AI.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"18-22","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Borg23","doi":"10.1109/MS.2022.3211687","ee":"https://doi.org/10.1109/MS.2022.3211687","url":"https://dblp.org/rec/journals/software/Borg23"},
+"url":"URL#1724397"
+},
+{
+"@score":"1",
+"@id":"1724398",
+"info":{"authors":{"author":{"@pid":"47/9384","text":"Markus Borg"}},"title":"Requirements on Technical Debt: Dare to Specify Them!","venue":"IEEE Softw.","volume":"40","number":"2","pages":"8-12","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Borg23a","doi":"10.1109/MS.2022.3226791","ee":"https://doi.org/10.1109/MS.2022.3226791","url":"https://dblp.org/rec/journals/software/Borg23a"},
+"url":"URL#1724398"
+},
+{
+"@score":"1",
+"@id":"1724399",
+"info":{"authors":{"author":[{"@pid":"47/9384","text":"Markus Borg"},{"@pid":"345/9944","text":"Emil Aasa"},{"@pid":"237/8547","text":"Khashayar Etemadi"},{"@pid":"62/5292","text":"Martin Monperrus"}]},"title":"Human, What Must I Tell You?","venue":"IEEE Softw.","volume":"40","number":"3","pages":"9-14","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/BorgAEM23","doi":"10.1109/MS.2023.3244638","ee":"https://doi.org/10.1109/MS.2023.3244638","url":"https://dblp.org/rec/journals/software/BorgAEM23"},
+"url":"URL#1724399"
+},
+{
+"@score":"1",
+"@id":"1724400",
+"info":{"authors":{"author":[{"@pid":"55/566","text":"Adam Brown"},{"@pid":"194/1345","text":"Alison Chang"},{"@pid":"277/9036","text":"Ben Holtz"},{"@pid":"126/1815","text":"Sarah D&apos;Angelo"}]},"title":"Developer Productivity for Humans, Part 6: Measuring Flow, Focus, and Friction for Developers.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"16-21","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/BrownCHD23","doi":"10.1109/MS.2023.3305718","ee":"https://doi.org/10.1109/MS.2023.3305718","url":"https://dblp.org/rec/journals/software/BrownCHD23"},
+"url":"URL#1724400"
+},
+{
+"@score":"1",
+"@id":"1724401",
+"info":{"authors":{"author":[{"@pid":"18/948","text":"Jordi Cabot"},{"@pid":"07/1881","text":"Robert Clarisó"}]},"title":"Low Code for Smart Software Development.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"89-93","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/CabotC23","doi":"10.1109/MS.2022.3211352","ee":"https://doi.org/10.1109/MS.2022.3211352","url":"https://dblp.org/rec/journals/software/CabotC23"},
+"url":"URL#1724401"
+},
+{
+"@score":"1",
+"@id":"1724402",
+"info":{"authors":{"author":[{"@pid":"13/2872","text":"Javier Cámara 0001"},{"@pid":"01/2201","text":"David Garlan"}]},"title":"Learning by Redoing: An Experimental Study on the Impact of Repetition of Formative Assessments in a Formal Methods Course for Software Engineers.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"95-101","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/CamaraG23","doi":"10.1109/MS.2023.3291400","ee":"https://doi.org/10.1109/MS.2023.3291400","url":"https://dblp.org/rec/journals/software/CamaraG23"},
+"url":"URL#1724402"
+},
+{
+"@score":"1",
+"@id":"1724403",
+"info":{"authors":{"author":[{"@pid":"32/5889","text":"Andrea Capiluppi"},{"@pid":"j/MLJaccheri","text":"Letizia Jaccheri"}]},"title":"Booting and Rebooting Academia-Industry Collaborations Within Software Engineering Courses.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"63-71","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/CapiluppiJ23","doi":"10.1109/MS.2023.3295736","ee":"https://doi.org/10.1109/MS.2023.3295736","url":"https://dblp.org/rec/journals/software/CapiluppiJ23"},
+"url":"URL#1724403"
+},
+{
+"@score":"1",
+"@id":"1724404",
+"info":{"authors":{"author":[{"@pid":"214/2404","text":"Isadora Cardoso-Pereira"},{"@pid":"203/6446","text":"Geraldo Gomes"},{"@pid":"150/8954","text":"Danilo Monteiro Ribeiro"},{"@pid":"278/0527","text":"Alberto Luiz Oliveira Tavares de Souza"},{"@pid":"304/7929","text":"Danilo Lucena"},{"@pid":"36/11116-1","text":"Gustavo Pinto 0001"}]},"title":"Supporting the Careers of Developers With Disabilities: Lessons From Zup Innovation.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"58-65","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/CardosoPereiraGRSLP23","doi":"10.1109/MS.2023.3282544","ee":"https://doi.org/10.1109/MS.2023.3282544","url":"https://dblp.org/rec/journals/software/CardosoPereiraGRSLP23"},
+"url":"URL#1724404"
+},
+{
+"@score":"1",
+"@id":"1724405",
+"info":{"authors":{"author":[{"@pid":"150/6416","text":"Jürgen Cito"},{"@pid":"c/SatishChandra","text":"Satish Chandra 0001"},{"@pid":"140/7129","text":"Chakkrit Tantithamthavorn"},{"@pid":"92/4860","text":"Hadi Hemmati"}]},"title":"Expert Perspectives on Explainability.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"84-88","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/CitoCTH23","doi":"10.1109/MS.2023.3255663","ee":"https://doi.org/10.1109/MS.2023.3255663","url":"https://dblp.org/rec/journals/software/CitoCTH23"},
+"url":"URL#1724405"
+},
+{
+"@score":"1",
+"@id":"1724406",
+"info":{"authors":{"author":{"@pid":"81/10197","text":"Paul M. Clarke"}},"title":"The Remote Working Genie Is Out of the Office Bottle.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"88-95","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/Clarke23","doi":"10.1109/MS.2023.3258921","ee":"https://doi.org/10.1109/MS.2023.3258921","url":"https://dblp.org/rec/journals/software/Clarke23"},
+"url":"URL#1724406"
+},
+{
+"@score":"1",
+"@id":"1724407",
+"info":{"authors":{"author":[{"@pid":"60/1802","text":"Kieran Conboy"},{"@pid":"26/6303","text":"Nils Brede Moe"},{"@pid":"78/9660","text":"Viktoria Stray"},{"@pid":"239/9483","text":"Jan Henrik Gundelsby"}]},"title":"The Future of Hybrid Software Development: Challenging Current Assumptions.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"26-33","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/ConboyMSG23","doi":"10.1109/MS.2022.3230449","ee":"https://doi.org/10.1109/MS.2022.3230449","url":"https://dblp.org/rec/journals/software/ConboyMSG23"},
+"url":"URL#1724407"
+},
+{
+"@score":"1",
+"@id":"1724408",
+"info":{"authors":{"author":[{"@pid":"351/4029","text":"Gabriel Darbord"},{"@pid":"209/5983","text":"Benoît Verhaeghe"},{"@pid":"03/4195","text":"Anne Etien"},{"@pid":"21/1959","text":"Nicolas Anquetil"},{"@pid":"136/2439","text":"Anas Shatnawi"},{"@pid":"146/7694","text":"Abderrahmane Seriai"},{"@pid":"161/3302","text":"Mustapha Derras"}]},"title":"Migrating the Communication Protocol of Client-Server Applications.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"11-18","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/DarbordVEASSD23","doi":"10.1109/MS.2023.3263019","ee":"https://doi.org/10.1109/MS.2023.3263019","url":"https://dblp.org/rec/journals/software/DarbordVEASSD23"},
+"url":"URL#1724408"
+},
+{
+"@score":"1",
+"@id":"1724409",
+"info":{"authors":{"author":{"@pid":"03/8213","text":"Marian Daun"}},"title":"Software Engineering Education for Technical Engineering Degrees: A Comparison With the Needs of Robotics Software Engineering Education.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"40-46","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Daun23","doi":"10.1109/MS.2023.3291655","ee":"https://doi.org/10.1109/MS.2023.3291655","url":"https://dblp.org/rec/journals/software/Daun23"},
+"url":"URL#1724409"
+},
+{
+"@score":"1",
+"@id":"1724410",
+"info":{"authors":{"author":{"@pid":"268/7256","text":"Jeff Doolittle"}},"title":"APIs With GraphQL.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"118-120","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Doolittle23","doi":"10.1109/MS.2022.3227254","ee":"https://doi.org/10.1109/MS.2022.3227254","url":"https://dblp.org/rec/journals/software/Doolittle23"},
+"url":"URL#1724410"
+},
+{
+"@score":"1",
+"@id":"1724411",
+"info":{"authors":{"author":{"@pid":"268/7256","text":"Jeff Doolittle"}},"title":"Luca Galante on Platform Engineering.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"144-146","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Doolittle23a","doi":"10.1109/MS.2023.3302968","ee":"https://doi.org/10.1109/MS.2023.3302968","url":"https://dblp.org/rec/journals/software/Doolittle23a"},
+"url":"URL#1724411"
+},
+{
+"@score":"1",
+"@id":"1724412",
+"info":{"authors":{"author":[{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"322/1105","text":"Maximilian Beck"}]},"title":"Artificial Intelligence for Cybersecurity.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"27-34","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/EbertB23","doi":"10.1109/MS.2023.3305726","ee":"https://doi.org/10.1109/MS.2023.3305726","url":"https://dblp.org/rec/journals/software/EbertB23"},
+"url":"URL#1724412"
+},
+{
+"@score":"1",
+"@id":"1724413",
+"info":{"authors":{"author":[{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"340/3549","text":"Joachim Fetzer"}]},"title":"How to Become a Software Company.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"19-25","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/EbertF23","doi":"10.1109/MS.2022.3226231","ee":"https://doi.org/10.1109/MS.2022.3226231","url":"https://dblp.org/rec/journals/software/EbertF23"},
+"url":"URL#1724413"
+},
+{
+"@score":"1",
+"@id":"1724414",
+"info":{"authors":{"author":[{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"75/1187","text":"Lorin Hochstein"}]},"title":"DevOps in Practice.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"29-36","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/EbertH23","doi":"10.1109/MS.2022.3213285","ee":"https://doi.org/10.1109/MS.2022.3213285","url":"https://dblp.org/rec/journals/software/EbertH23"},
+"url":"URL#1724414"
+},
+{
+"@score":"1",
+"@id":"1724415",
+"info":{"authors":{"author":[{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"345/9362","text":"Ulrich Hemel"}]},"title":"Technology Trends 2023: The Competence Challenge.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"20-28","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/EbertH23a","doi":"10.1109/MS.2023.3242179","ee":"https://doi.org/10.1109/MS.2023.3242179","url":"https://dblp.org/rec/journals/software/EbertH23a"},
+"url":"URL#1724415"
+},
+{
+"@score":"1",
+"@id":"1724416",
+"info":{"authors":{"author":[{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"63/5819","text":"Panos Louridas"}]},"title":"Generative AI for Software Practitioners.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"30-38","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/EbertL23","doi":"10.1109/MS.2023.3265877","ee":"https://doi.org/10.1109/MS.2023.3265877","url":"https://dblp.org/rec/journals/software/EbertL23"},
+"url":"URL#1724416"
+},
+{
+"@score":"1",
+"@id":"1724417",
+"info":{"authors":{"author":[{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"358/3767","text":"Valentina Roldan"}]},"title":"Code Quality Analysis.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"20-28","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/EbertR23","doi":"10.1109/MS.2023.3283025","ee":"https://doi.org/10.1109/MS.2023.3283025","url":"https://dblp.org/rec/journals/software/EbertR23"},
+"url":"URL#1724417"
+},
+{
+"@score":"1",
+"@id":"1724418",
+"info":{"authors":{"author":{"@pid":"50/126","text":"George Fairbanks"}},"title":"Fix Tech Debt With Virtuous Cycles.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"111-116","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Fairbanks23","doi":"10.1109/MS.2022.3228623","ee":"https://doi.org/10.1109/MS.2022.3228623","url":"https://dblp.org/rec/journals/software/Fairbanks23"},
+"url":"URL#1724418"
+},
+{
+"@score":"1",
+"@id":"1724419",
+"info":{"authors":{"author":{"@pid":"50/126","text":"George Fairbanks"}},"title":"Software Architecture is a Set of Abstractions.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"110-113","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Fairbanks23a","doi":"10.1109/MS.2023.3269675","ee":"https://doi.org/10.1109/MS.2023.3269675","url":"https://dblp.org/rec/journals/software/Fairbanks23a"},
+"url":"URL#1724419"
+},
+{
+"@score":"1",
+"@id":"1724420",
+"info":{"authors":{"author":{"@pid":"166/6089","text":"Leonardo Favario"}},"title":"Toward a Free and Open Source-Driven Public Sector: An Italian Journey.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"55-61","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Favario23","doi":"10.1109/MS.2023.3266706","ee":"https://doi.org/10.1109/MS.2023.3266706","url":"https://dblp.org/rec/journals/software/Favario23"},
+"url":"URL#1724420"
+},
+{
+"@score":"1",
+"@id":"1724421",
+"info":{"authors":{"author":{"@pid":"351/3925","text":"Rasmus Frey"}},"title":"How We Lead Successful Open-Source Collaborations in the Danish Public Sector.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"19-24","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Frey23","doi":"10.1109/MS.2023.3268903","ee":"https://doi.org/10.1109/MS.2023.3268903","url":"https://dblp.org/rec/journals/software/Frey23"},
+"url":"URL#1724421"
+},
+{
+"@score":"1",
+"@id":"1724422",
+"info":{"authors":{"author":[{"@pid":"223/6537","text":"Jonas Fritzsch"},{"@pid":"198/0841","text":"Marvin Wyrich"},{"@pid":"178/2147","text":"Justus Bogner"},{"@pid":"w/StefanWagner1","text":"Stefan Wagner 0001"}]},"title":"Resist the Hype!: Practical Recommendations to Cope With Résumé-Driven Development.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"41-49","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/FritzschWBW23","doi":"10.1109/MS.2023.3277034","ee":"https://doi.org/10.1109/MS.2023.3277034","url":"https://dblp.org/rec/journals/software/FritzschWBW23"},
+"url":"URL#1724422"
+},
+{
+"@score":"1",
+"@id":"1724423",
+"info":{"authors":{"author":{"@pid":"336/7964","text":"Dan Funk"}},"title":"Creating a Low-Code Business Process Execution Platform With Python, BPMN, and DMN.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"9-17","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Funk23","doi":"10.1109/MS.2022.3212033","ee":"https://doi.org/10.1109/MS.2022.3212033","url":"https://dblp.org/rec/journals/software/Funk23"},
+"url":"URL#1724423"
+},
+{
+"@score":"1",
+"@id":"1724424",
+"info":{"authors":{"author":[{"@pid":"59/8205","text":"Andrei Furda"},{"@pid":"91/5048","text":"Alessandro Soro"},{"@pid":"02/279","text":"Erwin Fielt"},{"@pid":"358/3883","text":"Nicola Bartlett"},{"@pid":"f/ColinJFidge","text":"Colin J. Fidge"},{"@pid":"358/3396","text":"Jesse Steineck"},{"@pid":"47/5154","text":"Lionel van den Berg"}]},"title":"Jump-Starting Software Engineering Careers.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"108-115","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/FurdaSFBFSB23","doi":"10.1109/MS.2023.3283278","ee":"https://doi.org/10.1109/MS.2023.3283278","url":"https://dblp.org/rec/journals/software/FurdaSFBFSB23"},
+"url":"URL#1724424"
+},
+{
+"@score":"1",
+"@id":"1724425",
+"info":{"authors":{"author":[{"@pid":"58/3948","text":"Collin Green"},{"@pid":"36/1500","text":"Ciera Jaspan"},{"@pid":"276/3505","text":"Maggie Hodges"},{"@pid":"358/3780","text":"Lanting He"},{"@pid":"32/508","text":"Demei Shen"},{"@pid":"28/6297","text":"Nan Zhang"}]},"title":"Developer Productivity for Humans, Part 5: Onboarding and Ramp-Up.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"13-19","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/GreenJHHSZ23","doi":"10.1109/MS.2023.3291158","ee":"https://doi.org/10.1109/MS.2023.3291158","url":"https://dblp.org/rec/journals/software/GreenJHHSZ23"},
+"url":"URL#1724425"
+},
+{
+"@score":"1",
+"@id":"1724426",
+"info":{"authors":{"author":[{"@pid":"11/78","text":"Giancarlo Guizzardi"},{"@pid":"p/OscarPastor","text":"Oscar Pastor 0001"},{"@pid":"41/1781","text":"Veda C. Storey"}]},"title":"Thinking Fast and Slow in Software Engineering.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"139-142","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/GuizzardiPS23","doi":"10.1109/MS.2023.3306132","ee":"https://doi.org/10.1109/MS.2023.3306132","url":"https://dblp.org/rec/journals/software/GuizzardiPS23"},
+"url":"URL#1724426"
+},
+{
+"@score":"1",
+"@id":"1724427",
+"info":{"authors":{"author":{"@pid":"75/1187","text":"Lorin Hochstein"}},"title":"Why Don&apos;t We See Even More Failures?","venue":"IEEE Softw.","volume":"40","number":"4","pages":"114-116","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Hochstein23","doi":"10.1109/MS.2023.3264099","ee":"https://doi.org/10.1109/MS.2023.3264099","url":"https://dblp.org/rec/journals/software/Hochstein23"},
+"url":"URL#1724427"
+},
+{
+"@score":"1",
+"@id":"1724428",
+"info":{"authors":{"author":{"@pid":"75/1187","text":"Lorin Hochstein"}},"title":"Resource Exhaustion.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"126-128","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Hochstein23a","doi":"10.1109/MS.2023.3283024","ee":"https://doi.org/10.1109/MS.2023.3283024","url":"https://dblp.org/rec/journals/software/Hochstein23a"},
+"url":"URL#1724428"
+},
+{
+"@score":"1",
+"@id":"1724429",
+"info":{"authors":{"author":[{"@pid":"75/1187","text":"Lorin Hochstein"},{"@pid":"29/4646","text":"Filippo Lanubile"},{"@pid":"237/9255","text":"Laura Nolan"},{"@pid":"39/5605","text":"Rafael Prikladnicki"}]},"title":"Developing Your Software Engineering Career: Words of Advice From Seasoned Professionals.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"29-33","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/HochsteinLNP23","doi":"10.1109/MS.2023.3286479","ee":"https://doi.org/10.1109/MS.2023.3286479","url":"https://dblp.org/rec/journals/software/HochsteinLNP23"},
+"url":"URL#1724429"
+},
+{
+"@score":"1",
+"@id":"1724430",
+"info":{"authors":{"author":[{"@pid":"33/4346","text":"Rashina Hoda"},{"@pid":"75/4194","text":"Hoa Khanh Dam"},{"@pid":"140/7129","text":"Chakkrit Tantithamthavorn"},{"@pid":"138/8517","text":"Patanamon Thongtanunam"},{"@pid":"s/MargaretAnneDStorey","text":"Margaret-Anne D. Storey"}]},"title":"Augmented Agile: Human-Centered AI-Assisted Software Management.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"106-109","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/HodaDTTS23","doi":"10.1109/MS.2023.3268725","ee":"https://doi.org/10.1109/MS.2023.3268725","url":"https://dblp.org/rec/journals/software/HodaDTTS23"},
+"url":"URL#1724430"
+},
+{
+"@score":"1",
+"@id":"1724431",
+"info":{"authors":{"author":{"@pid":"258/6920","text":"Luke D. Holbrook"}},"title":"Clarity About Transparency: Software Transparency and Open Source Software Licenses in the U.S. Public Sector.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"71-76","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Holbrook23","doi":"10.1109/MS.2023.3265889","ee":"https://doi.org/10.1109/MS.2023.3265889","url":"https://dblp.org/rec/journals/software/Holbrook23"},
+"url":"URL#1724431"
+},
+{
+"@score":"1",
+"@id":"1724432",
+"info":{"authors":{"author":{"@pid":"191/1101","text":"Sofija Hotomski"}},"title":"My REvelation: Unveiling an Unseen Career in Requirements.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"9-12","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Hotomski23","doi":"10.1109/MS.2023.3283830","ee":"https://doi.org/10.1109/MS.2023.3283830","url":"https://dblp.org/rec/journals/software/Hotomski23"},
+"url":"URL#1724432"
+},
+{
+"@score":"1",
+"@id":"1724433",
+"info":{"authors":{"author":[{"@pid":"27/10099","text":"Victoria Jackson"},{"@pid":"39/5605","text":"Rafael Prikladnicki"},{"@pid":"h/AndrevanderHoek","text":"André van der Hoek"},{"@pid":"80/10727","text":"Lisa Marshall"}]},"title":"Team Creativity in a Hybrid Software Development World: Eight Approaches.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"60-69","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/JacksonPHM23","doi":"10.1109/MS.2022.3229353","ee":"https://doi.org/10.1109/MS.2022.3229353","url":"https://dblp.org/rec/journals/software/JacksonPHM23"},
+"url":"URL#1724433"
+},
+{
+"@score":"1",
+"@id":"1724434",
+"info":{"authors":{"author":[{"@pid":"36/1500","text":"Ciera Jaspan"},{"@pid":"58/3948","text":"Collin Green"}]},"title":"A Human-Centered Approach to Developer Productivity.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"23-28","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/JaspanG23","doi":"10.1109/MS.2022.3212165","ee":"https://doi.org/10.1109/MS.2022.3212165","url":"https://dblp.org/rec/journals/software/JaspanG23"},
+"url":"URL#1724434"
+},
+{
+"@score":"1",
+"@id":"1724435",
+"info":{"authors":{"author":[{"@pid":"36/1500","text":"Ciera Jaspan"},{"@pid":"58/3948","text":"Collin Green"}]},"title":"Developer Productivity for Humans, Part 2: Hybrid Productivity.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"13-18","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/JaspanG23a","doi":"10.1109/MS.2022.3229418","ee":"https://doi.org/10.1109/MS.2022.3229418","url":"https://dblp.org/rec/journals/software/JaspanG23a"},
+"url":"URL#1724435"
+},
+{
+"@score":"1",
+"@id":"1724436",
+"info":{"authors":{"author":[{"@pid":"36/1500","text":"Ciera Jaspan"},{"@pid":"58/3948","text":"Collin Green"}]},"title":"Defining, Measuring, and Managing Technical Debt.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"15-19","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/JaspanG23b","doi":"10.1109/MS.2023.3242137","ee":"https://doi.org/10.1109/MS.2023.3242137","url":"https://dblp.org/rec/journals/software/JaspanG23b"},
+"url":"URL#1724436"
+},
+{
+"@score":"1",
+"@id":"1724437",
+"info":{"authors":{"author":[{"@pid":"36/1500","text":"Ciera Jaspan"},{"@pid":"58/3948","text":"Collin Green"}]},"title":"Developer Productivity for Humans, Part 4: Build Latency, Predictability, and Developer Productivity.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"25-29","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/JaspanG23c","doi":"10.1109/MS.2023.3275268","ee":"https://doi.org/10.1109/MS.2023.3275268","url":"https://dblp.org/rec/journals/software/JaspanG23c"},
+"url":"URL#1724437"
+},
+{
+"@score":"1",
+"@id":"1724438",
+"info":{"authors":{"author":[{"@pid":"29/2734","text":"Blooma John"},{"@pid":"340/2845","text":"Zeena Alsamarra&apos;i"},{"@pid":"63/1953","text":"Niki Panteli"}]},"title":"Enhancing Employee Experience in the Era of Hybrid Work: The Case of Microsoft Viva.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"70-79","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/JohnAP23","doi":"10.1109/MS.2022.3229956","ee":"https://doi.org/10.1109/MS.2022.3229956","url":"https://dblp.org/rec/journals/software/JohnAP23"},
+"url":"URL#1724438"
+},
+{
+"@score":"1",
+"@id":"1724439",
+"info":{"authors":{"author":[{"@pid":"116/6719","text":"Brittany Johnson"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Unfairness Is Everywhere, so What to Do? An Interview With Jeanna Matthews.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"135-138","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/JohnsonM23","doi":"10.1109/MS.2023.3305722","ee":"https://doi.org/10.1109/MS.2023.3305722","url":"https://dblp.org/rec/journals/software/JohnsonM23"},
+"url":"URL#1724439"
+},
+{
+"@score":"1",
+"@id":"1724440",
+"info":{"authors":{"author":{"@pid":"231/4646","text":"Jeremy Jung"}},"title":"Randy Shoup on Evolving Architecture and Organization at eBay.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"98-100","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Jung23","doi":"10.1109/MS.2022.3210788","ee":"https://doi.org/10.1109/MS.2022.3210788","url":"https://dblp.org/rec/journals/software/Jung23"},
+"url":"URL#1724440"
+},
+{
+"@score":"1",
+"@id":"1724441",
+"info":{"authors":{"author":[{"@pid":"40/1882","text":"Diana Kirk"},{"@pid":"26/6024","text":"Andrew Luxton-Reilly"},{"@pid":"t/EwanDTempero","text":"Ewan D. Tempero"}]},"title":"Evaluating Student Risk Group Mitigation Strategies.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"79-86","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/KirkLT23","doi":"10.1109/MS.2023.3310468","ee":"https://doi.org/10.1109/MS.2023.3310468","url":"https://dblp.org/rec/journals/software/KirkLT23"},
+"url":"URL#1724441"
+},
+{
+"@score":"1",
+"@id":"1724442",
+"info":{"authors":{"author":[{"@pid":"163/6012","text":"Eriks Klotins"},{"@pid":"82/3504","text":"Tony Gorschek"},{"@pid":"132/5846","text":"Magnus Wilson"}]},"title":"Continuous Software Engineering: Introducing an Industry Readiness Model.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"77-87","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/KlotinsGW23","doi":"10.1109/MS.2023.3263190","ee":"https://doi.org/10.1109/MS.2023.3263190","url":"https://dblp.org/rec/journals/software/KlotinsGW23"},
+"url":"URL#1724442"
+},
+{
+"@score":"1",
+"@id":"1724443",
+"info":{"authors":{"author":{"@pid":"31/3605","text":"Thomas D. LaToza"}},"title":"Connecting Design to Code.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"94-97","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/LaToza23","doi":"10.1109/MS.2022.3213881","ee":"https://doi.org/10.1109/MS.2022.3213881","url":"https://dblp.org/rec/journals/software/LaToza23"},
+"url":"URL#1724443"
+},
+{
+"@score":"1",
+"@id":"1724444",
+"info":{"authors":{"author":[{"@pid":"339/0532","text":"Gichan Lee"},{"@pid":"71/2905","text":"Scott Uk-Jin Lee"}]},"title":"Toward Reliable Software Analytics: Systematic Integration of Explanations From Different Model-Agnostic Techniques.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"34-42","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/LeeL23","doi":"10.1109/MS.2023.3244204","ee":"https://doi.org/10.1109/MS.2023.3244204","url":"https://dblp.org/rec/journals/software/LeeL23"},
+"url":"URL#1724444"
+},
+{
+"@score":"1",
+"@id":"1724445",
+"info":{"authors":{"author":[{"@pid":"153/8224","text":"Johan Linåker"},{"@pid":"r/GregorioRobles","text":"Gregorio Robles"},{"@pid":"132/5727","text":"Deborah Bryant"},{"@pid":"43/10517","text":"Sachiko Muto"}]},"title":"Open Source Software in the Public Sector: 25 Years and Still in Its Infancy.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"39-44","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/LinakerRBM23","doi":"10.1109/MS.2023.3266105","ee":"https://doi.org/10.1109/MS.2023.3266105","url":"https://dblp.org/rec/journals/software/LinakerRBM23"},
+"url":"URL#1724445"
+},
+{
+"@score":"1",
+"@id":"1724446",
+"info":{"authors":{"author":[{"@pid":"255/2478","text":"Sonsoles López-Pernas"},{"@pid":"142/5117","text":"Enrique Barra"},{"@pid":"170/9467","text":"Aldo Gordillo"},{"@pid":"67/9728","text":"Álvaro Alonso"},{"@pid":"46/6805","text":"Juan Quemada"}]},"title":"Scaling Student Feedback in Software Engineering Massive Open Online Courses.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"50-57","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/LopezPernasBGAQ23","doi":"10.1109/MS.2023.3275035","ee":"https://doi.org/10.1109/MS.2023.3275035","url":"https://dblp.org/rec/journals/software/LopezPernasBGAQ23"},
+"url":"URL#1724446"
+},
+{
+"@score":"1",
+"@id":"1724447",
+"info":{"authors":{"author":[{"@pid":"19/9978","text":"Qinghua Lu 0001"},{"@pid":"52/4318-1","text":"Liming Zhu 0001"},{"@pid":"47/3196-1","text":"Xiwei Xu 0001"},{"@pid":"w/JonWhittle","text":"Jon Whittle 0001"}]},"title":"Responsible-AI-by-Design: A Pattern Collection for Designing Responsible Artificial Intelligence Systems.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"63-71","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/LuZXW23","doi":"10.1109/MS.2022.3233582","ee":"https://doi.org/10.1109/MS.2022.3233582","url":"https://dblp.org/rec/journals/software/LuZXW23"},
+"url":"URL#1724447"
+},
+{
+"@score":"1",
+"@id":"1724448",
+"info":{"authors":{"author":{"@pid":"262/4254","text":"Laura Maguire"}},"title":"Cognitive Skills in Software Engineering: Operating Complex, Adaptive Systems at Speed and Scale.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"130-134","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Maguire23","doi":"10.1109/MS.2023.3313789","ee":"https://doi.org/10.1109/MS.2023.3313789","url":"https://dblp.org/rec/journals/software/Maguire23"},
+"url":"URL#1724448"
+},
+{
+"@score":"1",
+"@id":"1724449",
+"info":{"authors":{"author":{"@pid":"22/8904","text":"Anas Mahmoud 0001"}},"title":"An Experience Report on Using Wireframes in a Capstone Software Engineering Class.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"109-116","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Mahmoud23","doi":"10.1109/MS.2023.3294444","ee":"https://doi.org/10.1109/MS.2023.3294444","url":"https://dblp.org/rec/journals/software/Mahmoud23"},
+"url":"URL#1724449"
+},
+{
+"@score":"1",
+"@id":"1724450",
+"info":{"authors":{"author":[{"@pid":"118/4024-1","text":"Antonio Martini 0001"},{"@pid":"187/7364","text":"Terese Besker"},{"@pid":"89/9290","text":"Torsten Posch"},{"@pid":"60/6845","text":"Jan Bosch"}]},"title":"TD Pulse: Assessing the Systematic Management of Technical Debt.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"54-62","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/MartiniBPB23","doi":"10.1109/MS.2022.3226035","ee":"https://doi.org/10.1109/MS.2022.3226035","url":"https://dblp.org/rec/journals/software/MartiniBPB23"},
+"url":"URL#1724450"
+},
+{
+"@score":"1",
+"@id":"1724451",
+"info":{"authors":{"author":[{"@pid":"121/2507","text":"Rafael Maiani de Mello"},{"@pid":"277/0412","text":"Roberto Oliveira 0003"},{"@pid":"199/5439","text":"Anderson G. Uchôa"},{"@pid":"121/2856","text":"Willian Nalepa Oizumi"},{"@pid":"g/AlessandroFGarcia","text":"Alessandro F. Garcia 0001"},{"@pid":"22/7095","text":"Baldoino Fonseca"},{"@pid":"241/9298","text":"Fernanda de Mello"}]},"title":"Recommendations for Developers Identifying Code Smells.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"90-98","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/MelloOUOGFM23","doi":"10.1109/MS.2022.3203716","ee":"https://doi.org/10.1109/MS.2022.3203716","url":"https://dblp.org/rec/journals/software/MelloOUOGFM23"},
+"url":"URL#1724451"
+},
+{
+"@score":"1",
+"@id":"1724452",
+"info":{"authors":{"author":{"@pid":"m/TimMenzies","text":"Tim Menzies"}},"title":"How to &quot;Sell&quot; Ethics (Using AI): An Interview With Alexander Serebrenik.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"95-97","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Menzies23","doi":"10.1109/MS.2023.3249539","ee":"https://doi.org/10.1109/MS.2023.3249539","url":"https://dblp.org/rec/journals/software/Menzies23"},
+"url":"URL#1724452"
+},
+{
+"@score":"1",
+"@id":"1724453",
+"info":{"authors":{"author":[{"@pid":"m/TimMenzies","text":"Tim Menzies"},{"@pid":"357/8889","text":"Chris Hazard"}]},"title":"&quot;The Best Data Are Fake Data?&quot;: An Interview With Chris Hazard.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"121-124","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/MenziesH23","doi":"10.1109/MS.2023.3286480","ee":"https://doi.org/10.1109/MS.2023.3286480","url":"https://dblp.org/rec/journals/software/MenziesH23"},
+"url":"URL#1724453"
+},
+{
+"@score":"1",
+"@id":"1724454",
+"info":{"authors":{"author":[{"@pid":"m/TimMenzies","text":"Tim Menzies"},{"@pid":"116/6719","text":"Brittany Johnson"},{"@pid":"63/1523","text":"David L. Roberts 0001"},{"@pid":"259/4726","text":"Lauren Alvarez"}]},"title":"The Engineering Mindset Is an Ethical Mindset (We Just Don&apos;t Teach It That Way... Yet).","venue":"IEEE Softw.","volume":"40","number":"2","pages":"103-110","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/MenziesJRA23","doi":"10.1109/MS.2022.3227597","ee":"https://doi.org/10.1109/MS.2022.3227597","url":"https://dblp.org/rec/journals/software/MenziesJRA23"},
+"url":"URL#1724454"
+},
+{
+"@score":"1",
+"@id":"1724455",
+"info":{"authors":{"author":[{"@pid":"26/6303","text":"Nils Brede Moe"},{"@pid":"78/9660","text":"Viktoria Stray"},{"@pid":"30/4138","text":"Darja Smite"},{"@pid":"38/2952","text":"Marius Mikalsen"}]},"title":"Attractive Workplaces: What Are Engineers Looking for?","venue":"IEEE Softw.","volume":"40","number":"5","pages":"85-93","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/MoeSSM23","doi":"10.1109/MS.2023.3276929","ee":"https://doi.org/10.1109/MS.2023.3276929","url":"https://dblp.org/rec/journals/software/MoeSSM23"},
+"url":"URL#1724455"
+},
+{
+"@score":"1",
+"@id":"1724456",
+"info":{"authors":{"author":[{"@pid":"67/829","text":"Selma Nazlioglu"},{"@pid":"81/2208","text":"Çigdem Turhan"},{"@pid":"64/3204","text":"Ali Yazici"}]},"title":"Education With Experience: Assessment of a Co-op Model in Undergraduate Engineering Programs in Computing.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"87-94","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/NazliogluTY23","doi":"10.1109/MS.2023.3310202","ee":"https://doi.org/10.1109/MS.2023.3310202","url":"https://dblp.org/rec/journals/software/NazliogluTY23"},
+"url":"URL#1724456"
+},
+{
+"@score":"1",
+"@id":"1724457",
+"info":{"authors":{"author":[{"@pid":"09/11059","text":"Kristel M. de Nobrega"},{"@pid":"82/313","text":"Anne-Françoise Rutkowski"},{"@pid":"29/1181","text":"Pieter M. A. Ribbers"}]},"title":"The Impact of Cyberattacks on Small States.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"101-105","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/NobregaRR23","doi":"10.1109/MS.2023.3265130","ee":"https://doi.org/10.1109/MS.2023.3265130","url":"https://dblp.org/rec/journals/software/NobregaRR23"},
+"url":"URL#1724457"
+},
+{
+"@score":"1",
+"@id":"1724458",
+"info":{"authors":{"author":{"@pid":"86/5769","text":"Ipek Ozkaya"}},"title":"Infrastructure as Code and Software Architecture Conformance Checking.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"4-8","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Ozkaya23","doi":"10.1109/MS.2022.3213880","ee":"https://doi.org/10.1109/MS.2022.3213880","url":"https://dblp.org/rec/journals/software/Ozkaya23"},
+"url":"URL#1724458"
+},
+{
+"@score":"1",
+"@id":"1724459",
+"info":{"authors":{"author":{"@pid":"86/5769","text":"Ipek Ozkaya"}},"title":"No Silver Bullets, Only Disciplined Reflections to Guide Course Corrections [From the Editor].","venue":"IEEE Softw.","volume":"40","number":"2","pages":"4-7","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Ozkaya23a","doi":"10.1109/MS.2022.3231401","ee":"https://doi.org/10.1109/MS.2022.3231401","url":"https://dblp.org/rec/journals/software/Ozkaya23a"},
+"url":"URL#1724459"
+},
+{
+"@score":"1",
+"@id":"1724460",
+"info":{"authors":{"author":{"@pid":"86/5769","text":"Ipek Ozkaya"}},"title":"Application of Large Language Models to Software Engineering Tasks: Opportunities, Risks, and Implications.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"4-8","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Ozkaya23b","doi":"10.1109/MS.2023.3248401","ee":"https://doi.org/10.1109/MS.2023.3248401","url":"https://dblp.org/rec/journals/software/Ozkaya23b"},
+"url":"URL#1724460"
+},
+{
+"@score":"1",
+"@id":"1724461",
+"info":{"authors":{"author":{"@pid":"86/5769","text":"Ipek Ozkaya"}},"title":"The Next Frontier in Software Development: AI-Augmented Software Development Processes.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"4-9","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Ozkaya23c","doi":"10.1109/MS.2023.3278056","ee":"https://doi.org/10.1109/MS.2023.3278056","url":"https://dblp.org/rec/journals/software/Ozkaya23c"},
+"url":"URL#1724461"
+},
+{
+"@score":"1",
+"@id":"1724462",
+"info":{"authors":{"author":{"@pid":"86/5769","text":"Ipek Ozkaya"}},"title":"Can Architecture Knowledge Guide Software Development With Generative AI?","venue":"IEEE Softw.","volume":"40","number":"5","pages":"4-8","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Ozkaya23d","doi":"10.1109/MS.2023.3306641","ee":"https://doi.org/10.1109/MS.2023.3306641","url":"https://dblp.org/rec/journals/software/Ozkaya23d"},
+"url":"URL#1724462"
+},
+{
+"@score":"1",
+"@id":"1724463",
+"info":{"authors":{"author":{"@pid":"86/5769","text":"Ipek Ozkaya"}},"title":"Looking Back, Looking Forward: Reflections of an Editor in Chief.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"4-10","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Ozkaya23e","doi":"10.1109/MS.2023.3322858","ee":"https://doi.org/10.1109/MS.2023.3322858","url":"https://dblp.org/rec/journals/software/Ozkaya23e"},
+"url":"URL#1724463"
+},
+{
+"@score":"1",
+"@id":"1724464",
+"info":{"authors":{"author":[{"@pid":"226/5352","text":"Stefano Dalla Palma"},{"@pid":"200/9066","text":"Gemma Catolino"},{"@pid":"165/8639","text":"Dario Di Nucci"},{"@pid":"29/4648","text":"Damian Andrew Tamburri"},{"@pid":"85/22","text":"Willem-Jan van den Heuvel"}]},"title":"Go Serverless With RADON! A Practical DevOps Experience Report.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"80-89","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/PalmaCNTH23","doi":"10.1109/MS.2022.3170153","ee":"https://doi.org/10.1109/MS.2022.3170153","url":"https://dblp.org/rec/journals/software/PalmaCNTH23"},
+"url":"URL#1724464"
+},
+{
+"@score":"1",
+"@id":"1724465",
+"info":{"authors":{"author":[{"@pid":"30/3650","text":"Frances Paulisch"},{"@pid":"279/3067","text":"Matthias Backert"},{"@pid":"99/4122","text":"Thomas Blum"}]},"title":"Lessons Learned From a Learning Program for Software Architects.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"55-62","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/PaulischBB23","doi":"10.1109/MS.2023.3311267","ee":"https://doi.org/10.1109/MS.2023.3311267","url":"https://dblp.org/rec/journals/software/PaulischBB23"},
+"url":"URL#1724465"
+},
+{
+"@score":"1",
+"@id":"1724466",
+"info":{"authors":{"author":[{"@pid":"92/3113","text":"Birgit Penzenstadler"},{"@pid":"16/5647","text":"Miroslaw Staron"},{"@pid":"a/SilviaMaraAbrahao","text":"Silvia Abrahão"},{"@pid":"75/1187","text":"Lorin Hochstein"}]},"title":"AI, Tech, Energy, and Collaboration.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"80-83","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/PenzenstadlerSAH23","doi":"10.1109/MS.2023.3242162","ee":"https://doi.org/10.1109/MS.2023.3242162","url":"https://dblp.org/rec/journals/software/PenzenstadlerSAH23"},
+"url":"URL#1724466"
+},
+{
+"@score":"1",
+"@id":"1724467",
+"info":{"authors":{"author":[{"@pid":"92/3113","text":"Birgit Penzenstadler"},{"@pid":"s/AlexanderSerebrenik","text":"Alexander Serebrenik"},{"@pid":"16/5647","text":"Miroslaw Staron"},{"@pid":"75/1187","text":"Lorin Hochstein"}]},"title":"From the War in Ukraine to Cannabis Use: Exploring a Diverse Set of Papers.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"99-102","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/PenzenstadlerSSH23","doi":"10.1109/MS.2022.3227253","ee":"https://doi.org/10.1109/MS.2022.3227253","url":"https://dblp.org/rec/journals/software/PenzenstadlerSSH23"},
+"url":"URL#1724467"
+},
+{
+"@score":"1",
+"@id":"1724468",
+"info":{"authors":{"author":[{"@pid":"40/9729","text":"Rolf-Helge Pfeiffer"},{"@pid":"81/188","text":"Mircea Lungu"},{"@pid":"70/9506","text":"Paolo Tell"}]},"title":"Live Is Life: Teaching Software Engineering on Live Systems.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"117-125","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/PfeifferLT23","doi":"10.1109/MS.2023.3311376","ee":"https://doi.org/10.1109/MS.2023.3311376","url":"https://dblp.org/rec/journals/software/PfeifferLT23"},
+"url":"URL#1724468"
+},
+{
+"@score":"1",
+"@id":"1724469",
+"info":{"authors":{"author":[{"@pid":"345/9850","text":"Alexey Pirozhnikov"},{"@pid":"32/9832","text":"Han Schaminée"}]},"title":"Maritime&apos;s Smart Tech Revolution.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"89-94","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/PirozhnikovS23","doi":"10.1109/MS.2023.3242843","ee":"https://doi.org/10.1109/MS.2023.3242843","url":"https://dblp.org/rec/journals/software/PirozhnikovS23"},
+"url":"URL#1724469"
+},
+{
+"@score":"1",
+"@id":"1724470",
+"info":{"authors":{"author":[{"@pid":"150/6029","text":"Giovanni Quattrocchi"},{"@pid":"29/4648","text":"Damian A. Tamburri"}]},"title":"Infrastructure as Code.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"37-40","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/QuattrocchiT23","doi":"10.1109/MS.2022.3212034","ee":"https://doi.org/10.1109/MS.2022.3212034","url":"https://dblp.org/rec/journals/software/QuattrocchiT23"},
+"url":"URL#1724470"
+},
+{
+"@score":"1",
+"@id":"1724471",
+"info":{"authors":{"author":{"@pid":"290/6568","text":"Priyanka Raghavan"}},"title":"Ross John Anderson on Software Obsolescence.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"130-132","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Raghavan23","doi":"10.1109/MS.2023.3290373","ee":"https://doi.org/10.1109/MS.2023.3290373","url":"https://dblp.org/rec/journals/software/Raghavan23"},
+"url":"URL#1724471"
+},
+{
+"@score":"1",
+"@id":"1724472",
+"info":{"authors":{"author":[{"@pid":"24/8112","text":"Daniel Rudmark"},{"@pid":"32/1584","text":"Juho Lindman"},{"@pid":"351/4790","text":"Andreas Tryti"},{"@pid":"351/3878","text":"Brede Dammen"}]},"title":"Beyond Procurement: How Entur Navigated the Open Source Journey to Advance Public Transport.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"62-70","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/RudmarkLTD23","doi":"10.1109/MS.2023.3266482","ee":"https://doi.org/10.1109/MS.2023.3266482","url":"https://dblp.org/rec/journals/software/RudmarkLTD23"},
+"url":"URL#1724472"
+},
+{
+"@score":"1",
+"@id":"1724473",
+"info":{"authors":{"author":[{"@pid":"128/2872","text":"Ronnie Edson de Souza Santos"},{"@pid":"c/LuizFernandoCapretz","text":"Luiz Fernando Capretz"},{"@pid":"128/2725","text":"Cleyton V. C. de Magalhães"},{"@pid":"322/6042","text":"Rodrigo E. C. Souza"}]},"title":"Myths and Facts About a Career in Software Testing: A Comparison Between Students&apos; Beliefs and Professionals&apos; Experience.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"76-84","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/SantosCMS23","doi":"10.1109/MS.2023.3267296","ee":"https://doi.org/10.1109/MS.2023.3267296","url":"https://dblp.org/rec/journals/software/SantosCMS23"},
+"url":"URL#1724473"
+},
+{
+"@score":"1",
+"@id":"1724474",
+"info":{"authors":{"author":[{"@pid":"128/2872","text":"Ronnie Edson de Souza Santos"},{"@pid":"342/2785","text":"Brody Stuart-Verner"},{"@pid":"128/2725","text":"Cleyton V. C. de Magalhães"}]},"title":"What Do Transgender Software Professionals Say About a Career in the Software Industry?","venue":"IEEE Softw.","volume":"40","number":"5","pages":"34-40","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/SantosSM23","doi":"10.1109/MS.2023.3257743","ee":"https://doi.org/10.1109/MS.2023.3257743","url":"https://dblp.org/rec/journals/software/SantosSM23"},
+"url":"URL#1724474"
+},
+{
+"@score":"1",
+"@id":"1724475",
+"info":{"authors":{"author":{"@pid":"282/5375","text":"Kanchan Shringi"}},"title":"Matt Frisbie on Browser Extensions.","venue":"IEEE Softw.","volume":"40","number":"4","pages":"118-120","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Shringi23","doi":"10.1109/MS.2023.3265374","ee":"https://doi.org/10.1109/MS.2023.3265374","url":"https://dblp.org/rec/journals/software/Shringi23"},
+"url":"URL#1724475"
+},
+{
+"@score":"1",
+"@id":"1724476",
+"info":{"authors":{"author":[{"@pid":"186/8562","text":"Ana Cristina Franco da Silva"},{"@pid":"w/StefanWagner1","text":"Stefan Wagner 0001"},{"@pid":"284/8421","text":"Eddie Lazebnik"},{"@pid":"284/8378","text":"Eyal Traitel"}]},"title":"Using a Cyber Digital Twin for Continuous Automotive Security Requirements Verification.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"69-76","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/SilvaWLT23","doi":"10.1109/MS.2022.3171305","ee":"https://doi.org/10.1109/MS.2022.3171305","url":"https://dblp.org/rec/journals/software/SilvaWLT23"},
+"url":"URL#1724476"
+},
+{
+"@score":"1",
+"@id":"1724477",
+"info":{"authors":{"author":[{"@pid":"30/4138","text":"Darja Smite"},{"@pid":"320/5881","text":"Emily Laue Christensen"},{"@pid":"70/9506","text":"Paolo Tell"},{"@pid":"10/9946-2","text":"Daniel Russo 0002"}]},"title":"The Future Workplace: Characterizing the Spectrum of Hybrid Work Arrangements for Software Teams.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"34-41","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/SmiteCTR23","doi":"10.1109/MS.2022.3230289","ee":"https://doi.org/10.1109/MS.2022.3230289","url":"https://dblp.org/rec/journals/software/SmiteCTR23"},
+"url":"URL#1724477"
+},
+{
+"@score":"1",
+"@id":"1724478",
+"info":{"authors":{"author":[{"@pid":"251/2056","text":"Daniel Sokolowski"},{"@pid":"188/1945","text":"Pascal Weisenburger"},{"@pid":"14/7915","text":"Guido Salvaneschi"}]},"title":"Decentralizing Infrastructure as Code.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"50-55","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/SokolowskiWS23","doi":"10.1109/MS.2022.3192968","ee":"https://doi.org/10.1109/MS.2022.3192968","url":"https://dblp.org/rec/journals/software/SokolowskiWS23"},
+"url":"URL#1724478"
+},
+{
+"@score":"1",
+"@id":"1724479",
+"info":{"authors":{"author":[{"@pid":"336/8165","text":"Isac Sacchi e Souza"},{"@pid":"336/8543","text":"Daniel Pinheiro Franco"},{"@pid":"336/8016","text":"João Pedro São Gregorio Silva"}]},"title":"Infrastructure as Code as a Foundational Technique for Increasing the DevOps Maturity Level: Two Case Studies.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"63-68","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/SouzaFS23","doi":"10.1109/MS.2022.3213228","ee":"https://doi.org/10.1109/MS.2022.3213228","url":"https://dblp.org/rec/journals/software/SouzaFS23"},
+"url":"URL#1724479"
+},
+{
+"@score":"1",
+"@id":"1724480",
+"info":{"authors":{"author":{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"}},"title":"Commands as AI Conversations.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"22-26","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/Spinellis23","doi":"10.1109/MS.2023.3307170","ee":"https://doi.org/10.1109/MS.2023.3307170","url":"https://dblp.org/rec/journals/software/Spinellis23"},
+"url":"URL#1724480"
+},
+{
+"@score":"1",
+"@id":"1724481",
+"info":{"authors":{"author":[{"@pid":"287/9576","text":"Tor Sporsem"},{"@pid":"340/3510","text":"Audun Fauchald Strand"},{"@pid":"38/431","text":"Geir Kjetil Hanssen"}]},"title":"Unscheduled Meetings in Hybrid Work.","venue":"IEEE Softw.","volume":"40","number":"2","pages":"42-49","year":"2023","type":"Journal Articles","access":"open","key":"journals/software/SporsemSH23","doi":"10.1109/MS.2022.3229554","ee":"https://doi.org/10.1109/MS.2022.3229554","url":"https://dblp.org/rec/journals/software/SporsemSH23"},
+"url":"URL#1724481"
+},
+{
+"@score":"1",
+"@id":"1724482",
+"info":{"authors":{"author":[{"@pid":"16/5647","text":"Miroslaw Staron"},{"@pid":"a/SilviaMaraAbrahao","text":"Silvia Abrahão"},{"@pid":"358/3467","text":"Chetan Honnenahalli"},{"@pid":"92/5983","text":"Jennifer Horkoff"}]},"title":"Privacy, Security, Soft Requirements, and Flaky Tests.","venue":"IEEE Softw.","volume":"40","number":"5","pages":"117-120","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/StaronAHH23","doi":"10.1109/MS.2023.3283848","ee":"https://doi.org/10.1109/MS.2023.3283848","url":"https://dblp.org/rec/journals/software/StaronAHH23"},
+"url":"URL#1724482"
+},
+{
+"@score":"1",
+"@id":"1724483",
+"info":{"authors":{"author":[{"@pid":"16/5647","text":"Miroslaw Staron"},{"@pid":"a/SilviaMaraAbrahao","text":"Silvia Abrahão"},{"@pid":"92/3113","text":"Birgit Penzenstadler"},{"@pid":"75/1187","text":"Lorin Hochstein"}]},"title":"Recent Research Into Infrastructure as Code.","venue":"IEEE Softw.","volume":"40","number":"1","pages":"86-88","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/StaronAPH23","doi":"10.1109/MS.2022.3212035","ee":"https://doi.org/10.1109/MS.2022.3212035","url":"https://dblp.org/rec/journals/software/StaronAPH23"},
+"url":"URL#1724483"
+},
+{
+"@score":"1",
+"@id":"1724484",
+"info":{"authors":{"author":[{"@pid":"140/7129","text":"Chakkrit Tantithamthavorn"},{"@pid":"150/6416","text":"Jürgen Cito"},{"@pid":"92/4860","text":"Hadi Hemmati"},{"@pid":"c/SatishChandra","text":"Satish Chandra 0001"}]},"title":"Explainable AI for SE: Challenges and Future Directions.","venue":"IEEE Softw.","volume":"40","number":"3","pages":"29-33","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/TantithamthavornCHC23","doi":"10.1109/MS.2023.3246686","ee":"https://doi.org/10.1109/MS.2023.3246686","url":"https://dblp.org/rec/journals/software/TantithamthavornCHC23"},
+"url":"URL#1724484"
+},
+{
+"@score":"1",
+"@id":"1724485",
+"info":{"authors":{"author":[{"@pid":"43/5436","text":"Bastian Tenbergen"},{"@pid":"129/0252","text":"Stephan Krusche"},{"@pid":"93/8976","text":"Robert Hanna"},{"@pid":"72/9870","text":"Muneera Bano"}]},"title":"Software Engineering Education and Training: Industry Demands, Curriculum Deficits, and Pedagogy Direction.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"36-39","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/TenbergenKHB23","doi":"10.1109/MS.2023.3318268","ee":"https://doi.org/10.1109/MS.2023.3318268","url":"https://dblp.org/rec/journals/software/TenbergenKHB23"},
+"url":"URL#1724485"
+},
+{
+"@score":"1",
+"@id":"1724486",
+"info":{"authors":{"author":[{"@pid":"167/0208","text":"Valerio Terragni"},{"@pid":"226/1933","text":"Catherine I. Watson"},{"@pid":"362/9149","text":"Nicholas Rowe"},{"@pid":"23/217","text":"Nasser Giacaman"}]},"title":"Fostering Professionalism in Software Engineering: An Early-Exposure Approach.","venue":"IEEE Softw.","volume":"40","number":"6","pages":"47-54","year":"2023","type":"Journal Articles","access":"closed","key":"journals/software/TerragniWRG23","doi":"10.1109/MS.2023.3291711","ee":"https://doi.org/10.1109/MS.2023.3291711","url":"https://dblp.org/rec/journals/software/TerragniWRG23"},
+"url":"URL#1724486"
+}
+]
+}
+}
+}

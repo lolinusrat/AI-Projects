@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/software\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"214.63"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4384",
+"@dc":"4384",
+"@oc":"4384",
+"@id":"58109092",
+"text":":facetid:stream:streams/journals/software"
+}
+},
+"hits":{
+"@total":"4384",
+"@computed":"2700",
+"@sent":"100",
+"@first":"2600",
+"hit":[{
+"@score":"1",
+"@id":"7709181",
+"info":{"authors":{"author":{"@pid":"36/4915","text":"Martin Fowler"}},"title":"Who Needs an Architect?","venue":"IEEE Softw.","volume":"20","number":"5","pages":"11-13","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Fowler03b","doi":"10.1109/MS.2003.1231144","ee":"https://doi.org/10.1109/MS.2003.1231144","url":"https://dblp.org/rec/journals/software/Fowler03b"},
+"url":"URL#7709181"
+},
+{
+"@score":"1",
+"@id":"7709182",
+"info":{"authors":{"author":{"@pid":"36/4915","text":"Martin Fowler"}},"title":"Data Access Routines.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"96-98","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Fowler03c","doi":"10.1109/MS.2003.1241375","ee":"https://doi.org/10.1109/MS.2003.1241375","url":"https://dblp.org/rec/journals/software/Fowler03c"},
+"url":"URL#7709182"
+},
+{
+"@score":"1",
+"@id":"7709183",
+"info":{"authors":{"author":[{"@pid":"f/RBFrance","text":"Robert B. France"},{"@pid":"244/6021-1","text":"Sudipto Ghosh 0001"},{"@pid":"02/3874","text":"Eunjee Song"},{"@pid":"k/DaeKyooKim","text":"Dae-Kyoo Kim"}]},"title":"A Metamodeling Approach to Pattern-Based Model Refactoring.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"52-58","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/FranceGSK03","doi":"10.1109/MS.2003.1231152","ee":"https://doi.org/10.1109/MS.2003.1231152","url":"https://dblp.org/rec/journals/software/FranceGSK03"},
+"url":"URL#7709183"
+},
+{
+"@score":"1",
+"@id":"7709184",
+"info":{"authors":{"author":[{"@pid":"f/XavierFranch","text":"Xavier Franch"},{"@pid":"45/2515","text":"Juan Pablo Carvallo 0001"}]},"title":"Using Quality Models in Software Package Selection.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"34-41","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/FranchC03","doi":"10.1109/MS.2003.1159027","ee":"https://doi.org/10.1109/MS.2003.1159027","url":"https://dblp.org/rec/journals/software/FranchC03"},
+"url":"URL#7709184"
+},
+{
+"@score":"1",
+"@id":"7709185",
+"info":{"authors":{"author":{"@pid":"23/4277","text":"Robert L. Glass"}},"title":"Error-Free Software Remains Extremely Elusive.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"103-104","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Glass03","doi":"10.1109/MS.2003.1159042","ee":"https://doi.org/10.1109/MS.2003.1159042","url":"https://dblp.org/rec/journals/software/Glass03"},
+"url":"URL#7709185"
+},
+{
+"@score":"1",
+"@id":"7709186",
+"info":{"authors":{"author":{"@pid":"23/4277","text":"Robert L. Glass"}},"title":"Questioning the Software Engineering Unquestionables.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"119-120","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Glass03a","doi":"10.1109/MS.2003.1196338","ee":"https://doi.org/10.1109/MS.2003.1196338","url":"https://dblp.org/rec/journals/software/Glass03a"},
+"url":"URL#7709186"
+},
+{
+"@score":"1",
+"@id":"7709187",
+"info":{"authors":{"author":{"@pid":"23/4277","text":"Robert L. Glass"}},"title":"A Big Problem in Academic Software Engineering and a Potential Outside-the-Box Solution.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"94-96","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Glass03b","doi":"10.1109/MS.2003.1207486","ee":"https://doi.org/10.1109/MS.2003.1207486","url":"https://dblp.org/rec/journals/software/Glass03b"},
+"url":"URL#7709187"
+},
+{
+"@score":"1",
+"@id":"7709188",
+"info":{"authors":{"author":{"@pid":"23/4277","text":"Robert L. Glass"}},"title":"Guest Editor&apos;s Introduction: The State of the Practice of Software Engineering.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"20-21","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Glass03c","doi":"10.1109/MS.2003.1241361","ee":"https://doi.org/10.1109/MS.2003.1241361","url":"https://dblp.org/rec/journals/software/Glass03c"},
+"url":"URL#7709188"
+},
+{
+"@score":"1",
+"@id":"7709189",
+"info":{"authors":{"author":{"@pid":"07/6145","text":"Ellen Gottesdiener"}},"title":"Requirements by Collaboration: Getting It Right the First Time.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"52-55","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Gottesdiener03","doi":"10.1109/MS.2003.1184167","ee":"https://doi.org/10.1109/MS.2003.1184167","url":"https://dblp.org/rec/journals/software/Gottesdiener03"},
+"url":"URL#7709189"
+},
+{
+"@score":"1",
+"@id":"7709190",
+"info":{"authors":{"author":[{"@pid":"99/5339","text":"Bas Graaf"},{"@pid":"20/6776","text":"Marco Lormans"},{"@pid":"t/HansToetenel","text":"Hans Toetenel"}]},"title":"Embedded Software Engineering: The State of the Practice.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"61-69","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/GraafLT03","doi":"10.1109/MS.2003.1241368","ee":"https://doi.org/10.1109/MS.2003.1241368","url":"https://dblp.org/rec/journals/software/GraafLT03"},
+"url":"URL#7709190"
+},
+{
+"@score":"1",
+"@id":"7709191",
+"info":{"authors":{"author":{"@pid":"23/6498","text":"Ian M. Graham"}},"title":"The Compleat Requirements Analyste.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"99-101","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Graham03","doi":"10.1109/MS.2003.1241376","ee":"https://doi.org/10.1109/MS.2003.1241376","url":"https://dblp.org/rec/journals/software/Graham03"},
+"url":"URL#7709191"
+},
+{
+"@score":"1",
+"@id":"7709192",
+"info":{"authors":{"author":{"@pid":"h/WarrenHarrison","text":"Warren Harrison"}},"title":"The Software Developer as Movie Icon.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"5-7","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Harrison03","doi":"10.1109/MS.2003.10004","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10004","url":"https://dblp.org/rec/journals/software/Harrison03"},
+"url":"URL#7709192"
+},
+{
+"@score":"1",
+"@id":"7709193",
+"info":{"authors":{"author":{"@pid":"h/WarrenHarrison","text":"Warren Harrison"}},"title":"The Marriage of Research and Practice.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"5-7","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Harrison03a","doi":"10.1109/MS.2003.1200116","ee":"https://doi.org/10.1109/MS.2003.1200116","url":"https://dblp.org/rec/journals/software/Harrison03a"},
+"url":"URL#7709193"
+},
+{
+"@score":"1",
+"@id":"7709194",
+"info":{"authors":{"author":{"@pid":"h/WarrenHarrison","text":"Warren Harrison"}},"title":"Is Software Engineering as We Know It over the Hill?","venue":"IEEE Softw.","volume":"20","number":"3","pages":"5-7","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Harrison03b","doi":"10.1109/MS.2003.1199629","ee":"https://doi.org/10.1109/MS.2003.1199629","url":"https://dblp.org/rec/journals/software/Harrison03b"},
+"url":"URL#7709194"
+},
+{
+"@score":"1",
+"@id":"7709195",
+"info":{"authors":{"author":{"@pid":"h/WarrenHarrison","text":"Warren Harrison"}},"title":"Whose Information Is It Anyway?","venue":"IEEE Softw.","volume":"20","number":"4","pages":"5-7","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Harrison03c","doi":"10.1109/MS.2003.10013","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10013","url":"https://dblp.org/rec/journals/software/Harrison03c"},
+"url":"URL#7709195"
+},
+{
+"@score":"1",
+"@id":"7709196",
+"info":{"authors":{"author":{"@pid":"h/WarrenHarrison","text":"Warren Harrison"}},"title":"How IEEE Software Engineers Its Content.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"5-7","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Harrison03d","doi":"10.1109/MS.2003.10019","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10019","url":"https://dblp.org/rec/journals/software/Harrison03d"},
+"url":"URL#7709196"
+},
+{
+"@score":"1",
+"@id":"7709197",
+"info":{"authors":{"author":{"@pid":"h/WarrenHarrison","text":"Warren Harrison"}},"title":"From the Editor: Our 20th Anniversary.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"5-7","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Harrison03e","doi":"10.1109/MS.2003.10026","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10026","url":"https://dblp.org/rec/journals/software/Harrison03e"},
+"url":"URL#7709197"
+},
+{
+"@score":"1",
+"@id":"7709198",
+"info":{"authors":{"author":{"@pid":"16/1155","text":"Jane Huffman Hayes"}},"title":"Do You Like Piña Coladas? How Improved Communication Can Improve Software Quality.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"90-92","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Hayes03","doi":"10.1109/MS.2003.1159036","ee":"https://doi.org/10.1109/MS.2003.1159036","url":"https://dblp.org/rec/journals/software/Hayes03"},
+"url":"URL#7709198"
+},
+{
+"@score":"1",
+"@id":"7709199",
+"info":{"authors":{"author":[{"@pid":"22/6023","text":"Stewart A. Higgins"},{"@pid":"28/3312","text":"Maurice de Laat"},{"@pid":"09/5472","text":"Paul M. C. Gieles"},{"@pid":"39/2804","text":"Emilienne M. Geurts"}]},"title":"Managing Requirements for Medical IT Products.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"26-33","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/HigginsLGG03","doi":"10.1109/MS.2003.1159026","ee":"https://doi.org/10.1109/MS.2003.1159026","url":"https://dblp.org/rec/journals/software/HigginsLGG03"},
+"url":"URL#7709199"
+},
+{
+"@score":"1",
+"@id":"7709200",
+"info":{"authors":{"author":{"@pid":"15/6153","text":"Luke Hohmann"}},"title":"The Difference between Marketecture and Tarchitecture.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"51-53","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Hohmann03","doi":"10.1109/MS.2003.1207454","ee":"https://doi.org/10.1109/MS.2003.1207454","url":"https://dblp.org/rec/journals/software/Hohmann03"},
+"url":"URL#7709200"
+},
+{
+"@score":"1",
+"@id":"7709201",
+"info":{"authors":{"author":[{"@pid":"95/1725","text":"Andy Hunt"},{"@pid":"t/DaveThomas","text":"Dave Thomas"}]},"title":"The Art of Enbugging.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"10-11","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/HuntT03","doi":"10.1109/MS.2003.1159022","ee":"https://doi.org/10.1109/MS.2003.1159022","url":"https://dblp.org/rec/journals/software/HuntT03"},
+"url":"URL#7709201"
+},
+{
+"@score":"1",
+"@id":"7709202",
+"info":{"authors":{"author":[{"@pid":"95/1725","text":"Andy Hunt"},{"@pid":"t/DaveThomas","text":"Dave Thomas"}]},"title":"The Trip-Packing Dilemma.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"106-107","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/HuntT03a","doi":"10.1109/MS.2003.1196331","ee":"https://doi.org/10.1109/MS.2003.1196331","url":"https://dblp.org/rec/journals/software/HuntT03a"},
+"url":"URL#7709202"
+},
+{
+"@score":"1",
+"@id":"7709203",
+"info":{"authors":{"author":[{"@pid":"95/1725","text":"Andy Hunt"},{"@pid":"t/DaveThomas","text":"Dave Thomas"}]},"title":"Preparing the Raw Material.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"97-98","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/HuntT03b","doi":"10.1109/MS.2003.1231162","ee":"https://doi.org/10.1109/MS.2003.1231162","url":"https://dblp.org/rec/journals/software/HuntT03b"},
+"url":"URL#7709203"
+},
+{
+"@score":"1",
+"@id":"7709204",
+"info":{"authors":{"author":[{"@pid":"88/3959","text":"Alice Leslie Jacob"},{"@pid":"82/3403","text":"S. K. Pillai"}]},"title":"Statistical Process Control to Improve Coding and Code Review.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"50-55","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/JacobP03","doi":"10.1109/MS.2003.1196321","ee":"https://doi.org/10.1109/MS.2003.1196321","url":"https://dblp.org/rec/journals/software/JacobP03"},
+"url":"URL#7709204"
+},
+{
+"@score":"1",
+"@id":"7709205",
+"info":{"authors":{"author":{"@pid":"89/5067","text":"Capers Jones"}},"title":"Variations in Software Development Practices .","venue":"IEEE Softw.","volume":"20","number":"6","pages":"22-27","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Jones03","doi":"10.1109/MS.2003.1241362","ee":"https://doi.org/10.1109/MS.2003.1241362","url":"https://dblp.org/rec/journals/software/Jones03"},
+"url":"URL#7709205"
+},
+{
+"@score":"1",
+"@id":"7709206",
+"info":{"authors":{"author":[{"@pid":"36/4757","text":"Alan H. Karp"},{"@pid":"181/2697","text":"Rajiv Gupta"},{"@pid":"83/6879","text":"Guillermo Juan Rozas"},{"@pid":"62/4643","text":"Arindam Banerji"}]},"title":"Using Split Capabilities for Access Control.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"42-49","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/KarpGRB03","doi":"10.1109/MS.2003.1159028","ee":"https://doi.org/10.1109/MS.2003.1159028","url":"https://dblp.org/rec/journals/software/KarpGRB03"},
+"url":"URL#7709206"
+},
+{
+"@score":"1",
+"@id":"7709207",
+"info":{"authors":{"author":[{"@pid":"51/3678-1","text":"Vinay Kulkarni 0001"},{"@pid":"36/670","text":"Sreedhar Reddy"}]},"title":"Separation of Concerns in Model-Driven Development.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"64-69","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/KulkarniR03","doi":"10.1109/MS.2003.1231154","ee":"https://doi.org/10.1109/MS.2003.1231154","url":"https://dblp.org/rec/journals/software/KulkarniR03"},
+"url":"URL#7709207"
+},
+{
+"@score":"1",
+"@id":"7709208",
+"info":{"authors":{"author":[{"@pid":"48/1399","text":"Ramnivas Laddad"},{"@pid":"60/5998","text":"Roger T. Alexander"}]},"title":"Aspect-Oriented Programming Will Improve Quality / Aspect-Oriented Programming: the Real Costs?","venue":"IEEE Softw.","volume":"20","number":"6","pages":"90-93","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/LaddadA03","doi":"10.1109/MS.2003.1241372","ee":"https://doi.org/10.1109/MS.2003.1241372","url":"https://dblp.org/rec/journals/software/LaddadA03"},
+"url":"URL#7709208"
+},
+{
+"@score":"1",
+"@id":"7709209",
+"info":{"authors":{"author":{"@pid":"01/1573","text":"Søren Lauesen"}},"title":"Task Descriptions as Functional Requirements.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"58-65","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Lauesen03","doi":"10.1109/MS.2003.1184169","ee":"https://doi.org/10.1109/MS.2003.1184169","url":"https://dblp.org/rec/journals/software/Lauesen03"},
+"url":"URL#7709209"
+},
+{
+"@score":"1",
+"@id":"7709210",
+"info":{"authors":{"author":[{"@pid":"94/3516","text":"Jim Lawler"},{"@pid":"k/BarbaraAKitchenham","text":"Barbara A. Kitchenham"}]},"title":"Measurement Modeling Technology.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"68-75","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/LawlerK03","doi":"10.1109/MS.2003.1196324","ee":"https://doi.org/10.1109/MS.2003.1196324","url":"https://dblp.org/rec/journals/software/LawlerK03"},
+"url":"URL#7709210"
+},
+{
+"@score":"1",
+"@id":"7709211",
+"info":{"authors":{"author":[{"@pid":"l/TimothyLethbridge","text":"Timothy Lethbridge"},{"@pid":"81/3517","text":"Janice Singer"},{"@pid":"61/4702","text":"Andrew Forward"}]},"title":"How Software Engineers Use Documentation: The State of the Practice.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"35-39","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/LethbridgeSF03","doi":"10.1109/MS.2003.1241364","ee":"https://doi.org/10.1109/MS.2003.1241364","url":"https://dblp.org/rec/journals/software/LethbridgeSF03"},
+"url":"URL#7709211"
+},
+{
+"@score":"1",
+"@id":"7709212",
+"info":{"authors":{"author":[{"@pid":"89/5066","text":"Anna Liu"},{"@pid":"74/3329","text":"Ian Gorton"}]},"title":"Accelerating COTS Middleware Acquisition: The i-Mate Process.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"72-79","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/LiuG03","doi":"10.1109/MS.2003.1184171","ee":"https://doi.org/10.1109/MS.2003.1184171","url":"https://dblp.org/rec/journals/software/LiuG03"},
+"url":"URL#7709212"
+},
+{
+"@score":"1",
+"@id":"7709213",
+"info":{"authors":{"author":[{"@pid":"95/3736","text":"Jun Liu"},{"@pid":"08/5384","text":"Khiang Wee Lim"},{"@pid":"61/5095","text":"Weng Khuen Ho"},{"@pid":"t/KayChenTan","text":"Kay Chen Tan"},{"@pid":"17/4721","text":"Rajagopalan Srinivasan"},{"@pid":"49/3320","text":"Arthur Tay"}]},"title":"The Intelligent Alarm Management System.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"66-71","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/LiuLHTST03","doi":"10.1109/MS.2003.1184170","ee":"https://doi.org/10.1109/MS.2003.1184170","url":"https://dblp.org/rec/journals/software/LiuLHTST03"},
+"url":"URL#7709213"
+},
+{
+"@score":"1",
+"@id":"7709214",
+"info":{"authors":{"author":{"@pid":"16/2491","text":"Carol A. Long 0001"}},"title":"Lost, but Making Good Use of Time?","venue":"IEEE Softw.","volume":"20","number":"1","pages":"96-99","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Long03","doi":"10.1109/MS.2003.1159038","ee":"https://doi.org/10.1109/MS.2003.1159038","url":"https://dblp.org/rec/journals/software/Long03"},
+"url":"URL#7709214"
+},
+{
+"@score":"1",
+"@id":"7709215",
+"info":{"authors":{"author":[{"@pid":"49/6150","text":"Michael H. Lutz"},{"@pid":"64/5645","text":"Phillip A. Laplante"}]},"title":"C# and the .NET Framework: Ready for Real Time?","venue":"IEEE Softw.","volume":"20","number":"1","pages":"74-80","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/LutzL03","doi":"10.1109/MS.2003.1159034","ee":"https://doi.org/10.1109/MS.2003.1159034","url":"https://dblp.org/rec/journals/software/LutzL03"},
+"url":"URL#7709215"
+},
+{
+"@score":"1",
+"@id":"7709216",
+"info":{"authors":{"author":[{"@pid":"29/4761","text":"Alan MacCormack"},{"@pid":"40/641","text":"Chris F. Kemerer"},{"@pid":"78/4538","text":"Michael A. Cusumano"},{"@pid":"42/165","text":"Bill Crandall"}]},"title":"Trade-offs between Productivity and Quality in Selecting Software Development Practices.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"78-85","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/MacCormackKCC03","doi":"10.1109/MS.2003.1231158","ee":"https://doi.org/10.1109/MS.2003.1231158","url":"https://dblp.org/rec/journals/software/MacCormackKCC03"},
+"url":"URL#7709216"
+},
+{
+"@score":"1",
+"@id":"7709217",
+"info":{"authors":{"author":[{"@pid":"11/3992","text":"Pete McBreen"},{"@pid":"88/911","text":"Narain H. Gehani"},{"@pid":"67/5174","text":"David J. Agans"}]},"title":"Software Craftsmanship / Bell Labs: Life in the Crown Jewel / Debugging.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"108-111","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/McBreenGA03","doi":"10.1109/MS.2003.10028","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10028","url":"https://dblp.org/rec/journals/software/McBreenGA03"},
+"url":"URL#7709217"
+},
+{
+"@score":"1",
+"@id":"7709218",
+"info":{"authors":{"author":{"@pid":"51/6705","text":"Laurianne McLaughlin"}},"title":"After ElcomSoft: DMCA Still Worries Developers, Researchers.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"86-91","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/McLaughlin03","doi":"10.1109/MS.2003.1184177","ee":"https://doi.org/10.1109/MS.2003.1184177","url":"https://dblp.org/rec/journals/software/McLaughlin03"},
+"url":"URL#7709218"
+},
+{
+"@score":"1",
+"@id":"7709219",
+"info":{"authors":{"author":[{"@pid":"51/6705","text":"Laurianne McLaughlin"},{"@pid":"75/6236","text":"Terry Costlow"}]},"title":"Buggy Software: Can New Liability Rules Help Quality? / Government Focuses on Software Integrity.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"104-108","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/McLaughlinC03","doi":"10.1109/MS.2003.1231166","ee":"https://doi.org/10.1109/MS.2003.1231166","url":"https://dblp.org/rec/journals/software/McLaughlinC03"},
+"url":"URL#7709219"
+},
+{
+"@score":"1",
+"@id":"7709220",
+"info":{"authors":{"author":[{"@pid":"51/6705","text":"Laurianne McLaughlin"},{"@pid":"41/208","text":"Joan Hong"},{"@pid":"75/6236","text":"Terry Costlow"},{"@pid":"46/6519","text":"Dale Strok"}]},"title":"An Eye on India: Outsourcing Debate Continues / ISO Approves Cosmic-FFP / Web Developers Continue to Focus on Interoperability / Polish Team Wins ACM Contest.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"114-118","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/McLaughlinHCS03","doi":"10.1109/MS.2003.1196336","ee":"https://doi.org/10.1109/MS.2003.1196336","url":"https://dblp.org/rec/journals/software/McLaughlinHCS03"},
+"url":"URL#7709220"
+},
+{
+"@score":"1",
+"@id":"7709221",
+"info":{"authors":{"author":[{"@pid":"11/3358","text":"Stephen J. Mellor"},{"@pid":"56/4917","text":"Anthony N. Clark"},{"@pid":"68/6184","text":"Takao Futagami"}]},"title":"Guest Editors&apos; Introduction: Model-Driven Development.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"14-18","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/MellorCF03","doi":"10.1109/MS.2003.1231145","ee":"https://doi.org/10.1109/MS.2003.1231145","url":"https://dblp.org/rec/journals/software/MellorCF03"},
+"url":"URL#7709221"
+},
+{
+"@score":"1",
+"@id":"7709222",
+"info":{"authors":{"author":{"@pid":"m/MelodyMooreJackson","text":"Melody M. Moore"}},"title":"A License to Practice Software Engineering.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"112-113","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Moore03","doi":"10.1109/MS.2003.1196335","ee":"https://doi.org/10.1109/MS.2003.1196335","url":"https://dblp.org/rec/journals/software/Moore03"},
+"url":"URL#7709222"
+},
+{
+"@score":"1",
+"@id":"7709223",
+"info":{"authors":{"author":[{"@pid":"03/4430","text":"Orlando Murru"},{"@pid":"88/1443","text":"Roberto Deias"},{"@pid":"30/6508","text":"Giampiero Mugheddu"}]},"title":"Assessing XP at a European Internet Company.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"37-43","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/MurruDM03","doi":"10.1109/MS.2003.1196318","ee":"https://doi.org/10.1109/MS.2003.1196318","url":"https://dblp.org/rec/journals/software/MurruDM03"},
+"url":"URL#7709223"
+},
+{
+"@score":"1",
+"@id":"7709224",
+"info":{"authors":{"author":[{"@pid":"73/3533","text":"Mala Murugappan"},{"@pid":"42/1321","text":"Gargi Keeni"}]},"title":"Blending CMM and Six Sigma to Meet Business Goals.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"42-48","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/MurugappanK03","doi":"10.1109/MS.2003.1184165","ee":"https://doi.org/10.1109/MS.2003.1184165","url":"https://dblp.org/rec/journals/software/MurugappanK03"},
+"url":"URL#7709224"
+},
+{
+"@score":"1",
+"@id":"7709225",
+"info":{"authors":{"author":[{"@pid":"05/5328","text":"Colin J. Neill"},{"@pid":"64/5645","text":"Phillip A. Laplante"}]},"title":"Requirements Engineering: The State of the Practice.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"40-45","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/NeillL03","doi":"10.1109/MS.2003.1241365","ee":"https://doi.org/10.1109/MS.2003.1241365","url":"https://dblp.org/rec/journals/software/NeillL03"},
+"url":"URL#7709225"
+},
+{
+"@score":"1",
+"@id":"7709226",
+"info":{"authors":{"author":{"@pid":"55/5330","text":"Martin E. Nordberg III"}},"title":"Managing Code Ownership.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"26-33","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Nordberg03","doi":"10.1109/MS.2003.1184163","ee":"https://doi.org/10.1109/MS.2003.1184163","url":"https://dblp.org/rec/journals/software/Nordberg03"},
+"url":"URL#7709226"
+},
+{
+"@score":"1",
+"@id":"7709227",
+"info":{"authors":{"author":[{"@pid":"p/DLParnas","text":"David Lorge Parnas"},{"@pid":"28/5160","text":"Mark Lawford"}]},"title":"Guest Editors&apos; Introduction: Inspection&apos;s Role in Software Quality Assurance.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"16-20","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/ParnasL03","doi":"10.1109/MS.2003.1207449","ee":"https://doi.org/10.1109/MS.2003.1207449","url":"https://dblp.org/rec/journals/software/ParnasL03"},
+"url":"URL#7709227"
+},
+{
+"@score":"1",
+"@id":"7709228",
+"info":{"authors":{"author":{"@pid":"40/3384","text":"Rebecca Parsons"}},"title":"Components and the World of Chaos.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"83-85","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Parsons03","doi":"10.1109/MS.2003.1196326","ee":"https://doi.org/10.1109/MS.2003.1196326","url":"https://dblp.org/rec/journals/software/Parsons03"},
+"url":"URL#7709228"
+},
+{
+"@score":"1",
+"@id":"7709229",
+"info":{"authors":{"author":{"@pid":"10/2944","text":"Jonathan Rasmusson"}},"title":"Introducing XP into Greenfield Projects: Lessons Learned.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"21-28","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Rasmusson03","doi":"10.1109/MS.2003.1196316","ee":"https://doi.org/10.1109/MS.2003.1196316","url":"https://dblp.org/rec/journals/software/Rasmusson03"},
+"url":"URL#7709229"
+},
+{
+"@score":"1",
+"@id":"7709230",
+"info":{"authors":{"author":{"@pid":"26/4296","text":"Karl Reed"}},"title":"Good Enough Is Not Good Enough.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"109-","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Reed03","doi":"10.1109/MS.2003.1231167","ee":"https://doi.org/10.1109/MS.2003.1231167","url":"https://dblp.org/rec/journals/software/Reed03"},
+"url":"URL#7709230"
+},
+{
+"@score":"1",
+"@id":"7709231",
+"info":{"authors":{"author":{"@pid":"47/3104","text":"Donald J. Reifer"}},"title":"XP and the CMM.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"14-15","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Reifer03","doi":"10.1109/MS.2003.1196314","ee":"https://doi.org/10.1109/MS.2003.1196314","url":"https://dblp.org/rec/journals/software/Reifer03"},
+"url":"URL#7709231"
+},
+{
+"@score":"1",
+"@id":"7709232",
+"info":{"authors":{"author":{"@pid":"47/3104","text":"Donald J. Reifer"}},"title":"Is the Software Engineering State of the Practice Getting Closer to the State of the Art?","venue":"IEEE Softw.","volume":"20","number":"6","pages":"78-83","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Reifer03a","doi":"10.1109/MS.2003.1241370","ee":"https://doi.org/10.1109/MS.2003.1241370","url":"https://dblp.org/rec/journals/software/Reifer03a"},
+"url":"URL#7709232"
+},
+{
+"@score":"1",
+"@id":"7709233",
+"info":{"authors":{"author":[{"@pid":"47/3104","text":"Donald J. Reifer"},{"@pid":"b/VRBasili","text":"Victor R. Basili"},{"@pid":"b/BarryWBoehm","text":"Barry W. Boehm"},{"@pid":"80/1752","text":"Betsy Clark"}]},"title":"Eight Lessons Learned during COTS-Based Systems Maintenance.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"94-96","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/ReiferBBC03","doi":"10.1109/MS.2003.1231161","ee":"https://doi.org/10.1109/MS.2003.1231161","url":"https://dblp.org/rec/journals/software/ReiferBBC03"},
+"url":"URL#7709233"
+},
+{
+"@score":"1",
+"@id":"7709234",
+"info":{"authors":{"author":[{"@pid":"47/3104","text":"Donald J. Reifer"},{"@pid":"m/FrankMaurer","text":"Frank Maurer"},{"@pid":"e/HakanErdogmus","text":"M. Hakan Erdogmus"}]},"title":"Scaling Agile Methods.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"12-14","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/ReiferME03","doi":"10.1109/MS.2003.1207448","ee":"https://doi.org/10.1109/MS.2003.1207448","url":"https://dblp.org/rec/journals/software/ReiferME03"},
+"url":"URL#7709234"
+},
+{
+"@score":"1",
+"@id":"7709235",
+"info":{"authors":{"author":{"@pid":"17/6297","text":"Mohammad A. Rob"}},"title":"Project Failures in Small Companies.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"94-95","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Rob03","doi":"10.1109/MS.2003.1241374","ee":"https://doi.org/10.1109/MS.2003.1241374","url":"https://dblp.org/rec/journals/software/Rob03"},
+"url":"URL#7709235"
+},
+{
+"@score":"1",
+"@id":"7709236",
+"info":{"authors":{"author":{"@pid":"07/3753","text":"Vaughn T. Rokosz"}},"title":"Long-Term Testing in a Short-Term World.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"64-67","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Rokosz03","doi":"10.1109/MS.2003.1196323","ee":"https://doi.org/10.1109/MS.2003.1196323","url":"https://dblp.org/rec/journals/software/Rokosz03"},
+"url":"URL#7709236"
+},
+{
+"@score":"1",
+"@id":"7709237",
+"info":{"authors":{"author":[{"@pid":"25/6796","text":"Gregg Rothermel"},{"@pid":"e/SebastianGElbaum","text":"Sebastian G. Elbaum"}]},"title":"Putting Your Best Tests Forward.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"74-77","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/RothermelE03","doi":"10.1109/MS.2003.1231157","ee":"https://doi.org/10.1109/MS.2003.1231157","url":"https://dblp.org/rec/journals/software/RothermelE03"},
+"url":"URL#7709237"
+},
+{
+"@score":"1",
+"@id":"7709238",
+"info":{"authors":{"author":{"@pid":"03/2259","text":"Richard Salit"}},"title":"Requirements Are Corporate Assets.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"86-88","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Salit03","doi":"10.1109/MS.2003.1196327","ee":"https://doi.org/10.1109/MS.2003.1196327","url":"https://dblp.org/rec/journals/software/Salit03"},
+"url":"URL#7709238"
+},
+{
+"@score":"1",
+"@id":"7709239",
+"info":{"authors":{"author":{"@pid":"s/BoSanden","text":"Bo Ingvar Sandén"}},"title":"Entity-Life Modeling: Modeling a Thread Architecture on the Problem Environment.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"70-78","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Sanden03","doi":"10.1109/MS.2003.1207459","ee":"https://doi.org/10.1109/MS.2003.1207459","url":"https://dblp.org/rec/journals/software/Sanden03"},
+"url":"URL#7709239"
+},
+{
+"@score":"1",
+"@id":"7709240",
+"info":{"authors":{"author":{"@pid":"43/2124","text":"Ed Seidewitz"}},"title":"What Models Mean.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"26-32","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Seidewitz03","doi":"10.1109/MS.2003.1231147","ee":"https://doi.org/10.1109/MS.2003.1231147","url":"https://dblp.org/rec/journals/software/Seidewitz03"},
+"url":"URL#7709240"
+},
+{
+"@score":"1",
+"@id":"7709241",
+"info":{"authors":{"author":{"@pid":"74/3493","text":"Bran Selic"}},"title":"The Pragmatics of Model-Driven Development.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"19-25","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Selic03","doi":"10.1109/MS.2003.1231146","ee":"https://doi.org/10.1109/MS.2003.1231146","url":"https://dblp.org/rec/journals/software/Selic03"},
+"url":"URL#7709241"
+},
+{
+"@score":"1",
+"@id":"7709242",
+"info":{"authors":{"author":[{"@pid":"00/797","text":"Shane Sendall"},{"@pid":"35/5008","text":"Wojtek Kozaczynski"}]},"title":"Model Transformation: The Heart and Soul of Model-Driven Software Development.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"42-45","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/SendallK03","doi":"10.1109/MS.2003.1231150","ee":"https://doi.org/10.1109/MS.2003.1231150","url":"https://dblp.org/rec/journals/software/SendallK03"},
+"url":"URL#7709242"
+},
+{
+"@score":"1",
+"@id":"7709243",
+"info":{"authors":{"author":[{"@pid":"p/PauloPinheirodaSilva","text":"Paulo Pinheiro da Silva"},{"@pid":"p/NWPaton","text":"Norman W. Paton"}]},"title":"User Interface Modeling in UMLi.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"62-69","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/SilvaP03","doi":"10.1109/MS.2003.1207457","ee":"https://doi.org/10.1109/MS.2003.1207457","url":"https://dblp.org/rec/journals/software/SilvaP03"},
+"url":"URL#7709243"
+},
+{
+"@score":"1",
+"@id":"7709244",
+"info":{"authors":{"author":{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"}},"title":"On the Declarative Specification of Models.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"94-96","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Spinellis03","doi":"10.1109/MS.2003.1184181","ee":"https://doi.org/10.1109/MS.2003.1184181","url":"https://dblp.org/rec/journals/software/Spinellis03"},
+"url":"URL#7709244"
+},
+{
+"@score":"1",
+"@id":"7709245",
+"info":{"authors":{"author":[{"@pid":"88/3404","text":"John A. Stark"},{"@pid":"24/2135","text":"Ron Crocker"}]},"title":"Trends in Software Process: The PSP and Agile Methods.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"89-91","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/StarkC03","doi":"10.1109/MS.2003.1196328","ee":"https://doi.org/10.1109/MS.2003.1196328","url":"https://dblp.org/rec/journals/software/StarkC03"},
+"url":"URL#7709245"
+},
+{
+"@score":"1",
+"@id":"7709246",
+"info":{"authors":{"author":[{"@pid":"73/759","text":"Adam Stone"},{"@pid":"75/6236","text":"Terry Costlow"}]},"title":"In the News.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"12-16","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/StoneC03","doi":"10.1109/MS.2003.1241358","ee":"https://doi.org/10.1109/MS.2003.1241358","url":"https://dblp.org/rec/journals/software/StoneC03"},
+"url":"URL#7709246"
+},
+{
+"@score":"1",
+"@id":"7709247",
+"info":{"authors":{"author":[{"@pid":"73/759","text":"Adam Stone"},{"@pid":"24/5667","text":"Danna Voth"}]},"title":"Software Flaws: To Tell or Not to Tell? / Open Source in the US Government.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"70-73","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/StoneV03","doi":"10.1109/MS.2003.1159032","ee":"https://doi.org/10.1109/MS.2003.1159032","url":"https://dblp.org/rec/journals/software/StoneV03"},
+"url":"URL#7709247"
+},
+{
+"@score":"1",
+"@id":"7709248",
+"info":{"authors":{"author":{"@pid":"23/5576","text":"Richard H. Thayer"}},"title":"Software Engineering Glossary.","venue":"IEEE Softw.","volume":"20","number":"3","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Thayer03","doi":"10.1109/MS.2003.10009","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10009","url":"https://dblp.org/rec/journals/software/Thayer03"},
+"url":"URL#7709248"
+},
+{
+"@score":"1",
+"@id":"7709249",
+"info":{"authors":{"author":{"@pid":"23/5576","text":"Richard H. Thayer"}},"title":"Software Engineering Glossary.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"97-93","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Thayer03a","doi":"10.1109/MS.2003.1207487","ee":"https://doi.org/10.1109/MS.2003.1207487","url":"https://dblp.org/rec/journals/software/Thayer03a"},
+"url":"URL#7709249"
+},
+{
+"@score":"1",
+"@id":"7709250",
+"info":{"authors":{"author":[{"@pid":"59/5542","text":"Thomas Thelin"},{"@pid":"24/24","text":"Per Runeson"},{"@pid":"w/ClaesWohlin","text":"Claes Wohlin"}]},"title":"Prioritized Use Cases as a Vehicle for Software Inspections.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"30-33","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/ThelinRW03","doi":"10.1109/MS.2003.1207451","ee":"https://doi.org/10.1109/MS.2003.1207451","url":"https://dblp.org/rec/journals/software/ThelinRW03"},
+"url":"URL#7709250"
+},
+{
+"@score":"1",
+"@id":"7709251",
+"info":{"authors":{"author":[{"@pid":"t/DaveThomas","text":"Dave Thomas"},{"@pid":"95/1725","text":"Andy Hunt"}]},"title":"Verbing the Noun.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"82-83","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/ThomasH03","doi":"10.1109/MS.2003.1207463","ee":"https://doi.org/10.1109/MS.2003.1207463","url":"https://dblp.org/rec/journals/software/ThomasH03"},
+"url":"URL#7709251"
+},
+{
+"@score":"1",
+"@id":"7709252",
+"info":{"authors":{"author":[{"@pid":"t/DaveThomas","text":"Dave Thomas"},{"@pid":"95/1725","text":"Andy Hunt"}]},"title":"Pipelines.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"17-19","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/ThomasH03a","doi":"10.1109/MS.2003.1241360","ee":"https://doi.org/10.1109/MS.2003.1241360","url":"https://dblp.org/rec/journals/software/ThomasH03a"},
+"url":"URL#7709252"
+},
+{
+"@score":"1",
+"@id":"7709253",
+"info":{"authors":{"author":{"@pid":"19/3163","text":"James E. Tomayko"}},"title":"Scientific Management Meets the Personal Software Process.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"12-14","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Tomayko03","doi":"10.1109/MS.2003.1184159","ee":"https://doi.org/10.1109/MS.2003.1184159","url":"https://dblp.org/rec/journals/software/Tomayko03"},
+"url":"URL#7709253"
+},
+{
+"@score":"1",
+"@id":"7709254",
+"info":{"authors":{"author":{"@pid":"38/5851","text":"Richard Turner"}},"title":"Seven Pitfalls to Avoid in the Hunt for Best Practices.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"67-69","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Turner03","doi":"10.1109/MS.2003.1159031","ee":"https://doi.org/10.1109/MS.2003.1159031","url":"https://dblp.org/rec/journals/software/Turner03"},
+"url":"URL#7709254"
+},
+{
+"@score":"1",
+"@id":"7709255",
+"info":{"authors":{"author":[{"@pid":"77/3861","text":"Axel Uhl"},{"@pid":"69/2676","text":"Scott W. Ambler"}]},"title":"Point/Counterpoint: Model Driven Architecture Is Ready for Prime Time / Agile Model Driven Development Is Good Enough.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"70-73","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/UhlA03","doi":"10.1109/MS.2003.1231155","ee":"https://doi.org/10.1109/MS.2003.1231155","url":"https://dblp.org/rec/journals/software/UhlA03"},
+"url":"URL#7709255"
+},
+{
+"@score":"1",
+"@id":"7709256",
+"info":{"authors":{"author":{"@pid":"27/5522","text":"Jeffrey M. Voas"}},"title":"Guest Editor&apos;s Introduction: Assuring Software Quality Assurance.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"48-49","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Voas03","doi":"10.1109/MS.2003.1196320","ee":"https://doi.org/10.1109/MS.2003.1196320","url":"https://dblp.org/rec/journals/software/Voas03"},
+"url":"URL#7709256"
+},
+{
+"@score":"1",
+"@id":"7709257",
+"info":{"authors":{"author":[{"@pid":"22/5982-1","text":"Matthias Weber 0001"},{"@pid":"44/1483","text":"Joachim Weisbrod"}]},"title":"Requirements Engineering in Automotive Development: Experiences and Challenges.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"16-24","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/WeberW03","doi":"10.1109/MS.2003.1159025","ee":"https://doi.org/10.1109/MS.2003.1159025","url":"https://dblp.org/rec/journals/software/WeberW03"},
+"url":"URL#7709257"
+},
+{
+"@score":"1",
+"@id":"7709258",
+"info":{"authors":{"author":[{"@pid":"39/6057","text":"Torben Weis"},{"@pid":"89/1182","text":"Andreas Ulbrich"},{"@pid":"g/KurtGeihs","text":"Kurt Geihs"}]},"title":"Model Metamorphosis.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"46-51","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/WeisUG03","doi":"10.1109/MS.2003.1231151","ee":"https://doi.org/10.1109/MS.2003.1231151","url":"https://dblp.org/rec/journals/software/WeisUG03"},
+"url":"URL#7709258"
+},
+{
+"@score":"1",
+"@id":"7709259",
+"info":{"authors":{"author":{"@pid":"55/1672","text":"Elaine J. Weyuker"}},"title":"I Have My State, You Have Yours.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"112-","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Weyuker03","doi":"10.1109/MS.2003.1241383","ee":"https://doi.org/10.1109/MS.2003.1241383","url":"https://dblp.org/rec/journals/software/Weyuker03"},
+"url":"URL#7709259"
+},
+{
+"@score":"1",
+"@id":"7709260",
+"info":{"authors":{"author":{"@pid":"w/LaurieAWilliams","text":"Laurie A. Williams"}},"title":"Guest Editor&apos;s Introduction: The XP Programmer-The Few-Minutes Programmer.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"16-20","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Williams03","doi":"10.1109/MS.2003.1196315","ee":"https://doi.org/10.1109/MS.2003.1196315","url":"https://dblp.org/rec/journals/software/Williams03"},
+"url":"URL#7709260"
+},
+{
+"@score":"1",
+"@id":"7709261",
+"info":{"authors":{"author":[{"@pid":"28/4832","text":"William A. Wood"},{"@pid":"36/4974","text":"William L. Kleb"}]},"title":"Exploring XP for Scientific Research.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"30-36","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/WoodK03","doi":"10.1109/MS.2003.1196317","ee":"https://doi.org/10.1109/MS.2003.1196317","url":"https://dblp.org/rec/journals/software/WoodK03"},
+"url":"URL#7709261"
+},
+{
+"@score":"1",
+"@id":"7709262",
+"info":{"title":"Asking the Right Questions.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"8-9","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03","doi":"10.1109/MS.2003.10002","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10002","url":"https://dblp.org/rec/journals/software/X03"},
+"url":"URL#7709262"
+},
+{
+"@score":"1",
+"@id":"7709263",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"4","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03a","doi":"10.1109/MS.2003.10000","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10000","url":"https://dblp.org/rec/journals/software/X03a"},
+"url":"URL#7709263"
+},
+{
+"@score":"1",
+"@id":"7709264",
+"info":{"title":"Saluting Our 2002 Referees.","venue":"IEEE Softw.","volume":"20","number":"1","pages":"100-102","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03b","doi":"10.1109/MS.2003.10003","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10003","url":"https://dblp.org/rec/journals/software/X03b"},
+"url":"URL#7709264"
+},
+{
+"@score":"1",
+"@id":"7709265",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"4","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03c","doi":"10.1109/MS.2003.10005","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10005","url":"https://dblp.org/rec/journals/software/X03c"},
+"url":"URL#7709265"
+},
+{
+"@score":"1",
+"@id":"7709266",
+"info":{"title":"Benchmarks Are a Tricky Thing.","venue":"IEEE Softw.","volume":"20","number":"2","pages":"8-11","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03d","doi":"10.1109/MS.2003.10006","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10006","url":"https://dblp.org/rec/journals/software/X03d"},
+"url":"URL#7709266"
+},
+{
+"@score":"1",
+"@id":"7709267",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"8-13","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03e","doi":"10.1109/MS.2003.10011","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10011","url":"https://dblp.org/rec/journals/software/X03e"},
+"url":"URL#7709267"
+},
+{
+"@score":"1",
+"@id":"7709268",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"4","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03f","doi":"10.1109/MS.2003.10010","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10010","url":"https://dblp.org/rec/journals/software/X03f"},
+"url":"URL#7709268"
+},
+{
+"@score":"1",
+"@id":"7709269",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"4","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03g","doi":"10.1109/MS.2003.10015","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10015","url":"https://dblp.org/rec/journals/software/X03g"},
+"url":"URL#7709269"
+},
+{
+"@score":"1",
+"@id":"7709270",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"8-11","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03h","doi":"10.1109/MS.2003.10014","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10014","url":"https://dblp.org/rec/journals/software/X03h"},
+"url":"URL#7709270"
+},
+{
+"@score":"1",
+"@id":"7709271",
+"info":{"title":"Bookshelf.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"84-86","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03i","doi":"10.1109/MS.2003.10018","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10018","url":"https://dblp.org/rec/journals/software/X03i"},
+"url":"URL#7709271"
+},
+{
+"@score":"1",
+"@id":"7709272",
+"info":{"title":"Call for Articles: Return on Investment in the Software Industry.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"1","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03j","doi":"10.1109/MS.2003.10022","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10022","url":"https://dblp.org/rec/journals/software/X03j"},
+"url":"URL#7709272"
+},
+{
+"@score":"1",
+"@id":"7709273",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"4","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03k","doi":"10.1109/MS.2003.10021","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10021","url":"https://dblp.org/rec/journals/software/X03k"},
+"url":"URL#7709273"
+},
+{
+"@score":"1",
+"@id":"7709274",
+"info":{"title":"Finding a Job.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"8-10","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03l","doi":"10.1109/MS.2003.10023","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10023","url":"https://dblp.org/rec/journals/software/X03l"},
+"url":"URL#7709274"
+},
+{
+"@score":"1",
+"@id":"7709275",
+"info":{"title":"Performance Solutions: A Practical Guide to Creating Responsive, Scalable Software / Quality Software Project Management.","venue":"IEEE Softw.","volume":"20","number":"5","pages":"102-103","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03m","doi":"10.1109/MS.2003.10020","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10020","url":"https://dblp.org/rec/journals/software/X03m"},
+"url":"URL#7709275"
+},
+{
+"@score":"1",
+"@id":"7709276",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"4","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03n","doi":"10.1109/MS.2003.10025","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10025","url":"https://dblp.org/rec/journals/software/X03n"},
+"url":"URL#7709276"
+},
+{
+"@score":"1",
+"@id":"7709277",
+"info":{"title":"Open Source Research Ethics.","venue":"IEEE Softw.","volume":"20","number":"6","pages":"8-11","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/X03o","doi":"10.1109/MS.2003.10027","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.2003.10027","url":"https://dblp.org/rec/journals/software/X03o"},
+"url":"URL#7709277"
+},
+{
+"@score":"1",
+"@id":"7709278",
+"info":{"authors":{"author":{"@pid":"95/3616","text":"Jia Xu"}},"title":"Making Software Timing Properties Easier to Inspect and Verify.","venue":"IEEE Softw.","volume":"20","number":"4","pages":"34-41","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Xu03","doi":"10.1109/MS.2003.1207452","ee":"https://doi.org/10.1109/MS.2003.1207452","url":"https://dblp.org/rec/journals/software/Xu03"},
+"url":"URL#7709278"
+},
+{
+"@score":"1",
+"@id":"7709279",
+"info":{"authors":{"author":{"@pid":"25/1163","text":"Sherif M. Yacoub"}},"title":"Automated QA for Document Understanding Systems.","venue":"IEEE Softw.","volume":"20","number":"3","pages":"76-82","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Yacoub03","doi":"10.1109/MS.2003.1196325","ee":"https://doi.org/10.1109/MS.2003.1196325","url":"https://dblp.org/rec/journals/software/Yacoub03"},
+"url":"URL#7709279"
+},
+{
+"@score":"1",
+"@id":"7709280",
+"info":{"authors":{"author":{"@pid":"95/5996","text":"Nicholas Zvegintzov"}},"title":"Do We Know Enough to Teach Software Engineering?","venue":"IEEE Softw.","volume":"20","number":"5","pages":"110-112","year":"2003","type":"Journal Articles","access":"closed","key":"journals/software/Zvegintzov03","doi":"10.1109/MS.2003.1231169","ee":"https://doi.org/10.1109/MS.2003.1231169","url":"https://dblp.org/rec/journals/software/Zvegintzov03"},
+"url":"URL#7709280"
+}
+]
+}
+}
+}

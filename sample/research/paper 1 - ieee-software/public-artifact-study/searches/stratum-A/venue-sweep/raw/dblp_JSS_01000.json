@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/jss\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"207.66"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"6221",
+"@dc":"6221",
+"@oc":"6221",
+"@id":"58108716",
+"text":":facetid:stream:streams/journals/jss"
+}
+},
+"hits":{
+"@total":"6221",
+"@computed":"1100",
+"@sent":"100",
+"@first":"1000",
+"hit":[{
+"@score":"1",
+"@id":"1671858",
+"info":{"authors":{"author":[{"@pid":"25/5712-19","text":"Guang Yang 0019"},{"@pid":"36/2728-10","text":"Yu Zhou 0010"},{"@pid":"64/3062-5","text":"Xiang Chen 0005"},{"@pid":"95/3760-5","text":"Xiangyu Zhang 0005"},{"@pid":"38/3003-1","text":"Tingting Han 0001"},{"@pid":"28/4743","text":"Taolue Chen 0001"}]},"title":"ExploitGen: Template-augmented exploit code generation based on CodeBERT.","venue":"J. Syst. Softw.","volume":"197","pages":"111577","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/YangZCZHC23","doi":"10.1016/J.JSS.2022.111577","ee":"https://doi.org/10.1016/j.jss.2022.111577","url":"https://dblp.org/rec/journals/jss/YangZCZHC23"},
+"url":"URL#1671858"
+},
+{
+"@score":"1",
+"@id":"1671859",
+"info":{"authors":{"author":[{"@pid":"217/7154","text":"Kundi Yao"},{"@pid":"97/10540","text":"Gustavo Ansaldi Oliva"},{"@pid":"h/AhmedEHassan","text":"Ahmed E. Hassan"},{"@pid":"88/9972","text":"Muhammad Asaduzzaman"},{"@pid":"m/AJMalton","text":"Andrew J. Malton"},{"@pid":"79/5970","text":"Andrew Walenstein"}]},"title":"Finding associations between natural and computer languages: A case-study of bilingual LDA applied to the bleeping computer forum posts.","venue":"J. Syst. Softw.","volume":"201","pages":"111651","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/YaoOHAMW23","doi":"10.1016/J.JSS.2023.111651","ee":"https://doi.org/10.1016/j.jss.2023.111651","url":"https://dblp.org/rec/journals/jss/YaoOHAMW23"},
+"url":"URL#1671859"
+},
+{
+"@score":"1",
+"@id":"1671860",
+"info":{"authors":{"author":[{"@pid":"135/8812","text":"Siyu Yu"},{"@pid":"11/4684","text":"Ningjiang Chen"},{"@pid":"25/7019-2","text":"Yifan Wu 0002"},{"@pid":"167/8963","text":"Wensheng Dou"}]},"title":"Self-supervised log parsing using semantic contribution difference.","venue":"J. Syst. Softw.","volume":"200","pages":"111646","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/YuCWD23","doi":"10.1016/J.JSS.2023.111646","ee":"https://doi.org/10.1016/j.jss.2023.111646","url":"https://dblp.org/rec/journals/jss/YuCWD23"},
+"url":"URL#1671860"
+},
+{
+"@score":"1",
+"@id":"1671861",
+"info":{"authors":{"author":[{"@pid":"53/10768","text":"Dawei Yuan"},{"@pid":"31/3878","text":"Xiaohui Wang"},{"@pid":"96/13-17","text":"Yao Li 0017"},{"@pid":"15/4777-1","text":"Tao Zhang 0001"}]},"title":"Optimizing smart contract vulnerability detection via multi-modality code and entropy embedding.","venue":"J. Syst. Softw.","volume":"202","pages":"111699","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/YuanWLZ23","doi":"10.1016/J.JSS.2023.111699","ee":"https://doi.org/10.1016/j.jss.2023.111699","url":"https://dblp.org/rec/journals/jss/YuanWLZ23"},
+"url":"URL#1671861"
+},
+{
+"@score":"1",
+"@id":"1671862",
+"info":{"authors":{"author":[{"@pid":"236/3555","text":"Ehsan Zabardast"},{"@pid":"98/8522","text":"Javier Gonzalez-Huerta"},{"@pid":"82/3504","text":"Tony Gorschek"},{"@pid":"30/4138","text":"Darja Smite"},{"@pid":"133/4686","text":"Emil Alégroth"},{"@pid":"78/9972","text":"Fabian Fagerholm"}]},"title":"A taxonomy of assets for the development of software-intensive products and services.","venue":"J. Syst. Softw.","volume":"202","pages":"111701","year":"2023","type":"Journal Articles","access":"open","key":"journals/jss/ZabardastGGSAF23","doi":"10.1016/J.JSS.2023.111701","ee":"https://doi.org/10.1016/j.jss.2023.111701","url":"https://dblp.org/rec/journals/jss/ZabardastGGSAF23"},
+"url":"URL#1671862"
+},
+{
+"@score":"1",
+"@id":"1671863",
+"info":{"authors":{"author":[{"@pid":"08/9687","text":"Aiping Zhang"},{"@pid":"59/4426-1","text":"Liming Fang 0001"},{"@pid":"20/7563-1","text":"Chunpeng Ge 0001"},{"@pid":"77/8278","text":"Piji Li"},{"@pid":"70/1220-1","text":"Zhe Liu 0001"}]},"title":"Efficient transformer with code token learner for code clone detection.","venue":"J. Syst. Softw.","volume":"197","pages":"111557","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhangFGLL23","doi":"10.1016/J.JSS.2022.111557","ee":"https://doi.org/10.1016/j.jss.2022.111557","url":"https://dblp.org/rec/journals/jss/ZhangFGLL23"},
+"url":"URL#1671863"
+},
+{
+"@score":"1",
+"@id":"1671864",
+"info":{"authors":{"author":[{"@pid":"97/8704-78","text":"Lei Zhang 0078"},{"@pid":"237/9728","text":"Sean Howard"},{"@pid":"237/9867","text":"Tom Montpool"},{"@pid":"225/0341","text":"Jessica Moore"},{"@pid":"237/9725","text":"Krittika Mahajan"},{"@pid":"08/4221","text":"Andriy V. Miranskyy"}]},"title":"Automated data validation: An industrial experience report.","venue":"J. Syst. Softw.","volume":"197","pages":"111573","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhangHMMMM23","doi":"10.1016/J.JSS.2022.111573","ee":"https://doi.org/10.1016/j.jss.2022.111573","url":"https://dblp.org/rec/journals/jss/ZhangHMMMM23"},
+"url":"URL#1671864"
+},
+{
+"@score":"1",
+"@id":"1671865",
+"info":{"authors":{"author":[{"@pid":"287/8086","text":"Fengji Zhang"},{"@pid":"01/2537-16","text":"Jin Liu 0016"},{"@pid":"167/0275","text":"Yao Wan 0001"},{"@pid":"89/2407-8","text":"Xiao Yu 0008"},{"@pid":"82/1364-4","text":"Xiao Liu 0004"},{"@pid":"86/7853","text":"Jacky Keung"}]},"title":"Diverse title generation for Stack Overflow posts with multiple-sampling-enhanced transformer.","venue":"J. Syst. Softw.","volume":"200","pages":"111672","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhangLWYLK23","doi":"10.1016/J.JSS.2023.111672","ee":"https://doi.org/10.1016/j.jss.2023.111672","url":"https://dblp.org/rec/journals/jss/ZhangLWYLK23"},
+"url":"URL#1671865"
+},
+{
+"@score":"1",
+"@id":"1671866",
+"info":{"authors":{"author":[{"@pid":"30/3299-3","text":"Miaomiao Zhang 0003"},{"@pid":"36/10319","text":"Yu Teng"},{"@pid":"94/1836-7","text":"Hui Kong 0007"},{"@pid":"30/3014","text":"John W. Baugh Jr."},{"@pid":"38/1070","text":"Yu Su"},{"@pid":"350/7544","text":"Junri Mi"},{"@pid":"94/4213-2","text":"Bowen Du 0002"}]},"title":"Automatic modelling and verification of Autosar architectures.","venue":"J. Syst. Softw.","volume":"201","pages":"111675","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhangTKBSMD23","doi":"10.1016/J.JSS.2023.111675","ee":"https://doi.org/10.1016/j.jss.2023.111675","url":"https://dblp.org/rec/journals/jss/ZhangTKBSMD23"},
+"url":"URL#1671866"
+},
+{
+"@score":"1",
+"@id":"1671867",
+"info":{"authors":{"author":[{"@pid":"343/0784","text":"Chunyong Zhang"},{"@pid":"72/2718-1","text":"Yang Xin 0001"}]},"title":"Static vulnerability detection based on class separation.","venue":"J. Syst. Softw.","volume":"206","pages":"111832","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhangX23","doi":"10.1016/J.JSS.2023.111832","ee":"https://doi.org/10.1016/j.jss.2023.111832","url":"https://dblp.org/rec/journals/jss/ZhangX23"},
+"url":"URL#1671867"
+},
+{
+"@score":"1",
+"@id":"1671868",
+"info":{"authors":{"author":[{"@pid":"52/508","text":"Xiaopan Zhang"},{"@pid":"299/6753","text":"Furong Zhang"},{"@pid":"09/6459","text":"Zheng Tang"},{"@pid":"131/9891","text":"Xingjun Chen"}]},"title":"A MILP model on coordinated coverage path planning system for UAV-ship hybrid team scheduling software.","venue":"J. Syst. Softw.","volume":"206","pages":"111854","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhangZTC23","doi":"10.1016/J.JSS.2023.111854","ee":"https://doi.org/10.1016/j.jss.2023.111854","url":"https://dblp.org/rec/journals/jss/ZhangZTC23"},
+"url":"URL#1671868"
+},
+{
+"@score":"1",
+"@id":"1671869",
+"info":{"authors":{"author":[{"@pid":"51/4138","text":"Yi Zhao"},{"@pid":"175/3324","text":"Hao Chen"},{"@pid":"356/0070","text":"Liang Zen"},{"@pid":"181/2856","text":"Zhao Li"}]},"title":"Effective software security enhancement using an improved PointNet++.","venue":"J. Syst. Softw.","volume":"204","pages":"111794","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhaoCZL23","doi":"10.1016/J.JSS.2023.111794","ee":"https://doi.org/10.1016/j.jss.2023.111794","url":"https://dblp.org/rec/journals/jss/ZhaoCZL23"},
+"url":"URL#1671869"
+},
+{
+"@score":"1",
+"@id":"1671870",
+"info":{"authors":{"author":[{"@pid":"40/7402","text":"Man Zhao"},{"@pid":"79/3631-5","text":"Rui Hou 0005"},{"@pid":"66/3387","text":"Hui Li"},{"@pid":"43/6363","text":"Min Ren"}]},"title":"A hybrid grey wolf optimizer using opposition-based learning, sine cosine algorithm and reinforcement learning for reliable scheduling and resource allocation.","venue":"J. Syst. Softw.","volume":"205","pages":"111801","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhaoHLR23","doi":"10.1016/J.JSS.2023.111801","ee":"https://doi.org/10.1016/j.jss.2023.111801","url":"https://dblp.org/rec/journals/jss/ZhaoHLR23"},
+"url":"URL#1671870"
+},
+{
+"@score":"1",
+"@id":"1671871",
+"info":{"authors":{"author":[{"@pid":"271/5947","text":"Pengzhan Zhao"},{"@pid":"300/4125","text":"Zhongtao Miao"},{"@pid":"300/4482","text":"Shuhan Lan"},{"@pid":"71/6948-1","text":"Jianjun Zhao 0001"}]},"title":"Bugs4Q: A benchmark of existing bugs to enable controlled testing and debugging studies for quantum programs.","venue":"J. Syst. Softw.","volume":"205","pages":"111805","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhaoMLZ23","doi":"10.1016/J.JSS.2023.111805","ee":"https://doi.org/10.1016/j.jss.2023.111805","url":"https://dblp.org/rec/journals/jss/ZhaoMLZ23"},
+"url":"URL#1671871"
+},
+{
+"@score":"1",
+"@id":"1671872",
+"info":{"authors":{"author":[{"@pid":"240/2376","text":"Chenxing Zhong"},{"@pid":"161/9602","text":"He Zhang 0001"},{"@pid":"66/190","text":"Chao Li"},{"@pid":"17/712","text":"Huang Huang"},{"@pid":"20/8385","text":"Daniel Feitosa"}]},"title":"On measuring coupling between microservices.","venue":"J. Syst. Softw.","volume":"200","pages":"111670","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhongZLHF23","doi":"10.1016/J.JSS.2023.111670","ee":"https://doi.org/10.1016/j.jss.2023.111670","url":"https://dblp.org/rec/journals/jss/ZhongZLHF23"},
+"url":"URL#1671872"
+},
+{
+"@score":"1",
+"@id":"1671873",
+"info":{"authors":{"author":[{"@pid":"05/3403-16","text":"Xin Zhou 0016"},{"@pid":"66/5479-2","text":"Shanshan Li 0002"},{"@pid":"322/4543","text":"Lingli Cao"},{"@pid":"161/9602","text":"He Zhang 0001"},{"@pid":"227/5217","text":"Zijia Jia"},{"@pid":"240/2376","text":"Chenxing Zhong"},{"@pid":"251/7043","text":"Zhihao Shan"},{"@pid":"03/1909","text":"Muhammad Ali Babar 0001"}]},"title":"Revisiting the practices and pains of microservice architecture in reality: An industrial inquiry.","venue":"J. Syst. Softw.","volume":"195","pages":"111521","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhouLCZJZSB23","doi":"10.1016/J.JSS.2022.111521","ee":"https://doi.org/10.1016/j.jss.2022.111521","url":"https://dblp.org/rec/journals/jss/ZhouLCZJZSB23"},
+"url":"URL#1671873"
+},
+{
+"@score":"1",
+"@id":"1671874",
+"info":{"authors":{"author":[{"@pid":"61/3491","text":"Cheng Zhou"},{"@pid":"89/6764-6","text":"Bin Li 0006"},{"@pid":"30/4077-1","text":"Xiaobing Sun 0001"},{"@pid":"181/2830","text":"Sheng Yu"}]},"title":"Leveraging multi-level embeddings for knowledge-aware bug report reformulation.","venue":"J. Syst. Softw.","volume":"198","pages":"111617","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhouLSY23","doi":"10.1016/J.JSS.2023.111617","ee":"https://doi.org/10.1016/j.jss.2023.111617","url":"https://dblp.org/rec/journals/jss/ZhouLSY23"},
+"url":"URL#1671874"
+},
+{
+"@score":"1",
+"@id":"1671875",
+"info":{"authors":{"author":[{"@pid":"188/9342","text":"Kuiyu Zhu"},{"@pid":"89/453-5","text":"Ming Yin 0005"},{"@pid":"50/6054","text":"Dan Zhu"},{"@pid":"06/3425","text":"Xiaogang Zhang"},{"@pid":"335/8417","text":"Cunzhi Gao"},{"@pid":"25/5917","text":"Jijiao Jiang"}]},"title":"SCGRU: A general approach for identifying multiple classes of self-admitted technical debt with text generation oversampling.","venue":"J. Syst. Softw.","volume":"195","pages":"111514","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZhuYZZGJ23","doi":"10.1016/J.JSS.2022.111514","ee":"https://doi.org/10.1016/j.jss.2022.111514","url":"https://dblp.org/rec/journals/jss/ZhuYZZGJ23"},
+"url":"URL#1671875"
+},
+{
+"@score":"1",
+"@id":"1671876",
+"info":{"authors":{"author":[{"@pid":"221/5936","text":"Elijah Zolduoarrati"},{"@pid":"119/0498","text":"Sherlock A. Licorish"},{"@pid":"95/5248","text":"Nigel Stanger"}]},"title":"Secondary studies on human aspects in software engineering: A tertiary study.","venue":"J. Syst. Softw.","volume":"200","pages":"111654","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZolduoarratiLS23","doi":"10.1016/J.JSS.2023.111654","ee":"https://doi.org/10.1016/j.jss.2023.111654","url":"https://dblp.org/rec/journals/jss/ZolduoarratiLS23"},
+"url":"URL#1671876"
+},
+{
+"@score":"1",
+"@id":"1671877",
+"info":{"authors":{"author":[{"@pid":"350/7350","text":"Yinglong Zou"},{"@pid":"350/6977","text":"Haofeng Sun"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"12/8228","text":"Jiawei Liu"},{"@pid":"39/1073","text":"Zhenping Zhang"}]},"title":"Deep learning framework testing via hierarchical and heuristic model generation.","venue":"J. Syst. Softw.","volume":"201","pages":"111681","year":"2023","type":"Journal Articles","access":"closed","key":"journals/jss/ZouSFLZ23","doi":"10.1016/J.JSS.2023.111681","ee":"https://doi.org/10.1016/j.jss.2023.111681","url":"https://dblp.org/rec/journals/jss/ZouSFLZ23"},
+"url":"URL#1671877"
+},
+{
+"@score":"1",
+"@id":"2201653",
+"info":{"authors":{"author":[{"@pid":"47/8889-3","text":"Thomas Laurent 0003"},{"@pid":"86/7855","text":"Paolo Arcaini"},{"@pid":"05/410","text":"Catia Trubiani"},{"@pid":"38/5703","text":"Anthony Ventresque"}]},"title":"Mutation-based analysis of queueing network performance models.","venue":"J. Syst. Softw.","volume":"191","pages":"111385","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/0003ATV22","doi":"10.1016/J.JSS.2022.111385","ee":"https://doi.org/10.1016/j.jss.2022.111385","url":"https://dblp.org/rec/journals/jss/0003ATV22"},
+"url":"URL#2201653"
+},
+{
+"@score":"1",
+"@id":"2201654",
+"info":{"authors":{"author":[{"@pid":"134/3170-1","text":"S. Magnus Ågren"},{"@pid":"k/EricKnauss","text":"Eric Knauss"},{"@pid":"70/2264","text":"Rogardt Heldal"},{"@pid":"p/PatrizioPelliccione","text":"Patrizio Pelliccione"},{"@pid":"08/4366","text":"Anders Alminger"},{"@pid":"309/6531","text":"Magnus Antonsson"},{"@pid":"309/7530","text":"Thomas Karlkvist"},{"@pid":"309/7145","text":"Anders Lindeborg"}]},"title":"Architecture evaluation in continuous development.","venue":"J. Syst. Softw.","volume":"184","pages":"111111","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AgrenKHPAAKL22","doi":"10.1016/J.JSS.2021.111111","ee":"https://doi.org/10.1016/j.jss.2021.111111","url":"https://dblp.org/rec/journals/jss/AgrenKHPAAKL22"},
+"url":"URL#2201654"
+},
+{
+"@score":"1",
+"@id":"2201655",
+"info":{"authors":{"author":[{"@pid":"331/3318","text":"Matthew O. Ajimati"},{"@pid":"46/1066","text":"Eoin Whelan"},{"@pid":"331/3848","text":"Rick Aalbers"},{"@pid":"36/1290","text":"Lorraine Morgan"},{"@pid":"89/11503","text":"Hans van Kranenburg"}]},"title":"The effect of advice network connectedness on problem-solving competence among software developers.","venue":"J. Syst. Softw.","volume":"194","pages":"111489","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AjimatiWAMK22","doi":"10.1016/J.JSS.2022.111489","ee":"https://doi.org/10.1016/j.jss.2022.111489","url":"https://dblp.org/rec/journals/jss/AjimatiWAMK22"},
+"url":"URL#2201655"
+},
+{
+"@score":"1",
+"@id":"2201656",
+"info":{"authors":{"author":[{"@pid":"251/4681","text":"Khaled Walid Al-Sabbagh"},{"@pid":"16/5647","text":"Miroslaw Staron"},{"@pid":"63/9280","text":"Regina Hebig"}]},"title":"Improving test case selection by handling class and attribute noise.","venue":"J. Syst. Softw.","volume":"183","pages":"111093","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/Al-SabbaghSH22","doi":"10.1016/J.JSS.2021.111093","ee":"https://doi.org/10.1016/j.jss.2021.111093","url":"https://dblp.org/rec/journals/jss/Al-SabbaghSH22"},
+"url":"URL#2201656"
+},
+{
+"@score":"1",
+"@id":"2201657",
+"info":{"authors":{"author":[{"@pid":"233/3226","text":"Naif Alasmari"},{"@pid":"15/2194","text":"Radu Calinescu"},{"@pid":"27/8933","text":"Colin Paterson"},{"@pid":"80/191","text":"Raffaela Mirandola"}]},"title":"Quantitative verification with adaptive uncertainty reduction.","venue":"J. Syst. Softw.","volume":"188","pages":"111275","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AlasmariCPM22","doi":"10.1016/J.JSS.2022.111275","ee":"https://doi.org/10.1016/j.jss.2022.111275","url":"https://dblp.org/rec/journals/jss/AlasmariCPM22"},
+"url":"URL#2201657"
+},
+{
+"@score":"1",
+"@id":"2201658",
+"info":{"authors":{"author":[{"@pid":"20/408","text":"Luay Alawneh"},{"@pid":"70/2136","text":"Abdelwahab Hamou-Lhadj"}]},"title":"Locating and categorizing inefficient communication patterns in HPC systems using inter-process communication traces.","venue":"J. Syst. Softw.","volume":"194","pages":"111494","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AlawnehH22","doi":"10.1016/J.JSS.2022.111494","ee":"https://doi.org/10.1016/j.jss.2022.111494","url":"https://dblp.org/rec/journals/jss/AlawnehH22"},
+"url":"URL#2201658"
+},
+{
+"@score":"1",
+"@id":"2201659",
+"info":{"authors":{"author":[{"@pid":"314/1332","text":"Aghyad Albaghajati"},{"@pid":"04/6878","text":"Moataz A. Ahmed"}]},"title":"A co-evolutionary genetic algorithms approach to detect video game bugs.","venue":"J. Syst. Softw.","volume":"188","pages":"111261","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AlbaghajatiA22","doi":"10.1016/J.JSS.2022.111261","ee":"https://doi.org/10.1016/j.jss.2022.111261","url":"https://dblp.org/rec/journals/jss/AlbaghajatiA22"},
+"url":"URL#2201659"
+},
+{
+"@score":"1",
+"@id":"2201660",
+"info":{"authors":{"author":[{"@pid":"123/7736","text":"Hakam W. Alomari"},{"@pid":"25/7583","text":"Matthew Stephan"}]},"title":"Clone detection through srcClone: A program slicing based approach.","venue":"J. Syst. Softw.","volume":"184","pages":"111115","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AlomariS22","doi":"10.1016/J.JSS.2021.111115","ee":"https://doi.org/10.1016/j.jss.2021.111115","url":"https://dblp.org/rec/journals/jss/AlomariS22"},
+"url":"URL#2201660"
+},
+{
+"@score":"1",
+"@id":"2201661",
+"info":{"authors":{"author":[{"@pid":"274/8232","text":"Fahad S. Altuwaijri"},{"@pid":"92/3154","text":"Maria Angela Ferrario"}]},"title":"Factors affecting Agile adoption: An industry research study of the mobile app sector in Saudi Arabia.","venue":"J. Syst. Softw.","volume":"190","pages":"111347","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/AltuwaijriF22","doi":"10.1016/J.JSS.2022.111347","ee":"https://doi.org/10.1016/j.jss.2022.111347","url":"https://dblp.org/rec/journals/jss/AltuwaijriF22"},
+"url":"URL#2201661"
+},
+{
+"@score":"1",
+"@id":"2201662",
+"info":{"authors":{"author":[{"@pid":"75/431","text":"Pasquale Ardimento"},{"@pid":"80/51","text":"Lerina Aversano"},{"@pid":"95/554","text":"Mario Luca Bernardi"},{"@pid":"03/6132","text":"Marta Cimitile"},{"@pid":"254/7663","text":"Martina Iammarino"}]},"title":"Using deep temporal convolutional networks to just-in-time forecast technical debt principal.","venue":"J. Syst. Softw.","volume":"194","pages":"111481","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/ArdimentoABCI22","doi":"10.1016/J.JSS.2022.111481","ee":"https://doi.org/10.1016/j.jss.2022.111481","url":"https://dblp.org/rec/journals/jss/ArdimentoABCI22"},
+"url":"URL#2201662"
+},
+{
+"@score":"1",
+"@id":"2201663",
+"info":{"authors":{"author":[{"@pid":"207/1565","text":"Nana Assyne"},{"@pid":"171/6051","text":"Hadi Ghanbari"},{"@pid":"18/4631","text":"Mirja Pulkkinen"}]},"title":"The state of research on software engineering competencies: A systematic mapping study.","venue":"J. Syst. Softw.","volume":"185","pages":"111183","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AssyneGP22","doi":"10.1016/J.JSS.2021.111183","ee":"https://doi.org/10.1016/j.jss.2021.111183","url":"https://dblp.org/rec/journals/jss/AssyneGP22"},
+"url":"URL#2201663"
+},
+{
+"@score":"1",
+"@id":"2201664",
+"info":{"authors":{"author":[{"@pid":"135/6306","text":"Giorgio Audrito"},{"@pid":"19/4742","text":"Ferruccio Damiani"},{"@pid":"24/2502","text":"Volker Stolz"},{"@pid":"41/3800","text":"Gianluca Torta"},{"@pid":"v/MirkoViroli","text":"Mirko Viroli"}]},"title":"Distributed runtime verification by past-CTL and the field calculus.","venue":"J. Syst. Softw.","volume":"187","pages":"111251","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AudritoDSTV22","doi":"10.1016/J.JSS.2022.111251","ee":"https://doi.org/10.1016/j.jss.2022.111251","url":"https://dblp.org/rec/journals/jss/AudritoDSTV22"},
+"url":"URL#2201664"
+},
+{
+"@score":"1",
+"@id":"2201665",
+"info":{"authors":{"author":[{"@pid":"254/7659","text":"Thazin Win Win Aung"},{"@pid":"167/0275","text":"Yao Wan 0001"},{"@pid":"35/2637","text":"Huan Huo"},{"@pid":"58/10567","text":"Yulei Sui"}]},"title":"Multi-triage: A multi-task learning framework for bug triage.","venue":"J. Syst. Softw.","volume":"184","pages":"111133","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AungWHS22","doi":"10.1016/J.JSS.2021.111133","ee":"https://doi.org/10.1016/j.jss.2021.111133","url":"https://dblp.org/rec/journals/jss/AungWHS22"},
+"url":"URL#2201665"
+},
+{
+"@score":"1",
+"@id":"2201666",
+"info":{"authors":{"author":[{"@pid":"99/5728","text":"Alberto Avritzer"},{"@pid":"117/4593","text":"Ricardo Britto 0001"},{"@pid":"05/410","text":"Catia Trubiani"},{"@pid":"62/11141","text":"Matteo Camilli"},{"@pid":"04/2902","text":"Andrea Janes"},{"@pid":"r/BarbaraRusso","text":"Barbara Russo"},{"@pid":"17/2945","text":"André van Hoorn"},{"@pid":"87/7963","text":"Robert Heinrich"},{"@pid":"277/0289","text":"Martina Rapp"},{"@pid":"62/7737","text":"Jörg Henß"},{"@pid":"328/8327","text":"Ram Kishan Chalawadi"}]},"title":"Scalability testing automation using multivariate characterization and detection of software performance antipatterns.","venue":"J. Syst. Softw.","volume":"193","pages":"111446","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/AvritzerBTCJRHH22","doi":"10.1016/J.JSS.2022.111446","ee":"https://doi.org/10.1016/j.jss.2022.111446","url":"https://dblp.org/rec/journals/jss/AvritzerBTCJRHH22"},
+"url":"URL#2201666"
+},
+{
+"@score":"1",
+"@id":"2201667",
+"info":{"authors":{"author":[{"@pid":"73/1559","text":"Maria Teresa Baldassarre"},{"@pid":"21/1408","text":"Danilo Caivano"},{"@pid":"70/9016","text":"Davide Fucci"},{"@pid":"13/10505-1","text":"Simone Romano 0001"},{"@pid":"45/4173","text":"Giuseppe Scanniello"}]},"title":"Affective reactions and test-driven development: Results from three experiments and a survey.","venue":"J. Syst. Softw.","volume":"185","pages":"111154","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BaldassarreCFRS22","doi":"10.1016/J.JSS.2021.111154","ee":"https://doi.org/10.1016/j.jss.2021.111154","url":"https://dblp.org/rec/journals/jss/BaldassarreCFRS22"},
+"url":"URL#2201667"
+},
+{
+"@score":"1",
+"@id":"2201668",
+"info":{"authors":{"author":[{"@pid":"292/3827","text":"Morena Barboni"},{"@pid":"133/8167","text":"Andrea Morichetta 0001"},{"@pid":"90/329","text":"Andrea Polini"}]},"title":"SuMo: A mutation testing approach and tool for the Ethereum blockchain.","venue":"J. Syst. Softw.","volume":"193","pages":"111445","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BarboniMP22","doi":"10.1016/J.JSS.2022.111445","ee":"https://doi.org/10.1016/j.jss.2022.111445","url":"https://dblp.org/rec/journals/jss/BarboniMP22"},
+"url":"URL#2201668"
+},
+{
+"@score":"1",
+"@id":"2201669",
+"info":{"authors":{"author":[{"@pid":"09/11134","text":"Ankica Barisic"},{"@pid":"117/3465","text":"Ivan Ruchkin"},{"@pid":"75/8705","text":"Dusan Savic"},{"@pid":"271/6683","text":"Mustafa Abshir Mohamed"},{"@pid":"144/3770","text":"Rima Al Ali"},{"@pid":"172/8759","text":"Letitia W. Li"},{"@pid":"163/4522","text":"Hana Mkaouar"},{"@pid":"149/4737","text":"Raheleh Eslampanah"},{"@pid":"19/5082","text":"Moharram Challenger"},{"@pid":"08/8271","text":"Dominique Blouin"},{"@pid":"36/567","text":"Oksana Nikiforova"},{"@pid":"28/2455","text":"Antonio Cicchetti"}]},"title":"Multi-paradigm modeling for cyber-physical systems: A systematic mapping review.","venue":"J. Syst. Softw.","volume":"183","pages":"111081","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BarisicRSMALMEC22","doi":"10.1016/J.JSS.2021.111081","ee":"https://doi.org/10.1016/j.jss.2021.111081","url":"https://dblp.org/rec/journals/jss/BarisicRSMALMEC22"},
+"url":"URL#2201669"
+},
+{
+"@score":"1",
+"@id":"2201670",
+"info":{"authors":{"author":[{"@pid":"190/9045","text":"Woubshet Behutiye"},{"@pid":"230/9991","text":"Pilar Rodríguez 0002"},{"@pid":"49/2801","text":"Markku Oivo"},{"@pid":"74/7084","text":"Sanja Aaramaa"},{"@pid":"15/8216","text":"Jari Partanen"},{"@pid":"146/0335","text":"Antonin Abhervé"}]},"title":"Towards optimal quality requirement documentation in agile software development: A multiple case study.","venue":"J. Syst. Softw.","volume":"183","pages":"111112","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BehutiyeROAPA22","doi":"10.1016/J.JSS.2021.111112","ee":"https://doi.org/10.1016/j.jss.2021.111112","url":"https://dblp.org/rec/journals/jss/BehutiyeROAPA22"},
+"url":"URL#2201670"
+},
+{
+"@score":"1",
+"@id":"2201671",
+"info":{"authors":{"author":[{"@pid":"326/4654","text":"Gustav Bergström"},{"@pid":"223/5158","text":"Fadhl Hujainah"},{"@pid":"161/7841","text":"Truong Ho-Quang"},{"@pid":"173/2581","text":"Rodi Jolak"},{"@pid":"320/0110","text":"Satrio Adi Rukmono"},{"@pid":"117/9217","text":"Arif Nurwidyantoro"},{"@pid":"c/MRVChaudron","text":"Michel R. V. Chaudron"}]},"title":"Evaluating the layout quality of UML class diagrams using machine learning.","venue":"J. Syst. Softw.","volume":"192","pages":"111413","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/BergstromHHJRNC22","doi":"10.1016/J.JSS.2022.111413","ee":"https://doi.org/10.1016/j.jss.2022.111413","url":"https://dblp.org/rec/journals/jss/BergstromHHJRNC22"},
+"url":"URL#2201671"
+},
+{
+"@score":"1",
+"@id":"2201672",
+"info":{"authors":{"author":[{"@pid":"11/10236","text":"Karin Bernsmed"},{"@pid":"14/3678","text":"Daniela Soares Cruzes"},{"@pid":"66/3035","text":"Martin Gilje Jaatun"},{"@pid":"83/9781","text":"Monica Iovan"}]},"title":"Adopting threat modelling in agile software development projects.","venue":"J. Syst. Softw.","volume":"183","pages":"111090","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BernsmedCJI22","doi":"10.1016/J.JSS.2021.111090","ee":"https://doi.org/10.1016/j.jss.2021.111090","url":"https://dblp.org/rec/journals/jss/BernsmedCJI22"},
+"url":"URL#2201672"
+},
+{
+"@score":"1",
+"@id":"2201673",
+"info":{"authors":{"author":[{"@pid":"197/9571","text":"Bhargav Nagaraja Bhatt"},{"@pid":"78/6422","text":"Carlo A. Furia"}]},"title":"Automated repair of resource leaks in Android applications.","venue":"J. Syst. Softw.","volume":"192","pages":"111417","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/BhattF22","doi":"10.1016/J.JSS.2022.111417","ee":"https://doi.org/10.1016/j.jss.2022.111417","url":"https://dblp.org/rec/journals/jss/BhattF22"},
+"url":"URL#2201673"
+},
+{
+"@score":"1",
+"@id":"2201674",
+"info":{"authors":{"author":[{"@pid":"116/6793","text":"Alexander Breckel"},{"@pid":"199/2423","text":"Jakob Pietron"},{"@pid":"200/7611","text":"Katharina Juhnke"},{"@pid":"302/4642","text":"Florian Sihler"},{"@pid":"52/733","text":"Matthias Tichy"}]},"title":"A domain-specific language for modeling and analyzing solution spaces for technology roadmapping.","venue":"J. Syst. Softw.","volume":"184","pages":"111094","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BreckelPJST22","doi":"10.1016/J.JSS.2021.111094","ee":"https://doi.org/10.1016/j.jss.2021.111094","url":"https://dblp.org/rec/journals/jss/BreckelPJST22"},
+"url":"URL#2201674"
+},
+{
+"@score":"1",
+"@id":"2201675",
+"info":{"authors":{"author":[{"@pid":"143/4024","text":"Alessio Bucaioni"},{"@pid":"69/3369-4","text":"Matthias Becker 0004"}]},"title":"Enabling automated integration of architectural languages: An experience report from the automotive domain.","venue":"J. Syst. Softw.","volume":"184","pages":"111106","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BucaioniB22","doi":"10.1016/J.JSS.2021.111106","ee":"https://doi.org/10.1016/j.jss.2021.111106","url":"https://dblp.org/rec/journals/jss/BucaioniB22"},
+"url":"URL#2201675"
+},
+{
+"@score":"1",
+"@id":"2201676",
+"info":{"authors":{"author":[{"@pid":"06/2610","text":"Thomas Buchmann"},{"@pid":"266/5285","text":"Matthias Bank"},{"@pid":"w/BWestfechtel","text":"Bernhard Westfechtel"}]},"title":"BXtendDSL: A layered framework for bidirectional model transformations combining a declarative and an imperative language.","venue":"J. Syst. Softw.","volume":"189","pages":"111288","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/BuchmannBW22","doi":"10.1016/J.JSS.2022.111288","ee":"https://doi.org/10.1016/j.jss.2022.111288","url":"https://dblp.org/rec/journals/jss/BuchmannBW22"},
+"url":"URL#2201676"
+},
+{
+"@score":"1",
+"@id":"2201677",
+"info":{"authors":{"author":[{"@pid":"96/7675-1","text":"Simon Butler 0001"},{"@pid":"95/49","text":"Jonas Gamalielsson"},{"@pid":"37/6147","text":"Björn Lundell"},{"@pid":"36/4296","text":"Christoffer Brax"},{"@pid":"15/871","text":"Anders Mattsson"},{"@pid":"53/1218","text":"Tomas Gustavsson"},{"@pid":"118/9929","text":"Jonas Feist"},{"@pid":"309/7288","text":"Bengt Kvarnström"},{"@pid":"199/8307","text":"Erik Lönroth"}]},"title":"Considerations and challenges for the adoption of open source components in software-intensive businesses.","venue":"J. Syst. Softw.","volume":"186","pages":"111152","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/ButlerGLBMGFKL22","doi":"10.1016/J.JSS.2021.111152","ee":"https://doi.org/10.1016/j.jss.2021.111152","url":"https://dblp.org/rec/journals/jss/ButlerGLBMGFKL22"},
+"url":"URL#2201677"
+},
+{
+"@score":"1",
+"@id":"2201678",
+"info":{"authors":{"author":[{"@pid":"62/11141","text":"Matteo Camilli"},{"@pid":"04/2902","text":"Andrea Janes"},{"@pid":"r/BarbaraRusso","text":"Barbara Russo"}]},"title":"Automated test-based learning and verification of performance models for microservices systems.","venue":"J. Syst. Softw.","volume":"187","pages":"111225","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/CamilliJR22","doi":"10.1016/J.JSS.2022.111225","ee":"https://doi.org/10.1016/j.jss.2022.111225","url":"https://dblp.org/rec/journals/jss/CamilliJR22"},
+"url":"URL#2201678"
+},
+{
+"@score":"1",
+"@id":"2201679",
+"info":{"authors":{"author":[{"@pid":"246/4756","text":"Angel Cañete"},{"@pid":"97/3541","text":"Mercedes Amor"},{"@pid":"59/1161","text":"Lidia Fuentes"}]},"title":"Supporting IoT applications deployment on edge-based infrastructures using multi-layer feature models.","venue":"J. Syst. Softw.","volume":"183","pages":"111086","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/CaneteAF22","doi":"10.1016/J.JSS.2021.111086","ee":"https://doi.org/10.1016/j.jss.2021.111086","url":"https://dblp.org/rec/journals/jss/CaneteAF22"},
+"url":"URL#2201679"
+},
+{
+"@score":"1",
+"@id":"2201680",
+"info":{"authors":{"author":[{"@pid":"87/1025","text":"Hsi-Min Chen"},{"@pid":"260/9396","text":"Bao-An Nguyen"},{"@pid":"85/5464","text":"Chyi-Ren Dow"}]},"title":"Code-quality evaluation scheme for assessment of student contributions to programming projects.","venue":"J. Syst. Softw.","volume":"188","pages":"111273","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/ChenND22","doi":"10.1016/J.JSS.2022.111273","ee":"https://doi.org/10.1016/j.jss.2022.111273","url":"https://dblp.org/rec/journals/jss/ChenND22"},
+"url":"URL#2201680"
+},
+{
+"@score":"1",
+"@id":"2201681",
+"info":{"authors":{"author":[{"@pid":"245/9055","text":"Fangwei Chen"},{"@pid":"89/5992-29","text":"Li Zhang 0029"},{"@pid":"157/0413","text":"Xiaoli Lian"},{"@pid":"65/4493","text":"Nan Niu"}]},"title":"Automatically recognizing the semantic elements from UML class diagram images.","venue":"J. Syst. Softw.","volume":"193","pages":"111431","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/ChenZLN22","doi":"10.1016/J.JSS.2022.111431","ee":"https://doi.org/10.1016/j.jss.2022.111431","url":"https://dblp.org/rec/journals/jss/ChenZLN22"},
+"url":"URL#2201681"
+},
+{
+"@score":"1",
+"@id":"2201682",
+"info":{"authors":{"author":[{"@pid":"222/8377","text":"Nadia Chouchani"},{"@pid":"240/8231","text":"Sana Debbech"},{"@pid":"128/0920","text":"Matthieu Perin"}]},"title":"Model-based safety engineering for autonomous train map.","venue":"J. Syst. Softw.","volume":"183","pages":"111082","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/ChouchaniDP22","doi":"10.1016/J.JSS.2021.111082","ee":"https://doi.org/10.1016/j.jss.2021.111082","url":"https://dblp.org/rec/journals/jss/ChouchaniDP22"},
+"url":"URL#2201682"
+},
+{
+"@score":"1",
+"@id":"2201683",
+"info":{"authors":{"author":[{"@pid":"c/VittorioCortellessa","text":"Vittorio Cortellessa"},{"@pid":"171/1962","text":"Daniele Di Pompeo"},{"@pid":"28/1033","text":"Romina Eramo"},{"@pid":"76/1930-1","text":"Michele Tucci 0001"}]},"title":"A model-driven approach for continuous performance engineering in microservice-based systems.","venue":"J. Syst. Softw.","volume":"183","pages":"111084","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/CortellessaPET22","doi":"10.1016/J.JSS.2021.111084","ee":"https://doi.org/10.1016/j.jss.2021.111084","url":"https://dblp.org/rec/journals/jss/CortellessaPET22"},
+"url":"URL#2201683"
+},
+{
+"@score":"1",
+"@id":"2201684",
+"info":{"authors":{"author":[{"@pid":"279/0113","text":"Francisco Handrick da Costa"},{"@pid":"278/9713","text":"Ismael Medeiros"},{"@pid":"278/9666","text":"Thales Menezes"},{"@pid":"301/9577","text":"João Victor da Silva"},{"@pid":"301/9211","text":"Ingrid Lorraine da Silva"},{"@pid":"21/824","text":"Rodrigo Bonifácio"},{"@pid":"174/2005","text":"Krishna Narasimhan"},{"@pid":"r/MarcioRibeiro","text":"Márcio Ribeiro 0001"}]},"title":"Exploring the use of static and dynamic analysis to improve the performance of the mining sandbox approach for android malware identification.","venue":"J. Syst. Softw.","volume":"183","pages":"111092","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/CostaMMSSBNR22","doi":"10.1016/J.JSS.2021.111092","ee":"https://doi.org/10.1016/j.jss.2021.111092","url":"https://dblp.org/rec/journals/jss/CostaMMSSBNR22"},
+"url":"URL#2201684"
+},
+{
+"@score":"1",
+"@id":"2201685",
+"info":{"authors":{"author":[{"@pid":"c/DomenicoCotroneo","text":"Domenico Cotroneo"},{"@pid":"156/2317","text":"Luigi De Simone"},{"@pid":"63/8166","text":"Roberto Natella"},{"@pid":"07/504","text":"Roberto Pietrantuono"},{"@pid":"20/665","text":"Stefano Russo 0001"}]},"title":"Software micro-rejuvenation for Android mobile systems.","venue":"J. Syst. Softw.","volume":"186","pages":"111181","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/CotroneoSNPR22","doi":"10.1016/J.JSS.2021.111181","ee":"https://doi.org/10.1016/j.jss.2021.111181","url":"https://dblp.org/rec/journals/jss/CotroneoSNPR22"},
+"url":"URL#2201685"
+},
+{
+"@score":"1",
+"@id":"2201686",
+"info":{"authors":{"author":[{"@pid":"228/4919","text":"Manuela Dalibor"},{"@pid":"228/5015","text":"Nico Jansen"},{"@pid":"r/BernhardRumpe","text":"Bernhard Rumpe"},{"@pid":"214/2452","text":"David Schmalzing"},{"@pid":"223/9207","text":"Louis Wachtmeister"},{"@pid":"20/4565","text":"Manuel Wimmer"},{"@pid":"02/6598-1","text":"Andreas Wortmann 0001"}]},"title":"A Cross-Domain Systematic Mapping Study on Software Engineering for Digital Twins.","venue":"J. Syst. Softw.","volume":"193","pages":"111361","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/DaliborJRSWWW22","doi":"10.1016/J.JSS.2022.111361","ee":"https://doi.org/10.1016/j.jss.2022.111361","url":"https://dblp.org/rec/journals/jss/DaliborJRSWWW22"},
+"url":"URL#2201686"
+},
+{
+"@score":"1",
+"@id":"2201687",
+"info":{"authors":{"author":[{"@pid":"06/4803","text":"Robert Deckers"},{"@pid":"40/5357","text":"Patricia Lago"}]},"title":"Systematic literature review of domain-oriented specification techniques.","venue":"J. Syst. Softw.","volume":"192","pages":"111415","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/DeckersL22","doi":"10.1016/J.JSS.2022.111415","ee":"https://doi.org/10.1016/j.jss.2022.111415","url":"https://dblp.org/rec/journals/jss/DeckersL22"},
+"url":"URL#2201687"
+},
+{
+"@score":"1",
+"@id":"2201688",
+"info":{"authors":{"author":[{"@pid":"183/8294","text":"Chinmaya Kumar Dehury"},{"@pid":"26/9834","text":"Pelle Jakovits"},{"@pid":"09/1571","text":"Satish Narayana Srirama"},{"@pid":"183/2748","text":"Giorgos Giotis"},{"@pid":"23/650","text":"Gaurav Garg"}]},"title":"TOSCAdata: Modeling data pipeline applications in TOSCA.","venue":"J. Syst. Softw.","volume":"186","pages":"111164","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/DehuryJSGG22","doi":"10.1016/J.JSS.2021.111164","ee":"https://doi.org/10.1016/j.jss.2021.111164","url":"https://dblp.org/rec/journals/jss/DehuryJSGG22"},
+"url":"URL#2201688"
+},
+{
+"@score":"1",
+"@id":"2201689",
+"info":{"authors":{"author":[{"@pid":"206/1448","text":"Nagat Drawel"},{"@pid":"169/6098","text":"Amine Laarej"},{"@pid":"b/JamalBentahar","text":"Jamal Bentahar"},{"@pid":"35/7503","text":"Mohamed El-Menshawy"}]},"title":"Transformation-based model checking temporal trust in multi-agent systems.","venue":"J. Syst. Softw.","volume":"192","pages":"111383","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/DrawelLBE22","doi":"10.1016/J.JSS.2022.111383","ee":"https://doi.org/10.1016/j.jss.2022.111383","url":"https://dblp.org/rec/journals/jss/DrawelLBE22"},
+"url":"URL#2201689"
+},
+{
+"@score":"1",
+"@id":"2201690",
+"info":{"authors":{"author":[{"@pid":"39/6857","text":"Zhenhua Duan"},{"@pid":"00/5365-1","text":"Cong Tian 0001"},{"@pid":"28/6297-1","text":"Nan Zhang 0001"},{"@pid":"73/1446","text":"Mengchu Zhou"},{"@pid":"27/116-8","text":"Bin Yu 0008"},{"@pid":"01/2960","text":"Xiaobing Wang"},{"@pid":"309/6406","text":"Jiangen Guo"},{"@pid":"64/5840","text":"Ying Wu"}]},"title":"A novel load balancing scheme for mobile edge computing.","venue":"J. Syst. Softw.","volume":"186","pages":"111195","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/DuanTZZYWGW22","doi":"10.1016/J.JSS.2021.111195","ee":"https://doi.org/10.1016/j.jss.2021.111195","url":"https://dblp.org/rec/journals/jss/DuanTZZYWGW22"},
+"url":"URL#2201690"
+},
+{
+"@score":"1",
+"@id":"2201691",
+"info":{"authors":{"author":[{"@pid":"178/4172","text":"Simon Eismann"},{"@pid":"01/11078-1","text":"Diego Elias Costa"},{"@pid":"273/6626","text":"Lizhi Liao"},{"@pid":"95/7251","text":"Cor-Paul Bezemer"},{"@pid":"96/7305","text":"Weiyi Shang"},{"@pid":"17/2945","text":"André van Hoorn"},{"@pid":"k/SamuelKounev","text":"Samuel Kounev"}]},"title":"A case study on the stability of performance tests for serverless applications.","venue":"J. Syst. Softw.","volume":"189","pages":"111294","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/EismannCLBSHK22","doi":"10.1016/J.JSS.2022.111294","ee":"https://doi.org/10.1016/j.jss.2022.111294","url":"https://dblp.org/rec/journals/jss/EismannCLBSHK22"},
+"url":"URL#2201691"
+},
+{
+"@score":"1",
+"@id":"2201692",
+"info":{"authors":{"author":[{"@pid":"292/3147","text":"Mohammed-Amr Abd El-Migid"},{"@pid":"292/2649","text":"Damon Cai"},{"@pid":"292/2492","text":"Thomas Niven"},{"@pid":"292/3500","text":"Jeffrey Vo"},{"@pid":"274/7598","text":"Kashumi Madampe"},{"@pid":"g/JohnCGrundy","text":"John Grundy 0001"},{"@pid":"33/4346","text":"Rashina Hoda"}]},"title":"Emotimonitor: A Trello power-up to capture and monitor emotions of Agile teams.","venue":"J. Syst. Softw.","volume":"186","pages":"111206","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/El-MigidCNVMGH22","doi":"10.1016/J.JSS.2021.111206","ee":"https://doi.org/10.1016/j.jss.2021.111206","url":"https://dblp.org/rec/journals/jss/El-MigidCNVMGH22"},
+"url":"URL#2201692"
+},
+{
+"@score":"1",
+"@id":"2201693",
+"info":{"authors":{"author":[{"@pid":"237/8547","text":"Khashayar Etemadi"},{"@pid":"270/2068","text":"Niloofar Tarighat"},{"@pid":"189/3350","text":"Siddharth Yadav"},{"@pid":"135/6372","text":"Matias Martinez"},{"@pid":"62/5292","text":"Martin Monperrus"}]},"title":"Estimating the potential of program repair search spaces with commit analysis.","venue":"J. Syst. Softw.","volume":"188","pages":"111263","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/EtemadiTYMM22","doi":"10.1016/J.JSS.2022.111263","ee":"https://doi.org/10.1016/j.jss.2022.111263","url":"https://dblp.org/rec/journals/jss/EtemadiTYMM22"},
+"url":"URL#2201693"
+},
+{
+"@score":"1",
+"@id":"2201694",
+"info":{"authors":{"author":[{"@pid":"290/0510","text":"Sen Fang"},{"@pid":"15/4777-1","text":"Tao Zhang 0001"},{"@pid":"264/5465","text":"Youshuai Tan"},{"@pid":"00/1568-3","text":"Zhou Xu 0003"},{"@pid":"309/7559","text":"Zhi-Xin Yuan"},{"@pid":"309/7185","text":"Ling-Ze Meng"}]},"title":"PRHAN: Automated Pull Request Description Generation Based on Hybrid Attention Network.","venue":"J. Syst. Softw.","volume":"185","pages":"111160","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/FangZTXYM22","doi":"10.1016/J.JSS.2021.111160","ee":"https://doi.org/10.1016/j.jss.2021.111160","url":"https://dblp.org/rec/journals/jss/FangZTXYM22"},
+"url":"URL#2201694"
+},
+{
+"@score":"1",
+"@id":"2201695",
+"info":{"authors":{"author":[{"@pid":"240/6617","text":"Iris Figalist"},{"@pid":"34/5168","text":"Christoph Elsner"},{"@pid":"60/6845","text":"Jan Bosch"},{"@pid":"71/1008","text":"Helena Holmström Olsson"}]},"title":"Breaking the vicious circle: A case study on why AI for software analytics and business intelligence does not take off in practice.","venue":"J. Syst. Softw.","volume":"184","pages":"111135","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/FigalistEBO22","doi":"10.1016/J.JSS.2021.111135","ee":"https://doi.org/10.1016/j.jss.2021.111135","url":"https://dblp.org/rec/journals/jss/FigalistEBO22"},
+"url":"URL#2201695"
+},
+{
+"@score":"1",
+"@id":"2201696",
+"info":{"authors":{"author":[{"@pid":"70/9016","text":"Davide Fucci"},{"@pid":"133/4686","text":"Emil Alégroth"},{"@pid":"322/1070","text":"Thomas Axelsson"}]},"title":"When traceability goes awry: An industrial experience report.","venue":"J. Syst. Softw.","volume":"192","pages":"111389","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/FucciAA22","doi":"10.1016/J.JSS.2022.111389","ee":"https://doi.org/10.1016/j.jss.2022.111389","url":"https://dblp.org/rec/journals/jss/FucciAA22"},
+"url":"URL#2201696"
+},
+{
+"@score":"1",
+"@id":"2201697",
+"info":{"authors":{"author":[{"@pid":"224/9581","text":"Hongcan Gao"},{"@pid":"145/7485","text":"Chenkai Guo"},{"@pid":"86/9673","text":"Guangdong Bai"},{"@pid":"237/8386","text":"Dengrong Huang"},{"@pid":"44/4618","text":"Zhen He"},{"@pid":"163/4971","text":"Yanfeng Wu"},{"@pid":"07/1951-8","text":"Jing Xu 0008"}]},"title":"Sharing runtime permission issues for developers based on similar-app review mining.","venue":"J. Syst. Softw.","volume":"184","pages":"111118","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GaoGBHHWX22","doi":"10.1016/J.JSS.2021.111118","ee":"https://doi.org/10.1016/j.jss.2021.111118","url":"https://dblp.org/rec/journals/jss/GaoGBHHWX22"},
+"url":"URL#2201697"
+},
+{
+"@score":"1",
+"@id":"2201698",
+"info":{"authors":{"author":[{"@pid":"285/1385","text":"Xuejian Gao"},{"@pid":"70/8056","text":"Xue Jiang"},{"@pid":"54/4158","text":"Qiong Wu"},{"@pid":"49/67","text":"Xiao Wang"},{"@pid":"132/7875-1","text":"Chen Lyu 0001"},{"@pid":"202/6940-1","text":"Lei Lyu 0001"}]},"title":"GT-SimNet: Improving code automatic summarization via multi-modal similarity networks.","venue":"J. Syst. Softw.","volume":"194","pages":"111495","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GaoJWWLL22","doi":"10.1016/J.JSS.2022.111495","ee":"https://doi.org/10.1016/j.jss.2022.111495","url":"https://dblp.org/rec/journals/jss/GaoJWWLL22"},
+"url":"URL#2201698"
+},
+{
+"@score":"1",
+"@id":"2201699",
+"info":{"authors":{"author":[{"@pid":"256/4793","text":"Salisu Garba"},{"@pid":"00/3374","text":"Radziah Mohamad"},{"@pid":"256/4782","text":"Nor Azizah Saadon"}]},"title":"Self-adaptive mobile web service discovery framework for Dynamic Mobile Environment.","venue":"J. Syst. Softw.","volume":"184","pages":"111120","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GarbaMS22","doi":"10.1016/J.JSS.2021.111120","ee":"https://doi.org/10.1016/j.jss.2021.111120","url":"https://dblp.org/rec/journals/jss/GarbaMS22"},
+"url":"URL#2201699"
+},
+{
+"@score":"1",
+"@id":"2201700",
+"info":{"authors":{"author":[{"@pid":"22/2887","text":"Boni García"},{"@pid":"k/CarlosDelgadoKloos","text":"Carlos Delgado Kloos"},{"@pid":"97/7423","text":"Carlos Alario-Hoyos"},{"@pid":"42/5533","text":"Mario Muñoz Organero"}]},"title":"Selenium-Jupiter: A JUnit 5 extension for Selenium WebDriver.","venue":"J. Syst. Softw.","volume":"189","pages":"111298","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GarciaKAO22","doi":"10.1016/J.JSS.2022.111298","ee":"https://doi.org/10.1016/j.jss.2022.111298","url":"https://dblp.org/rec/journals/jss/GarciaKAO22"},
+"url":"URL#2201700"
+},
+{
+"@score":"1",
+"@id":"2201701",
+"info":{"authors":{"author":[{"@pid":"88/1884","text":"Vahid Garousi"},{"@pid":"219/3199","text":"David Cutting"},{"@pid":"49/2990","text":"Michael Felderer"}]},"title":"Mining user reviews of COVID contact-tracing apps: An exploratory analysis of nine European apps.","venue":"J. Syst. Softw.","volume":"184","pages":"111136","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GarousiCF22","doi":"10.1016/J.JSS.2021.111136","ee":"https://doi.org/10.1016/j.jss.2021.111136","url":"https://dblp.org/rec/journals/jss/GarousiCF22"},
+"url":"URL#2201701"
+},
+{
+"@score":"1",
+"@id":"2201702",
+"info":{"authors":{"author":[{"@pid":"131/3581","text":"Mohamad Gharib"},{"@pid":"31/1895","text":"Andrea Ceccarelli"},{"@pid":"43/1911","text":"Paolo Lollini"},{"@pid":"31/4416","text":"Andrea Bondavalli"}]},"title":"A cyber-physical-social approach for engineering Functional Safety Requirements for automotive systems.","venue":"J. Syst. Softw.","volume":"189","pages":"111310","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GharibCLB22","doi":"10.1016/J.JSS.2022.111310","ee":"https://doi.org/10.1016/j.jss.2022.111310","url":"https://dblp.org/rec/journals/jss/GharibCLB22"},
+"url":"URL#2201702"
+},
+{
+"@score":"1",
+"@id":"2201703",
+"info":{"authors":{"author":[{"@pid":"325/0720","text":"Giammaria Giordano"},{"@pid":"116/6732","text":"Fabio Palomba"},{"@pid":"68/6536","text":"Filomena Ferrucci"}]},"title":"On the use of artificial intelligence to deal with privacy in IoT systems: A systematic literature review.","venue":"J. Syst. Softw.","volume":"193","pages":"111475","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GiordanoPF22","doi":"10.1016/J.JSS.2022.111475","ee":"https://doi.org/10.1016/j.jss.2022.111475","url":"https://dblp.org/rec/journals/jss/GiordanoPF22"},
+"url":"URL#2201703"
+},
+{
+"@score":"1",
+"@id":"2201704",
+"info":{"authors":{"author":[{"@pid":"292/3850","text":"Benito Giunta"},{"@pid":"120/7320","text":"Corentin Burnay"},{"@pid":"98/2860","text":"Neil A. M. Maiden"},{"@pid":"69/1511","text":"Stéphane Faulkner"}]},"title":"Creativity Triggers: Extension and empirical evaluation of their effectiveness during requirements elicitation.","venue":"J. Syst. Softw.","volume":"191","pages":"111365","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/GiuntaBMF22","doi":"10.1016/J.JSS.2022.111365","ee":"https://doi.org/10.1016/j.jss.2022.111365","url":"https://dblp.org/rec/journals/jss/GiuntaBMF22"},
+"url":"URL#2201704"
+},
+{
+"@score":"1",
+"@id":"2201705",
+"info":{"authors":{"author":[{"@pid":"86/8056","text":"Francisco Gortázar"},{"@pid":"72/7280","text":"Micael Gallego"},{"@pid":"274/0552","text":"Michel Maes-Bermejo"},{"@pid":"328/8264","text":"Iván Chicano-Capelo"},{"@pid":"79/278","text":"Carlos Santos"}]},"title":"Cost-effective load testing of WebRTC applications.","venue":"J. Syst. Softw.","volume":"193","pages":"111439","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/GortazarGMCS22","doi":"10.1016/J.JSS.2022.111439","ee":"https://doi.org/10.1016/j.jss.2022.111439","url":"https://dblp.org/rec/journals/jss/GortazarGMCS22"},
+"url":"URL#2201705"
+},
+{
+"@score":"1",
+"@id":"2201706",
+"info":{"authors":{"author":[{"@pid":"193/9614","text":"Nicolas Harrand"},{"@pid":"129/7649","text":"Amine Benelallam"},{"@pid":"192/3923","text":"César Soto-Valero"},{"@pid":"309/7412","text":"François Bettega"},{"@pid":"97/947","text":"Olivier Barais"},{"@pid":"57/3320","text":"Benoit Baudry"}]},"title":"API beauty is in the eye of the clients: 2.2 million Maven dependencies reveal the spectrum of client-API usages.","venue":"J. Syst. Softw.","volume":"184","pages":"111134","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/HarrandBSBBB22","doi":"10.1016/J.JSS.2021.111134","ee":"https://doi.org/10.1016/j.jss.2021.111134","url":"https://dblp.org/rec/journals/jss/HarrandBSBBB22"},
+"url":"URL#2201706"
+},
+{
+"@score":"1",
+"@id":"2201707",
+"info":{"authors":{"author":[{"@pid":"221/0774","text":"Joseph Hejderup"},{"@pid":"73/311","text":"Georgios Gousios"}]},"title":"Can we trust tests to automate dependency updates? A case study of Java Projects.","venue":"J. Syst. Softw.","volume":"183","pages":"111097","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/HejderupG22","doi":"10.1016/J.JSS.2021.111097","ee":"https://doi.org/10.1016/j.jss.2021.111097","url":"https://dblp.org/rec/journals/jss/HejderupG22"},
+"url":"URL#2201707"
+},
+{
+"@score":"1",
+"@id":"2201708",
+"info":{"authors":{"author":[{"@pid":"182/7801","text":"Marc Herrmann"},{"@pid":"292/2767","text":"Martin Obaidi"},{"@pid":"195/1131","text":"Larissa Chazette"},{"@pid":"184/6405","text":"Jil Klünder"}]},"title":"On the subjectivity of emotions in software projects: How reliable are pre-labeled data sets for sentiment analysis?","venue":"J. Syst. Softw.","volume":"193","pages":"111448","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/HerrmannOCK22","doi":"10.1016/J.JSS.2022.111448","ee":"https://doi.org/10.1016/j.jss.2022.111448","url":"https://dblp.org/rec/journals/jss/HerrmannOCK22"},
+"url":"URL#2201708"
+},
+{
+"@score":"1",
+"@id":"2201709",
+"info":{"authors":{"author":[{"@pid":"40/5068","text":"Thomas Hirsch"},{"@pid":"90/8164","text":"Birgit Hofer"}]},"title":"A systematic literature review on benchmarks for evaluating debugging approaches.","venue":"J. Syst. Softw.","volume":"192","pages":"111423","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/HirschH22","doi":"10.1016/J.JSS.2022.111423","ee":"https://doi.org/10.1016/j.jss.2022.111423","url":"https://dblp.org/rec/journals/jss/HirschH22"},
+"url":"URL#2201709"
+},
+{
+"@score":"1",
+"@id":"2201710",
+"info":{"authors":{"author":[{"@pid":"161/7841","text":"Truong Ho-Quang"},{"@pid":"117/9217","text":"Arif Nurwidyantoro"},{"@pid":"320/0110","text":"Satrio Adi Rukmono"},{"@pid":"c/MRVChaudron","text":"Michel R. V. Chaudron"},{"@pid":"320/0217","text":"Fabian Fröding"},{"@pid":"238/1383","text":"Duy Nguyen Ngoc"}]},"title":"Role stereotypes in software designs and their evolution.","venue":"J. Syst. Softw.","volume":"189","pages":"111296","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/Ho-QuangNRCFN22","doi":"10.1016/J.JSS.2022.111296","ee":"https://doi.org/10.1016/j.jss.2022.111296","url":"https://dblp.org/rec/journals/jss/Ho-QuangNRCFN22"},
+"url":"URL#2201710"
+},
+{
+"@score":"1",
+"@id":"2201711",
+"info":{"authors":{"author":[{"@pid":"220/4547","text":"Michal Hron"},{"@pid":"48/8342","text":"Nikolaus Obwegeser"}]},"title":"Why and how is Scrum being adapted in practice: A systematic review.","venue":"J. Syst. Softw.","volume":"183","pages":"111110","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/HronO22","doi":"10.1016/J.JSS.2021.111110","ee":"https://doi.org/10.1016/j.jss.2021.111110","url":"https://dblp.org/rec/journals/jss/HronO22"},
+"url":"URL#2201711"
+},
+{
+"@score":"1",
+"@id":"2201712",
+"info":{"authors":{"author":[{"@pid":"44/1412","text":"Yeu-Shiang Huang"},{"@pid":"06/7600","text":"Kuei-Chen Chiu"},{"@pid":"313/3676","text":"Wan-Ming Chen"}]},"title":"A software reliability growth model for imperfect debugging.","venue":"J. Syst. Softw.","volume":"188","pages":"111267","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/HuangCC22","doi":"10.1016/J.JSS.2022.111267","ee":"https://doi.org/10.1016/j.jss.2022.111267","url":"https://dblp.org/rec/journals/jss/HuangCC22"},
+"url":"URL#2201712"
+},
+{
+"@score":"1",
+"@id":"2201713",
+"info":{"authors":{"author":{"@pid":"242/2118","text":"Alfredo Ibias"}},"title":"Using mutual information to test from Finite State Machines: Test suite generation.","venue":"J. Syst. Softw.","volume":"192","pages":"111391","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/Ibias22","doi":"10.1016/J.JSS.2022.111391","ee":"https://doi.org/10.1016/j.jss.2022.111391","url":"https://dblp.org/rec/journals/jss/Ibias22"},
+"url":"URL#2201713"
+},
+{
+"@score":"1",
+"@id":"2201714",
+"info":{"authors":{"author":[{"@pid":"220/4315","text":"Hadi Jahanshahi"},{"@pid":"130/5636","text":"Mucahit Cevik"},{"@pid":"278/2460","text":"José Navas-Sú"},{"@pid":"55/2997","text":"Ayse Basar"},{"@pid":"g/AntonioGonzalez-6","text":"Antonio González Torres"}]},"title":"Wayback Machine: A tool to capture the evolutionary behavior of the bug reports and their triage process in open-source software systems.","venue":"J. Syst. Softw.","volume":"189","pages":"111308","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/JahanshahiCNBT22","doi":"10.1016/J.JSS.2022.111308","ee":"https://doi.org/10.1016/j.jss.2022.111308","url":"https://dblp.org/rec/journals/jss/JahanshahiCNBT22"},
+"url":"URL#2201714"
+},
+{
+"@score":"1",
+"@id":"2201715",
+"info":{"authors":{"author":[{"@pid":"02/393","text":"Yuan Jiang"},{"@pid":"98/1257","text":"Xiaohong Su"},{"@pid":"29/1074","text":"Christoph Treude"},{"@pid":"66/4971-1","text":"Tiantian Wang 0001"}]},"title":"Hierarchical semantic-aware neural code representation.","venue":"J. Syst. Softw.","volume":"191","pages":"111355","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/JiangST022","doi":"10.1016/J.JSS.2022.111355","ee":"https://doi.org/10.1016/j.jss.2022.111355","url":"https://dblp.org/rec/journals/jss/JiangST022"},
+"url":"URL#2201715"
+},
+{
+"@score":"1",
+"@id":"2201716",
+"info":{"authors":{"author":[{"@pid":"223/4525","text":"Xianhao Jin"},{"@pid":"22/10607","text":"Francisco Servant"}]},"title":"Which builds are really safe to skip? Maximizing failure observation for build selection in continuous integration.","venue":"J. Syst. Softw.","volume":"188","pages":"111292","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/JinS22","doi":"10.1016/J.JSS.2022.111292","ee":"https://doi.org/10.1016/j.jss.2022.111292","url":"https://dblp.org/rec/journals/jss/JinS22"},
+"url":"URL#2201716"
+},
+{
+"@score":"1",
+"@id":"2201717",
+"info":{"authors":{"author":[{"@pid":"173/2581","text":"Rodi Jolak"},{"@pid":"217/0741","text":"Thomas Rosenstatter"},{"@pid":"206/9414","text":"Mazen Mohamad"},{"@pid":"115/9827","text":"Kim Strandberg"},{"@pid":"118/3357","text":"Behrooz Sangchoolie"},{"@pid":"148/7296","text":"Nasser Nowdehi"},{"@pid":"82/5205","text":"Riccardo Scandariato"}]},"title":"CONSERVE: A framework for the selection of techniques for monitoring containers security.","venue":"J. Syst. Softw.","volume":"186","pages":"111158","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/JolakRMSSNS22","doi":"10.1016/J.JSS.2021.111158","ee":"https://doi.org/10.1016/j.jss.2021.111158","url":"https://dblp.org/rec/journals/jss/JolakRMSSNS22"},
+"url":"URL#2201717"
+},
+{
+"@score":"1",
+"@id":"2201718",
+"info":{"authors":{"author":[{"@pid":"01/8385","text":"Mohamed Lamine Kerdoudi"},{"@pid":"54/4415","text":"Tewfik Ziadi"},{"@pid":"08/1422","text":"Chouki Tibermacine"},{"@pid":"76/2342","text":"Salah Sadou"}]},"title":"A novel approach for Software Architecture Product Line Engineering.","venue":"J. Syst. Softw.","volume":"186","pages":"111191","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/KerdoudiZTS22","doi":"10.1016/J.JSS.2021.111191","ee":"https://doi.org/10.1016/j.jss.2021.111191","url":"https://dblp.org/rec/journals/jss/KerdoudiZTS22"},
+"url":"URL#2201718"
+},
+{
+"@score":"1",
+"@id":"2201719",
+"info":{"authors":{"author":[{"@pid":"133/2140","text":"Marcus Kessel"},{"@pid":"a/ColinAtkinson","text":"Colin Atkinson 0001"}]},"title":"Diversity-driven unit test generation.","venue":"J. Syst. Softw.","volume":"193","pages":"111442","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/KesselA22","doi":"10.1016/J.JSS.2022.111442","ee":"https://doi.org/10.1016/j.jss.2022.111442","url":"https://dblp.org/rec/journals/jss/KesselA22"},
+"url":"URL#2201719"
+},
+{
+"@score":"1",
+"@id":"2201720",
+"info":{"authors":{"author":[{"@pid":"319/9376","text":"Azad Khandoker"},{"@pid":"179/1147","text":"Sabine Sint"},{"@pid":"319/9566","text":"Guido Gessl"},{"@pid":"05/10831","text":"Klaus Zeman"},{"@pid":"320/0406","text":"Franz Jungreitmayr"},{"@pid":"319/9997","text":"Helmut Wahl"},{"@pid":"319/9552","text":"Andreas Wenigwieser"},{"@pid":"00/2588","text":"Roland Kretschmer"}]},"title":"Towards a logical framework for ideal MBSE tool selection based on discipline specific requirements.","venue":"J. Syst. Softw.","volume":"189","pages":"111306","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/KhandokerSGZJWW22","doi":"10.1016/J.JSS.2022.111306","ee":"https://doi.org/10.1016/j.jss.2022.111306","url":"https://dblp.org/rec/journals/jss/KhandokerSGZJWW22"},
+"url":"URL#2201720"
+},
+{
+"@score":"1",
+"@id":"2201721",
+"info":{"authors":{"author":[{"@pid":"216/3065","text":"Kisub Kim"},{"@pid":"191/8049","text":"Sankalp Ghatpande"},{"@pid":"71/7399-1","text":"Kui Liu 0001"},{"@pid":"202/8373","text":"Anil Koyuncu"},{"@pid":"10/2501-1","text":"Dongsun Kim 0001"},{"@pid":"00/8006","text":"Tegawendé F. Bissyandé"},{"@pid":"k/JacquesKlein","text":"Jacques Klein"},{"@pid":"95/5206","text":"Yves Le Traon"}]},"title":"DigBug - Pre/post-processing operator selection for accurate bug localization.","venue":"J. Syst. Softw.","volume":"189","pages":"111300","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/KimGLKKBKT22","doi":"10.1016/J.JSS.2022.111300","ee":"https://doi.org/10.1016/j.jss.2022.111300","url":"https://dblp.org/rec/journals/jss/KimGLKKBKT22"},
+"url":"URL#2201721"
+},
+{
+"@score":"1",
+"@id":"2201722",
+"info":{"authors":{"author":[{"@pid":"200/3127","text":"Jörg Christian Kirchhof"},{"@pid":"r/BernhardRumpe","text":"Bernhard Rumpe"},{"@pid":"214/2452","text":"David Schmalzing"},{"@pid":"02/6598-1","text":"Andreas Wortmann 0001"}]},"title":"MontiThings: Model-Driven Development and Deployment of Reliable IoT Applications.","venue":"J. Syst. Softw.","volume":"183","pages":"111087","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/KirchhofRSW22","doi":"10.1016/J.JSS.2021.111087","ee":"https://doi.org/10.1016/j.jss.2021.111087","url":"https://dblp.org/rec/journals/jss/KirchhofRSW22"},
+"url":"URL#2201722"
+},
+{
+"@score":"1",
+"@id":"2201723",
+"info":{"authors":{"author":[{"@pid":"223/6843","text":"Youngjoo Ko"},{"@pid":"85/5693","text":"Bin Zhu 0008"},{"@pid":"46/2217","text":"Jong Kim 0001"}]},"title":"Fuzzing with automatically controlled interleavings to detect concurrency bugs.","venue":"J. Syst. Softw.","volume":"191","pages":"111379","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/KoZ022","doi":"10.1016/J.JSS.2022.111379","ee":"https://doi.org/10.1016/j.jss.2022.111379","url":"https://dblp.org/rec/journals/jss/KoZ022"},
+"url":"URL#2201723"
+},
+{
+"@score":"1",
+"@id":"2201724",
+"info":{"authors":{"author":[{"@pid":"139/8191","text":"Sylwia Kopczynska"},{"@pid":"39/2146","text":"Miroslaw Ochodek"},{"@pid":"326/2019","text":"Jakub Piechowiak"},{"@pid":"n/JRNawrocki","text":"Jerzy R. Nawrocki"}]},"title":"On the benefits and problems related to using Definition of Done - A survey study.","venue":"J. Syst. Softw.","volume":"193","pages":"111479","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/KopczynskaOPN22","doi":"10.1016/J.JSS.2022.111479","ee":"https://doi.org/10.1016/j.jss.2022.111479","url":"https://dblp.org/rec/journals/jss/KopczynskaOPN22"},
+"url":"URL#2201724"
+},
+{
+"@score":"1",
+"@id":"2201725",
+"info":{"authors":{"author":[{"@pid":"214/5831","text":"Rodrigo Laigner"},{"@pid":"241/9299","text":"Diogo S. Mendonça"},{"@pid":"g/AlessandroFGarcia","text":"Alessandro F. Garcia 0001"},{"@pid":"38/3792","text":"Marcos Kalinowski"}]},"title":"Cataloging dependency injection anti-patterns in software systems.","venue":"J. Syst. Softw.","volume":"184","pages":"111125","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/LaignerMGK22","doi":"10.1016/J.JSS.2021.111125","ee":"https://doi.org/10.1016/j.jss.2021.111125","url":"https://dblp.org/rec/journals/jss/LaignerMGK22"},
+"url":"URL#2201725"
+},
+{
+"@score":"1",
+"@id":"2201726",
+"info":{"authors":{"author":[{"@pid":"192/8905","text":"André de S. Landi"},{"@pid":"226/2801","text":"Daniel San Martín"},{"@pid":"156/6350","text":"Bruno Marinho Santos"},{"@pid":"250/4354","text":"Warteruzannan Soyer Cunha"},{"@pid":"121/2573","text":"Rafael S. Durelli"},{"@pid":"37/1266","text":"Valter Vieira de Camargo"}]},"title":"Architectural conformance checking for KDM-represented systems.","venue":"J. Syst. Softw.","volume":"183","pages":"111116","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/LandiMSCDC22","doi":"10.1016/J.JSS.2021.111116","ee":"https://doi.org/10.1016/j.jss.2021.111116","url":"https://dblp.org/rec/journals/jss/LandiMSCDC22"},
+"url":"URL#2201726"
+},
+{
+"@score":"1",
+"@id":"2201727",
+"info":{"authors":{"author":[{"@pid":"08/9812","text":"Ha Thanh Le"},{"@pid":"53/8825","text":"Lwin Khin Shar"},{"@pid":"b/DomenicoBianculli","text":"Domenico Bianculli"},{"@pid":"93/1501","text":"Lionel Claude Briand"},{"@pid":"34/2299","text":"Cu Duy Nguyen"}]},"title":"Automated reverse engineering of role-based access control policies of web applications.","venue":"J. Syst. Softw.","volume":"184","pages":"111109","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/LeSBBN22","doi":"10.1016/J.JSS.2021.111109","ee":"https://doi.org/10.1016/j.jss.2021.111109","url":"https://dblp.org/rec/journals/jss/LeSBBN22"},
+"url":"URL#2201727"
+},
+{
+"@score":"1",
+"@id":"2201728",
+"info":{"authors":{"author":[{"@pid":"309/6580","text":"Maggie Lei"},{"@pid":"17/5705","text":"Hao Li"},{"@pid":"98/2427","text":"Ji Li"},{"@pid":"309/7561","text":"Namrata Aundhkar"},{"@pid":"k/DaeKyooKim","text":"Dae-Kyoo Kim"}]},"title":"Deep learning application on code clone detection: A review of current knowledge.","venue":"J. Syst. Softw.","volume":"184","pages":"111141","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/LeiLLAK22","doi":"10.1016/J.JSS.2021.111141","ee":"https://doi.org/10.1016/j.jss.2021.111141","url":"https://dblp.org/rec/journals/jss/LeiLLAK22"},
+"url":"URL#2201728"
+},
+{
+"@score":"1",
+"@id":"2201729",
+"info":{"authors":{"author":[{"@pid":"76/7809","text":"Siqiao Li"},{"@pid":"38/997","text":"Tadashi Dohi"},{"@pid":"85/3171","text":"Hiroyuki Okamura"}]},"title":"Burr-type NHPP-based software reliability models and their applications with two type of fault count data.","venue":"J. Syst. Softw.","volume":"191","pages":"111367","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/LiDO22","doi":"10.1016/J.JSS.2022.111367","ee":"https://doi.org/10.1016/j.jss.2022.111367","url":"https://dblp.org/rec/journals/jss/LiDO22"},
+"url":"URL#2201729"
+},
+{
+"@score":"1",
+"@id":"2201730",
+"info":{"authors":{"author":[{"@pid":"74/3697-5","text":"Yuying Li 0005"},{"@pid":"07/6095-3","text":"Yang Feng 0003"},{"@pid":"02/7131","text":"Rui Hao"},{"@pid":"15/1777-21","text":"Di Liu 0021"},{"@pid":"124/0310","text":"Chunrong Fang"},{"@pid":"86/541-1","text":"Zhenyu Chen 0001"},{"@pid":"46/5742","text":"Baowen Xu"}]},"title":"Classifying crowdsourced mobile test reports with image features: An empirical study.","venue":"J. Syst. Softw.","volume":"184","pages":"111121","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/LiFHLFCX22","doi":"10.1016/J.JSS.2021.111121","ee":"https://doi.org/10.1016/j.jss.2021.111121","url":"https://dblp.org/rec/journals/jss/LiFHLFCX22"},
+"url":"URL#2201730"
+},
+{
+"@score":"1",
+"@id":"2201731",
+"info":{"authors":{"author":[{"@pid":"l/ChunlinLi","text":"Chunlin Li 0001"},{"@pid":"95/3736-75","text":"Jun Liu 0075"},{"@pid":"181/2695","text":"Min Wang"},{"@pid":"130/6982","text":"Youlong Luo"}]},"title":"Fault-tolerant scheduling and data placement for scientific workflow processing in geo-distributed clouds.","venue":"J. Syst. Softw.","volume":"187","pages":"111227","year":"2022","type":"Journal Articles","access":"closed","key":"journals/jss/LiLWL22","doi":"10.1016/J.JSS.2022.111227","ee":"https://doi.org/10.1016/j.jss.2022.111227","url":"https://dblp.org/rec/journals/jss/LiLWL22"},
+"url":"URL#2201731"
+},
+{
+"@score":"1",
+"@id":"2201732",
+"info":{"authors":{"author":[{"@pid":"l/XiaozhouSteveLi-2","text":"Xiaozhou Li 0002"},{"@pid":"206/0452","text":"Sergio Moreschini"},{"@pid":"32/6371","text":"Zheying Zhang"},{"@pid":"68/732-1","text":"Davide Taibi 0001"}]},"title":"Exploring factors and metrics to select open source software components for integration: An empirical study.","venue":"J. Syst. Softw.","volume":"188","pages":"111255","year":"2022","type":"Journal Articles","access":"open","key":"journals/jss/LiMZT22","doi":"10.1016/J.JSS.2022.111255","ee":"https://doi.org/10.1016/j.jss.2022.111255","url":"https://dblp.org/rec/journals/jss/LiMZT22"},
+"url":"URL#2201732"
+}
+]
+}
+}
+}

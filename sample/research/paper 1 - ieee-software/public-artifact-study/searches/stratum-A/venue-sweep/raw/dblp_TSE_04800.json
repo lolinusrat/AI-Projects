@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/tse\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"280.23"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4924",
+"@dc":"4924",
+"@oc":"4924",
+"@id":"58109270",
+"text":":facetid:stream:streams/journals/tse"
+}
+},
+"hits":{
+"@total":"4924",
+"@computed":"4900",
+"@sent":"100",
+"@first":"4800",
+"hit":[{
+"@score":"1",
+"@id":"8697449",
+"info":{"authors":{"author":{"@pid":"10/4900","text":"Edmund B. Daly"}},"title":"Management of Software Development.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"3","pages":"229-242","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Daly77","doi":"10.1109/TSE.1977.231132","ee":"https://doi.org/10.1109/TSE.1977.231132","url":"https://dblp.org/rec/journals/tse/Daly77"},
+"url":"URL#8697449"
+},
+{
+"@score":"1",
+"@id":"8697450",
+"info":{"authors":{"author":[{"@pid":"74/1383","text":"Carl G. Davis"},{"@pid":"31/6758","text":"Charles R. Vick"}]},"title":"The Software Development System.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"69-84","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/DavisV77","doi":"10.1109/TSE.1977.233839","ee":"https://doi.org/10.1109/TSE.1977.233839","url":"https://dblp.org/rec/journals/tse/DavisV77"},
+"url":"URL#8697450"
+},
+{
+"@score":"1",
+"@id":"8697451",
+"info":{"authors":{"author":[{"@pid":"d/NachumDershowitz","text":"Nachum Dershowitz"},{"@pid":"m/ZoharManna","text":"Zohar Manna"}]},"title":"The Evolution of Programs: Automatic Program Modification.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"6","pages":"377-385","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/DershowitzM77","doi":"10.1109/TSE.1977.231170","ee":"https://doi.org/10.1109/TSE.1977.231170","url":"https://dblp.org/rec/journals/tse/DershowitzM77"},
+"url":"URL#8697451"
+},
+{
+"@score":"1",
+"@id":"8697452",
+"info":{"authors":{"author":[{"@pid":"47/5744","text":"John J. Donovan"},{"@pid":"34/3198","text":"Henry D. Jacoby"}]},"title":"Virtual Machine Communication for the Implementation of Decision Support Systems.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"5","pages":"333-342","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/DonovanJ77","doi":"10.1109/TSE.1977.231158","ee":"https://doi.org/10.1109/TSE.1977.231158","url":"https://dblp.org/rec/journals/tse/DonovanJ77"},
+"url":"URL#8697452"
+},
+{
+"@score":"1",
+"@id":"8697453",
+"info":{"authors":{"author":{"@pid":"44/3695","text":"James L. Elshoff"}},"title":"The Influence of Structured Programming on PL/I Program Profiles.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"5","pages":"364-368","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Elshoff77","doi":"10.1109/TSE.1977.231162","ee":"https://doi.org/10.1109/TSE.1977.231162","url":"https://dblp.org/rec/journals/tse/Elshoff77"},
+"url":"URL#8697453"
+},
+{
+"@score":"1",
+"@id":"8697454",
+"info":{"authors":{"author":{"@pid":"66/3367","text":"Raouf F. H. Farag"}},"title":"Interactive Pattern Recognition: A System and Data Structure.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"162-168","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Farag77","doi":"10.1109/TSE.1977.229909","ee":"https://doi.org/10.1109/TSE.1977.229909","url":"https://dblp.org/rec/journals/tse/Farag77"},
+"url":"URL#8697454"
+},
+{
+"@score":"1",
+"@id":"8697455",
+"info":{"authors":{"author":{"@pid":"72/1144","text":"Jason Gait"}},"title":"A New Nonlinear Pseudorandom Number Generator.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"5","pages":"359-363","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Gait77","doi":"10.1109/TSE.1977.231161","ee":"https://doi.org/10.1109/TSE.1977.231161","url":"https://dblp.org/rec/journals/tse/Gait77"},
+"url":"URL#8697455"
+},
+{
+"@score":"1",
+"@id":"8697456",
+"info":{"authors":{"author":{"@pid":"g/DavidGries","text":"David Gries"}},"title":"Correction to &quot;An Illustration of Current Ideas on the Derivation of Correctness Proofs and Correct Programs&quot;.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"3","pages":"262","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Gries77","doi":"10.1109/TSE.1977.231136","ee":"https://doi.org/10.1109/TSE.1977.231136","url":"https://dblp.org/rec/journals/tse/Gries77"},
+"url":"URL#8697456"
+},
+{
+"@score":"1",
+"@id":"8697457",
+"info":{"authors":{"author":{"@pid":"h/RichardGHamlet","text":"Richard G. Hamlet"}},"title":"Testing Programs with the Aid of a Compiler.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"4","pages":"279-290","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Hamlet77","doi":"10.1109/TSE.1977.231145","ee":"https://doi.org/10.1109/TSE.1977.231145","url":"https://dblp.org/rec/journals/tse/Hamlet77"},
+"url":"URL#8697457"
+},
+{
+"@score":"1",
+"@id":"8697458",
+"info":{"authors":{"author":{"@pid":"h/PerBrinchHansen","text":"Per Brinch Hansen"}},"title":"Experience with Modular Concurrent Programming.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"156-159","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Hansen77","doi":"10.1109/TSE.1977.229907","ee":"https://doi.org/10.1109/TSE.1977.229907","url":"https://dblp.org/rec/journals/tse/Hansen77"},
+"url":"URL#8697458"
+},
+{
+"@score":"1",
+"@id":"8697459",
+"info":{"authors":{"author":{"@pid":"80/2840","text":"Robert M. Haralick"}},"title":"Image Access Protocol for Image Processing Software.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"190-192","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Haralick77","doi":"10.1109/TSE.1977.231124","ee":"https://doi.org/10.1109/TSE.1977.231124","url":"https://dblp.org/rec/journals/tse/Haralick77"},
+"url":"URL#8697459"
+},
+{
+"@score":"1",
+"@id":"8697460",
+"info":{"authors":{"author":{"@pid":"53/5572","text":"William H. Harrison"}},"title":"Compiler Analysis of the Value Ranges for Variables.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"3","pages":"243-250","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Harrison77","doi":"10.1109/TSE.1977.231133","ee":"https://doi.org/10.1109/TSE.1977.231133","url":"https://dblp.org/rec/journals/tse/Harrison77"},
+"url":"URL#8697460"
+},
+{
+"@score":"1",
+"@id":"8697461",
+"info":{"authors":{"author":[{"@pid":"h/JamesJHorning","text":"James J. Horning"},{"@pid":"w/DavidBWortman","text":"David B. Wortman"}]},"title":"Software Hut: A Computer Program Engineering Project in the Form of a Game.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"4","pages":"325-330","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/HorningW77","doi":"10.1109/TSE.1977.231151","ee":"https://doi.org/10.1109/TSE.1977.231151","url":"https://dblp.org/rec/journals/tse/HorningW77"},
+"url":"URL#8697461"
+},
+{
+"@score":"1",
+"@id":"8697462",
+"info":{"authors":{"author":{"@pid":"58/5326","text":"William E. Howden"}},"title":"Symbolic Testing and the DISSECT Symbolic Evaluation System.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"4","pages":"266-278","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Howden77","doi":"10.1109/TSE.1977.231144","ee":"https://doi.org/10.1109/TSE.1977.231144","url":"https://dblp.org/rec/journals/tse/Howden77"},
+"url":"URL#8697462"
+},
+{
+"@score":"1",
+"@id":"8697463",
+"info":{"authors":{"author":[{"@pid":"92/2031","text":"C. A. Irvine"},{"@pid":"02/3584","text":"John W. Brackett"}]},"title":"Automated Software Engineering Through Structured Data Management.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"34-40","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/IrvineB77","doi":"10.1109/TSE.1977.229901","ee":"https://doi.org/10.1109/TSE.1977.229901","url":"https://dblp.org/rec/journals/tse/IrvineB77"},
+"url":"URL#8697463"
+},
+{
+"@score":"1",
+"@id":"8697464",
+"info":{"authors":{"author":[{"@pid":"79/3875","text":"Rangasami L. Kashyap"},{"@pid":"68/3433","text":"S. K. C. Subas"},{"@pid":"91/2156","text":"S. Bing Yao"}]},"title":"Analysis of the Multiple-Attribute-Tree Data-Base Organization.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"6","pages":"451-467","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/KashyapSY77","doi":"10.1109/TSE.1977.231175","ee":"https://doi.org/10.1109/TSE.1977.231175","url":"https://dblp.org/rec/journals/tse/KashyapSY77"},
+"url":"URL#8697464"
+},
+{
+"@score":"1",
+"@id":"8697465",
+"info":{"authors":{"author":{"@pid":"00/2377","text":"Allen Klinger"}},"title":"Guest Editorial - Data Structures and Pattern Recognition.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"160-161","year":"1977","type":"Journal Articles","access":"unavailable","key":"journals/tse/Klinger77","url":"https://dblp.org/rec/journals/tse/Klinger77"},
+"url":"URL#8697465"
+},
+{
+"@score":"1",
+"@id":"8697466",
+"info":{"authors":{"author":{"@pid":"00/2377","text":"Allen Klinger"}},"title":"Artificial Patterns.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"4","pages":"301-306","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Klinger77a","doi":"10.1109/TSE.1977.231148","ee":"https://doi.org/10.1109/TSE.1977.231148","url":"https://dblp.org/rec/journals/tse/Klinger77a"},
+"url":"URL#8697466"
+},
+{
+"@score":"1",
+"@id":"8697467",
+"info":{"authors":{"author":{"@pid":"k/DonaldEKnuth","text":"Donald E. Knuth"}},"title":"Deletions That Preserve Randomness.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"5","pages":"351-359","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Knuth77","doi":"10.1109/TSE.1977.231160","ee":"https://doi.org/10.1109/TSE.1977.231160","url":"https://dblp.org/rec/journals/tse/Knuth77"},
+"url":"URL#8697467"
+},
+{
+"@score":"1",
+"@id":"8697468",
+"info":{"authors":{"author":{"@pid":"l/LeslieLamport","text":"Leslie Lamport"}},"title":"Proving the Correctness of Multiprocess Programs.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"125-143","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Lamport77","doi":"10.1109/TSE.1977.229904","ee":"https://doi.org/10.1109/TSE.1977.229904","url":"https://dblp.org/rec/journals/tse/Lamport77"},
+"url":"URL#8697468"
+},
+{
+"@score":"1",
+"@id":"8697469",
+"info":{"authors":{"author":{"@pid":"26/6957","text":"Henry F. Ledgard"}},"title":"Production Systems: A Notation for Defining Syntax and Translation.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"105-124","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Ledgard77","doi":"10.1109/TSE.1977.233849","ee":"https://doi.org/10.1109/TSE.1977.233849","url":"https://dblp.org/rec/journals/tse/Ledgard77"},
+"url":"URL#8697469"
+},
+{
+"@score":"1",
+"@id":"8697470",
+"info":{"authors":{"author":[{"@pid":"05/16","text":"Michael Marcotty"},{"@pid":"33/994","text":"Frederick G. Sayward"}]},"title":"The Definition Mechanism for Standard PL/I.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"6","pages":"416-450","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/MarcottyS77","doi":"10.1109/TSE.1977.231174","ee":"https://doi.org/10.1109/TSE.1977.231174","url":"https://dblp.org/rec/journals/tse/MarcottyS77"},
+"url":"URL#8697470"
+},
+{
+"@score":"1",
+"@id":"8697471",
+"info":{"authors":{"author":{"@pid":"24/4752","text":"Gary J. Nutt"}},"title":"A Parallel Processor Operating System Comparison.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"6","pages":"467-475","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Nutt77","doi":"10.1109/TSE.1977.231176","ee":"https://doi.org/10.1109/TSE.1977.231176","url":"https://dblp.org/rec/journals/tse/Nutt77"},
+"url":"URL#8697471"
+},
+{
+"@score":"1",
+"@id":"8697472",
+"info":{"authors":{"author":{"@pid":"53/3932","text":"R. R. Oldehoeft"}},"title":"A Contrast Between Language Level Measures.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"6","pages":"476-480","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Oldehoeft77","doi":"10.1109/TSE.1977.231177","ee":"https://doi.org/10.1109/TSE.1977.231177","url":"https://dblp.org/rec/journals/tse/Oldehoeft77"},
+"url":"URL#8697472"
+},
+{
+"@score":"1",
+"@id":"8697473",
+"info":{"authors":{"author":{"@pid":"98/3152","text":"Michael R. Paige"}},"title":"On Partitioning Program Graphs.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"6","pages":"386-393","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Paige77","doi":"10.1109/TSE.1977.231171","ee":"https://doi.org/10.1109/TSE.1977.231171","url":"https://dblp.org/rec/journals/tse/Paige77"},
+"url":"URL#8697473"
+},
+{
+"@score":"1",
+"@id":"8697474",
+"info":{"authors":{"author":{"@pid":"38/6006","text":"Phyllis Reisner"}},"title":"Use of Psychological Experimentation as an Aid to Development of a Query Language.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"3","pages":"218-229","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Reisner77","doi":"10.1109/TSE.1977.231131","ee":"https://doi.org/10.1109/TSE.1977.231131","url":"https://dblp.org/rec/journals/tse/Reisner77"},
+"url":"URL#8697474"
+},
+{
+"@score":"1",
+"@id":"8697475",
+"info":{"authors":{"author":{"@pid":"83/5404","text":"G. David Ripley"}},"title":"Program Perspectives: A Relational Representation of Measurement Data.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"4","pages":"296-300","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Ripley77","doi":"10.1109/TSE.1977.231147","ee":"https://doi.org/10.1109/TSE.1977.231147","url":"https://dblp.org/rec/journals/tse/Ripley77"},
+"url":"URL#8697475"
+},
+{
+"@score":"1",
+"@id":"8697476",
+"info":{"authors":{"author":{"@pid":"86/3458","text":"Gruia-Catalin Roman"}},"title":"An Argument in Favor of Mechanized Software Production.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"6","pages":"406-415","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Roman77","doi":"10.1109/TSE.1977.231173","ee":"https://doi.org/10.1109/TSE.1977.231173","url":"https://dblp.org/rec/journals/tse/Roman77"},
+"url":"URL#8697476"
+},
+{
+"@score":"1",
+"@id":"8697477",
+"info":{"authors":{"author":{"@pid":"31/2488","text":"Douglas T. Ross"}},"title":"Guest Editorial - Reflections on Requirements.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"2-5","year":"1977","type":"Journal Articles","access":"unavailable","key":"journals/tse/Ross77","url":"https://dblp.org/rec/journals/tse/Ross77"},
+"url":"URL#8697477"
+},
+{
+"@score":"1",
+"@id":"8697478",
+"info":{"authors":{"author":{"@pid":"31/2488","text":"Douglas T. Ross"}},"title":"Structured Analysis (SA): A Language for Communicating Ideas.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"16-34","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Ross77a","doi":"10.1109/TSE.1977.229900","ee":"https://doi.org/10.1109/TSE.1977.229900","url":"https://dblp.org/rec/journals/tse/Ross77a"},
+"url":"URL#8697478"
+},
+{
+"@score":"1",
+"@id":"8697479",
+"info":{"authors":{"author":[{"@pid":"31/2488","text":"Douglas T. Ross"},{"@pid":"52/3851","text":"Kenneth E. Schoman Jr."}]},"title":"Structured Analysis for Requirements Definition.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"6-15","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/RossS77","doi":"10.1109/TSE.1977.229899","ee":"https://doi.org/10.1109/TSE.1977.229899","url":"https://dblp.org/rec/journals/tse/RossS77"},
+"url":"URL#8697479"
+},
+{
+"@score":"1",
+"@id":"8697480",
+"info":{"authors":{"author":{"@pid":"s/HananSamet","text":"Hanan Samet"}},"title":"A Machine Description Facility for Compiler Testing.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"5","pages":"343-351","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Samet77","doi":"10.1109/TSE.1977.231159","ee":"https://doi.org/10.1109/TSE.1977.231159","url":"https://dblp.org/rec/journals/tse/Samet77"},
+"url":"URL#8697480"
+},
+{
+"@score":"1",
+"@id":"8697481",
+"info":{"authors":{"author":[{"@pid":"s/LindaGShapiro","text":"Linda G. Shapiro"},{"@pid":"60/6991","text":"Robert J. Baron"}]},"title":"ESP³: A Language for Pattern Description and a System for Pattern Recognition.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"169-183","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/ShapiroB77","doi":"10.1109/TSE.1977.229910","ee":"https://doi.org/10.1109/TSE.1977.229910","url":"https://dblp.org/rec/journals/tse/ShapiroB77"},
+"url":"URL#8697481"
+},
+{
+"@score":"1",
+"@id":"8697482",
+"info":{"authors":{"author":[{"@pid":"s/AbrahamSilberschatz","text":"Abraham Silberschatz"},{"@pid":"k/RBKieburtz","text":"Richard B. Kieburtz"},{"@pid":"25/5137","text":"Arthur J. Bernstein"}]},"title":"Extending Concurrent Pascal to Allow Dynamic Resource Management.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"3","pages":"210-217","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/SilberschatzKB77","doi":"10.1109/TSE.1977.231130","ee":"https://doi.org/10.1109/TSE.1977.231130","url":"https://dblp.org/rec/journals/tse/SilberschatzKB77"},
+"url":"URL#8697482"
+},
+{
+"@score":"1",
+"@id":"8697483",
+"info":{"authors":{"author":{"@pid":"s/AlanJaySmith","text":"Alan Jay Smith"}},"title":"Two Methods for the Efficient Analysis of Memory Address Trace Data.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"94-101","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Smith77","doi":"10.1109/TSE.1977.233841","ee":"https://doi.org/10.1109/TSE.1977.233841","url":"https://dblp.org/rec/journals/tse/Smith77"},
+"url":"URL#8697483"
+},
+{
+"@score":"1",
+"@id":"8697484",
+"info":{"authors":{"author":[{"@pid":"33/3672","text":"Stuart B. Soffer"},{"@pid":"91/5250","text":"Richard B. Friedman"}]},"title":"Information Retrieval Based on Touch-Tone Encoded Alphanumeric Keys.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"2","pages":"184-189","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/SofferF77","doi":"10.1109/TSE.1977.231123","ee":"https://doi.org/10.1109/TSE.1977.231123","url":"https://dblp.org/rec/journals/tse/SofferF77"},
+"url":"URL#8697484"
+},
+{
+"@score":"1",
+"@id":"8697485",
+"info":{"authors":{"author":{"@pid":"00/4597","text":"Harold S. Stone"}},"title":"Multiprocessor Scheduling with the Aid of Network Flow Algorithms.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"85-93","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Stone77","doi":"10.1109/TSE.1977.233840","ee":"https://doi.org/10.1109/TSE.1977.233840","url":"https://dblp.org/rec/journals/tse/Stone77"},
+"url":"URL#8697485"
+},
+{
+"@score":"1",
+"@id":"8697486",
+"info":{"authors":{"author":[{"@pid":"11/602","text":"Lawrence R. Symes"},{"@pid":"53/3932","text":"R. R. Oldehoeft"}]},"title":"Context of Problem-Solving Systems.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"4","pages":"306-309","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/SymesO77","doi":"10.1109/TSE.1977.231149","ee":"https://doi.org/10.1109/TSE.1977.231149","url":"https://dblp.org/rec/journals/tse/SymesO77"},
+"url":"URL#8697486"
+},
+{
+"@score":"1",
+"@id":"8697487",
+"info":{"authors":{"author":[{"@pid":"32/6415","text":"Daniel Teichroew"},{"@pid":"45/113","text":"Ernest A. Hershey III"}]},"title":"PSL/PSA: A Computer Aided Technique for Structured Documentation and Analysis of Information Processing Systems.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"1","pages":"41-48","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/TeichroewH77","doi":"10.1109/TSE.1977.229902","ee":"https://doi.org/10.1109/TSE.1977.229902","url":"https://dblp.org/rec/journals/tse/TeichroewH77"},
+"url":"URL#8697487"
+},
+{
+"@score":"1",
+"@id":"8697488",
+"info":{"authors":{"author":{"@pid":"w/BernhardWalke","text":"Bernhard Walke"}},"title":"Program Replacement for Better Throughput.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"5","pages":"369-374","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Walke77","doi":"10.1109/TSE.1977.231163","ee":"https://doi.org/10.1109/TSE.1977.231163","url":"https://dblp.org/rec/journals/tse/Walke77"},
+"url":"URL#8697488"
+},
+{
+"@score":"1",
+"@id":"8697489",
+"info":{"authors":{"author":{"@pid":"31/5520","text":"Ben Wegbreit"}},"title":"Constructive Methods in Program Verification.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"3","pages":"193-209","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Wegbreit77","doi":"10.1109/TSE.1977.231129","ee":"https://doi.org/10.1109/TSE.1977.231129","url":"https://dblp.org/rec/journals/tse/Wegbreit77"},
+"url":"URL#8697489"
+},
+{
+"@score":"1",
+"@id":"8697490",
+"info":{"authors":{"author":{"@pid":"z/SHZweben","text":"Stuart H. Zweben"}},"title":"A Study of the Physical Structure of Algorithms.","venue":"IEEE Trans. Software Eng.","volume":"3","number":"3","pages":"250-258","year":"1977","type":"Journal Articles","access":"closed","key":"journals/tse/Zweben77","doi":"10.1109/TSE.1977.231134","ee":"https://doi.org/10.1109/TSE.1977.231134","url":"https://dblp.org/rec/journals/tse/Zweben77"},
+"url":"URL#8697490"
+},
+{
+"@score":"1",
+"@id":"8703148",
+"info":{"authors":{"author":[{"@pid":"b/JLBaer","text":"Jean-Loup Baer"},{"@pid":"17/6920","text":"Gary R. Sager"}]},"title":"Dynamic Improvement of Locality in Virtual Memory Systems.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"1","pages":"54-62","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/BaerS76","doi":"10.1109/TSE.1976.233801","ee":"https://doi.org/10.1109/TSE.1976.233801","url":"https://dblp.org/rec/journals/tse/BaerS76"},
+"url":"URL#8703148"
+},
+{
+"@score":"1",
+"@id":"8703149",
+"info":{"authors":{"author":[{"@pid":"b/JLBaer","text":"Jean-Loup Baer"},{"@pid":"17/6920","text":"Gary R. Sager"}]},"title":"Correction to &quot;Dynamic Improvement of Locality in Virtual Memory Systems&quot;.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"137","year":"1976","type":"Journal Articles","access":"unavailable","key":"journals/tse/BaerS76a","url":"https://dblp.org/rec/journals/tse/BaerS76a"},
+"url":"URL#8703149"
+},
+{
+"@score":"1",
+"@id":"8703150",
+"info":{"authors":{"author":[{"@pid":"37/3083","text":"J. Eugene Ball"},{"@pid":"f/JeromeAFeldman","text":"Jerome A. Feldman"},{"@pid":"96/1908","text":"James R. Low"},{"@pid":"r/RichardFRashid","text":"Richard F. Rashid"},{"@pid":"75/2148","text":"Paul Rovner"}]},"title":"RIG, Rochester&apos;s Intelligent Gateway: System Overview.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"321-328","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/BallFLRR76","doi":"10.1109/TSE.1976.229890","ee":"https://doi.org/10.1109/TSE.1976.229890","url":"https://dblp.org/rec/journals/tse/BallFLRR76"},
+"url":"URL#8703150"
+},
+{
+"@score":"1",
+"@id":"8703151",
+"info":{"authors":{"author":[{"@pid":"b/AWBiermann","text":"Alan W. Biermann"},{"@pid":"89/2935","text":"Ramachandran Krishnaswamy"}]},"title":"Constructing Programs from Example Computations.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"141-153","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/BiermannK76","doi":"10.1109/TSE.1976.233812","ee":"https://doi.org/10.1109/TSE.1976.233812","url":"https://dblp.org/rec/journals/tse/BiermannK76"},
+"url":"URL#8703151"
+},
+{
+"@score":"1",
+"@id":"8703152",
+"info":{"authors":{"author":[{"@pid":"41/1902","text":"Alexander Birman"},{"@pid":"44/6729","text":"William H. Joyner Jr."}]},"title":"A Problem-Reduction Approach to Proving Simulation Between Programs.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"87-96","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/BirmanJ76","doi":"10.1109/TSE.1976.233535","ee":"https://doi.org/10.1109/TSE.1976.233535","url":"https://dblp.org/rec/journals/tse/BirmanJ76"},
+"url":"URL#8703152"
+},
+{
+"@score":"1",
+"@id":"8703153",
+"info":{"authors":{"author":[{"@pid":"c/YaohanChu","text":"Yaohan Chu"},{"@pid":"08/3131","text":"E. Raymond Cannon"}]},"title":"Interactive High-Level Language Direkt-Execution Microprocessor System.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"126-134","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/ChuC76","doi":"10.1109/TSE.1976.233802","ee":"https://doi.org/10.1109/TSE.1976.233802","url":"https://dblp.org/rec/journals/tse/ChuC76"},
+"url":"URL#8703153"
+},
+{
+"@score":"1",
+"@id":"8703154",
+"info":{"authors":{"author":{"@pid":"c/LoriAClarke","text":"Lori A. Clarke"}},"title":"A System to Generate Test Data and Symbolically Execute Programs.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"215-222","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Clarke76","doi":"10.1109/TSE.1976.233817","ee":"https://doi.org/10.1109/TSE.1976.233817","url":"https://dblp.org/rec/journals/tse/Clarke76"},
+"url":"URL#8703154"
+},
+{
+"@score":"1",
+"@id":"8703155",
+"info":{"authors":{"author":[{"@pid":"10/4506","text":"Frank DeRemer"},{"@pid":"74/4200","text":"Hans H. Kron"}]},"title":"Programming-in-the-Large Versus Programming-in-the-Small.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"80-86","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/DeRemerK76","doi":"10.1109/TSE.1976.233534","ee":"https://doi.org/10.1109/TSE.1976.233534","url":"https://dblp.org/rec/journals/tse/DeRemerK76"},
+"url":"URL#8703155"
+},
+{
+"@score":"1",
+"@id":"8703156",
+"info":{"authors":{"author":{"@pid":"68/1959","text":"Calvin C. Elgot"}},"title":"Structured Programming With and Without GO TO Statements.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"1","pages":"41-54","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Elgot76","doi":"10.1109/TSE.1976.233800","ee":"https://doi.org/10.1109/TSE.1976.233800","url":"https://dblp.org/rec/journals/tse/Elgot76"},
+"url":"URL#8703156"
+},
+{
+"@score":"1",
+"@id":"8703157",
+"info":{"authors":{"author":{"@pid":"68/1959","text":"Calvin C. Elgot"}},"title":"Erratum and Corrigendum for &quot;Structured Programming With and Without GO TO Statments&quot;.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"232","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Elgot76a","doi":"10.1109/TSE.1976.233820","ee":"https://doi.org/10.1109/TSE.1976.233820","url":"https://dblp.org/rec/journals/tse/Elgot76a"},
+"url":"URL#8703157"
+},
+{
+"@score":"1",
+"@id":"8703158",
+"info":{"authors":{"author":{"@pid":"44/3695","text":"James L. Elshoff"}},"title":"An Analysis of Some Commercial PL/I Programs.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"113-120","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Elshoff76","doi":"10.1109/TSE.1976.233538","ee":"https://doi.org/10.1109/TSE.1976.233538","url":"https://dblp.org/rec/journals/tse/Elshoff76"},
+"url":"URL#8703158"
+},
+{
+"@score":"1",
+"@id":"8703159",
+"info":{"authors":{"author":[{"@pid":"g/HaroldNGabow","text":"Harold N. Gabow"},{"@pid":"93/697","text":"Shachindra N. Maheswari"},{"@pid":"o/LJOsterweil","text":"Leon J. Osterweil"}]},"title":"On Two Problems in the Generation of Program Test Paths.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"227-231","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/GabowMO76","doi":"10.1109/TSE.1976.233819","ee":"https://doi.org/10.1109/TSE.1976.233819","url":"https://dblp.org/rec/journals/tse/GabowMO76"},
+"url":"URL#8703159"
+},
+{
+"@score":"1",
+"@id":"8703160",
+"info":{"authors":{"author":[{"@pid":"96/1719","text":"Susan L. Gerhart"},{"@pid":"49/5705","text":"Lawrence Yelowitz"}]},"title":"Observations of Fallibility in Applications of Modern Programming Methodologies.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"195-207","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/GerhartY76","doi":"10.1109/TSE.1976.233815","ee":"https://doi.org/10.1109/TSE.1976.233815","url":"https://dblp.org/rec/journals/tse/GerhartY76"},
+"url":"URL#8703160"
+},
+{
+"@score":"1",
+"@id":"8703161",
+"info":{"authors":{"author":[{"@pid":"96/1719","text":"Susan L. Gerhart"},{"@pid":"49/5705","text":"Lawrence Yelowitz"}]},"title":"Control Structure Abstractions of the Backtracking Programming Technique.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"285-292","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/GerhartY76a","doi":"10.1109/TSE.1976.233834","ee":"https://doi.org/10.1109/TSE.1976.233834","url":"https://dblp.org/rec/journals/tse/GerhartY76a"},
+"url":"URL#8703161"
+},
+{
+"@score":"1",
+"@id":"8703162",
+"info":{"authors":{"author":{"@pid":"86/222","text":"Sakti P. Ghosh"}},"title":"Distributing a Data Base with Logical Associations on a Computer Network for Parallel Searching.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"106-113","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Ghosh76","doi":"10.1109/TSE.1976.233537","ee":"https://doi.org/10.1109/TSE.1976.233537","url":"https://dblp.org/rec/journals/tse/Ghosh76"},
+"url":"URL#8703162"
+},
+{
+"@score":"1",
+"@id":"8703163",
+"info":{"authors":{"author":[{"@pid":"86/222","text":"Sakti P. Ghosh"},{"@pid":"16/4197","text":"William G. Tuel Jr."}]},"title":"A Design of an Experiment to Model Data Base System Performance.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"97-106","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/GhoshT76","doi":"10.1109/TSE.1976.233536","ee":"https://doi.org/10.1109/TSE.1976.233536","url":"https://dblp.org/rec/journals/tse/GhoshT76"},
+"url":"URL#8703163"
+},
+{
+"@score":"1",
+"@id":"8703164",
+"info":{"authors":{"author":{"@pid":"g/DavidGries","text":"David Gries"}},"title":"An Illustration of Current Ideas on the Derivation of Correctness Proofs and Correct Programs.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"238-244","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Gries76","doi":"10.1109/TSE.1976.233828","ee":"https://doi.org/10.1109/TSE.1976.233828","url":"https://dblp.org/rec/journals/tse/Gries76"},
+"url":"URL#8703164"
+},
+{
+"@score":"1",
+"@id":"8703165",
+"info":{"authors":{"author":[{"@pid":"72/4181","text":"Margaret H. Hamilton"},{"@pid":"39/1698","text":"Saydean Zeldin"}]},"title":"Higher Order Software - A Methodology for Defining Software.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"1","pages":"9-32","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/HamiltonZ76","doi":"10.1109/TSE.1976.233798","ee":"https://doi.org/10.1109/TSE.1976.233798","url":"https://dblp.org/rec/journals/tse/HamiltonZ76"},
+"url":"URL#8703165"
+},
+{
+"@score":"1",
+"@id":"8703166",
+"info":{"authors":{"author":{"@pid":"58/5326","text":"William E. Howden"}},"title":"Reliability of the Path Analysis Testing Strategy.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"208-215","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Howden76","doi":"10.1109/TSE.1976.233816","ee":"https://doi.org/10.1109/TSE.1976.233816","url":"https://dblp.org/rec/journals/tse/Howden76"},
+"url":"URL#8703166"
+},
+{
+"@score":"1",
+"@id":"8703167",
+"info":{"authors":{"author":[{"@pid":"01/5537","text":"Anita K. Jones"},{"@pid":"l/BarbaraLiskov","text":"Barbara H. Liskov"}]},"title":"A Language Extension for Controlling Access to Shared Data.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"277-285","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/JonesL76","doi":"10.1109/TSE.1976.233833","ee":"https://doi.org/10.1109/TSE.1976.233833","url":"https://dblp.org/rec/journals/tse/JonesL76"},
+"url":"URL#8703167"
+},
+{
+"@score":"1",
+"@id":"8703168",
+"info":{"authors":{"author":[{"@pid":"l/RichardCTLee","text":"Richard C. T. Lee"},{"@pid":"32/6999","text":"Y. H. Chin"},{"@pid":"81/407","text":"S. C. Chang"}]},"title":"Application of Principal Component Analysis to Multikey Searching.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"185-193","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/LeeCC76","doi":"10.1109/TSE.1976.225946","ee":"https://doi.org/10.1109/TSE.1976.225946","url":"https://dblp.org/rec/journals/tse/LeeCC76"},
+"url":"URL#8703168"
+},
+{
+"@score":"1",
+"@id":"8703169",
+"info":{"authors":{"author":{"@pid":"43/4196","text":"Thomas J. McCabe"}},"title":"A Complexity Measure.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"308-320","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/McCabe76","doi":"10.1109/TSE.1976.233837","ee":"https://doi.org/10.1109/TSE.1976.233837","url":"https://dblp.org/rec/journals/tse/McCabe76"},
+"url":"URL#8703169"
+},
+{
+"@score":"1",
+"@id":"8703170",
+"info":{"authors":{"author":[{"@pid":"m/WebbMiller","text":"Webb Miller"},{"@pid":"s/DavidLSpooner","text":"David L. Spooner"}]},"title":"Automatic Generation of Floating-Point Test Data.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"223-226","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/MillerS76","doi":"10.1109/TSE.1976.233818","ee":"https://doi.org/10.1109/TSE.1976.233818","url":"https://dblp.org/rec/journals/tse/MillerS76"},
+"url":"URL#8703170"
+},
+{
+"@score":"1",
+"@id":"8703171",
+"info":{"authors":{"author":{"@pid":"95/5254","text":"Harlan D. Mills"}},"title":"Software Development.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"265-273","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Mills76","doi":"10.1109/TSE.1976.233831","ee":"https://doi.org/10.1109/TSE.1976.233831","url":"https://dblp.org/rec/journals/tse/Mills76"},
+"url":"URL#8703171"
+},
+{
+"@score":"1",
+"@id":"8703172",
+"info":{"authors":{"author":{"@pid":"p/DLParnas","text":"David Lorge Parnas"}},"title":"On the Design and Development of Program Families.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"1","pages":"1-9","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Parnas76","doi":"10.1109/TSE.1976.233797","ee":"https://doi.org/10.1109/TSE.1976.233797","url":"https://dblp.org/rec/journals/tse/Parnas76"},
+"url":"URL#8703172"
+},
+{
+"@score":"1",
+"@id":"8703173",
+"info":{"authors":{"author":[{"@pid":"p/DLParnas","text":"David Lorge Parnas"},{"@pid":"55/1741","text":"Georg Handzel"},{"@pid":"99/6104","text":"Harald Würges"}]},"title":"Design and Specification of the Minimal Subset of an Operating System Family.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"301-307","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/ParnasHW76","doi":"10.1109/TSE.1976.233836","ee":"https://doi.org/10.1109/TSE.1976.233836","url":"https://dblp.org/rec/journals/tse/ParnasHW76"},
+"url":"URL#8703173"
+},
+{
+"@score":"1",
+"@id":"8703174",
+"info":{"authors":{"author":[{"@pid":"12/4330","text":"Anthony Ralston"},{"@pid":"90/2620","text":"Jerrold L. Wagener"}]},"title":"Structured Fortran - An Evolution of Standard Fortran.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"154-176","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/RalstonW76","doi":"10.1109/TSE.1976.233813","ee":"https://doi.org/10.1109/TSE.1976.233813","url":"https://dblp.org/rec/journals/tse/RalstonW76"},
+"url":"URL#8703174"
+},
+{
+"@score":"1",
+"@id":"8703175",
+"info":{"authors":{"author":[{"@pid":"81/5177","text":"C. V. Ramamoorthy"},{"@pid":"56/2358","text":"Siu-Bun F. Ho"},{"@pid":"92/2793","text":"W. T. Chen"}]},"title":"On the Automated Generation of Program Test Data.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"293-300","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/RamamoorthyHC76","doi":"10.1109/TSE.1976.233835","ee":"https://doi.org/10.1109/TSE.1976.233835","url":"https://dblp.org/rec/journals/tse/RamamoorthyHC76"},
+"url":"URL#8703175"
+},
+{
+"@score":"1",
+"@id":"8703176",
+"info":{"authors":{"author":[{"@pid":"68/2743","text":"Charles Reynolds"},{"@pid":"77/385","text":"Raymond T. Yeh"}]},"title":"Induction as the Basis for Program Verification.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"244-252","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/ReynoldsY76","doi":"10.1109/TSE.1976.233829","ee":"https://doi.org/10.1109/TSE.1976.233829","url":"https://dblp.org/rec/journals/tse/ReynoldsY76"},
+"url":"URL#8703176"
+},
+{
+"@score":"1",
+"@id":"8703177",
+"info":{"authors":{"author":[{"@pid":"02/1723","text":"Lawrence L. Rose"},{"@pid":"11/6337","text":"Herbert Hellerman"}]},"title":"Portable Character Processing in Fortran and Fixed Integer Environments.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"176-185","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/RoseH76","doi":"10.1109/TSE.1976.225947","ee":"https://doi.org/10.1109/TSE.1976.225947","url":"https://dblp.org/rec/journals/tse/RoseH76"},
+"url":"URL#8703177"
+},
+{
+"@score":"1",
+"@id":"8703178",
+"info":{"authors":{"author":{"@pid":"77/5773","text":"Jay M. Spitzen"}},"title":"The Specification of Assemblers.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"1","pages":"33-40","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Spitzen76","doi":"10.1109/TSE.1976.233799","ee":"https://doi.org/10.1109/TSE.1976.233799","url":"https://dblp.org/rec/journals/tse/Spitzen76"},
+"url":"URL#8703178"
+},
+{
+"@score":"1",
+"@id":"8703179",
+"info":{"authors":{"author":{"@pid":"20/1455","text":"Leon G. Stucki"}},"title":"Guest Editorial - A Case for Software Testing.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"3","pages":"194","year":"1976","type":"Journal Articles","access":"unavailable","key":"journals/tse/Stucki76","url":"https://dblp.org/rec/journals/tse/Stucki76"},
+"url":"URL#8703179"
+},
+{
+"@score":"1",
+"@id":"8703180",
+"info":{"authors":{"author":{"@pid":"t/AndrewSTanenbaum","text":"Andrew S. Tanenbaum"}},"title":"A General-Purpose Macro Processor as a Poor Man&apos;s Compiler-Compiler.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"121-125","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Tanenbaum76","doi":"10.1109/TSE.1976.233539","ee":"https://doi.org/10.1109/TSE.1976.233539","url":"https://dblp.org/rec/journals/tse/Tanenbaum76"},
+"url":"URL#8703180"
+},
+{
+"@score":"1",
+"@id":"8703181",
+"info":{"authors":{"author":{"@pid":"58/2151","text":"Howard E. Tompkins"}},"title":"Comments on &quot;Structured Programming in a Production Programming Environment&apos;&apos;.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"1","pages":"67","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Tompkins76","doi":"10.1109/TSE.1976.233527","ee":"https://doi.org/10.1109/TSE.1976.233527","url":"https://dblp.org/rec/journals/tse/Tompkins76"},
+"url":"URL#8703181"
+},
+{
+"@score":"1",
+"@id":"8703182",
+"info":{"authors":{"author":{"@pid":"31/5520","text":"Ben Wegbreit"}},"title":"Goal-Directed Program Transformation.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"69-80","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Wegbreit76","doi":"10.1109/TSE.1976.233533","ee":"https://doi.org/10.1109/TSE.1976.233533","url":"https://dblp.org/rec/journals/tse/Wegbreit76"},
+"url":"URL#8703182"
+},
+{
+"@score":"1",
+"@id":"8703183",
+"info":{"authors":{"author":{"@pid":"w/MauriceVWilkes","text":"Maurice V. Wilkes"}},"title":"Software Engineering and Structured Programming.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"274-276","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Wilkes76","doi":"10.1109/TSE.1976.233832","ee":"https://doi.org/10.1109/TSE.1976.233832","url":"https://dblp.org/rec/journals/tse/Wilkes76"},
+"url":"URL#8703183"
+},
+{
+"@score":"1",
+"@id":"8703184",
+"info":{"authors":{"author":[{"@pid":"390/9786","text":"Robin Williams"},{"@pid":"06/434","text":"Gary M. Giddings"}]},"title":"A Picture-Building System.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"1","pages":"62-66","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/WilliamsG76","doi":"10.1109/TSE.1976.233526","ee":"https://doi.org/10.1109/TSE.1976.233526","url":"https://dblp.org/rec/journals/tse/WilliamsG76"},
+"url":"URL#8703184"
+},
+{
+"@score":"1",
+"@id":"8703185",
+"info":{"authors":{"author":{"@pid":"w/DavidBWortman","text":"David B. Wortman"}},"title":"A Study of High-Resolution Timing.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"2","pages":"135-137","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/Wortman76","doi":"10.1109/TSE.1976.233803","ee":"https://doi.org/10.1109/TSE.1976.233803","url":"https://dblp.org/rec/journals/tse/Wortman76"},
+"url":"URL#8703185"
+},
+{
+"@score":"1",
+"@id":"8703186",
+"info":{"authors":{"author":[{"@pid":"w/WilliamAWulf","text":"William A. Wulf"},{"@pid":"71/5810","text":"Ralph L. London"},{"@pid":"93/5634","text":"Mary Shaw"}]},"title":"An Introduction to the Construction and Verification of Alphard Programs.","venue":"IEEE Trans. Software Eng.","volume":"2","number":"4","pages":"253-265","year":"1976","type":"Journal Articles","access":"closed","key":"journals/tse/WulfLS76","doi":"10.1109/TSE.1976.233830","ee":"https://doi.org/10.1109/TSE.1976.233830","url":"https://dblp.org/rec/journals/tse/WulfLS76"},
+"url":"URL#8703186"
+},
+{
+"@score":"1",
+"@id":"8708832",
+"info":{"authors":{"author":{"@pid":"97/3669","text":"F. Terry Baker"}},"title":"Structured Programming in a Production Programming Environment.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"2","pages":"241-252","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/Baker75","doi":"10.1109/TSE.1975.6312844","ee":"https://doi.org/10.1109/TSE.1975.6312844","url":"https://dblp.org/rec/journals/tse/Baker75"},
+"url":"URL#8708832"
+},
+{
+"@score":"1",
+"@id":"8708833",
+"info":{"authors":{"author":[{"@pid":"b/VRBasili","text":"Victor R. Basili"},{"@pid":"15/2282","text":"Albert J. Turner"}]},"title":"Iterative Enhancement: A Practical Technique for Software Development.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"4","pages":"390-396","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/BasiliT75","doi":"10.1109/TSE.1975.6312870","ee":"https://doi.org/10.1109/TSE.1975.6312870","url":"https://dblp.org/rec/journals/tse/BasiliT75"},
+"url":"URL#8708833"
+},
+{
+"@score":"1",
+"@id":"8708834",
+"info":{"authors":{"author":[{"@pid":"48/4756","text":"Sanat K. Basu"},{"@pid":"m/JayadevMisra","text":"Jayadev Misra"}]},"title":"Proving Loop Programs.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"76-86","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/BasuM75","doi":"10.1109/TSE.1975.6312822","ee":"https://doi.org/10.1109/TSE.1975.6312822","url":"https://dblp.org/rec/journals/tse/BasuM75"},
+"url":"URL#8708834"
+},
+{
+"@score":"1",
+"@id":"8708835",
+"info":{"authors":{"author":[{"@pid":"48/4756","text":"Sanat K. Basu"},{"@pid":"77/385","text":"Raymond T. Yeh"}]},"title":"Strong Verification of Programs.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"3","pages":"339-346","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/BasuY75","doi":"10.1109/TSE.1975.6312858","ee":"https://doi.org/10.1109/TSE.1975.6312858","url":"https://dblp.org/rec/journals/tse/BasuY75"},
+"url":"URL#8708835"
+},
+{
+"@score":"1",
+"@id":"8708836",
+"info":{"authors":{"author":[{"@pid":"b/BarryWBoehm","text":"Barry W. Boehm"},{"@pid":"73/4127","text":"Robert K. McClean"},{"@pid":"14/3057","text":"D. B. Urfrig"}]},"title":"Some Experience with Automated Aids to the Design of Large-Scale Reliable Software.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"125-133","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/BoehmMU75","doi":"10.1109/TSE.1975.6312826","ee":"https://doi.org/10.1109/TSE.1975.6312826","url":"https://dblp.org/rec/journals/tse/BoehmMU75"},
+"url":"URL#8708836"
+},
+{
+"@score":"1",
+"@id":"8708837",
+"info":{"authors":{"author":[{"@pid":"c/KManiChandy","text":"K. Mani Chandy"},{"@pid":"13/1022","text":"James C. Browne"},{"@pid":"07/4674","text":"Charles W. Dissly"},{"@pid":"64/5521","text":"Werner R. Uhrig"}]},"title":"Analytic Models for Rollback and Recovery Strategies in Data Base Systems.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"100-110","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/ChandyBDU75","doi":"10.1109/TSE.1975.6312824","ee":"https://doi.org/10.1109/TSE.1975.6312824","url":"https://dblp.org/rec/journals/tse/ChandyBDU75"},
+"url":"URL#8708837"
+},
+{
+"@score":"1",
+"@id":"8708838",
+"info":{"authors":{"author":{"@pid":"c/YaohanChu","text":"Yaohan Chu"}},"title":"A Methodology for Software Engineering.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"3","pages":"262-270","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/Chu75","doi":"10.1109/TSE.1975.6312851","ee":"https://doi.org/10.1109/TSE.1975.6312851","url":"https://dblp.org/rec/journals/tse/Chu75"},
+"url":"URL#8708838"
+},
+{
+"@score":"1",
+"@id":"8708839",
+"info":{"authors":{"author":{"@pid":"52/2135","text":"L. M. Culpepper"}},"title":"A System for Reliable Engineering Software.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"2","pages":"174-178","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/Culpepper75","doi":"10.1109/TSE.1975.6312837","ee":"https://doi.org/10.1109/TSE.1975.6312837","url":"https://dblp.org/rec/journals/tse/Culpepper75"},
+"url":"URL#8708839"
+},
+{
+"@score":"1",
+"@id":"8708840",
+"info":{"authors":{"author":{"@pid":"e/AEndres","text":"Albert Endres"}},"title":"An Analysis of Errors and Their Causes in System Programs.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"2","pages":"140-149","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/Endres75","doi":"10.1109/TSE.1975.6312834","ee":"https://doi.org/10.1109/TSE.1975.6312834","url":"https://dblp.org/rec/journals/tse/Endres75"},
+"url":"URL#8708840"
+},
+{
+"@score":"1",
+"@id":"8708841",
+"info":{"authors":{"author":{"@pid":"40/870","text":"Richard E. Fairley"}},"title":"An Experimental Program-Testing Facility.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"4","pages":"350-357","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/Fairley75","doi":"10.1109/TSE.1975.6312864","ee":"https://doi.org/10.1109/TSE.1975.6312864","url":"https://dblp.org/rec/journals/tse/Fairley75"},
+"url":"URL#8708841"
+},
+{
+"@score":"1",
+"@id":"8708842",
+"info":{"authors":{"author":[{"@pid":"g/JohnDGannon","text":"John D. Gannon"},{"@pid":"h/JamesJHorning","text":"James J. Horning"}]},"title":"Language Design for Programming Reliability.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"2","pages":"179-191","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/GannonH75","doi":"10.1109/TSE.1975.6312838","ee":"https://doi.org/10.1109/TSE.1975.6312838","url":"https://dblp.org/rec/journals/tse/GannonH75"},
+"url":"URL#8708842"
+},
+{
+"@score":"1",
+"@id":"8708843",
+"info":{"authors":{"author":[{"@pid":"65/723","text":"Steven M. German"},{"@pid":"31/5520","text":"Ben Wegbreit"}]},"title":"A Synthesizer of Inductive Assertions.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"68-75","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/GermanW75","doi":"10.1109/TSE.1975.6312821","ee":"https://doi.org/10.1109/TSE.1975.6312821","url":"https://dblp.org/rec/journals/tse/GermanW75"},
+"url":"URL#8708843"
+},
+{
+"@score":"1",
+"@id":"8708844",
+"info":{"authors":{"author":[{"@pid":"g/CharlesMGeschke","text":"Charles M. Geschke"},{"@pid":"94/2654","text":"James G. Mitchell"}]},"title":"On the Problem of Uniform References to Data Structures.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"2","pages":"207-219","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/GeschkeM75","doi":"10.1109/TSE.1975.6312841","ee":"https://doi.org/10.1109/TSE.1975.6312841","url":"https://dblp.org/rec/journals/tse/GeschkeM75"},
+"url":"URL#8708844"
+},
+{
+"@score":"1",
+"@id":"8708845",
+"info":{"authors":{"author":[{"@pid":"55/332","text":"Donald I. Good"},{"@pid":"71/5810","text":"Ralph L. London"},{"@pid":"w/WWBledsoe","text":"W. W. Bledsoe"}]},"title":"An Interactive Program Verification System.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"59-67","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/GoodLB75","doi":"10.1109/TSE.1975.6312820","ee":"https://doi.org/10.1109/TSE.1975.6312820","url":"https://dblp.org/rec/journals/tse/GoodLB75"},
+"url":"URL#8708845"
+},
+{
+"@score":"1",
+"@id":"8708846",
+"info":{"authors":{"author":[{"@pid":"181/2396-2","text":"John B. Goodenough 0002"},{"@pid":"96/1719","text":"Susan L. Gerhart"}]},"title":"Toward a Theory of Test Data Selection.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"2","pages":"156-173","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/GoodenoughG75","doi":"10.1109/TSE.1975.6312836","ee":"https://doi.org/10.1109/TSE.1975.6312836","url":"https://dblp.org/rec/journals/tse/GoodenoughG75"},
+"url":"URL#8708846"
+},
+{
+"@score":"1",
+"@id":"8708847",
+"info":{"authors":{"author":{"@pid":"h/PerBrinchHansen","text":"Per Brinch Hansen"}},"title":"The Programming Language Concurrent Pascal.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"2","pages":"199-207","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/Hansen75","doi":"10.1109/TSE.1975.6312840","ee":"https://doi.org/10.1109/TSE.1975.6312840","url":"https://dblp.org/rec/journals/tse/Hansen75"},
+"url":"URL#8708847"
+},
+{
+"@score":"1",
+"@id":"8708848",
+"info":{"authors":{"author":[{"@pid":"97/3951","text":"Karl E. Hewitt"},{"@pid":"90/4931","text":"Brian Cantwell Smith"}]},"title":"Towards a Programming Apprentice.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"26-45","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/HewittS75","doi":"10.1109/TSE.1975.6312818","ee":"https://doi.org/10.1109/TSE.1975.6312818","url":"https://dblp.org/rec/journals/tse/HewittS75"},
+"url":"URL#8708848"
+},
+{
+"@score":"1",
+"@id":"8708849",
+"info":{"authors":{"author":[{"@pid":"81/6303","text":"J. Richard Kane"},{"@pid":"51/247","text":"Stephen S. Yau"}]},"title":"Concurrent Software Fault Detection.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"87-99","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/KaneY75","doi":"10.1109/TSE.1975.6312823","ee":"https://doi.org/10.1109/TSE.1975.6312823","url":"https://dblp.org/rec/journals/tse/KaneY75"},
+"url":"URL#8708849"
+},
+{
+"@score":"1",
+"@id":"8708850",
+"info":{"authors":{"author":[{"@pid":"l/BarbaraLiskov","text":"Barbara H. Liskov"},{"@pid":"80/3689","text":"Stephen N. Zilles"}]},"title":"Specification Techniques for Data Abstractions.","venue":"IEEE Trans. Software Eng.","volume":"1","number":"1","pages":"7-19","year":"1975","type":"Journal Articles","access":"closed","key":"journals/tse/LiskovZ75","doi":"10.1109/TSE.1975.6312816","ee":"https://doi.org/10.1109/TSE.1975.6312816","url":"https://dblp.org/rec/journals/tse/LiskovZ75"},
+"url":"URL#8708850"
+}
+]
+}
+}
+}

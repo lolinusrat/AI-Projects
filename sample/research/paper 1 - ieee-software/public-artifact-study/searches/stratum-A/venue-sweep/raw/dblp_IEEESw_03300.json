@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/software\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"378.30"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4384",
+"@dc":"4384",
+"@oc":"4384",
+"@id":"58109092",
+"text":":facetid:stream:streams/journals/software"
+}
+},
+"hits":{
+"@total":"4384",
+"@computed":"3400",
+"@sent":"100",
+"@first":"3300",
+"hit":[{
+"@score":"1",
+"@id":"8151876",
+"info":{"authors":{"author":{"@pid":"70/4567","text":"Robert S. Oshana"}},"title":"Tailoring Cleanroom for Industrial Use.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"46-55","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Oshana98","doi":"10.1109/52.730840","ee":"https://doi.org/10.1109/52.730840","url":"https://dblp.org/rec/journals/software/Oshana98"},
+"url":"URL#8151876"
+},
+{
+"@score":"1",
+"@id":"8151877",
+"info":{"authors":{"author":{"@pid":"73/1640","text":"Shari Lawrence Pfleeger"}},"title":"The Nature of System Change.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"87-90","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Pfleeger98","doi":"10.1109/52.676964","ee":"https://doi.org/10.1109/52.676964","url":"https://dblp.org/rec/journals/software/Pfleeger98"},
+"url":"URL#8151877"
+},
+{
+"@score":"1",
+"@id":"8151878",
+"info":{"authors":{"author":{"@pid":"93/4227","text":"Michael J. Pont"}},"title":"Soapbox: Why Java is Dangerous.","venue":"IEEE Softw.","volume":"15","number":"1","pages":"20-22","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Pont98","doi":"10.1109/MS.1998.646825","ee":"https://doi.org/10.1109/MS.1998.646825","url":"https://dblp.org/rec/journals/software/Pont98"},
+"url":"URL#8151878"
+},
+{
+"@score":"1",
+"@id":"8151879",
+"info":{"authors":{"author":{"@pid":"03/6201","text":"Roger S. Pressman"}},"title":"Manager: Fear of Trying - The Plight of Rookie Project Managers.","venue":"IEEE Softw.","volume":"15","number":"1","pages":"50-51, 54","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Pressman98","doi":"10.1109/52.646881","ee":"https://doi.org/10.1109/52.646881","url":"https://dblp.org/rec/journals/software/Pressman98"},
+"url":"URL#8151879"
+},
+{
+"@score":"1",
+"@id":"8151880",
+"info":{"authors":{"author":[{"@pid":"03/6201","text":"Roger S. Pressman"},{"@pid":"06/346","text":"Ted G. Lewis"},{"@pid":"a/BenAdida","text":"Ben Adida"},{"@pid":"71/1578","text":"Ellen Ullman"},{"@pid":"66/5399","text":"Tom DeMarco"},{"@pid":"68/1645","text":"Thomas Gilb"},{"@pid":"35/3985","text":"Brent C. Gorda"},{"@pid":"63/1672","text":"Watts S. Humphrey"},{"@pid":"08/3665","text":"Ray Johnson"}]},"title":"Can Internet-Based Applications Be Engineered?","venue":"IEEE Softw.","volume":"15","number":"5","pages":"104-110","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/PressmanLAUDGGHJ98","doi":"10.1109/MS.1998.714869","ee":"https://doi.org/10.1109/MS.1998.714869","url":"https://dblp.org/rec/journals/software/PressmanLAUDGGHJ98"},
+"url":"URL#8151880"
+},
+{
+"@score":"1",
+"@id":"8151881",
+"info":{"authors":{"author":{"@pid":"55/3966","text":"Jarrett Rosenberg"}},"title":"Quality Time: Five Easy Steps to Systematic Data Handling.","venue":"IEEE Softw.","volume":"15","number":"1","pages":"75-77","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Rosenberg98","doi":"10.1109/52.646886","ee":"https://doi.org/10.1109/52.646886","url":"https://dblp.org/rec/journals/software/Rosenberg98"},
+"url":"URL#8151881"
+},
+{
+"@score":"1",
+"@id":"8151882",
+"info":{"authors":{"author":[{"@pid":"75/4670","text":"Spencer Rugaber"},{"@pid":"86/5214","text":"Jim White"}]},"title":"Restoring a Legacy: Lessons Learned.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"28-33","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/RugaberW98","doi":"10.1109/52.687941","ee":"https://doi.org/10.1109/52.687941","url":"https://dblp.org/rec/journals/software/RugaberW98"},
+"url":"URL#8151882"
+},
+{
+"@score":"1",
+"@id":"8151883",
+"info":{"authors":{"author":{"@pid":"26/640","text":"James Sanders"}},"title":"Software Synergies.","venue":"IEEE Softw.","volume":"15","number":"1","pages":"13","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Sanders98","doi":"10.1109/MS.1998.10001","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10001","url":"https://dblp.org/rec/journals/software/Sanders98"},
+"url":"URL#8151883"
+},
+{
+"@score":"1",
+"@id":"8151884",
+"info":{"authors":{"author":{"@pid":"26/640","text":"James Sanders"}},"title":"Opportunities Online: Fact or Fantasy?","venue":"IEEE Softw.","volume":"15","number":"2","pages":"62-64","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Sanders98a","doi":"10.1109/52.663787","ee":"https://doi.org/10.1109/52.663787","url":"https://dblp.org/rec/journals/software/Sanders98a"},
+"url":"URL#8151884"
+},
+{
+"@score":"1",
+"@id":"8151885",
+"info":{"authors":{"author":{"@pid":"26/640","text":"James Sanders"}},"title":"Y2K: Don&apos;t Play It Again, Sam.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"100-102","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Sanders98b","doi":"10.1109/52.676971","ee":"https://doi.org/10.1109/52.676971","url":"https://dblp.org/rec/journals/software/Sanders98b"},
+"url":"URL#8151885"
+},
+{
+"@score":"1",
+"@id":"8151886",
+"info":{"authors":{"author":{"@pid":"26/640","text":"James Sanders"}},"title":"Linux, Open Source, and Software&apos;s Future.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"88-91","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Sanders98c","doi":"10.1109/52.714831","ee":"https://doi.org/10.1109/52.714831","url":"https://dblp.org/rec/journals/software/Sanders98c"},
+"url":"URL#8151886"
+},
+{
+"@score":"1",
+"@id":"8151887",
+"info":{"authors":{"author":{"@pid":"64/3016","text":"Norman F. Schneidewind"}},"title":"How To Evaluate Legacy System Maintenance.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"34-42","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Schneidewind98","doi":"10.1109/52.687942","ee":"https://doi.org/10.1109/52.687942","url":"https://dblp.org/rec/journals/software/Schneidewind98"},
+"url":"URL#8151887"
+},
+{
+"@score":"1",
+"@id":"8151888",
+"info":{"authors":{"author":[{"@pid":"64/3016","text":"Norman F. Schneidewind"},{"@pid":"37/695","text":"Christof Ebert"}]},"title":"Guest Editors&apos; Introduction: Preserve or Redesign Legacy Systems?","venue":"IEEE Softw.","volume":"15","number":"4","pages":"14-17","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/SchneidewindE98","doi":"10.1109/MS.1998.687937","ee":"https://doi.org/10.1109/MS.1998.687937","url":"https://dblp.org/rec/journals/software/SchneidewindE98"},
+"url":"URL#8151888"
+},
+{
+"@score":"1",
+"@id":"8151889",
+"info":{"authors":{"author":{"@pid":"59/3118","text":"Keri Schreiner"}},"title":"In the News.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"107-110","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Schreiner98","doi":"10.1109/MS.1998.10041","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10041","url":"https://dblp.org/rec/journals/software/Schreiner98"},
+"url":"URL#8151889"
+},
+{
+"@score":"1",
+"@id":"8151890",
+"info":{"authors":{"author":{"@pid":"37/6047","text":"James E. Schultz"}},"title":"Managing a Y2K Project - Starting Now.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"63-71","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Schultz98","doi":"10.1109/52.676742","ee":"https://doi.org/10.1109/52.676742","url":"https://dblp.org/rec/journals/software/Schultz98"},
+"url":"URL#8151890"
+},
+{
+"@score":"1",
+"@id":"8151891",
+"info":{"authors":{"author":[{"@pid":"60/6308","text":"Rini van Solingen"},{"@pid":"39/6952","text":"Egon Berghout"},{"@pid":"18/5461","text":"Frank van Latum"}]},"title":"Interrupts: Just a Minute Never Is.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"97-103","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/SolingenBL98","doi":"10.1109/52.714843","ee":"https://doi.org/10.1109/52.714843","url":"https://dblp.org/rec/journals/software/SolingenBL98"},
+"url":"URL#8151891"
+},
+{
+"@score":"1",
+"@id":"8151892",
+"info":{"authors":{"author":{"@pid":"s/DiomidisSpinellis","text":"Diomidis Spinellis"}},"title":"The Computer&apos;s New Clothes.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"14-17","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Spinellis98","doi":"10.1109/MS.1998.10039","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10039","url":"https://dblp.org/rec/journals/software/Spinellis98"},
+"url":"URL#8151892"
+},
+{
+"@score":"1",
+"@id":"8151893",
+"info":{"authors":{"author":[{"@pid":"33/5488","text":"Hee Beng Kuan Tan"},{"@pid":"l/TokWangLing","text":"Tok Wang Ling"}]},"title":"Correct Program Slicing of Database Operations.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"105-112","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/TanL98","doi":"10.1109/52.663794","ee":"https://doi.org/10.1109/52.663794","url":"https://dblp.org/rec/journals/software/TanL98"},
+"url":"URL#8151893"
+},
+{
+"@score":"1",
+"@id":"8151894",
+"info":{"authors":{"author":{"@pid":"41/2","text":"Rob Thomsett"}},"title":"The Year 2000 Bug: A Forgotten Lesson.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"91-93","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Thomsett98","doi":"10.1109/52.687956","ee":"https://doi.org/10.1109/52.687956","url":"https://dblp.org/rec/journals/software/Thomsett98"},
+"url":"URL#8151894"
+},
+{
+"@score":"1",
+"@id":"8151895",
+"info":{"authors":{"author":[{"@pid":"t/JeffTian","text":"Jeff Tian"},{"@pid":"19/5541","text":"Joe Palma"}]},"title":"Analyzing and Improving Reliability: A Tree-Based Approach.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"97-104","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/TianP98","doi":"10.1109/52.663793","ee":"https://doi.org/10.1109/52.663793","url":"https://dblp.org/rec/journals/software/TianP98"},
+"url":"URL#8151895"
+},
+{
+"@score":"1",
+"@id":"8151896",
+"info":{"authors":{"author":{"@pid":"27/5522","text":"Jeffrey M. Voas"}},"title":"COTS Software: The Economical Choice?","venue":"IEEE Softw.","volume":"15","number":"2","pages":"16-19","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Voas98","doi":"10.1109/52.663777","ee":"https://doi.org/10.1109/52.663777","url":"https://dblp.org/rec/journals/software/Voas98"},
+"url":"URL#8151896"
+},
+{
+"@score":"1",
+"@id":"8151897",
+"info":{"authors":{"author":{"@pid":"27/5522","text":"Jeffrey M. Voas"}},"title":"Maintaining Component-Based Systems.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"22-27","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Voas98a","doi":"10.1109/52.687940","ee":"https://doi.org/10.1109/52.687940","url":"https://dblp.org/rec/journals/software/Voas98a"},
+"url":"URL#8151897"
+},
+{
+"@score":"1",
+"@id":"8151898",
+"info":{"authors":{"author":[{"@pid":"68/1885-2","text":"Klaus Weidenhaupt 0002"},{"@pid":"p/KlausPohl","text":"Klaus Pohl"},{"@pid":"j/MatthiasJarke","text":"Matthias Jarke"},{"@pid":"58/5036","text":"Peter Haumer"}]},"title":"Scenarios in System Development: Current Practice.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"34-45","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/WeidenhauptPJH98","doi":"10.1109/52.663783","ee":"https://doi.org/10.1109/52.663783","url":"https://dblp.org/rec/journals/software/WeidenhauptPJH98"},
+"url":"URL#8151898"
+},
+{
+"@score":"1",
+"@id":"8151899",
+"info":{"authors":{"author":{"@pid":"20/456","text":"Mark Weisz"}},"title":"Dilbert University.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"18-22","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Weisz98","doi":"10.1109/52.714615","ee":"https://doi.org/10.1109/52.714615","url":"https://dblp.org/rec/journals/software/Weisz98"},
+"url":"URL#8151899"
+},
+{
+"@score":"1",
+"@id":"8151900",
+"info":{"authors":{"author":{"@pid":"55/1672","text":"Elaine J. Weyuker"}},"title":"Testing Component-Based Software: A Cautionary Tale.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"54-59","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Weyuker98","doi":"10.1109/52.714817","ee":"https://doi.org/10.1109/52.714817","url":"https://dblp.org/rec/journals/software/Weyuker98"},
+"url":"URL#8151900"
+},
+{
+"@score":"1",
+"@id":"8151901",
+"info":{"authors":{"author":{"@pid":"21/3960","text":"Karl E. Wiegers"}},"title":"Read My Lips: No New Models!","venue":"IEEE Softw.","volume":"15","number":"5","pages":"10-13","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Wiegers98","doi":"10.1109/52.714607","ee":"https://doi.org/10.1109/52.714607","url":"https://dblp.org/rec/journals/software/Wiegers98"},
+"url":"URL#8151901"
+},
+{
+"@score":"1",
+"@id":"8151902",
+"info":{"authors":{"author":{"@pid":"15/5795","text":"Richard Wiener"}},"title":"Watch Your Language!","venue":"IEEE Softw.","volume":"15","number":"3","pages":"55-56","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Wiener98","doi":"10.1109/52.676738","ee":"https://doi.org/10.1109/52.676738","url":"https://dblp.org/rec/journals/software/Wiener98"},
+"url":"URL#8151902"
+},
+{
+"@score":"1",
+"@id":"8151903",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"4","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98","doi":"10.1109/MS.1998.10009","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10009","url":"https://dblp.org/rec/journals/software/Y98"},
+"url":"URL#8151903"
+},
+{
+"@score":"1",
+"@id":"8151904",
+"info":{"title":"Alan Kay: Inventing the Future.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"22-24","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98a","doi":"10.1109/MS.1998.10013","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10013","url":"https://dblp.org/rec/journals/software/Y98a"},
+"url":"URL#8151904"
+},
+{
+"@score":"1",
+"@id":"8151905",
+"info":{"title":"In the News.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"116-118","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98b","doi":"10.1109/MS.1998.10011","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10011","url":"https://dblp.org/rec/journals/software/Y98b"},
+"url":"URL#8151905"
+},
+{
+"@score":"1",
+"@id":"8151906",
+"info":{"title":"Bookshelf.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"120-122","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98c","doi":"10.1109/MS.1998.10010","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10010","url":"https://dblp.org/rec/journals/software/Y98c"},
+"url":"URL#8151906"
+},
+{
+"@score":"1",
+"@id":"8151907",
+"info":{"title":"Products for Practitioners.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"124-126","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98d","doi":"10.1109/MS.1998.663798","ee":"https://doi.org/10.1109/MS.1998.663798","url":"https://dblp.org/rec/journals/software/Y98d"},
+"url":"URL#8151907"
+},
+{
+"@score":"1",
+"@id":"8151908",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"4","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98e","doi":"10.1109/MS.1998.10015","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10015","url":"https://dblp.org/rec/journals/software/Y98e"},
+"url":"URL#8151908"
+},
+{
+"@score":"1",
+"@id":"8151909",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"10-14","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98f","doi":"10.1109/MS.1998.10016","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10016","url":"https://dblp.org/rec/journals/software/Y98f"},
+"url":"URL#8151909"
+},
+{
+"@score":"1",
+"@id":"8151910",
+"info":{"title":"Interview with Ellen Ullman: Of Machines, Methods, and Madness.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"42-45","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98g","doi":"10.1109/MS.1998.676733","ee":"https://doi.org/10.1109/MS.1998.676733","url":"https://dblp.org/rec/journals/software/Y98g"},
+"url":"URL#8151910"
+},
+{
+"@score":"1",
+"@id":"8151911",
+"info":{"title":"In the News.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"108-110","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98h","doi":"10.1109/MS.1998.10017","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10017","url":"https://dblp.org/rec/journals/software/Y98h"},
+"url":"URL#8151911"
+},
+{
+"@score":"1",
+"@id":"8151912",
+"info":{"title":"Products for Practitioners.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"111-112","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98i","doi":"10.1109/MS.1998.10020","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10020","url":"https://dblp.org/rec/journals/software/Y98i"},
+"url":"URL#8151912"
+},
+{
+"@score":"1",
+"@id":"8151913",
+"info":{"title":"Bookshelf.","venue":"IEEE Softw.","volume":"15","number":"3","pages":"115-118","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98j","doi":"10.1109/MS.1998.10018","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10018","url":"https://dblp.org/rec/journals/software/Y98j"},
+"url":"URL#8151913"
+},
+{
+"@score":"1",
+"@id":"8151914",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"4","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98k","doi":"10.1109/MS.1998.10022","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10022","url":"https://dblp.org/rec/journals/software/Y98k"},
+"url":"URL#8151914"
+},
+{
+"@score":"1",
+"@id":"8151915",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"10-13","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98l","doi":"10.1109/MS.1998.10021","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10021","url":"https://dblp.org/rec/journals/software/Y98l"},
+"url":"URL#8151915"
+},
+{
+"@score":"1",
+"@id":"8151916",
+"info":{"title":"In the News.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"79-82","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98m","doi":"10.1109/MS.1998.10023","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10023","url":"https://dblp.org/rec/journals/software/Y98m"},
+"url":"URL#8151916"
+},
+{
+"@score":"1",
+"@id":"8151917",
+"info":{"title":"Products for Practitioners.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"83-85","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98n","doi":"10.1109/MS.1998.10025","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10025","url":"https://dblp.org/rec/journals/software/Y98n"},
+"url":"URL#8151917"
+},
+{
+"@score":"1",
+"@id":"8151918",
+"info":{"title":"Bookshelf.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"87-90","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98o","doi":"10.1109/MS.1998.10024","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10024","url":"https://dblp.org/rec/journals/software/Y98o"},
+"url":"URL#8151918"
+},
+{
+"@score":"1",
+"@id":"8151919",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"4","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98p","doi":"10.1109/MS.1998.10029","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10029","url":"https://dblp.org/rec/journals/software/Y98p"},
+"url":"URL#8151919"
+},
+{
+"@score":"1",
+"@id":"8151920",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"6-9","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98q","doi":"10.1109/MS.1998.10027","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10027","url":"https://dblp.org/rec/journals/software/Y98q"},
+"url":"URL#8151920"
+},
+{
+"@score":"1",
+"@id":"8151921",
+"info":{"title":"Focus on Components.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"111-112","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98r","doi":"10.1109/MS.1998.10026","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10026","url":"https://dblp.org/rec/journals/software/Y98r"},
+"url":"URL#8151921"
+},
+{
+"@score":"1",
+"@id":"8151922",
+"info":{"title":"Bookshelf.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"115-118","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98s","doi":"10.1109/MS.1998.10030","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10030","url":"https://dblp.org/rec/journals/software/Y98s"},
+"url":"URL#8151922"
+},
+{
+"@score":"1",
+"@id":"8151923",
+"info":{"title":"In the News.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"119-125","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98t","doi":"10.1109/MS.1998.10031","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10031","url":"https://dblp.org/rec/journals/software/Y98t"},
+"url":"URL#8151923"
+},
+{
+"@score":"1",
+"@id":"8151924",
+"info":{"title":"Article Summaries.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"4","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98u","doi":"10.1109/MS.1998.10036","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10036","url":"https://dblp.org/rec/journals/software/Y98u"},
+"url":"URL#8151924"
+},
+{
+"@score":"1",
+"@id":"8151925",
+"info":{"title":"Thanks to Our 1998 Referees.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"105-106","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98v","doi":"10.1109/MS.1998.10033","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10033","url":"https://dblp.org/rec/journals/software/Y98v"},
+"url":"URL#8151925"
+},
+{
+"@score":"1",
+"@id":"8151926",
+"info":{"title":"Focus on Microsoft.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"111-112","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98w","doi":"10.1109/MS.1998.10043","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10043","url":"https://dblp.org/rec/journals/software/Y98w"},
+"url":"URL#8151926"
+},
+{
+"@score":"1",
+"@id":"8151927",
+"info":{"title":"Bookshelf.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"124-126","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Y98x","doi":"10.1109/MS.1998.10034","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10034","url":"https://dblp.org/rec/journals/software/Y98x"},
+"url":"URL#8151927"
+},
+{
+"@score":"1",
+"@id":"8151928",
+"info":{"authors":{"author":{"@pid":"49/1921","text":"Tsuneo Yamaura"}},"title":"Why Johnny Can&apos;t Test.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"113-115","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Yamaura98","doi":"10.1109/52.663795","ee":"https://doi.org/10.1109/52.663795","url":"https://dblp.org/rec/journals/software/Yamaura98"},
+"url":"URL#8151928"
+},
+{
+"@score":"1",
+"@id":"8151929",
+"info":{"authors":{"author":{"@pid":"49/1921","text":"Tsuneo Yamaura"}},"title":"How to Design Practical Test Cases.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"30-36","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Yamaura98a","doi":"10.1109/52.730835","ee":"https://doi.org/10.1109/52.730835","url":"https://dblp.org/rec/journals/software/Yamaura98a"},
+"url":"URL#8151929"
+},
+{
+"@score":"1",
+"@id":"8151930",
+"info":{"authors":{"author":{"@pid":"14/4816","text":"Edward Yourdon"}},"title":"A Tale of Two Futures.","venue":"IEEE Softw.","volume":"15","number":"1","pages":"23-29","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Yourdon98","doi":"10.1109/52.646826","ee":"https://doi.org/10.1109/52.646826","url":"https://dblp.org/rec/journals/software/Yourdon98"},
+"url":"URL#8151930"
+},
+{
+"@score":"1",
+"@id":"8151931",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"10-12","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Z98","doi":"10.1109/MS.1998.10012","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10012","url":"https://dblp.org/rec/journals/software/Z98"},
+"url":"URL#8151931"
+},
+{
+"@score":"1",
+"@id":"8151932",
+"info":{"title":"Letters.","venue":"IEEE Softw.","volume":"15","number":"6","pages":"6","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Z98a","doi":"10.1109/MS.1998.10042","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1998.10042","url":"https://dblp.org/rec/journals/software/Z98a"},
+"url":"URL#8151932"
+},
+{
+"@score":"1",
+"@id":"8151933",
+"info":{"authors":{"author":[{"@pid":"z/PamelaZave","text":"Pamela Zave"},{"@pid":"92/1629-1","text":"Michael Jackson 0001"}]},"title":"A Component-Based Approach to Telecommunication Software.","venue":"IEEE Softw.","volume":"15","number":"5","pages":"70-78","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/ZaveJ98","doi":"10.1109/52.714823","ee":"https://doi.org/10.1109/52.714823","url":"https://dblp.org/rec/journals/software/ZaveJ98"},
+"url":"URL#8151933"
+},
+{
+"@score":"1",
+"@id":"8151934",
+"info":{"authors":{"author":{"@pid":"95/5996","text":"Nicholas Zvegintzov"}},"title":"Frequently Begged Questions and How to Answer Them.","venue":"IEEE Softw.","volume":"15","number":"2","pages":"93-96","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Zvegintzov98","doi":"10.1109/52.663792","ee":"https://doi.org/10.1109/52.663792","url":"https://dblp.org/rec/journals/software/Zvegintzov98"},
+"url":"URL#8151934"
+},
+{
+"@score":"1",
+"@id":"8151935",
+"info":{"authors":{"author":{"@pid":"95/5996","text":"Nicholas Zvegintzov"}},"title":"Counterpoint: Software Should Live Longer.","venue":"IEEE Softw.","volume":"15","number":"4","pages":"19","year":"1998","type":"Journal Articles","access":"closed","key":"journals/software/Zvegintzov98a","doi":"10.1109/52.687939","ee":"https://doi.org/10.1109/52.687939","url":"https://dblp.org/rec/journals/software/Zvegintzov98a"},
+"url":"URL#8151935"
+},
+{
+"@score":"1",
+"@id":"8214926",
+"info":{"authors":{"author":[{"@pid":"50/3927","text":"James P. Anderson"},{"@pid":"68/1213","text":"Sheila Brand"},{"@pid":"46/6786","text":"Li Gong"},{"@pid":"h/THaigh","text":"Thomas Haigh"},{"@pid":"99/2021","text":"Steven B. Lipner"},{"@pid":"66/3816","text":"Teresa F. Lunt"},{"@pid":"91/4509","text":"Ruth Nelson"},{"@pid":"07/6651","text":"William Neugent"},{"@pid":"13/767","text":"Hilarie K. Orman"},{"@pid":"42/1014","text":"Marcus J. Ranum"},{"@pid":"65/3376","text":"Roger R. Schell"},{"@pid":"s/EugeneHSpafford","text":"Eugene H. Spafford"}]},"title":"Firewalls: An Expert Roundtable.","venue":"IEEE Softw.","volume":"14","number":"5","pages":"60-66","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/AndersonBGHLLNNORSS97","doi":"10.1109/52.605932","ee":"https://doi.org/10.1109/52.605932","url":"https://dblp.org/rec/journals/software/AndersonBGHLLNNORSS97"},
+"url":"URL#8214926"
+},
+{
+"@score":"1",
+"@id":"8214927",
+"info":{"authors":{"author":{"@pid":"69/490","text":"James Bach"}},"title":"Point: SE Education: We&apos;re on Our Own.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"26-28","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Bach97","doi":"10.1109/52.636592","ee":"https://doi.org/10.1109/52.636592","url":"https://dblp.org/rec/journals/software/Bach97"},
+"url":"URL#8214927"
+},
+{
+"@score":"1",
+"@id":"8214928",
+"info":{"authors":{"author":[{"@pid":"75/3614","text":"Kathy Beckman"},{"@pid":"71/2669","text":"Neal S. Coulter"},{"@pid":"59/4737","text":"Soheil Khajenoori"},{"@pid":"91/4770","text":"Nancy R. Mead"}]},"title":"Collaborations: Closing the Industry-Academia Gap.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"49-57","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/BeckmanCKM97","doi":"10.1109/52.636668","ee":"https://doi.org/10.1109/52.636668","url":"https://dblp.org/rec/journals/software/BeckmanCKM97"},
+"url":"URL#8214928"
+},
+{
+"@score":"1",
+"@id":"8214929",
+"info":{"authors":{"author":{"@pid":"75/6380","text":"Boris Beizer"}},"title":"Soapbox: Cleanroom Process Model: A Critical Examination.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"14-16","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Beizer97","doi":"10.1109/52.582968","ee":"https://doi.org/10.1109/52.582968","url":"https://dblp.org/rec/journals/software/Beizer97"},
+"url":"URL#8214929"
+},
+{
+"@score":"1",
+"@id":"8214930",
+"info":{"authors":{"author":{"@pid":"13/6138","text":"Robert V. Binder"}},"title":"Quality Time: Can A Manufacturing Quality Model Work for Software?","venue":"IEEE Softw.","volume":"14","number":"5","pages":"101-105","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Binder97","doi":"10.1109/52.605937","ee":"https://doi.org/10.1109/52.605937","url":"https://dblp.org/rec/journals/software/Binder97"},
+"url":"URL#8214930"
+},
+{
+"@score":"1",
+"@id":"8214931",
+"info":{"authors":{"author":{"@pid":"23/3332","text":"Maarten Boasson"}},"title":"Insider: The Foolishness of Fashion.","venue":"IEEE Softw.","volume":"14","number":"4","pages":"18","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Boasson97","doi":"10.1109/MS.1997.595878","ee":"https://doi.org/10.1109/MS.1997.595878","url":"https://dblp.org/rec/journals/software/Boasson97"},
+"url":"URL#8214931"
+},
+{
+"@score":"1",
+"@id":"8214932",
+"info":{"authors":{"author":[{"@pid":"b/BarryWBoehm","text":"Barry W. Boehm"},{"@pid":"66/5399","text":"Tom DeMarco"}]},"title":"Guest Editors&apos; Introduction: Software Risk Management.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"17-19","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/BoehmD97","doi":"10.1109/MS.1997.589225","ee":"https://doi.org/10.1109/MS.1997.589225","url":"https://dblp.org/rec/journals/software/BoehmD97"},
+"url":"URL#8214932"
+},
+{
+"@score":"1",
+"@id":"8214933",
+"info":{"authors":{"author":{"@pid":"35/5211","text":"Marvin J. Carr"}},"title":"Counterpoint: Risk Management May Not Be for Everyone.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"21-24","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Carr97","doi":"10.1109/MS.1997.589227","ee":"https://doi.org/10.1109/MS.1997.589227","url":"https://dblp.org/rec/journals/software/Carr97"},
+"url":"URL#8214933"
+},
+{
+"@score":"1",
+"@id":"8214934",
+"info":{"authors":{"author":[{"@pid":"79/3772","text":"Robert N. Charette"},{"@pid":"23/1502","text":"Kevin MacG. Adams"},{"@pid":"82/6547","text":"Mary B. White"}]},"title":"Managing Risk in Software Maintenance.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"43-50","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/CharetteAW97","doi":"10.1109/52.589232","ee":"https://doi.org/10.1109/52.589232","url":"https://dblp.org/rec/journals/software/CharetteAW97"},
+"url":"URL#8214934"
+},
+{
+"@score":"1",
+"@id":"8214935",
+"info":{"authors":{"author":{"@pid":"73/909","text":"Robert Cochran"}},"title":"Insider: The Mousetrap Paradigm.","venue":"IEEE Softw.","volume":"14","number":"5","pages":"26","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Cochran97","doi":"10.1109/MS.1997.605927","ee":"https://doi.org/10.1109/MS.1997.605927","url":"https://dblp.org/rec/journals/software/Cochran97"},
+"url":"URL#8214935"
+},
+{
+"@score":"1",
+"@id":"8214936",
+"info":{"authors":{"author":[{"@pid":"57/6808","text":"Edmund H. Conrow"},{"@pid":"90/2524","text":"Patricia S. Shishido"}]},"title":"Implementing Risk Management on Software Intensive Projects.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"83-89","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/ConrowS97","doi":"10.1109/52.589242","ee":"https://doi.org/10.1109/52.589242","url":"https://dblp.org/rec/journals/software/ConrowS97"},
+"url":"URL#8214936"
+},
+{
+"@score":"1",
+"@id":"8214937",
+"info":{"authors":{"author":{"@pid":"c/JCoplien","text":"James Coplien"}},"title":"Idioms And Patterns As Architectural Literature.","venue":"IEEE Softw.","volume":"14","number":"1","pages":"36-42","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Coplien97","doi":"10.1109/52.566426","ee":"https://doi.org/10.1109/52.566426","url":"https://dblp.org/rec/journals/software/Coplien97"},
+"url":"URL#8214937"
+},
+{
+"@score":"1",
+"@id":"8214938",
+"info":{"authors":{"author":{"@pid":"57/3595","text":"Brad Cox"}},"title":"Manager: Superdistribution and the Economics of Bits.","venue":"IEEE Softw.","volume":"14","number":"1","pages":"22-24","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Cox97","doi":"10.1109/52.566422","ee":"https://doi.org/10.1109/52.566422","url":"https://dblp.org/rec/journals/software/Cox97"},
+"url":"URL#8214938"
+},
+{
+"@score":"1",
+"@id":"8214939",
+"info":{"authors":{"author":{"@pid":"68/2663","text":"Karl Dakin"}},"title":"Softlaw: What If There Were No Software Piracy?","venue":"IEEE Softw.","volume":"14","number":"1","pages":"20-21","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Dakin97","doi":"10.1109/52.566421","ee":"https://doi.org/10.1109/52.566421","url":"https://dblp.org/rec/journals/software/Dakin97"},
+"url":"URL#8214939"
+},
+{
+"@score":"1",
+"@id":"8214940",
+"info":{"authors":{"author":{"@pid":"68/2663","text":"Karl Dakin"}},"title":"Softlaw: Software &quot;Engineer&quot;? Time Will Tell.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"105-106","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Dakin97a","doi":"10.1109/52.589248","ee":"https://doi.org/10.1109/52.589248","url":"https://dblp.org/rec/journals/software/Dakin97a"},
+"url":"URL#8214940"
+},
+{
+"@score":"1",
+"@id":"8214941",
+"info":{"authors":{"author":[{"@pid":"d/PWDart","text":"Philip W. Dart"},{"@pid":"31/4310","text":"Lorraine Johnston"},{"@pid":"28/658","text":"Cameron Schmidt"},{"@pid":"41/4303","text":"Liz Sonenberg"}]},"title":"Developing an Accredited Software Engineering Program.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"66-70","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/DartJSS97","doi":"10.1109/52.636671","ee":"https://doi.org/10.1109/52.636671","url":"https://dblp.org/rec/journals/software/DartJSS97"},
+"url":"URL#8214941"
+},
+{
+"@score":"1",
+"@id":"8214942",
+"info":{"authors":{"author":{"@pid":"43/266","text":"Alan M. Davis"}},"title":"From the Editor: Why Build Software?","venue":"IEEE Softw.","volume":"14","number":"1","pages":"4-5","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Davis97","doi":"10.1109/MS.1997.10001","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1997.10001","url":"https://dblp.org/rec/journals/software/Davis97"},
+"url":"URL#8214942"
+},
+{
+"@score":"1",
+"@id":"8214943",
+"info":{"authors":{"author":{"@pid":"43/266","text":"Alan M. Davis"}},"title":"From The Editor: Words of Wisdom.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"4-8","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Davis97a","doi":"10.1109/MS.1997.10008","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1997.10008","url":"https://dblp.org/rec/journals/software/Davis97a"},
+"url":"URL#8214943"
+},
+{
+"@score":"1",
+"@id":"8214944",
+"info":{"authors":{"author":{"@pid":"43/266","text":"Alan M. Davis"}},"title":"From the Editor: Software&apos;s Future Is in the Cards.","venue":"IEEE Softw.","volume":"14","number":"4","pages":"4","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Davis97b","doi":"10.1109/MS.1997.10013","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1997.10013","url":"https://dblp.org/rec/journals/software/Davis97b"},
+"url":"URL#8214944"
+},
+{
+"@score":"1",
+"@id":"8214945",
+"info":{"authors":{"author":{"@pid":"43/266","text":"Alan M. Davis"}},"title":"From The Editor: Between Scylla and Charybdis.","venue":"IEEE Softw.","volume":"14","number":"5","pages":"5-6","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Davis97c","doi":"10.1109/MS.1997.10018","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1997.10018","url":"https://dblp.org/rec/journals/software/Davis97c"},
+"url":"URL#8214945"
+},
+{
+"@score":"1",
+"@id":"8214946",
+"info":{"authors":{"author":{"@pid":"43/266","text":"Alan M. Davis"}},"title":"From the Editor: Making a Mark on the World.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"4-6","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Davis97d","doi":"10.1109/MS.1997.10022","ee":"http://doi.ieeecomputersociety.org/10.1109/MS.1997.10022","url":"https://dblp.org/rec/journals/software/Davis97d"},
+"url":"URL#8214946"
+},
+{
+"@score":"1",
+"@id":"8214947",
+"info":{"authors":{"author":[{"@pid":"85/7193","text":"Ray J. Dawson"},{"@pid":"38/5485","text":"Ron W. Newsham"}]},"title":"Introducing Software Engineers to the Real World.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"37-43","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/DawsonN97","doi":"10.1109/52.636640","ee":"https://doi.org/10.1109/52.636640","url":"https://dblp.org/rec/journals/software/DawsonN97"},
+"url":"URL#8214947"
+},
+{
+"@score":"1",
+"@id":"8214948",
+"info":{"authors":{"author":[{"@pid":"50/404","text":"Michael Diaz"},{"@pid":"34/251","text":"Joseph Sligo"}]},"title":"How Software Process Improvement Helped Motorola.","venue":"IEEE Softw.","volume":"14","number":"5","pages":"75-81","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/DiazS97","doi":"10.1109/52.605934","ee":"https://doi.org/10.1109/52.605934","url":"https://dblp.org/rec/journals/software/DiazS97"},
+"url":"URL#8214948"
+},
+{
+"@score":"1",
+"@id":"8214949",
+"info":{"authors":{"author":[{"@pid":"37/695","text":"Christof Ebert"},{"@pid":"68/3747","text":"Tomoo Matsubara"},{"@pid":"54/5408","text":"Todd Webb"},{"@pid":"98/6514","text":"Mauro Pezzè"},{"@pid":"23/5446","text":"Olav W. Bertelsen"}]},"title":"The Road to Maturity: Navigating Between Craft and Science.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"77-82","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/EbertMWPB97","doi":"10.1109/52.636674","ee":"https://doi.org/10.1109/52.636674","url":"https://dblp.org/rec/journals/software/EbertMWPB97"},
+"url":"URL#8214949"
+},
+{
+"@score":"1",
+"@id":"8214950",
+"info":{"authors":{"author":{"@pid":"01/5198","text":"Michael Feord"}},"title":"Toolbox: Testing for Millennium Risk Management.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"126-133","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Feord97","doi":"10.1109/52.589256","ee":"https://doi.org/10.1109/52.589256","url":"https://dblp.org/rec/journals/software/Feord97"},
+"url":"URL#8214950"
+},
+{
+"@score":"1",
+"@id":"8214951",
+"info":{"authors":{"author":[{"@pid":"f/ColinJFidge","text":"Colin J. Fidge"},{"@pid":"57/1444","text":"Peter Kearney"},{"@pid":"43/3091","text":"Mark Utting"}]},"title":"A Formal Method for Building Concurrent Real-Time Software.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"99-106","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/FidgeKU97","doi":"10.1109/52.582979","ee":"https://doi.org/10.1109/52.582979","url":"https://dblp.org/rec/journals/software/FidgeKU97"},
+"url":"URL#8214951"
+},
+{
+"@score":"1",
+"@id":"8214952",
+"info":{"authors":{"author":{"@pid":"39/2045","text":"Gene Forte"}},"title":"Manager: Managing Change for Rapid Development.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"120-122","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Forte97","doi":"10.1109/52.582982","ee":"https://doi.org/10.1109/52.582982","url":"https://dblp.org/rec/journals/software/Forte97"},
+"url":"URL#8214952"
+},
+{
+"@score":"1",
+"@id":"8214953",
+"info":{"authors":{"author":{"@pid":"86/6189","text":"Sean Furey"}},"title":"Point: Why We Should Use Function Points.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"28-30","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Furey97","doi":"10.1109/52.582971","ee":"https://doi.org/10.1109/52.582971","url":"https://dblp.org/rec/journals/software/Furey97"},
+"url":"URL#8214953"
+},
+{
+"@score":"1",
+"@id":"8214954",
+"info":{"authors":{"author":[{"@pid":"12/3130","text":"Paul R. Garvey"},{"@pid":"01/5573","text":"Douglas J. Phair"},{"@pid":"44/2400","text":"John A. Wilson"}]},"title":"An Information Architecture for Risk Assessment and Management.","venue":"IEEE Softw.","volume":"14","number":"3","pages":"25-34","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/GarveyPW97","doi":"10.1109/MS.1997.589228","ee":"https://doi.org/10.1109/MS.1997.589228","url":"https://dblp.org/rec/journals/software/GarveyPW97"},
+"url":"URL#8214954"
+},
+{
+"@score":"1",
+"@id":"8214955",
+"info":{"authors":{"author":{"@pid":"23/4277","text":"Robert L. Glass"}},"title":"Soapbox: Telling Good Numbers from Bad Ones.","venue":"IEEE Softw.","volume":"14","number":"4","pages":"15-17","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Glass97","doi":"10.1109/MS.1997.595876","ee":"https://doi.org/10.1109/MS.1997.595876","url":"https://dblp.org/rec/journals/software/Glass97"},
+"url":"URL#8214955"
+},
+{
+"@score":"1",
+"@id":"8214956",
+"info":{"authors":{"author":{"@pid":"34/5705","text":"Wayne D. Gray"}},"title":"Discount Usability - Point: Who Ya Gonna Call? You&apos;re on Your Own.","venue":"IEEE Softw.","volume":"14","number":"4","pages":"26-28","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Gray97","doi":"10.1109/52.595891","ee":"https://doi.org/10.1109/52.595891","url":"https://dblp.org/rec/journals/software/Gray97"},
+"url":"URL#8214956"
+},
+{
+"@score":"1",
+"@id":"8214957",
+"info":{"authors":{"author":[{"@pid":"69/3214","text":"Tracy Hall"},{"@pid":"25/266","text":"Norman E. Fenton"}]},"title":"Implementing Effective Software Metrics Programs.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"55-65","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/HallF97","doi":"10.1109/52.582975","ee":"https://doi.org/10.1109/52.582975","url":"https://dblp.org/rec/journals/software/HallF97"},
+"url":"URL#8214957"
+},
+{
+"@score":"1",
+"@id":"8214958",
+"info":{"authors":{"author":{"@pid":"57/4724","text":"Les Hatton"}},"title":"Reexamining the Fault Density-Component Size Connection.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"89-97","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Hatton97","doi":"10.1109/52.582978","ee":"https://doi.org/10.1109/52.582978","url":"https://dblp.org/rec/journals/software/Hatton97"},
+"url":"URL#8214958"
+},
+{
+"@score":"1",
+"@id":"8214959",
+"info":{"authors":{"author":{"@pid":"57/4724","text":"Les Hatton"}},"title":"N-Version Design vs. One Good Version.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"71-76","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Hatton97a","doi":"10.1109/52.636672","ee":"https://doi.org/10.1109/52.636672","url":"https://dblp.org/rec/journals/software/Hatton97a"},
+"url":"URL#8214959"
+},
+{
+"@score":"1",
+"@id":"8214960",
+"info":{"authors":{"author":{"@pid":"45/5440","text":"Brian Henderson-Sellers"}},"title":"Manager: OO Project Management: The Need for Process.","venue":"IEEE Softw.","volume":"14","number":"4","pages":"96-97","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Henderson-Sellers97","doi":"10.1109/MS.1997.595965","ee":"https://doi.org/10.1109/MS.1997.595965","url":"https://dblp.org/rec/journals/software/Henderson-Sellers97"},
+"url":"URL#8214960"
+},
+{
+"@score":"1",
+"@id":"8214961",
+"info":{"authors":{"author":{"@pid":"09/3217","text":"Thomas B. Hilburn"}},"title":"SE Education: A Modest Proposal.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"44-48","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Hilburn97","doi":"10.1109/52.636650","ee":"https://doi.org/10.1109/52.636650","url":"https://dblp.org/rec/journals/software/Hilburn97"},
+"url":"URL#8214961"
+},
+{
+"@score":"1",
+"@id":"8214962",
+"info":{"authors":{"author":[{"@pid":"38/3967","text":"Nayeem Islam"},{"@pid":"42/514","text":"Rangachari Anand"},{"@pid":"45/576","text":"Trent Jaeger"},{"@pid":"62/6198","text":"Josyula R. Rao"}]},"title":"A Flexible Security System for Using Internet Content.","venue":"IEEE Softw.","volume":"14","number":"5","pages":"52-59","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/IslamAJR97","doi":"10.1109/52.605931","ee":"https://doi.org/10.1109/52.605931","url":"https://dblp.org/rec/journals/software/IslamAJR97"},
+"url":"URL#8214962"
+},
+{
+"@score":"1",
+"@id":"8214963",
+"info":{"authors":{"author":{"@pid":"38/5312","text":"Robin Jeffries"}},"title":"Interface: Designing Interfaces for Programmers.","venue":"IEEE Softw.","volume":"14","number":"6","pages":"89-91","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/Jeffries97","doi":"10.1109/52.636683","ee":"https://doi.org/10.1109/52.636683","url":"https://dblp.org/rec/journals/software/Jeffries97"},
+"url":"URL#8214963"
+},
+{
+"@score":"1",
+"@id":"8214964",
+"info":{"authors":{"author":[{"@pid":"22/3759","text":"Cem Kaner"},{"@pid":"54/1499","text":"Brian Lawrence"}]},"title":"Softlaw: UCC Changes Pose Problems for Developers.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"139-142","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/KanerL97","doi":"10.1109/52.582987","ee":"https://doi.org/10.1109/52.582987","url":"https://dblp.org/rec/journals/software/KanerL97"},
+"url":"URL#8214964"
+},
+{
+"@score":"1",
+"@id":"8214965",
+"info":{"authors":{"author":[{"@pid":"20/2895","text":"Karama Kanoun"},{"@pid":"k/MohamedKaaniche","text":"Mohamed Kaâniche"},{"@pid":"36/6058","text":"Jean-Claude Laprie"}]},"title":"Qualitative and Quantitative Reliability Assessment.","venue":"IEEE Softw.","volume":"14","number":"2","pages":"77-87","year":"1997","type":"Journal Articles","access":"closed","key":"journals/software/KanounKL97","doi":"10.1109/52.582977","ee":"https://doi.org/10.1109/52.582977","url":"https://dblp.org/rec/journals/software/KanounKL97"},
+"url":"URL#8214965"
+}
+]
+}
+}
+}

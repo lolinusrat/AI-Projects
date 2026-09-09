@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Journal &mdash; Distributed Reasoning Research Notes</title>
+<style>
+  :root {
+    --bg: #101114; --surface: #16181e; --surface-2: #1b1f27;
+    --border: #262c38; --border-2: #333b4a;
+    --ink: #e8edf4; --ink-2: #a9b4c4; --ink-3: #798495;
+    --accent: #3fa7f0; --accent-2: #6fd2fa; --steel: #2c5486;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff; --surface: #f7f9fc; --surface-2: #eef2f8;
+      --border: #dde4ee; --border-2: #c6d1e0;
+      --ink: #0b1736; --ink-2: #46536b; --ink-3: #6b7789;
+      --accent: #1d6fe0; --accent-2: #2563eb; --steel: #8fa9cf;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.65 var(--sans); padding-bottom: 80px;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 44px 0 30px;
+  }
+  h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+  .sub {
+    color: var(--ink); font-size: clamp(16px, 2.2vw, 20px);
+    margin: 14px 0 0; max-width: 68ch; font-weight: 600;
+  }
+  .sub2 { color: var(--ink-2); font-size: clamp(14px, 1.9vw, 17px); margin: 7px 0 0; max-width: 70ch; font-weight: 400; }
+
+  .tabbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  .tablist { display: flex; gap: 2px; overflow-x: auto; max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .tablist button {
+    flex: none; appearance: none; border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-3); font: 600 13.5px/1 var(--sans);
+    padding: 15px 14px; cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+  .tablist button:hover { color: var(--ink); }
+  .tablist button[aria-selected="true"] {
+    color: var(--accent); border-bottom-color: var(--accent);
+  }
+  .tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .panel { display: none; padding-top: 38px; }
+  .panel.is-active { display: block; }
+
+  h2 { font-size: 23px; letter-spacing: -0.01em; margin: 0 0 6px; }
+  h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-3); margin: 42px 0 14px; font-weight: 700;
+  }
+  h4 { font-size: 15.5px; margin: 0 0 6px; font-weight: 650; }
+  p { margin: 0 0 14px; max-width: 78ch; color: var(--ink-2); }
+  p.lead { color: var(--ink); font-size: 16.5px; }
+  strong, b { color: var(--ink); font-weight: 650; }
+
+  .statement {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px; margin: 0 0 22px;
+  }
+  .statement .tag {
+    font: 600 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 10px;
+  }
+  .statement p { color: var(--ink); font-size: 16.5px; margin: 0; max-width: none; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px; margin: 0 0 12px;
+  }
+  .card .num {
+    font: 650 11px/1 var(--mono); color: var(--accent);
+    letter-spacing: 0.06em; display: block; margin-bottom: 7px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  ul { margin: 10px 0 0; padding-left: 20px; }
+  li { color: var(--ink-2); margin-bottom: 5px; }
+  li b { color: var(--ink); }
+
+  /* ---------------------------------------------------------------- figures */
+  figure { margin: 0 0 26px; }
+  p + figure, div + figure, ul + figure, ol + figure { margin-top: 32px; }
+  figcaption {
+    font: 600 11.5px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px;
+  }
+  .fig { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .tblwrap { background: var(--surface); }
+  table.concepts, table.rq { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.concepts th, table.rq th {
+    text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border);
+    color: var(--ink-3); font: 600 11.5px/1.3 var(--mono);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  table.concepts td, table.rq td {
+    padding: 11px 15px; border-bottom: 1px solid var(--border);
+    vertical-align: top; color: var(--ink-2);
+  }
+  table.concepts tbody tr:last-child td, table.rq tbody tr:last-child td { border-bottom: none; }
+  table.concepts td.c-name, table.rq td.c-name { color: var(--ink); font-weight: 600; }
+  table.concepts td.c-q { color: var(--accent); font-style: italic; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 50;
+    background: var(--accent); color: #fff; padding: 10px 16px;
+    border-radius: 0 0 8px 0; font: 600 13px/1 var(--sans); text-decoration: none;
+  }
+  .skip:focus { left: 0; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .tblwrap tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .fig-title {
+    font: 600 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 12px;
+  }
+  .cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+  ol.stack { list-style: none; padding: 0; margin: 0; }
+  ol.stack li {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 13px; text-align: center;
+    font-size: 13.5px; color: var(--ink); margin: 0; position: relative;
+  }
+  ol.stack li + li { margin-top: 22px; }
+  ol.stack li + li::before {
+    content: "\2193"; position: absolute; top: -19px; left: 50%;
+    transform: translateX(-50%); color: var(--accent); font-size: 14px; line-height: 1;
+  }
+  ol.stack li.hi { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+  ol.stack li.band {
+    border: 1px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent);
+    padding: 27px 12px 12px;
+  }
+  ol.stack li.band .band-label {
+    position: absolute; top: 8px; left: 0; right: 0;
+    font: 600 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  ol.stack li.band .band-inner {
+    display: block; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 12px; font-size: 13.5px; color: var(--ink);
+  }
+  ol.funnel li { margin-left: auto; margin-right: auto; }
+  ol.funnel li.divide {
+    background: none; border: none; color: var(--ink-3); padding: 2px 0;
+    font: 600 10.5px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+  }
+  ol.funnel li.divide::before { content: none !important; }
+  ol.funnel li.wide { border-color: var(--border-2); }
+  ol.funnel li.cond { border-style: dashed; }
+
+  .peers { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .peers span {
+    background: var(--surface-2); border: 1px solid var(--border-2);
+    border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  }
+  .peers i { font-style: normal; color: var(--accent); font-size: 15px; }
+
+  .tree { text-align: center; }
+  .tree .root {
+    display: inline-block; background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px;
+    font-weight: 600; color: var(--ink); font-size: 14px;
+  }
+  .tree .rule { width: 1px; height: 18px; background: var(--border-2); margin: 0 auto; }
+  .tree .branch { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .tree .branch div {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; font-size: 13.5px; color: var(--ink);
+  }
+
+  .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .listbox { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .listbox h4 { color: var(--ink-3); font: 600 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 11px; }
+  .listbox ul { margin: 0; padding-left: 18px; }
+  .listbox.new { border-left: 3px solid var(--accent); }
+
+  .why {
+    color: var(--accent); font-size: 16px; font-weight: 650;
+    margin: 0 0 12px; max-width: none;
+  }
+
+  .draft {
+    background: color-mix(in srgb, #dcaf52 12%, transparent);
+    border: 1px solid color-mix(in srgb, #dcaf52 40%, transparent);
+    border-radius: var(--radius); padding: 13px 16px; margin: 0 0 20px;
+  }
+  .draft p { color: var(--ink-2); margin: 0; font-size: 14px; }
+  .draft b { color: var(--ink); }
+
+  dl.concept { margin: 0; }
+  dl.concept dt {
+    font-size: 15.5px; font-weight: 650; color: var(--ink);
+    margin: 0 0 5px; padding-top: 15px; border-top: 1px solid var(--border);
+  }
+  dl.concept dt:first-child { padding-top: 0; border-top: none; }
+  dl.concept dd { margin: 0 0 16px; color: var(--ink-2); }
+  dl.concept dd .role {
+    display: block; font: 600 10.5px/1 var(--mono); letter-spacing: .07em;
+    text-transform: uppercase; color: var(--accent); margin: 9px 0 5px;
+  }
+  dl.concept dd .q {
+    display: block; margin-top: 8px; font-style: italic; color: var(--accent);
+  }
+
+  .ver {
+    color: var(--ink-3); font: 600 12px/1.4 var(--mono); letter-spacing: .04em;
+    margin: 16px 0 0; text-transform: uppercase;
+  }
+  footer { border-top: 1px solid var(--border); margin-top: 52px; padding-top: 22px; color: var(--ink-3); font-size: 13px; }
+  footer p { font-style: italic; color: var(--ink-3); font-size: 13px; max-width: 78ch; margin: 0; }
+
+  @media print {
+    :root {
+      --bg: #fff; --surface: #fff; --surface-2: #f7f7f7;
+      --border: #bbb; --border-2: #999;
+      --ink: #000; --ink-2: #222; --ink-3: #555;
+      --accent: #000; --accent-2: #000; --steel: #666;
+    }
+    .tabbar { display: none; }
+    .panel { display: block !important; }
+    .panel + .panel { break-before: page; }
+    body { background: #fff; color: #000; padding-bottom: 0; }
+    header { background: none; }
+    figure, .fig, .listbox, .card, .statement, .draft, .tblwrap { break-inside: avoid; }
+    ol.stack li.band, ol.funnel li.cond { border-style: solid; }
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border: 1px solid var(--border); color: var(--ink-2);
+    vertical-align: top; }
+  thead th { background: var(--surface-2); color: var(--ink); font: 600 10.5px/1.4 var(--mono);
+    letter-spacing: .05em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Research Journal</h1>
+    <p class="sub">Distributed Reasoning &mdash; Research Notes</p>
+    <p class="sub2">A record of how the research thinking evolved, and why</p>
+    <p class="ver">Opened 31 July 2026 &mdash; Nusrat Loli &mdash; working notes, not for submission</p>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tablist" role="tablist" aria-label="Research journal sections">
+    <button role="tab" id="tab-entries" aria-controls="p-entries" aria-selected="true">Entries</button>
+    <button role="tab" id="tab-structure" aria-controls="p-structure" aria-selected="false" tabindex="-1">What Goes Where</button>
+    <button role="tab" id="tab-process" aria-controls="p-process" aria-selected="false" tabindex="-1">Research Process</button>
+    <button role="tab" id="tab-questions" aria-controls="p-questions" aria-selected="false" tabindex="-1">Open Questions</button>
+    <button role="tab" id="tab-assumptions" aria-controls="p-assumptions" aria-selected="false" tabindex="-1">Assumptions</button>
+    <button role="tab" id="tab-decisions" aria-controls="p-decisions" aria-selected="false" tabindex="-1">Decisions</button>
+    <button role="tab" id="tab-reading" aria-controls="p-reading" aria-selected="false" tabindex="-1">Reading Log</button>
+    <button role="tab" id="tab-supervisor" aria-controls="p-supervisor" aria-selected="false" tabindex="-1">Supervisor Feedback</button>
+    <button role="tab" id="tab-ideas" aria-controls="p-ideas" aria-selected="false" tabindex="-1">Ideas &amp; Papers</button>
+    <button role="tab" id="tab-baseline" aria-controls="p-baseline" aria-selected="false" tabindex="-1">Current Baseline</button>
+  </div>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+
+<section class="panel is-active" id="p-entries" role="tabpanel" aria-labelledby="tab-entries" tabindex="0">
+
+  <p class="lead">This journal records <strong>how the thinking evolved</strong>. The prospectus and
+  the position paper present the current position; this records how that position was reached, and
+  why.</p>
+
+  <div class="draft">
+    <p><b>Format.</b> Each entry: the <b>question</b> that prompted it, the <b>reflection</b>, the
+    <b>discussion</b> that resolved or failed to resolve it, any <b>potential insight</b>, and the
+    <b>action</b>. Entries are dated and never rewritten &mdash; superseded thinking is left in place
+    and answered by a later entry.</p>
+  </div>
+
+  <h3>1 August 2026 &mdash; three words that were presupposing the answer</h3>
+  <div class="listbox new">
+    <p style="margin:0 0 10px"><b>Question.</b> Reading the prospectus and the position paper side by
+    side, do they actually say the same thing about what the research expects to find?</p>
+    <p style="margin:0 0 10px"><b>Reflection.</b> No, in three places. The prospectus asked
+    &ldquo;what architectural contribution <em>is required</em>&rdquo; where the paper asked
+    &ldquo;what architectural contribution, <em>if any</em>&rdquo;. The prospectus listed all three
+    contributions as &ldquo;validated through the research&rdquo;, which assumes validation succeeds.
+    And the new industry paragraph said implementations &ldquo;represent engineering implementations
+    rather than an agreed software architecture&rdquo; &mdash; a claim about platforms the review has
+    not examined.</p>
+    <p style="margin:0 0 10px"><b>Discussion.</b> Each was a small wording choice that quietly
+    decided a research outcome in advance. &ldquo;If any&rdquo; is the most important: without it the
+    question assumes some contribution must be required, which is one of the four possible findings,
+    not a premise.</p>
+    <p style="margin:0"><b>Action.</b> Prospectus question now reads &ldquo;what architectural
+    contribution, if any&rdquo;. Contributions restated as identified, adapted, extended, synthesised
+    or developed <em>and evaluated</em>. Industry paragraph replaced in both documents with one
+    shared neutral formulation: implementations &ldquo;provide important engineering approaches, but
+    it remains unclear whether they collectively embody an agreed software architecture&rdquo;. Both
+    documents frozen at v0.2 for supervisory review.</p>
+  </div>
+
+  <h3>1 August 2026 &mdash; what would make Phase 2 actually complete?</h3>
+  <div class="listbox new">
+    <p style="margin:0 0 10px"><b>Question.</b> Can the literature review be considered done after
+    reading widely around the topic?</p>
+    <p style="margin:0 0 10px"><b>Reflection.</b> No. A general search produces familiarity, not
+    evidence. Without database searches, deduplication, recorded screening, quality assessment and
+    extraction, there is nothing a reviewer could re-run or challenge &mdash; and nothing that could
+    honestly support a claim about what the literature does or does not contain.</p>
+    <p style="margin:0 0 10px"><b>Discussion.</b> The supervisor&rsquo;s stated expectation is
+    &ldquo;research, critical thinking and problem solving in a systematic manner&rdquo;, and
+    separately that generative AI is not to be used to write or review articles, proposals or
+    summaries. Those two together define the working arrangement: assistance may build the
+    <em>infrastructure</em>; the searching, reading, judging, interpreting and writing are mine.</p>
+    <p style="margin:0"><b>Action.</b> Wrote the review protocol &mdash; questions, scope, search
+    strings, screening criteria, quality framework, extraction and concept-comparison matrices, and an
+    explicit integrity boundary. Five candidate studies recorded as <b>unverified</b>: none is cited
+    or extracted until located in a database, confirmed against the publisher record and read in
+    full.</p>
+  </div>
+
+  <h3>31 July 2026 &mdash; do existing control planes make this research unnecessary?</h3>
+  <div class="listbox new">
+    <p style="margin:0 0 10px"><b>Question.</b> Companies already build AI control planes, agent
+    platforms and orchestration frameworks. Does that make the research unnecessary?</p>
+    <p style="margin:0 0 10px"><b>Reflection.</b> The obvious objection to the research is
+    &ldquo;AWS, Microsoft, Google, OpenAI and many startups already have these &mdash; what is
+    new?&rdquo; It needs answering before a reviewer asks it.</p>
+    <p style="margin:0 0 10px"><b>Discussion.</b> Control planes are <em>implementations</em>.
+    Software architecture investigates principles, abstractions and relationships. The distinction
+    holds without any claim that existing implementations are inadequate &mdash; a claim the
+    literature review has not established and which should not be asserted.</p>
+    <p style="margin:0 0 10px"><b>Potential insight.</b> The contribution is not another control
+    plane. It is the architectural foundations that would explain, evaluate and guide future control
+    planes: architectural foundations &rarr; reference architecture &rarr; reference implementation.
+    The analogy worth testing: REST was not another web server.</p>
+    <p style="margin:0"><b>Action.</b> Added one motivation paragraph to the prospectus (Research
+    Motivation) and one to the position paper (&sect;3.1). Both say implementations exist and the
+    architecture remains open. Revisit after the literature review; do not strengthen the wording
+    until evidence supports it.</p>
+  </div>
+
+  <h3>31 July 2026 &mdash; where does the architecture come from?</h3>
+  <div class="listbox new">
+    <p style="margin:0 0 10px"><b>Question.</b> A reader could reasonably ask, &ldquo;where is your
+    architecture?&rdquo;</p>
+    <p style="margin:0 0 10px"><b>Reflection.</b> There isn&rsquo;t one yet, and that is correct
+    rather than a deficiency. Presenting an architecture now would make the literature review
+    decorative.</p>
+    <p style="margin:0"><b>Action.</b> Added a sentence to the prospectus Research Design stating
+    that the architecture is an expected <em>outcome</em> of the study, not a premise. The answer to
+    the question becomes: <b>discovering what the architecture should be is the research</b>.</p>
+  </div>
+
+  <h3>Queued &mdash; questions awaiting their entry</h3>
+  <div class="draft">
+    <p>Open, not yet worked through. Each becomes a dated entry when it is.</p>
+  </div>
+  <div class="cols">
+    <div class="listbox">
+      <h4>Does &ldquo;AI-native&rdquo; imply greenfield?</h4>
+      <p style="margin:0">Provisional answer: no &mdash; it should describe an architectural property
+      rather than a development history. Monitor how the literature defines it. Do not change
+      terminology until the evidence supports it.</p>
+    </div>
+    <div class="listbox">
+      <h4>Is a knowledge graph a reasoning participant?</h4>
+      <p style="margin:0">Possibly. It may depend on whether it contributes evidence or simply stores
+      information &mdash; which is a question about the definition of participant, not about the
+      technology. Needs literature.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="panel" id="p-structure" role="tabpanel" aria-labelledby="tab-structure" tabindex="0" hidden>
+
+  <p class="lead">Four artefacts, four jobs. Keeping them separate is what stops the prospectus
+  becoming a notebook and the journal becoming a second prospectus.</p>
+
+  <figure>
+    <div class="fig">
+      <ol class="stack" style="max-width:520px;margin:0 auto">
+        <li>Prospectus <span>the current snapshot</span></li>
+        <li>Position paper <span>the current argument</span></li>
+        <li class="hi">Research journal <span>the evolution of the research</span></li>
+        <li>Literature review <span>the evidence</span></li>
+        <li>Thesis <span>the final outcome</span></li>
+      </ol>
+    </div>
+  </figure>
+
+  <div class="cols">
+    <div class="listbox"><h4>Prospectus &mdash; only this</h4><ul>
+      <li>Current research question</li><li>Current methodology</li>
+      <li>Current concepts</li><li>Current roadmap</li></ul></div>
+    <div class="listbox"><h4>Position paper &mdash; only this</h4><ul>
+      <li>Motivation</li><li>Literature</li><li>Argument</li><li>Research agenda</li></ul></div>
+    <div class="listbox new"><h4>Journal &mdash; everything else</h4><ul>
+      <li>Research questions as they change</li><li>Open questions</li>
+      <li>Research assumptions and their status</li><li>Research decisions and their reasons</li>
+      <li>Literature notes and the reading log</li><li>Supervisor feedback</li>
+      <li>Ideas to explore and future papers</li><li>The current baseline</li></ul></div>
+  </div>
+
+  <div class="draft">
+    <p><b>Why it matters.</b> Three years from now, asked &ldquo;why did you introduce the reasoning
+    contract?&rdquo;, the answer should not depend on memory. Every good paper eventually has to
+    answer <em>why did the researcher choose this</em> &mdash; the journal is where that record
+    lives.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-process" role="tabpanel" aria-labelledby="tab-process" tabindex="0" hidden>
+
+  <p class="lead">Nine phases. The ordering is the point: <strong>the implementation is the last
+  thing</strong>, and the architecture is not proposed until the evidence has been gathered.</p>
+
+  <figure>
+    <div class="fig">
+      <ol class="stack" style="max-width:460px;margin:0 auto">
+        <li>Research question</li>
+        <li class="hi">Systematic literature review</li>
+        <li>Concept comparison matrix</li>
+        <li>Evidence-based position</li>
+        <li>Conceptual model</li>
+        <li>Architectural principles</li>
+        <li>Reference architecture</li>
+        <li>Evaluation</li>
+        <li>Optional reference implementation</li>
+      </ol>
+    </div>
+  </figure>
+
+  <h3>Phase 1 &mdash; freeze the research question</h3>
+  <div class="q">
+    <p>What architectural contribution is required to represent and govern distributed reasoning in
+    trustworthy AI-native hybrid enterprise systems?</p>
+  </div>
+  <p>The current working research question. It should remain stable unless compelling evidence from
+  the literature review, or supervisory direction, indicates otherwise &mdash; and if it does change,
+  that is a finding, recorded here with its reason, not a failure.</p>
+
+  <h3>Phase 2 &mdash; systematic literature review</h3>
+  <p>Rather than answering the question directly, ask <b>what has already been done</b>. For each
+  domain the question is <b>what architectural concepts already exist</b> &mdash; not what technology
+  exists.</p>
+  <div class="listbox new">
+    <ul>
+      <li>Software architecture</li><li>Enterprise architecture</li><li>Multi-agent systems</li>
+      <li>Human&ndash;AI teaming</li><li>Trustworthy AI</li><li>Distributed cognition</li>
+      <li>Computational argumentation</li><li>Knowledge systems</li><li>Adaptive systems</li>
+    </ul>
+  </div>
+
+  <h3>Phase 3 &mdash; concept comparison matrix</h3>
+  <p>Likely to become the most important artefact of the PhD. For every concept found:</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Existing concept</th><th>Domain</th><th>Represents reasoning?</th>
+        <th>Authority?</th><th>Evidence?</th><th>Context?</th><th>Boundary?</th><th>Contract?</th></tr></thead>
+      <tbody><tr><td colspan="8" style="color:var(--ink-3)">Populated during the review.</td></tr></tbody>
+    </table>
+  </div>
+  <p>At this point the work is <b>analysis</b>, not invention.</p>
+
+  <h3>Phase 4 &mdash; sufficient, extension, synthesis or new</h3>
+  <p>Only after the review can the question be answered. Does software architecture already provide
+  participant, interaction, context, boundary and contract?</p>
+  <div class="cols">
+    <div class="listbox"><h4>If yes</h4><p style="margin:0">Adapt them.</p></div>
+    <div class="listbox"><h4>If partially</h4><p style="margin:0">Extend them.</p></div>
+    <div class="listbox"><h4>If spread across domains</h4><p style="margin:0">Synthesise them.</p></div>
+    <div class="listbox"><h4>If none</h4><p style="margin:0">Propose new abstractions.</p></div>
+  </div>
+  <p>This is why both documents already state the outcome as sufficient &rarr; extension &rarr;
+  synthesis &rarr; new abstractions, rather than presupposing any of them.</p>
+
+  <h3>Phases 5&ndash;9</h3>
+  <div class="cols">
+    <div class="listbox new"><h4>5 &mdash; Conceptual model</h4>
+      <p style="margin:0">How do the concepts relate? A model, not an implementation.</p></div>
+    <div class="listbox new"><h4>6 &mdash; Principles</h4>
+      <p style="margin:0">What principles govern the architecture &mdash; derived, not invented.</p></div>
+    <div class="listbox new"><h4>7 &mdash; Reference architecture</h4>
+      <p style="margin:0">Possible only once concepts, relationships and principles are known.</p></div>
+    <div class="listbox new"><h4>8 &mdash; Evaluation</h4>
+      <p style="margin:0">Can architects represent banking, insurance, telecommunications and
+      government scenarios with it? Compare against current practice on expressiveness,
+      explainability, governability and composability.</p></div>
+    <div class="listbox new"><h4>9 &mdash; Implementation (optional)</h4>
+      <p style="margin:0">This is where a control plane appears. Not before.</p></div>
+  </div>
+
+  <div class="draft">
+    <p><b>The mindset shift.</b> From <b>architect</b> to <b>researcher</b>. An architect creates a
+    solution. A researcher first determines whether a new solution is needed at all, and proposes one
+    only if the evidence supports it.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-questions" role="tabpanel" aria-labelledby="tab-questions" tabindex="0" hidden>
+
+  <p class="lead">Questions raised but not settled. Each one is a candidate journal entry, and
+  several are candidate literature-review questions.</p>
+
+  <div class="cols">
+    <div class="listbox new"><h4>How should &ldquo;AI-native&rdquo; be defined?</h4>
+      <p style="margin:0">Architectural property or development history? Does it include systems with
+      substantial legacy estate? Watch how the literature uses the term before committing.</p></div>
+    <div class="listbox new"><h4>Implementation or architecture?</h4>
+      <p style="margin:0">What exactly distinguishes an architectural contribution from an
+      engineering one, in a way a reviewer would accept?</p></div>
+    <div class="listbox new"><h4>Why &ldquo;distributed reasoning&rdquo;?</h4>
+      <p style="margin:0">Is the term already in use elsewhere with a different meaning &mdash;
+      distributed cognition, multi-agent systems, argumentation? Adopt, adapt or distinguish.</p></div>
+    <div class="listbox new"><h4>New abstraction or synthesis?</h4>
+      <p style="margin:0">If the parts exist across several domains, is synthesis a sufficient
+      doctoral contribution? What would make it one?</p></div>
+    <div class="listbox new"><h4>What counts as a reasoning participant?</h4>
+      <p style="margin:0">Model, application, human, knowledge store &mdash; where is the boundary,
+      and does contributing evidence make something a participant?</p></div>
+    <div class="listbox new"><h4>How would sufficiency be shown?</h4>
+      <p style="margin:0">By what test would the abstractions be judged adequate? This has to be
+      answerable before the evaluation is designed.</p></div>
+  </div>
+
+</section>
+
+<section class="panel" id="p-assumptions" role="tabpanel" aria-labelledby="tab-assumptions" tabindex="0" hidden>
+
+  <p class="lead">What the research currently takes for granted. Every one of these is load-bearing:
+  if an assumption fails, something downstream of it changes. None has yet been tested against the
+  literature.</p>
+
+  <div class="draft">
+    <p>Status is one of <b>untested</b> &middot; <b>supported</b> &middot; <b>questioned</b> &middot;
+    <b>revised</b> &middot; <b>rejected</b>. Update it as evidence arrives, with a dated entry
+    explaining the change &mdash; an assumption that quietly becomes a conclusion is the failure this
+    page exists to prevent.</p>
+  </div>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>#</th><th>Assumption</th><th>What depends on it</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>Distributed reasoning is architecturally significant &mdash; that is, it
+          is a concern architecture must represent, not an implementation detail.</td>
+          <td>The entire research question. If it fails, there is no architectural contribution to
+          make.</td><td>Untested</td></tr>
+        <tr><td>A2</td><td>&ldquo;AI-native&rdquo; names an architectural property rather than a
+          development history.</td><td>Terminology throughout both documents, and whether brownfield
+          and modernised estates are in scope.</td><td>Untested</td></tr>
+        <tr><td>A3</td><td>Reasoning is distinguishable from execution at the architectural
+          level.</td><td>The claim that existing execution-centred abstractions may not suffice.
+          Without the distinction, the research collapses into orchestration.</td><td>Untested</td></tr>
+        <tr><td>A4</td><td>Major paradigms are characterised by a dominant abstraction &mdash; object,
+          service, independently deployable service.</td><td>The framing figure and the argument that
+          a comparable abstraction may be needed here.</td><td>Untested</td></tr>
+        <tr><td>A5</td><td>Enterprise systems will remain <em>hybrid</em> &mdash; deterministic
+          components, AI models and humans reasoning together &mdash; rather than converging on
+          fully autonomous operation.</td><td>The relevance of human participants, authority and
+          escalation to the architecture.</td><td>Untested</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>How to test one</h3>
+  <div class="listbox new">
+    <ul>
+      <li>What would the literature have to show for this assumption to be <b>supported</b>?</li>
+      <li>What would show it is <b>wrong</b>? If nothing could, it is not an assumption &mdash; it is
+      a definition, and should be stated as one.</li>
+      <li>Which research question depends on it, and what happens to that question if it fails?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel" id="p-decisions" role="tabpanel" aria-labelledby="tab-decisions" tabindex="0" hidden>
+
+  <p class="lead">Decisions taken, with the reason. A decision recorded without its reason has to be
+  re-argued every time it is questioned.</p>
+
+  <div class="listbox new">
+    <h4>1 August 2026 &mdash; Phase 2 runs to a written protocol</h4>
+    <p style="margin:0"><b>Reason.</b> A review that cannot be re-run is not systematic, and a claim
+    about the literature is only as good as the record behind it. The protocol also fixes the
+    integrity boundary in writing before the work starts, rather than after it is questioned.</p>
+  </div>
+  <div class="listbox new">
+    <h4>31 July 2026 &mdash; the contribution is not a control plane</h4>
+    <p style="margin:0"><b>Reason.</b> Control planes are implementations; the research question is
+    architectural. Framing the contribution as architectural foundations answers the &ldquo;this
+    already exists&rdquo; objection without claiming existing implementations are inadequate &mdash;
+    a claim the literature review has not established.</p>
+  </div>
+  <div class="listbox new">
+    <h4>31 July 2026 &mdash; the architecture is an outcome, not a premise</h4>
+    <p style="margin:0"><b>Reason.</b> Proposing the architecture before the review would make the
+    review decorative. Stated explicitly in the prospectus Research Design.</p>
+  </div>
+  <div class="listbox new">
+    <h4>Outcome stated as four possibilities, not one</h4>
+    <p style="margin:0"><b>Reason.</b> Sufficient, extension, synthesis or new abstractions. Naming
+    only the last would presuppose the finding.</p>
+  </div>
+  <div class="listbox new">
+    <h4>Prospectus and position paper frozen at v0.2</h4>
+    <p style="margin:0"><b>Reason.</b> Further refinement without new evidence is diminishing.
+    Subsequent thinking belongs here until the literature review supplies grounds to revise them.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-reading" role="tabpanel" aria-labelledby="tab-reading" tabindex="0" hidden>
+
+  <p class="lead">A running record of what has actually been read. At 300-plus papers this is the
+  difference between a review and a pile of PDFs.</p>
+
+  <div class="draft">
+    <p>This log answers &ldquo;have I read this, and what did I make of it?&rdquo;. The
+    <b>evidence-extraction matrix</b> in the review protocol answers &ldquo;what does this paper say
+    about each concept?&rdquo;. Keep them separate: this one is chronological and personal, that one
+    is structured and comparative.</p>
+  </div>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Paper</th><th>Date read</th><th>Contribution</th><th>Relevant to</th>
+        <th>Quality</th><th>Notes</th></tr></thead>
+      <tbody><tr><td colspan="6" style="color:var(--ink-3)">One row per paper, added on the day it is
+        read.</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Rules for this log</h4><ul>
+      <li>Add the row on the <b>day</b> the paper is read, not later</li>
+      <li>Write the contribution in your own words &mdash; if that is hard, the paper was skimmed,
+      not read</li>
+      <li>Never fill a row from an abstract or a secondary description</li>
+      <li>Record papers that turned out to be irrelevant, and why &mdash; that is a screening
+      decision, and it is evidence too</li></ul></div>
+    <div class="listbox"><h4>Columns, briefly</h4><ul>
+      <li><b>Contribution</b> &mdash; what the paper adds, in one sentence</li>
+      <li><b>Relevant to</b> &mdash; RQ1&ndash;RQ4, or a candidate concept</li>
+      <li><b>Quality</b> &mdash; the 0&ndash;2 score from the protocol&rsquo;s framework</li>
+      <li><b>Notes</b> &mdash; the reaction worth keeping: what it settles, what it opens, what it
+      contradicts</li></ul></div>
+  </div>
+
+  <p>Anything that becomes an interpretation rather than a note belongs in
+  <a href="#entries">Entries</a>, dated, in your own words.</p>
+</section>
+
+<section class="panel" id="p-supervisor" role="tabpanel" aria-labelledby="tab-supervisor" tabindex="0" hidden>
+
+  <p class="lead">What was said, and what it implies for how the research should run.</p>
+
+  <div class="q">
+    <p>It is more about the capability to do research, critical thinking and problem solving in a
+    systematic manner.</p>
+  </div>
+  <div class="listbox new">
+    <h4>What this implies</h4>
+    <ul>
+      <li>The assessment is of <b>process</b>, not of the architecture proposed.</li>
+      <li>A journal demonstrates this directly; the prospectus and paper cannot &mdash; they show
+      only the current position.</li>
+      <li>Expect questions of the form: <em>why this architecture? what literature supports it? how
+      will you know the abstractions are sufficient? how will you evaluate them?</em></li>
+      <li>Expect <b>less</b> discussion of control planes, GraphRAG or specific technologies than an
+      industry background would predict.</li>
+    </ul>
+  </div>
+  <p>Record each supervisory discussion here on the day it happens: what was asked, what was
+  challenged, what was agreed, and what changed as a result.</p>
+
+</section>
+
+<section class="panel" id="p-ideas" role="tabpanel" aria-labelledby="tab-ideas" tabindex="0" hidden>
+
+  <p class="lead">Things worth exploring, and where they might publish. Neither list is a
+  commitment.</p>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Ideas to explore</h4><ul>
+      <li>The REST analogy &mdash; an architectural style that outlived every implementation of it.
+      Does it hold, and how far?</li>
+      <li>Whether reasoning boundaries can be expressed in existing architecture description
+      languages.</li>
+      <li>Whether provenance, as understood in data systems, transfers to reasoning.</li>
+      <li>What an architectural evaluation method for reasoning would look like.</li>
+      <li>Whether human participants can be represented with the same abstraction as machine
+      participants, or need a distinct one.</li>
+    </ul></div>
+    <div class="listbox new"><h4>Future papers</h4><ul>
+      <li>Position paper &mdash; the research agenda <em>(drafted, v0.2)</em></li>
+      <li>Systematic literature review &mdash; architectural concepts for distributed reasoning</li>
+      <li>Conceptual model and candidate abstractions</li>
+      <li>Reference architecture</li>
+      <li>Evaluation across enterprise scenarios</li>
+    </ul></div>
+  </div>
+
+</section>
+
+<section class="panel" id="p-baseline" role="tabpanel" aria-labelledby="tab-baseline" tabindex="0" hidden>
+
+  <p class="lead">The current position, not a set of permanent commitments. Nothing in research is
+  immutable &mdash; but changing any of these needs a reason recorded in
+  <a href="#decisions">Decisions</a>, not a passing preference.</p>
+
+  <div class="listbox new">
+    <h4>The research question</h4>
+    <p style="margin:0">What architectural contribution, if any, is required to represent and govern
+    distributed reasoning in trustworthy AI-native hybrid enterprise systems? &mdash; stable, and to
+    be held stable through the literature review.</p>
+  </div>
+  <div class="listbox new">
+    <h4>Outcome framing</h4>
+    <p style="margin:0">Sufficient &rarr; extension &rarr; synthesis &rarr; new abstractions. Do not
+    collapse this to a single presupposed outcome.</p>
+  </div>
+  <div class="listbox new">
+    <h4>No claim that existing implementations are inadequate</h4>
+    <p style="margin:0">The literature review has not established it. Say that implementations
+    demonstrate approaches; ask what principles should underpin them.</p>
+  </div>
+  <div class="listbox new">
+    <h4>Implementation comes last</h4>
+    <p style="margin:0">Phase 9, and optional. Not a premise, not a deliverable of the early phases.</p>
+  </div>
+  <div class="listbox new">
+    <h4>Terminology holds until evidence moves it</h4>
+    <p style="margin:0">&ldquo;AI-native&rdquo;, &ldquo;distributed reasoning&rdquo; and the five
+    candidate concepts stay as they are until the literature gives grounds to change them.</p>
+  </div>
+
+</section>
+
+  <footer>
+    <p>Personal research journal. Entries are dated and not rewritten &mdash; superseded reasoning is
+    left in place and answered by a later entry.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+  function select(i, focus) {
+    tabs.forEach(function (tab, j) {
+      var on = i === j;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle('is-active', on);
+      if (on) { panels[j].removeAttribute('hidden'); } else { panels[j].setAttribute('hidden', ''); }
+    });
+    if (focus) { tabs[i].focus(); }
+    if (history.replaceState) { history.replaceState(null, '', '#' + tabs[i].id.replace(/^tab-/, '')); }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) { return; }
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+  });
+
+  function indexForHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    return tabs.findIndex(function (t) { return t.id === 'tab-' + hash; });
+  }
+  window.addEventListener('hashchange', function () {
+    var i = indexForHash();
+    if (i > -1) { select(i, false); window.scrollTo({ top: 0 }); }
+  });
+  var start = indexForHash();
+  select(start > -1 ? start : 0, false);
+})();
+</script>
+
+</body>
+</html>

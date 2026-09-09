@@ -1,0 +1,94 @@
+# GitHub Pages configuration for the Enterprise AI Reference documentation site.
+#
+# PREREQUISITE: this configuration assumes the repository root is the
+# Enterprise-AI-Reference directory. If these files remain in a subdirectory of
+# a larger repository, GitHub Pages will not pick them up — split this directory
+# into its own repository first, then enable Pages under
+# Settings > Pages > Build and deployment > Deploy from a branch > main / (root).
+#
+# Adjust `url` and `baseurl` if the repository is published under a different
+# name or from a custom domain.
+
+title: Enterprise AI Reference
+description: >-
+  Architecture principles, design patterns and governance for building secure,
+  scalable and governed enterprise AI platforms.
+author: Nusrat Loli
+lang: en
+
+url: https://lolinusrat.github.io
+baseurl: /Enterprise-AI-Reference
+
+# ---------------------------------------------------------------------------
+# Theme
+# ---------------------------------------------------------------------------
+# just-the-docs provides sidebar navigation and client-side search, which is
+# what makes a multi-document reference usable. Pinned to a specific tag so the
+# site does not change appearance without an explicit bump.
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# ---------------------------------------------------------------------------
+# Theme behaviour
+# ---------------------------------------------------------------------------
+color_scheme: light
+search_enabled: true
+search:
+  heading_level: 2
+  previews: 3
+  preview_words_before: 5
+  preview_words_after: 10
+
+heading_anchors: true
+
+# Mermaid diagrams are embedded throughout the documents. This loads the
+# renderer for the published site; GitHub renders the same fenced blocks
+# natively without any configuration.
+mermaid:
+  version: "10.9.0"
+
+aux_links:
+  "View on GitHub":
+    - "https://github.com/lolinusrat/Enterprise-AI-Reference"
+aux_links_new_tab: true
+
+back_to_top: true
+back_to_top_text: "Back to top"
+
+footer_content: >-
+  Enterprise AI Reference — documentation released under the MIT License.
+  Architectural guidance for educational and engineering purposes.
+
+last_edit_timestamp: true
+last_edit_time_format: "%b %e %Y"
+
+# ---------------------------------------------------------------------------
+# Defaults
+# ---------------------------------------------------------------------------
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .github/
+  - node_modules/
+
+include:
+  - examples
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge

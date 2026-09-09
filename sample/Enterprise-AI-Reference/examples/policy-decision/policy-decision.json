@@ -1,0 +1,168 @@
+{
+  "$comment": [
+    "Illustrative policy decision request and response, showing the PDP/PEP",
+    "separation argued in document 06, section 10. One decision service; many",
+    "enforcement points. The decision is data, so it can be logged, replayed",
+    "and explained after the fact.",
+    "",
+    "See: 06-enterprise-ai-governance-and-security.md"
+  ],
+
+  "request": {
+    "request_id": "req_01HQ8K2M4N7P9R3T5V6W8X",
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "timestamp": "2026-08-06T09:14:22.481Z",
+
+    "$comment_subject": "Who is asking. Note that an agent presents both its own identity and the human it acts for; entitlements resolve against the latter.",
+    "subject": {
+      "principal_id": "agent_billing_assistant_v3",
+      "principal_type": "agent",
+      "on_behalf_of": {
+        "principal_id": "user_j.okafor",
+        "principal_type": "user",
+        "roles": ["billing-agent", "employee"],
+        "business_unit": "consumer-services",
+        "clearance": "internal"
+      },
+      "tenant_id": "tenant_uk_retail",
+      "session_id": "sess_9Y7X5W3V1U",
+      "authentication": {
+        "method": "oidc",
+        "authenticated_at": "2026-08-06T08:52:10Z",
+        "assurance_level": "aal2"
+      }
+    },
+
+    "$comment_action": "What is being attempted. The same schema serves every enforcement point; only 'type' differs.",
+    "action": {
+      "type": "tool_invocation",
+      "name": "issue-customer-refund",
+      "tool_version": "2.1.0",
+      "parameters": {
+        "transaction_id": "txn_A7b9C2d4E6f8G0h1",
+        "amount_minor_units": 24500,
+        "reason_code": "goodwill"
+      }
+    },
+
+    "$comment_resource": "What is being acted upon, with the attributes policy needs.",
+    "resource": {
+      "type": "customer_transaction",
+      "id": "txn_A7b9C2d4E6f8G0h1",
+      "owner_business_unit": "consumer-services",
+      "data_classification": "confidential",
+      "regulatory_scope": ["pci-dss", "consumer-protection"]
+    },
+
+    "$comment_context": "Request-time signals. Autonomy level and step index matter because the same action carries different risk at step 2 of a supervised session than at step 40 of an autonomous one.",
+    "context": {
+      "application_id": "app_billing_assistant",
+      "risk_tier": "high",
+      "autonomy_level": "supervised",
+      "agent_step_index": 7,
+      "conversation_contains_untrusted_content": true,
+      "untrusted_content_sources": ["retrieved_document", "customer_message"],
+      "cumulative_amount_today_minor_units": 31000,
+      "environment": "production"
+    }
+  },
+
+  "response": {
+    "request_id": "req_01HQ8K2M4N7P9R3T5V6W8X",
+    "decision_id": "dec_01HQ8K2M5F1G3H5J7K9L2N",
+    "timestamp": "2026-08-06T09:14:22.507Z",
+    "evaluation_duration_ms": 26,
+
+    "$comment_decision": "Three outcomes, not two. 'require_approval' is the outcome that lets a platform permit high-value actions without permitting them unconditionally.",
+    "decision": "require_approval",
+
+    "$comment_obligations": "Conditions the enforcement point MUST satisfy. A PEP that cannot satisfy an obligation must deny — obligations are not advisory.",
+    "obligations": [
+      {
+        "type": "human_approval",
+        "approver_role": "billing-supervisor",
+        "approver_must_differ_from": "user_j.okafor",
+        "timeout_seconds": 3600,
+        "on_timeout": "deny",
+        "reason_shown_to_approver": "Goodwill refund of GBP 245.00 requested via AI assistant. Session contains retrieved content from an untrusted source."
+      },
+      {
+        "type": "audit",
+        "events": ["decision", "approval_outcome", "execution_result"],
+        "retention_days": 2555
+      },
+      {
+        "type": "notify",
+        "channel": "billing-oversight",
+        "when": "after_execution"
+      }
+    ],
+
+    "$comment_reasons": "Every rule that fired, in the order evaluated. This is what makes a decision explainable to an auditor and debuggable to an engineer.",
+    "reasons": [
+      {
+        "rule_id": "billing.refund.role-required",
+        "policy_version": "2026.07.2",
+        "outcome": "permit",
+        "explanation": "Subject on_behalf_of holds role billing-agent, which grants billing:refund:issue."
+      },
+      {
+        "rule_id": "billing.refund.business-unit-match",
+        "policy_version": "2026.07.2",
+        "outcome": "permit",
+        "explanation": "Resource owner_business_unit matches subject business_unit."
+      },
+      {
+        "rule_id": "billing.refund.goodwill-requires-approval",
+        "policy_version": "2026.07.2",
+        "outcome": "require_approval",
+        "explanation": "reason_code 'goodwill' requires supervisor approval at any amount."
+      },
+      {
+        "rule_id": "agent.untrusted-content-elevation",
+        "policy_version": "2026.06.1",
+        "outcome": "require_approval",
+        "explanation": "Session contains untrusted retrieved content and the action has side effects; autonomous execution is not permitted in this state."
+      },
+      {
+        "rule_id": "billing.refund.daily-cumulative-limit",
+        "policy_version": "2026.07.2",
+        "outcome": "permit",
+        "explanation": "Cumulative 55500 of 100000 minor units. Within limit.",
+        "warning": "Above 50 percent of daily limit."
+      }
+    ],
+
+    "$comment_policy_set": "Pinning the exact policy versions evaluated allows a decision to be replayed later against the rules that actually applied, rather than the rules current at investigation time.",
+    "policy_set": {
+      "bundle_id": "enterprise-ai-policy",
+      "bundle_version": "2026.07.2",
+      "rules_evaluated": 14,
+      "evaluated_at_pdp": "pdp-eu-west-1-b"
+    },
+
+    "$comment_ttl": "Decisions expire. A permit obtained at step 7 must not be replayed at step 40, when context has changed.",
+    "cache": {
+      "cacheable": false,
+      "reason": "Decision depends on mutable session context."
+    }
+  },
+
+  "$comment_denied_example": "For contrast: what a denial returns. The subject is told enough to act, but not enough to probe the policy.",
+  "denied_response_example": {
+    "decision": "deny",
+    "obligations": [
+      { "type": "audit", "events": ["decision"], "retention_days": 2555 }
+    ],
+    "reasons": [
+      {
+        "rule_id": "billing.refund.business-unit-match",
+        "policy_version": "2026.07.2",
+        "outcome": "deny",
+        "explanation": "Resource owner_business_unit 'enterprise-services' does not match subject business_unit 'consumer-services'."
+      }
+    ],
+    "subject_message": "This action is not permitted for your role on this account. Contact billing oversight if you believe this is incorrect. Reference: dec_01HQ8K2M5F1G3H5J7K9L2N",
+    "$comment_subject_message": "The full reason goes to the audit log; the subject gets an actionable message and a reference. Detailed denial reasons returned to an untrusted caller are a policy-enumeration oracle."
+  }
+}

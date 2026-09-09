@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systematic Literature Review Protocol &mdash; Distributed Reasoning</title>
+<style>
+  :root {
+    --bg: #101114; --surface: #16181e; --surface-2: #1b1f27;
+    --border: #262c38; --border-2: #333b4a;
+    --ink: #e8edf4; --ink-2: #a9b4c4; --ink-3: #798495;
+    --accent: #3fa7f0; --accent-2: #6fd2fa; --steel: #2c5486;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff; --surface: #f7f9fc; --surface-2: #eef2f8;
+      --border: #dde4ee; --border-2: #c6d1e0;
+      --ink: #0b1736; --ink-2: #46536b; --ink-3: #6b7789;
+      --accent: #1d6fe0; --accent-2: #2563eb; --steel: #8fa9cf;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.65 var(--sans); padding-bottom: 80px;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 44px 0 30px;
+  }
+  h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+  .sub {
+    color: var(--ink); font-size: clamp(16px, 2.2vw, 20px);
+    margin: 14px 0 0; max-width: 68ch; font-weight: 600;
+  }
+  .sub2 { color: var(--ink-2); font-size: clamp(14px, 1.9vw, 17px); margin: 7px 0 0; max-width: 70ch; font-weight: 400; }
+
+  .tabbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  .tablist { display: flex; gap: 2px; overflow-x: auto; max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .tablist button {
+    flex: none; appearance: none; border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-3); font: 600 13.5px/1 var(--sans);
+    padding: 15px 14px; cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+  .tablist button:hover { color: var(--ink); }
+  .tablist button[aria-selected="true"] {
+    color: var(--accent); border-bottom-color: var(--accent);
+  }
+  .tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .panel { display: none; padding-top: 38px; }
+  .panel.is-active { display: block; }
+
+  h2 { font-size: 23px; letter-spacing: -0.01em; margin: 0 0 6px; }
+  h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-3); margin: 42px 0 14px; font-weight: 700;
+  }
+  h4 { font-size: 15.5px; margin: 0 0 6px; font-weight: 650; }
+  p { margin: 0 0 14px; max-width: 78ch; color: var(--ink-2); }
+  p.lead { color: var(--ink); font-size: 16.5px; }
+  strong, b { color: var(--ink); font-weight: 650; }
+
+  .statement {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px; margin: 0 0 22px;
+  }
+  .statement .tag {
+    font: 600 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 10px;
+  }
+  .statement p { color: var(--ink); font-size: 16.5px; margin: 0; max-width: none; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px; margin: 0 0 12px;
+  }
+  .card .num {
+    font: 650 11px/1 var(--mono); color: var(--accent);
+    letter-spacing: 0.06em; display: block; margin-bottom: 7px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  ul { margin: 10px 0 0; padding-left: 20px; }
+  li { color: var(--ink-2); margin-bottom: 5px; }
+  li b { color: var(--ink); }
+
+  /* ---------------------------------------------------------------- figures */
+  figure { margin: 0 0 26px; }
+  p + figure, div + figure, ul + figure, ol + figure { margin-top: 32px; }
+  figcaption {
+    font: 600 11.5px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px;
+  }
+  .fig { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .tblwrap { background: var(--surface); }
+  table.concepts, table.rq { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.concepts th, table.rq th {
+    text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border);
+    color: var(--ink-3); font: 600 11.5px/1.3 var(--mono);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  table.concepts td, table.rq td {
+    padding: 11px 15px; border-bottom: 1px solid var(--border);
+    vertical-align: top; color: var(--ink-2);
+  }
+  table.concepts tbody tr:last-child td, table.rq tbody tr:last-child td { border-bottom: none; }
+  table.concepts td.c-name, table.rq td.c-name { color: var(--ink); font-weight: 600; }
+  table.concepts td.c-q { color: var(--accent); font-style: italic; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 50;
+    background: var(--accent); color: #fff; padding: 10px 16px;
+    border-radius: 0 0 8px 0; font: 600 13px/1 var(--sans); text-decoration: none;
+  }
+  .skip:focus { left: 0; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .tblwrap tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .fig-title {
+    font: 600 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 12px;
+  }
+  .cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+  ol.stack { list-style: none; padding: 0; margin: 0; }
+  ol.stack li {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 13px; text-align: center;
+    font-size: 13.5px; color: var(--ink); margin: 0; position: relative;
+  }
+  ol.stack li + li { margin-top: 22px; }
+  ol.stack li + li::before {
+    content: "\2193"; position: absolute; top: -19px; left: 50%;
+    transform: translateX(-50%); color: var(--accent); font-size: 14px; line-height: 1;
+  }
+  ol.stack li.hi { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+  ol.stack li.band {
+    border: 1px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent);
+    padding: 27px 12px 12px;
+  }
+  ol.stack li.band .band-label {
+    position: absolute; top: 8px; left: 0; right: 0;
+    font: 600 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  ol.stack li.band .band-inner {
+    display: block; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 12px; font-size: 13.5px; color: var(--ink);
+  }
+  ol.funnel li { margin-left: auto; margin-right: auto; }
+  ol.funnel li.divide {
+    background: none; border: none; color: var(--ink-3); padding: 2px 0;
+    font: 600 10.5px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+  }
+  ol.funnel li.divide::before { content: none !important; }
+  ol.funnel li.wide { border-color: var(--border-2); }
+  ol.funnel li.cond { border-style: dashed; }
+
+  .peers { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .peers span {
+    background: var(--surface-2); border: 1px solid var(--border-2);
+    border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  }
+  .peers i { font-style: normal; color: var(--accent); font-size: 15px; }
+
+  .tree { text-align: center; }
+  .tree .root {
+    display: inline-block; background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px;
+    font-weight: 600; color: var(--ink); font-size: 14px;
+  }
+  .tree .rule { width: 1px; height: 18px; background: var(--border-2); margin: 0 auto; }
+  .tree .branch { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .tree .branch div {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; font-size: 13.5px; color: var(--ink);
+  }
+
+  .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .listbox { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .listbox h4 { color: var(--ink-3); font: 600 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 11px; }
+  .listbox ul { margin: 0; padding-left: 18px; }
+  .listbox.new { border-left: 3px solid var(--accent); }
+
+  .why {
+    color: var(--accent); font-size: 16px; font-weight: 650;
+    margin: 0 0 12px; max-width: none;
+  }
+
+  .draft {
+    background: color-mix(in srgb, #dcaf52 12%, transparent);
+    border: 1px solid color-mix(in srgb, #dcaf52 40%, transparent);
+    border-radius: var(--radius); padding: 13px 16px; margin: 0 0 20px;
+  }
+  .draft p { color: var(--ink-2); margin: 0; font-size: 14px; }
+  .draft b { color: var(--ink); }
+
+  dl.concept { margin: 0; }
+  dl.concept dt {
+    font-size: 15.5px; font-weight: 650; color: var(--ink);
+    margin: 0 0 5px; padding-top: 15px; border-top: 1px solid var(--border);
+  }
+  dl.concept dt:first-child { padding-top: 0; border-top: none; }
+  dl.concept dd { margin: 0 0 16px; color: var(--ink-2); }
+  dl.concept dd .role {
+    display: block; font: 600 10.5px/1 var(--mono); letter-spacing: .07em;
+    text-transform: uppercase; color: var(--accent); margin: 9px 0 5px;
+  }
+  dl.concept dd .q {
+    display: block; margin-top: 8px; font-style: italic; color: var(--accent);
+  }
+
+  .ver {
+    color: var(--ink-3); font: 600 12px/1.4 var(--mono); letter-spacing: .04em;
+    margin: 16px 0 0; text-transform: uppercase;
+  }
+  footer { border-top: 1px solid var(--border); margin-top: 52px; padding-top: 22px; color: var(--ink-3); font-size: 13px; }
+  footer p { font-style: italic; color: var(--ink-3); font-size: 13px; max-width: 78ch; margin: 0; }
+
+  @media print {
+    :root {
+      --bg: #fff; --surface: #fff; --surface-2: #f7f7f7;
+      --border: #bbb; --border-2: #999;
+      --ink: #000; --ink-2: #222; --ink-3: #555;
+      --accent: #000; --accent-2: #000; --steel: #666;
+    }
+    .tabbar { display: none; }
+    .panel { display: block !important; }
+    .panel + .panel { break-before: page; }
+    body { background: #fff; color: #000; padding-bottom: 0; }
+    header { background: none; }
+    figure, .fig, .listbox, .card, .statement, .draft, .tblwrap { break-inside: avoid; }
+    ol.stack li.band, ol.funnel li.cond { border-style: solid; }
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 12px; border: 1px solid var(--border); color: var(--ink-2);
+    vertical-align: top; }
+  thead th { background: var(--surface-2); color: var(--ink); font: 600 10.5px/1.4 var(--mono);
+    letter-spacing: .05em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Systematic Literature Review Protocol</h1>
+    <p class="sub">Architectural Concepts for Distributed Reasoning in AI-Native Hybrid Enterprise Systems</p>
+    <p class="sub2">Phase 2 &mdash; systematic mapping review followed by a focused literature review</p>
+    <p class="ver">Version 0.1 &mdash; 1 August 2026 &mdash; Nusrat Loli &mdash; working protocol</p>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tablist" role="tablist" aria-label="Review protocol sections">
+    <button role="tab" id="tab-protocol" aria-controls="p-protocol" aria-selected="true">Protocol</button>
+    <button role="tab" id="tab-scope" aria-controls="p-scope" aria-selected="false" tabindex="-1">Scope</button>
+    <button role="tab" id="tab-search" aria-controls="p-search" aria-selected="false" tabindex="-1">Search Strings</button>
+    <button role="tab" id="tab-screening" aria-controls="p-screening" aria-selected="false" tabindex="-1">Screening</button>
+    <button role="tab" id="tab-quality" aria-controls="p-quality" aria-selected="false" tabindex="-1">Quality</button>
+    <button role="tab" id="tab-extraction" aria-controls="p-extraction" aria-selected="false" tabindex="-1">Evidence Matrix</button>
+    <button role="tab" id="tab-candidates" aria-controls="p-candidates" aria-selected="false" tabindex="-1">Preliminary Candidates</button>
+    <button role="tab" id="tab-validity" aria-controls="p-validity" aria-selected="false" tabindex="-1">Threats to Validity</button>
+    <button role="tab" id="tab-integrity" aria-controls="p-integrity" aria-selected="false" tabindex="-1">Integrity</button>
+  </div>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+
+<section class="panel is-active" id="p-protocol" role="tabpanel" aria-labelledby="tab-protocol" tabindex="0">
+
+  <p class="lead">Phase 2 of the research process: a <strong>systematic mapping review followed by a
+  focused literature review</strong>. This document is the protocol. The review itself is searched,
+  read, judged and written by the researcher.</p>
+
+  <div class="draft">
+    <p><b>Phase 2 is not complete after a general search.</b> A defensible systematic review requires
+    database searches, duplicate removal, title-and-abstract screening, full-text screening, quality
+    assessment, extraction and synthesis &mdash; each one recorded and re-runnable.</p>
+  </div>
+
+  <h3>Primary review question</h3>
+  <div class="q">
+    <p>To what extent do software architecture and adjacent research domains provide concepts for
+    representing and governing distributed reasoning across heterogeneous computational and human
+    participants in enterprise systems?</p>
+  </div>
+
+  <h3>Supporting questions</h3>
+  <div class="listbox new">
+    <ul>
+      <li>How is distributed reasoning, or an equivalent phenomenon, conceptualised?</li>
+      <li>What architectural entities and relationships are represented?</li>
+      <li>How are evidence, provenance, authority, confidence, accountability and context
+      represented?</li>
+      <li>What concepts exist for reasoning failures, containment and escalation?</li>
+      <li>Are current concepts sufficient, extensible or synthesisable &mdash; or is further
+      abstraction warranted?</li>
+      <li>How have proposed architectural concepts been evaluated?</li>
+    </ul>
+  </div>
+
+  <h3>Deliverables</h3>
+  <div class="cols">
+    <div class="listbox"><h4>Infrastructure</h4><ul>
+      <li>Review protocol <em>(this document)</em></li>
+      <li>Database-specific search strings</li>
+      <li>Inclusion and exclusion criteria</li>
+      <li>Screening and deduplication log</li>
+      <li>Quality-assessment framework</li></ul></div>
+    <div class="listbox"><h4>Evidence</h4><ul>
+      <li>Structured evidence-extraction matrix</li>
+      <li>Concept-comparison matrix</li>
+      <li>Research-positioning analysis</li>
+      <li>List of papers to read in full</li>
+      <li>Outline for the eventual review paper</li></ul></div>
+  </div>
+  <p>The last item is an <b>outline</b>. The review paper is written by the researcher, from the
+  evidence, in their own words &mdash; see <a href="#integrity">Integrity</a>.</p>
+
+</section>
+
+<section class="panel" id="p-scope" role="tabpanel" aria-labelledby="tab-scope" tabindex="0" hidden>
+
+  <p class="lead">What the review covers, and what it deliberately does not.</p>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Period</h4>
+      <p style="margin:0">2015&ndash;2026 for current AI-enabled and agentic-system architecture, with
+      earlier foundational work where directly relevant &mdash; distributed cognition, argumentation
+      and enterprise modelling all predate that window.</p></div>
+    <div class="listbox new"><h4>Sources</h4>
+      <p style="margin:0">Peer-reviewed journal, conference and authoritative standards sources.
+      Selected high-value preprints <b>only</b> where no peer-reviewed version exists, flagged as such
+      in the matrix.</p></div>
+    <div class="listbox new"><h4>Databases</h4>
+      <p style="margin:0">Scopus &middot; Web of Science &middot; IEEE Xplore &middot; ACM Digital
+      Library &middot; SpringerLink. Each string needs per-database syntax adjustment; each run is
+      logged with its date and result count.</p></div>
+  </div>
+
+  <h3>Review domains</h3>
+  <div class="cols">
+    <div class="listbox"><h4>Architecture</h4><ul>
+      <li>Software architecture for AI-enabled systems</li>
+      <li>Enterprise architecture and modelling</li>
+      <li>Self-adaptive and socio-technical systems</li></ul></div>
+    <div class="listbox"><h4>Agency and coordination</h4><ul>
+      <li>Agentic AI and multi-agent software engineering</li>
+      <li>Distributed decision-making and cognition</li>
+      <li>Computational argumentation</li></ul></div>
+    <div class="listbox"><h4>People and governance</h4><ul>
+      <li>Human&ndash;AI teaming</li>
+      <li>Trustworthy AI and governance</li>
+      <li>Provenance and accountability modelling</li></ul></div>
+  </div>
+
+  <h3>What the review is looking for</h3>
+  <div class="draft">
+    <p>The review should <b>not</b> set out to prove that no architecture exists. Preliminary reading
+    suggests an active area, not an empty one. The question is whether these separate strands
+    <b>collectively provide a coherent architectural account</b> of participants, interactions,
+    context, boundaries, contracts, evidence and provenance, authority and accountability, and
+    reasoning failure and containment. That they do not is a hypothesis for the review to test, not a
+    premise.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-search" role="tabpanel" aria-labelledby="tab-search" tabindex="0" hidden>
+
+  <p class="lead">Two searches &mdash; one architecture-anchored, one phenomenon-anchored. Both
+  need per-database syntax adjustment, and every run is logged as it happens.</p>
+
+  <h3>Search 1 &mdash; architecture-anchored</h3>
+  <div class="listbox new">
+    <p style="margin:0;font-family:var(--mono);font-size:13px;line-height:1.75">("software
+    architecture" OR "enterprise architecture" OR "architectural model" OR "reference
+    architecture")<br>AND<br>("agentic AI" OR "AI-enabled system*" OR "multi-agent system*" OR
+    "human-AI" OR "distributed reasoning" OR "distributed decision-making")<br>AND<br>(govern* OR
+    provenance OR authority OR accountability OR explainab* OR evidence OR context OR contract* OR
+    boundary)</p>
+  </div>
+
+  <h3>Search 2 &mdash; phenomenon-anchored</h3>
+  <div class="listbox new">
+    <p style="margin:0;font-family:var(--mono);font-size:13px;line-height:1.75">("distributed
+    reasoning" OR "collective reasoning" OR "distributed cognition" OR "collaborative reasoning" OR
+    "mixed-initiative decision*" OR "human-AI decision*")<br>AND<br>(architecture OR model* OR
+    framework OR abstraction OR design)</p>
+  </div>
+
+  <h3>Search log</h3>
+  <p>One row per database per search, completed at the time it is run &mdash; a review that cannot be
+  re-run is not systematic.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Date</th><th>Database</th><th>Search</th><th>String as entered</th>
+        <th>Results</th><th>Exported</th><th>Notes</th></tr></thead>
+      <tbody><tr><td colspan="7" style="color:var(--ink-3)">To be completed as each search is
+        run.</td></tr></tbody>
+    </table>
+  </div>
+
+  <h3>Also worth running</h3>
+  <div class="listbox">
+    <ul>
+      <li><b>Backward snowballing</b> &mdash; the references of every included paper</li>
+      <li><b>Forward snowballing</b> &mdash; papers citing every included paper</li>
+      <li><b>Key-venue hand search</b> &mdash; ICSA, ECSA, ICSE, TOSEM, TSE, JSS, IEEE Software</li>
+      <li><b>Standards bodies</b> &mdash; ISO/IEC/IEEE 42010 and successors, NIST AI RMF, EU AI Act
+      technical annexes</li>
+    </ul>
+  </div>
+
+</section>
+
+<section class="panel" id="p-screening" role="tabpanel" aria-labelledby="tab-screening" tabindex="0" hidden>
+
+  <p class="lead">Four stages, each with a recorded count &mdash; and, at full-text stage, a
+  recorded reason for every exclusion.</p>
+
+  <figure>
+    <div class="fig">
+      <ol class="stack" style="max-width:480px;margin:0 auto">
+        <li>Records identified <span>per database, per search</span></li>
+        <li>Duplicates removed</li>
+        <li class="hi">Title and abstract screened</li>
+        <li>Full text assessed <span>reason recorded for each exclusion</span></li>
+        <li>Included in synthesis</li>
+      </ol>
+    </div>
+  </figure>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Include when the study</h4><ul>
+      <li>Presents or evaluates architectural concepts relevant to heterogeneous AI/human systems</li>
+      <li>Explicitly represents coordination, reasoning, evidence, authority or governance</li>
+      <li>Addresses system-level rather than only model-level behaviour</li>
+      <li>Contains enough methodological or conceptual detail for extraction</li>
+      <li>Is in English and accessible in full text</li></ul></div>
+    <div class="listbox"><h4>Exclude when the study</h4><ul>
+      <li>Focuses only on model accuracy, training or prompt engineering</li>
+      <li>Describes a single implementation with no transferable architectural concept</li>
+      <li>Concerns multi-robot control with no relevance to enterprise software architecture</li>
+      <li>Uses &ldquo;reasoning&rdquo; only as a synonym for LLM inference</li>
+      <li>Is promotional vendor material with no research method</li>
+      <li>Lacks enough detail to assess its contribution</li></ul></div>
+  </div>
+
+  <div class="draft">
+    <p>The fourth exclusion will do the most work and is the most contestable. Record the
+    <b>judgement</b>, not only the outcome &mdash; a later reader, including a reviewer, may disagree
+    with where that line was drawn.</p>
+  </div>
+
+  <h3>Screening log</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>ID</th><th>Citation</th><th>Stage</th><th>Decision</th><th>Criterion</th>
+        <th>Reason</th><th>Screener</th><th>Date</th></tr></thead>
+      <tbody><tr><td colspan="8" style="color:var(--ink-3)">One row per record from deduplication
+        onward.</td></tr></tbody>
+    </table>
+  </div>
+
+</section>
+
+<section class="panel" id="p-quality" role="tabpanel" aria-labelledby="tab-quality" tabindex="0" hidden>
+
+  <p class="lead">Each included study scored <strong>0&ndash;2</strong> on seven criteria. The score
+  informs the weight a study carries in synthesis; it is not an inclusion threshold on its own.</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr></thead>
+      <tbody>
+        <tr><td>Clarity of research objective</td><td>Not stated</td><td>Implied</td><td>Explicit</td></tr>
+        <tr><td>Clarity of architectural concepts</td><td>Undefined</td><td>Described</td><td>Defined and related</td></tr>
+        <tr><td>Methodological transparency</td><td>None</td><td>Partial</td><td>Reproducible</td></tr>
+        <tr><td>Relevance to distributed reasoning</td><td>Tangential</td><td>Partial</td><td>Direct</td></tr>
+        <tr><td>Evaluation strength</td><td>None</td><td>Illustrative</td><td>Systematic</td></tr>
+        <tr><td>Limitations and threats to validity</td><td>Absent</td><td>Acknowledged</td><td>Analysed</td></tr>
+        <tr><td>Transferability beyond one implementation</td><td>None</td><td>Suggested</td><td>Demonstrated</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="draft">
+    <p><b>Do not exclude a foundational conceptual paper solely because it lacks empirical
+    evaluation.</b> Distinguish <b>conceptual authority</b> from <b>empirical evidence</b> &mdash;
+    they are different contributions. Record them as separate columns rather than collapsing them
+    into a single score.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-extraction" role="tabpanel" aria-labelledby="tab-extraction" tabindex="0" hidden>
+
+  <p class="lead">Two matrices. The first records what each study says; the second compares concepts
+  across studies. The second is likely to become the most important artefact of the PhD.</p>
+
+  <h3>Evidence-extraction matrix &mdash; one row per included study</h3>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Field</th><th>What to record</th></tr></thead>
+      <tbody>
+        <tr><td>Citation</td><td>Authors, year, venue, DOI</td></tr>
+        <tr><td>Domain</td><td>Architecture, MAS, human&ndash;AI, governance, other</td></tr>
+        <tr><td>System context</td><td>Enterprise, agentic, adaptive, regulated, other</td></tr>
+        <tr><td>Unit of analysis</td><td>Agent, component, decision, reasoning episode, team</td></tr>
+        <tr><td>Participant model</td><td>Human, AI model, agent, rule engine, application</td></tr>
+        <tr><td>Interaction model</td><td>Message, workflow, delegation, argument, negotiation</td></tr>
+        <tr><td>Context</td><td>Shared, private, dynamic, historical</td></tr>
+        <tr><td>Authority</td><td>Permission, veto, delegation, escalation</td></tr>
+        <tr><td>Evidence / provenance</td><td>Source, lineage, confidence, temporal validity</td></tr>
+        <tr><td>Accountability</td><td>Assigned responsibility and decision ownership</td></tr>
+        <tr><td>Boundaries / contracts</td><td>Constraints, obligations, assurances</td></tr>
+        <tr><td>Failure treatment</td><td>Conflict, invalid reasoning, containment, recovery</td></tr>
+        <tr><td>Evaluation method</td><td>Case study, experiment, expert review, none</td></tr>
+        <tr><td>Evidence strength</td><td>Conceptual, exploratory, empirical, industrial</td></tr>
+        <tr><td>Relevance to RQs</td><td>RQ1 &middot; RQ2 &middot; RQ3 &middot; RQ4</td></tr>
+        <tr><td>Research implication</td><td>Sufficient &middot; extend &middot; synthesise &middot; new concept</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Concept-comparison matrix</h3>
+  <p>Built from the extraction matrix &mdash; one row per <em>concept</em> rather than per study.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Existing concept</th><th>Domain</th><th>Represents reasoning?</th>
+        <th>Authority?</th><th>Evidence?</th><th>Context?</th><th>Boundary?</th><th>Contract?</th>
+        <th>Source studies</th></tr></thead>
+      <tbody><tr><td colspan="9" style="color:var(--ink-3)">Populated during synthesis.</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="draft">
+    <p>The final field &mdash; <b>research implication</b> &mdash; is what answers Phase 4. It is
+    filled in per study, from the evidence, and never decided in advance.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-candidates" role="tabpanel" aria-labelledby="tab-candidates" tabindex="0" hidden>
+
+  <div class="draft">
+    <p><b>Unverified.</b> These records came from a preliminary scan, not from a database search.
+    Each must be located in a database, its bibliographic details confirmed against the publisher
+    record, and its full text read before it enters the matrix. Treat this as a starting point for
+    searching &mdash; not as evidence, and not as a citation list.</p>
+  </div>
+
+  <p class="lead">These are <strong>candidate starting points, not candidate studies</strong>
+  &mdash; places to begin searching. What the preliminary scan suggests is an <strong>active research
+  area</strong> spanning several communities. Whether any of them has produced a coherent architectural account of
+  the whole phenomenon is precisely what the review has to establish.</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>#</th><th>Candidate</th><th>Why it may matter</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>C1</td><td>Software Architecture: Research Roadmaps from the Community (Springer,
+          2023)</td><td>Includes a chapter on the state of practice and challenges in architectures
+          for AI systems &mdash; a likely anchor for the architecture domain.</td>
+          <td>To verify</td></tr>
+        <tr><td>C2</td><td>A Research Agenda on Agents and Software Engineering (arXiv, 2026)</td>
+          <td>Identifies governance, software engineering for agents, software architecture, and
+          quality and evaluation as research areas &mdash; may map onto the review domains.</td>
+          <td>To verify &middot; preprint</td></tr>
+        <tr><td>C3</td><td>Architecting AgentOps Needs CHANGE (arXiv, 2026)</td>
+          <td>Argues DevOps and MLOps assumptions may be insufficient for evolving agentic systems;
+          proposes architectural capabilities.</td><td>To verify &middot; preprint</td></tr>
+        <tr><td>C4</td><td>Control and Safety Boundaries for Agentic AI in Cloud-Native Distributed
+          Systems (IEEE)</td><td>System-level control and safety boundaries &mdash; relevant to
+          authority, intervention, containment and governance.</td><td>To verify</td></tr>
+        <tr><td>C5</td><td>Sensemaking AI: a research and design agenda for human&ndash;AI networks
+          (EPJ Data Science)</td><td>Treats collective sensemaking across people and AI as a design
+          problem &mdash; possibly the closest existing framing of distributed reasoning.</td>
+          <td>To verify</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Before any of these is cited</h3>
+  <div class="listbox new">
+    <ul>
+      <li>Locate it in Scopus, IEEE Xplore, the ACM DL or SpringerLink &mdash; not through a general
+      search</li>
+      <li>Confirm authors, year, venue and DOI against the publisher record</li>
+      <li>For the preprints, check whether a peer-reviewed version now exists and prefer it</li>
+      <li>Read the full text, and record the reading date</li>
+      <li>Extract into the matrix from the paper itself &mdash; never from an abstract or a
+      summary</li>
+    </ul>
+  </div>
+
+</section>
+
+<section class="panel" id="p-validity" role="tabpanel" aria-labelledby="tab-validity" tabindex="0" hidden>
+
+  <p class="lead">What could make this review wrong, and what is done about it. Stated in advance so
+  the mitigations are designed in rather than defended afterwards.</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Threat</th><th>Why it matters here</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td><b>Publication bias</b></td>
+          <td>Architectural proposals that were evaluated and found wanting are less likely to be
+          published, so the literature may over-represent claimed successes.</td>
+          <td>Include conceptual and negative-result papers explicitly; record evidence strength
+          separately from conceptual authority; note where a proposal was never evaluated.</td></tr>
+        <tr><td><b>Database coverage</b></td>
+          <td>Five databases do not cover everything &mdash; particularly standards, industry
+          technical reports and recent preprints in a fast-moving area.</td>
+          <td>Backward and forward snowballing, key-venue hand search, and named standards bodies.
+          Record the coverage limitation rather than implying exhaustiveness.</td></tr>
+        <tr><td><b>Terminology ambiguity</b></td>
+          <td>&ldquo;Reasoning&rdquo; is used for LLM inference, for symbolic inference and for human
+          deliberation. A keyword search cannot separate them.</td>
+          <td>Screening criterion excluding &ldquo;reasoning&rdquo; used only as a synonym for
+          inference; record the judgement for each borderline case rather than only the
+          outcome.</td></tr>
+        <tr><td><b>Evolving terminology</b></td>
+          <td>Terms current in 2026 &mdash; agentic, AI-native, control plane &mdash; may not appear
+          in equivalent earlier work, and the phenomenon may be studied under names not yet
+          anticipated.</td>
+          <td>The second, phenomenon-anchored search exists for this reason. Add search terms as new
+          vocabulary is discovered, and re-run affected searches rather than patching results.</td></tr>
+        <tr><td><b>Reviewer judgement</b></td>
+          <td>A single reviewer screens, scores and extracts, so inclusion and quality decisions are
+          not independently checked.</td>
+          <td>Criteria fixed before screening; reasons recorded for every full-text exclusion; a
+          sample re-screened after a gap to check consistency; supervisory review of borderline
+          decisions.</td></tr>
+        <tr><td><b>The &ldquo;AI-native&rdquo; definition</b></td>
+          <td>The scope of the review depends on a term the review is itself meant to examine
+          &mdash; a circularity that could quietly narrow what is found.</td>
+          <td>Search on the phenomenon rather than the label; treat the definition as
+          an open assumption to be tested, and record any candidate definition found
+          in the literature rather than filtering against the current one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="draft">
+    <p>The last two are the ones most likely to be raised. Neither is fully solvable by a single
+    researcher &mdash; the honest response is to record them, mitigate what can be mitigated, and
+    state the residual limitation in the review itself.</p>
+  </div>
+</section>
+
+<section class="panel" id="p-integrity" role="tabpanel" aria-labelledby="tab-integrity" tabindex="0" hidden>
+
+  <p class="lead">The supervisor&rsquo;s position is explicit: generative AI is not to be used to
+  write or review articles, research proposals or summaries. This protocol is built to respect that,
+  and the boundary is recorded here so it can be stated plainly if asked.</p>
+
+  <div class="cols">
+    <div class="listbox new"><h4>Infrastructure &mdash; acceptable support</h4><ul>
+      <li>Protocol structure</li>
+      <li>Candidate search strings, to be adjusted and run personally</li>
+      <li>Criteria and matrix templates</li>
+      <li>Log and table scaffolding</li>
+      <li>An outline to write from</li></ul></div>
+    <div class="listbox"><h4>Researcher only &mdash; not delegated</h4><ul>
+      <li>Running and verifying every database search</li>
+      <li>Reading every included paper in full</li>
+      <li>Deciding inclusion and exclusion</li>
+      <li>Assessing quality</li>
+      <li>Interpreting the evidence</li>
+      <li>Writing the synthesis and the review paper</li></ul></div>
+  </div>
+
+  <div class="draft">
+    <p><b>The failure mode to avoid</b> is a review whose citations were never read. It is
+    detectable, it is the specific thing the supervisor warned against, and it would undermine the one
+    capability being assessed &mdash; the ability to do research systematically.</p>
+  </div>
+
+  <h3>Practices that keep the boundary visible</h3>
+  <div class="listbox">
+    <ul>
+      <li>Record the <b>reading date</b> for every included paper</li>
+      <li>Extract from the paper, never from an abstract, summary or secondary description</li>
+      <li>Keep the screening log complete, including excluded records and the reason</li>
+      <li>Write interpretations in the research journal on the day they form, in your own words</li>
+      <li>Where a template or search string was assisted, note it in the journal &mdash; a stated
+      boundary is stronger than an assumed one</li>
+    </ul>
+  </div>
+
+</section>
+
+  <footer>
+    <p>Review protocol. The searches, screening, reading, assessment, interpretation and writing are
+    performed by the researcher; this document records how.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+  function select(i, focus) {
+    tabs.forEach(function (tab, j) {
+      var on = i === j;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle('is-active', on);
+      if (on) { panels[j].removeAttribute('hidden'); } else { panels[j].setAttribute('hidden', ''); }
+    });
+    if (focus) { tabs[i].focus(); }
+    if (history.replaceState) { history.replaceState(null, '', '#' + tabs[i].id.replace(/^tab-/, '')); }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) { return; }
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+  });
+
+  function indexForHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    return tabs.findIndex(function (t) { return t.id === 'tab-' + hash; });
+  }
+  window.addEventListener('hashchange', function () {
+    var i = indexForHash();
+    if (i > -1) { select(i, false); window.scrollTo({ top: 0 }); }
+  });
+  var start = indexForHash();
+  select(start > -1 ? start : 0, false);
+})();
+</script>
+
+</body>
+</html>

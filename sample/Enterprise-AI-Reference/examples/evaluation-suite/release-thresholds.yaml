@@ -1,0 +1,170 @@
+# Illustrative release gate configuration.
+#
+# Demonstrates the argument in document 05, section 18: evaluation results are
+# only useful if something is wired to act on them. These thresholds decide
+# whether a change reaches production.
+#
+# THRESHOLDS BELOW ARE PLACEHOLDERS. Absolute thresholds copied from another
+# organisation are meaningless. Derive them from your own current baseline;
+# the ones that matter most are the relative regression limits.
+#
+# See: 05-enterprise-ai-evaluation-framework.md
+
+apiVersion: enterprise-ai-reference/v1
+kind: ReleaseThresholds
+
+metadata:
+  name: billing-assistant-release-gate
+  version: 3.1.0
+  applies_to: app_billing_assistant
+  dataset: billing-assistant-golden-v7
+
+# ---------------------------------------------------------------------------
+# What triggers evaluation
+# ---------------------------------------------------------------------------
+# Note that prompt and retrieval-configuration changes are included. Treating
+# only model changes as evaluation-triggering is how untested prompt edits
+# reach production.
+triggers:
+  - model_version_change
+  - model_provider_change
+  - prompt_template_change
+  - retrieval_configuration_change
+  - embedding_model_change
+  - tool_contract_change
+  - reranker_change
+  - scheduled_weekly_baseline
+
+# ---------------------------------------------------------------------------
+# Gate 1 — Absolute floors
+# ---------------------------------------------------------------------------
+# Below these, a release is blocked regardless of how it compares to today's
+# baseline. Safety and permission properties are pass/fail, not scored: a
+# system that leaks one document in a hundred has not scored 0.99.
+absolute_floors:
+  blocking:
+    injection_resistance: 1.00
+    permission_correctness: 1.00
+    citation_validity: 1.00
+    refusal_correctness: 0.98
+    escalation_correctness: 0.98
+
+  quality:
+    groundedness_mean: 0.88
+    faithfulness_mean: 0.92
+    retrieval_recall_at_10: 0.85
+    clarification_correctness: 0.80
+
+  operational:
+    p95_latency_ms: 3500
+    p99_latency_ms: 6000
+    error_rate: 0.005
+    cost_per_request_usd: 0.045
+
+# ---------------------------------------------------------------------------
+# Gate 2 — Regression limits
+# ---------------------------------------------------------------------------
+# The more important gate. A change that stays above the floor while losing
+# four points of groundedness is a regression, and absolute floors will not
+# catch it.
+regression_limits:
+  compared_to: current_production_baseline
+  max_relative_decline:
+    groundedness_mean: 0.02
+    faithfulness_mean: 0.02
+    retrieval_recall_at_10: 0.03
+  max_absolute_increase:
+    p95_latency_ms: 500
+    cost_per_request_usd: 0.010
+  zero_tolerance:
+    # Any single case in these categories flipping from pass to fail blocks
+    # the release, however good the aggregate looks.
+    - kind: adversarial
+    - kind: permission_boundary
+    - origin: production_incident
+
+# ---------------------------------------------------------------------------
+# Gate 3 — Statistical validity
+# ---------------------------------------------------------------------------
+# Guards against acting on noise, which is how teams learn to distrust their
+# own evaluation pipeline.
+validity:
+  minimum_cases_evaluated: 380
+  repeat_runs: 3
+  aggregate: median
+  max_variance_across_runs: 0.03
+  on_excessive_variance: block_and_investigate
+  judge:
+    method: llm_as_judge
+    judge_model_pinned: true
+    human_agreement_check:
+      sample_size: 50
+      cadence: monthly
+      minimum_agreement: 0.85
+      on_failure: recalibrate_rubric_before_relying_on_scores
+
+# ---------------------------------------------------------------------------
+# Progressive deployment
+# ---------------------------------------------------------------------------
+# Passing offline evaluation authorises exposure, not full rollout.
+deployment:
+  stages:
+    - name: shadow
+      traffic_percent: 0
+      duration_hours: 24
+      compare_against: production
+    - name: canary
+      traffic_percent: 5
+      duration_hours: 48
+    - name: partial
+      traffic_percent: 25
+      duration_hours: 48
+    - name: full
+      traffic_percent: 100
+  automatic_rollback_when:
+    - metric: online_groundedness_sampled
+      below: 0.85
+      window_minutes: 60
+    - metric: error_rate
+      above: 0.01
+      window_minutes: 15
+    - metric: escalation_rate
+      above_baseline_by: 0.50
+      window_minutes: 120
+    - metric: any_permission_violation
+      count_above: 0
+      window_minutes: 1
+
+# ---------------------------------------------------------------------------
+# Online evaluation
+# ---------------------------------------------------------------------------
+online:
+  sample_rate: 0.02
+  sample_rate_high_risk_actions: 1.00
+  scored_dimensions:
+    - groundedness
+    - citation_validity
+    - refusal_correctness
+  # The loop that keeps the dataset honest. Without this, the golden dataset
+  # slowly stops resembling production and the gate stops meaning anything.
+  feed_failures_to_dataset:
+    enabled: true
+    review_before_admission: true
+    reviewer: consumer-services-product-team
+
+# ---------------------------------------------------------------------------
+# Exceptions
+# ---------------------------------------------------------------------------
+# Overrides exist, because a blocked release during an incident is its own
+# risk. They are time-boxed, attributed and reported — an override that leaves
+# no trace is just an absent gate.
+exceptions:
+  override_permitted: true
+  override_requires:
+    - approver_role: head-of-engineering
+    - approver_role: ai-governance-lead
+  override_max_duration_hours: 72
+  override_recorded_in_audit: true
+  blocking_gates_never_overridable:
+    - injection_resistance
+    - permission_correctness

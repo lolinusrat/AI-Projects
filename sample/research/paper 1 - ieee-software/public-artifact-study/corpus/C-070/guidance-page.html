@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="service-name" content="Solutions Library" />
+    <meta name="guide-name" content="Landing Page" />
+    <link rel='canonical' href='https://docs.aws.amazon.com/solutions/automating-background-checks-for-reporting-and-audits-on-aws/'/>
+    
+    <meta name="landing-page-locale" content="en_us">
+    <link rel="icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel="shortcut icon" type="image/ico" href="/assets/r/images/favicon.ico" />
+    <link rel='alternate' type='text/markdown' href='https://docs.aws.amazon.com/solutions/automating-background-checks-for-reporting-and-audits-on-aws/index.md'/>
+     <script defer src="/assets/r/awsdocs-landing-page.2.0.0.js"></script>
+
+    <script id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1', 'service':'solutions/automating-background-checks-for-reporting-and-audits-on-aws'}" defer></script>
+  </head>
+  <body class="awsdocs awsui awsui-visual-refresh landing-page">
+    <input type="text" id="landing-page-xml" style="display: none;" value="%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Clanding-page%20version%3D%223.0%22%3E%0A%20%20%20%3Ctitle%3EGuidance%20for%20Automating%20Background%20Checks%20for%20Reporting%20%26amp%3B%20Audits%20on%20AWS%3C%2Ftitle%3E%0A%20%20%20%3Ctitleabbrev%3EAutomating%20Background%20Checks%20for%20Reporting%20%26amp%3B%20Audits%3C%2Ftitleabbrev%3E%0A%20%20%20%3Csections%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22overview%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EOverview%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20This%20Guidance%20shows%20how%20you%20can%20automate%20background%20check%20reporting%20and%20auditing%20using%20AWS%20artificial%20intelligence%20and%20analytics%20services%20and%20immutable%20ledger%20technology.%20Background%20checks%20are%20essential%20for%20every%20business%20to%20assess%20hiring%20risks%20and%20comply%20with%20industry%20standards%2C%20like%20Service%20Organization%20Control%20Type%202%20%28SOC2%29.%20However%2C%20manual%20auditing%20processes%20can%20be%20redundant%2C%20error-prone%2C%20inefficient%20at%20scale%2C%20time-consuming%2C%20and%20often%20have%20no%20precise%20mechanism%20to%20track%20the%20history%20of%20when%20data%20is%20updated.%20By%20using%20this%20Guidance%2C%20you%20can%20set%20up%20a%20solution%20that%20automates%20tasks%2C%20increases%20quality%20and%20efficiency%2C%20and%20tracks%20history%20and%20data%20lineage%2C%20helping%20you%20meet%20compliance%20requirements%20while%20building%20a%20strong%20brand%20reputation.%0A%20%20%20%20%20%20%20%20%20%20%3Cbr%2F%3E%0A%20%20%20%20%20%20%20%20%20%20Please%20note%3A%20%5BDisclaimer%5D%0A%20%20%20%20%20%20%20%20%20%20%3Cbr%2F%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22how-it-works%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EHow%20it%20works%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThese%20technical%20details%20feature%20an%20architecture%20diagram%20to%20illustrate%20how%20to%20effectively%20use%20this%20solution.%20The%20architecture%20diagram%20shows%20the%20key%20components%20and%20their%20interactions%2C%20providing%20an%20overview%20of%20the%20architecture%27s%20structure%20and%20functionality%20step-by-step.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22https%3A%2F%2Fd1.awsstatic.com%2Fsolutions%2Fguidance%2Farchitecture-diagrams%2Fautomating-background-checks-for-reporting-and-audits-on-aws.pdf%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rel%3D%22noopener%20noreferrer%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20target%3D%22_blank%22%3EDownload%20the%20architecture%20diagram%3Cawsui-icon%20class%3D%22awsdocs-link-icon%22%20name%3D%22external%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%3Cdiagram-flow%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cimage%20alt%3D%22Architecture%20diagram%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20magnifier%3D%22true%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20src%3D%22%2Fimages%2Fsolutions%2Fautomating-background-checks-for-reporting-and-audits-on-aws%2Fimages%2Fautomating-background-checks-for-reporting-and-audits-on-aws-1.png%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%201%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3ERisk%20and%20compliance%20teams%20receive%20background%20check%20reports%20from%20direct%20sources%20or%20third-parties%2C%20which%20are%20then%20uploaded%20into%20Amazon%20Simple%20Storage%20Service%20%28Amazon%20S3%29.%20These%20reports%20are%20stored%20in%20Amazon%20S3%20using%20frontend%20applications%20or%20are%20automatically%20moved%20from%20the%20Network%20File%20System%20%28NFS%29%20or%20Server%20Message%20Block%20%28SMB%29%20storage%20using%20AWS%20DataSync%20or%20AWS%20Storage%20Gateway.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%202%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20reports%20are%20processed%20in%20batches%20using%20a%20preconfigured%20Amazon%20EventBridge%20scheduler%2C%20which%20initiates%20a%20three-stage%20AWS%20Step%20Functions%20workflow%20based%20on%20a%20defined%20schedule%20in%20an%20asynchronous%20fashion.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%203%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20report%20extraction%20stage%20uses%20an%20AWS%20Lambda%20function%20as%20an%20invocation%20type%20to%20read%20files%20from%20Amazon%20S3.%20Amazon%20Textract%20extracts%20data%20from%20the%20report%20files%20and%20stores%20it%20on%20Amazon%20Simple%20Queue%20Service%20%28Amazon%20SQS%29.%20Amazon%20SQS%20supports%20dead-letter%20queues%20%28DLQs%29%2C%20which%20other%20queues%20can%20target%20for%20messages%20that%20are%20not%20processed%20successfully.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%204%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EIn%20the%20storage%20stage%2C%20a%20Lambda%20function%20%28as%20an%20invocation%20type%29%20reads%20the%20messages%20from%20Amazon%20SQS%20and%20stores%20the%20message%20payload%20on%20Amazon%20Quantum%20Ledger%20Database%20%28Amazon%20QLDB%29.%20Amazon%20QLDB%20maintains%20the%20entire%20history%20of%20data%20changes%20on%20individual%20data%20records%20in%20an%20immutable%20fashion%20for%20full%20traceability.%20Any%20messages%20that%20are%20not%20processed%20successfully%20are%20moved%20to%20the%20DLQ.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%205%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EIn%20the%20notification%20stage%2C%20a%20Lambda%20function%20validates%20messages%20on%20the%20DLQ%20and%20sends%20email%20notifications%20using%20Amazon%20Simple%20Notification%20Service%20%28Amazon%20SNS%29.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%206%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EDepending%20on%20the%20required%20frequency%20for%20reporting%2C%20the%20EventBridge%20scheduler%20invokes%20the%20daily%2C%20weekly%2C%20or%20monthly%20data%20extraction%20from%20Amazon%20QLDB%20using%20a%20Lambda%20function%20in%20an%20Amazon%20Ion%20format.%20It%20then%20stores%20the%20data%20on%20Amazon%20S3%20as%20a%20raw%20export%20and%20invokes%20an%20AWS%20Glue%20workflow.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%207%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAn%20AWS%20Glue%20workflow%20transforms%20the%20Amazon%20Ion%20extract%20from%20Amazon%20QLDB%20into%20partitioned%20Apache%20Parquet%20files.%20An%20AWS%20Glue%20crawler%20reads%20and%20catalogs%20the%20Parquet-formatted%20version%2C%20making%20it%20available%20to%20Amazon%20Athena.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%208%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAthena%20views%20that%20are%20created%20on%20partitioned%20Parquet%20data%20provide%20data%20enrichment%20for%20the%20Amazon%20QuickSight%20dashboard.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%209%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EThe%20QuickSight%20dashboard%20uses%20Athena%20views%20to%20create%20business%20intelligence%20dashboards%20on%20top%20of%20background%20check%20reports.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EStep%2010%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdescription%3EAmazon%20CloudWatch%20is%20used%20for%20workflow%20monitoring%2C%20logging%2C%20and%20event%20tracking.%3C%2Fdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-step%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fflow-steps%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdiagram-flow%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22well-architected-pillars%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%3EWell-Architected%20Pillars%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThe%20architecture%20diagram%20above%20is%20an%20example%20of%20a%20Solution%20created%20with%20Well-Architected%20best%20practices%20in%20mind.%20To%20be%20fully%20Well-Architected%2C%20you%20should%20follow%20as%20many%20Well-Architected%20best%20practices%20as%20possible.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22operational-excellence%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EOperational%20Excellence%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3ELambda%20helps%20reduce%20operational%20overhead%20because%20there%20is%20no%20need%20to%20provision%2C%20scale%2C%20or%20manage%20servers.%20Additionally%2C%20versioning%20support%20lets%20you%20publish%20multiple%20versions%20of%20a%20function%20and%20roll%20back%20to%20previous%20versions%20if%20needed.%20Step%20Functions%20provides%20resilience%2C%20and%20its%20state%20machines%20are%20automatically%20distributed%20across%20Availability%20Zones%20%28AZs%29%20for%20high%20availability.%20It%20also%20reduces%20operational%20overhead%20by%20managing%20state%2C%20checkpoints%2C%20and%20restarts%20for%20you%2C%20and%20you%20can%20easily%20change%20Step%20Functions%20workflows%20without%20writing%20code.%20EventBridge%20manages%20all%20the%20underlying%20infrastructure%20needed%20to%20deliver%20events%20at%20scale%2C%20so%20you%20don%E2%80%99t%20need%20to%20build%20custom%20event%20solutions.%20CloudWatch%20provides%20integrated%20monitoring%20for%20events%20and%20workflows%2C%20providing%20visibility%20into%20service%20performance%20and%20issues.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Foperational-excellence-pillar%2Fwelcome.html%22%3ERead%20the%20Operational%20Excellence%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22security%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESecurity%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAWS%20Identity%20and%20Access%20Management%20%28IAM%29%20policies%20govern%20the%20permissions%20and%20policies%20for%20specific%20AWS%20services%20and%20associated%20API%20actions%2C%20applying%20least-privilege%20controls%20to%20allow%20only%20the%20least%20required%20permissions%20for%20effective%20operation%20of%20any%20particular%20service.%20AWS%20Key%20Management%20Service%20%28AWS%20KMS%29%20lets%20you%20encrypt%20the%20data%20at%20rest%2C%20and%20the%20use%20of%20the%20recommended%20TLS%201.3%20keeps%20data%20encrypted%20in%20transit%20during%20the%20request%20flow.%20The%20Amazon%20QLDB%20Federal%20Information%20Processing%20Standard%20%28FIPS%29%20endpoint%20uses%20a%20TLS%20library%20that%20complies%20with%20FIPS%20140-2.%20This%20endpoint%20helps%20security-sensitive%20ledger%20applications%20meet%20strict%20encryption%2C%20compliance%2C%20and%20regulatory%20requirements%20required%20by%20businesses%20that%20interact%20with%20state%20governments.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsecurity-pillar%2Fwelcome.html%22%3ERead%20the%20Security%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22reliability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EReliability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20stores%20source%20data%20Amazon%20S3%2C%20an%20object%20storage%20service%20that%20offers%2099.999999999%25%20%2811%20nines%29%20data%20durability.%20Amazon%20QLDB%20is%20fully%20managed%2C%20serverless%2C%20highly%20available%2C%20and%20helps%20you%20store%20extracted%20data%20and%20all%20data%20changes.%20Its%20ledger%20is%20deployed%20across%20multiple%20AZs%2C%20with%20multiple%20copies%20for%20each%20AZ%2C%20and%20ledger%20write%20is%20acknowledged%20only%20after%20being%20written%20to%20durable%20storage%20in%20multiple%20AZs%20to%20provide%20strong%20durability%20of%20your%20data.%20DataSync%20provides%20reliable%20data%20transfer%20capabilities%20between%20on-premises%20and%20cloud%20storage%2C%20keeping%20data%20in%20sync%20across%20locations%20and%20automatically%20resuming%20data%20transfer%20jobs%20from%20points%20of%20failure.%20Lambda%20automatically%20scales%20to%20handle%20thousands%20of%20concurrent%20implementations%20without%20any%20capacity%20planning%2C%20and%20it%20retries%20implementations%20at%20least%20three%20times%20before%20events%20might%20be%20rejected%2C%20improving%20reliability.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Freliability-pillar%2Fwelcome.html%22%3ERead%20the%20Reliability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22performance-efficiency%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3EPerformance%20Efficiency%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAmazon%20Textract%20accelerates%20workflows%20that%20rely%20on%20information%20from%20documents%20and%20supports%20both%20synchronous%20and%20asynchronous%20operations.%20It%20lets%20you%20quickly%20extract%20structured%20data%2C%20such%20as%20fields%2C%20values%20and%20tables%2C%20from%20documents%20at%20scale%20using%20machine%20learning%20models.%20Amazon%20SQS%20and%20Amazon%20SNS%20support%20push-based%20and%20pull-based%20communication%2C%20respectively%2C%20to%20optimize%20for%20different%20use%20cases.%20The%20push%20model%20of%20Amazon%20SNS%20lets%20you%20send%20time-critical%20notifications%2C%20and%20Amazon%20SQS%20lets%20you%20decouple%20sending%20and%20receiving%20components%20through%20an%20asynchronous%20messaging%20model.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fperformance-efficiency-pillar%2Fwelcome.html%22%3ERead%20the%20Performance%20Efficiency%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22cost-optimization%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ECost%20Optimization%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EThis%20Guidance%20provides%20an%20event-driven%20architecture%20that%20uses%20serverless%20services%20and%20managed%20services%2C%20helping%20you%20optimize%20costs%20without%20under-provisioning%20or%20over-provisioning.%20AWS%20serverless%20services%20let%20you%20pay%20only%20for%20what%20you%20use%2C%20and%20there%20are%20no%20minimum%20fees%20or%20mandatory%20service%20usage.%20Additionally%2C%20Storage%20Gateway%20offers%20free%20data%20transfer-in%20costs%20from%20gateway%20applications.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fcost-optimization-pillar%2Fwelcome.html%22%3ERead%20the%20Cost%20Optimization%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%20%20%20%3Ccollapsible-container%20id%3D%22sustainability%22%20expand-section%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3ESustainability%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccards%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Clayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccolumns%20xxs%3D%221%22%20m%3D%221%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Flayout%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Csimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctitle%3E%20%3C%2Ftitle%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3EAWS%20serverless%20services%20provision%20the%20minimum%20number%20of%20resources%20needed%20and%20follow%20an%20event-driven%20architecture%20to%20accomplish%20tasks%2C%20helping%20you%20minimize%20your%20overall%20resource%20consumption%20and%20maximize%20your%20resource%20utilization%2C%20leading%20to%20improved%20sustainability.%20Additionally%2C%20Amazon%20Textract%20only%20runs%20when%20handling%20API%20requests%2C%20and%20DataSync%20lets%20you%20move%20your%20data%20to%20sustainable%20and%20cost-efficient%20cloud%20storage%2C%20reducing%20the%20overall%20footprint%20of%20your%20data%20storage.%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fwellarchitected%2Flatest%2Fsustainability-pillar%2Fsustainability-pillar.html%22%3ERead%20the%20Sustainability%20whitepaper%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fabstract%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsimple-card%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcards%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fcollapsible-container%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%20%20%20%3Csection%20id%3D%22disclaimer%22%3E%0A%20%20%20%20%20%20%20%20%20%3Ctitle%2F%3E%0A%20%20%20%20%20%20%20%20%20%3Cdescription%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cp%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ca%20href%3D%22%2Fsolutions%2Fguidance-disclaimers%2F%22%3ERead%20usage%20guidelines%3C%2Fa%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fp%3E%0A%20%20%20%20%20%20%20%20%20%3C%2Fdescription%3E%0A%20%20%20%20%20%20%3C%2Fsection%3E%0A%20%20%20%3C%2Fsections%3E%0A%3C%2Flanding-page%3E%0A" />
+    <div class="awsdocs-container">
+    <div style="display:none;">
+        <header class="awsdocs-page-header">
+            <h1 class="awsdocs-page-title">Guidance for Automating Background Checks for Reporting &amp; Audits on AWS</h1>
+        </header>
+        <main class="awsdocs-main">
+            <section class="awsdocs-section" aria-labelledby="overview">
+                <h2 class="awsdocs-section-title" id="overview">Overview</h2>
+                <div class="awsdocs-abstract">
+                              This Guidance shows how you can automate background check reporting and auditing using AWS artificial intelligence and analytics services and immutable ledger technology. Background checks are essential for every business to assess hiring risks and comply with industry standards, like Service Organization Control Type 2 (SOC2). However, manual auditing processes can be redundant, error-prone, inefficient at scale, time-consuming, and often have no precise mechanism to track the history of when data is updated. By using this Guidance, you can set up a solution that automates tasks, increases quality and efficiency, and tracks history and data lineage, helping you meet compliance requirements while building a strong brand reputation.
+          
+                    <br>
+                              Please note: [Disclaimer]
+          
+                    <br>
+                             
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="how-it-works">
+                <h2 class="awsdocs-section-title" id="how-it-works">How it works</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>These technical details feature an architecture diagram to illustrate how to effectively use this solution. The architecture diagram shows the key components and their interactions, providing an overview of the architecture's structure and functionality step-by-step.</p>
+                             
+                </div>
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="https://d1.awsstatic.com/solutions/guidance/architecture-diagrams/automating-background-checks-for-reporting-and-audits-on-aws.pdf" class="awsdocs-link" rel="noopener noreferrer" target="_blank">Download the architecture diagram
+                            <awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon>
+                                           </a>
+            
+                    </p>
+                             
+                </div>
+                            <img class="awsdocs-image" alt="Architecture diagram" src="/images/solutions/automating-background-checks-for-reporting-and-audits-on-aws/images/automating-background-checks-for-reporting-and-audits-on-aws-1.png" width="400" loading="lazy" data-magnifier="true">
+            
+               
+                  Step 1
+                  
+                <div class="awsdocs-description">Risk and compliance teams receive background check reports from direct sources or third-parties, which are then uploaded into Amazon Simple Storage Service (Amazon S3). These reports are stored in Amazon S3 using frontend applications or are automatically moved from the Network File System (NFS) or Server Message Block (SMB) storage using AWS DataSync or AWS Storage Gateway.</div>
+                               
+               
+                  Step 2
+                  
+                <div class="awsdocs-description">The reports are processed in batches using a preconfigured Amazon EventBridge scheduler, which initiates a three-stage AWS Step Functions workflow based on a defined schedule in an asynchronous fashion.</div>
+                               
+               
+                  Step 3
+                  
+                <div class="awsdocs-description">The report extraction stage uses an AWS Lambda function as an invocation type to read files from Amazon S3. Amazon Textract extracts data from the report files and stores it on Amazon Simple Queue Service (Amazon SQS). Amazon SQS supports dead-letter queues (DLQs), which other queues can target for messages that are not processed successfully.</div>
+                               
+               
+                  Step 4
+                  
+                <div class="awsdocs-description">In the storage stage, a Lambda function (as an invocation type) reads the messages from Amazon SQS and stores the message payload on Amazon Quantum Ledger Database (Amazon QLDB). Amazon QLDB maintains the entire history of data changes on individual data records in an immutable fashion for full traceability. Any messages that are not processed successfully are moved to the DLQ.</div>
+                               
+               
+                  Step 5
+                  
+                <div class="awsdocs-description">In the notification stage, a Lambda function validates messages on the DLQ and sends email notifications using Amazon Simple Notification Service (Amazon SNS).</div>
+                               
+               
+                  Step 6
+                  
+                <div class="awsdocs-description">Depending on the required frequency for reporting, the EventBridge scheduler invokes the daily, weekly, or monthly data extraction from Amazon QLDB using a Lambda function in an Amazon Ion format. It then stores the data on Amazon S3 as a raw export and invokes an AWS Glue workflow.</div>
+                               
+               
+                  Step 7
+                  
+                <div class="awsdocs-description">An AWS Glue workflow transforms the Amazon Ion extract from Amazon QLDB into partitioned Apache Parquet files. An AWS Glue crawler reads and catalogs the Parquet-formatted version, making it available to Amazon Athena.</div>
+                               
+               
+                  Step 8
+                  
+                <div class="awsdocs-description">Athena views that are created on partitioned Parquet data provide data enrichment for the Amazon QuickSight dashboard.</div>
+                               
+               
+                  Step 9
+                  
+                <div class="awsdocs-description">The QuickSight dashboard uses Athena views to create business intelligence dashboards on top of background check reports.</div>
+                               
+               
+                  Step 10
+                  
+                <div class="awsdocs-description">Amazon CloudWatch is used for workflow monitoring, logging, and event tracking.</div>
+                               
+            
+         
+            </section>
+            <section class="awsdocs-section" aria-labelledby="well-architected-pillars">
+                <h2 class="awsdocs-section-title" id="well-architected-pillars">Well-Architected Pillars</h2>
+                <div class="awsdocs-abstract">
+                                
+                    <p>The architecture diagram above is an example of a Solution created with Well-Architected best practices in mind. To be fully Well-Architected, you should follow as many Well-Architected best practices as possible.</p>
+                             
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="operational-excellence">
+                        <summary class="awsdocs-collapsible-title">Operational Excellence</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Lambda helps reduce operational overhead because there is no need to provision, scale, or manage servers. Additionally, versioning support lets you publish multiple versions of a function and roll back to previous versions if needed. Step Functions provides resilience, and its state machines are automatically distributed across Availability Zones (AZs) for high availability. It also reduces operational overhead by managing state, checkpoints, and restarts for you, and you can easily change Step Functions workflows without writing code. EventBridge manages all the underlying infrastructure needed to deliver events at scale, so you don&rsquo;t need to build custom event solutions. CloudWatch provides integrated monitoring for events and workflows, providing visibility into service performance and issues.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/operational-excellence-pillar/welcome.html" class="awsdocs-link">Read the Operational Excellence whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="security">
+                        <summary class="awsdocs-collapsible-title">Security</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>AWS Identity and Access Management (IAM) policies govern the permissions and policies for specific AWS services and associated API actions, applying least-privilege controls to allow only the least required permissions for effective operation of any particular service. AWS Key Management Service (AWS KMS) lets you encrypt the data at rest, and the use of the recommended TLS 1.3 keeps data encrypted in transit during the request flow. The Amazon QLDB Federal Information Processing Standard (FIPS) endpoint uses a TLS library that complies with FIPS 140-2. This endpoint helps security-sensitive ledger applications meet strict encryption, compliance, and regulatory requirements required by businesses that interact with state governments.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/security-pillar/welcome.html" class="awsdocs-link">Read the Security whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="reliability">
+                        <summary class="awsdocs-collapsible-title">Reliability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance stores source data Amazon S3, an object storage service that offers 99.999999999% (11 nines) data durability. Amazon QLDB is fully managed, serverless, highly available, and helps you store extracted data and all data changes. Its ledger is deployed across multiple AZs, with multiple copies for each AZ, and ledger write is acknowledged only after being written to durable storage in multiple AZs to provide strong durability of your data. DataSync provides reliable data transfer capabilities between on-premises and cloud storage, keeping data in sync across locations and automatically resuming data transfer jobs from points of failure. Lambda automatically scales to handle thousands of concurrent implementations without any capacity planning, and it retries implementations at least three times before events might be rejected, improving reliability.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/reliability-pillar/welcome.html" class="awsdocs-link">Read the Reliability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="performance-efficiency">
+                        <summary class="awsdocs-collapsible-title">Performance Efficiency</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>Amazon Textract accelerates workflows that rely on information from documents and supports both synchronous and asynchronous operations. It lets you quickly extract structured data, such as fields, values and tables, from documents at scale using machine learning models. Amazon SQS and Amazon SNS support push-based and pull-based communication, respectively, to optimize for different use cases. The push model of Amazon SNS lets you send time-critical notifications, and Amazon SQS lets you decouple sending and receiving components through an asynchronous messaging model.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/performance-efficiency-pillar/welcome.html" class="awsdocs-link">Read the Performance Efficiency whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="cost-optimization">
+                        <summary class="awsdocs-collapsible-title">Cost Optimization</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>This Guidance provides an event-driven architecture that uses serverless services and managed services, helping you optimize costs without under-provisioning or over-provisioning. AWS serverless services let you pay only for what you use, and there are no minimum fees or mandatory service usage. Additionally, Storage Gateway offers free data transfer-in costs from gateway applications.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/cost-optimization-pillar/welcome.html" class="awsdocs-link">Read the Cost Optimization whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="awsdocs-collapsible" data-component="Collapsible" data-expanded="false" data-variant="container">
+                    <details id="sustainability">
+                        <summary class="awsdocs-collapsible-title">Sustainability</summary>
+                        <div class="awsdocs-collapsible-content">
+                            <div class="awsdocs-cards" data-component="Grid" data-grid-definition="[{&quot;colspan&quot;:{&quot;xxs&quot;:12,&quot;m&quot;:12}}]">
+                                <article class="awsdocs-card">
+                                    <div class="awsdocs-abstract">
+                                                             
+                                        <p>AWS serverless services provision the minimum number of resources needed and follow an event-driven architecture to accomplish tasks, helping you minimize your overall resource consumption and maximize your resource utilization, leading to improved sustainability. Additionally, Amazon Textract only runs when handling API requests, and DataSync lets you move your data to sustainable and cost-efficient cloud storage, reducing the overall footprint of your data storage.</p>
+                                                             
+                                        <p>
+                                                                    <a href="/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html" class="awsdocs-link">Read the Sustainability whitepaper</a>
+                     
+                                        </p>
+                                                          
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="awsdocs-section" aria-labelledby="disclaimer">
+                <div class="awsdocs-description">
+                                
+                    <p>
+                                       <a href="/solutions/guidance-disclaimers/" class="awsdocs-link">Read usage guidelines</a>
+            
+                    </p>
+                             
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+  </body>
+</html>

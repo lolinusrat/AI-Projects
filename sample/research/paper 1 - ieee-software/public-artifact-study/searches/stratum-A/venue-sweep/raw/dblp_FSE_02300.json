@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/conf/sigsoft\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"193.84"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"3951",
+"@dc":"3951",
+"@oc":"3951",
+"@id":"58106410",
+"text":":facetid:stream:streams/conf/sigsoft"
+}
+},
+"hits":{
+"@total":"3951",
+"@computed":"2400",
+"@sent":"100",
+"@first":"2300",
+"hit":[{
+"@score":"1",
+"@id":"4209251",
+"info":{"authors":{"author":{"@pid":"228/5719","text":"David A. Tomassi"}},"title":"Bugs in the wild: examining the effectiveness of static analyzers at finding real-world bugs.","venue":"ESEC/SIGSOFT FSE","pages":"980-982","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Tomassi18","doi":"10.1145/3236024.3275439","ee":"https://doi.org/10.1145/3236024.3275439","url":"https://dblp.org/rec/conf/sigsoft/Tomassi18"},
+"url":"URL#4209251"
+},
+{
+"@score":"1",
+"@id":"4209252",
+"info":{"authors":{"author":[{"@pid":"218/5702","text":"Huy Tu"},{"@pid":"185/0774","text":"Vivek Nair"}]},"title":"Is one hyperparameter optimizer enough?","venue":"SWAN@ESEC/SIGSOFT FSE","pages":"19-25","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/TuN18","doi":"10.1145/3278142.3278145","ee":"https://doi.org/10.1145/3278142.3278145","url":"https://dblp.org/rec/conf/sigsoft/TuN18"},
+"url":"URL#4209252"
+},
+{
+"@score":"1",
+"@id":"4209253",
+"info":{"authors":{"author":[{"@pid":"177/4374","text":"Feifei Tu"},{"@pid":"150/8816","text":"Jiaxin Zhu"},{"@pid":"145/3926","text":"Qimu Zheng"},{"@pid":"07/4732-1","text":"Minghui Zhou 0001"}]},"title":"Be careful of when: an empirical study on time-related misuse of issue tracking data.","venue":"ESEC/SIGSOFT FSE","pages":"307-318","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/TuZZZ18","doi":"10.1145/3236024.3236054","ee":"https://doi.org/10.1145/3236024.3236054","url":"https://dblp.org/rec/conf/sigsoft/TuZZZ18"},
+"url":"URL#4209253"
+},
+{
+"@score":"1",
+"@id":"4209254",
+"info":{"authors":{"author":[{"@pid":"73/157","text":"Rachel Tzoref-Brill"},{"@pid":"m/ShaharMaoz","text":"Shahar Maoz"}]},"title":"Modify, enhance, select: co-evolution of combinatorial models and test plans.","venue":"ESEC/SIGSOFT FSE","pages":"235-245","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Tzoref-BrillM18","doi":"10.1145/3236024.3236067","ee":"https://doi.org/10.1145/3236024.3236067","url":"https://dblp.org/rec/conf/sigsoft/Tzoref-BrillM18"},
+"url":"URL#4209254"
+},
+{
+"@score":"1",
+"@id":"4209255",
+"info":{"authors":{"author":[{"@pid":"46/2142","text":"Marat Valiev"},{"@pid":"43/10504","text":"Bogdan Vasilescu"},{"@pid":"h/JamesDHerbsleb","text":"James D. Herbsleb"}]},"title":"Ecosystem-level determinants of sustained activity in open-source projects: a case study of the PyPI ecosystem.","venue":"ESEC/SIGSOFT FSE","pages":"644-655","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ValievVH18","doi":"10.1145/3236024.3236062","ee":"https://doi.org/10.1145/3236024.3236062","url":"https://dblp.org/rec/conf/sigsoft/ValievVH18"},
+"url":"URL#4209255"
+},
+{
+"@score":"1",
+"@id":"4209256",
+"info":{"authors":{"author":[{"@pid":"224/0227","text":"Sten Vercammen"},{"@pid":"119/3648","text":"Mohammad Ghafari"},{"@pid":"d/SDemeyer","text":"Serge Demeyer"},{"@pid":"47/9384","text":"Markus Borg"}]},"title":"Goal-oriented mutation testing with focal methods.","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"23-30","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/VercammenGDB18","doi":"10.1145/3278186.3278190","ee":"https://doi.org/10.1145/3278186.3278190","url":"https://dblp.org/rec/conf/sigsoft/VercammenGDB18"},
+"url":"URL#4209256"
+},
+{
+"@score":"1",
+"@id":"4209257",
+"info":{"authors":{"author":[{"@pid":"232/9584","text":"Thi Anh Tuyet Vuong"},{"@pid":"68/6879-1","text":"Shingo Takada 0001"}]},"title":"A reinforcement learning based approach to automated testing of Android applications.","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"31-37","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/VuongT18","doi":"10.1145/3278186.3278191","ee":"https://doi.org/10.1145/3278186.3278191","url":"https://dblp.org/rec/conf/sigsoft/VuongT18"},
+"url":"URL#4209257"
+},
+{
+"@score":"1",
+"@id":"4209258",
+"info":{"authors":{"author":[{"@pid":"228/5755","text":"Qingshun Wang"},{"@pid":"228/5724","text":"Lintao Gu"},{"@pid":"166/1912","text":"Minhui Xue 0001"},{"@pid":"89/2985","text":"Lihua Xu"},{"@pid":"219/8370","text":"Wenyu Niu"},{"@pid":"10/10585-1","text":"Liang Dou 0001"},{"@pid":"42/963-1","text":"Liang He 0001"},{"@pid":"x/TaoXie","text":"Tao Xie 0001"}]},"title":"FACTS: automated black-box testing of FinTech systems.","venue":"ESEC/SIGSOFT FSE","pages":"839-844","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WangGXXNDHX18","doi":"10.1145/3236024.3275533","ee":"https://doi.org/10.1145/3236024.3275533","url":"https://dblp.org/rec/conf/sigsoft/WangGXXNDHX18"},
+"url":"URL#4209258"
+},
+{
+"@score":"1",
+"@id":"4209259",
+"info":{"authors":{"author":[{"@pid":"38/2083","text":"Peipei Wang"},{"@pid":"26/694","text":"Kathryn T. Stolee"}]},"title":"How well are regular expressions tested in the wild?","venue":"ESEC/SIGSOFT FSE","pages":"668-678","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WangS18","doi":"10.1145/3236024.3236072","ee":"https://doi.org/10.1145/3236024.3236072","url":"https://dblp.org/rec/conf/sigsoft/WangS18"},
+"url":"URL#4209259"
+},
+{
+"@score":"1",
+"@id":"4209260",
+"info":{"authors":{"author":[{"@pid":"193/4231","text":"Kaiyuan Wang"},{"@pid":"148/1296","text":"Allison Sullivan"},{"@pid":"48/3911","text":"Darko Marinov"},{"@pid":"k/SarfrazKhurshid","text":"Sarfraz Khurshid"}]},"title":"ASketch: a sketching framework for Alloy.","venue":"ESEC/SIGSOFT FSE","pages":"916-919","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WangSMK18","doi":"10.1145/3236024.3264594","ee":"https://doi.org/10.1145/3236024.3264594","url":"https://dblp.org/rec/conf/sigsoft/WangSMK18"},
+"url":"URL#4209260"
+},
+{
+"@score":"1",
+"@id":"4209261",
+"info":{"authors":{"author":[{"@pid":"94/3104-38","text":"Ying Wang 0038"},{"@pid":"99/1109-1","text":"Ming Wen 0001"},{"@pid":"29/4473-1","text":"Zhenwei Liu 0001"},{"@pid":"92/9102","text":"Rongxin Wu"},{"@pid":"06/2293","text":"Rui Wang"},{"@pid":"46/999","text":"Bo Yang"},{"@pid":"22/4635-1","text":"Hai Yu 0001"},{"@pid":"55/1401-1","text":"Zhiliang Zhu 0001"},{"@pid":"c/SCCheung","text":"Shing-Chi Cheung"}]},"title":"Do the dependency conflicts in my project matter?","venue":"ESEC/SIGSOFT FSE","pages":"319-330","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WangWLWWYYZC18","doi":"10.1145/3236024.3236056","ee":"https://doi.org/10.1145/3236024.3236056","url":"https://dblp.org/rec/conf/sigsoft/WangWLWWYYZC18"},
+"url":"URL#4209261"
+},
+{
+"@score":"1",
+"@id":"4209262",
+"info":{"authors":{"author":[{"@pid":"228/5746","text":"Jiayi Wei"},{"@pid":"99/6879","text":"Jia Chen"},{"@pid":"30/4550-1","text":"Yu Feng 0001"},{"@pid":"202/1679","text":"Kostas Ferles"},{"@pid":"85/3688","text":"Isil Dillig"}]},"title":"Singularity: pattern fuzzing for worst case complexity.","venue":"ESEC/SIGSOFT FSE","pages":"213-223","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WeiCFFD18","doi":"10.1145/3236024.3236039","ee":"https://doi.org/10.1145/3236024.3236039","url":"https://dblp.org/rec/conf/sigsoft/WeiCFFD18"},
+"url":"URL#4209262"
+},
+{
+"@score":"1",
+"@id":"4209263",
+"info":{"authors":{"author":[{"@pid":"173/6108","text":"Robert White"},{"@pid":"k/JensKrinke","text":"Jens Krinke"}]},"title":"TestNMT: function-to-test neural machine translation.","venue":"NL4SE@ESEC/SIGSOFT FSE","pages":"30-33","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WhiteK18","doi":"10.1145/3283812.3283823","ee":"https://doi.org/10.1145/3283812.3283823","url":"https://dblp.org/rec/conf/sigsoft/WhiteK18"},
+"url":"URL#4209263"
+},
+{
+"@score":"1",
+"@id":"4209264",
+"info":{"authors":{"author":[{"@pid":"155/4342","text":"Chu-Pan Wong"},{"@pid":"132/2339","text":"Jens Meinicke"},{"@pid":"85/3873","text":"Christian Kästner"}]},"title":"Beyond testing configurable systems: applying variational execution to automatic program repair and higher order mutation testing.","venue":"ESEC/SIGSOFT FSE","pages":"749-753","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WongMK18","doi":"10.1145/3236024.3264837","ee":"https://doi.org/10.1145/3236024.3264837","url":"https://dblp.org/rec/conf/sigsoft/WongMK18"},
+"url":"URL#4209264"
+},
+{
+"@score":"1",
+"@id":"4209265",
+"info":{"authors":{"author":[{"@pid":"71/7474","text":"Sunny Wong 0001"},{"@pid":"228/5739","text":"Anne Woepse"}]},"title":"Software development challenges with air-gap isolation.","venue":"ESEC/SIGSOFT FSE","pages":"815-820","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WongW18","doi":"10.1145/3236024.3275526","ee":"https://doi.org/10.1145/3236024.3275526","url":"https://dblp.org/rec/conf/sigsoft/WongW18"},
+"url":"URL#4209265"
+},
+{
+"@score":"1",
+"@id":"4209266",
+"info":{"authors":{"author":[{"@pid":"75/3417","text":"Andrew Wood"},{"@pid":"145/4090","text":"Paige Rodeghero"},{"@pid":"145/3993","text":"Ameer Armaly"},{"@pid":"78/7505","text":"Collin McMillan"}]},"title":"Detecting speech act types in developer question/answer conversations during bug repair.","venue":"ESEC/SIGSOFT FSE","pages":"491-502","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/WoodRAM18","doi":"10.1145/3236024.3236031","ee":"https://doi.org/10.1145/3236024.3236031","url":"https://dblp.org/rec/conf/sigsoft/WoodRAM18"},
+"url":"URL#4209266"
+},
+{
+"@score":"1",
+"@id":"4209267",
+"info":{"authors":{"author":[{"@pid":"54/3420","text":"Liang Xu"},{"@pid":"167/8963","text":"Wensheng Dou"},{"@pid":"150/8816","text":"Jiaxin Zhu"},{"@pid":"30/10529","text":"Chushu Gao"},{"@pid":"68/6546-1","text":"Jun Wei 0001"},{"@pid":"34/808-1","text":"Tao Huang 0001"}]},"title":"How are spreadsheet templates used in practice: a case study on Enron.","venue":"ESEC/SIGSOFT FSE","pages":"734-738","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/XuDZG0018","doi":"10.1145/3236024.3264834","ee":"https://doi.org/10.1145/3236024.3264834","url":"https://dblp.org/rec/conf/sigsoft/XuDZG0018"},
+"url":"URL#4209267"
+},
+{
+"@score":"1",
+"@id":"4209268",
+"info":{"authors":{"author":[{"@pid":"97/11275","text":"Ryota Yamamoto"},{"@pid":"85/877","text":"Norihiro Yoshida"},{"@pid":"40/5811","text":"Hiroaki Takada"}]},"title":"Towards static recovery of micro state transitions from legacy embedded code.","venue":"WASPI@ESEC/SIGSOFT FSE","pages":"1-4","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/YamamotoYT18","doi":"10.1145/3278177.3278178","ee":"https://doi.org/10.1145/3278177.3278178","url":"https://dblp.org/rec/conf/sigsoft/YamamotoYT18"},
+"url":"URL#4209268"
+},
+{
+"@score":"1",
+"@id":"4209269",
+"info":{"authors":{"author":[{"@pid":"208/0023","text":"Junwen Yang"},{"@pid":"129/2744","text":"Cong Yan"},{"@pid":"159/1150","text":"Pranav Subramaniam"},{"@pid":"31/5916-1","text":"Shan Lu 0001"},{"@pid":"16/4915","text":"Alvin Cheung"}]},"title":"PowerStation: automatically detecting and fixing inefficiencies of database-backed web applications in IDE.","venue":"ESEC/SIGSOFT FSE","pages":"884-887","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/YangYSLC18","doi":"10.1145/3236024.3264589","ee":"https://doi.org/10.1145/3236024.3264589","url":"https://dblp.org/rec/conf/sigsoft/YangYSLC18"},
+"url":"URL#4209269"
+},
+{
+"@score":"1",
+"@id":"4209270",
+"info":{"authors":{"author":[{"@pid":"68/10566","text":"Qiuping Yi"},{"@pid":"68/4706-1","text":"Jeff Huang 0001"}]},"title":"Concurrency verification with maximal path causality.","venue":"ESEC/SIGSOFT FSE","pages":"366-376","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/YiH18","doi":"10.1145/3236024.3236048","ee":"https://doi.org/10.1145/3236024.3236048","url":"https://dblp.org/rec/conf/sigsoft/YiH18"},
+"url":"URL#4209270"
+},
+{
+"@score":"1",
+"@id":"4209271",
+"info":{"authors":{"author":[{"@pid":"32/9128-2","text":"Zhe Yu 0002"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Total recall, language processing, and software engineering.","venue":"NL4SE@ESEC/SIGSOFT FSE","pages":"10-13","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/YuM18","doi":"10.1145/3283812.3283818","ee":"https://doi.org/10.1145/3283812.3283818","url":"https://dblp.org/rec/conf/sigsoft/YuM18"},
+"url":"URL#4209271"
+},
+{
+"@score":"1",
+"@id":"4209272",
+"info":{"authors":{"author":[{"@pid":"84/6889-50","text":"Jie Zhang 0050"},{"@pid":"23/3395","text":"Shi Han"},{"@pid":"50/456","text":"Dan Hao 0001"},{"@pid":"z/LuZhang1","text":"Lu Zhang 0023"},{"@pid":"87/461-1","text":"Dongmei Zhang 0001"}]},"title":"Automated refactoring of nested-IF formulae in spreadsheets.","venue":"ESEC/SIGSOFT FSE","pages":"833-838","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ZhangHHZZ18","doi":"10.1145/3236024.3275532","ee":"https://doi.org/10.1145/3236024.3275532","url":"https://dblp.org/rec/conf/sigsoft/ZhangHHZZ18"},
+"url":"URL#4209272"
+},
+{
+"@score":"1",
+"@id":"4209273",
+"info":{"authors":{"author":[{"@pid":"06/6785-26","text":"Yang Zhang 0026"},{"@pid":"43/10504","text":"Bogdan Vasilescu"},{"@pid":"02/661-1","text":"Huaimin Wang 0001"},{"@pid":"f/VladimirFilkov","text":"Vladimir Filkov"}]},"title":"One size does not fit all: an empirical study of containerized continuous deployment workflows.","venue":"ESEC/SIGSOFT FSE","pages":"295-306","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ZhangVWF18","doi":"10.1145/3236024.3236033","ee":"https://doi.org/10.1145/3236024.3236033","url":"https://dblp.org/rec/conf/sigsoft/ZhangVWF18"},
+"url":"URL#4209273"
+},
+{
+"@score":"1",
+"@id":"4209274",
+"info":{"authors":{"author":[{"@pid":"160/8761","text":"Jinman Zhao"},{"@pid":"90/8295","text":"Aws Albarghouthi"},{"@pid":"91/8736","text":"Vaibhav Rastogi"},{"@pid":"j/SomeshJha","text":"Somesh Jha"},{"@pid":"20/11088","text":"Damien Octeau"}]},"title":"Neural-augmented static analysis of Android communication.","venue":"ESEC/SIGSOFT FSE","pages":"342-353","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ZhaoARJO18","doi":"10.1145/3236024.3236066","ee":"https://doi.org/10.1145/3236024.3236066","url":"https://dblp.org/rec/conf/sigsoft/ZhaoARJO18"},
+"url":"URL#4209274"
+},
+{
+"@score":"1",
+"@id":"4209275",
+"info":{"authors":{"author":[{"@pid":"73/860","text":"Gang Zhao"},{"@pid":"68/4706-1","text":"Jeff Huang 0001"}]},"title":"DeepSim: deep learning code functional similarity.","venue":"ESEC/SIGSOFT FSE","pages":"141-151","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ZhaoH18","doi":"10.1145/3236024.3236068","ee":"https://doi.org/10.1145/3236024.3236068","url":"https://dblp.org/rec/conf/sigsoft/ZhaoH18"},
+"url":"URL#4209275"
+},
+{
+"@score":"1",
+"@id":"4209276",
+"info":{"authors":{"author":{"@pid":"61/3491","text":"Cheng Zhou"}},"title":"Intelligent bug fixing with software bug knowledge graph.","venue":"ESEC/SIGSOFT FSE","pages":"944-947","year":"2018","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Zhou18","doi":"10.1145/3236024.3275428","ee":"https://doi.org/10.1145/3236024.3275428","url":"https://dblp.org/rec/conf/sigsoft/Zhou18"},
+"url":"URL#4209276"
+},
+{
+"@score":"1",
+"@id":"4234088",
+"info":{"authors":{"author":[{"@pid":"66/2755","text":"Gary T. Leavens"},{"@pid":"g/AlessandroFGarcia","text":"Alessandro Garcia 0001"},{"@pid":"03/4368","text":"Corina S. Pasareanu"}]},"title":"Proceedings of the 2018 ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering, ESEC/SIGSOFT FSE 2018, Lake Buena Vista, FL, USA, November 04-09, 2018","venue":"ESEC/SIGSOFT FSE","publisher":"ACM","year":"2018","type":"Editorship","key":"conf/sigsoft/2018","doi":"10.1145/3236024","ee":"https://doi.org/10.1145/3236024","url":"https://dblp.org/rec/conf/sigsoft/2018"},
+"url":"URL#4234088"
+},
+{
+"@score":"1",
+"@id":"4234089",
+"info":{"authors":{"author":[{"@pid":"46/5255","text":"Wishnu Prasetya"},{"@pid":"v/TanjaEJVos","text":"Tanja E. J. Vos"},{"@pid":"70/9961","text":"Sinem Getir"}]},"title":"Proceedings of the 9th ACM SIGSOFT International Workshop on Automating TEST Case Design, Selection, and Evaluation, A-TEST@SIGSOFT FSE 2018, Lake Buena Vista, FL, USA, November 05, 2018","venue":"A-TEST@SIGSOFT FSE","publisher":"ACM","year":"2018","type":"Editorship","key":"conf/sigsoft/2018atest","doi":"10.1145/3278186","ee":"https://doi.org/10.1145/3278186","url":"https://dblp.org/rec/conf/sigsoft/2018atest"},
+"url":"URL#4234089"
+},
+{
+"@score":"1",
+"@id":"4234090",
+"info":{"authors":{"author":[{"@pid":"78/616","text":"Antonio Bucchiarone"},{"@pid":"03/3656","text":"Marina Mongiello"},{"@pid":"180/8329","text":"Francesco Nocera"},{"@pid":"s/QuanZSheng","text":"Michael Sheng 0001"}]},"title":"Proceedings of the 1st ACM SIGSOFT International Workshop on Ensemble-Based Software Engineering, EnSEmble@ESEC/SIGSOFT FSE 2018, Lake Buena Vista, FL, USA, November 4, 2018","venue":"EnSEmble@ESEC/SIGSOFT FSE","publisher":"ACM","year":"2018","type":"Editorship","key":"conf/sigsoft/2018ensemble","doi":"10.1145/3281022","ee":"https://doi.org/10.1145/3281022","url":"https://dblp.org/rec/conf/sigsoft/2018ensemble"},
+"url":"URL#4234090"
+},
+{
+"@score":"1",
+"@id":"4234091",
+"info":{"authors":{"author":[{"@pid":"74/6710","text":"Yijun Yu 0001"},{"@pid":"118/6447","text":"Erik M. Fredericks"},{"@pid":"d/PremkumarTDevanbu","text":"Premkumar T. Devanbu"}]},"title":"Proceedings of the 4th ACM SIGSOFT International Workshop on NLP for Software Engineering, NL4SE@ESEC/SIGSOFT FSE 2018, Lake Buena Vista, FL, USA, November 4, 2018","venue":"NL4SE@ESEC/SIGSOFT FSE","publisher":"ACM","year":"2018","type":"Editorship","key":"conf/sigsoft/2018nl4se","doi":"10.1145/3283812","ee":"https://doi.org/10.1145/3283812","url":"https://dblp.org/rec/conf/sigsoft/2018nl4se"},
+"url":"URL#4234091"
+},
+{
+"@score":"1",
+"@id":"4234092",
+"info":{"authors":{"author":[{"@pid":"25/6566","text":"Olga Baysal"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Proceedings of the 4th ACM SIGSOFT International Workshop on Software Analytics, SWAN@ESEC/SIGSOFT FSE 2018, Lake Buena Vista, FL, USA, November 5, 2018","venue":"SWAN@ESEC/SIGSOFT FSE","publisher":"ACM","year":"2018","type":"Editorship","key":"conf/sigsoft/2018swan","doi":"10.1145/3278142","ee":"https://doi.org/10.1145/3278142","url":"https://dblp.org/rec/conf/sigsoft/2018swan"},
+"url":"URL#4234092"
+},
+{
+"@score":"1",
+"@id":"4234093",
+"info":{"authors":{"author":[{"@pid":"12/5469-1","text":"Robert Dyer 0001"},{"@pid":"h/VasantHonavar","text":"Vasant G. Honavar"},{"@pid":"66/2755","text":"Gary T. Leavens"},{"@pid":"51/6992","text":"Hoan Anh Nguyen"},{"@pid":"56/6902","text":"Tien N. Nguyen"},{"@pid":"r/HrideshRajan","text":"Hridesh Rajan"}]},"title":"Proceedings of the 1st ACM SIGSOFT International Workshop on Automated Specification Inference, WASPI@ESEC/SIGSOFT FSE, Lake Buena Vista, FL, USA, November 9, 2018","venue":"WASPI@ESEC/SIGSOFT FSE","publisher":"ACM","year":"2018","type":"Editorship","key":"conf/sigsoft/2018waspi","doi":"10.1145/3278177","ee":"https://doi.org/10.1145/3278177","url":"https://dblp.org/rec/conf/sigsoft/2018waspi"},
+"url":"URL#4234093"
+},
+{
+"@score":"1",
+"@id":"4565010",
+"info":{"authors":{"author":[{"@pid":"04/4646-1","text":"Rohit Sinha 0001"},{"@pid":"r/SriramKRajamani","text":"Sriram K. Rajamani"},{"@pid":"s/SanjitASeshia","text":"Sanjit A. Seshia"}]},"title":"A compiler and verifier for page access oblivious computation.","venue":"ESEC/SIGSOFT FSE","pages":"649-660","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/0001RS17","doi":"10.1145/3106237.3106248","ee":"https://doi.org/10.1145/3106237.3106248","url":"https://dblp.org/rec/conf/sigsoft/0001RS17"},
+"url":"URL#4565010"
+},
+{
+"@score":"1",
+"@id":"4565011",
+"info":{"authors":{"author":{"@pid":"149/2653","text":"Rabe Abdalkareem"}},"title":"Reasons and drawbacks of using trivial npm packages: the developers&apos; perspective.","venue":"ESEC/SIGSOFT FSE","pages":"1062-1064","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Abdalkareem17","doi":"10.1145/3106237.3121278","ee":"https://doi.org/10.1145/3106237.3121278","url":"https://dblp.org/rec/conf/sigsoft/Abdalkareem17"},
+"url":"URL#4565011"
+},
+{
+"@score":"1",
+"@id":"4565012",
+"info":{"authors":{"author":[{"@pid":"149/2653","text":"Rabe Abdalkareem"},{"@pid":"39/11368","text":"Olivier Nourry"},{"@pid":"180/7322","text":"Sultan Wehaibi"},{"@pid":"203/0013","text":"Suhaib Mujahid"},{"@pid":"05/5996","text":"Emad Shihab"}]},"title":"Why do developers use trivial packages? an empirical case study on npm.","venue":"ESEC/SIGSOFT FSE","pages":"385-395","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/AbdalkareemNWMS17","doi":"10.1145/3106237.3106267","ee":"https://doi.org/10.1145/3106237.3106267","url":"https://dblp.org/rec/conf/sigsoft/AbdalkareemNWMS17"},
+"url":"URL#4565012"
+},
+{
+"@score":"1",
+"@id":"4565013",
+"info":{"authors":{"author":{"@pid":"204/3757","text":"Mai Abusair"}},"title":"User- and analysis-driven context aware software development in mobile computing.","venue":"ESEC/SIGSOFT FSE","pages":"1022-1025","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Abusair17","doi":"10.1145/3106237.3119873","ee":"https://doi.org/10.1145/3106237.3119873","url":"https://dblp.org/rec/conf/sigsoft/Abusair17"},
+"url":"URL#4565013"
+},
+{
+"@score":"1",
+"@id":"4565014",
+"info":{"authors":{"author":[{"@pid":"204/3755","text":"Gojko Adzic"},{"@pid":"82/1502","text":"Robert Chatley"}]},"title":"Serverless computing: economic and architectural impact.","venue":"ESEC/SIGSOFT FSE","pages":"884-889","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/AdzicC17","doi":"10.1145/3106237.3117767","ee":"https://doi.org/10.1145/3106237.3117767","url":"https://dblp.org/rec/conf/sigsoft/AdzicC17"},
+"url":"URL#4565014"
+},
+{
+"@score":"1",
+"@id":"4565015",
+"info":{"authors":{"author":[{"@pid":"166/4251","text":"Amir Shayan Ahmadian"},{"@pid":"145/7808","text":"Sven Peldszus"},{"@pid":"204/3701","text":"Qusai Ramadan"},{"@pid":"j/JanJurjens","text":"Jan Jürjens"}]},"title":"Model-based privacy and security analysis with CARiSMA.","venue":"ESEC/SIGSOFT FSE","pages":"989-993","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/AhmadianPRJ17","doi":"10.1145/3106237.3122823","ee":"https://doi.org/10.1145/3106237.3122823","url":"https://dblp.org/rec/conf/sigsoft/AhmadianPRJ17"},
+"url":"URL#4565015"
+},
+{
+"@score":"1",
+"@id":"4565016",
+"info":{"authors":{"author":[{"@pid":"156/2290","text":"Maryam Raiyat Aliabadi"},{"@pid":"204/0939","text":"Amita Ajith Kamath"},{"@pid":"139/0450","text":"Julien Gascon-Samson"},{"@pid":"91/5344","text":"Karthik Pattabiraman"}]},"title":"ARTINALI: dynamic invariant detection for cyber-physical system security.","venue":"ESEC/SIGSOFT FSE","pages":"349-361","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/AliabadiKGP17","doi":"10.1145/3106237.3106282","ee":"https://doi.org/10.1145/3106237.3106282","url":"https://dblp.org/rec/conf/sigsoft/AliabadiKGP17"},
+"url":"URL#4565016"
+},
+{
+"@score":"1",
+"@id":"4565017",
+"info":{"authors":{"author":[{"@pid":"39/5298","text":"Dalal Alrajeh"},{"@pid":"75/2365","text":"Liliana Pasquale"},{"@pid":"26/1319","text":"Bashar Nuseibeh"}]},"title":"On evidence preservation requirements for forensic-ready systems.","venue":"ESEC/SIGSOFT FSE","pages":"559-569","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/AlrajehPN17","doi":"10.1145/3106237.3106308","ee":"https://doi.org/10.1145/3106237.3106308","url":"https://dblp.org/rec/conf/sigsoft/AlrajehPN17"},
+"url":"URL#4565017"
+},
+{
+"@score":"1",
+"@id":"4565018",
+"info":{"authors":{"author":[{"@pid":"194/4122","text":"Mojtaba Bagherzadeh"},{"@pid":"126/9055","text":"Nicolas Hili"},{"@pid":"20/3440","text":"Juergen Dingel"}]},"title":"Model-level, platform-independent debugging in the context of the model-driven development of real-time systems.","venue":"ESEC/SIGSOFT FSE","pages":"419-430","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BagherzadehHD17","doi":"10.1145/3106237.3106278","ee":"https://doi.org/10.1145/3106237.3106278","url":"https://dblp.org/rec/conf/sigsoft/BagherzadehHD17"},
+"url":"URL#4565018"
+},
+{
+"@score":"1",
+"@id":"4565019",
+"info":{"authors":{"author":[{"@pid":"154/2472","text":"Frederik Simon Bäumer"},{"@pid":"170/5836","text":"Markus Dollmann"},{"@pid":"51/4677","text":"Michaela Geierhos"}]},"title":"Studying software descriptions in SourceForge and app stores for a better understanding of real-life requirements.","venue":"WAMA@ESEC/SIGSOFT FSE","pages":"19-25","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BaumerDG17","doi":"10.1145/3121264.3121269","ee":"https://doi.org/10.1145/3121264.3121269","url":"https://dblp.org/rec/conf/sigsoft/BaumerDG17"},
+"url":"URL#4565019"
+},
+{
+"@score":"1",
+"@id":"4565020",
+"info":{"authors":{"author":[{"@pid":"165/9644","text":"Francesco A. Bianchi"},{"@pid":"98/6514","text":"Mauro Pezzè"},{"@pid":"167/0208","text":"Valerio Terragni"}]},"title":"Reproducing concurrency failures from crash stacks.","venue":"ESEC/SIGSOFT FSE","pages":"705-716","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BianchiPT17","doi":"10.1145/3106237.3106292","ee":"https://doi.org/10.1145/3106237.3106292","url":"https://dblp.org/rec/conf/sigsoft/BianchiPT17"},
+"url":"URL#4565020"
+},
+{
+"@score":"1",
+"@id":"4565021",
+"info":{"authors":{"author":[{"@pid":"91/7541","text":"Marcel Böhme"},{"@pid":"200/2864","text":"Ezekiel O. Soremekun"},{"@pid":"21/7660-1","text":"Sudipta Chattopadhyay 0001"},{"@pid":"200/2809","text":"Emamurho Ugherughe"},{"@pid":"z/AndreasZeller","text":"Andreas Zeller"}]},"title":"Where is the bug and how is it fixed? an experiment with practitioners.","venue":"ESEC/SIGSOFT FSE","pages":"117-128","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BohmeS0UZ17","doi":"10.1145/3106237.3106255","ee":"https://doi.org/10.1145/3106237.3106255","url":"https://dblp.org/rec/conf/sigsoft/BohmeS0UZ17"},
+"url":"URL#4565021"
+},
+{
+"@score":"1",
+"@id":"4565022",
+"info":{"authors":{"author":{"@pid":"95/3084","text":"Jeroen van den Bos"}},"title":"Sustainable automated data recovery: a research roadmap.","venue":"SERF@ESEC/SIGSOFT FSE","pages":"6-9","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Bos17","doi":"10.1145/3121252.3121254","ee":"https://doi.org/10.1145/3121252.3121254","url":"https://dblp.org/rec/conf/sigsoft/Bos17"},
+"url":"URL#4565022"
+},
+{
+"@score":"1",
+"@id":"4565023",
+"info":{"authors":{"author":[{"@pid":"137/8806","text":"Tegan Brennan"},{"@pid":"22/7407","text":"Nestan Tsiskaridze"},{"@pid":"94/7855","text":"Nicolás Rosner"},{"@pid":"147/0425","text":"Abdulbaki Aydin"},{"@pid":"07/3368","text":"Tevfik Bultan"}]},"title":"Constraint normalization and parameterized caching for quantitative program analysis.","venue":"ESEC/SIGSOFT FSE","pages":"535-546","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BrennanTRAB17","doi":"10.1145/3106237.3106303","ee":"https://doi.org/10.1145/3106237.3106303","url":"https://dblp.org/rec/conf/sigsoft/BrennanTRAB17"},
+"url":"URL#4565023"
+},
+{
+"@score":"1",
+"@id":"4565024",
+"info":{"authors":{"author":[{"@pid":"173/8166","text":"David Bingham Brown"},{"@pid":"36/10322","text":"Michael Vaughn"},{"@pid":"l/BenLiblit","text":"Ben Liblit"},{"@pid":"r/TWReps","text":"Thomas W. Reps"}]},"title":"The care and feeding of wild-caught mutants.","venue":"ESEC/SIGSOFT FSE","pages":"511-522","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BrownVLR17","doi":"10.1145/3106237.3106280","ee":"https://doi.org/10.1145/3106237.3106280","url":"https://dblp.org/rec/conf/sigsoft/BrownVLR17"},
+"url":"URL#4565024"
+},
+{
+"@score":"1",
+"@id":"4565025",
+"info":{"authors":{"author":[{"@pid":"204/3821","text":"Wenqi Bu"},{"@pid":"166/1912","text":"Minhui Xue 0001"},{"@pid":"89/2985","text":"Lihua Xu"},{"@pid":"15/7381","text":"Yajin Zhou"},{"@pid":"79/11224","text":"Zhushou Tang"},{"@pid":"x/TaoXie","text":"Tao Xie 0001"}]},"title":"When program analysis meets mobile security: an industrial study of misusing Android internet sockets.","venue":"ESEC/SIGSOFT FSE","pages":"842-847","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BuXXZTX17","doi":"10.1145/3106237.3117764","ee":"https://doi.org/10.1145/3106237.3117764","url":"https://dblp.org/rec/conf/sigsoft/BuXXZTX17"},
+"url":"URL#4565025"
+},
+{
+"@score":"1",
+"@id":"4565026",
+"info":{"authors":{"author":[{"@pid":"21/3413","text":"Panuchart Bunyakiati"},{"@pid":"204/3619","text":"Chadarat Phipathananunth"}]},"title":"Cherry-picking of code commits in long-running, multi-release software.","venue":"ESEC/SIGSOFT FSE","pages":"994-998","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/BunyakiatiP17","doi":"10.1145/3106237.3122818","ee":"https://doi.org/10.1145/3106237.3122818","url":"https://dblp.org/rec/conf/sigsoft/BunyakiatiP17"},
+"url":"URL#4565026"
+},
+{
+"@score":"1",
+"@id":"4565027",
+"info":{"authors":{"author":[{"@pid":"60/3060-1","text":"Yan Cai 0001"},{"@pid":"167/7866","text":"Lingwei Cao"},{"@pid":"69/5882-16","text":"Jing Zhao 0016"}]},"title":"Adaptively generating high quality fixes for atomicity violations.","venue":"ESEC/SIGSOFT FSE","pages":"303-314","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CaiCZ17","doi":"10.1145/3106237.3106239","ee":"https://doi.org/10.1145/3106237.3106239","url":"https://dblp.org/rec/conf/sigsoft/CaiCZ17"},
+"url":"URL#4565027"
+},
+{
+"@score":"1",
+"@id":"4565028",
+"info":{"authors":{"author":[{"@pid":"167/4096","text":"Marco Castelluccio"},{"@pid":"90/5377","text":"Carlo Sansone"},{"@pid":"62/92","text":"Luisa Verdoliva"},{"@pid":"58/4434","text":"Giovanni Poggi"}]},"title":"Automatically analyzing groups of crashes for finding correlations.","venue":"ESEC/SIGSOFT FSE","pages":"717-726","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CastelluccioSVP17","doi":"10.1145/3106237.3106306","ee":"https://doi.org/10.1145/3106237.3106306","url":"https://dblp.org/rec/conf/sigsoft/CastelluccioSVP17"},
+"url":"URL#4565028"
+},
+{
+"@score":"1",
+"@id":"4565029",
+"info":{"authors":{"author":[{"@pid":"179/8636","text":"Diego Cedrim"},{"@pid":"g/AlessandroFGarcia","text":"Alessandro Garcia 0001"},{"@pid":"55/10322","text":"Melina Mongiovi"},{"@pid":"10/3240","text":"Rohit Gheyi"},{"@pid":"179/8618","text":"Leonardo da Silva Sousa"},{"@pid":"121/2507","text":"Rafael Maiani de Mello"},{"@pid":"22/7095","text":"Baldoino Fonseca"},{"@pid":"r/MarcioRibeiro","text":"Márcio Ribeiro 0001"},{"@pid":"186/8499","text":"Alexander Chávez"}]},"title":"Understanding the impact of refactoring on smells: a longitudinal study of 23 software projects.","venue":"ESEC/SIGSOFT FSE","pages":"465-475","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CedrimGMGSMFRC17","doi":"10.1145/3106237.3106259","ee":"https://doi.org/10.1145/3106237.3106259","url":"https://dblp.org/rec/conf/sigsoft/CedrimGMGSMFRC17"},
+"url":"URL#4565029"
+},
+{
+"@score":"1",
+"@id":"4565030",
+"info":{"authors":{"author":[{"@pid":"15/1842","text":"Ahmet Çelik"},{"@pid":"204/3616","text":"Marko Vasic"},{"@pid":"74/1958","text":"Aleksandar Milicevic"},{"@pid":"43/6015","text":"Milos Gligoric 0001"}]},"title":"Regression test selection across JVM boundaries.","venue":"ESEC/SIGSOFT FSE","pages":"809-820","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CelikVMG17","doi":"10.1145/3106237.3106297","ee":"https://doi.org/10.1145/3106237.3106297","url":"https://dblp.org/rec/conf/sigsoft/CelikVMG17"},
+"url":"URL#4565030"
+},
+{
+"@score":"1",
+"@id":"4565031",
+"info":{"authors":{"author":[{"@pid":"123/7738","text":"Oscar Chaparro"},{"@pid":"77/1751","text":"Jing Lu"},{"@pid":"193/4226","text":"Fiorella Zampetti"},{"@pid":"65/119","text":"Laura Moreno"},{"@pid":"d/MassimilianoDiPenta","text":"Massimiliano Di Penta"},{"@pid":"m/AndrianMarcus","text":"Andrian Marcus"},{"@pid":"09/8523","text":"Gabriele Bavota"},{"@pid":"67/3142","text":"Vincent Ng 0001"}]},"title":"Detecting missing information in bug descriptions.","venue":"ESEC/SIGSOFT FSE","pages":"396-407","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ChaparroLZMPMBN17","doi":"10.1145/3106237.3106285","ee":"https://doi.org/10.1145/3106237.3106285","url":"https://dblp.org/rec/conf/sigsoft/ChaparroLZMPMBN17"},
+"url":"URL#4565031"
+},
+{
+"@score":"1",
+"@id":"4565032",
+"info":{"authors":{"author":[{"@pid":"166/1612","text":"Jailton Coelho"},{"@pid":"o/MarcoTuliodeOliveiraValente","text":"Marco Túlio Valente"}]},"title":"Why modern open source projects fail.","venue":"ESEC/SIGSOFT FSE","pages":"186-196","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CoelhoV17","doi":"10.1145/3106237.3106246","ee":"https://doi.org/10.1145/3106237.3106246","url":"https://dblp.org/rec/conf/sigsoft/CoelhoV17"},
+"url":"URL#4565032"
+},
+{
+"@score":"1",
+"@id":"4565033",
+"info":{"authors":{"author":[{"@pid":"120/5962","text":"Mike Czech"},{"@pid":"h/EykeHullermeier","text":"Eyke Hüllermeier"},{"@pid":"148/1305","text":"Marie-Christine Jakobs"},{"@pid":"w/HeikeWehrheim","text":"Heike Wehrheim"}]},"title":"Predicting rankings of software verification tools.","venue":"SWAN@ESEC/SIGSOFT FSE","pages":"23-26","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/CzechHJW17","doi":"10.1145/3121257.3121262","ee":"https://doi.org/10.1145/3121257.3121262","url":"https://dblp.org/rec/conf/sigsoft/CzechHJW17"},
+"url":"URL#4565033"
+},
+{
+"@score":"1",
+"@id":"4565034",
+"info":{"authors":{"author":[{"@pid":"85/770","text":"Loris D&apos;Antoni"},{"@pid":"25/7056","text":"Rishabh Singh"},{"@pid":"36/10322","text":"Michael Vaughn"}]},"title":"NoFAQ: synthesizing command repairs from examples.","venue":"ESEC/SIGSOFT FSE","pages":"582-592","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DAntoniSV17","doi":"10.1145/3106237.3106241","ee":"https://doi.org/10.1145/3106237.3106241","url":"https://dblp.org/rec/conf/sigsoft/DAntoniSV17"},
+"url":"URL#4565034"
+},
+{
+"@score":"1",
+"@id":"4565035",
+"info":{"authors":{"author":[{"@pid":"150/9036","text":"Csaba Debreceni"},{"@pid":"76/4726","text":"Gábor Bergmann"},{"@pid":"166/0117","text":"Márton Búr"},{"@pid":"07/4090","text":"István Ráth"},{"@pid":"53/1883","text":"Dániel Varró"}]},"title":"The MONDO collaboration framework: secure collaborative modeling over existing version control systems.","venue":"ESEC/SIGSOFT FSE","pages":"984-988","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DebreceniBBRV17","doi":"10.1145/3106237.3122829","ee":"https://doi.org/10.1145/3106237.3122829","url":"https://dblp.org/rec/conf/sigsoft/DebreceniBBRV17"},
+"url":"URL#4565035"
+},
+{
+"@score":"1",
+"@id":"4565036",
+"info":{"authors":{"author":[{"@pid":"d/PremkumarTDevanbu","text":"Premkumar T. Devanbu"},{"@pid":"205/3851","text":"Pallavi Kudigrama"},{"@pid":"69/495","text":"Cindy Rubio-González"},{"@pid":"43/10504","text":"Bogdan Vasilescu"}]},"title":"Timezone and time-of-day variance in GitHub teams: an empirical method and study.","venue":"SWAN@ESEC/SIGSOFT FSE","pages":"19-22","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DevanbuKRV17","doi":"10.1145/3121257.3121261","ee":"https://doi.org/10.1145/3121257.3121261","url":"https://dblp.org/rec/conf/sigsoft/DevanbuKRV17"},
+"url":"URL#4565036"
+},
+{
+"@score":"1",
+"@id":"4565037",
+"info":{"authors":{"author":[{"@pid":"59/9798","text":"Daniel Dietsch"},{"@pid":"52/7224","text":"Matthias Heizmann"},{"@pid":"143/2689","text":"Betim Musa"},{"@pid":"117/2587","text":"Alexander Nutz"},{"@pid":"p/APodelski","text":"Andreas Podelski"}]},"title":"Craig vs. Newton in software model checking.","venue":"ESEC/SIGSOFT FSE","pages":"487-497","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DietschHMNP17","doi":"10.1145/3106237.3106307","ee":"https://doi.org/10.1145/3106237.3106307","url":"https://dblp.org/rec/conf/sigsoft/DietschHMNP17"},
+"url":"URL#4565037"
+},
+{
+"@score":"1",
+"@id":"4565038",
+"info":{"authors":{"author":[{"@pid":"204/3716","text":"Roel van Dijk"},{"@pid":"204/3832","text":"Christophe Creeten"},{"@pid":"30/4433","text":"Jeroen van der Ham"},{"@pid":"95/3084","text":"Jeroen van den Bos"}]},"title":"Model-driven software engineering in practice: privacy-enhanced filtering of network traffic.","venue":"ESEC/SIGSOFT FSE","pages":"860-865","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DijkCHB17","doi":"10.1145/3106237.3117777","ee":"https://doi.org/10.1145/3106237.3117777","url":"https://dblp.org/rec/conf/sigsoft/DijkCHB17"},
+"url":"URL#4565038"
+},
+{
+"@score":"1",
+"@id":"4565039",
+"info":{"authors":{"author":[{"@pid":"131/8077","text":"Georg Dotzler"},{"@pid":"204/3627","text":"Marius Kamp"},{"@pid":"180/1924","text":"Patrick Kreutzer"},{"@pid":"93/1672","text":"Michael Philippsen"}]},"title":"More accurate recommendations for method-level changes.","venue":"ESEC/SIGSOFT FSE","pages":"798-808","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DotzlerKKP17","doi":"10.1145/3106237.3106276","ee":"https://doi.org/10.1145/3106237.3106276","url":"https://dblp.org/rec/conf/sigsoft/DotzlerKKP17"},
+"url":"URL#4565039"
+},
+{
+"@score":"1",
+"@id":"4565040",
+"info":{"authors":{"author":[{"@pid":"78/11180","text":"Pavel Dovgalyuk"},{"@pid":"180/8309","text":"Natalia Fursova"},{"@pid":"204/3680","text":"Ivan Vasiliev"},{"@pid":"50/11002","text":"Vladimir Makarov"}]},"title":"QEMU-based framework for non-intrusive virtual machine instrumentation and introspection.","venue":"ESEC/SIGSOFT FSE","pages":"944-948","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/DovgalyukFVM17","doi":"10.1145/3106237.3122817","ee":"https://doi.org/10.1145/3106237.3122817","url":"https://dblp.org/rec/conf/sigsoft/DovgalyukFVM17"},
+"url":"URL#4565040"
+},
+{
+"@score":"1",
+"@id":"4565041",
+"info":{"authors":{"author":{"@pid":"e/SMEasterbrook","text":"Steve Easterbrook"}},"title":"Verifying the forecast: how climate models are developed and tested (invited talk).","venue":"ESEC/SIGSOFT FSE","pages":"2","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Easterbrook17","doi":"10.1145/3106237.3121271","ee":"https://doi.org/10.1145/3106237.3121271","url":"https://dblp.org/rec/conf/sigsoft/Easterbrook17"},
+"url":"URL#4565041"
+},
+{
+"@score":"1",
+"@id":"4565042",
+"info":{"authors":{"author":{"@pid":"166/9738","text":"Mathias Ellmann"}},"title":"On the similarity of software development documentation.","venue":"ESEC/SIGSOFT FSE","pages":"1030-1033","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Ellmann17","doi":"10.1145/3106237.3119875","ee":"https://doi.org/10.1145/3106237.3119875","url":"https://dblp.org/rec/conf/sigsoft/Ellmann17"},
+"url":"URL#4565042"
+},
+{
+"@score":"1",
+"@id":"4565043",
+"info":{"authors":{"author":[{"@pid":"166/9738","text":"Mathias Ellmann"},{"@pid":"203/8958","text":"Alexander Oeser"},{"@pid":"70/9016","text":"Davide Fucci"},{"@pid":"98/6717","text":"Walid Maalej"}]},"title":"Find, understand, and extend development screencasts on YouTube.","venue":"SWAN@ESEC/SIGSOFT FSE","pages":"1-7","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/EllmannOFM17","doi":"10.1145/3121257.3121260","ee":"https://doi.org/10.1145/3121257.3121260","url":"https://dblp.org/rec/conf/sigsoft/EllmannOFM17"},
+"url":"URL#4565043"
+},
+{
+"@score":"1",
+"@id":"4565044",
+"info":{"authors":{"author":{"@pid":"57/4166","text":"Wolfgang Emmerich"}},"title":"Software engineering research results in industrial practice: a tale of two projects (invited talk).","venue":"ESEC/SIGSOFT FSE","pages":"3","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Emmerich17","doi":"10.1145/3106237.3121273","ee":"https://doi.org/10.1145/3106237.3121273","url":"https://dblp.org/rec/conf/sigsoft/Emmerich17"},
+"url":"URL#4565044"
+},
+{
+"@score":"1",
+"@id":"4565045",
+"info":{"authors":{"author":[{"@pid":"151/2203","text":"Ferhat Erata"},{"@pid":"44/4521","text":"Arda Goknil"},{"@pid":"87/3092","text":"Bedir Tekinerdogan"},{"@pid":"60/4981","text":"Geylani Kardas"}]},"title":"A tool for automated reasoning about traces based on configurable formal semantics.","venue":"ESEC/SIGSOFT FSE","pages":"959-963","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/ErataGTK17","doi":"10.1145/3106237.3122825","ee":"https://doi.org/10.1145/3106237.3122825","url":"https://dblp.org/rec/conf/sigsoft/ErataGTK17"},
+"url":"URL#4565045"
+},
+{
+"@score":"1",
+"@id":"4565046",
+"info":{"authors":{"author":[{"@pid":"206/1976","text":"Kenyo Abadio Crosara Faria"},{"@pid":"78/1723","text":"Eduardo Noronha de Andrade Freitas"},{"@pid":"05/4141","text":"Auri Marcelo Rizzo Vincenzi"}]},"title":"Collaborative economy for testing cost reduction on Android ecosystem.","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"11-18","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/FariaFV17","doi":"10.1145/3121245.3121248","ee":"https://doi.org/10.1145/3121245.3121248","url":"https://dblp.org/rec/conf/sigsoft/FariaFV17"},
+"url":"URL#4565046"
+},
+{
+"@score":"1",
+"@id":"4565047",
+"info":{"authors":{"author":[{"@pid":"202/1679","text":"Kostas Ferles"},{"@pid":"28/9798","text":"Valentin Wüstholz"},{"@pid":"05/7730","text":"Maria Christakis"},{"@pid":"85/3688","text":"Isil Dillig"}]},"title":"Failure-directed program trimming.","venue":"ESEC/SIGSOFT FSE","pages":"174-185","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/FerlesWCD17","doi":"10.1145/3106237.3106249","ee":"https://doi.org/10.1145/3106237.3106249","url":"https://dblp.org/rec/conf/sigsoft/FerlesWCD17"},
+"url":"URL#4565047"
+},
+{
+"@score":"1",
+"@id":"4565048",
+"info":{"authors":{"author":[{"@pid":"03/4572","text":"Roy T. Fielding"},{"@pid":"t/RichardNTaylor","text":"Richard N. Taylor"},{"@pid":"73/5654","text":"Justin R. Erenkrantz"},{"@pid":"199/7857","text":"Michael Martin Gorlick"},{"@pid":"w/EJWhiteheadJr","text":"Jim Whitehead"},{"@pid":"k/RohitKhare","text":"Rohit Khare"},{"@pid":"78/6209","text":"Peyman Oreizy"}]},"title":"Reflections on the REST architectural style and &quot;principled design of the modern web architecture&quot; (impact paper award).","venue":"ESEC/SIGSOFT FSE","pages":"4-14","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/FieldingTEGWKO17","doi":"10.1145/3106237.3121282","ee":"https://doi.org/10.1145/3106237.3121282","url":"https://dblp.org/rec/conf/sigsoft/FieldingTEGWKO17"},
+"url":"URL#4565048"
+},
+{
+"@score":"1",
+"@id":"4565049",
+"info":{"authors":{"author":[{"@pid":"26/4472-2","text":"Wei Fu 0002"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Easy over hard: a case study on deep learning.","venue":"ESEC/SIGSOFT FSE","pages":"49-60","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/FuM17","doi":"10.1145/3106237.3106256","ee":"https://doi.org/10.1145/3106237.3106256","url":"https://dblp.org/rec/conf/sigsoft/FuM17"},
+"url":"URL#4565049"
+},
+{
+"@score":"1",
+"@id":"4565050",
+"info":{"authors":{"author":[{"@pid":"26/4472-2","text":"Wei Fu 0002"},{"@pid":"m/TimMenzies","text":"Tim Menzies"}]},"title":"Revisiting unsupervised learning for defect prediction.","venue":"ESEC/SIGSOFT FSE","pages":"72-83","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/FuM17a","doi":"10.1145/3106237.3106257","ee":"https://doi.org/10.1145/3106237.3106257","url":"https://dblp.org/rec/conf/sigsoft/FuM17a"},
+"url":"URL#4565050"
+},
+{
+"@score":"1",
+"@id":"4565051",
+"info":{"authors":{"author":[{"@pid":"136/7969","text":"Sainyam Galhotra"},{"@pid":"51/1518","text":"Yuriy Brun"},{"@pid":"04/1835","text":"Alexandra Meliou"}]},"title":"Fairness testing: testing software for discrimination.","venue":"ESEC/SIGSOFT FSE","pages":"498-510","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GalhotraBM17","doi":"10.1145/3106237.3106277","ee":"https://doi.org/10.1145/3106237.3106277","url":"https://dblp.org/rec/conf/sigsoft/GalhotraBM17"},
+"url":"URL#4565051"
+},
+{
+"@score":"1",
+"@id":"4565052",
+"info":{"authors":{"author":[{"@pid":"19/654","text":"Matthias Galster"},{"@pid":"20/6795","text":"Samuil Angelov"},{"@pid":"124/8870","text":"Silverio Martínez-Fernández"},{"@pid":"75/8388","text":"Dan Tofan"}]},"title":"Reference architectures and Scrum: friends or foes?","venue":"ESEC/SIGSOFT FSE","pages":"896-901","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GalsterAMT17","doi":"10.1145/3106237.3117773","ee":"https://doi.org/10.1145/3106237.3117773","url":"https://dblp.org/rec/conf/sigsoft/GalsterAMT17"},
+"url":"URL#4565052"
+},
+{
+"@score":"1",
+"@id":"4565053",
+"info":{"authors":{"author":[{"@pid":"g/DiegoGarbervetsky","text":"Diego Garbervetsky"},{"@pid":"152/5859","text":"Zvonimir Pavlinovic"},{"@pid":"69/2517-1","text":"Michael Barnett 0001"},{"@pid":"95/6578","text":"Madanlal Musuvathi"},{"@pid":"09/1276","text":"Todd Mytkowicz"},{"@pid":"140/7200","text":"Edgardo Zoppi"}]},"title":"Static analysis for optimizing big data queries.","venue":"ESEC/SIGSOFT FSE","pages":"932-937","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GarbervetskyP0M17","doi":"10.1145/3106237.3117774","ee":"https://doi.org/10.1145/3106237.3117774","url":"https://dblp.org/rec/conf/sigsoft/GarbervetskyP0M17"},
+"url":"URL#4565053"
+},
+{
+"@score":"1",
+"@id":"4565054",
+"info":{"authors":{"author":[{"@pid":"g/DiegoGarbervetsky","text":"Diego Garbervetsky"},{"@pid":"140/7200","text":"Edgardo Zoppi"},{"@pid":"46/2924","text":"Benjamin Livshits"}]},"title":"Toward full elasticity in distributed static analysis: the case of callgraph analysis.","venue":"ESEC/SIGSOFT FSE","pages":"442-453","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GarbervetskyZL17","doi":"10.1145/3106237.3106261","ee":"https://doi.org/10.1145/3106237.3106261","url":"https://dblp.org/rec/conf/sigsoft/GarbervetskyZL17"},
+"url":"URL#4565054"
+},
+{
+"@score":"1",
+"@id":"4565055",
+"info":{"authors":{"author":[{"@pid":"204/3568","text":"Jair García"},{"@pid":"88/7082","text":"Kelly Garcés"}]},"title":"Improving understanding of dynamically typed software developed by agile practitioners.","venue":"ESEC/SIGSOFT FSE","pages":"908-913","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GarciaG17","doi":"10.1145/3106237.3117772","ee":"https://doi.org/10.1145/3106237.3117772","url":"https://dblp.org/rec/conf/sigsoft/GarciaG17"},
+"url":"URL#4565055"
+},
+{
+"@score":"1",
+"@id":"4565056",
+"info":{"authors":{"author":[{"@pid":"06/6932","text":"Joshua Garcia"},{"@pid":"200/2671","text":"Mahmoud Hammad"},{"@pid":"204/3571","text":"Negar Ghorbani"},{"@pid":"88/4685","text":"Sam Malek"}]},"title":"Automatic generation of inter-component communication exploits for Android applications.","venue":"ESEC/SIGSOFT FSE","pages":"661-671","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GarciaHGM17","doi":"10.1145/3106237.3106286","ee":"https://doi.org/10.1145/3106237.3106286","url":"https://dblp.org/rec/conf/sigsoft/GarciaHGM17"},
+"url":"URL#4565056"
+},
+{
+"@score":"1",
+"@id":"4565057",
+"info":{"authors":{"author":[{"@pid":"88/1884","text":"Vahid Garousi"},{"@pid":"59/5422","text":"Wasif Afzal"},{"@pid":"174/8565","text":"Adem Çaglar"},{"@pid":"174/8600","text":"Ihsan Berk Isik"},{"@pid":"148/0178","text":"Berker Baydan"},{"@pid":"174/8784","text":"Seçkin Çaylak"},{"@pid":"206/1981","text":"Ahmet Zeki Boyraz"},{"@pid":"174/9017","text":"Burak Yolaçan"},{"@pid":"158/0625","text":"Kadir Herkiloglu"}]},"title":"Comparing automated visual GUI testing tools: an industrial case study.","venue":"A-TEST@ESEC/SIGSOFT FSE","pages":"21-28","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GarousiACIBCBYH17","doi":"10.1145/3121245.3121250","ee":"https://doi.org/10.1145/3121245.3121250","url":"https://dblp.org/rec/conf/sigsoft/GarousiACIBCBYH17"},
+"url":"URL#4565057"
+},
+{
+"@score":"1",
+"@id":"4565058",
+"info":{"authors":{"author":{"@pid":"11/11515","text":"Paul Gazzillo"}},"title":"Kmax: finding all configurations of Kbuild makefiles statically.","venue":"ESEC/SIGSOFT FSE","pages":"279-290","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Gazzillo17","doi":"10.1145/3106237.3106283","ee":"https://doi.org/10.1145/3106237.3106283","url":"https://dblp.org/rec/conf/sigsoft/Gazzillo17"},
+"url":"URL#4565058"
+},
+{
+"@score":"1",
+"@id":"4565059",
+"info":{"authors":{"author":[{"@pid":"167/7864","text":"Leonid Glanz"},{"@pid":"145/7707","text":"Sven Amann"},{"@pid":"66/3818","text":"Michael Eichberg"},{"@pid":"167/7837","text":"Michael Reif"},{"@pid":"147/7971","text":"Ben Hermann"},{"@pid":"128/5813","text":"Johannes Lerch"},{"@pid":"m/MiraMezini","text":"Mira Mezini"}]},"title":"CodeMatch: obfuscation won&apos;t conceal your repackaged app.","venue":"ESEC/SIGSOFT FSE","pages":"638-648","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GlanzAERHLM17","doi":"10.1145/3106237.3106305","ee":"https://doi.org/10.1145/3106237.3106305","url":"https://dblp.org/rec/conf/sigsoft/GlanzAERHLM17"},
+"url":"URL#4565059"
+},
+{
+"@score":"1",
+"@id":"4565060",
+"info":{"authors":{"author":[{"@pid":"g/NicolasGold","text":"Nicolas E. Gold"},{"@pid":"b/DavidBinkley","text":"David W. Binkley"},{"@pid":"h/MarkHarman","text":"Mark Harman"},{"@pid":"70/5271","text":"Syed S. Islam"},{"@pid":"k/JensKrinke","text":"Jens Krinke"},{"@pid":"06/1626","text":"Shin Yoo"}]},"title":"Generalized observational slicing for tree-represented modelling languages.","venue":"ESEC/SIGSOFT FSE","pages":"547-558","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GoldBHIKY17","doi":"10.1145/3106237.3106304","ee":"https://doi.org/10.1145/3106237.3106304","url":"https://dblp.org/rec/conf/sigsoft/GoldBHIKY17"},
+"url":"URL#4565060"
+},
+{
+"@score":"1",
+"@id":"4565061",
+"info":{"authors":{"author":[{"@pid":"171/6814","text":"Dan Gopstein"},{"@pid":"204/3747","text":"Jake Iannacone"},{"@pid":"12/778","text":"Yu Yan"},{"@pid":"204/3823","text":"Lois DeLong"},{"@pid":"32/3609","text":"Yanyan Zhuang"},{"@pid":"193/1134","text":"Martin K.-C. Yeh"},{"@pid":"27/5136","text":"Justin Cappos"}]},"title":"Understanding misunderstandings in source code.","venue":"ESEC/SIGSOFT FSE","pages":"129-139","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GopsteinIYDZYC17","doi":"10.1145/3106237.3106264","ee":"https://doi.org/10.1145/3106237.3106264","url":"https://dblp.org/rec/conf/sigsoft/GopsteinIYDZYC17"},
+"url":"URL#4565061"
+},
+{
+"@score":"1",
+"@id":"4565062",
+"info":{"authors":{"author":[{"@pid":"186/1073","text":"Giovanni Grano"},{"@pid":"171/5109","text":"Andrea Di Sorbo"},{"@pid":"133/4711","text":"Francesco Mercaldo"},{"@pid":"38/2506","text":"Corrado Aaron Visaggio"},{"@pid":"63/4434","text":"Gerardo Canfora"},{"@pid":"37/7547","text":"Sebastiano Panichella"}]},"title":"Android apps and user feedback: a dataset for software evolution and quality improvement.","venue":"WAMA@ESEC/SIGSOFT FSE","pages":"8-11","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GranoSMVCP17","doi":"10.1145/3121264.3121266","ee":"https://doi.org/10.1145/3121264.3121266","url":"https://dblp.org/rec/conf/sigsoft/GranoSMVCP17"},
+"url":"URL#4565062"
+},
+{
+"@score":"1",
+"@id":"4565063",
+"info":{"authors":{"author":[{"@pid":"46/1332","text":"Joel Greenyer"},{"@pid":"143/4723","text":"Daniel Gritzner"},{"@pid":"35/2931","text":"Florian König"},{"@pid":"204/3607","text":"Jannik Dahlke"},{"@pid":"145/2199-1","text":"Jianwei Shi 0001"},{"@pid":"204/3563","text":"Eric Wete"}]},"title":"From scenario modeling to scenario programming for reactive systems with dynamic topology.","venue":"ESEC/SIGSOFT FSE","pages":"974-978","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GreenyerGKDSW17","doi":"10.1145/3106237.3122827","ee":"https://doi.org/10.1145/3106237.3122827","url":"https://dblp.org/rec/conf/sigsoft/GreenyerGKDSW17"},
+"url":"URL#4565063"
+},
+{
+"@score":"1",
+"@id":"4565064",
+"info":{"authors":{"author":[{"@pid":"57/10000","text":"George Grispos"},{"@pid":"71/11442","text":"Sorren Hanvey"},{"@pid":"26/1319","text":"Bashar Nuseibeh"}]},"title":"Use of organisational topologies for forensic investigations.","venue":"SERF@ESEC/SIGSOFT FSE","pages":"2-5","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GrisposHN17","doi":"10.1145/3121252.3121253","ee":"https://doi.org/10.1145/3121252.3121253","url":"https://dblp.org/rec/conf/sigsoft/GrisposHN17"},
+"url":"URL#4565064"
+},
+{
+"@score":"1",
+"@id":"4565065",
+"info":{"authors":{"author":[{"@pid":"53/382","text":"Yu Guo"},{"@pid":"60/3060-1","text":"Yan Cai 0001"},{"@pid":"97/3485-6","text":"Zijiang Yang 0006"}]},"title":"AtexRace: across thread and execution sampling for in-house race detection.","venue":"ESEC/SIGSOFT FSE","pages":"315-325","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GuoCY17","doi":"10.1145/3106237.3106242","ee":"https://doi.org/10.1145/3106237.3106242","url":"https://dblp.org/rec/conf/sigsoft/GuoCY17"},
+"url":"URL#4565065"
+},
+{
+"@score":"1",
+"@id":"4565066",
+"info":{"authors":{"author":[{"@pid":"162/3606","text":"Shengjian Guo"},{"@pid":"19/5921-1","text":"Meng Wu 0001"},{"@pid":"w/ChaoWang","text":"Chao Wang 0001"}]},"title":"Symbolic execution of programmable logic controller code.","venue":"ESEC/SIGSOFT FSE","pages":"326-336","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/GuoWW17","doi":"10.1145/3106237.3106245","ee":"https://doi.org/10.1145/3106237.3106245","url":"https://dblp.org/rec/conf/sigsoft/GuoWW17"},
+"url":"URL#4565066"
+},
+{
+"@score":"1",
+"@id":"4565067",
+"info":{"authors":{"author":[{"@pid":"57/6142","text":"Holger Harms"},{"@pid":"08/380","text":"Collin Rogowski"},{"@pid":"66/4381","text":"Luigi Lo Iacono"}]},"title":"Guidelines for adopting frontend architectures and patterns in microservices-based systems.","venue":"ESEC/SIGSOFT FSE","pages":"902-907","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HarmsRI17","doi":"10.1145/3106237.3117775","ee":"https://doi.org/10.1145/3106237.3117775","url":"https://dblp.org/rec/conf/sigsoft/HarmsRI17"},
+"url":"URL#4565067"
+},
+{
+"@score":"1",
+"@id":"4565068",
+"info":{"authors":{"author":[{"@pid":"164/5751","text":"Vincent J. Hellendoorn"},{"@pid":"d/PremkumarTDevanbu","text":"Premkumar T. Devanbu"}]},"title":"Are deep neural networks the best choice for modeling source code?","venue":"ESEC/SIGSOFT FSE","pages":"763-773","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HellendoornD17","doi":"10.1145/3106237.3106290","ee":"https://doi.org/10.1145/3106237.3106290","url":"https://dblp.org/rec/conf/sigsoft/HellendoornD17"},
+"url":"URL#4565068"
+},
+{
+"@score":"1",
+"@id":"4565069",
+"info":{"authors":{"author":[{"@pid":"116/7598","text":"Michael Hilton 0001"},{"@pid":"47/6907-2","text":"Nicholas Nelson 0002"},{"@pid":"184/8083","text":"Timothy Tunnell"},{"@pid":"48/3911","text":"Darko Marinov"},{"@pid":"36/5445","text":"Danny Dig"}]},"title":"Trade-offs in continuous integration: assurance, security, and flexibility.","venue":"ESEC/SIGSOFT FSE","pages":"197-207","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Hilton0TMD17","doi":"10.1145/3106237.3106270","ee":"https://doi.org/10.1145/3106237.3106270","url":"https://dblp.org/rec/conf/sigsoft/Hilton0TMD17"},
+"url":"URL#4565069"
+},
+{
+"@score":"1",
+"@id":"4565070",
+"info":{"authors":{"author":[{"@pid":"140/8549","text":"Hennie Huijgens"},{"@pid":"204/3587","text":"Robert Lamping"},{"@pid":"204/3565","text":"Dick Stevens"},{"@pid":"204/3714","text":"Hartger Rothengatter"},{"@pid":"73/311","text":"Georgios Gousios"},{"@pid":"51/2269","text":"Daniele Romano"}]},"title":"Strong agile metrics: mining log data to determine predictive power of software metrics for continuous delivery teams.","venue":"ESEC/SIGSOFT FSE","pages":"866-871","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HuijgensLSRGR17","doi":"10.1145/3106237.3117779","ee":"https://doi.org/10.1145/3106237.3117779","url":"https://dblp.org/rec/conf/sigsoft/HuijgensLSRGR17"},
+"url":"URL#4565070"
+},
+{
+"@score":"1",
+"@id":"4565071",
+"info":{"authors":{"author":[{"@pid":"49/2693","text":"Oliver Hummel"},{"@pid":"97/8838","text":"Stefan Burger"}]},"title":"Analyzing source code for automated design pattern recommendation.","venue":"SWAN@ESEC/SIGSOFT FSE","pages":"8-14","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/HummelB17","doi":"10.1145/3121257.3121259","ee":"https://doi.org/10.1145/3121257.3121259","url":"https://dblp.org/rec/conf/sigsoft/HummelB17"},
+"url":"URL#4565071"
+},
+{
+"@score":"1",
+"@id":"4565072",
+"info":{"authors":{"author":[{"@pid":"177/3011","text":"Yuta Ishii"},{"@pid":"84/4318-1","text":"Takuya Watanabe 0001"},{"@pid":"195/5921","text":"Fumihiro Kanei"},{"@pid":"168/6261","text":"Yuta Takata"},{"@pid":"20/7998","text":"Eitaro Shioji"},{"@pid":"26/3158","text":"Mitsuaki Akiyama"},{"@pid":"09/7398","text":"Takeshi Yagi"},{"@pid":"35/892","text":"Bo Sun"},{"@pid":"62/6630-3","text":"Tatsuya Mori 0003"}]},"title":"Understanding the security management of global third-party Android marketplaces.","venue":"WAMA@ESEC/SIGSOFT FSE","pages":"12-18","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/IshiiWKTSAYSM17","doi":"10.1145/3121264.3121267","ee":"https://doi.org/10.1145/3121264.3121267","url":"https://dblp.org/rec/conf/sigsoft/IshiiWKTSAYSM17"},
+"url":"URL#4565072"
+},
+{
+"@score":"1",
+"@id":"4565073",
+"info":{"authors":{"author":[{"@pid":"89/4816-1","text":"Vladimir Ivanov 0001"},{"@pid":"34/1274","text":"Alan Rogers"},{"@pid":"17/5631","text":"Giancarlo Succi"},{"@pid":"121/2697","text":"Jooyong Yi"},{"@pid":"204/3678","text":"Vasilii Zorin"}]},"title":"What do software engineers care about? gaps between research and practice.","venue":"ESEC/SIGSOFT FSE","pages":"890-895","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/IvanovRSYZ17","doi":"10.1145/3106237.3117778","ee":"https://doi.org/10.1145/3106237.3117778","url":"https://dblp.org/rec/conf/sigsoft/IvanovRSYZ17"},
+"url":"URL#4565073"
+},
+{
+"@score":"1",
+"@id":"4565074",
+"info":{"authors":{"author":[{"@pid":"18/10505","text":"Reyhaneh Jabbarvand"},{"@pid":"88/4685","text":"Sam Malek"}]},"title":"µDroid: an energy-aware mutation testing framework for Android.","venue":"ESEC/SIGSOFT FSE","pages":"208-219","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/JabbarvandM17","doi":"10.1145/3106237.3106244","ee":"https://doi.org/10.1145/3106237.3106244","url":"https://dblp.org/rec/conf/sigsoft/JabbarvandM17"},
+"url":"URL#4565074"
+},
+{
+"@score":"1",
+"@id":"4565075",
+"info":{"authors":{"author":{"@pid":"204/3702","text":"Alan Jaffe"}},"title":"Suggesting meaningful variable names for decompiled code: a machine translation approach.","venue":"ESEC/SIGSOFT FSE","pages":"1050-1052","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Jaffe17","doi":"10.1145/3106237.3121274","ee":"https://doi.org/10.1145/3106237.3121274","url":"https://dblp.org/rec/conf/sigsoft/Jaffe17"},
+"url":"URL#4565075"
+},
+{
+"@score":"1",
+"@id":"4565076",
+"info":{"authors":{"author":{"@pid":"165/5149","text":"Verena Käfer"}},"title":"Summarizing software engineering communication artifacts from different sources.","venue":"ESEC/SIGSOFT FSE","pages":"1038-1041","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/Kafer17","doi":"10.1145/3106237.3119877","ee":"https://doi.org/10.1145/3106237.3119877","url":"https://dblp.org/rec/conf/sigsoft/Kafer17"},
+"url":"URL#4565076"
+},
+{
+"@score":"1",
+"@id":"4565077",
+"info":{"authors":{"author":[{"@pid":"204/3665","text":"Alexander Knüppel"},{"@pid":"04/7056","text":"Thomas Thüm"},{"@pid":"117/9303","text":"Stephan Mennicke"},{"@pid":"132/2339","text":"Jens Meinicke"},{"@pid":"03/4484","text":"Ina Schaefer"}]},"title":"Is there a mismatch between real-world feature models and product-line research?","venue":"ESEC/SIGSOFT FSE","pages":"291-302","year":"2017","type":"Conference and Workshop Papers","access":"closed","key":"conf/sigsoft/KnuppelTMMS17","doi":"10.1145/3106237.3106252","ee":"https://doi.org/10.1145/3106237.3106252","url":"https://dblp.org/rec/conf/sigsoft/KnuppelTMMS17"},
+"url":"URL#4565077"
+}
+]
+}
+}
+}

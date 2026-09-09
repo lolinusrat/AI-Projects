@@ -1,0 +1,50 @@
+[
+  {
+    "term": "llm",
+    "query": "llm in:name,description,topics stars:>=1000 pushed:>2022-01-01",
+    "total_count": 1846,
+    "returned": 100,
+    "file": "github_01_llm.json",
+    "sha256": "8e381d85bfde67d465a28e36f2319d6cf7cda2020025c8c5edea2e540c2943ba"
+  },
+  {
+    "term": "agent",
+    "query": "agent in:name,description,topics stars:>=1000 pushed:>2022-01-01",
+    "total_count": 2260,
+    "returned": 100,
+    "file": "github_02_agent.json",
+    "sha256": "2cd864d6d1e76c5a90d4ade2821390596c353da9c36c3774df4f410f3de3532e"
+  },
+  {
+    "term": "mlops",
+    "query": "mlops in:name,description,topics stars:>=1000 pushed:>2022-01-01",
+    "total_count": 108,
+    "returned": 100,
+    "file": "github_03_mlops.json",
+    "sha256": "5b90392486a029f43403f4492dc6fe9eaee9389292b05b196431f9d41396a065"
+  },
+  {
+    "term": "ml-platform",
+    "query": "ml-platform in:name,description,topics stars:>=1000 pushed:>2022-01-01",
+    "total_count": 21,
+    "returned": 21,
+    "file": "github_04_ml-platform.json",
+    "sha256": "1ace84f41632a4c199cfdea72e75505e33ba13d2176cc1ef0a4370ead07d6a67"
+  },
+  {
+    "term": "ai-infrastructure",
+    "query": "ai-infrastructure in:name,description,topics stars:>=1000 pushed:>2022-01-01",
+    "total_count": 44,
+    "returned": 44,
+    "file": "github_05_ai-infrastructure.json",
+    "sha256": "f4cf030a49a91213ceecd3653287f43f5361947f38b296f3815d5ceb5f115d2a"
+  },
+  {
+    "term": "decision",
+    "query": "decision in:name,description,topics stars:>=1000 pushed:>2022-01-01",
+    "total_count": 42,
+    "returned": 42,
+    "file": "github_06_decision.json",
+    "sha256": "956262f4e816af73eeb3048f3ffb3802117dc224c3cca99141cc9061d0eb9db2"
+  }
+]

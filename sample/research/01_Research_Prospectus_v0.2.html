@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Prospectus &mdash; Architectural Principles and Abstractions for Engineering Trustworthy AI-Native Hybrid Enterprise Systems</title>
+<style>
+  :root {
+    --bg: #101114; --surface: #16181e; --surface-2: #1b1f27;
+    --border: #262c38; --border-2: #333b4a;
+    --ink: #e8edf4; --ink-2: #a9b4c4; --ink-3: #798495;
+    --accent: #3fa7f0; --accent-2: #6fd2fa; --steel: #2c5486;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff; --surface: #f7f9fc; --surface-2: #eef2f8;
+      --border: #dde4ee; --border-2: #c6d1e0;
+      --ink: #0b1736; --ink-2: #46536b; --ink-3: #6b7789;
+      --accent: #1d6fe0; --accent-2: #2563eb; --steel: #8fa9cf;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.65 var(--sans); padding-bottom: 80px;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 44px 0 30px;
+  }
+  h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+  .sub {
+    color: var(--ink); font-size: clamp(16px, 2.2vw, 20px);
+    margin: 14px 0 0; max-width: 68ch; font-weight: 600;
+  }
+  .sub2 { color: var(--ink-2); font-size: clamp(14px, 1.9vw, 17px); margin: 7px 0 0; max-width: 70ch; font-weight: 400; }
+
+  .tabbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  .tablist { display: flex; gap: 2px; overflow-x: auto; max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  .tablist button {
+    flex: none; appearance: none; border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-3); font: 600 13.5px/1 var(--sans);
+    padding: 15px 14px; cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+  .tablist button:hover { color: var(--ink); }
+  .tablist button[aria-selected="true"] {
+    color: var(--accent); border-bottom-color: var(--accent);
+  }
+  .tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .panel { display: none; padding-top: 38px; }
+  .panel.is-active { display: block; }
+
+  h2 { font-size: 23px; letter-spacing: -0.01em; margin: 0 0 6px; }
+  h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-3); margin: 42px 0 14px; font-weight: 700;
+  }
+  h4 { font-size: 15.5px; margin: 0 0 6px; font-weight: 650; }
+  p { margin: 0 0 14px; max-width: 78ch; color: var(--ink-2); }
+  p.lead { color: var(--ink); font-size: 16.5px; }
+  strong, b { color: var(--ink); font-weight: 650; }
+
+  .statement {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px; margin: 0 0 22px;
+  }
+  .statement .tag {
+    font: 600 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 10px;
+  }
+  .statement p { color: var(--ink); font-size: 16.5px; margin: 0; max-width: none; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px 20px; margin: 0 0 12px;
+  }
+  .card .num {
+    font: 650 11px/1 var(--mono); color: var(--accent);
+    letter-spacing: 0.06em; display: block; margin-bottom: 7px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  ul { margin: 10px 0 0; padding-left: 20px; }
+  li { color: var(--ink-2); margin-bottom: 5px; }
+  li b { color: var(--ink); }
+
+  /* ---------------------------------------------------------------- figures */
+  figure { margin: 0 0 26px; }
+  p + figure, div + figure, ul + figure, ol + figure { margin-top: 32px; }
+  figcaption {
+    font: 600 11.5px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px;
+  }
+  .fig { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .tblwrap { background: var(--surface); }
+  table.concepts, table.rq { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.concepts th, table.rq th {
+    text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border);
+    color: var(--ink-3); font: 600 11.5px/1.3 var(--mono);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  table.concepts td, table.rq td {
+    padding: 11px 15px; border-bottom: 1px solid var(--border);
+    vertical-align: top; color: var(--ink-2);
+  }
+  table.concepts tbody tr:last-child td, table.rq tbody tr:last-child td { border-bottom: none; }
+  table.concepts td.c-name, table.rq td.c-name { color: var(--ink); font-weight: 600; }
+  table.concepts td.c-q { color: var(--accent); font-style: italic; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 50;
+    background: var(--accent); color: #fff; padding: 10px 16px;
+    border-radius: 0 0 8px 0; font: 600 13px/1 var(--sans); text-decoration: none;
+  }
+  .skip:focus { left: 0; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .tblwrap tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+  .fig-title {
+    font: 600 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 12px;
+  }
+  .cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+  ol.stack { list-style: none; padding: 0; margin: 0; }
+  ol.stack li {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 13px; text-align: center;
+    font-size: 13.5px; color: var(--ink); margin: 0; position: relative;
+  }
+  ol.stack li + li { margin-top: 22px; }
+  ol.stack li + li::before {
+    content: "\2193"; position: absolute; top: -19px; left: 50%;
+    transform: translateX(-50%); color: var(--accent); font-size: 14px; line-height: 1;
+  }
+  ol.stack li.hi { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+  ol.stack li.band {
+    border: 1px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent);
+    padding: 27px 12px 12px;
+  }
+  ol.stack li.band .band-label {
+    position: absolute; top: 8px; left: 0; right: 0;
+    font: 600 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  ol.stack li.band .band-inner {
+    display: block; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 12px; font-size: 13.5px; color: var(--ink);
+  }
+  ol.funnel li { margin-left: auto; margin-right: auto; }
+  ol.funnel li.divide {
+    background: none; border: none; color: var(--ink-3); padding: 2px 0;
+    font: 600 10.5px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+  }
+  ol.funnel li.divide::before { content: none !important; }
+  ol.funnel li.wide { border-color: var(--border-2); }
+  ol.funnel li.cond { border-style: dashed; }
+
+  .peers { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .peers span {
+    background: var(--surface-2); border: 1px solid var(--border-2);
+    border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  }
+  .peers i { font-style: normal; color: var(--accent); font-size: 15px; }
+
+  .tree { text-align: center; }
+  .tree .root {
+    display: inline-block; background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px;
+    font-weight: 600; color: var(--ink); font-size: 14px;
+  }
+  .tree .rule { width: 1px; height: 18px; background: var(--border-2); margin: 0 auto; }
+  .tree .branch { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .tree .branch div {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; font-size: 13.5px; color: var(--ink);
+  }
+
+  .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .listbox { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .listbox h4 { color: var(--ink-3); font: 600 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 11px; }
+  .listbox ul { margin: 0; padding-left: 18px; }
+  .listbox.new { border-left: 3px solid var(--accent); }
+
+  .why {
+    color: var(--accent); font-size: 16px; font-weight: 650;
+    margin: 0 0 12px; max-width: none;
+  }
+
+  .draft {
+    background: color-mix(in srgb, #dcaf52 12%, transparent);
+    border: 1px solid color-mix(in srgb, #dcaf52 40%, transparent);
+    border-radius: var(--radius); padding: 13px 16px; margin: 0 0 20px;
+  }
+  .draft p { color: var(--ink-2); margin: 0; font-size: 14px; }
+  .draft b { color: var(--ink); }
+
+  dl.concept { margin: 0; }
+  dl.concept dt {
+    font-size: 15.5px; font-weight: 650; color: var(--ink);
+    margin: 0 0 5px; padding-top: 15px; border-top: 1px solid var(--border);
+  }
+  dl.concept dt:first-child { padding-top: 0; border-top: none; }
+  dl.concept dd { margin: 0 0 16px; color: var(--ink-2); }
+  dl.concept dd .role {
+    display: block; font: 600 10.5px/1 var(--mono); letter-spacing: .07em;
+    text-transform: uppercase; color: var(--accent); margin: 9px 0 5px;
+  }
+  dl.concept dd .q {
+    display: block; margin-top: 8px; font-style: italic; color: var(--accent);
+  }
+
+  .ver {
+    color: var(--ink-3); font: 600 12px/1.4 var(--mono); letter-spacing: .04em;
+    margin: 16px 0 0; text-transform: uppercase;
+  }
+  footer { border-top: 1px solid var(--border); margin-top: 52px; padding-top: 22px; color: var(--ink-3); font-size: 13px; }
+  footer p { font-style: italic; color: var(--ink-3); font-size: 13px; max-width: 78ch; margin: 0; }
+
+  @media print {
+    :root {
+      --bg: #fff; --surface: #fff; --surface-2: #f7f7f7;
+      --border: #bbb; --border-2: #999;
+      --ink: #000; --ink-2: #222; --ink-3: #555;
+      --accent: #000; --accent-2: #000; --steel: #666;
+    }
+    .tabbar { display: none; }
+    .panel { display: block !important; }
+    .panel + .panel { break-before: page; }
+    body { background: #fff; color: #000; padding-bottom: 0; }
+    header { background: none; }
+    figure, .fig, .listbox, .card, .statement, .draft, .tblwrap { break-inside: avoid; }
+    ol.stack li.band, ol.funnel li.cond { border-style: solid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Research Prospectus</h1>
+    <p class="sub">Architectural Principles and Abstractions for Engineering Trustworthy AI-Native Hybrid Enterprise Systems</p>
+    <p class="sub2">Investigating Distributed Reasoning as a First-Class Software Architecture Concern</p>
+    <p class="ver">Version 0.2 &mdash; 31 July 2026 &mdash; discussion draft, prepared for supervisory review</p>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tablist" role="tablist" aria-label="Research prospectus sections">
+    <button role="tab" id="tab-prospectus" aria-controls="p-prospectus" aria-selected="true">Prospectus</button>
+    <button role="tab" id="tab-whynow" aria-controls="p-whynow" aria-selected="false" tabindex="-1">Research Motivation</button>
+    <button role="tab" id="tab-literature" aria-controls="p-literature" aria-selected="false" tabindex="-1">Literature Review</button>
+    <button role="tab" id="tab-concepts" aria-controls="p-concepts" aria-selected="false" tabindex="-1">Concepts</button>
+    <button role="tab" id="tab-methodology" aria-controls="p-methodology" aria-selected="false" tabindex="-1">Research Methodology</button>
+    <button role="tab" id="tab-roadmap" aria-controls="p-roadmap" aria-selected="false" tabindex="-1">Research Roadmap</button>
+    <button role="tab" id="tab-roi" aria-controls="p-roi" aria-selected="false" tabindex="-1">Impact &amp; Strategic Vision</button>
+  </div>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+
+<section class="panel is-active" id="p-prospectus" role="tabpanel" aria-labelledby="tab-prospectus" tabindex="0">
+
+  <div class="draft"><p><b>Status &mdash; early-stage research concept, prepared for supervisory
+  discussion.</b> All research questions, concepts and contributions are provisional.</p></div>
+
+
+  <h3>Executive summary</h3>
+  <p class="lead">Enterprise software is evolving from deterministic, transaction-centric
+  architectures toward AI-native hybrid enterprise systems, in which business outcomes are shaped
+  by collaboration among AI models, enterprise applications, knowledge systems and human
+  participants. Existing software architecture provides mature abstractions for services,
+  workflows, transactions and data, but it remains unclear whether these adequately represent and
+  govern distributed reasoning. This research investigates whether distributed reasoning should be
+  treated as a first-class software architecture concern and what architectural contribution is
+  required.</p>
+
+  <div class="statement">
+    <span class="tag">Definition &mdash; AI-native hybrid enterprise systems</span>
+    <p><strong>AI-native hybrid enterprise systems</strong> are enterprise systems in which
+    computational and human participants combine deterministic execution with <strong>probabilistic,
+    non-deterministic and judgement-based forms of reasoning</strong>, often under uncertainty, to
+    achieve business outcomes. Participants in distributed reasoning may include enterprise
+    applications, AI models, knowledge systems, rule engines and human participants, interacting
+    through workflows and other enterprise mechanisms.</p>
+  </div>
+
+  <figure>
+    <figcaption>Figure 1 &mdash; Illustrative shift from execution-centred architecture toward integrated reasoning and execution</figcaption>
+    <div class="fig">
+      <p class="sr-only">Two columns are compared. The left column, execution-centred architecture, runs from request to services, workflows, rules, knowledge and transactions, then to business outcome. The right column runs from business objective to the same execution constructs, which are enclosed within a band labelled distributed reasoning, then to business outcome.</p>
+      <div class="cols">
+        <div>
+          <p class="fig-title">Execution-centred architecture</p>
+          <ol class="stack">
+            <li>Request</li>
+            <li>Services &middot; workflows &middot; rules &middot; knowledge &middot; transactions</li>
+            <li>Business outcome</li>
+          </ol>
+        </div>
+        <div>
+          <p class="fig-title">Integrated reasoning and execution</p>
+          <ol class="stack">
+            <li>Business objective / request</li>
+            <li class="band">
+              <span class="band-label">Distributed reasoning</span>
+              <span class="band-inner">Services &middot; workflows &middot; rules &middot; knowledge &middot; transactions</span>
+            </li>
+            <li>Business outcome</li>
+          </ol>
+          <p style="margin:14px 0 0;font-size:13px;color:var(--ink-3);text-align:center">Reasoning may span execution rather
+          than occurring only before it &mdash; it may occur before, during, after or across
+          execution steps</p>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>Research problem</h3>
+  <p>Existing software architecture provides mature abstractions for services, workflows and
+  transactions, but it remains unclear whether it adequately represents and governs distributed
+  reasoning across AI models, enterprise applications, knowledge systems and human participants.
+  Although related concepts appear across the architecture of AI-enabled systems, enterprise
+  integration, multi-agent systems, human&ndash;AI collaboration and AI governance, it is unknown
+  whether they collectively provide a coherent architectural model. The literature review will
+  determine whether existing concepts are sufficient, require extension or synthesis, or support the
+  development of new abstractions.</p>
+
+  <h3>Research questions</h3>
+  <div class="statement">
+    <span class="tag">Overarching question</span>
+    <p>What architectural contribution, if any, is required to engineer trustworthy AI-native
+    hybrid enterprise systems in which distributed reasoning is treated as a first-class
+    architectural concern?</p>
+  </div>
+  <div class="tblwrap" style="border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto">
+    <table class="rq">
+      <caption class="sr-only">Research questions RQ1 to RQ4, with the research focus of each.</caption>
+      <colgroup>
+        <col style="width:26%">
+        <col style="width:74%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Research focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-name">RQ1 &mdash; Conceptualisation</td>
+          <td>What distinguishes distributed reasoning from service orchestration, workflow execution and multi-agent coordination?</td>
+        </tr>
+        <tr>
+          <td class="c-name">RQ2 &mdash; Abstractions</td>
+          <td>What architectural abstractions, if any, are required to represent reasoning participants, interactions, context, boundaries and contracts?</td>
+        </tr>
+        <tr>
+          <td class="c-name">RQ3 &mdash; Integration and governance</td>
+          <td>How can any identified or developed abstractions be integrated with existing enterprise constructs while making authority, provenance and accountability explicit?</td>
+        </tr>
+        <tr>
+          <td class="c-name">RQ4 &mdash; Evaluation</td>
+          <td>To what extent do the identified or developed abstractions improve architectural expressiveness, governability, explainability, evolvability, usefulness and composability?</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Provisional research contributions</h3>
+  <div class="grid2">
+    <div class="listbox new"><h4>Primary contribution</h4>
+      <ul>
+        <li>Architectural principles for engineering distributed reasoning, identified, adapted or
+        developed and evaluated through the research</li>
+        <li>Architectural abstractions for representing distributed reasoning, identified, extended,
+        synthesised or developed and evaluated through the research</li>
+        <li>A conceptual model defining the relationships among the abstractions, developed,
+        evaluated and refined through the research</li>
+      </ul>
+    </div>
+    <div class="listbox"><h4>Supporting artefacts</h4>
+      <ul>
+        <li>Reference architecture</li>
+        <li>Where appropriate, a provisional reference implementation, potentially taking the form of
+        a distributed reasoning control plane</li>
+        <li>Evaluation framework and evaluation evidence</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<section class="panel" id="p-whynow" role="tabpanel" aria-labelledby="tab-whynow" tabindex="0" hidden>
+
+  <p class="lead">The emergence of AI-native hybrid enterprise systems raises a software
+  architecture question: <strong>do existing architectural paradigms adequately represent and govern
+  systems in which reasoning is distributed across AI models, enterprise applications and human
+  participants?</strong></p>
+
+  <h3>Selected paradigms and their characteristic abstractions</h3>
+
+  <figure>
+    <figcaption>Illustrative examples, not a complete or strictly successive history</figcaption>
+    <div class="fig">
+      <p class="sr-only">A vertical sequence of four paradigms and their characteristic abstractions: object-oriented systems and the object; service-oriented systems and the service; cloud-native systems and the independently deployable service; AI-native hybrid systems, where the abstraction is an open question.</p>
+      <ol class="stack" style="max-width:470px;margin:0 auto">
+        <li>Object-oriented systems &mdash; object</li>
+        <li>Service-oriented systems &mdash; service</li>
+        <li>Cloud-native systems &mdash; independently deployable service</li>
+        <li class="hi">AI-native hybrid systems &mdash; what architectural contribution is required?</li>
+      </ol>
+    </div>
+  </figure>
+
+  <p>Major software paradigms have relied on characteristic abstractions to represent emerging
+  forms of computation. AI-native hybrid enterprise systems appear to introduce an architectural
+  challenge: reasoning is distributed across AI models, enterprise applications, knowledge systems
+  and human participants. This research investigates whether existing software architecture
+  adequately represents and governs this form of distributed reasoning, whether existing concepts
+  require extension or synthesis, or whether new architectural abstractions are required.</p>
+
+  <p>Industry is rapidly developing AI orchestration frameworks, agent platforms and control-plane
+  technologies for coordinating AI-enabled systems. These implementations demonstrate growing
+  practical demand and provide important engineering approaches, but it remains unclear whether they
+  collectively embody an agreed software architecture for representing, governing and evolving
+  distributed reasoning. This research therefore investigates the architectural principles,
+  abstractions and relationships that should underpin such systems, independently of any particular
+  implementation or vendor technology.</p>
+
+</section>
+
+<section class="panel" id="p-literature" role="tabpanel" aria-labelledby="tab-literature" tabindex="0" hidden>
+
+  <p class="lead">The literature review investigates whether existing software architecture and
+  related disciplines already provide concepts for representing and governing distributed
+  reasoning. Using a question-driven rather than discipline-driven approach, each domain is
+  examined to identify relevant concepts, limitations and unresolved questions, and to determine the
+  architectural contribution warranted by the evidence.</p>
+
+  <figure>
+    <figcaption>Figure 2 &mdash; One central research question, evidence drawn from many domains</figcaption>
+    <div class="fig">
+      <p class="sr-only">A tree. At the top, the central research question. Beneath it, software architecture as the disciplinary lens. Beneath that, four core literature domains, then six supporting literature domains, converging on evidence addressing the central research question.</p>
+      <div class="tree">
+        <p class="fig-title" style="text-align:center">Central research question</p>
+        <span class="root">How should software architecture represent and govern distributed reasoning?</span>
+        <div class="rule"></div>
+        <span class="root" style="background:var(--surface-2);border-color:var(--border-2)">Software architecture &mdash; disciplinary lens</span>
+        <div class="rule"></div>
+        <p style="margin:0 0 10px;font:600 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-align:center">Core literature</p>
+        <div class="branch">
+          <div>Enterprise architecture and modelling</div>
+          <div>Multi-agent systems</div>
+          <div>Human&ndash;AI teaming</div>
+          <div>AI governance and trustworthy AI</div>
+        </div>
+        <div class="rule"></div>
+        <p style="margin:0 0 10px;font:600 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-align:center">Supporting literature</p>
+        <div class="branch">
+          <div>Knowledge-based and decision-support systems</div>
+          <div>Distributed cognition and collective intelligence</div>
+          <div>Computational argumentation</div>
+          <div>Adaptive and self-aware systems</div>
+          <div>Socio-technical systems</div>
+          <div>Architecture of AI-enabled systems</div>
+        </div>
+        <div class="rule"></div>
+        <span class="root">Evidence addressing the central research question</span>
+      </div>
+    </div>
+  </figure>
+
+  <h3>Core literature</h3>
+  <div class="grid2">
+    <div class="listbox"><h4>Software architecture</h4>
+      <p style="margin:0">How is reasoning represented?</p></div>
+    <div class="listbox"><h4>Enterprise architecture and modelling</h4>
+      <p style="margin:0">How are reasoning participants represented?</p></div>
+    <div class="listbox"><h4>Multi-agent systems</h4>
+      <p style="margin:0">How do multi-agent models represent coordination, authority and
+      interaction among heterogeneous participants?</p></div>
+    <div class="listbox"><h4>Human&ndash;AI teaming</h4>
+      <p style="margin:0">How are humans represented architecturally?</p></div>
+    <div class="listbox"><h4>AI governance and trustworthy AI</h4>
+      <p style="margin:0">Which governance concerns belong in software architecture?</p></div>
+  </div>
+
+  <h3>Supporting literature</h3>
+  <div class="grid2">
+    <div class="listbox"><h4>Knowledge-based and decision-support systems</h4>
+      <p style="margin:0">How are knowledge, evidence and decision-support capabilities composed architecturally?</p></div>
+    <div class="listbox"><h4>Distributed cognition and collective intelligence</h4>
+      <p style="margin:0">How is distributed reasoning represented?</p></div>
+    <div class="listbox"><h4>Computational argumentation</h4>
+      <p style="margin:0">Can argumentation inform software architecture?</p></div>
+    <div class="listbox"><h4>Adaptive and self-aware systems</h4>
+      <p style="margin:0">How is adaptive decision-making represented?</p></div>
+    <div class="listbox"><h4>Socio-technical systems</h4>
+      <p style="margin:0">How are human and technical participants jointly modelled?</p></div>
+    <div class="listbox"><h4>Architecture of AI-enabled systems</h4>
+      <p style="margin:0">How are AI capabilities represented within software architecture?</p></div>
+  </div>
+
+  <h3>Preliminary theoretical foundations</h3>
+  <p>Indicative anchors identified through preliminary reading, shown to indicate where the research
+  question has come from. <b>This list is provisional.</b> Editions, years and formal titles are
+  incomplete, and the entries will be converted into complete references in a single citation
+  style before formal submission. The systematic review will establish coverage.</p>
+  <div class="tblwrap" style="border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto">
+    <table class="rq">
+      <caption class="sr-only">Preliminary theoretical foundations by area, with indicative foundational and recent works.</caption>
+      <colgroup>
+        <col style="width:30%">
+        <col style="width:70%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Indicative foundational and recent work</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-name">Software architecture</td>
+          <td>Perry &amp; Wolf, <i>Foundations for the Study of Software Architecture</i> (1992); Shaw &amp; Garlan, <i>Software Architecture</i> (1996); Bass, Clements &amp; Kazman, <i>Software Architecture in Practice</i>, 4th ed. (Addison-Wesley, 2021); ISO/IEC/IEEE 42010:2022, <i>Software, Systems and Enterprise &mdash; Architecture Description</i></td>
+        </tr>
+        <tr>
+          <td class="c-name">Enterprise and socio-technical architecture</td>
+          <td>Zachman, <i>A Framework for Information Systems Architecture</i> (1987); Lankhorst, <i>Enterprise Architecture at Work: Modelling, Communication and Analysis</i>, 4th ed. (Springer, 2017); Baxter &amp; Sommerville on socio-technical systems engineering (2011)</td>
+        </tr>
+        <tr>
+          <td class="c-name">Multi-agent coordination</td>
+          <td>Wooldridge, <i>An Introduction to MultiAgent Systems</i>, 2nd ed. (Wiley, 2009); Jennings, <i>An Agent-Based Approach for Building Complex Software Systems</i> (2001); Rao &amp; Georgeff on BDI agents (1995)</td>
+        </tr>
+        <tr>
+          <td class="c-name">Human&ndash;AI collaboration</td>
+          <td>Horvitz, <i>Principles of Mixed-Initiative User Interfaces</i> (1999); Amershi et al., <i>Guidelines for Human-AI Interaction</i> (2019); Shneiderman, <i>Human-Centered Artificial Intelligence: Reliable, Safe &amp; Trustworthy</i>, Int. J. Human&ndash;Computer Interaction 36(6), 495&ndash;504 (2020)</td>
+        </tr>
+        <tr>
+          <td class="c-name">Trustworthy AI and governance</td>
+          <td>NIST <i>AI Risk Management Framework</i> (2023); Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (<i>Artificial Intelligence Act</i>); Miller, <i>Explanation in Artificial Intelligence</i> (2019)</td>
+        </tr>
+        <tr>
+          <td class="c-name">Distributed cognition and argumentation</td>
+          <td>Hutchins, <i>Cognition in the Wild</i> (1995); Hollan, Hutchins &amp; Kirsh on distributed cognition (2000); Dung on the acceptability of arguments (1995)</td>
+        </tr>
+        <tr>
+          <td class="c-name">Architecture of AI-enabled and adaptive systems</td>
+          <td>Sculley et al., <i>Hidden Technical Debt in Machine Learning Systems</i> (2015); Kephart &amp; Chess, <i>The Vision of Autonomic Computing</i> (2003); Weyns, <i>An Introduction to Self-Adaptive Systems: A Contemporary Software Engineering Perspective</i> (Wiley&ndash;IEEE, 2020)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:22px"><strong>The review will determine whether existing architectural concepts are
+  sufficient, require extension or synthesis, or support the development of new abstractions.</strong></p>
+
+</section>
+
+<section class="panel" id="p-concepts" role="tabpanel" aria-labelledby="tab-concepts" tabindex="0" hidden>
+
+  <div class="statement">
+    <span class="tag">Candidate architectural concepts</span>
+    <p>The following are candidate architectural concepts for representing distributed
+    reasoning. The research will determine whether they constitute new architectural
+    abstractions, refinements of existing theory, or a synthesis of concepts from adjacent
+    domains.</p>
+  </div>
+
+  <figure>
+    <figcaption>Figure 3 &mdash; Distributed reasoning and the candidate concepts that describe it</figcaption>
+    <div class="fig">
+      <p class="sr-only">A tree. Software architecture at the top, then distributed reasoning as a candidate architectural concern, then five candidate peer abstractions &mdash; participant, interaction, context, boundary and contract &mdash; leading to trustworthy AI-native hybrid enterprise systems.</p>
+      <div class="tree">
+        <span class="root" style="background:var(--surface-2);border-color:var(--border-2)">Software architecture</span>
+        <div class="rule"></div>
+        <span class="root">Distributed reasoning &mdash; candidate architectural concern</span>
+        <div class="rule"></div>
+        <p style="margin:0 0 10px;font:600 10.5px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)">Candidate architectural abstractions for describing and governing it</p>
+        <div class="branch">
+          <div>Reasoning participant</div>
+          <div>Reasoning interaction</div>
+          <div>Reasoning context</div>
+          <div>Reasoning boundary</div>
+          <div>Reasoning contract</div>
+        </div>
+        <div class="rule"></div>
+        <span class="root" style="background:var(--surface-2);border-color:var(--border-2)">Trustworthy AI-native hybrid enterprise systems</span>
+      </div>
+      <p style="margin:18px auto 0;max-width:62ch;font-size:13px;color:var(--ink-3);text-align:center">The candidate
+      abstractions are peer concepts that may collectively describe and govern distributed
+      reasoning.</p>
+    </div>
+  </figure>
+
+  <div class="tblwrap" style="border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto">
+    <table class="concepts">
+      <caption class="sr-only">Candidate architectural concepts, with a working definition and open research question for each.</caption>
+      <colgroup>
+        <col style="width:22%">
+        <col style="width:36%">
+        <col style="width:42%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Candidate concept</th>
+          <th>Working definition</th>
+          <th>Open research question</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-name">Distributed reasoning</td>
+          <td>A collective reasoning process in which relevant knowledge, evidence, inference,
+          judgement or decision authority is distributed across heterogeneous computational and human
+          participants whose contributions jointly shape an outcome.</td>
+          <td class="c-q">When does collaboration become distributed reasoning?<br>What is the
+          architectural unit of distributed reasoning &mdash; a decision, reasoning episode, claim,
+          plan or outcome?</td>
+        </tr>
+        <tr>
+          <td class="c-name">Reasoning participant</td>
+          <td>Entity contributing knowledge, evidence, inference, judgement or decision authority.</td>
+          <td class="c-q">How should a reasoning participant be represented?</td>
+        </tr>
+        <tr>
+          <td class="c-name">Reasoning interaction</td>
+          <td>Exchange through which reasoning participants contribute, delegate, challenge or combine
+          reasoning.</td>
+          <td class="c-q">How should reasoning interactions be represented?</td>
+        </tr>
+        <tr>
+          <td class="c-name">Reasoning context</td>
+          <td>Information that shapes a participant&rsquo;s reasoning and its interaction with others.</td>
+          <td class="c-q">How should reasoning context be represented and shared?</td>
+        </tr>
+        <tr>
+          <td class="c-name">Reasoning boundary</td>
+          <td>Limits of participation, authority and information flow.</td>
+          <td class="c-q">How should reasoning boundaries be defined and composed?</td>
+        </tr>
+        <tr>
+          <td class="c-name">Reasoning contract</td>
+          <td>Declared responsibilities, constraints and assurances.</td>
+          <td class="c-q">How should responsibilities, constraints and assurances be represented
+          architecturally?</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:16px;font-size:13.5px;color:var(--ink-3)">Reasoning participants include AI
+  models, enterprise applications, rule engines, knowledge systems and human participants.</p>
+
+</section>
+
+<section class="panel" id="p-methodology" role="tabpanel" aria-labelledby="tab-methodology" tabindex="0" hidden>
+
+  <h3>Scope</h3>
+  <div class="grid2">
+    <div class="listbox new"><h4>In scope</h4>
+      <ul>
+        <li>Software architecture</li>
+        <li>AI-native hybrid enterprise systems</li>
+        <li>Distributed reasoning</li>
+        <li>Heterogeneous computational and human reasoning participants</li>
+        <li>Trustworthiness, including governance, explainability, provenance and accountability</li>
+      </ul>
+    </div>
+    <div class="listbox"><h4>Out of scope</h4>
+      <ul>
+        <li>Foundation-model training</li>
+        <li>Model optimisation and prompt engineering</li>
+        <li>Low-level AI infrastructure</li>
+        <li>General-purpose agent platforms</li>
+        <li>New modelling languages prior to validation</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Research methodology</h3>
+  <p class="lead">This research is expected to follow a <strong>design science research</strong> methodology.
+  The study aims to investigate what architectural contribution is required to represent and
+  govern distributed reasoning, develop or adapt the resulting architectural artefacts, and
+  evaluate them through representative enterprise scenarios. The methodology will
+  be refined following the literature review and supervisory guidance.</p>
+
+  <p>The software architecture investigated in this research is itself an expected outcome of the
+  study rather than a premise. The research seeks to determine the architectural principles,
+  abstractions and relationships required to represent and govern distributed reasoning before
+  proposing any reference architecture or implementation.</p>
+
+  <h3>Research activities</h3>
+  <div class="tblwrap" style="border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <caption class="sr-only">Research activities and their purpose.</caption>
+      <thead><tr><th style="text-align:left;padding:12px 15px;border-bottom:1px solid var(--border);color:var(--ink-3);font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">Activity</th><th style="text-align:left;padding:12px 15px;border-bottom:1px solid var(--border);color:var(--ink-3);font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">Purpose</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;white-space:nowrap;">Literature review</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Establish and refine the evidence-based research position</td></tr>
+        <tr><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;white-space:nowrap;">Conceptual research</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Identify, adapt or develop the architectural principles, abstractions and conceptual model</td></tr>
+        <tr><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;white-space:nowrap;">Architectural development</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Develop the reference architecture and, where appropriate, a provisional reference implementation</td></tr>
+        <tr><td style="padding:11px 15px;color:var(--ink);font-weight:600;white-space:nowrap;">Evaluation</td><td style="padding:11px 15px;color:var(--ink-2);">Evaluate using enterprise scenarios, expert feedback and comparison with existing architectural representations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Evaluation criteria</h3>
+  <p>The proposed <strong>architectural artefacts</strong> will be evaluated through representative
+  enterprise scenarios, expert feedback and <strong>comparison with existing architectural
+  representations</strong>, which provides the baseline against which improvement is assessed. The
+  architectural qualities examined are:</p>
+  <ul>
+    <li><b>Expressiveness</b> &mdash; can the artefacts represent distributed reasoning in
+    realistic enterprise systems?</li>
+    <li><b>Governability</b> &mdash; do the artefacts make authority, provenance and
+    accountability explicit?</li>
+    <li><b>Explainability</b> &mdash; can reasoning processes and outcomes be reconstructed?</li>
+    <li><b>Evolvability</b> &mdash; can the reasoning architecture evolve safely as participants,
+    interactions, contexts, boundaries and contracts change?</li>
+    <li><b>Usefulness</b> &mdash; do the artefacts help architects analyse and design
+    representative systems?</li>
+    <li><b>Composability</b> &mdash; can independently defined participants, interactions, contexts,
+    boundaries and contracts be composed without losing architectural meaning or governance?</li>
+  </ul>
+
+  <p style="margin-top:16px">In this study, trustworthiness is examined architecturally through
+  governability, explainability, provenance, accountability and safe evolution rather than through
+  model performance characteristics alone.</p>
+
+  <p style="margin-top:16px">Evaluation design will be refined following the literature review and may
+  include scenario-based architectural modelling, comparative representation analysis and structured
+  expert review. The study will define explicit selection criteria for scenarios, experts and
+  comparison baselines.</p>
+
+  <h3>Research context</h3>
+  <p>This research is informed by professional experience in enterprise software architecture,
+  platform engineering and AI-enabled systems. Access to representative enterprise scenarios will
+  support evaluation of the architectural artefacts, including, where appropriate, through a
+  representative reference implementation.</p>
+  <div class="statement">
+    <span class="tag">Enabler, not contribution</span>
+    <p>The implementation serves as an evaluation artefact. The research contribution is the
+    <strong>validated architectural knowledge</strong>, not the engineering artefact itself.</p>
+  </div>
+
+</section>
+
+<section class="panel" id="p-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" tabindex="0" hidden>
+
+  <p class="lead">The sequencing below is indicative and will evolve with supervisory guidance and
+  UTS candidature milestones.</p>
+
+  <div class="tblwrap" style="border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <caption class="sr-only">Indicative roadmap: stage, research output and publication.</caption>
+      <thead><tr><th style="text-align:left;padding:12px 15px;border-bottom:1px solid var(--border);color:var(--ink-3);font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">Stage</th><th style="text-align:left;padding:12px 15px;border-bottom:1px solid var(--border);color:var(--ink-3);font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">Research output</th><th style="text-align:left;padding:12px 15px;border-bottom:1px solid var(--border);color:var(--ink-3);font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em">Publication</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;white-space:nowrap;">Research framing</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Research agenda</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Position paper</td></tr>
+        <tr><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;white-space:nowrap;">Literature review</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Evidence-based research positioning</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Literature review paper</td></tr>
+        <tr><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;white-space:nowrap;">Architectural research</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Principles, abstractions, conceptual model</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Architectural principles and abstractions paper</td></tr>
+        <tr><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink);font-weight:600;white-space:nowrap;">Evaluation</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Reference architecture, evaluation and, where appropriate, a provisional reference implementation</td><td style="padding:11px 15px;border-bottom:1px solid var(--border);color:var(--ink-2);">Architecture evaluation paper</td></tr>
+        <tr><td style="padding:11px 15px;color:var(--ink);font-weight:600;white-space:nowrap;">Thesis</td><td style="padding:11px 15px;color:var(--ink-2);">Consolidated contribution</td><td style="padding:11px 15px;color:var(--ink-2);">Doctoral thesis</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:16px;font-size:13.5px;color:var(--ink-3)">The reference implementation is
+  an evaluation artefact rather than a stage of enquiry. Its provisional form is a distributed
+  reasoning control plane, subject to the outcomes of the architectural research.</p>
+
+</section>
+
+<section class="panel" id="p-roi" role="tabpanel" aria-labelledby="tab-roi" tabindex="0" hidden>
+
+  <h3>Academic contributions</h3>
+  <p>The broader contribution is expected to advance software architecture knowledge by
+  establishing whether distributed reasoning can be represented through existing architectural
+  concepts, requires their extension or synthesis, or warrants new abstractions.</p>
+  <div class="listbox new">
+    <ul>
+      <li>Validated architectural knowledge for engineering trustworthy AI-native hybrid enterprise
+      systems, including principles, abstractions, extensions or syntheses as warranted.</li>
+      <li>A conceptual model for distributed reasoning in enterprise software architecture, evaluated
+      and refined through the research.</li>
+      <li>A reference architecture and, where appropriate, a provisional reference implementation
+      supporting evaluation of the proposed concepts.</li>
+      <li>Publications advancing software architecture and AI-enabled enterprise systems.</li>
+    </ul>
+  </div>
+
+  <h3>Potential industry impact</h3>
+  <div class="statement">
+    <span class="tag">Potential industry need</span>
+    <p>Organisations increasingly have AI models, agent frameworks and interoperability
+    technologies. What may remain less mature is a coherent <strong>software architecture</strong> for
+    representing, governing and evolving distributed reasoning across AI, enterprise
+    applications and human participants.</p>
+  </div>
+  <div class="grid2">
+    <div class="listbox new">
+      <h4>Potential industry benefits</h4>
+      <ul>
+        <li>Improved architectural governance of AI-native hybrid enterprise systems.</li>
+        <li>Better explainability, provenance and accountability across distributed reasoning.</li>
+        <li>Potentially reduced integration complexity and long-term architectural risk.</li>
+      </ul>
+    </div>
+    <div class="listbox">
+      <h4>Potential application domains</h4>
+      <ul>
+        <li>Banking</li><li>Telecommunications</li><li>Government</li>
+        <li>Healthcare</li><li>Insurance</li><li>Critical infrastructure</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Potential future application and technology transfer</h3>
+  <p>The primary outcomes of the research are expected to be validated architectural knowledge and a
+  reference architecture, supported where appropriate by a provisional reference implementation. If
+  validated, these outputs may support future research, technology transfer and enterprise platforms
+  for representing and governing distributed reasoning. <strong>Commercial product development lies
+  beyond the scope of the PhD.</strong></p>
+
+  <figure>
+    <figcaption>Indicative technology-transfer pathway &mdash; the PhD produces validated architectural knowledge and a reference architecture, supported where appropriate by a provisional reference implementation; future products could potentially be developed from these outputs</figcaption>
+    <div class="fig">
+      <p class="sr-only">A widening vertical pathway. Within the PhD: research, validated architectural knowledge, reference architecture and a conditional provisional reference implementation. Beyond the PhD: enterprise distributed reasoning platform, commercial products and services, and industry adoption.</p>
+      <ol class="stack funnel">
+        <li style="max-width:42%">PhD research</li>
+        <li class="hi" style="max-width:54%">Validated architectural knowledge</li>
+        <li class="hi" style="max-width:66%">Reference architecture</li>
+        <li class="hi cond" style="max-width:78%">Provisional reference implementation, where appropriate<br><span style="font-size:12px;color:var(--ink-3);font-weight:400">provisional control-plane instantiation</span></li>
+        <li class="divide">Beyond the scope of the PhD</li>
+        <li class="wide" style="max-width:86%">Enterprise distributed reasoning platform</li>
+        <li class="wide" style="max-width:94%">Commercial products and services</li>
+        <li class="wide">Industry adoption</li>
+      </ol>
+      <p style="margin:18px auto 0;max-width:60ch;font-size:13px;color:var(--ink-3);text-align:center">The highlighted steps
+      represent intended research outputs. The reference implementation is conditional on its value
+      for evaluating the architectural contribution. Everything below the divider is a possible
+      consequence, not a commitment.</p>
+    </div>
+  </figure>
+
+</section>
+
+  <footer>
+    <p>Early-stage research prospectus prepared for supervisory discussion. Research questions,
+    concepts and contributions are provisional and subject to literature review and supervisory
+    guidance.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+  function select(i, focus) {
+    tabs.forEach(function (tab, j) {
+      var on = i === j;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle('is-active', on);
+      if (on) { panels[j].removeAttribute('hidden'); } else { panels[j].setAttribute('hidden', ''); }
+    });
+    if (focus) { tabs[i].focus(); }
+    if (history.replaceState) { history.replaceState(null, '', '#' + tabs[i].id.replace(/^tab-/, '')); }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) { return; }
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+  });
+
+  function indexForHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    return tabs.findIndex(function (t) { return t.id === 'tab-' + hash; });
+  }
+  window.addEventListener('hashchange', function () {
+    var i = indexForHash();
+    if (i > -1) { select(i, false); window.scrollTo({ top: 0 }); }
+  });
+  var start = indexForHash();
+  select(start > -1 ? start : 0, false);
+})();
+</script>
+
+</body>
+</html>

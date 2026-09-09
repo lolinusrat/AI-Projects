@@ -45,6 +45,17 @@ public interface ConfigurationCatalog {
     List<ConfigurationVersion> publishedVersions(ConfigurationKind kind);
 
     /**
+     * Every version of a kind a caller may still resolve: published or deprecated.
+     *
+     * <p>Wider than {@link #publishedVersions} by exactly one state, and the
+     * difference is what makes version pinning work. A prompt at 3.0.0 does not
+     * invalidate the callers who explicitly asked for 2.4.0 and have not
+     * migrated; deprecation says "stop choosing this", not "this no longer
+     * exists". Archiving is the operation that means the latter.
+     */
+    List<ConfigurationVersion> resolvableVersions(ConfigurationKind kind);
+
+    /**
      * The version an object resolves to when no version is pinned.
      *
      * <p>Follows the object's current pointer, so a rollback is reflected here

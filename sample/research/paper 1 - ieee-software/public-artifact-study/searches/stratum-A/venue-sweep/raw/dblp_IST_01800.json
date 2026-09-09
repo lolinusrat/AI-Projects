@@ -1,0 +1,632 @@
+{
+"result":{
+"query":":facetid:stream:\"streams/journals/infsof\"",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"191.14"
+},
+"completions":{
+"@total":"1",
+"@computed":"1",
+"@sent":"1",
+"c":{
+"@sc":"4077",
+"@dc":"4077",
+"@oc":"4077",
+"@id":"58108386",
+"text":":facetid:stream:streams/journals/infsof"
+}
+},
+"hits":{
+"@total":"4077",
+"@computed":"1900",
+"@sent":"100",
+"@first":"1800",
+"hit":[{
+"@score":"1",
+"@id":"4682200",
+"info":{"authors":{"author":[{"@pid":"127/0799","text":"Huayao Wu"},{"@pid":"44/3613","text":"Changhai Nie"},{"@pid":"05/1906","text":"Fei-Ching Kuo"}]},"title":"The optimal testing order in the presence of switching cost.","venue":"Inf. Softw. Technol.","volume":"80","pages":"57-72","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/WuNK16","doi":"10.1016/J.INFSOF.2016.08.006","ee":"https://doi.org/10.1016/j.infsof.2016.08.006","url":"https://dblp.org/rec/journals/infsof/WuNK16"},
+"url":"URL#4682200"
+},
+{
+"@score":"1",
+"@id":"4682201",
+"info":{"authors":{"author":[{"@pid":"58/8347","text":"Songyang Wu"},{"@pid":"36/3184","text":"Pan Wang"},{"@pid":"32/6533","text":"Xun Li"},{"@pid":"66/4615-10","text":"Yong Zhang 0010"}]},"title":"Effective detection of android malware based on the usage of data flow APIs and machine learning.","venue":"Inf. Softw. Technol.","volume":"75","pages":"17-25","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/WuWLZ16","doi":"10.1016/J.INFSOF.2016.03.004","ee":"https://doi.org/10.1016/j.infsof.2016.03.004","url":"https://dblp.org/rec/journals/infsof/WuWLZ16"},
+"url":"URL#4682201"
+},
+{
+"@score":"1",
+"@id":"4682202",
+"info":{"authors":{"author":[{"@pid":"79/6886","text":"Wang Xi"},{"@pid":"97/2966-1","text":"Chang Xu 0001"},{"@pid":"21/11181-1","text":"Wenhua Yang 0001"},{"@pid":"67/3058","text":"Xiaoxing Ma"},{"@pid":"72/1358-4","text":"Ping Yu 0004"},{"@pid":"38/5132","text":"Jian Lu 0001"}]},"title":"Suppressing detection of inconsistency hazards with pattern learning.","venue":"Inf. Softw. Technol.","volume":"74","pages":"219-229","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/XiXYMYL16","doi":"10.1016/J.INFSOF.2015.08.003","ee":"https://doi.org/10.1016/j.infsof.2015.08.003","url":"https://dblp.org/rec/journals/infsof/XiXYMYL16"},
+"url":"URL#4682202"
+},
+{
+"@score":"1",
+"@id":"4682203",
+"info":{"authors":{"author":[{"@pid":"86/4142","text":"Jifeng Xuan"},{"@pid":"140/7285","text":"Benoit Cornu"},{"@pid":"135/6372","text":"Matias Martinez"},{"@pid":"57/3320","text":"Benoit Baudry"},{"@pid":"75/3681","text":"Lionel Seinturier"},{"@pid":"62/5292","text":"Martin Monperrus"}]},"title":"B-Refactoring: Automatic test code refactoring to improve dynamic analysis.","venue":"Inf. Softw. Technol.","volume":"76","pages":"65-80","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/XuanCMBSM16","doi":"10.1016/J.INFSOF.2016.04.016","ee":"https://doi.org/10.1016/j.infsof.2016.04.016","url":"https://dblp.org/rec/journals/infsof/XuanCMBSM16"},
+"url":"URL#4682203"
+},
+{
+"@score":"1",
+"@id":"4682204",
+"info":{"authors":{"author":[{"@pid":"131/4289-1","text":"Meng Yan 0001"},{"@pid":"91/2989-2","text":"Xiaohong Zhang 0002"},{"@pid":"43/3014-1","text":"Dan Yang 0001"},{"@pid":"16/556","text":"Ling Xu"},{"@pid":"157/2724","text":"Jeffrey D. Kymer"}]},"title":"A component recommender for bug reports using Discriminative Probability Latent Semantic Analysis.","venue":"Inf. Softw. Technol.","volume":"73","pages":"37-51","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/YanZYXK16","doi":"10.1016/J.INFSOF.2016.01.005","ee":"https://doi.org/10.1016/j.infsof.2016.01.005","url":"https://dblp.org/rec/journals/infsof/YanZYXK16"},
+"url":"URL#4682204"
+},
+{
+"@score":"1",
+"@id":"4682205",
+"info":{"authors":{"author":[{"@pid":"25/7742","text":"Shunkun Yang"},{"@pid":"180/4690","text":"Tianlong Man"},{"@pid":"87/10695","text":"Jiaqi Xu"},{"@pid":"118/5323","text":"Fuping Zeng"},{"@pid":"75/6627","text":"Ke Li"}]},"title":"RGA: A lightweight and effective regeneration genetic algorithm for coverage-oriented software test data generation.","venue":"Inf. Softw. Technol.","volume":"76","pages":"19-30","year":"2016","type":"Journal Articles","access":"open","key":"journals/infsof/YangMXZL16","doi":"10.1016/J.INFSOF.2016.04.013","ee":"https://doi.org/10.1016/j.infsof.2016.04.013","url":"https://dblp.org/rec/journals/infsof/YangMXZL16"},
+"url":"URL#4682205"
+},
+{
+"@score":"1",
+"@id":"4682206",
+"info":{"authors":{"author":[{"@pid":"138/0251","text":"Yibiao Yang"},{"@pid":"122/0269","text":"Yangyang Zhao"},{"@pid":"77/6356","text":"Changsong Liu"},{"@pid":"89/4782","text":"Hongmin Lu"},{"@pid":"06/3406","text":"Yuming Zhou"},{"@pid":"46/5742","text":"Baowen Xu"}]},"title":"An empirical investigation into the effect of slice types on slice-based cohesion metrics.","venue":"Inf. Softw. Technol.","volume":"75","pages":"90-104","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/YangZLLZX16","doi":"10.1016/J.INFSOF.2016.04.001","ee":"https://doi.org/10.1016/j.infsof.2016.04.001","url":"https://dblp.org/rec/journals/infsof/YangZLLZX16"},
+"url":"URL#4682206"
+},
+{
+"@score":"1",
+"@id":"4682207",
+"info":{"authors":{"author":[{"@pid":"162/7160","text":"Alaaeddine Yousfi"},{"@pid":"41/819","text":"Christine Bauer 0001"},{"@pid":"37/2706","text":"Rajaa Saidi"},{"@pid":"04/4652","text":"Anind K. Dey"}]},"title":"uBPMN: A BPMN extension for modeling ubiquitous business processes.","venue":"Inf. Softw. Technol.","volume":"74","pages":"55-68","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/YousfiBSD16","doi":"10.1016/J.INFSOF.2016.02.002","ee":"https://doi.org/10.1016/j.infsof.2016.02.002","url":"https://dblp.org/rec/journals/infsof/YousfiBSD16"},
+"url":"URL#4682207"
+},
+{
+"@score":"1",
+"@id":"4682208",
+"info":{"authors":{"author":[{"@pid":"55/2008-1","text":"Yue Yu 0001"},{"@pid":"02/661-1","text":"Huaimin Wang 0001"},{"@pid":"14/3946","text":"Gang Yin"},{"@pid":"12/5838-6","text":"Tao Wang 0006"}]},"title":"Reviewer recommendation for pull-requests in GitHub: What can we learn from code review and bug assignment?","venue":"Inf. Softw. Technol.","volume":"74","pages":"204-218","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/YuWYW16","doi":"10.1016/J.INFSOF.2016.01.004","ee":"https://doi.org/10.1016/j.infsof.2016.01.004","url":"https://dblp.org/rec/journals/infsof/YuWYW16"},
+"url":"URL#4682208"
+},
+{
+"@score":"1",
+"@id":"4682209",
+"info":{"authors":{"author":[{"@pid":"137/4679","text":"Mansooreh Zahedi"},{"@pid":"03/1909","text":"Muhammad Ali Babar 0001"}]},"title":"Why does site visit matter in global software development: A knowledge-based perspective.","venue":"Inf. Softw. Technol.","volume":"80","pages":"36-56","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/ZahediB16","doi":"10.1016/J.INFSOF.2016.08.001","ee":"https://doi.org/10.1016/j.infsof.2016.08.001","url":"https://dblp.org/rec/journals/infsof/ZahediB16"},
+"url":"URL#4682209"
+},
+{
+"@score":"1",
+"@id":"4682210",
+"info":{"authors":{"author":[{"@pid":"32/5533","text":"Iyad Zayour"},{"@pid":"173/2711","text":"Ali Hamdar"}]},"title":"A qualitative study on debugging under an enterprise IDE.","venue":"Inf. Softw. Technol.","volume":"70","pages":"130-139","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/ZayourH16","doi":"10.1016/J.INFSOF.2015.10.010","ee":"https://doi.org/10.1016/j.infsof.2015.10.010","url":"https://dblp.org/rec/journals/infsof/ZayourH16"},
+"url":"URL#4682210"
+},
+{
+"@score":"1",
+"@id":"4682211",
+"info":{"authors":{"author":[{"@pid":"43/2368-1","text":"Wen Zhang 0001"},{"@pid":"62/3151-9","text":"Song Wang 0009"},{"@pid":"97/6505-1","text":"Qing Wang 0001"}]},"title":"KSAP: An approach to bug report assignment using KNN search and heterogeneous proximity.","venue":"Inf. Softw. Technol.","volume":"70","pages":"68-84","year":"2016","type":"Journal Articles","access":"closed","key":"journals/infsof/ZhangWW16","doi":"10.1016/J.INFSOF.2015.10.004","ee":"https://doi.org/10.1016/j.infsof.2015.10.004","url":"https://dblp.org/rec/journals/infsof/ZhangWW16"},
+"url":"URL#4682211"
+},
+{
+"@score":"1",
+"@id":"4997180",
+"info":{"authors":{"author":[{"@pid":"w/StefanWagner1","text":"Stefan Wagner 0001"},{"@pid":"59/7688","text":"Andreas Goeb"},{"@pid":"08/8164","text":"Lars Heinemann"},{"@pid":"26/6244","text":"Michael Kläs"},{"@pid":"67/6437","text":"Constanza Lampasona"},{"@pid":"88/7685","text":"Klaus Lochmann"},{"@pid":"71/9578","text":"Alois Mayr"},{"@pid":"30/6590","text":"Reinhold Plösch"},{"@pid":"23/5972","text":"Andreas Seidl"},{"@pid":"49/1146","text":"Jonathan Streit"},{"@pid":"37/2734","text":"Adam Trendowicz"}]},"title":"Operationalised product quality models and assessment: The Quamoco approach.","venue":"Inf. Softw. Technol.","volume":"62","pages":"101-123","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/0001GHKLLMPSST15","doi":"10.1016/J.INFSOF.2015.02.009","ee":"https://doi.org/10.1016/j.infsof.2015.02.009","url":"https://dblp.org/rec/journals/infsof/0001GHKLLMPSST15"},
+"url":"URL#4997180"
+},
+{
+"@score":"1",
+"@id":"4997181",
+"info":{"authors":{"author":[{"@pid":"85/4825","text":"Hani Abdeen"},{"@pid":"168/6086","text":"Khaled Bali"},{"@pid":"s/HouariASahraoui","text":"Houari A. Sahraoui"},{"@pid":"65/4767","text":"Bruno Dufour"}]},"title":"Learning dependency-based change impact predictors using independent change histories.","venue":"Inf. Softw. Technol.","volume":"67","pages":"220-235","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AbdeenBSD15","doi":"10.1016/J.INFSOF.2015.07.007","ee":"https://doi.org/10.1016/j.infsof.2015.07.007","url":"https://dblp.org/rec/journals/infsof/AbdeenBSD15"},
+"url":"URL#4997181"
+},
+{
+"@score":"1",
+"@id":"4997182",
+"info":{"authors":{"author":[{"@pid":"72/693","text":"Silvia Teresita Acuña"},{"@pid":"49/786","text":"Marta Gómez"},{"@pid":"58/3223","text":"Jo Erskine Hannay"},{"@pid":"35/4144","text":"Natalia Juristo Juzgado"},{"@pid":"p/DietmarPfahl","text":"Dietmar Pfahl"}]},"title":"Are team personality and climate related to satisfaction and software quality? Aggregating results from a twice replicated experiment.","venue":"Inf. Softw. Technol.","volume":"57","pages":"141-156","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AcunaGHJP15","doi":"10.1016/J.INFSOF.2014.09.002","ee":"https://doi.org/10.1016/j.infsof.2014.09.002","url":"https://dblp.org/rec/journals/infsof/AcunaGHJP15"},
+"url":"URL#4997182"
+},
+{
+"@score":"1",
+"@id":"4997183",
+"info":{"authors":{"author":[{"@pid":"60/2757","text":"Bestoun S. Ahmed"},{"@pid":"165/1110","text":"Taib Sh. Abdulsamad"},{"@pid":"165/1172","text":"Moayad Y. Potrus"}]},"title":"Achievement of minimized combinatorial test suite for configuration-aware software functional testing using the Cuckoo Search algorithm.","venue":"Inf. Softw. Technol.","volume":"66","pages":"13-29","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AhmedAP15","doi":"10.1016/J.INFSOF.2015.05.005","ee":"https://doi.org/10.1016/j.infsof.2015.05.005","url":"https://dblp.org/rec/journals/infsof/AhmedAP15"},
+"url":"URL#4997183"
+},
+{
+"@score":"1",
+"@id":"4997184",
+"info":{"authors":{"author":{"@pid":"161/6552","text":"Jehad Al-Dallal"}},"title":"Identifying refactoring opportunities in object-oriented code: A systematic literature review.","venue":"Inf. Softw. Technol.","volume":"58","pages":"231-249","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Al-Dallal15","doi":"10.1016/J.INFSOF.2014.08.002","ee":"https://doi.org/10.1016/j.infsof.2014.08.002","url":"https://dblp.org/rec/journals/infsof/Al-Dallal15"},
+"url":"URL#4997184"
+},
+{
+"@score":"1",
+"@id":"4997185",
+"info":{"authors":{"author":[{"@pid":"37/10608","text":"Nauman Bin Ali"},{"@pid":"63/2360","text":"Kai Petersen"},{"@pid":"122/4837","text":"Breno Bernard Nicolau de França"}]},"title":"Evaluation of simulation-assisted value stream mapping for software product development: Two industrial cases.","venue":"Inf. Softw. Technol.","volume":"68","pages":"45-61","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AliPF15","doi":"10.1016/J.INFSOF.2015.08.005","ee":"https://doi.org/10.1016/j.infsof.2015.08.005","url":"https://dblp.org/rec/journals/infsof/AliPF15"},
+"url":"URL#4997185"
+},
+{
+"@score":"1",
+"@id":"4997186",
+"info":{"authors":{"author":[{"@pid":"42/4560","text":"David Ameller"},{"@pid":"92/6015","text":"Xavier Burgués Illa"},{"@pid":"121/3960","text":"Oriol Collell"},{"@pid":"13/2106","text":"Dolors Costal"},{"@pid":"f/XavierFranch","text":"Xavier Franch"},{"@pid":"p/MPPapazoglou","text":"Mike P. Papazoglou"}]},"title":"Development of service-oriented architectures using model-driven development: A mapping study.","venue":"Inf. Softw. Technol.","volume":"62","pages":"42-66","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AmellerICCFP15","doi":"10.1016/J.INFSOF.2015.02.006","ee":"https://doi.org/10.1016/j.infsof.2015.02.006","url":"https://dblp.org/rec/journals/infsof/AmellerICCFP15"},
+"url":"URL#4997186"
+},
+{
+"@score":"1",
+"@id":"4997187",
+"info":{"authors":{"author":[{"@pid":"162/4190","text":"Areti Ampatzoglou"},{"@pid":"38/3828","text":"Apostolos Ampatzoglou"},{"@pid":"234/7810","text":"Alexander Chatzigeorgiou"},{"@pid":"30/3651","text":"Paris Avgeriou"}]},"title":"The financial aspect of managing technical debt: A systematic literature review.","venue":"Inf. Softw. Technol.","volume":"64","pages":"52-73","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AmpatzoglouACA15","doi":"10.1016/J.INFSOF.2015.04.001","ee":"https://doi.org/10.1016/j.infsof.2015.04.001","url":"https://dblp.org/rec/journals/infsof/AmpatzoglouACA15"},
+"url":"URL#4997187"
+},
+{
+"@score":"1",
+"@id":"4997188",
+"info":{"authors":{"author":[{"@pid":"166/5787-1","text":"Anh Nguyen Duc 0001"},{"@pid":"14/3678","text":"Daniela S. Cruzes"},{"@pid":"c/ReidarConradi","text":"Reidar Conradi"}]},"title":"The impact of global dispersion on coordination, team performance and software quality - A systematic literature review.","venue":"Inf. Softw. Technol.","volume":"57","pages":"277-294","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AnhCC15","doi":"10.1016/J.INFSOF.2014.06.002","ee":"https://doi.org/10.1016/j.infsof.2014.06.002","url":"https://dblp.org/rec/journals/infsof/AnhCC15"},
+"url":"URL#4997188"
+},
+{
+"@score":"1",
+"@id":"4997189",
+"info":{"authors":{"author":[{"@pid":"a/ColinAtkinson","text":"Colin Atkinson 0001"},{"@pid":"k/ThomasKuhne","text":"Thomas Kühne 0001"}]},"title":"In defence of deep modelling.","venue":"Inf. Softw. Technol.","volume":"64","pages":"36-51","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AtkinsonK15","doi":"10.1016/J.INFSOF.2015.03.010","ee":"https://doi.org/10.1016/j.infsof.2015.03.010","url":"https://dblp.org/rec/journals/infsof/AtkinsonK15"},
+"url":"URL#4997189"
+},
+{
+"@score":"1",
+"@id":"4997190",
+"info":{"authors":{"author":[{"@pid":"22/9220","text":"Clara Ayora"},{"@pid":"99/1046","text":"Victoria Torres"},{"@pid":"96/2864","text":"Barbara Weber"},{"@pid":"r/ManfredReichert","text":"Manfred Reichert"},{"@pid":"29/4995","text":"Vicente Pelechano"}]},"title":"VIVACE: A framework for the systematic evaluation of variability support in process-aware information systems.","venue":"Inf. Softw. Technol.","volume":"57","pages":"248-276","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/AyoraTWRP15","doi":"10.1016/J.INFSOF.2014.05.009","ee":"https://doi.org/10.1016/j.infsof.2014.05.009","url":"https://dblp.org/rec/journals/infsof/AyoraTWRP15"},
+"url":"URL#4997190"
+},
+{
+"@score":"1",
+"@id":"4997191",
+"info":{"authors":{"author":[{"@pid":"72/9870","text":"Muneera Bano"},{"@pid":"57/215","text":"Didar Zowghi"}]},"title":"A systematic review on the relationship between user involvement and system success.","venue":"Inf. Softw. Technol.","volume":"58","pages":"148-169","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BanoZ15","doi":"10.1016/J.INFSOF.2014.06.011","ee":"https://doi.org/10.1016/j.infsof.2014.06.011","url":"https://dblp.org/rec/journals/infsof/BanoZ15"},
+"url":"URL#4997191"
+},
+{
+"@score":"1",
+"@id":"4997192",
+"info":{"authors":{"author":[{"@pid":"36/2479","text":"Márcio de Oliveira Barros"},{"@pid":"133/2113","text":"Fábio de Almeida Farzat"},{"@pid":"t/GuilhermeTravassos","text":"Guilherme Horta Travassos"}]},"title":"Learning from optimization: A case study with Apache Ant.","venue":"Inf. Softw. Technol.","volume":"57","pages":"684-704","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BarrosFT15","doi":"10.1016/J.INFSOF.2014.07.015","ee":"https://doi.org/10.1016/j.infsof.2014.07.015","url":"https://dblp.org/rec/journals/infsof/BarrosFT15"},
+"url":"URL#4997192"
+},
+{
+"@score":"1",
+"@id":"4997193",
+"info":{"authors":{"author":[{"@pid":"00/3080","text":"Karin Becker"},{"@pid":"157/2728","text":"Bruno de Souza Costa Pedroso"},{"@pid":"p/MarceloSoaresPimenta","text":"Marcelo Soares Pimenta"},{"@pid":"06/5774","text":"Ricardo Pezzuol Jacobi"}]},"title":"Besouro: A framework for exploring compliance rules in automatic TDD behavior assessment.","venue":"Inf. Softw. Technol.","volume":"57","pages":"494-508","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BeckerPPJ15","doi":"10.1016/J.INFSOF.2014.06.003","ee":"https://doi.org/10.1016/j.infsof.2014.06.003","url":"https://dblp.org/rec/journals/infsof/BeckerPPJ15"},
+"url":"URL#4997193"
+},
+{
+"@score":"1",
+"@id":"4997194",
+"info":{"authors":{"author":[{"@pid":"03/3919","text":"Antonia Bertolino"},{"@pid":"60/11428","text":"Said Daoudagh"},{"@pid":"71/11366","text":"Donia El Kateb"},{"@pid":"122/2837","text":"Christopher Henard"},{"@pid":"95/5206","text":"Yves Le Traon"},{"@pid":"06/4305","text":"Francesca Lonetti"},{"@pid":"54/2616","text":"Eda Marchetti"},{"@pid":"23/2374","text":"Tejeddine Mouelhi"},{"@pid":"00/7677","text":"Mike Papadakis"}]},"title":"Similarity testing for access control.","venue":"Inf. Softw. Technol.","volume":"58","pages":"355-372","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BertolinoDKHTLMMP15","doi":"10.1016/J.INFSOF.2014.07.003","ee":"https://doi.org/10.1016/j.infsof.2014.07.003","url":"https://dblp.org/rec/journals/infsof/BertolinoDKHTLMMP15"},
+"url":"URL#4997194"
+},
+{
+"@score":"1",
+"@id":"4997195",
+"info":{"authors":{"author":[{"@pid":"b/DavidBinkley","text":"David W. Binkley"},{"@pid":"88/555","text":"Filippo Ricca"},{"@pid":"d/SDemeyer","text":"Serge Demeyer"}]},"title":"Editorial of special section from Software Evolution Week 2014.","venue":"Inf. Softw. Technol.","volume":"65","pages":"95-96","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BinkleyRD15","doi":"10.1016/J.INFSOF.2015.03.005","ee":"https://doi.org/10.1016/j.infsof.2015.03.005","url":"https://dblp.org/rec/journals/infsof/BinkleyRD15"},
+"url":"URL#4997195"
+},
+{
+"@score":"1",
+"@id":"4997196",
+"info":{"authors":{"author":[{"@pid":"b/MBrianBlake","text":"M. Brian Blake"},{"@pid":"28/3364-2","text":"Iman Saleh 0002"},{"@pid":"04/470-2","text":"Yi Wei 0002"},{"@pid":"72/8331","text":"Ian D. Schlesinger"},{"@pid":"57/8331","text":"Alexander Yale-Loehr"},{"@pid":"08/2161","text":"Xuanzhe Liu"}]},"title":"Shared service recommendations from requirement specifications: A hybrid syntactic and semantic toolkit.","venue":"Inf. Softw. Technol.","volume":"57","pages":"392-404","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BlakeSWSYL15","doi":"10.1016/J.INFSOF.2014.05.019","ee":"https://doi.org/10.1016/j.infsof.2014.05.019","url":"https://dblp.org/rec/journals/infsof/BlakeSWSYL15"},
+"url":"URL#4997196"
+},
+{
+"@score":"1",
+"@id":"4997197",
+"info":{"authors":{"author":[{"@pid":"11/1097","text":"Carlos Blanco 0001"},{"@pid":"85/4796","text":"Ignacio García Rodríguez de Guzmán"},{"@pid":"f/EduardoFernandezMedina","text":"Eduardo Fernández-Medina"},{"@pid":"50/2311","text":"Juan Trujillo 0001"}]},"title":"An architecture for automatically developing secure OLAP applications from models.","venue":"Inf. Softw. Technol.","volume":"59","pages":"1-16","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BlancoGFT15","doi":"10.1016/J.INFSOF.2014.10.008","ee":"https://doi.org/10.1016/j.infsof.2014.10.008","url":"https://dblp.org/rec/journals/infsof/BlancoGFT15"},
+"url":"URL#4997197"
+},
+{
+"@score":"1",
+"@id":"4997198",
+"info":{"authors":{"author":[{"@pid":"09/7042","text":"Arnaud Blouin"},{"@pid":"68/2341","text":"Naouel Moha"},{"@pid":"57/3320","text":"Benoit Baudry"},{"@pid":"s/HouariASahraoui","text":"Houari A. Sahraoui"},{"@pid":"j/JeanMarcJezequel","text":"Jean-Marc Jézéquel"}]},"title":"Assessing the use of slicing-based visualizing techniques on the understanding of large metamodels.","venue":"Inf. Softw. Technol.","volume":"62","pages":"124-142","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BlouinMBSJ15","doi":"10.1016/J.INFSOF.2015.02.007","ee":"https://doi.org/10.1016/j.infsof.2015.02.007","url":"https://dblp.org/rec/journals/infsof/BlouinMBSJ15"},
+"url":"URL#4997198"
+},
+{
+"@score":"1",
+"@id":"4997199",
+"info":{"authors":{"author":[{"@pid":"05/2365","text":"Diana Borrego"},{"@pid":"g/RafaelMGasca","text":"Rafael M. Gasca"},{"@pid":"44/1706","text":"María Teresa Gómez-López"}]},"title":"Automating correctness verification of artifact-centric business process models.","venue":"Inf. Softw. Technol.","volume":"62","pages":"187-197","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BorregoGL15","doi":"10.1016/J.INFSOF.2015.02.010","ee":"https://doi.org/10.1016/j.infsof.2015.02.010","url":"https://dblp.org/rec/journals/infsof/BorregoGL15"},
+"url":"URL#4997199"
+},
+{
+"@score":"1",
+"@id":"4997200",
+"info":{"authors":{"author":[{"@pid":"129/8252","text":"Martin Brandtner"},{"@pid":"09/6388","text":"Emanuel Giger"},{"@pid":"g/HaraldGall","text":"Harald C. Gall"}]},"title":"SQA-Mashup: A mashup framework for continuous integration.","venue":"Inf. Softw. Technol.","volume":"65","pages":"97-113","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BrandtnerGG15","doi":"10.1016/J.INFSOF.2014.10.004","ee":"https://doi.org/10.1016/j.infsof.2014.10.004","url":"https://dblp.org/rec/journals/infsof/BrandtnerGG15"},
+"url":"URL#4997200"
+},
+{
+"@score":"1",
+"@id":"4997201",
+"info":{"authors":{"author":[{"@pid":"96/9118","text":"Manuel Brhel"},{"@pid":"28/10656","text":"Hendrik Meth"},{"@pid":"34/590","text":"Alexander Maedche"},{"@pid":"147/5622","text":"Karl Werder"}]},"title":"Exploring principles of user-centered agile software development: A literature review.","venue":"Inf. Softw. Technol.","volume":"61","pages":"163-181","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BrhelMMW15","doi":"10.1016/J.INFSOF.2015.01.004","ee":"https://doi.org/10.1016/j.infsof.2015.01.004","url":"https://dblp.org/rec/journals/infsof/BrhelMMW15"},
+"url":"URL#4997201"
+},
+{
+"@score":"1",
+"@id":"4997202",
+"info":{"authors":{"author":[{"@pid":"61/732","text":"Jim Buckley"},{"@pid":"a/NourAli","text":"Nour Ali"},{"@pid":"81/321","text":"Michael English"},{"@pid":"68/5039","text":"Jacek Rosik"},{"@pid":"23/6842","text":"Sebastian Herold"}]},"title":"Real-Time Reflexion Modelling in architecture reconciliation: A multi case study.","venue":"Inf. Softw. Technol.","volume":"61","pages":"107-123","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/BuckleyAERH15","doi":"10.1016/J.INFSOF.2015.01.011","ee":"https://doi.org/10.1016/j.infsof.2015.01.011","url":"https://dblp.org/rec/journals/infsof/BuckleyAERH15"},
+"url":"URL#4997202"
+},
+{
+"@score":"1",
+"@id":"4997203",
+"info":{"authors":{"author":[{"@pid":"57/9170","text":"Nicolás Cardozo"},{"@pid":"15/2135","text":"Sebastián González"},{"@pid":"m/KimMens","text":"Kim Mens"},{"@pid":"54/2549","text":"Ragnhild Van Der Straeten"},{"@pid":"73/1512","text":"Jorge Vallejos"},{"@pid":"d/TheoDHondt","text":"Theo D&apos;Hondt"}]},"title":"Semantics for consistent activation in context-oriented systems.","venue":"Inf. Softw. Technol.","volume":"58","pages":"71-94","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/CardozoGMSVD15","doi":"10.1016/J.INFSOF.2014.10.002","ee":"https://doi.org/10.1016/j.infsof.2014.10.002","url":"https://dblp.org/rec/journals/infsof/CardozoGMSVD15"},
+"url":"URL#4997203"
+},
+{
+"@score":"1",
+"@id":"4997204",
+"info":{"authors":{"author":[{"@pid":"88/5167","text":"Walter Cazzola"},{"@pid":"82/4640","text":"Alessandro Marchetto 0001"}]},"title":"A concern-oriented framework for dynamic measurements.","venue":"Inf. Softw. Technol.","volume":"57","pages":"32-51","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/CazzolaM15","doi":"10.1016/J.INFSOF.2014.08.006","ee":"https://doi.org/10.1016/j.infsof.2014.08.006","url":"https://dblp.org/rec/journals/infsof/CazzolaM15"},
+"url":"URL#4997204"
+},
+{
+"@score":"1",
+"@id":"4997205",
+"info":{"authors":{"author":[{"@pid":"09/10404","text":"Panagiota Chatzipetrou"},{"@pid":"76/302","text":"Efi Papatheocharous"},{"@pid":"16/4783","text":"Lefteris Angelis"},{"@pid":"a/AndreasSAndreou","text":"Andreas S. Andreou"}]},"title":"A multivariate statistical framework for the analysis of software effort phase distribution.","venue":"Inf. Softw. Technol.","volume":"59","pages":"149-169","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/ChatzipetrouPAA15","doi":"10.1016/J.INFSOF.2014.11.004","ee":"https://doi.org/10.1016/j.infsof.2014.11.004","url":"https://dblp.org/rec/journals/infsof/ChatzipetrouPAA15"},
+"url":"URL#4997205"
+},
+{
+"@score":"1",
+"@id":"4997206",
+"info":{"authors":{"author":[{"@pid":"13/3479-23","text":"Lin Chen 0023"},{"@pid":"94/4033-1","text":"Bin Fang 0001"},{"@pid":"14/6793","text":"Zhaowei Shang"},{"@pid":"t/YuanYanTang","text":"Yuanyan Tang"}]},"title":"Negative samples reduction in cross-company software defects prediction.","venue":"Inf. Softw. Technol.","volume":"62","pages":"67-77","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/ChenFST15","doi":"10.1016/J.INFSOF.2015.01.014","ee":"https://doi.org/10.1016/j.infsof.2015.01.014","url":"https://dblp.org/rec/journals/infsof/ChenFST15"},
+"url":"URL#4997206"
+},
+{
+"@score":"1",
+"@id":"4997207",
+"info":{"authors":{"author":[{"@pid":"151/2843","text":"Gerry Gerard Claps"},{"@pid":"08/1588","text":"Richard Berntsson-Svensson"},{"@pid":"49/1686","text":"Aybüke Aurum"}]},"title":"On the journey to continuous deployment: Technical and social challenges along the way.","venue":"Inf. Softw. Technol.","volume":"57","pages":"21-31","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/ClapsBA15","doi":"10.1016/J.INFSOF.2014.07.009","ee":"https://doi.org/10.1016/j.infsof.2014.07.009","url":"https://dblp.org/rec/journals/infsof/ClapsBA15"},
+"url":"URL#4997207"
+},
+{
+"@score":"1",
+"@id":"4997208",
+"info":{"authors":{"author":[{"@pid":"05/10166","text":"Mario Cortes Cornax"},{"@pid":"124/9514","text":"Alexandru Matei"},{"@pid":"d/SophieDupuyChessa","text":"Sophie Dupuy-Chessa"},{"@pid":"54/5215","text":"Dominique Rieu"},{"@pid":"41/7337","text":"Nadine Mandran"},{"@pid":"67/2481","text":"Emmanuel Letier"}]},"title":"Using intentional fragments to bridge the gap between organizational and intentional levels.","venue":"Inf. Softw. Technol.","volume":"58","pages":"1-19","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/CornaxMDRML15","doi":"10.1016/J.INFSOF.2014.09.010","ee":"https://doi.org/10.1016/j.infsof.2014.09.010","url":"https://dblp.org/rec/journals/infsof/CornaxMDRML15"},
+"url":"URL#4997208"
+},
+{
+"@score":"1",
+"@id":"4997209",
+"info":{"authors":{"author":[{"@pid":"140/7285","text":"Benoit Cornu"},{"@pid":"75/3681","text":"Lionel Seinturier"},{"@pid":"62/5292","text":"Martin Monperrus"}]},"title":"Exception handling analysis and transformation using fault injection: Study of resilience against unanticipated exceptions.","venue":"Inf. Softw. Technol.","volume":"57","pages":"66-76","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/CornuSM15","doi":"10.1016/J.INFSOF.2014.08.004","ee":"https://doi.org/10.1016/j.infsof.2014.08.004","url":"https://dblp.org/rec/journals/infsof/CornuSM15"},
+"url":"URL#4997209"
+},
+{
+"@score":"1",
+"@id":"4997210",
+"info":{"authors":{"author":[{"@pid":"91/8164","text":"Mickaël Delahaye"},{"@pid":"32/210","text":"Bernard Botella"},{"@pid":"45/6358","text":"Arnaud Gotlieb"}]},"title":"Infeasible path generalization in dynamic symbolic execution.","venue":"Inf. Softw. Technol.","volume":"58","pages":"403-418","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/DelahayeBG15","doi":"10.1016/J.INFSOF.2014.07.012","ee":"https://doi.org/10.1016/j.infsof.2014.07.012","url":"https://dblp.org/rec/journals/infsof/DelahayeBG15"},
+"url":"URL#4997210"
+},
+{
+"@score":"1",
+"@id":"4997211",
+"info":{"authors":{"author":[{"@pid":"157/2727","text":"Sonja Dimitrijevic"},{"@pid":"11/16-1","text":"Jelena Jovanovic 0001"},{"@pid":"d/VladanDevedzic","text":"Vladan Devedzic"}]},"title":"A comparative study of software tools for user story management.","venue":"Inf. Softw. Technol.","volume":"57","pages":"352-368","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/DimitrijevicJD15","doi":"10.1016/J.INFSOF.2014.05.012","ee":"https://doi.org/10.1016/j.infsof.2014.05.012","url":"https://dblp.org/rec/journals/infsof/DimitrijevicJD15"},
+"url":"URL#4997211"
+},
+{
+"@score":"1",
+"@id":"4997212",
+"info":{"authors":{"author":[{"@pid":"36/10220","text":"TheAnh Do"},{"@pid":"k/SiauChenKhoo","text":"Siau-Cheng Khoo"},{"@pid":"62/6025","text":"Alvis Cheuk Ming Fong"},{"@pid":"71/4680","text":"Russel Pears"},{"@pid":"52/5843","text":"Tho Thanh Quan"}]},"title":"Goal-oriented dynamic test generation.","venue":"Inf. Softw. Technol.","volume":"66","pages":"40-57","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/DoKFPQ15","doi":"10.1016/J.INFSOF.2015.05.007","ee":"https://doi.org/10.1016/j.infsof.2015.05.007","url":"https://dblp.org/rec/journals/infsof/DoKFPQ15"},
+"url":"URL#4997212"
+},
+{
+"@score":"1",
+"@id":"4997213",
+"info":{"authors":{"author":[{"@pid":"81/10201","text":"Michal Dolezel 0001"},{"@pid":"51/6390","text":"Alena Buchalcevová"}]},"title":"Test Governance Framework for contracted IS development: Ethnographically informed action research.","venue":"Inf. Softw. Technol.","volume":"65","pages":"69-94","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/DolezelB15","doi":"10.1016/J.INFSOF.2015.03.003","ee":"https://doi.org/10.1016/j.infsof.2015.03.003","url":"https://dblp.org/rec/journals/infsof/DolezelB15"},
+"url":"URL#4997213"
+},
+{
+"@score":"1",
+"@id":"4997214",
+"info":{"authors":{"author":[{"@pid":"77/5900","text":"Mahmoud O. Elish"},{"@pid":"165/1029","text":"Mawal A. Mohammed"}]},"title":"Quantitative analysis of fault density in design patterns: An empirical study.","venue":"Inf. Softw. Technol.","volume":"66","pages":"58-72","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/ElishM15","doi":"10.1016/J.INFSOF.2015.05.006","ee":"https://doi.org/10.1016/j.infsof.2015.05.006","url":"https://dblp.org/rec/journals/infsof/ElishM15"},
+"url":"URL#4997214"
+},
+{
+"@score":"1",
+"@id":"4997215",
+"info":{"authors":{"author":[{"@pid":"121/2373","text":"Bernardo José da Silva Estácio"},{"@pid":"39/5605","text":"Rafael Prikladnicki"}]},"title":"Distributed Pair Programming: A Systematic Literature Review.","venue":"Inf. Softw. Technol.","volume":"63","pages":"1-10","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/EstacioP15","doi":"10.1016/J.INFSOF.2015.02.011","ee":"https://doi.org/10.1016/j.infsof.2015.02.011","url":"https://dblp.org/rec/journals/infsof/EstacioP15"},
+"url":"URL#4997215"
+},
+{
+"@score":"1",
+"@id":"4997216",
+"info":{"authors":{"author":[{"@pid":"78/9972","text":"Fabian Fagerholm"},{"@pid":"05/7512","text":"Marko Ikonen"},{"@pid":"17/3673","text":"Petri Kettunen"},{"@pid":"62/3260","text":"Jürgen Münch"},{"@pid":"80/3282","text":"Virpi Roto"},{"@pid":"71/5809","text":"Pekka Abrahamsson"}]},"title":"Performance Alignment Work: How software developers experience the continuous adaptation of team performance in Lean and Agile environments.","venue":"Inf. Softw. Technol.","volume":"64","pages":"132-147","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/FagerholmIKMRA15","doi":"10.1016/J.INFSOF.2015.01.010","ee":"https://doi.org/10.1016/j.infsof.2015.01.010","url":"https://dblp.org/rec/journals/infsof/FagerholmIKMRA15"},
+"url":"URL#4997216"
+},
+{
+"@score":"1",
+"@id":"4997217",
+"info":{"authors":{"author":[{"@pid":"49/2990","text":"Michael Felderer"},{"@pid":"24/3228-1","text":"Andrea Herrmann 0001"}]},"title":"Manual test case derivation from UML activity diagrams and state machines: A controlled experiment.","venue":"Inf. Softw. Technol.","volume":"61","pages":"1-15","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/FeldererH15","doi":"10.1016/J.INFSOF.2014.12.005","ee":"https://doi.org/10.1016/j.infsof.2014.12.005","url":"https://dblp.org/rec/journals/infsof/FeldererH15"},
+"url":"URL#4997217"
+},
+{
+"@score":"1",
+"@id":"4997218",
+"info":{"authors":{"author":[{"@pid":"05/9494","text":"Ana M. Fernández-Sáez"},{"@pid":"g/MarcelaGenero","text":"Marcela Genero"},{"@pid":"c/MRVChaudron","text":"Michel R. V. Chaudron"},{"@pid":"21/1408","text":"Danilo Caivano"},{"@pid":"62/2932-2","text":"Isabel Ramos 0002"}]},"title":"Are Forward Designed or Reverse-Engineered UML diagrams more helpful for code maintenance?: A family of experiments.","venue":"Inf. Softw. Technol.","volume":"57","pages":"644-663","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Fernandez-SaezGCCR15","doi":"10.1016/J.INFSOF.2014.05.014","ee":"https://doi.org/10.1016/j.infsof.2014.05.014","url":"https://dblp.org/rec/journals/infsof/Fernandez-SaezGCCR15"},
+"url":"URL#4997218"
+},
+{
+"@score":"1",
+"@id":"4997219",
+"info":{"authors":{"author":[{"@pid":"69/8522","text":"Daniel Méndez Fernández"},{"@pid":"w/StefanWagner1","text":"Stefan Wagner 0001"}]},"title":"Naming the pain in requirements engineering: A design for a global family of surveys and first results from Germany.","venue":"Inf. Softw. Technol.","volume":"57","pages":"616-643","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Fernandez015","doi":"10.1016/J.INFSOF.2014.05.008","ee":"https://doi.org/10.1016/j.infsof.2014.05.008","url":"https://dblp.org/rec/journals/infsof/Fernandez015"},
+"url":"URL#4997219"
+},
+{
+"@score":"1",
+"@id":"4997220",
+"info":{"authors":{"author":[{"@pid":"19/1980","text":"Javier Ferrer"},{"@pid":"47/3991","text":"Peter M. Kruse"},{"@pid":"83/6174","text":"Francisco Chicano"},{"@pid":"a/EnriqueAlbaTorres","text":"Enrique Alba 0001"}]},"title":"Search based algorithms for test sequence generation in functional testing.","venue":"Inf. Softw. Technol.","volume":"58","pages":"419-432","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/FerrerKCA15","doi":"10.1016/J.INFSOF.2014.07.014","ee":"https://doi.org/10.1016/j.infsof.2014.07.014","url":"https://dblp.org/rec/journals/infsof/FerrerKCA15"},
+"url":"URL#4997220"
+},
+{
+"@score":"1",
+"@id":"4997221",
+"info":{"authors":{"author":[{"@pid":"135/6096","text":"Matthieu Foucault"},{"@pid":"123/7731","text":"Cédric Teyton"},{"@pid":"89/6793-1","text":"David Lo 0001"},{"@pid":"37/3159-1","text":"Xavier Blanc 0001"},{"@pid":"39/1255","text":"Jean-Rémy Falleri"}]},"title":"On the usefulness of ownership metrics in open-source software projects.","venue":"Inf. Softw. Technol.","volume":"64","pages":"102-112","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/FoucaultTLBF15","doi":"10.1016/J.INFSOF.2015.01.013","ee":"https://doi.org/10.1016/j.infsof.2015.01.013","url":"https://dblp.org/rec/journals/infsof/FoucaultTLBF15"},
+"url":"URL#4997221"
+},
+{
+"@score":"1",
+"@id":"4997222",
+"info":{"authors":{"author":[{"@pid":"89/1229","text":"Ying Fu"},{"@pid":"131/4289-1","text":"Meng Yan 0001"},{"@pid":"91/2989-2","text":"Xiaohong Zhang 0002"},{"@pid":"16/556","text":"Ling Xu"},{"@pid":"43/3014-1","text":"Dan Yang 0001"},{"@pid":"157/2724","text":"Jeffrey D. Kymer"}]},"title":"Automated classification of software change messages by semi-supervised Latent Dirichlet Allocation.","venue":"Inf. Softw. Technol.","volume":"57","pages":"369-377","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/FuYZXYK15","doi":"10.1016/J.INFSOF.2014.05.017","ee":"https://doi.org/10.1016/j.infsof.2014.05.017","url":"https://dblp.org/rec/journals/infsof/FuYZXYK15"},
+"url":"URL#4997222"
+},
+{
+"@score":"1",
+"@id":"4997223",
+"info":{"authors":{"author":[{"@pid":"70/9016","text":"Davide Fucci"},{"@pid":"62/1974","text":"Burak Turhan"},{"@pid":"35/4144","text":"Natalia Juristo Juzgado"},{"@pid":"24/1437","text":"Oscar Dieste"},{"@pid":"87/963","text":"Ayse Tosun Misirli"},{"@pid":"49/2801","text":"Markku Oivo"}]},"title":"Towards an operationalization of test-driven development skills: An industrial empirical study.","venue":"Inf. Softw. Technol.","volume":"68","pages":"82-97","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/FucciTJDMO15","doi":"10.1016/J.INFSOF.2015.08.004","ee":"https://doi.org/10.1016/j.infsof.2015.08.004","url":"https://dblp.org/rec/journals/infsof/FucciTJDMO15"},
+"url":"URL#4997223"
+},
+{
+"@score":"1",
+"@id":"4997224",
+"info":{"authors":{"author":[{"@pid":"154/2784","text":"Maria Anna G. Gaitani"},{"@pid":"05/5297","text":"Vassilis Zafeiris"},{"@pid":"80/1034","text":"N. A. Diamantidis"},{"@pid":"27/176","text":"Emmanouel A. Giakoumakis"}]},"title":"Automated refactoring to the Null Object design pattern.","venue":"Inf. Softw. Technol.","volume":"59","pages":"33-52","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GaitaniZDG15","doi":"10.1016/J.INFSOF.2014.10.010","ee":"https://doi.org/10.1016/j.infsof.2014.10.010","url":"https://dblp.org/rec/journals/infsof/GaitaniZDG15"},
+"url":"URL#4997224"
+},
+{
+"@score":"1",
+"@id":"4997225",
+"info":{"authors":{"author":[{"@pid":"130/7585","text":"José Angel Galindo"},{"@pid":"28/1537","text":"Deepak Dhungana"},{"@pid":"r/RickRabister","text":"Rick Rabiser"},{"@pid":"b/DBenavides","text":"David Benavides 0001"},{"@pid":"60/2897","text":"Goetz Botterweck"},{"@pid":"g/PGrunbacher","text":"Paul Grünbacher"}]},"title":"Supporting distributed product configuration by integrating heterogeneous variability modeling approaches.","venue":"Inf. Softw. Technol.","volume":"62","pages":"78-100","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GalindoDRBBG15","doi":"10.1016/J.INFSOF.2015.02.002","ee":"https://doi.org/10.1016/j.infsof.2015.02.002","url":"https://dblp.org/rec/journals/infsof/GalindoDRBBG15"},
+"url":"URL#4997225"
+},
+{
+"@score":"1",
+"@id":"4997226",
+"info":{"authors":{"author":[{"@pid":"19/654","text":"Matthias Galster"},{"@pid":"30/3651","text":"Paris Avgeriou"}]},"title":"An industrial case study on variability handling in large enterprise software systems.","venue":"Inf. Softw. Technol.","volume":"60","pages":"16-31","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GalsterA15","doi":"10.1016/J.INFSOF.2014.12.003","ee":"https://doi.org/10.1016/j.infsof.2014.12.003","url":"https://dblp.org/rec/journals/infsof/GalsterA15"},
+"url":"URL#4997226"
+},
+{
+"@score":"1",
+"@id":"4997227",
+"info":{"authors":{"author":[{"@pid":"95/49","text":"Jonas Gamalielsson"},{"@pid":"37/6147","text":"Björn Lundell"},{"@pid":"118/9929","text":"Jonas Feist"},{"@pid":"53/1218","text":"Tomas Gustavsson"},{"@pid":"96/821","text":"Fredric Landqvist"}]},"title":"On organisational influences in software standards and their open source implementations.","venue":"Inf. Softw. Technol.","volume":"67","pages":"30-43","year":"2015","type":"Journal Articles","access":"open","key":"journals/infsof/GamalielssonLFG15","doi":"10.1016/J.INFSOF.2015.06.006","ee":"https://doi.org/10.1016/j.infsof.2015.06.006","url":"https://dblp.org/rec/journals/infsof/GamalielssonLFG15"},
+"url":"URL#4997227"
+},
+{
+"@score":"1",
+"@id":"4997228",
+"info":{"authors":{"author":[{"@pid":"125/2208","text":"Taghi Javdani Gandomani"},{"@pid":"125/2202","text":"Hazura Zulzalil"},{"@pid":"52/4393","text":"Abdul Azim Abdul Ghani"},{"@pid":"80/8181","text":"Abu Bakar Md Sultan"},{"@pid":"13/4425","text":"Reza Meimandi Parizi"}]},"title":"The impact of inadequate and dysfunctional training on Agile transformation process: A Grounded Theory study.","venue":"Inf. Softw. Technol.","volume":"57","pages":"295-309","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GandomaniZGSP15","doi":"10.1016/J.INFSOF.2014.05.011","ee":"https://doi.org/10.1016/j.infsof.2014.05.011","url":"https://dblp.org/rec/journals/infsof/GandomaniZGSP15"},
+"url":"URL#4997228"
+},
+{
+"@score":"1",
+"@id":"4997229",
+"info":{"authors":{"author":[{"@pid":"88/1884","text":"Vahid Garousi-Yusifoglu"},{"@pid":"145/9472","text":"Yasaman Amannejad"},{"@pid":"31/6100","text":"Aysu Betin Can"}]},"title":"Software test-code engineering: A systematic mapping.","venue":"Inf. Softw. Technol.","volume":"58","pages":"123-147","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Garousi-YusifogluAC15","doi":"10.1016/J.INFSOF.2014.06.009","ee":"https://doi.org/10.1016/j.infsof.2014.06.009","url":"https://dblp.org/rec/journals/infsof/Garousi-YusifogluAC15"},
+"url":"URL#4997229"
+},
+{
+"@score":"1",
+"@id":"4997230",
+"info":{"authors":{"author":[{"@pid":"128/4584","text":"Golara Garousi"},{"@pid":"88/1884","text":"Vahid Garousi-Yusifoglu"},{"@pid":"42/6131","text":"Günther Ruhe"},{"@pid":"128/3286","text":"Junji Zhi"},{"@pid":"93/5835","text":"Mahmood Moussavi"},{"@pid":"98/5275","text":"Brian Smith"}]},"title":"Usage and usefulness of technical software documentation: An industrial case study.","venue":"Inf. Softw. Technol.","volume":"57","pages":"664-682","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GarousiGRZMS15","doi":"10.1016/J.INFSOF.2014.08.003","ee":"https://doi.org/10.1016/j.infsof.2014.08.003","url":"https://dblp.org/rec/journals/infsof/GarousiGRZMS15"},
+"url":"URL#4997230"
+},
+{
+"@score":"1",
+"@id":"4997231",
+"info":{"authors":{"author":[{"@pid":"66/1355","text":"Geri Georg"},{"@pid":"49/6874","text":"Gunter Mussbacher"},{"@pid":"a/DanielAmyot","text":"Daniel Amyot"},{"@pid":"46/4207","text":"Dorina C. Petriu"},{"@pid":"95/9369","text":"Lucy J. Troup"},{"@pid":"117/5601","text":"Saul Lozano-Fuentes"},{"@pid":"f/RBFrance","text":"Robert B. France"}]},"title":"Synergy between Activity Theory and goal/scenario modeling for requirements elicitation, analysis, and evolution.","venue":"Inf. Softw. Technol.","volume":"59","pages":"109-135","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GeorgMAPTLF15","doi":"10.1016/J.INFSOF.2014.11.003","ee":"https://doi.org/10.1016/j.infsof.2014.11.003","url":"https://dblp.org/rec/journals/infsof/GeorgMAPTLF15"},
+"url":"URL#4997231"
+},
+{
+"@score":"1",
+"@id":"4997232",
+"info":{"authors":{"author":{"@pid":"66/2920","text":"Asif Qumer Gill"}},"title":"Agile enterprise architecture modelling: Evaluating the applicability and integration of six modelling standards.","venue":"Inf. Softw. Technol.","volume":"67","pages":"196-206","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Gill15","doi":"10.1016/J.INFSOF.2015.07.002","ee":"https://doi.org/10.1016/j.infsof.2015.07.002","url":"https://dblp.org/rec/journals/infsof/Gill15"},
+"url":"URL#4997232"
+},
+{
+"@score":"1",
+"@id":"4997233",
+"info":{"authors":{"author":[{"@pid":"15/10438","text":"Rosalba Giuffrida"},{"@pid":"d/YDittrich","text":"Yvonne Dittrich"}]},"title":"A conceptual framework to study the role of communication through social software for coordination in globally-distributed software teams.","venue":"Inf. Softw. Technol.","volume":"63","pages":"11-30","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GiuffridaD15","doi":"10.1016/J.INFSOF.2015.02.013","ee":"https://doi.org/10.1016/j.infsof.2015.02.013","url":"https://dblp.org/rec/journals/infsof/GiuffridaD15"},
+"url":"URL#4997233"
+},
+{
+"@score":"1",
+"@id":"4997234",
+"info":{"authors":{"author":[{"@pid":"134/8224","text":"Dandan Gong"},{"@pid":"98/1257","text":"Xiaohong Su"},{"@pid":"66/4971-1","text":"Tiantian Wang 0001"},{"@pid":"73/4326","text":"Peijun Ma"},{"@pid":"97/930","text":"Wang Yu"}]},"title":"State dependency probabilistic model for fault localization.","venue":"Inf. Softw. Technol.","volume":"57","pages":"430-445","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GongSWMY15","doi":"10.1016/J.INFSOF.2014.05.022","ee":"https://doi.org/10.1016/j.infsof.2014.05.022","url":"https://dblp.org/rec/journals/infsof/GongSWMY15"},
+"url":"URL#4997234"
+},
+{
+"@score":"1",
+"@id":"4997235",
+"info":{"authors":{"author":{"@pid":"62/8670","text":"Loreto Gonzalez-Hernandez"}},"title":"New bounds for mixed covering arrays in t-way testing with uniform strength.","venue":"Inf. Softw. Technol.","volume":"59","pages":"17-32","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Gonzalez-Hernandez15","doi":"10.1016/J.INFSOF.2014.10.009","ee":"https://doi.org/10.1016/j.infsof.2014.10.009","url":"https://dblp.org/rec/journals/infsof/Gonzalez-Hernandez15"},
+"url":"URL#4997235"
+},
+{
+"@score":"1",
+"@id":"4997236",
+"info":{"authors":{"author":[{"@pid":"98/8522","text":"Javier Gonzalez-Huerta"},{"@pid":"i/EmilioInsfran","text":"Emilio Insfrán"},{"@pid":"a/SilviaMaraAbrahao","text":"Silvia Abrahão"},{"@pid":"45/4173","text":"Giuseppe Scanniello"}]},"title":"Validating a model-driven software architecture evaluation and improvement method: A family of experiments.","venue":"Inf. Softw. Technol.","volume":"57","pages":"405-429","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Gonzalez-HuertaIAS15","doi":"10.1016/J.INFSOF.2014.05.018","ee":"https://doi.org/10.1016/j.infsof.2014.05.018","url":"https://dblp.org/rec/journals/infsof/Gonzalez-HuertaIAS15"},
+"url":"URL#4997236"
+},
+{
+"@score":"1",
+"@id":"4997237",
+"info":{"authors":{"author":[{"@pid":"g/KaterinaGosevaPopstojanova","text":"Katerina Goseva-Popstojanova"},{"@pid":"168/6083","text":"Andrei Perhinschi"}]},"title":"On the capability of static code analysis to detect security vulnerabilities.","venue":"Inf. Softw. Technol.","volume":"68","pages":"18-33","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Goseva-Popstojanova15","doi":"10.1016/J.INFSOF.2015.08.002","ee":"https://doi.org/10.1016/j.infsof.2015.08.002","url":"https://dblp.org/rec/journals/infsof/Goseva-Popstojanova15"},
+"url":"URL#4997237"
+},
+{
+"@score":"1",
+"@id":"4997238",
+"info":{"authors":{"author":[{"@pid":"121/2727","text":"Simon Grapenthin"},{"@pid":"155/7263","text":"Steven Poggel"},{"@pid":"00/3973","text":"Matthias Book"},{"@pid":"g/VolkerGruhn","text":"Volker Gruhn"}]},"title":"Improving task breakdown comprehensiveness in agile projects with an Interaction Room.","venue":"Inf. Softw. Technol.","volume":"67","pages":"254-264","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GrapenthinPBG15","doi":"10.1016/J.INFSOF.2015.07.008","ee":"https://doi.org/10.1016/j.infsof.2015.07.008","url":"https://dblp.org/rec/journals/infsof/GrapenthinPBG15"},
+"url":"URL#4997238"
+},
+{
+"@score":"1",
+"@id":"4997239",
+"info":{"authors":{"author":[{"@pid":"62/1717","text":"Tihana Galinac Grbac"},{"@pid":"22/6458","text":"Darko Huljenic"}]},"title":"On the probability distribution of faults in complex software systems.","venue":"Inf. Softw. Technol.","volume":"58","pages":"250-258","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/GrbacH15","doi":"10.1016/J.INFSOF.2014.06.014","ee":"https://doi.org/10.1016/j.infsof.2014.06.014","url":"https://dblp.org/rec/journals/infsof/GrbacH15"},
+"url":"URL#4997239"
+},
+{
+"@score":"1",
+"@id":"4997240",
+"info":{"authors":{"author":[{"@pid":"168/6191","text":"Elahe Habibi"},{"@pid":"09/2194","text":"Seyed-Hassan Mirian-Hosseinabadi"}]},"title":"Event-driven web application testing based on model-based mutation testing.","venue":"Inf. Softw. Technol.","volume":"67","pages":"159-179","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HabibiM15","doi":"10.1016/J.INFSOF.2015.07.003","ee":"https://doi.org/10.1016/j.infsof.2015.07.003","url":"https://dblp.org/rec/journals/infsof/HabibiM15"},
+"url":"URL#4997240"
+},
+{
+"@score":"1",
+"@id":"4997241",
+"info":{"authors":{"author":[{"@pid":"69/3214","text":"Tracy Hall"},{"@pid":"93/6557","text":"Steve Counsell"},{"@pid":"71/4660","text":"Ingunn Myrtveit"}]},"title":"Editorial for the special section on Empirical Studies in Software Engineering Selected, and extended papers from the Eighteenth International Conference on Evaluation and Assessment in Software Engineering, May 13th-14th 2014, London, UK.","venue":"Inf. Softw. Technol.","volume":"64","pages":"74-75","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HallCM15","doi":"10.1016/J.INFSOF.2015.02.015","ee":"https://doi.org/10.1016/j.infsof.2015.02.015","url":"https://dblp.org/rec/journals/infsof/HallCM15"},
+"url":"URL#4997241"
+},
+{
+"@score":"1",
+"@id":"4997242",
+"info":{"authors":{"author":[{"@pid":"24/6206","text":"Ah-Rim Han"},{"@pid":"32/5432","text":"Doo-Hwan Bae"},{"@pid":"67/5576","text":"Sung Deok Cha"}]},"title":"An efficient approach to identify multiple and independent Move Method refactoring candidates.","venue":"Inf. Softw. Technol.","volume":"59","pages":"53-66","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HanBC15","doi":"10.1016/J.INFSOF.2014.10.007","ee":"https://doi.org/10.1016/j.infsof.2014.10.007","url":"https://dblp.org/rec/journals/infsof/HanBC15"},
+"url":"URL#4997242"
+},
+{
+"@score":"1",
+"@id":"4997243",
+"info":{"authors":{"author":[{"@pid":"95/8719","text":"Seyed Mohammad Hossein Hasheminejad"},{"@pid":"59/6375","text":"Saeed Jalili"}]},"title":"CCIC: Clustering analysis classes to identify software components.","venue":"Inf. Softw. Technol.","volume":"57","pages":"329-351","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HasheminejadJ15","doi":"10.1016/J.INFSOF.2014.05.013","ee":"https://doi.org/10.1016/j.infsof.2014.05.013","url":"https://dblp.org/rec/journals/infsof/HasheminejadJ15"},
+"url":"URL#4997243"
+},
+{
+"@score":"1",
+"@id":"4997244",
+"info":{"authors":{"author":[{"@pid":"84/6016","text":"Peng He"},{"@pid":"13/2692-10","text":"Bing Li 0010"},{"@pid":"82/1364","text":"Xiao Liu"},{"@pid":"85/5901-1","text":"Jun Chen 0001"},{"@pid":"07/4142","text":"Yutao Ma"}]},"title":"An empirical study on software defect prediction with a simplified metric set.","venue":"Inf. Softw. Technol.","volume":"59","pages":"170-190","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HeLLCM15","doi":"10.1016/J.INFSOF.2014.11.006","ee":"https://doi.org/10.1016/j.infsof.2014.11.006","url":"https://dblp.org/rec/journals/infsof/HeLLCM15"},
+"url":"URL#4997244"
+},
+{
+"@score":"1",
+"@id":"4997245",
+"info":{"authors":{"author":[{"@pid":"22/9915","text":"Dustin Heaton"},{"@pid":"c/JeffreyCCarver","text":"Jeffrey C. Carver"}]},"title":"Claims about the use of software engineering practices in science: A systematic literature review.","venue":"Inf. Softw. Technol.","volume":"67","pages":"207-219","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HeatonC15","doi":"10.1016/J.INFSOF.2015.07.011","ee":"https://doi.org/10.1016/j.infsof.2015.07.011","url":"https://dblp.org/rec/journals/infsof/HeatonC15"},
+"url":"URL#4997245"
+},
+{
+"@score":"1",
+"@id":"4997246",
+"info":{"authors":{"author":[{"@pid":"51/7904","text":"Ville Heikkilä"},{"@pid":"86/1975","text":"Maria Paasivaara"},{"@pid":"89/180","text":"Kristian Rautiainen"},{"@pid":"28/3392","text":"Casper Lassenius"},{"@pid":"145/3970","text":"Towo Toivola"},{"@pid":"19/3949","text":"Janne Järvinen"}]},"title":"Operational release planning in large-scale Scrum with multiple stakeholders - A longitudinal case study at F-Secure Corporation.","venue":"Inf. Softw. Technol.","volume":"57","pages":"116-140","year":"2015","type":"Journal Articles","access":"open","key":"journals/infsof/HeikkilaPRLTJ15","doi":"10.1016/J.INFSOF.2014.09.005","ee":"https://doi.org/10.1016/j.infsof.2014.09.005","url":"https://dblp.org/rec/journals/infsof/HeikkilaPRLTJ15"},
+"url":"URL#4997246"
+},
+{
+"@score":"1",
+"@id":"4997247",
+"info":{"authors":{"author":[{"@pid":"77/9017","text":"Hannes Holm"},{"@pid":"138/0601","text":"Matus Korman"},{"@pid":"23/402","text":"Mathias Ekstedt"}]},"title":"A Bayesian network model for likelihood estimations of acquirement of critical software vulnerabilities and exploits.","venue":"Inf. Softw. Technol.","volume":"58","pages":"304-318","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HolmKE15","doi":"10.1016/J.INFSOF.2014.07.001","ee":"https://doi.org/10.1016/j.infsof.2014.07.001","url":"https://dblp.org/rec/journals/infsof/HolmKE15"},
+"url":"URL#4997247"
+},
+{
+"@score":"1",
+"@id":"4997248",
+"info":{"authors":{"author":[{"@pid":"168/6126","text":"Jianglin Huang"},{"@pid":"60/8572","text":"Yan-Fu Li"},{"@pid":"36/844-1","text":"Min Xie 0001"}]},"title":"An empirical analysis of data preprocessing for machine learning-based software cost estimation.","venue":"Inf. Softw. Technol.","volume":"67","pages":"108-127","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HuangL015","doi":"10.1016/J.INFSOF.2015.07.004","ee":"https://doi.org/10.1016/j.infsof.2015.07.004","url":"https://dblp.org/rec/journals/infsof/HuangL015"},
+"url":"URL#4997248"
+},
+{
+"@score":"1",
+"@id":"4997249",
+"info":{"authors":{"author":[{"@pid":"121/2885","text":"Rubing Huang"},{"@pid":"70/4981","text":"Huai Liu"},{"@pid":"00/5099","text":"Xiaodong Xie"},{"@pid":"54/4698-1","text":"Jinfu Chen 0001"}]},"title":"Enhancing mirror adaptive random testing through dynamic partitioning.","venue":"Inf. Softw. Technol.","volume":"67","pages":"13-29","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HuangLXC15","doi":"10.1016/J.INFSOF.2015.06.003","ee":"https://doi.org/10.1016/j.infsof.2015.06.003","url":"https://dblp.org/rec/journals/infsof/HuangLXC15"},
+"url":"URL#4997249"
+},
+{
+"@score":"1",
+"@id":"4997250",
+"info":{"authors":{"author":[{"@pid":"00/1149","text":"Nuria Hurtado"},{"@pid":"10/4077","text":"Mercedes Ruiz 0001"},{"@pid":"70/7352","text":"Elena Orta"},{"@pid":"t/JesusTorresValderrama","text":"Jesús Torres 0001"}]},"title":"Using simulation to aid decision making in managing the usability evaluation process.","venue":"Inf. Softw. Technol.","volume":"57","pages":"509-526","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HurtadoROT15","doi":"10.1016/J.INFSOF.2014.06.001","ee":"https://doi.org/10.1016/j.infsof.2014.06.001","url":"https://dblp.org/rec/journals/infsof/HurtadoROT15"},
+"url":"URL#4997250"
+},
+{
+"@score":"1",
+"@id":"4997251",
+"info":{"authors":{"author":[{"@pid":"157/2758","text":"Isatou Hydara"},{"@pid":"80/8181","text":"Abu Bakar Md Sultan"},{"@pid":"125/2202","text":"Hazura Zulzalil"},{"@pid":"92/816","text":"Novia Admodisastro"}]},"title":"Current state of research on cross-site scripting (XSS) - A systematic literature review.","venue":"Inf. Softw. Technol.","volume":"58","pages":"170-186","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/HydaraSZA15","doi":"10.1016/J.INFSOF.2014.07.010","ee":"https://doi.org/10.1016/j.infsof.2014.07.010","url":"https://dblp.org/rec/journals/infsof/HydaraSZA15"},
+"url":"URL#4997251"
+},
+{
+"@score":"1",
+"@id":"4997252",
+"info":{"authors":{"author":[{"@pid":"97/377","text":"Ali Idri"},{"@pid":"152/6455","text":"Fatima Azzahra Amazal"},{"@pid":"38/3673","text":"Alain Abran"}]},"title":"Analogy-based software development effort estimation: A systematic mapping and review.","venue":"Inf. Softw. Technol.","volume":"58","pages":"206-230","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/IdriAA15","doi":"10.1016/J.INFSOF.2014.07.013","ee":"https://doi.org/10.1016/j.infsof.2014.07.013","url":"https://dblp.org/rec/journals/infsof/IdriAA15"},
+"url":"URL#4997252"
+},
+{
+"@score":"1",
+"@id":"4997253",
+"info":{"authors":{"author":[{"@pid":"71/9102","text":"David Insa"},{"@pid":"27/409","text":"Josep Silva"}]},"title":"Automatic transformation of iterative loops into recursive methods.","venue":"Inf. Softw. Technol.","volume":"58","pages":"95-109","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/InsaS15","doi":"10.1016/J.INFSOF.2014.10.001","ee":"https://doi.org/10.1016/j.infsof.2014.10.001","url":"https://dblp.org/rec/journals/infsof/InsaS15"},
+"url":"URL#4997253"
+},
+{
+"@score":"1",
+"@id":"4997254",
+"info":{"authors":{"author":[{"@pid":"157/2760","text":"Pawel Janczarek"},{"@pid":"08/2240","text":"Janusz Sosnowski"}]},"title":"Investigating software testing and maintenance reports: Case study.","venue":"Inf. Softw. Technol.","volume":"58","pages":"272-288","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/JanczarekS15","doi":"10.1016/J.INFSOF.2014.06.015","ee":"https://doi.org/10.1016/j.infsof.2014.06.015","url":"https://dblp.org/rec/journals/infsof/JanczarekS15"},
+"url":"URL#4997254"
+},
+{
+"@score":"1",
+"@id":"4997255",
+"info":{"authors":{"author":[{"@pid":"99/2957","text":"D. Ross Jeffery"},{"@pid":"s/MarkStaples","text":"Mark Staples"},{"@pid":"11/6441","text":"June Andronick"},{"@pid":"74/2171","text":"Gerwin Klein"},{"@pid":"31/6289","text":"Toby C. Murray"}]},"title":"An empirical research agenda for understanding formal methods productivity.","venue":"Inf. Softw. Technol.","volume":"60","pages":"102-112","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/JefferySAKM15","doi":"10.1016/J.INFSOF.2014.11.005","ee":"https://doi.org/10.1016/j.infsof.2014.11.005","url":"https://dblp.org/rec/journals/infsof/JefferySAKM15"},
+"url":"URL#4997255"
+},
+{
+"@score":"1",
+"@id":"4997256",
+"info":{"authors":{"author":[{"@pid":"73/8611","text":"Kamil Jezek"},{"@pid":"82/2970","text":"Jens Dietrich 0001"},{"@pid":"22/6314","text":"Premek Brada"}]},"title":"How Java APIs break - An empirical study.","venue":"Inf. Softw. Technol.","volume":"65","pages":"129-146","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/JezekDB15","doi":"10.1016/J.INFSOF.2015.02.014","ee":"https://doi.org/10.1016/j.infsof.2015.02.014","url":"https://dblp.org/rec/journals/infsof/JezekDB15"},
+"url":"URL#4997256"
+},
+{
+"@score":"1",
+"@id":"4997257",
+"info":{"authors":{"author":[{"@pid":"63/10167","text":"Andrés Jiménez-Ramírez"},{"@pid":"96/2864","text":"Barbara Weber"},{"@pid":"06/8171-1","text":"Irene Barba 0001"},{"@pid":"38/1715","text":"Carmelo Del Valle"}]},"title":"Generating optimized configurable business process models in scenarios subject to uncertainty.","venue":"Inf. Softw. Technol.","volume":"57","pages":"571-594","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Jimenez-RamirezW0V15","doi":"10.1016/J.INFSOF.2014.06.006","ee":"https://doi.org/10.1016/j.infsof.2014.06.006","url":"https://dblp.org/rec/journals/infsof/Jimenez-RamirezW0V15"},
+"url":"URL#4997257"
+},
+{
+"@score":"1",
+"@id":"4997258",
+"info":{"authors":{"author":[{"@pid":"57/5410","text":"Jakub Jurkiewicz"},{"@pid":"n/JRNawrocki","text":"Jerzy R. Nawrocki"}]},"title":"Automated events identification in use cases.","venue":"Inf. Softw. Technol.","volume":"58","pages":"110-122","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/JurkiewiczN15","doi":"10.1016/J.INFSOF.2014.09.011","ee":"https://doi.org/10.1016/j.infsof.2014.09.011","url":"https://dblp.org/rec/journals/infsof/JurkiewiczN15"},
+"url":"URL#4997258"
+},
+{
+"@score":"1",
+"@id":"4997259",
+"info":{"authors":{"author":{"@pid":"45/10684","text":"Adarsh Kumar Kakar"}},"title":"Investigating the penalty reward calculus of software users and its impact on requirements prioritization.","venue":"Inf. Softw. Technol.","volume":"65","pages":"56-68","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/Kakar15","doi":"10.1016/J.INFSOF.2015.04.004","ee":"https://doi.org/10.1016/j.infsof.2015.04.004","url":"https://dblp.org/rec/journals/infsof/Kakar15"},
+"url":"URL#4997259"
+},
+{
+"@score":"1",
+"@id":"4997260",
+"info":{"authors":{"author":[{"@pid":"80/295","text":"Jeong Seok Kang"},{"@pid":"29/3896","text":"Hong Seong Park"}]},"title":"Automatic generation algorithm of expected results for testing of component-based software system.","venue":"Inf. Softw. Technol.","volume":"57","pages":"1-20","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/KangP15","doi":"10.1016/J.INFSOF.2014.08.001","ee":"https://doi.org/10.1016/j.infsof.2014.08.001","url":"https://dblp.org/rec/journals/infsof/KangP15"},
+"url":"URL#4997260"
+},
+{
+"@score":"1",
+"@id":"4997261",
+"info":{"authors":{"author":[{"@pid":"43/1435","text":"Hossein Keramati"},{"@pid":"09/2194","text":"Seyed-Hassan Mirian-Hosseinabadi"}]},"title":"Generating semantically valid test inputs using constrained input grammars.","venue":"Inf. Softw. Technol.","volume":"57","pages":"204-216","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/KeramatiM15","doi":"10.1016/J.INFSOF.2014.09.007","ee":"https://doi.org/10.1016/j.infsof.2014.09.007","url":"https://dblp.org/rec/journals/infsof/KeramatiM15"},
+"url":"URL#4997261"
+},
+{
+"@score":"1",
+"@id":"4997262",
+"info":{"authors":{"author":[{"@pid":"32/6553","text":"Mahvish Khurum"},{"@pid":"72/5557","text":"Samuel Fricker"},{"@pid":"82/3504","text":"Tony Gorschek"}]},"title":"The contextual nature of innovation - An empirical investigation of three software intensive products.","venue":"Inf. Softw. Technol.","volume":"57","pages":"595-613","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/KhurumFG15","doi":"10.1016/J.INFSOF.2014.06.010","ee":"https://doi.org/10.1016/j.infsof.2014.06.010","url":"https://dblp.org/rec/journals/infsof/KhurumFG15"},
+"url":"URL#4997262"
+},
+{
+"@score":"1",
+"@id":"4997263",
+"info":{"authors":{"author":[{"@pid":"78/9105","text":"Marinos Kintis"},{"@pid":"m/NicosMalevris","text":"Nicos Malevris"}]},"title":"MEDIC: A static analysis framework for equivalent mutant identification.","venue":"Inf. Softw. Technol.","volume":"68","pages":"1-17","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/KintisM15","doi":"10.1016/J.INFSOF.2015.07.009","ee":"https://doi.org/10.1016/j.infsof.2015.07.009","url":"https://dblp.org/rec/journals/infsof/KintisM15"},
+"url":"URL#4997263"
+},
+{
+"@score":"1",
+"@id":"4997264",
+"info":{"authors":{"author":[{"@pid":"146/5436","text":"Eetu Kupiainen"},{"@pid":"m/MikaMantyla","text":"Mika Mäntylä"},{"@pid":"62/754","text":"Juha Itkonen"}]},"title":"Using metrics in Agile and Lean Software Development - A systematic literature review of industrial studies.","venue":"Inf. Softw. Technol.","volume":"62","pages":"143-163","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/KupiainenMI15","doi":"10.1016/J.INFSOF.2015.02.005","ee":"https://doi.org/10.1016/j.infsof.2015.02.005","url":"https://dblp.org/rec/journals/infsof/KupiainenMI15"},
+"url":"URL#4997264"
+},
+{
+"@score":"1",
+"@id":"4997265",
+"info":{"authors":{"author":[{"@pid":"28/4095","text":"Sylvain Lamprier"},{"@pid":"89/6907","text":"Nicolas Baskiotis"},{"@pid":"54/4415","text":"Tewfik Ziadi"},{"@pid":"05/258","text":"Lom-Messan Hillah"}]},"title":"The CARE platform for the analysis of behavior model inference techniques.","venue":"Inf. Softw. Technol.","volume":"60","pages":"32-50","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/LamprierBZH15","doi":"10.1016/J.INFSOF.2014.12.004","ee":"https://doi.org/10.1016/j.infsof.2014.12.004","url":"https://dblp.org/rec/journals/infsof/LamprierBZH15"},
+"url":"URL#4997265"
+},
+{
+"@score":"1",
+"@id":"4997266",
+"info":{"authors":{"author":[{"@pid":"142/0043","text":"Issam H. Laradji"},{"@pid":"51/821","text":"Mohammad R. Alshayeb"},{"@pid":"91/2561","text":"Lahouari Ghouti"}]},"title":"Software defect prediction using ensemble learning on selected features.","venue":"Inf. Softw. Technol.","volume":"58","pages":"388-402","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/LaradjiAG15","doi":"10.1016/J.INFSOF.2014.07.005","ee":"https://doi.org/10.1016/j.infsof.2014.07.005","url":"https://dblp.org/rec/journals/infsof/LaradjiAG15"},
+"url":"URL#4997266"
+},
+{
+"@score":"1",
+"@id":"4997267",
+"info":{"authors":{"author":[{"@pid":"13/5971","text":"Zonghua Li"},{"@pid":"34/5982","text":"Xiaofeng Zhou"},{"@pid":"163/9659","text":"Aihua Gu"},{"@pid":"163/9587","text":"Qinfeng Li"}]},"title":"A complete approach for CIM modelling and model formalising.","venue":"Inf. Softw. Technol.","volume":"65","pages":"39-55","year":"2015","type":"Journal Articles","access":"closed","key":"journals/infsof/LiZGL15","doi":"10.1016/J.INFSOF.2015.04.003","ee":"https://doi.org/10.1016/j.infsof.2015.04.003","url":"https://dblp.org/rec/journals/infsof/LiZGL15"},
+"url":"URL#4997267"
+}
+]
+}
+}
+}

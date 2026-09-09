@@ -1,0 +1,2088 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westpac &mdash; AI Engineering Manager</title>
+<style>
+  :root {
+    --bg: #101114; --surface: #16181e; --surface-2: #1b1f27;
+    --border: #262c38; --border-2: #333b4a;
+    --ink: #e8edf4; --ink-2: #a9b4c4; --ink-3: #798495;
+    --accent: #d5303e; --accent-2: #ff6b76;
+    --good: #43b581; --warn: #dcaf52;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff; --surface: #f7f9fc; --surface-2: #eef2f8;
+      --border: #dde4ee; --border-2: #c6d1e0;
+      --ink: #0b1736; --ink-2: #46536b; --ink-3: #6b7789;
+      --accent: #c1121f; --accent-2: #9b0e18;
+      --good: #1a7f5a; --warn: #9a6b10;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 var(--sans); padding-bottom: 80px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+
+  .skip { position: absolute; left: -9999px; top: 0; z-index: 50; background: var(--accent);
+    color: #fff; padding: 10px 16px; border-radius: 0 0 8px 0; font: 600 13px/1 var(--sans); text-decoration: none; }
+  .skip:focus { left: 0; }
+
+  header { border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%); padding: 44px 0 30px; }
+  h1 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+  .sub { color: var(--ink); font-size: clamp(15px, 2vw, 18px); margin: 12px 0 0; max-width: 70ch; font-weight: 600; }
+  .ver { color: var(--ink-3); font: 600 12px/1.4 var(--mono); letter-spacing: .04em; margin: 14px 0 0; text-transform: uppercase; }
+
+  .tabbar { position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .tablist { display: flex; gap: 2px; overflow-x: auto; max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+  .tablist button { flex: none; appearance: none; border: none; background: none;
+    border-bottom: 2px solid transparent; color: var(--ink-3); font: 600 13.5px/1 var(--sans);
+    padding: 15px 16px; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; }
+  .tablist button:hover { color: var(--ink); }
+  .tablist button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .panel { display: none; padding-top: 34px; }
+  .panel.is-active { display: block; }
+
+  h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-3); margin: 44px 0 16px; font-weight: 700;
+    border-top: 1px solid var(--border); padding-top: 16px; }
+  h4 { font-size: 15.5px; margin: 0 0 6px; font-weight: 650; }
+  p { margin: 0 0 14px; max-width: 80ch; color: var(--ink-2); }
+  p.lead { color: var(--ink); font-size: 16.5px; }
+  strong, b { color: var(--ink); font-weight: 650; }
+  ul, ol { margin: 10px 0 14px; padding-left: 20px; }
+  li { color: var(--ink-2); margin-bottom: 6px; }
+  li > strong { color: var(--ink); }
+  em.fill { color: var(--warn); font-style: normal; font-weight: 600; }
+
+  .q { background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px; margin: 0 0 18px; break-inside: avoid; }
+  .q .tag { font: 600 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 10px; }
+  .q > p.ask { color: var(--ink); font-size: 16.5px; margin: 0; max-width: none; font-weight: 650; }
+  .note { color: var(--ink-3); font-size: 13.5px; margin-top: 12px; }
+  .note b { color: var(--ink-2); }
+
+  .say { background: var(--surface-2); border-left: 2px solid var(--accent-2);
+    border-radius: 0 8px 8px 0; padding: 13px 16px; margin: 13px 0 0; }
+  .say p { color: var(--ink); margin: 0; font-size: 15px; max-width: none; }
+  .say p + p { margin-top: 9px; }
+  .say .lbl { font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-3); display: block; margin-bottom: 9px; }
+  .say ul { margin: 8px 0 0; }
+  .say li { color: var(--ink); }
+
+  .listbox { background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; break-inside: avoid; }
+  .listbox h4 { color: var(--ink-3); font: 600 10.5px/1 var(--mono); letter-spacing: .07em;
+    text-transform: uppercase; margin-bottom: 11px; }
+  .listbox ul { margin: 0; padding-left: 18px; }
+  .listbox.hi { border-left: 3px solid var(--accent); }
+
+  .cols { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .cols3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+  .keynums { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 24px; }
+  .keynums div { background: var(--surface); border: 1px solid var(--border);
+    border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 16px; }
+  .keynums b { display: block; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 4px; }
+  .keynums span { color: var(--ink-3); font-size: 12.5px; line-height: 1.4; display: block; }
+
+  .domain { background: var(--surface); border: 1px solid var(--border);
+    border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 18px; }
+  .domain .n { font: 700 11px/1 var(--mono); letter-spacing: .08em; color: var(--accent);
+    display: block; margin-bottom: 9px; }
+  .domain h4 { margin-bottom: 8px; }
+  .domain .ask2 { color: var(--ink); font-style: italic; font-size: 14px; margin: 0 0 10px; }
+  .domain ul { padding-left: 17px; margin-bottom: 0; }
+  .domain li { font-size: 13.5px; }
+
+  .crosscut { margin-top: 14px; background: var(--surface-2); border: 1px dashed var(--border-2);
+    border-radius: var(--radius); padding: 14px 18px; }
+  .crosscut p { margin: 0; }
+  .crosscut .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .crosscut .row span { background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--ink); }
+
+  .tblwrap { overflow-x: auto; margin: 0 0 22px; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 14px; border: 1px solid var(--border);
+    color: var(--ink-2); vertical-align: top; }
+  table.cmp thead th { background: var(--surface-2); color: var(--ink);
+    font: 600 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  table.cmp td strong { color: var(--ink); }
+
+  details.drill { border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); margin: 0 0 10px; break-inside: avoid; }
+  details.drill > summary { cursor: pointer; padding: 13px 16px; font-size: 14.5px; font-weight: 600;
+    color: var(--ink); list-style: none; }
+  details.drill > summary::-webkit-details-marker { display: none; }
+  details.drill > summary::before { content: "\25b8"; color: var(--accent); margin-right: 9px; }
+  details.drill[open] > summary { border-bottom: 1px solid var(--border); }
+  details.drill[open] > summary::before { content: "\25be"; }
+  details.drill > .inner { padding: 16px 18px 4px; }
+  details.drill > .inner > *:first-child { margin-top: 0; }
+
+  .warnbox { background: color-mix(in srgb, #dcaf52 12%, transparent);
+    border: 1px solid color-mix(in srgb, #dcaf52 40%, transparent);
+    border-radius: var(--radius); padding: 14px 17px; margin: 0 0 22px; }
+  .warnbox p { color: var(--ink-2); margin: 0; font-size: 14px; max-width: none; }
+  .warnbox p + p { margin-top: 9px; }
+  .warnbox b { color: var(--ink); }
+
+  .anchor { background: var(--surface-2); border: 1px solid var(--border-2);
+    border-radius: var(--radius); padding: 16px 18px; margin: 0 0 24px; }
+  .anchor p { margin: 0; }
+  .anchor p + p { margin-top: 10px; }
+  .anchor .big { color: var(--ink); font-size: 16.5px; font-weight: 650; }
+
+  figure { margin: 0 0 26px; }
+  figcaption { font: 600 11.5px/1.5 var(--mono); letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 12px; }
+  .fig { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  ol.stack { list-style: none; padding: 0; margin: 0 auto; max-width: 520px; }
+  ol.stack li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 13px; text-align: center; font-size: 13.5px; color: var(--ink); margin: 0; position: relative; }
+  ol.stack li + li { margin-top: 22px; }
+  ol.stack li + li::before { content: "\2193"; position: absolute; top: -19px; left: 50%;
+    transform: translateX(-50%); color: var(--accent); font-size: 14px; line-height: 1; }
+  ol.stack li span { display: block; font-size: 12px; color: var(--ink-3); }
+  ol.stack li.hi { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; }
+  .flow span { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 14px; font: 600 13px/1 var(--sans); color: var(--ink); }
+  .flow i { color: var(--accent); font-style: normal; }
+
+  footer { border-top: 1px solid var(--border); margin-top: 52px; padding-top: 22px; color: var(--ink-3); font-size: 13px; }
+  footer p { font-style: italic; color: var(--ink-3); font-size: 13px; max-width: 80ch; margin: 0; }
+
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface-2: #f7f7f7; --border: #bbb; --border-2: #999;
+      --ink: #000; --ink-2: #222; --ink-3: #555; --accent: #000; --accent-2: #000; --warn: #444; }
+    .tabbar { display: none; }
+    .panel { display: block !important; }
+    .panel + .panel { break-before: page; }
+    body { background: #fff; color: #000; padding-bottom: 0; }
+    header { background: none; }
+    details.drill > .inner { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Westpac &mdash; AI Engineering Manager</h1>
+    <p class="sub">Interview pack: role fit, behavioural &amp; leadership, technical &amp; engineering</p>
+    <p class="ver">Working notes &mdash; Nusrat Loli</p>
+  </div>
+</header>
+
+<nav class="tabbar">
+  <div class="tablist" role="tablist" aria-label="Interview preparation sections">
+    <button role="tab" id="tab-intro" aria-controls="p-intro" aria-selected="true">Intro</button>
+    <button role="tab" id="tab-behavioural" aria-controls="p-behavioural" aria-selected="false" tabindex="-1">Behavioural</button>
+    <button role="tab" id="tab-tech" aria-controls="p-tech" aria-selected="false" tabindex="-1">Tech</button>
+    <button role="tab" id="tab-deepdives" aria-controls="p-deepdives" aria-selected="false" tabindex="-1">Experience Deep Dives</button>
+    <button role="tab" id="tab-westpac" aria-controls="p-westpac" aria-selected="false" tabindex="-1">Westpac &amp; Role</button>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+<!-- ══════════════════════════════ INTRO ══════════════════════════════ -->
+<section class="panel is-active" id="p-intro" role="tabpanel" aria-labelledby="tab-intro" tabindex="0">
+
+  <h2>Intro &mdash; role fit</h2>
+  <div class="anchor">
+    <p class="big">&ldquo;My job is to help Westpac establish and scale the engineering capability needed to use AI effectively &mdash; whether the underlying capability is built internally or provided by a strategic vendor.&rdquo;</p>
+    <p>The &ldquo;built or bought&rdquo; clause matters. It stops every answer sounding like &ldquo;I will come and build you a platform&rdquo;, which is the wrong pitch if Westpac has already chosen to buy.</p>
+    <p class="big">&ldquo;I can lead the people, improve the engineering system, and bring enough AI/platform technical depth to make those improvements credible and scalable.&rdquo;</p>
+    <p>If an answer isn't serving one of those three, it's the wrong answer.</p>
+  </div>
+
+  <h3>Numbers to have on the tip of your tongue</h3>
+  <div class="keynums">
+    <div><b>19+</b><span>years across software, platform, architecture and engineering leadership</span></div>
+    <div><b>70+</b><span>architects, engineers and technology professionals led at Telstra</span></div>
+    <div><b>$20m+</b><span>cloud, platform, automation and AI investment governed</span></div>
+    <div><b>30+</b><span>engineering teams enabled by the Internal Developer Platform</span></div>
+    <div><b>$50m+</b><span>cost savings from the Enterprise Inventory transformation</span></div>
+    <div><b>12&ndash;18mo &rarr; ~1mo</b><span>service delivery time after that transformation</span></div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q1 &middot; Opening</span>
+    <p class="ask">Tell me about yourself.</p>
+    <div class="say">
+      <span class="lbl">Your answer</span>
+      <p>&ldquo;I'm a Technology and Engineering Leader with over 19 years of experience across software engineering, product and platform engineering, technology strategy and executive leadership.&rdquo;</p>
+      <p>&ldquo;I've had the opportunity to work across several technology organisations, including Motorola, Ericsson, Telstra and Intellivetrix, with the majority of my career spent at Telstra.&rdquo;</p>
+      <p>&ldquo;At Telstra, I built and led an engineering organisation of more than 70 managers, architects, engineers and delivery professionals, and governed more than $20 million in technology investment. I led the strategy, architecture and delivery of major enterprise platforms built in-house, including Enterprise Inventory, Workflow Orchestration, the Internal Developer Platform and the Enterprise AI Platform.&rdquo;</p>
+      <p>&ldquo;In my current role at Intellivetrix, I was brought in to help scale the organisation's AI capability. I lead the enterprise AI platform strategy and build reusable capabilities that product and engineering teams can use to develop AI solutions safely and at scale.&rdquo;</p>
+      <p>&ldquo;Across Telstra and Intellivetrix, I've now spent more than three years working in enterprise AI, including Generative AI, RAG and GraphRAG, agentic systems, Responsible AI, evaluation and observability.&rdquo;</p>
+      <p>&ldquo;What attracted me to this role is the opportunity to bring my engineering leadership, platform and AI experience together at Westpac's scale.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q2 &middot; Motivation</span>
+    <p class="ask">Why are you interested in this AI Engineering Manager role?</p>
+    <div class="say">
+      <p>&ldquo;What particularly attracted me to Westpac is the AI-first approach and the focus on scaling AI-powered engineering across the organisation. This role brings together areas that are very closely aligned with my background &mdash; engineering leadership, developing people, building reusable AI engineering capabilities, uplifting engineering practices, and enabling teams to adopt AI safely and effectively at enterprise scale and deliver measurable outcomes.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q2a &middot; Title &amp; level</span>
+    <p class="ask">Why move from a Director role to an Engineering Manager role?</p>
+    <div class="say">
+      <p>&ldquo;I look at the scope and impact of the role rather than the title.&rdquo;</p>
+      <p>&ldquo;My current Director role is in a smaller organisation, so titles don't translate directly.&rdquo;</p>
+      <p>&ldquo;What attracts me to Westpac is the opportunity to lead AI engineering and shape AI-powered engineering and reusable AI capabilities at enterprise scale.&rdquo;</p>
+      <p>&ldquo;For me, that opportunity and impact are more important than the title.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q2b &middot; Reason for moving</span>
+    <p class="ask">Why are you leaving Intellivetrix?</p>
+    <div class="say">
+      <p>&ldquo;Intellivetrix is a US-based company, but for family reasons I needed to relocate back to Australia. So I'm now looking for a long-term opportunity here where I can continue working in enterprise AI and engineering leadership, which is why this Westpac opportunity is particularly relevant.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q4 &middot; Role understanding</span>
+    <p class="ask">What do you see as the purpose of this role?</p>
+    <div class="say">
+      <p>&ldquo;I see three main responsibilities.&rdquo;</p>
+      <p>&ldquo;First is <b>people leadership</b> &mdash; building and developing a strong AI engineering team and creating clear accountability.&rdquo;</p>
+      <p>&ldquo;Second is <b>engineering capability</b> &mdash; establishing reusable AI capabilities, engineering standards and golden paths so teams can use AI safely and effectively.&rdquo;</p>
+      <p>&ldquo;Third is <b>enterprise impact</b> &mdash; working across product, architecture, data, cyber and risk to make sure AI engineering delivers measurable business value.&rdquo;</p>
+      <p>&ldquo;Ultimately, the role is about scaling AI engineering capability across Westpac, not just managing one team.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> People &rarr; Capability &rarr; Business value.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q5 &middot; Fit</span>
+    <p class="ask">What makes you a strong fit?</p>
+    <div class="say">
+      <p>&ldquo;I think it's the combination of my experience.&rdquo;</p>
+      <p>&ldquo;I have a strong software engineering foundation, I've led an organisation of more than 70 people, and I've led major enterprise platform and transformation initiatives.&rdquo;</p>
+      <p>&ldquo;I've also governed more than $20 million in technology investment and built reusable platforms supporting many engineering teams.&rdquo;</p>
+      <p>&ldquo;Over the last three-plus years, I've applied that experience to enterprise AI.&rdquo;</p>
+      <p>&ldquo;So I bring together <b>people leadership, engineering, enterprise platforms, AI and transformation</b>, and I think that combination is particularly relevant to this role.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> People &rarr; Engineering &rarr; Platforms &rarr; AI &rarr; Transformation.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q5a &middot; Personal value</span>
+    <p class="ask">What value would you personally bring to Westpac?</p>
+    <div class="say">
+      <p>&ldquo;I think I bring value in three areas.&rdquo;</p>
+      <p>&ldquo;First, <b>people leadership</b>. I've led a large cross-functional engineering organisation and developed both engineers and managers.&rdquo;</p>
+      <p>&ldquo;Second, <b>engineering and platform leadership</b>. I've built reusable enterprise platforms that enabled multiple engineering teams rather than solving problems one team at a time.&rdquo;</p>
+      <p>&ldquo;Third, <b>AI and transformation</b>. Over the last three-plus years, I've focused increasingly on enterprise AI. Throughout my career, I've also focused on using technology to deliver real business value.&rdquo;</p>
+      <p>&ldquo;So what I bring is the ability to connect <b>people, engineering, AI and business outcomes at enterprise scale</b>.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just four words:</b> People &rarr; Platform &rarr; AI &rarr; Value. Close cousin of Q5 &mdash; that one answers &ldquo;are you a fit&rdquo;, this one answers &ldquo;what do we get&rdquo;.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q6 &middot; Background</span>
+    <p class="ask">How does your Telstra experience relate to this role?</p>
+    <div class="say">
+      <p>&ldquo;At Telstra, I led large engineering teams and built several reusable enterprise platforms.&rdquo;</p>
+      <p>&ldquo;One strong example is the Internal Developer Platform, which provided reusable capabilities, engineering standards and self-service for more than 30 engineering teams.&rdquo;</p>
+      <p>&ldquo;I later applied similar thinking to the Enterprise AI Platform, providing common AI capabilities rather than having every team build them independently.&rdquo;</p>
+      <p>&ldquo;That experience aligns well with this role's focus on people leadership, reusable AI engineering capabilities and engineering enablement.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q7 &middot; Background</span>
+    <p class="ask">How does your recent AI work relate to this role?</p>
+    <div class="say">
+      <p>&ldquo;My recent AI work has focused on building reusable enterprise AI capabilities that product and engineering teams can use to build AI solutions.&rdquo;</p>
+      <p>&ldquo;This includes AI Runtime, Model Gateway, Enterprise AI SDK, RAG and agentic workflows, with guardrails, evaluation and observability built in.&rdquo;</p>
+      <p>&ldquo;I've also built a multi-agent code-review system as an example of AI-powered engineering.&rdquo;</p>
+      <p>&ldquo;So it aligns well with this role's focus on reusable AI capabilities, agentic engineering and AI-powered engineering practices.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q8 &middot; Ways of working</span>
+    <p class="ask">How hands-on are you?</p>
+    <div class="say">
+      <p>&ldquo;I remain technically hands-on, but I'm not a full-time production developer.&rdquo;</p>
+      <p>&ldquo;I'm hands-on with architecture, technical design, prototyping and reference implementations, and I work closely with engineers on technical decisions.&rdquo;</p>
+      <p>&ldquo;My recent hands-on work includes enterprise AI platforms, RAG and agentic systems.&rdquo;</p>
+      <p>&ldquo;As an Engineering Manager, my role is to provide technical guidance while enabling engineers to own the implementation.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q9 &middot; Plan</span>
+    <p class="ask">What would you focus on in your first 90 days?</p>
+    <div class="say">
+      <p>&ldquo;I'd divide the first 90 days into understand, prioritise and prove, then scale.&rdquo;</p>
+      <p>&ldquo;In the first 30 days, I'd understand the business priorities, the team, existing AI ecosystem and strategic vendor capabilities, current engineering practices, pain points and governance requirements. I'd also understand where capabilities already exist, where there are gaps and where there may be duplication.&rdquo;</p>
+      <p>&ldquo;From days 30 to 60, I'd identify a few high-value quick wins aligned with business priorities. That could be increasing adoption of existing AI capabilities across the SDLC &mdash; for example in coding, code review or testing &mdash; improving an existing engineering workflow, or addressing a capability gap. I'd establish a baseline and clear measures of success.&rdquo;</p>
+      <p>&ldquo;From days 60 to 90, I'd take what is working and begin standardising and scaling it through reusable workflows, standards, templates and golden paths.&rdquo;</p>
+      <p>&ldquo;The important thing is that I'd build on what Westpac already has rather than coming in with a predetermined solution.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> 30 &mdash; understand &middot; 60 &mdash; prioritise + prove &middot; 90 &mdash; standardise + scale.</p>
+    <p class="note"><b>If they ask what you're trying to understand,</b> add:</p>
+    <div class="say">
+      <p>&ldquo;I'd also understand Westpac's highest-priority business outcomes for AI, because I don't want engineering capability to develop separately from business priorities.&rdquo;</p>
+    </div>
+    <p class="note"><b>If they probe:</b> &ldquo;what do you mean by existing ecosystem?&rdquo;</p>
+    <div class="say">
+      <p>&ldquo;I'd look at internal platform capabilities as well as strategic vendor capabilities, understand what each already provides, where they overlap and where the gaps are. I wouldn't want us building a capability that an existing strategic platform already provides effectively.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q9a &middot; Success measures</span>
+    <p class="ask">How would you measure success?</p>
+    <div class="say">
+      <p>&ldquo;I'd measure success across people, engineering outcomes, adoption and business value.&rdquo;</p>
+      <p>&ldquo;On the people side, I'd look at engagement, capability development and whether engineers are taking greater ownership.&rdquo;</p>
+      <p>&ldquo;On engineering outcomes, I'd baseline things like lead time, throughput, quality, defects, rework and engineering toil, and measure whether AI is improving them.&rdquo;</p>
+      <p>&ldquo;On adoption, I'd look at whether teams are actually using the reusable AI capabilities, workflows and golden paths &mdash; and whether that adoption is producing better outcomes.&rdquo;</p>
+      <p>&ldquo;And ultimately, I'd connect those improvements back to business value, because adoption of AI by itself isn't success.&rdquo;</p>
+    </div>
+    <p class="note"><b>If they push on business value</b> &mdash; use outcomes the business actually cares about rather than AI metrics:</p>
+    <div class="say">
+      <p>&ldquo;For business value, I'd look at what the engineering improvement ultimately enables.&rdquo;</p>
+      <p>&ldquo;For example, if AI-assisted testing reduces testing effort and cycle time, does that allow Westpac to release customer features faster while maintaining quality?&rdquo;</p>
+      <p>&ldquo;If AI-assisted incident analysis reduces mean time to resolution, does that reduce customer impact and operational cost?&rdquo;</p>
+      <p>&ldquo;If reusable AI capabilities reduce duplicated engineering effort, does that allow teams to spend more capacity on differentiated customer and business outcomes?&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> People &rarr; Engineering &rarr; Adoption &rarr; Business value. Best line in the answer: <i>&ldquo;adoption of AI by itself isn't success.&rdquo;</i></p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q10 &middot; Framework</span>
+    <p class="ask">How would you assess AI engineering maturity?</p>
+    <div class="say">
+      <p>&ldquo;I'd assess three key areas.&rdquo;</p>
+      <p>&ldquo;<b>AI-Powered Engineering</b> &mdash; how effectively AI is being used across the software engineering lifecycle, from design and coding through testing, deployment and operations.&rdquo;</p>
+      <p>&ldquo;<b>Enterprise AI Capabilities</b> &mdash; how mature the common reusable capabilities are, such as model access, runtime, SDKs, RAG, agent orchestration, guardrails, evaluation and observability. I'd generally look to provide these through a centralised enterprise AI platform, while reusing existing strategic capabilities where they already meet the need rather than duplicating them.&rdquo;</p>
+      <p>&ldquo;<b>AI Solution Engineering and Adoption</b> &mdash; how effectively product teams are using those capabilities to deliver secure, production-ready AI solutions and measurable business value.&rdquo;</p>
+      <p>&ldquo;Across all three, I'd also assess people and skills, operating model, governance and measurable outcomes.&rdquo;</p>
+      <p>&ldquo;That helps identify whether the main gaps are in engineering practices, enterprise AI capabilities or adoption.&rdquo;</p>
+    </div>
+  </div>
+
+  <p>If you get the whiteboard or the follow-up, this is the picture:</p>
+  <div class="cols3">
+    <div class="domain">
+      <span class="n">DOMAIN 1</span>
+      <h4>AI-Powered Engineering</h4>
+      <p class="ask2">How effectively is AI changing the way Westpac engineers software?</p>
+      <ul>
+        <li>Requirements &amp; intent</li>
+        <li>Architecture and design</li>
+        <li>Coding and code review</li>
+        <li>Testing and test generation</li>
+        <li>Security review</li>
+        <li>CI/CD and deployment</li>
+        <li>Documentation</li>
+        <li>Operations and incident learning</li>
+      </ul>
+    </div>
+    <div class="domain">
+      <span class="n">DOMAIN 2</span>
+      <h4>Enterprise AI Capabilities</h4>
+      <p class="ask2">Does Westpac have the reusable AI capabilities it needs, are common capabilities centralised through the enterprise AI platform, and are existing strategic capabilities reused where appropriate?</p>
+      <ul>
+        <li>Model access / gateway</li>
+        <li>AI runtime and SDK</li>
+        <li>Agent orchestration</li>
+        <li>RAG and knowledge services</li>
+        <li>Tool integration</li>
+        <li>Guardrails and Responsible AI</li>
+        <li>Security, policy, entitlements</li>
+        <li>Evaluation and observability</li>
+        <li>LLMOps, cost, auditability</li>
+        <li>Golden paths and templates</li>
+      </ul>
+    </div>
+    <div class="domain">
+      <span class="n">DOMAIN 3</span>
+      <h4>AI Solution Engineering &amp; Adoption</h4>
+      <p class="ask2">Can product teams use those capabilities to get secure, governed AI solutions into production and deliver measurable business value?</p>
+      <ul>
+        <li>AI applications and features</li>
+        <li>Agents in production</li>
+        <li>Use-case pipeline</li>
+        <li>Platform reuse vs. re-build</li>
+        <li>Product-team adoption</li>
+        <li>Time to production</li>
+        <li>Production quality</li>
+        <li>Realised business value</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="crosscut">
+    <p><strong>Cross-cutting, assessed across all three &mdash; not a fourth technology domain.</strong> This is where the people and accountability half of the role lives.</p>
+    <div class="row">
+      <span>People &amp; Skills</span>
+      <span>Operating Model</span>
+      <span>Governance &amp; Risk</span>
+      <span>Measurement</span>
+    </div>
+  </div>
+
+  <h3>The mental model &mdash; five words</h3>
+  <p>Don't try to hold a hundred answers. Almost any question anchors somewhere in these five.</p>
+  <div class="cols3">
+    <div class="domain"><span class="n">1</span><h4>People</h4><p class="ask2" style="margin:0">How do I build and develop the organisation?</p></div>
+    <div class="domain"><span class="n">2</span><h4>Engineering</h4><p class="ask2" style="margin:0">How do I improve the way software and AI are engineered?</p></div>
+    <div class="domain"><span class="n">3</span><h4>Platform</h4><p class="ask2" style="margin:0">What should be reusable so every team doesn't rebuild it?</p></div>
+    <div class="domain"><span class="n">4</span><h4>Governance</h4><p class="ask2" style="margin:0">How do we make it secure, controlled and appropriate for a bank?</p></div>
+    <div class="domain"><span class="n">5</span><h4>Value</h4><p class="ask2" style="margin:0">What measurable outcome does all of this produce?</p></div>
+  </div>
+
+  <h3>Priority &mdash; what to rehearse</h3>
+  <div class="cols3">
+    <div class="listbox hi">
+      <h4>Tier 1 &mdash; must be automatic</h4>
+      <ul>
+        <li>Tell me about yourself <span style="color:var(--ink-3)">(Q1)</span></li>
+        <li>Why Westpac / this role <span style="color:var(--ink-3)">(Q2)</span></li>
+        <li>Purpose of the role <span style="color:var(--ink-3)">(Q4)</span></li>
+        <li>What makes you a strong fit <span style="color:var(--ink-3)">(Q5)</span></li>
+        <li>The 70+ organisation <span style="color:var(--ink-3)">(Q11)</span></li>
+        <li>First 90 days <span style="color:var(--ink-3)">(Q9)</span></li>
+        <li>AI-first SDLC <span style="color:var(--ink-3)">(Q31)</span></li>
+        <li>AI engineering maturity <span style="color:var(--ink-3)">(Q10)</span></li>
+        <li>Safe AI in a bank <span style="color:var(--ink-3)">(Q62)</span></li>
+      </ul>
+    </div>
+    <div class="listbox">
+      <h4>Tier 2 &mdash; know the story</h4>
+      <ul>
+        <li>Real engineer-development story <span style="color:var(--ink-3)">(Q14)</span></li>
+        <li>Real manager-development story <span style="color:var(--ink-3)">(Q15)</span></li>
+        <li>Build vs Buy story <span style="color:var(--ink-3)">(Q21a, D3)</span></li>
+        <li>IDP / 30+ teams <span style="color:var(--ink-3)">(Q23, D5)</span></li>
+        <li>Enterprise AI Platform <span style="color:var(--ink-3)">(Q46, D12)</span></li>
+        <li>Multi-agent code review <span style="color:var(--ink-3)">(Q43, D19)</span></li>
+      </ul>
+    </div>
+    <div class="listbox">
+      <h4>Tier 3 &mdash; backup</h4>
+      <p style="margin:0">Everything else. <b>Understand it; don't memorise it.</b> It's there so you're not caught out, not so you can recite it.</p>
+    </div>
+  </div>
+
+  <h3>Questions to ask them</h3>
+  <p>Four questions, in priority order. If time is short, ask <b>1 &rarr; 2 &rarr; 3</b> and keep 4 as the backup.</p>
+
+  <div class="q">
+    <span class="tag">1 &middot; AI Services vision</span>
+    <div class="say" style="margin-top:0">
+      <p>&ldquo;What do you see as the biggest priorities for AI Services over the next 12 to 18 months?&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">2 &middot; Build, buy &amp; strategic partnerships</span>
+    <div class="say" style="margin-top:0">
+      <p>&ldquo;As Westpac expands both its internal AI capabilities and strategic partnerships, how do you see the boundary between what AI Services should build and own centrally versus what should be provided by strategic partners?&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">3 &middot; Scaling challenge</span>
+    <div class="say" style="margin-top:0">
+      <p>&ldquo;What are the biggest challenges today in scaling AI-powered engineering across Westpac &mdash; technology, engineering practices, adoption, governance, or something else?&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">4 &middot; Role / Chief Engineer relationship &mdash; backup</span>
+    <div class="say" style="margin-top:0">
+      <p>&ldquo;How do you see the AI Engineering Manager and Chief Engineer working together in practice, particularly around people leadership, technical direction and engineering standards?&rdquo;</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════ BEHAVIOURAL ══════════════════════════════ -->
+<section class="panel" id="p-behavioural" role="tabpanel" aria-labelledby="tab-behavioural" tabindex="0" hidden>
+
+  <h2>Behavioural &amp; leadership</h2>
+  <p class="lead">Team engagement, retention, psychological safety, capability progression and delivery effectiveness are explicit success measures in this role &mdash; so these answers carry as much weight as the technical ones.</p>
+
+  <div class="warnbox">
+    <p><b>Four of these need a real person or a real situation, not a pattern.</b> Q14 (engineer you developed), Q15 (manager you developed), Q21 (stakeholder disagreement) and Q24 (failure). The structures below are safe scaffolds &mdash; write your actual examples into them before the day and don't fabricate anyone.</p>
+  </div>
+
+  <h3>Scale &amp; organisation</h3>
+
+  <div class="q">
+    <span class="tag">Q11 &middot; Scale</span>
+    <p class="ask">Tell me about the largest engineering organisation you've led.</p>
+    <div class="say">
+      <p>&ldquo;At Telstra, I built and led a team of more than 70 people, including managers, architects, engineers, DevOps, testers and delivery professionals.&rdquo;</p>
+      <p>&ldquo;I had managers and technical leads responsible for different areas. My role was to set direction and priorities, develop the leaders, remove blockers and make sure the teams were delivering effectively.&rdquo;</p>
+      <p>&ldquo;I also spent significant time working with executive stakeholders to balance business priorities, technology strategy, investment and delivery roadmaps.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q29 &middot; Managing managers</span>
+    <p class="ask">How do you manage managers rather than individual engineers?</p>
+    <div class="say">
+      <p>&ldquo;With managers, I focus on outcomes rather than individual tasks. I make sure priorities and accountability are clear, then give them the autonomy to manage their teams.&rdquo;</p>
+      <p>&ldquo;We have regular check-ins on progress, risks and people issues, and I coach them where needed. My goal is for managers to confidently own their teams and make decisions without everything escalating to me.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Coaching &amp; development</h3>
+
+  <div class="q">
+    <span class="tag">Q12 &middot; Coaching</span>
+    <p class="ask">How do you coach engineers?</p>
+    <div class="say">
+      <p>&ldquo;I focus on helping engineers develop their own judgement rather than giving them the answer.&rdquo;</p>
+      <p>&ldquo;I ask how they would solve the problem and talk through the options and trade-offs with them.&rdquo;</p>
+      <p>&ldquo;As they develop, I give them more ownership and responsibility.&rdquo;</p>
+      <p>&ldquo;The goal is for them to become confident making decisions independently.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q13 &middot; Coaching leaders</span>
+    <p class="ask">How do you coach managers or senior technical leaders?</p>
+    <div class="say">
+      <p>&ldquo;With managers, I focus on helping them become stronger leaders &mdash; setting priorities, delegating, developing their people and managing stakeholders.&rdquo;</p>
+      <p>&ldquo;The goal is for them to build capable teams and make decisions independently, rather than trying to solve every problem themselves.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q14 &middot; Development story</span>
+    <p class="ask">Tell me about someone you developed into a stronger engineer.</p>
+    <p class="note"><b>Use a real individual from your Telstra experience.</b> Don't fabricate a person.</p>
+    <div class="say">
+      <p>&ldquo;I had an engineer who was technically strong but relied too much on senior architects for design decisions.&rdquo;</p>
+      <p>&ldquo;I gave them more ownership and coached them to come up with their own recommendation, consider the alternatives and explain the trade-offs.&rdquo;</p>
+      <p>&ldquo;Over time, they became much more confident making technical decisions independently and taking ownership of the design.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> Ownership &rarr; Coach &rarr; Independence.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q15 &middot; Development story</span>
+    <p class="ask">Tell me about someone you developed into a stronger manager.</p>
+    <p class="note">Again, use a genuine example.</p>
+    <div class="say">
+      <p>&ldquo;I had a manager who was technically strong but was too involved in solving problems themselves.&rdquo;</p>
+      <p>&ldquo;I coached them to delegate more, set clear outcomes and give their engineers greater ownership.&rdquo;</p>
+      <p>&ldquo;Over time, they became a stronger manager, and their team became more independent.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> Delegate &rarr; Coach &rarr; Team ownership.</p>
+    <p class="note"><b>If asked:</b> &ldquo;what's the difference between coaching an engineer and a manager?&rdquo;</p>
+    <div class="say">
+      <p>&ldquo;With an engineer, I focus more on developing their technical judgement and ownership.&rdquo;</p>
+      <p>&ldquo;With a manager, I focus on helping them lead through their team &mdash; delegating, developing people and creating accountability.&rdquo;</p>
+    </div>
+    <p class="note">Engineer = own the solution. Manager = lead the team.</p>
+    <p class="note"><b>If asked:</b> &ldquo;how do you know your coaching worked?&rdquo;</p>
+    <div class="say">
+      <p>&ldquo;I look for greater ownership and less dependency on me.&rdquo;</p>
+      <p>&ldquo;Engineers should make stronger decisions independently, and managers should be able to develop their teams and resolve issues without everything escalating.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Performance &amp; culture</h3>
+
+  <div class="q">
+    <span class="tag">Q16 &middot; Performance</span>
+    <p class="ask">How do you handle an underperforming engineer?</p>
+    <div class="say">
+      <p>&ldquo;First, I try to understand the cause &mdash; whether it's a performance, capability, workload or role-clarity issue.&rdquo;</p>
+      <p>&ldquo;I discuss it openly with the engineer, set clear expectations and agree on an improvement plan with regular check-ins and support.&rdquo;</p>
+      <p>&ldquo;If performance doesn't improve, then I move to the formal performance process.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q17 &middot; Performance</span>
+    <p class="ask">How do you manage high performers?</p>
+    <div class="say">
+      <p>&ldquo;I first understand what motivates them and where they want to grow.&rdquo;</p>
+      <p>&ldquo;Then I give them more challenging responsibilities, such as owning a strategic capability, mentoring others or leading a broader initiative.&rdquo;</p>
+      <p>&ldquo;I continue to provide feedback and look for opportunities to expand their skills and impact.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q18 &middot; Culture</span>
+    <p class="ask">How do you create psychological safety while maintaining accountability?</p>
+    <div class="say">
+      <p>&ldquo;I encourage people to speak up, challenge ideas, raise risks and be open about mistakes without fear of blame.&rdquo;</p>
+      <p>&ldquo;At the same time, I keep expectations, ownership and accountability clear.&rdquo;</p>
+      <p>&ldquo;For me, psychological safety means people feel safe to speak up &mdash; it doesn't mean lowering standards.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q26 &middot; Culture</span>
+    <p class="ask">How do you build a high-performing engineering culture?</p>
+    <div class="say">
+      <p>&ldquo;I focus on clear goals, strong ownership, high engineering standards and giving teams enough autonomy to make decisions.&rdquo;</p>
+      <p>&ldquo;I also create an environment where people can speak up, learn from mistakes and continuously improve.&rdquo;</p>
+      <p>&ldquo;As a leader, my role is to remove blockers and give teams the tools and support they need to perform.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q25 &middot; Conflict</span>
+    <p class="ask">How do you handle conflict between senior engineers?</p>
+    <div class="say">
+      <p>&ldquo;I encourage healthy technical debate and ask them to explain their options and trade-offs based on evidence.&rdquo;</p>
+      <p>&ldquo;If they can't reach agreement, the appropriate technical authority makes the decision.&rdquo;</p>
+      <p>&ldquo;Once the decision is made, I expect everyone to align and move forward.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Clarity, delivery &amp; operating rhythm</h3>
+
+  <div class="q">
+    <span class="tag">Q19 &middot; Clarity</span>
+    <p class="ask">How do you establish clear priorities and role clarity?</p>
+    <div class="say">
+      <p>&ldquo;I make sure the team understands the priorities, expected outcomes and who is accountable for what.&rdquo;</p>
+      <p>&ldquo;I also make it clear what decisions they can make themselves and what needs to be escalated.&rdquo;</p>
+      <p>&ldquo;We review priorities regularly so the team stays focused and aligned.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q20 &middot; Delivery</span>
+    <p class="ask">How do you balance delivery pressure with engineering quality?</p>
+    <div class="say">
+      <p>&ldquo;I build quality into the delivery process through automated testing, CI/CD, security checks and engineering standards.&rdquo;</p>
+      <p>&ldquo;Sometimes trade-offs are necessary to meet urgent deadlines, but they need to be understood and agreed.&rdquo;</p>
+      <p>&ldquo;If we accept technical debt, we document it and make sure there's a plan to address it.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q27 &middot; Operating rhythm</span>
+    <p class="ask">How do you establish effective operating rhythms?</p>
+    <div class="say">
+      <p>&ldquo;I keep the operating rhythm simple and consistent &mdash; regular planning and prioritisation, design and quality reviews, one-on-ones and development discussions, and retrospectives or incident reviews.&rdquo;</p>
+      <p>&ldquo;The goal is to keep delivery, quality, people development and continuous improvement on track without creating unnecessary meetings.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q30 &middot; Measurement</span>
+    <p class="ask">How do you measure team health and capability improvement?</p>
+    <div class="say">
+      <p>&ldquo;I look at both people and engineering outcomes.&rdquo;</p>
+      <p>&ldquo;On the people side, I look at engagement, retention, skills development and whether engineers are taking more ownership.&rdquo;</p>
+      <p>&ldquo;On the engineering side, I look at delivery predictability, quality, rework and incidents.&rdquo;</p>
+      <p>&ldquo;Together, these give me a good view of whether the team is actually improving.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Stakeholders, transformation &amp; adoption</h3>
+
+  <div class="q">
+    <span class="tag">Q21 &middot; Stakeholders</span>
+    <p class="ask">Tell me about a difficult stakeholder disagreement.</p>
+    <div class="say">
+      <p>&ldquo;At Telstra, some stakeholders wanted to continue with an existing vendor, while I believed building in-house would provide better long-term value.&rdquo;</p>
+      <p>&ldquo;I compared both options across cost, scalability, risk and flexibility and presented the trade-offs clearly.&rdquo;</p>
+      <p>&ldquo;We agreed to build in-house, and the transformation ultimately delivered more than $50 million in savings.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> Disagreement &rarr; Evidence &rarr; Decision &rarr; Outcome.</p>
+    <p class="note">Q21a below is the longer version of the same story &mdash; use it only if they want more detail on the assessment itself.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q21a &middot; The specific example</span>
+    <p class="ask">Tell me about a difficult stakeholder disagreement &mdash; Build vs Buy.</p>
+    <div class="say">
+      <p>&ldquo;At Telstra, we had a Build vs Buy decision where some stakeholders preferred extending the contract with the existing vendor because it was seen as the faster and lower-risk option.&rdquo;</p>
+      <p>&ldquo;I led the technical assessment and compared extending the vendor solution with building the capability in-house, looking at cost, scalability, integration, flexibility and long-term strategic value.&rdquo;</p>
+      <p>&ldquo;Based on that assessment, we agreed to build the platform in-house.&rdquo;</p>
+      <p>&ldquo;The transformation ultimately delivered more than $50 million in cost savings and reduced service delivery from 12&ndash;18 months to around one month.&rdquo;</p>
+    </div>
+    <p class="note"><b>If they push:</b> &ldquo;if the vendor option was faster and lower risk initially, how did you convince the stakeholders?&rdquo;</p>
+    <div class="say">
+      <p>&ldquo;I didn't frame it as technology preference. I made the long-term trade-offs visible &mdash; total cost, scalability, integration constraints, vendor dependency and strategic flexibility &mdash; and compared those against the short-term delivery benefit. That allowed the decision to be made on evidence rather than preference.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q22 &middot; Transformation</span>
+    <p class="ask">Tell me about a major transformation you led.</p>
+    <div class="say">
+      <p>&ldquo;One of the largest transformations I led was Telstra's Enterprise Inventory transformation.&rdquo;</p>
+      <p>&ldquo;We had fragmented legacy systems that made service delivery complex, expensive and slow.&rdquo;</p>
+      <p>&ldquo;I led the strategy, architecture and delivery of a new API-first, multi-tenant platform built in-house, with reusable capabilities and greater automation.&rdquo;</p>
+      <p>&ldquo;The transformation delivered more than $50 million in savings and reduced service delivery from 12&ndash;18 months to around one month.&rdquo;</p>
+      <p>&ldquo;What made it successful wasn't just the technology &mdash; it was aligning stakeholders, making the right Build-vs-Buy decision and driving the change through to measurable business outcomes.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q23 &middot; Productivity</span>
+    <p class="ask">Tell me about a time you improved engineering productivity.</p>
+    <div class="say">
+      <p>&ldquo;At Telstra, more than 30 engineering teams were dealing with common platform and delivery challenges.&rdquo;</p>
+      <p>&ldquo;I established an Internal Developer Platform with reusable capabilities, engineering standards and developer self-service.&rdquo;</p>
+      <p>&ldquo;This reduced repeated work and allowed teams to focus more on building and delivering their products.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q24 &middot; Failure</span>
+    <p class="ask">Tell me about a failure or something you would do differently.</p>
+    <div class="say">
+      <p>&ldquo;With our Internal Developer Platform, initially we focused too much on the technology and not enough on developer adoption.&rdquo;</p>
+      <p>&ldquo;We listened more closely to the engineering teams and improved the self-service and developer experience.&rdquo;</p>
+      <p>&ldquo;The platform ultimately supported more than 30 teams.&rdquo;</p>
+      <p>&ldquo;I learned that you need to design for adoption from the beginning.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> Technology &rarr; Listen &rarr; Improve &rarr; Adoption.</p>
+    <p class="note"><b>If they ask:</b> &ldquo;what would you do differently?&rdquo;</p>
+    <div class="say">
+      <p>&ldquo;I'd involve users earlier, understand their pain points and make adoption part of the design from the beginning.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q28 &middot; Adoption</span>
+    <p class="ask">How do you drive adoption if engineers resist a new AI tool or standard?</p>
+    <div class="say">
+      <p>&ldquo;I first try to understand why they're not adopting it &mdash; whether it doesn't solve a real problem, isn't easy to use, or they don't trust it.&rdquo;</p>
+      <p>&ldquo;I involve engineers early, start with useful use cases and demonstrate the value.&rdquo;</p>
+      <p>&ldquo;Once engineers see that it genuinely improves their work, adoption becomes much easier.&rdquo;</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════ TECH ══════════════════════════════ -->
+<section class="panel" id="p-tech" role="tabpanel" aria-labelledby="tab-tech" tabindex="0" hidden>
+
+  <h2>Technical &amp; engineering</h2>
+  <p class="lead">The recurring theme across every answer below: <b>AI can assist and make recommendations, but humans remain accountable.</b></p>
+
+  <h3>AI-first SDLC</h3>
+
+  <div class="flow">
+    <span>Intent</span><i>&rarr;</i><span>Design</span><i>&rarr;</i><span>Build</span><i>&rarr;</i><span>Verify</span><i>&rarr;</i><span>Deploy</span><i>&rarr;</i><span>Monitor</span>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q31 &middot; Definition</span>
+    <p class="ask">What does AI-first SDLC mean?</p>
+    <div class="say">
+      <p>&ldquo;AI-first SDLC means using AI across the entire software development lifecycle, not just for coding.&rdquo;</p>
+      <p>&ldquo;Humans define the intent and constraints, AI helps generate the artefacts and evidence, and humans review and approve where needed.&rdquo;</p>
+      <p>&ldquo;This can apply across requirements, design, coding, testing, deployment and operations.&rdquo;</p>
+      <p>&ldquo;The goal is to improve engineering productivity and quality while keeping humans accountable.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q32 &middot; Implementation</span>
+    <p class="ask">How would you implement AI-first SDLC in a large bank?</p>
+    <div class="say">
+      <p>&ldquo;I would start incrementally with a few high-value areas like coding, code review and testing.&rdquo;</p>
+      <p>&ldquo;First, establish approved tools, security, data and governance requirements, with clear human oversight.&rdquo;</p>
+      <p>&ldquo;Then integrate AI into the existing SDLC, measure the impact on quality and productivity, and turn successful approaches into reusable patterns or golden paths.&rdquo;</p>
+      <p>&ldquo;The key is to improve delivery without compromising security, traceability or operational resilience.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q33 &middot; Lifecycle</span>
+    <p class="ask">Where can AI assist across Intent &rarr; Design &rarr; Build &rarr; Verify &rarr; Deploy &rarr; Monitor?</p>
+    <div class="say">
+      <p>&ldquo;AI can assist across the entire lifecycle.&rdquo;</p>
+      <p>&ldquo;<b>Intent:</b> requirements and acceptance criteria.&rdquo;</p>
+      <p>&ldquo;<b>Design:</b> architecture options, APIs and threat modelling.&rdquo;</p>
+      <p>&ldquo;<b>Build:</b> coding, refactoring and documentation.&rdquo;</p>
+      <p>&ldquo;<b>Verify:</b> testing, code review, evaluation, security checks and guardrails.&rdquo;</p>
+      <p>&ldquo;<b>Deploy:</b> release preparation, approvals and evidence.&rdquo;</p>
+      <p>&ldquo;<b>Monitor:</b> observability, evaluation, incident analysis and continuous improvement.&rdquo;</p>
+      <p>&ldquo;Across the lifecycle, we need the right human review, evaluation and guardrails, based on the risk of the activity.&rdquo;</p>
+    </div>
+    <p class="note"><b>Near-certain follow-up:</b> &ldquo;what do human review, evaluation and guardrails actually mean here?&rdquo; Have the one-line version ready:</p>
+    <div class="say">
+      <span class="lbl">If pushed for a concrete example</span>
+      <p>&ldquo;For example, if AI generates code, a human still reviews and approves the change. Evaluation checks that the code works correctly and meets quality and security requirements, while guardrails control what the AI can access and what actions it is allowed to take.&rdquo;</p>
+    </div>
+    <div class="cols3" style="margin-top:14px">
+      <div class="listbox">
+        <h4>Human review</h4>
+        <p style="margin:0;font-size:14px">AI generates or modifies code, but an engineer reviews and approves it before merge.</p>
+      </div>
+      <div class="listbox">
+        <h4>Evaluation</h4>
+        <p style="margin:0;font-size:14px">Automated tests, code-quality checks, security scans, and where relevant an assessment of whether the AI-generated output meets the intended requirements.</p>
+      </div>
+      <div class="listbox">
+        <h4>Guardrails</h4>
+        <p style="margin:0;font-size:14px">Restrict which repositories and data the AI can access and which tools or actions it can use, prevent exposure of sensitive data, and don't allow it to bypass CI/CD or approval controls.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q34 &middot; Boundaries</span>
+    <p class="ask">What should remain human-controlled?</p>
+    <div class="say">
+      <p>&ldquo;Humans should remain accountable for intent, key decisions and high-risk actions.&rdquo;</p>
+      <p>&ldquo;AI-generated code should still go through human review, testing and security controls.&rdquo;</p>
+      <p>&ldquo;Major architecture decisions, security exceptions and production approvals should also remain human-controlled.&rdquo;</p>
+      <p>&ldquo;AI can assist and make recommendations, but humans remain accountable.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q35 &middot; Quality</span>
+    <p class="ask">How do you prevent AI-assisted development from reducing quality?</p>
+    <div class="say">
+      <p>&ldquo;AI-generated code should go through the same engineering quality controls as any other code &mdash; human review, automated testing, security scanning and CI/CD gates.&rdquo;</p>
+      <p>&ldquo;I would also evaluate the AI-assisted workflows themselves to make sure they are actually improving quality and productivity.&rdquo;</p>
+      <p>&ldquo;The goal is to deliver faster without increasing defects, rework or operational risk.&rdquo;</p>
+    </div>
+    <p class="note"><b>Near-certain follow-up:</b> &ldquo;evaluate the workflows &mdash; how?&rdquo; Keep it simple:</p>
+    <div class="say">
+      <span class="lbl">If pushed on how</span>
+      <p>&ldquo;I would baseline the existing process first, then compare the AI-assisted workflow on quality, productivity and rework. For example, for AI-assisted code review, I'd measure defects found, false positives, how much human correction is required, and whether review time is reduced. That tells us whether AI is genuinely improving the engineering outcome.&rdquo;</p>
+    </div>
+    <div class="tblwrap" style="margin-top:14px">
+      <table class="cmp">
+        <thead><tr><th>Dimension</th><th>What you measure</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Quality</strong></td><td>Defects found vs. escaped, security issues, test pass rate</td></tr>
+          <tr><td><strong>Accuracy</strong></td><td>How often AI recommendations are correct or useful</td></tr>
+          <tr><td><strong>Human rework</strong></td><td>How much AI-generated code or advice engineers need to correct</td></tr>
+          <tr><td><strong>Productivity</strong></td><td>Time to complete the task; lead and cycle time</td></tr>
+          <tr><td><strong>Reliability</strong></td><td>How consistently the AI performs across different types of task</td></tr>
+          <tr><td><strong>Cost</strong></td><td>AI/model cost versus the productivity benefit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The method is always the same: <b>baseline the existing process first</b>, then compare. Without a baseline there's nothing to claim an improvement against.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q36 &middot; Measurement</span>
+    <p class="ask">How would you measure AI-assisted engineering productivity?</p>
+    <div class="say">
+      <p>&ldquo;I would baseline the current engineering performance first, then measure whether AI improves it.&rdquo;</p>
+      <p>&ldquo;I'd look at delivery speed, quality and rework &mdash; for example lead time, throughput, defects and how much human correction is required.&rdquo;</p>
+      <p>&ldquo;I'd also look at adoption of the AI workflows and whether they reduce engineering toil.&rdquo;</p>
+      <p>&ldquo;The goal is to show that AI improves engineering outcomes, not simply that more AI is being used.&rdquo;</p>
+    </div>
+    <p class="note">The last sentence is the one to land.</p>
+  </div>
+
+  <h3>Reusable capabilities &amp; golden paths</h3>
+
+  <div class="q">
+    <span class="tag">Q37 &middot; Definition</span>
+    <p class="ask">What are reusable agentic workflows?</p>
+    <div class="say">
+      <p>&ldquo;Reusable agentic workflows are standard, repeatable AI workflows that engineering teams can use rather than building their own.&rdquo;</p>
+      <p>&ldquo;For example, we could provide a reusable code-review workflow with approved models, tools, guardrails, evaluation, observability and human review.&rdquo;</p>
+      <p>&ldquo;Teams can then reuse that workflow, which improves consistency, security and delivery speed.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q38 &middot; Definition</span>
+    <p class="ask">What is the difference between a template, recipe and golden path?</p>
+    <div class="say">
+      <p>&ldquo;A <b>template</b> gives engineers a starting point.&rdquo;</p>
+      <p>&ldquo;A <b>recipe</b> provides recommended steps, tools and patterns for solving a specific problem.&rdquo;</p>
+      <p>&ldquo;A <b>golden path</b> provides the preferred end-to-end approach, with the tooling, automation, standards and controls already built in.&rdquo;</p>
+      <p>&ldquo;The goal is to make the secure and proven approach the easiest one for engineers to use.&rdquo;</p>
+    </div>
+    <p class="note"><b>If they ask for an example</b> &mdash; use AI-assisted code review, so it connects to Q37 and Q43:</p>
+    <div class="cols3">
+      <div class="listbox">
+        <h4>Template</h4>
+        <p style="margin:0;font-size:14px">A standard configuration and project structure for setting up an AI code-review workflow.</p>
+      </div>
+      <div class="listbox">
+        <h4>Recipe</h4>
+        <p style="margin:0;font-size:14px">Step-by-step guidance for implementing AI code review &mdash; which approved model to use, how to connect the repository, what checks to perform, and what guardrails to apply.</p>
+      </div>
+      <div class="listbox hi">
+        <h4>Golden path</h4>
+        <p style="margin:0;font-size:14px">A ready-to-use code-review capability where the approved model, repository integration, security controls, evaluation, observability and human approval process are already integrated.</p>
+      </div>
+    </div>
+    <p class="note">The point to land: the team can simply adopt the golden path rather than building everything themselves. The role specifically calls for skills, recipes, templates, guardrails and golden paths &mdash; know these definitions cleanly.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q39 &middot; Build</span>
+    <p class="ask">How would you create reusable agentic engineering capabilities?</p>
+    <div class="say">
+      <p>&ldquo;I'd start with common platform capabilities such as approved model access, security, guardrails, evaluation and observability.&rdquo;</p>
+      <p>&ldquo;Then I'd create or integrate reusable agentic workflows for areas like code review, testing or incident analysis, with clear tool permissions and human review.&rdquo;</p>
+      <p>&ldquo;Once proven, I'd package them as reusable assets or golden paths that engineering teams can easily adopt.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q40 &middot; Scale</span>
+    <p class="ask">How would you scale them across multiple teams?</p>
+    <div class="say">
+      <p>&ldquo;I'd start with a few teams and high-value use cases, prove the value and get feedback from engineers.&rdquo;</p>
+      <p>&ldquo;Then I'd standardise what works and make it easy to adopt through self-service, documentation and communities of practice.&rdquo;</p>
+      <p>&ldquo;I'd measure both adoption and engineering outcomes to make sure the workflows are actually delivering value.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q41 &middot; Fragmentation</span>
+    <p class="ask">How do you prevent every team from creating its own AI tooling stack?</p>
+    <div class="say">
+      <p>&ldquo;I'd provide common enterprise AI capabilities such as model access, security, guardrails, evaluation and observability through a shared platform.&rdquo;</p>
+      <p>&ldquo;Product teams can then focus on their specific AI solutions and business outcomes rather than rebuilding the common capabilities.&rdquo;</p>
+      <p>&ldquo;The key is making the shared platform easy to use, so teams naturally want to adopt it.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q42 &middot; Boundaries</span>
+    <p class="ask">What should be centralised versus product-team owned?</p>
+    <div class="say">
+      <p>&ldquo;I'd centralise common enterprise capabilities such as the Model Gateway, AI Runtime, SDK, security, guardrails, evaluation and observability.&rdquo;</p>
+      <p>&ldquo;Product teams should own their business use cases, domain-specific workflows, product experience and outcomes.&rdquo;</p>
+      <p>&ldquo;The platform provides the reusable foundation, while product teams retain ownership of their solutions.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q51 &middot; Boundaries</span>
+    <p class="ask">What should product teams consume versus build themselves?</p>
+    <div class="say">
+      <p>&ldquo;Product teams should consume common enterprise capabilities such as approved model access, AI Runtime, SDKs, guardrails, evaluation and observability.&rdquo;</p>
+      <p>&ldquo;They should build what is specific to their business &mdash; the product experience, domain workflows, context and business integrations.&rdquo;</p>
+      <p>&ldquo;This gives teams autonomy while avoiding duplication of common AI capabilities.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Agentic engineering</h3>
+
+  <div class="q">
+    <span class="tag">Q43 &middot; Your work</span>
+    <p class="ask">Tell me about your multi-agent code-review system.</p>
+    <div class="say">
+      <p>&ldquo;I designed and implemented a multi-agent code-review system as a reference implementation for agentic engineering.&rdquo;</p>
+      <p>&ldquo;It uses specialised agents to review different aspects of the code, orchestrated through LangGraph, with MCP for tool integration.&rdquo;</p>
+      <p>&ldquo;I also built in human review, guardrails, evaluation and observability.&rdquo;</p>
+      <p>&ldquo;The main purpose was to demonstrate how agentic workflows can be implemented safely and consistently in an enterprise environment.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q44 &middot; Safety</span>
+    <p class="ask">How would you introduce autonomous engineering agents safely?</p>
+    <div class="say">
+      <p>&ldquo;I'd use risk-based autonomy.&rdquo;</p>
+      <p>&ldquo;Low-risk tasks can have more autonomy, while code changes should still go through normal review, testing and security controls.&rdquo;</p>
+      <p>&ldquo;For high-risk actions, such as production changes, I'd require explicit human approval.&rdquo;</p>
+      <p>&ldquo;I'd also apply guardrails, least-privilege access, evaluation, observability and auditability.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q45 &middot; Security</span>
+    <p class="ask">How would you manage agent tool permissions?</p>
+    <div class="say">
+      <p>&ldquo;I'd give each agent its own identity and only the minimum permissions it needs.&rdquo;</p>
+      <p>&ldquo;I'd control which tools it can access, separate read and write permissions, and log all tool actions.&rdquo;</p>
+      <p>&ldquo;For high-risk actions, I'd require human approval.&rdquo;</p>
+      <p>&ldquo;The key principle is least-privilege access based on the agent's role.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q68 &middot; Autonomy</span>
+    <p class="ask">How would you apply risk-based autonomy to agents?</p>
+    <div class="say">
+      <p>&ldquo;I'd set the level of autonomy based on the risk and impact of the action.&rdquo;</p>
+      <p>&ldquo;Low-risk tasks, like information retrieval, can have more autonomy. Code changes should require review before merge, while production changes or access to sensitive data need stronger controls and human approval.&rdquo;</p>
+      <p>&ldquo;I'd enforce this through identity, permissions, policies and guardrails.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Enterprise AI Platform</h3>
+
+  <figure>
+    <figcaption>The layered picture &mdash; be able to draw this</figcaption>
+    <div class="fig">
+      <ol class="stack">
+        <li>Product teams &amp; AI solutions <span>assistants, agents, embedded features, internal tooling</span></li>
+        <li>Golden paths, SDK &amp; templates <span>the preferred end-to-end engineering experience</span></li>
+        <li class="hi">Policy, guardrails &amp; evaluation <span>control plane: who may call what, and is the output acceptable</span></li>
+        <li>AI Runtime &amp; orchestration <span>prompt resolution, retrieval, agent steps, tools, approvals, telemetry</span></li>
+        <li class="hi">Model Gateway <span>provider integration, routing, approved-model control, failover, usage &amp; cost</span></li>
+        <li>Models <span>hosted APIs, self-hosted open weights, embeddings, rerankers, classifiers</span></li>
+        <li>Data, knowledge &amp; observability <span>vector + lexical stores, lineage, traces, evals, cost telemetry</span></li>
+      </ol>
+    </div>
+  </figure>
+
+  <div class="q">
+    <span class="tag">Q46 &middot; Definition</span>
+    <p class="ask">What is an Enterprise AI Platform?</p>
+    <div class="say">
+      <p>&ldquo;I see an Enterprise AI Platform as the reusable foundation that allows teams to build AI safely without rebuilding common capabilities.&rdquo;</p>
+      <p>&ldquo;At a high level it provides <b>model access, runtime and orchestration, developer capabilities, knowledge and retrieval, and governance and operations</b>.&rdquo;</p>
+      <p>&ldquo;Product teams consume those capabilities and focus on their specific business solutions.&rdquo;</p>
+      <p>&ldquo;The objective is reuse, consistency and safe delivery at scale.&rdquo;</p>
+    </div>
+    <p class="note"><b>Don't volunteer the full seven-layer architecture.</b> Start here. Only draw the detailed diagram above if they probe.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q47 &middot; Scope</span>
+    <p class="ask">What capabilities belong in an Enterprise AI Platform?</p>
+    <div class="say">
+      <p>&ldquo;I'd group them into a few key areas: model access, AI runtime and orchestration, developer capabilities, knowledge and retrieval, governance, and operations.&rdquo;</p>
+      <p>&ldquo;This includes capabilities like Model Gateway, AI Runtime, Enterprise SDK, RAG, agent orchestration, prompt management, guardrails, evaluation, observability and cost management.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q48 &middot; Component</span>
+    <p class="ask">What is the role of a Model Gateway?</p>
+    <div class="say">
+      <p>&ldquo;A Model Gateway provides a common interface between applications and different AI model providers.&rdquo;</p>
+      <p>&ldquo;It centralises things like model routing, authentication, approved model access, failover, usage and cost tracking.&rdquo;</p>
+      <p>&ldquo;This means product teams don't need to integrate with each model provider separately, while the enterprise maintains a common control point.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q49 &middot; Component</span>
+    <p class="ask">What is the role of an AI Runtime?</p>
+    <div class="say">
+      <p>&ldquo;The AI Runtime manages the AI application workflow around the model.&rdquo;</p>
+      <p>&ldquo;It can handle things like prompt management, RAG, agent orchestration, tool execution, guardrails, evaluation and observability.&rdquo;</p>
+      <p>&ldquo;The simple difference is: the Model Gateway manages access to models, while the AI Runtime manages how those models are used within the application workflow.&rdquo;</p>
+    </div>
+    <p class="note">That last sentence is the crisp differentiator &mdash; it's the answer to the likely follow-up &ldquo;aren't those the same thing?&rdquo;</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q50 &middot; Component</span>
+    <p class="ask">What is the role of an Enterprise AI SDK?</p>
+    <div class="say">
+      <p>&ldquo;The Enterprise AI SDK provides developers with a standard way to access enterprise AI capabilities.&rdquo;</p>
+      <p>&ldquo;It handles common concerns such as authentication, resilience, model access, observability and policy integration.&rdquo;</p>
+      <p>&ldquo;This makes it easier for product teams to build AI solutions without implementing these capabilities themselves.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q52 &middot; Capabilities</span>
+    <p class="ask">How do you approach RAG, agent orchestration, evaluation and observability?</p>
+    <div class="say">
+      <p>&ldquo;I see them as separate but connected capabilities.&rdquo;</p>
+      <p>&ldquo;RAG grounds the AI with enterprise knowledge.&rdquo;</p>
+      <p>&ldquo;Agent orchestration manages multi-step workflows and tool interactions.&rdquo;</p>
+      <p>&ldquo;Evaluation measures the quality and safety of the outputs.&rdquo;</p>
+      <p>&ldquo;Observability provides visibility into what happened &mdash; model calls, retrieval, tool actions, latency and errors.&rdquo;</p>
+      <p>&ldquo;Together, they help make AI systems reliable, governed and production-ready.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q53 &middot; Strategy</span>
+    <p class="ask">Build versus Buy for AI?</p>
+    <div class="say">
+      <p>&ldquo;I'd assess Build versus Buy capability by capability.&rdquo;</p>
+      <p>&ldquo;For commodity capabilities where a vendor can accelerate us, buying may make sense.&rdquo;</p>
+      <p>&ldquo;For capabilities that provide strategic differentiation or where Westpac needs strong control over security, governance or integration, building may make more sense.&rdquo;</p>
+      <p>&ldquo;And it's rarely purely Build or Buy &mdash; we may use external models or products while owning the integration, controls and engineering experience around them.&rdquo;</p>
+      <p>&ldquo;The objective is to build where ownership creates value and buy where it accelerates delivery.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Engineering craft &amp; practice</h3>
+
+  <div class="q">
+    <span class="tag">Q54 &middot; Uplift</span>
+    <p class="ask">How would you uplift engineering craft?</p>
+    <div class="say">
+      <p>&ldquo;I'd set clear engineering standards across design, coding, testing, DevSecOps, observability and operations.&rdquo;</p>
+      <p>&ldquo;I'd automate those standards where possible through CI/CD, reusable workflows and golden paths.&rdquo;</p>
+      <p>&ldquo;I'd also use design reviews, coaching and communities of practice to develop engineers, and measure quality, rework and incidents to track improvement.&rdquo;</p>
+    </div>
+    <p class="note">Westpac explicitly expects uplift across software, data, AI, platform, DevSecOps, testing, observability and operational excellence &mdash; name those domains back.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q55 &middot; Disciplines</span>
+    <p class="ask">How do software, AI, data and platform engineering come together?</p>
+    <div class="say">
+      <p>&ldquo;They all work together to deliver production-ready AI solutions.&rdquo;</p>
+      <p>&ldquo;Software engineering builds the application.&rdquo;</p>
+      <p>&ldquo;Data engineering provides reliable and governed data.&rdquo;</p>
+      <p>&ldquo;AI engineering handles models, RAG, agents and evaluation.&rdquo;</p>
+      <p>&ldquo;Platform engineering provides the reusable infrastructure and capabilities.&rdquo;</p>
+      <p>&ldquo;Together, they allow teams to build AI solutions that are scalable, reliable and production-ready.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q56 &middot; Standards</span>
+    <p class="ask">How do you maintain engineering standards?</p>
+    <div class="say">
+      <p>&ldquo;I keep standards clear and automate them wherever possible.&rdquo;</p>
+      <p>&ldquo;I embed them into templates, CI/CD pipelines, security controls and golden paths rather than relying only on documentation.&rdquo;</p>
+      <p>&ldquo;For areas that require engineering judgement, I use design reviews and communities of practice.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q57 &middot; CI/CD</span>
+    <p class="ask">How do you integrate AI into CI/CD?</p>
+    <div class="say">
+      <p>&ldquo;AI can support CI/CD by generating tests, reviewing code, analysing security findings and creating release documentation.&rdquo;</p>
+      <p>&ldquo;But the existing quality and security gates &mdash; testing, security scanning, policy checks and deployment approvals &mdash; should remain.&rdquo;</p>
+      <p>&ldquo;AI should enhance the pipeline, not bypass its controls.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q58 &middot; Testing</span>
+    <p class="ask">How would you test AI-enabled systems?</p>
+    <div class="say">
+      <p>&ldquo;I'd use both traditional software testing and AI-specific evaluation.&rdquo;</p>
+      <p>&ldquo;Traditional testing covers APIs, integration, security, performance and reliability.&rdquo;</p>
+      <p>&ldquo;AI evaluation checks things like accuracy, groundedness, safety, robustness and agent behaviour.&rdquo;</p>
+      <p>&ldquo;I'd run these evaluations before release and continuously monitor the system in production for changes in quality or behaviour.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Observability, incidents &amp; toil</h3>
+
+  <div class="q">
+    <span class="tag">Q59 &middot; Observability</span>
+    <p class="ask">How do you approach AI observability?</p>
+    <div class="say">
+      <p>&ldquo;I want visibility across the full AI workflow, not just infrastructure.&rdquo;</p>
+      <p>&ldquo;I'd monitor things like model calls, prompts, RAG retrieval, agent and tool actions, guardrail decisions, latency, cost, errors and evaluation results.&rdquo;</p>
+      <p>&ldquo;The goal is to understand what happened, why it happened, and whether the AI system is performing as expected.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q60 &middot; Incidents</span>
+    <p class="ask">How do you manage incidents involving AI systems?</p>
+    <div class="say">
+      <p>&ldquo;First, restore the service and contain the impact.&rdquo;</p>
+      <p>&ldquo;Then investigate both the traditional system logs and AI-specific information, such as model calls, prompts, RAG context, agent actions and guardrail decisions.&rdquo;</p>
+      <p>&ldquo;After the incident, I'd identify the root cause and improvements needed to prevent it happening again.&rdquo;</p>
+      <p>&ldquo;AI can help with analysis, but engineers remain accountable for incident resolution.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q61 &middot; Toil</span>
+    <p class="ask">How do you reduce engineering toil?</p>
+    <div class="say">
+      <p>&ldquo;I first identify where engineers are spending time on repetitive, low-value work.&rdquo;</p>
+      <p>&ldquo;Then I look at whether we can eliminate it, automate it, or provide self-service and reusable platform capabilities.&rdquo;</p>
+      <p>&ldquo;AI can also help with repetitive tasks like documentation, testing, code review and incident analysis.&rdquo;</p>
+      <p>&ldquo;The goal is to free engineers to focus on higher-value work.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Governance, security &amp; safe scaling</h3>
+
+  <div class="q">
+    <span class="tag">Q62 &middot; Scaling safely</span>
+    <p class="ask">How do you safely scale AI in a regulated environment?</p>
+    <div class="say">
+      <p>&ldquo;I use two principles: <b>governance-by-design and risk-based controls</b>.&rdquo;</p>
+      <p>&ldquo;Build security, privacy, evaluation, guardrails, observability and auditability into the platform and engineering workflows.&rdquo;</p>
+      <p>&ldquo;Then vary the controls based on risk. Low-risk activities can have more autonomy; high-risk actions need stronger controls and human approval.&rdquo;</p>
+      <p>&ldquo;That allows us to scale safely without every team reinventing governance.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember only:</b> governance by design + risk-based controls. That's enough to reconstruct the whole answer.</p>
+    <p class="note">The JD explicitly requires alignment with technology, security, privacy, Responsible AI, risk, compliance and operational resilience.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q63 &middot; Governance</span>
+    <p class="ask">What does governance-by-design mean?</p>
+    <div class="say">
+      <p>&ldquo;It means building governance into the AI platform and engineering workflow from the beginning, rather than adding it at the end.&rdquo;</p>
+      <p>&ldquo;For example, approved model access, data policies, guardrails, evaluation and audit logging can be built into the platform and delivery process.&rdquo;</p>
+      <p>&ldquo;This makes it easier for teams to build AI solutions that are compliant by default.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q64 &middot; Velocity</span>
+    <p class="ask">How do you balance velocity and governance?</p>
+    <div class="say">
+      <p>&ldquo;I embed common governance controls into the platform, SDKs, CI/CD and golden paths rather than relying on manual processes.&rdquo;</p>
+      <p>&ldquo;This allows teams to inherit the required controls automatically and deliver faster.&rdquo;</p>
+      <p>&ldquo;The goal is to make the compliant path the easiest and fastest path.&rdquo;</p>
+    </div>
+    <p class="note">&ldquo;The compliant path becomes the fastest path&rdquo; &mdash; short, quotable, and the whole thesis of the role. Say it exactly like that.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q65 &middot; Human oversight</span>
+    <p class="ask">How should human-in-the-loop controls work?</p>
+    <div class="say">
+      <p>&ldquo;Human review should be based on the risk and impact of the action.&rdquo;</p>
+      <p>&ldquo;For low-risk tasks, minimal review may be enough. For high-risk or consequential actions, explicit human review and approval should be required.&rdquo;</p>
+      <p>&ldquo;The human should understand what the AI is recommending, and the approval should be recorded and auditable.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q66 &middot; Security</span>
+    <p class="ask">How do you manage security and privacy for AI-assisted engineering?</p>
+    <div class="say">
+      <p>&ldquo;I'd use approved AI tools with clear data-handling and classification policies.&rdquo;</p>
+      <p>&ldquo;I'd protect source code, credentials, customer data and other sensitive information through identity, access controls and least-privilege permissions.&rdquo;</p>
+      <p>&ldquo;I'd also consider data residency, retention and privacy requirements.&rdquo;</p>
+      <p>&ldquo;Where possible, these controls should be built into the platform and workflows rather than relying only on developers to apply them manually.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q67 &middot; Audit</span>
+    <p class="ask">How do you achieve traceability and auditability?</p>
+    <div class="say">
+      <p>&ldquo;I'd capture enough information to reconstruct what happened in an AI workflow.&rdquo;</p>
+      <p>&ldquo;This can include the user or agent identity, model and prompt version, retrieved context, tool actions, policy decisions, human approvals and final output.&rdquo;</p>
+      <p>&ldquo;The level of evidence should depend on the risk of the workflow.&rdquo;</p>
+      <p>&ldquo;The goal is to be able to clearly understand what happened, why it happened and who approved it.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q69 &middot; Responsible AI</span>
+    <p class="ask">How do you prevent Responsible AI from becoming a delivery bottleneck?</p>
+    <div class="say">
+      <p>&ldquo;I'd bring Responsible AI requirements into the engineering process early rather than addressing them at the end.&rdquo;</p>
+      <p>&ldquo;I'd provide reusable controls, evaluation patterns and automated evidence collection through the platform and engineering workflows.&rdquo;</p>
+      <p>&ldquo;This allows teams to meet governance requirements as they build and reduces delays later in delivery.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Scaling &amp; business value</h3>
+
+  <div class="q">
+    <span class="tag">Q70 &middot; Scaling</span>
+    <p class="ask">How would you scale AI engineering across Westpac?</p>
+    <div class="say">
+      <p>&ldquo;I wouldn't scale AI engineering simply by adding more people.&rdquo;</p>
+      <p>&ldquo;I'd scale through <b>reusable capabilities, standard engineering patterns and strong teams</b>.&rdquo;</p>
+      <p>&ldquo;Common capabilities such as model access, security, evaluation, observability and guardrails should be reusable rather than rebuilt by every team.&rdquo;</p>
+      <p>&ldquo;I'd then turn successful AI engineering workflows into golden paths that other teams can adopt.&rdquo;</p>
+      <p>&ldquo;And I'd invest in people and capability development so teams can use those capabilities effectively.&rdquo;</p>
+      <p>&ldquo;That gives Westpac scale through reuse and enablement rather than duplication.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> Platform &rarr; Golden paths &rarr; People &rarr; Scale.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">Q71 &middot; Business value</span>
+    <p class="ask">How do you connect AI engineering investment to business value?</p>
+    <div class="say">
+      <p>&ldquo;I start with the business outcome rather than the AI technology.&rdquo;</p>
+      <p>&ldquo;For each initiative, I'd ask what we're trying to improve &mdash; customer experience, engineering productivity, delivery speed, operational cost, reliability or risk.&rdquo;</p>
+      <p>&ldquo;Then I'd establish a baseline and measure whether AI actually improves that outcome.&rdquo;</p>
+      <p>&ldquo;For shared AI capabilities, I'd also measure reuse because reducing duplicated engineering effort creates enterprise leverage.&rdquo;</p>
+      <p>&ldquo;The important thing is that AI adoption itself isn't the outcome &mdash; <b>business improvement is the outcome</b>.&rdquo;</p>
+    </div>
+    <p class="note"><b>Remember just the chain:</b> Outcome &rarr; Baseline &rarr; Measure &rarr; Value.</p>
+    <p class="note"><b>Likely follow-up:</b> &ldquo;can you give me an example?&rdquo;</p>
+    <div class="say">
+      <p>&ldquo;Take AI-assisted testing as an example.&rdquo;</p>
+      <p>&ldquo;I wouldn't measure success by how many engineers are using the AI tool.&rdquo;</p>
+      <p>&ldquo;I'd baseline the current testing effort, cycle time, defects and rework.&rdquo;</p>
+      <p>&ldquo;Then I'd measure whether AI reduces testing effort and cycle time while maintaining or improving quality.&rdquo;</p>
+      <p>&ldquo;If that allows Westpac to release customer features faster without increasing risk, that's measurable business value.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Deeper backup &mdash; if they push past the prepared answers</h3>
+  <p>These aren't scripted answers, they're depth you can go to if a technical interviewer probes further. Don't volunteer them.</p>
+
+  <details class="drill">
+    <summary>RAG &mdash; where do real systems actually fail?</summary>
+    <div class="inner">
+      <div class="say" style="margin-top:0">
+        <p>&ldquo;In my experience, RAG problems are often retrieval problems rather than generation problems. If you retrieve the wrong context, the model can't produce a reliable answer.&rdquo;</p>
+        <p>&ldquo;The main issues I look for are poor chunking, weak retrieval, stale or conflicting information, and access control.&rdquo;</p>
+        <p>&ldquo;For enterprise use, I prefer hybrid retrieval &mdash; semantic and keyword search with reranking &mdash; because exact terms can be important.&rdquo;</p>
+        <p>&ldquo;I also make sure access controls are applied during retrieval, not afterwards, and that the system can abstain when it doesn't have enough reliable information.&rdquo;</p>
+        <p>&ldquo;For GraphRAG, I use it when relationships and multi-hop reasoning genuinely add value, rather than making it the default.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they probe:</b> &ldquo;what do you mean by access control during retrieval?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;If a user isn't authorised to see a document, that document shouldn't be retrieved into the model context in the first place. Filtering the answer afterwards is too late because the model has already seen the information.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they ask:</b> &ldquo;when would you use GraphRAG?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;When the answer depends on relationships across multiple entities or documents &mdash; for example understanding relationships between policies, products, customers or controls. For straightforward document retrieval, standard RAG is usually simpler and more cost-effective.&rdquo;</p>
+      </div>
+      <p class="note" style="margin-top:16px"><b>Remember just the chain:</b> Retrieval &rarr; Chunking &rarr; Hybrid search &rarr; Freshness &rarr; Access control &rarr; Abstention &rarr; GraphRAG only when needed.</p>
+    </div>
+  </details>
+
+  <details class="drill">
+    <summary>Self-hosted open-weight models vs. hosted APIs</summary>
+    <div class="inner">
+      <div class="say" style="margin-top:0">
+        <p>&ldquo;I'd choose between hosted and self-hosted models based on capability, data requirements, cost, control and operational complexity.&rdquo;</p>
+        <p>&ldquo;<b>Hosted APIs</b> usually provide stronger frontier models and are much easier to operate, but you need to consider data residency, vendor dependency and usage-based cost.&rdquo;</p>
+        <p>&ldquo;<b>Self-hosted models</b> give you greater control over data, model versions and deployment, which can be important for privacy and auditability. But they also introduce significant infrastructure and operational overhead.&rdquo;</p>
+        <p>&ldquo;So I wouldn't make it an enterprise-wide either-or decision. I'd choose the right model and deployment approach for each workload.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they ask:</b> &ldquo;when would you self-host?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;When data sensitivity, regulatory requirements, model-version control or sustained high utilisation justify the additional operational complexity.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they ask:</b> &ldquo;when would you use hosted APIs?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;When we need frontier capability, faster time-to-market and don't have a requirement that justifies operating the model ourselves.&rdquo;</p>
+      </div>
+      <p class="note" style="margin-top:16px"><b>Remember just the chain:</b> Capability &rarr; Data &rarr; Cost &rarr; Control &rarr; Operations.</p>
+    </div>
+  </details>
+
+  <details class="drill">
+    <summary>Cost control on an AI platform</summary>
+    <div class="inner">
+      <div class="say" style="margin-top:0">
+        <p>&ldquo;I'd measure cost per successful task rather than cost per token, because a cheaper model that fails and escalates to a human isn't actually cheaper.&rdquo;</p>
+        <p>&ldquo;I'd also attribute cost to each use case and owner from the beginning, because unattributed spend never gets optimised.&rdquo;</p>
+        <p>&ldquo;Then I'd manage cost through model routing, caching, keeping the context size under control, and setting budgets and limits at the gateway.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they ask:</b> &ldquo;what do you mean by routing?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;Use a smaller, cheaper model for simpler tasks and escalate to a larger model only when needed &mdash; for example when confidence is low or validation fails. Most traffic is straightforward.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they ask:</b> &ldquo;how do you prevent runaway cost?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;Budgets, usage limits and alerts at the gateway, with hard caps per use case. Agentic workflows can loop, so limits on steps and spend matter.&rdquo;</p>
+      </div>
+      <p class="note" style="margin-top:16px"><b>Remember just the chain:</b> Cost per task &rarr; Attribution &rarr; Routing &rarr; Caching &rarr; Context size &rarr; Budgets.</p>
+    </div>
+  </details>
+
+  <details class="drill">
+    <summary>AI-specific threat model</summary>
+    <div class="inner">
+      <div class="say" style="margin-top:0">
+        <p>&ldquo;AI systems introduce some additional security risks beyond traditional applications.&rdquo;</p>
+        <p>&ldquo;The main ones I look at are <b>prompt injection, data leakage, excessive agent permissions, insecure AI-generated outputs, supply-chain risks and uncontrolled cost or resource consumption</b>.&rdquo;</p>
+        <p>&ldquo;I address these through least-privilege access, strong data controls, validation of AI outputs, approved models and dependencies, monitoring and appropriate human approval for high-risk actions.&rdquo;</p>
+        <p>&ldquo;I'd also align the threat model with frameworks such as the OWASP Top 10 for LLM applications.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they ask:</b> &ldquo;what is prompt injection?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;It's when malicious instructions in a user prompt, retrieved document or tool output try to manipulate the model into ignoring its intended instructions or taking an inappropriate action.&rdquo;</p>
+      </div>
+      <p class="note"><b>If they ask:</b> &ldquo;how do you protect an agent?&rdquo;</p>
+      <div class="say">
+        <p>&ldquo;I assume model output is untrusted. I restrict the agent's tools and permissions, validate outputs before consequential actions, and require human approval where the risk is high.&rdquo;</p>
+      </div>
+      <p class="note" style="margin-top:16px"><b>Remember just the chain:</b> Injection &rarr; Data leakage &rarr; Excessive permissions &rarr; Unsafe output &rarr; Supply chain &rarr; Cost abuse.</p>
+    </div>
+  </details>
+
+  <details class="drill">
+    <summary>Australian regulatory context &mdash; verify before quoting specifics</summary>
+    <div class="inner">
+      <ul>
+        <li><strong>APRA CPS 230 (operational risk management)</strong> &mdash; critical operations, tolerance levels, material service provider management. A model provider serving a critical operation is a service-provider dependency.</li>
+        <li><strong>APRA CPS 234 (information security)</strong> &mdash; security capability, controls and testing, including third parties.</li>
+        <li><strong>Privacy Act &amp; Australian Privacy Principles</strong> &mdash; personal information in prompts, logs and derived artefacts. Embeddings derived from personal information may themselves constitute personal information depending on re-identifiability; treat that as a question to settle with Privacy rather than a settled rule you assert.</li>
+        <li><strong>ASIC / financial advice boundaries</strong> &mdash; a customer-facing model drifting from information into personal advice is a compliance event, which is why regulated-advice detection belongs in the guardrail layer.</li>
+        <li><strong>Australia's national AI policy settings</strong> &mdash; this area has moved and is still moving. <em class="fill">Check the current position before the interview and don't name a specific standard or framework unless you've confirmed it's current.</em> The safe framing is directional: obligations for higher-risk AI uses are tightening, and designing for evidence and human oversight now is cheaper than retrofitting later.</li>
+        <li><strong>Model risk management practice</strong> &mdash; inventory, tiering by materiality, validation, ongoing monitoring, a named accountable owner per use case.</li>
+      </ul>
+      <p>Don't recite these unprompted. Use them only if governance depth is being tested, and frame as design inputs rather than a compliance list.</p>
+    </div>
+  </details>
+
+  <h3>Lines worth landing</h3>
+  <div class="listbox hi">
+    <ul>
+      <li>&ldquo;The goal is to make the compliant path the easiest and fastest path.&rdquo; <span style="color:var(--ink-3)">(Q64)</span></li>
+      <li>&ldquo;The Model Gateway manages access to models, while the AI Runtime manages how those models are used within the application workflow.&rdquo; <span style="color:var(--ink-3)">(Q49)</span></li>
+      <li>&ldquo;AI should enhance the pipeline, not bypass its controls.&rdquo; <span style="color:var(--ink-3)">(Q57)</span></li>
+      <li>&ldquo;AI can assist and make recommendations, but humans remain accountable.&rdquo; <span style="color:var(--ink-3)">(Q34)</span></li>
+      <li>&ldquo;The goal is to show that AI improves engineering outcomes, not simply that more AI is being used.&rdquo; <span style="color:var(--ink-3)">(Q36)</span></li>
+      <li>&ldquo;This makes it easier for teams to build AI solutions that are compliant by default.&rdquo; <span style="color:var(--ink-3)">(Q63)</span></li>
+      <li>&ldquo;The key is making the shared platform easy to use, so teams naturally want to adopt it.&rdquo; <span style="color:var(--ink-3)">(Q41)</span></li>
+      <li>&ldquo;The goal is to make the secure and proven approach the easiest one for engineers to use.&rdquo; <span style="color:var(--ink-3)">(Q38)</span></li>
+      <li>&ldquo;What happened, why it happened and who approved it.&rdquo; <span style="color:var(--ink-3)">(Q67)</span></li>
+      <li>&ldquo;Once engineers see that it genuinely improves their work, adoption becomes much easier.&rdquo; <span style="color:var(--ink-3)">(Q28)</span></li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════ DEEP DIVES ══════════════════════════════ -->
+<section class="panel" id="p-deepdives" role="tabpanel" aria-labelledby="tab-deepdives" tabindex="0" hidden>
+
+  <h2>Experience Deep Dives</h2>
+  <p class="lead">Your resume makes very specific claims &mdash; 70+ organisation, $20M+ investment, $50M+ savings, 30+ engineering teams, 10&times; throughput, 99.999% availability, four enterprise platforms. Assume a strong interviewer may pick any of them.</p>
+
+  <p class="note">Numbered <b>D1&ndash;D32</b> so they don't collide with the Q-numbers in the other tabs.</p>
+
+  <h3>Enterprise Inventory</h3>
+
+  <div class="q">
+    <span class="tag">D1 &middot; Enterprise Inventory</span>
+    <p class="ask">Tell me about the Enterprise Inventory Platform.</p>
+    <div class="say">
+      <p>&ldquo;Telstra had fragmented legacy inventory capabilities that made service delivery complex and slow.&rdquo;</p>
+      <p>&ldquo;I led the strategy, architecture and delivery of a modern API-first, multi-tenant Enterprise Inventory Platform.&rdquo;</p>
+      <p>&ldquo;It became a reusable enterprise capability supporting automation and Telstra's autonomous network strategy.&rdquo;</p>
+      <p>&ldquo;The transformation generated more than $50 million in cost savings and reduced service delivery from 12&ndash;18 months to around one month.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D2 &middot; $50M savings</span>
+    <p class="ask">How did the Enterprise Inventory Platform generate more than $50M in savings?</p>
+    <div class="say">
+      <p>&ldquo;The savings came from replacing fragmented legacy and vendor-dependent capabilities with a strategic in-house platform, reducing technology and operational costs and significantly improving automation.&rdquo;</p>
+      <p>&ldquo;It also reduced service delivery from 12&ndash;18 months to around one month.&rdquo;</p>
+      <p>&ldquo;The $50 million figure represented the broader transformation business case and realised savings.&rdquo;</p>
+    </div>
+    <p class="note"><b>Careful here.</b> The resume states the outcome but doesn't break down the $50M calculation. If they ask for the exact financial breakdown, give only figures you genuinely remember.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D3 &middot; Build vs Buy</span>
+    <p class="ask">Why did you build the platform rather than extend the existing vendor solution?</p>
+    <div class="say">
+      <p>&ldquo;Some stakeholders preferred extending the existing vendor contract because it was seen as the faster and lower-risk option.&rdquo;</p>
+      <p>&ldquo;I led the technical assessment comparing the vendor solution with building in-house across cost, scalability, integration, flexibility and long-term strategic value.&rdquo;</p>
+      <p>&ldquo;Based on that assessment, we agreed to build the platform in-house.&rdquo;</p>
+      <p>&ldquo;That decision ultimately contributed to more than $50 million in savings and gave us greater control over the platform.&rdquo;</p>
+    </div>
+    <p class="note"><b>Near-certain follow-up:</b> &ldquo;if the vendor option was faster and lower risk initially, how did you convince the stakeholders?&rdquo;</p>
+    <div class="say">
+      <p>&ldquo;I didn't frame it as technology preference. I made the long-term trade-offs visible &mdash; total cost, scalability, integration constraints, vendor dependency and strategic flexibility &mdash; and compared those against the short-term delivery benefit. That allowed the decision to be made on evidence rather than preference.&rdquo;</p>
+    </div>
+    <p class="note">This is the same story as Q21a in the Behavioural tab &mdash; there it answers &ldquo;difficult stakeholder disagreement&rdquo;, here it answers the architecture decision. Same facts, different emphasis.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D4 &middot; 12&ndash;18 months &rarr; 1 month</span>
+    <p class="ask">How did you reduce service delivery from 12&ndash;18 months to around one month?</p>
+    <div class="say">
+      <p>&ldquo;The legacy environment had fragmented systems, manual processes and dependencies that made introducing new services very slow.&rdquo;</p>
+      <p>&ldquo;We moved to reusable platform capabilities, API-first integration and greater automation.&rdquo;</p>
+      <p>&ldquo;That removed a lot of the manual integration and provisioning work and allowed new services to use standardised capabilities rather than building everything from scratch.&rdquo;</p>
+    </div>
+    <p class="note">The result is documented; the precise causal breakdown should reflect what you actually remember.</p>
+  </div>
+
+  <h3>Internal Developer Platform</h3>
+
+  <div class="q">
+    <span class="tag">D5 &middot; IDP</span>
+    <p class="ask">Tell me about the Internal Developer Platform.</p>
+    <div class="say">
+      <p>&ldquo;We had more than 30 engineering teams dealing with common platform and delivery challenges.&rdquo;</p>
+      <p>&ldquo;I established an Internal Developer Platform operating model that provided reusable capabilities, engineering standards, developer self-service and secure delivery.&rdquo;</p>
+      <p>&ldquo;The goal was to reduce repeated work and allow engineering teams to focus more on building their products.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D6 &middot; Why an IDP</span>
+    <p class="ask">Why did you need an Internal Developer Platform?</p>
+    <div class="say">
+      <p>&ldquo;We had multiple engineering teams repeatedly solving the same platform, provisioning, CI/CD and security problems.&rdquo;</p>
+      <p>&ldquo;That created duplication and slowed delivery.&rdquo;</p>
+      <p>&ldquo;The IDP provided reusable capabilities and self-service so teams could follow standard engineering patterns without rebuilding the underlying platform capability.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D7 &middot; 30+ teams</span>
+    <p class="ask">How did you get more than 30 engineering teams to adopt the platform?</p>
+    <div class="say">
+      <p>&ldquo;We treated engineering teams as customers.&rdquo;</p>
+      <p>&ldquo;We focused on common pain points, provided reusable capabilities and self-service, and established engineering standards around them.&rdquo;</p>
+      <p>&ldquo;The key was making the platform easier to use than teams building those capabilities themselves.&rdquo;</p>
+    </div>
+    <p class="note">The resume establishes the 30+ team scale but not the detailed adoption process &mdash; keep this at the level you can substantiate.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D8 &middot; Golden paths</span>
+    <p class="ask">What did a golden path look like in your developer platform?</p>
+    <div class="say">
+      <p>&ldquo;A golden path gave engineers a standard way to create and deliver a service using approved architecture, CI/CD, security and platform patterns.&rdquo;</p>
+      <p>&ldquo;Rather than reading multiple standards and manually integrating everything, the platform automated much of that through templates and self-service.&rdquo;</p>
+    </div>
+    <p class="note">Only name Backstage, Terraform, Kubernetes, OPA, GitHub/GitLab and similar <b>if they were actually part of the implementation you're describing</b>. Naming a tool you didn't use invites a follow-up you can't answer.</p>
+  </div>
+
+  <h3>Workflow Orchestration</h3>
+
+  <div class="q">
+    <span class="tag">D9 &middot; Orchestration</span>
+    <p class="ask">Tell me about the Enterprise Workflow Orchestration Platform.</p>
+    <div class="say">
+      <p>&ldquo;It was a reusable enterprise orchestration capability for coordinating complex service workflows across multiple systems.&rdquo;</p>
+      <p>&ldquo;Rather than embedding orchestration logic independently into different applications, we provided a common platform capability.&rdquo;</p>
+      <p>&ldquo;I led its delivery, and the platform improved transaction throughput by up to 10 times.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D10 &middot; 10&times; throughput</span>
+    <p class="ask">How did you achieve the 10&times; throughput improvement?</p>
+    <div class="say">
+      <p>&ldquo;We improved throughput through architecture and performance optimisation &mdash; reducing processing bottlenecks, improving how workflows interacted with downstream services, increasing parallelism where appropriate and scaling the platform horizontally.&rdquo;</p>
+      <p>&ldquo;We used performance and load testing to identify bottlenecks and iteratively optimise them.&rdquo;</p>
+      <p>&ldquo;Together, those changes increased transaction-processing capacity by up to 10 times.&rdquo;</p>
+    </div>
+    <p class="note"><b>If they want technical detail,</b> the four mechanisms:</p>
+    <div class="cols">
+      <div class="listbox">
+        <h4>1 &middot; Asynchronous processing</h4>
+        <p style="margin:0;font-size:14px">&ldquo;Where possible, we reduced blocking synchronous processing and used asynchronous or event-driven patterns so workflows weren't waiting unnecessarily on downstream operations.&rdquo;</p>
+      </div>
+      <div class="listbox">
+        <h4>2 &middot; Horizontal scaling</h4>
+        <p style="margin:0;font-size:14px">&ldquo;We designed services so processing capacity could scale horizontally rather than depending on a single processing instance.&rdquo;</p>
+      </div>
+      <div class="listbox">
+        <h4>3 &middot; Bottleneck optimisation</h4>
+        <p style="margin:0;font-size:14px">&ldquo;We used load and performance testing to identify bottlenecks across application processing, database access and downstream integrations, and optimised them iteratively.&rdquo;</p>
+      </div>
+      <div class="listbox">
+        <h4>4 &middot; Resilience</h4>
+        <p style="margin:0;font-size:14px">&ldquo;We also designed for retries, timeouts and failure isolation so downstream problems didn't unnecessarily block overall workflow processing.&rdquo;</p>
+      </div>
+    </div>
+    <p class="note">The resume supports the 10&times; result but not the specific mechanisms &mdash; adjust these to the actual implementation you remember.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D11 &middot; Architecture judgement</span>
+    <p class="ask">Why have a central orchestration platform rather than putting the logic into individual services?</p>
+    <div class="say">
+      <p>&ldquo;For simple interactions, services can coordinate directly.&rdquo;</p>
+      <p>&ldquo;But for long-running enterprise workflows involving multiple systems, retries, failures and state transitions, a reusable orchestration capability gives better visibility and consistency.&rdquo;</p>
+      <p>&ldquo;It also avoids every product team implementing its own orchestration logic.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Enterprise AI Platform &mdash; Telstra</h3>
+
+  <div class="q">
+    <span class="tag">D12 &middot; Telstra AI platform</span>
+    <p class="ask">Tell me about the Enterprise AI Platform you established at Telstra.</p>
+    <div class="say">
+      <p>&ldquo;The objective was to provide reusable AI capabilities rather than having individual teams build their own AI integrations.&rdquo;</p>
+      <p>&ldquo;The platform provided shared AI services, model serving, governance, developer enablement and enterprise standards.&rdquo;</p>
+      <p>&ldquo;The principle was similar to the Internal Developer Platform &mdash; centralise the common capabilities and controls while allowing teams to own their use cases.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Intellivetrix &mdash; current role</h3>
+
+  <div class="q">
+    <span class="tag">D13 &middot; Current role</span>
+    <p class="ask">What exactly are you doing at Intellivetrix?</p>
+    <div class="say">
+      <p>&ldquo;My role is focused on scaling enterprise AI capability.&rdquo;</p>
+      <p>&ldquo;I define AI platform strategy and architecture, establish governance and operating models, and build reusable capabilities that product and engineering teams can use to develop AI solutions.&rdquo;</p>
+      <p>&ldquo;That includes AI Runtime, Model Gateway, Enterprise AI SDK, evaluation, observability and LLMOps.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D14 &middot; Personal contribution</span>
+    <p class="ask">What did you personally design or implement versus what did the team build?</p>
+    <div class="say">
+      <p>&ldquo;I personally work at the architecture, design, prototyping and reference-implementation level.&rdquo;</p>
+      <p>&ldquo;For the Enterprise AI Platform, I defined the architecture and implemented reference capabilities around the AI Runtime, Model Gateway and Enterprise AI SDK.&rdquo;</p>
+      <p>&ldquo;My role isn't to be the full-time production developer. I validate the architecture through implementation and then enable engineering teams to take production ownership.&rdquo;</p>
+    </div>
+    <p class="note"><b>Important question</b> &mdash; the resume says &ldquo;designed and delivered&rdquo; in one place and &ldquo;architected and implemented&rdquo; in another, so an interviewer may test where the line actually sits. Say the second paragraph exactly like that <b>only if it accurately reflects what you personally implemented</b>.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D15 &middot; Architecture</span>
+    <p class="ask">Why separate the Model Gateway, AI Runtime and Enterprise AI SDK?</p>
+    <div class="say">
+      <p>&ldquo;They solve different problems.&rdquo;</p>
+      <p>&ldquo;The <b>Model Gateway</b> provides controlled access to models and providers.&rdquo;</p>
+      <p>&ldquo;The <b>AI Runtime</b> manages the application workflow around those models &mdash; things like retrieval, agents, tools, guardrails and evaluation.&rdquo;</p>
+      <p>&ldquo;The <b>SDK</b> gives developers a simple and consistent way to consume those enterprise capabilities.&rdquo;</p>
+      <p>&ldquo;Together they separate provider access, runtime orchestration and developer experience.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Project Synapse &amp; RAG</h3>
+
+  <div class="q">
+    <span class="tag">D16 &middot; Project Synapse</span>
+    <p class="ask">Tell me about Project Synapse.</p>
+    <div class="say">
+      <p>&ldquo;Project Synapse is an enterprise RAG reference implementation I built to compare Vector RAG and GraphRAG approaches.&rdquo;</p>
+      <p>&ldquo;It includes knowledge graphs, retrieval orchestration, agent workflows, evaluation, benchmarking and observability.&rdquo;</p>
+      <p>&ldquo;The objective was to understand where each retrieval architecture works well and how to evaluate them systematically rather than choosing an approach based on hype.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D17 &middot; Retrieval choice</span>
+    <p class="ask">When would you use Vector RAG versus GraphRAG?</p>
+    <div class="say">
+      <p>&ldquo;For straightforward semantic document retrieval, Vector RAG is usually simpler and more cost-effective.&rdquo;</p>
+      <p>&ldquo;GraphRAG becomes useful when relationships between entities or information across multiple documents are important to answering the question.&rdquo;</p>
+      <p>&ldquo;I wouldn't use GraphRAG by default because it introduces additional complexity and maintenance.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D18 &middot; Failure modes</span>
+    <p class="ask">Where do RAG systems actually fail?</p>
+    <div class="say">
+      <p>&ldquo;Often the problem is retrieval rather than generation.&rdquo;</p>
+      <p>&ldquo;I look at poor chunking, weak retrieval, stale or conflicting information, access controls and whether the system can abstain when it doesn't have enough reliable context.&rdquo;</p>
+      <p>&ldquo;In enterprise environments, retrieval permissions are particularly important because unauthorised information shouldn't enter the model context in the first place.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Multi-agent code review</h3>
+
+  <div class="q">
+    <span class="tag">D19 &middot; The system</span>
+    <p class="ask">Tell me about the multi-agent code-review system.</p>
+    <div class="say">
+      <p>&ldquo;I designed and implemented it as a reference implementation for governed agentic engineering.&rdquo;</p>
+      <p>&ldquo;It uses specialised agents to review different aspects of code, orchestrated through LangGraph with MCP for tool integration.&rdquo;</p>
+      <p>&ldquo;I incorporated human-in-the-loop governance, memory, self-correction, evaluation and observability.&rdquo;</p>
+      <p>&ldquo;The objective was to demonstrate how agentic workflows can be implemented safely and consistently in an enterprise environment.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D20 &middot; Design rationale</span>
+    <p class="ask">Why use multiple agents instead of one LLM?</p>
+    <div class="say">
+      <p>&ldquo;The idea was to separate responsibilities rather than asking one model to perform every type of review.&rdquo;</p>
+      <p>&ldquo;Different agents can focus on different concerns and challenge each other's findings.&rdquo;</p>
+      <p>&ldquo;The orchestration layer then manages the workflow, evaluation and human review.&rdquo;</p>
+      <p>&ldquo;I wouldn't use multiple agents where a simpler workflow is sufficient &mdash; the additional complexity needs to provide value.&rdquo;</p>
+    </div>
+    <p class="note">That last sentence is important. It shows you're not agentic-AI-for-everything.</p>
+  </div>
+
+  <h3>AI inference benchmark</h3>
+
+  <div class="q">
+    <span class="tag">D21 &middot; The benchmark</span>
+    <p class="ask">What is the Enterprise AI Inference Platform Benchmark?</p>
+    <div class="say">
+      <p>&ldquo;I designed it as a reusable framework for comparing commercial and self-hosted LLM inference platforms.&rdquo;</p>
+      <p>&ldquo;Rather than selecting a platform based only on model quality, it allows engineering teams to compare deployment architectures and standardise technology selection.&rdquo;</p>
+      <p>&ldquo;The broader objective is evidence-based platform selection.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D22 &middot; Deployment choice</span>
+    <p class="ask">How would you decide between hosted APIs and self-hosted models?</p>
+    <div class="say">
+      <p>&ldquo;I'd look at capability, data requirements, cost, control and operational complexity.&rdquo;</p>
+      <p>&ldquo;Hosted APIs usually give faster access to frontier capabilities with lower operational overhead.&rdquo;</p>
+      <p>&ldquo;Self-hosting provides more control over data, model versions and deployment but creates greater infrastructure and operational responsibility.&rdquo;</p>
+      <p>&ldquo;I'd choose based on the workload rather than having one enterprise-wide answer.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Leadership &amp; scale claims</h3>
+
+  <div class="q">
+    <span class="tag">D23 &middot; $20M+</span>
+    <p class="ask">What does &ldquo;governed $20M+ in technology investment&rdquo; actually mean?</p>
+    <div class="say">
+      <p>&ldquo;I was responsible for technology investment across a portfolio of platform, automation and AI initiatives.&rdquo;</p>
+      <p>&ldquo;That included prioritising investment, reviewing technology and architecture decisions, Build vs Buy, delivery progress, risks and vendors.&rdquo;</p>
+      <p>&ldquo;My role was to make sure we were investing in the right areas, aligned with our technology strategy, and delivering the expected outcomes.&rdquo;</p>
+    </div>
+    <p class="note">Expect this one. &ldquo;Governed&rdquo; is the kind of verb interviewers test &mdash; be ready to say which decisions were actually yours.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D24 &middot; 70+ organisation</span>
+    <p class="ask">How was the 70+ organisation structured?</p>
+    <div class="say">
+      <p>&ldquo;It was a cross-functional organisation including managers, architects, engineers, DevOps, testers and delivery professionals.&rdquo;</p>
+      <p>&ldquo;I had managers and technical leaders responsible for different areas.&rdquo;</p>
+      <p>&ldquo;My role was to set direction and priorities, develop the leaders, remove blockers and make sure the teams were delivering effectively.&rdquo;</p>
+    </div>
+    <p class="note">The resume supports the 70+ organisation but not the detailed reporting structure &mdash; be ready for &ldquo;how many direct reports?&rdquo;</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D25 &middot; Four platforms</span>
+    <p class="ask">You say you led four strategic enterprise platforms. What were they?</p>
+    <div class="say">
+      <p>&ldquo;Enterprise Inventory, Workflow Orchestration, the Internal Developer Platform and Enterprise AI.&rdquo;</p>
+      <p>&ldquo;They solved different problems, but there was a common philosophy: provide reusable enterprise capabilities rather than repeatedly solving the same problem within individual product teams.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Reliability &amp; operations</h3>
+
+  <div class="q">
+    <span class="tag">D26 &middot; 99.999%</span>
+    <p class="ask">How did you achieve 99.999% availability?</p>
+    <div class="say">
+      <p>&ldquo;High availability came from designing resilience into both the architecture and operations.&rdquo;</p>
+      <p>&ldquo;That included redundancy, failure isolation, automated recovery, strong monitoring and observability, disciplined change management and operational readiness.&rdquo;</p>
+      <p>&ldquo;We also treated incidents as learning opportunities and continuously improved the platform based on failure patterns.&rdquo;</p>
+    </div>
+    <p class="note">Five nines is roughly five minutes of downtime a year &mdash; a precise claim, so expect a precise follow-up. Add specific technologies and mechanisms only where you actually used them.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">D27 &middot; SRE</span>
+    <p class="ask">What does SRE mean to you as an Engineering Manager?</p>
+    <div class="say">
+      <p>&ldquo;SRE is about making reliability an engineering discipline rather than only an operations responsibility.&rdquo;</p>
+      <p>&ldquo;That means clear service objectives, observability, automation, incident management and reducing operational toil.&rdquo;</p>
+      <p>&ldquo;Engineering teams should own their services through production, with reliability designed into the system.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Research</h3>
+
+  <div class="q">
+    <span class="tag">D28 &middot; Motivation</span>
+    <p class="ask">Why are you doing AI architecture research alongside your industry work?</p>
+    <div class="say">
+      <p>&ldquo;The research extends problems I've been dealing with in practice.&rdquo;</p>
+      <p>&ldquo;As AI systems become more agentic, decision-making is distributed across models, software, rules, tools and humans.&rdquo;</p>
+      <p>&ldquo;I'm interested in how architecture makes those responsibilities, controls, evaluation and traceability explicit.&rdquo;</p>
+      <p>&ldquo;It complements my industry work rather than being separate from it.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D29 &middot; Distributed reasoning</span>
+    <p class="ask">What do you mean by distributed reasoning?</p>
+    <div class="say">
+      <p>&ldquo;In traditional systems, important decision logic is often relatively explicit in code or rules.&rdquo;</p>
+      <p>&ldquo;In AI-native systems, a decision may emerge from several components &mdash; models, retrieval, agents, tools, deterministic rules and human approvals.&rdquo;</p>
+      <p>&ldquo;I use distributed reasoning to describe that architectural reality and look at how we maintain governance, accountability and traceability across it.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D30 &middot; Evaluation research</span>
+    <p class="ask">What is your multi-dimensional AI evaluation framework about?</p>
+    <div class="say">
+      <p>&ldquo;The basic idea is that model accuracy alone isn't enough to determine whether an enterprise AI system is ready for production.&rdquo;</p>
+      <p>&ldquo;We also need to evaluate the broader system &mdash; things like reliability, safety, governance, operational behaviour and other enterprise-readiness characteristics.&rdquo;</p>
+      <p>&ldquo;The research looks at evaluation at system level rather than only model level.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Earlier career</h3>
+
+  <div class="q">
+    <span class="tag">D31 &middot; Engineering foundation</span>
+    <p class="ask">You haven't been a production developer recently. How strong is your software engineering foundation?</p>
+    <div class="say">
+      <p>&ldquo;I started my career in software engineering at Ericsson and Motorola and then moved through technical solution leadership, architecture and engineering leadership.&rdquo;</p>
+      <p>&ldquo;So while I'm not a full-time production developer today, my leadership is grounded in software engineering and distributed systems.&rdquo;</p>
+      <p>&ldquo;I remain hands-on through architecture, design, prototyping and reference implementations.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">D32 &middot; Operations</span>
+    <p class="ask">What operational experience do you have?</p>
+    <div class="say">
+      <p>&ldquo;I've led both engineering and production operations.&rdquo;</p>
+      <p>&ldquo;At Telstra, I managed services and platform operations for strategic government and enterprise customers, with responsibility for service continuity and operational resilience.&rdquo;</p>
+      <p>&ldquo;I've also led mission-critical platforms with 99.999% availability, so I understand both building platforms and operating them reliably in production.&rdquo;</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════ WESTPAC & ROLE ══════════════════════════════ -->
+<section class="panel" id="p-westpac" role="tabpanel" aria-labelledby="tab-westpac" tabindex="0" hidden>
+
+  <h2>Westpac &amp; Role</h2>
+  <h3>One answer per value</h3>
+  <p>Each ends by saying what the value means to you &mdash; that's what turns a story into a values answer.</p>
+
+  <div class="q">
+    <span class="tag">W1a &middot; Always deliver, safely</span>
+    <p class="ask">Tell me about a time you demonstrated &ldquo;always deliver, safely&rdquo;.</p>
+    <div class="say">
+      <p>&ldquo;At Telstra, I led mission-critical enterprise platforms where we needed to deliver quickly without compromising reliability or security.&rdquo;</p>
+      <p>&ldquo;I made sure quality, security, testing and operational controls were built into the engineering process rather than added at the end.&rdquo;</p>
+      <p>&ldquo;That allowed us to improve delivery while maintaining very high availability.&rdquo;</p>
+      <p>&ldquo;For me, delivering safely means <b>moving fast without compromising engineering quality or operational resilience</b>.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W1b &middot; Make an impact</span>
+    <p class="ask">Tell me about a time you demonstrated &ldquo;make an impact&rdquo;.</p>
+    <div class="say">
+      <p>&ldquo;A good example is the Enterprise Inventory transformation at Telstra.&rdquo;</p>
+      <p>&ldquo;We had fragmented legacy systems that made service delivery expensive and slow.&rdquo;</p>
+      <p>&ldquo;I led the strategy, architecture and delivery of a new platform built in-house.&rdquo;</p>
+      <p>&ldquo;It delivered <b>more than $50 million in savings</b> and reduced service delivery from <b>12&ndash;18 months to around one month</b>.&rdquo;</p>
+      <p>&ldquo;For me, making an impact means <b>connecting engineering work to measurable business outcomes</b>.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W1c &middot; Own it</span>
+    <p class="ask">Tell me about a time you demonstrated &ldquo;own it&rdquo;.</p>
+    <div class="say">
+      <p>&ldquo;At Telstra, I led a Build-vs-Buy decision where some stakeholders preferred continuing with the existing vendor.&rdquo;</p>
+      <p>&ldquo;I led the assessment, made the cost, risk and long-term trade-offs clear, and recommended building the platform in-house.&rdquo;</p>
+      <p>&ldquo;We agreed on that direction, and I then helped lead it through delivery.&rdquo;</p>
+      <p>&ldquo;For me, owning it means <b>being accountable for the decision and following it through to the outcome</b>.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="cols3">
+    <div class="domain">
+      <span class="n">HOOK 1</span>
+      <h4>Deliver safely</h4>
+      <p class="ask2" style="margin:0">Speed + quality + resilience</p>
+    </div>
+    <div class="domain">
+      <span class="n">HOOK 2</span>
+      <h4>Make an impact</h4>
+      <p class="ask2" style="margin:0">$50M+ &middot; 12&ndash;18 months &rarr; 1 month</p>
+    </div>
+    <div class="domain">
+      <span class="n">HOOK 3</span>
+      <h4>Own it</h4>
+      <p class="ask2" style="margin:0">Make the decision + follow through</p>
+    </div>
+  </div>
+
+  <h3>The two other questions worth adding</h3>
+
+  <div class="q">
+    <span class="tag">W2 &middot; Customer</span>
+    <p class="ask">Who is the customer for this role, and how would you create value for them?</p>
+    <div class="say">
+      <p>&ldquo;I see the immediate customers as Westpac's engineering and product teams. My role is to make it easier for them to use AI safely and effectively through reusable capabilities, engineering workflows and golden paths.&rdquo;</p>
+      <p>&ldquo;But ultimately the customer is Westpac's banking customer. If we improve engineering productivity, quality and time-to-market, that should translate into faster delivery, more reliable services and better customer experiences.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W3 &middot; Capability gap</span>
+    <p class="ask">What is a capability gap you have for this role, and how would you address it?</p>
+    <div class="say">
+      <p>&ldquo;One area I'd need to build further is deep banking-domain knowledge. I've worked extensively in large, complex and regulated enterprise environments, but I haven't spent my career inside banking.&rdquo;</p>
+      <p>&ldquo;I'd address that early by working closely with product, risk, security, compliance and engineering leaders to understand Westpac's business processes, regulatory environment and customer priorities.&rdquo;</p>
+      <p>&ldquo;What I bring immediately is the engineering leadership, enterprise platform and AI experience, and I'd combine that with the domain expertise already within Westpac.&rdquo;</p>
+    </div>
+  </div>
+
+  <h3>Two follow-ups to have ready</h3>
+
+  <div class="q">
+    <span class="tag">W4 &middot; Transferability</span>
+    <p class="ask">You haven't worked in banking before. How is your experience transferable to Westpac?</p>
+    <div class="say">
+      <p>&ldquo;The industries are different, but many of the engineering challenges are very similar &mdash; large-scale systems, complex legacy environments, high availability, security, governance, regulatory requirements and large engineering organisations.&rdquo;</p>
+      <p>&ldquo;My experience is in building reusable enterprise capabilities and leading engineering transformation in exactly those kinds of environments.&rdquo;</p>
+    </div>
+    <p class="note">This is the natural partner to W3 &mdash; W3 concedes the gap, W4 shows why it's bridgeable. If you give W3, expect W4 immediately.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">W5 &middot; Career direction</span>
+    <p class="ask">Where does this role fit into your longer-term career goals?</p>
+    <div class="say">
+      <p>&ldquo;I want to continue building my career at the intersection of engineering leadership and enterprise AI. What matters to me is the scale and impact of the opportunity rather than the title, and Westpac gives me the opportunity to help shape AI engineering in a large enterprise environment.&rdquo;</p>
+    </div>
+    <p class="note">Particularly relevant given the Director &rarr; Engineering Manager move. Consistent with Q2a in the Intro tab &mdash; same position, so don't contradict yourself between them.</p>
+  </div>
+
+  <h3>What the guide asks for &mdash; and where it's already covered</h3>
+  <p>Westpac's guide says candidates should understand the business-unit objectives, role remit, required capabilities, motivation, and what success and impact look like. Most of that is already in the pack.</p>
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th>What the guide asks</th><th>Where it lives</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Business-unit priorities</strong></td><td>Your questions to ask them (Q1&ndash;Q2) plus the 90-day plan</td></tr>
+        <tr><td><strong>Role remit</strong></td><td>Q4 &mdash; purpose of the role</td></tr>
+        <tr><td><strong>Required capabilities</strong></td><td>Q5 &mdash; what makes you a strong fit</td></tr>
+        <tr><td><strong>Motivation</strong></td><td>Q2, plus Q2a (title) and Q2b (relocation)</td></tr>
+        <tr><td><strong>Success &amp; impact</strong></td><td>Q9a &mdash; success measures, including business value</td></tr>
+        <tr><td><strong>Behavioural examples</strong></td><td>Behavioural tab, Q11&ndash;Q30</td></tr>
+        <tr><td><strong>STAR stories</strong></td><td>Build vs Buy (Q21a, D3), Enterprise Inventory (Q22, D1&ndash;D4), IDP (Q23, D5&ndash;D8)</td></tr>
+        <tr><td><strong>Questions for the interviewer</strong></td><td>Intro tab &mdash; four, in priority order</td></tr>
+        <tr><td><strong>Values examples</strong></td><td><strong>W1a&ndash;W1c above &mdash; the one genuine gap, now closed</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Standard questions &mdash; keep these conversational</h3>
+  <p>No long STAR answers needed unless they ask for an example. <b>Prioritise W8, W9, W10 and W12</b> &mdash; W6 and W7 are already well covered by your coaching, performance and quality material in the Behavioural tab.</p>
+
+  <div class="q">
+    <span class="tag">W6 &middot; Knowledge sharing</span>
+    <p class="ask">How would you share your knowledge with another team?</p>
+    <div class="say">
+      <p>&ldquo;I'd first understand what they already know, then explain the process using practical examples. I'd let them try it themselves, answer questions and make sure they can use it independently.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W7 &middot; Quality</span>
+    <p class="ask">Someone often makes mistakes. How would you maintain quality?</p>
+    <div class="say">
+      <p>&ldquo;I'd first understand why the mistakes are happening, then provide coaching and clarify expectations. I'd also use reviews, testing and automated controls where possible so quality doesn't depend on one person.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W8 &middot; Satisfaction</span>
+    <p class="ask">What's been most and least satisfying in your work?</p>
+    <div class="say">
+      <p>&ldquo;The most satisfying is building teams and technology capabilities that create measurable impact. The least satisfying is repetitive work or processes that don't add much value &mdash; I usually look for ways to simplify or automate them.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W9 &middot; Goals</span>
+    <p class="ask">What are your short- and long-term goals?</p>
+    <div class="say">
+      <p>&ldquo;In the short term, I want to lead AI engineering at enterprise scale and deliver meaningful outcomes. Longer term, I want to continue growing as a technology and engineering leader focused on AI and transformation.&rdquo;</p>
+    </div>
+    <p class="note">Consistent with W5 and Q2a &mdash; same position on scope over title, so keep them aligned.</p>
+  </div>
+
+  <div class="q">
+    <span class="tag">W10 &middot; Leadership</span>
+    <p class="ask">What makes a good leader?</p>
+    <div class="say">
+      <p>&ldquo;A good leader provides clarity, trust and accountability. They give people autonomy, support their development, remove blockers and create an environment where people feel comfortable speaking up.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W11 &middot; Environment</span>
+    <p class="ask">Describe your ideal working environment.</p>
+    <div class="say">
+      <p>&ldquo;A collaborative environment with clear priorities, strong engineering standards and enough autonomy for people to make decisions and continuously improve.&rdquo;</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="tag">W12 &middot; Natural strength</span>
+    <p class="ask">What's a skill or trait that comes naturally to you?</p>
+    <div class="say">
+      <p>&ldquo;Taking complex technology problems, simplifying them and turning them into a clear strategy and practical path forward.&rdquo;</p>
+    </div>
+  </div>
+
+</section>
+
+<footer class="wrap">
+</footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+  function select(i, focus) {
+    tabs.forEach(function (tab, j) {
+      var on = i === j;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[j].classList.toggle('is-active', on);
+      if (on) { panels[j].removeAttribute('hidden'); } else { panels[j].setAttribute('hidden', ''); }
+    });
+    if (focus) { tabs[i].focus(); }
+    if (history.replaceState) { history.replaceState(null, '', '#' + tabs[i].id.replace(/^tab-/, '')); }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) { return; }
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+  });
+
+  function indexForHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    return tabs.findIndex(function (t) { return t.id === 'tab-' + hash; });
+  }
+  window.addEventListener('hashchange', function () {
+    var i = indexForHash();
+    if (i > -1) { select(i, false); window.scrollTo({ top: 0 }); }
+  });
+  var start = indexForHash();
+  select(start > -1 ? start : 0, false);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+{
+  "env": {
+    "hardware": "Apple M5, 10-core GPU, 24GB unified memory, Metal 4",
+    "mlx_version": "0.32.0",
+    "max_tokens": 512,
+    "reps": 3,
+    "prompts": {
+      "P1_Explain": "Explain Project Synapse architecture.",
+      "P2_Summary": "Summarize Project Synapse in five bullet points.",
+      "P3_Reasoning": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning."
+    },
+    "note": "Both engines int4, Metal GPU. Identical OpenAI-compatible harness."
+  },
+  "mlx": {
+    "llama3.1:8b": {
+      "engine": "MLX",
+      "repo": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "cold_start_s": 3.686030541022774,
+      "http_up_s": 1.0639327500248328,
+      "peak_rss_mb": 1074.078125,
+      "tasks": {
+        "P1_Explain": {
+          "prompt": "Explain Project Synapse architecture.",
+          "ttft_mean": 0.15896179166156799,
+          "ttft_min": 0.12370045797433704,
+          "ttft_max": 0.22765612503280863,
+          "total_mean": 19.886079486013234,
+          "total_min": 19.699765582976397,
+          "total_max": 20.16067762504099,
+          "decode_tps_mean": 25.95564011606643,
+          "out_tokens_mean": 512.0,
+          "words_mean": 366.0,
+          "sample": "Project Synapse is an open-source, cloud-based, and scalable deep learning platform developed by Microsoft. It's designed to simplify the process of building, training, and deploying deep learning models. Here's an overview of its architecture:\n\n**Components:**\n\n1. **Synapse Studio**: This is the primary interface for users to interact with the platform. It provides a web-based environment for building, training, and deploying models.\n2. **Synapse Analytics Engine**: This is the core component that handles the computation-intensive tasks, such as model training and inference. It's built on top of Apache Spark and supports various machine learning frameworks like TensorFlow, PyTorch, and scikit-learn.\n3. **Synapse Data Lake**: This is a cloud-based storage system that allows users to store and manage large datasets. It's built on top of Azure Data Lake Storage (ADLS) and supports various data formats like CSV, JSON, and Parquet.\n4. **Synapse Compute**: This is a managed compute service that provides scalable and on-demand computing resources for model training and inference. It's built on top of Azure Virtual Machines (VMs) and supports various instance types and sizes.\n\n**Architecture:**\n\nHere's a high-level overview of the Project Synapse architecture:\n\n1. **Data Ingestion**: Users upload their datasets to the Synapse Data Lake, which stores the data in a cloud-based storage system.\n2. **Data Processing**: The Synapse Analytics Engine processes the data, which involves tasks like data cleaning, feature engineering, and model training.\n3. **Model Training**: The Synapse Analytics Engine trains the deep learning models using various machine learning frameworks like TensorFlow, PyTorch, and scikit-learn.\n4. **Model Deployment**: The trained models are deployed to the Synapse Compute service, which provides scalable and on-demand computing resources for inference.\n5. **Model Inference**: The deployed models are used for inference, which involves making predictions on new, unseen data.\n\n**Key Features:**\n\n1. **Scalability**: Project Synapse is designed to scale horizontally and vertically, allowing users to easily add or remove computing resources as needed.\n2. **Flexibility**: The platform supports various machine learning frameworks and allows users to choose the best framework for their specific use case.\n3. **Security**: Project Synapse provides robust security features, including data encryption, access controls, and auditing.\n4. **Collaboration**: The platform allows multiple users to collaborate on projects, share datasets, and work together"
+        },
+        "P2_Summary": {
+          "prompt": "Summarize Project Synapse in five bullet points.",
+          "ttft_mean": 0.15929684733661512,
+          "ttft_min": 0.12183437502244487,
+          "ttft_max": 0.2326699999975972,
+          "total_mean": 1.5946949863573536,
+          "total_min": 1.5527148750261404,
+          "total_max": 1.6745036250213161,
+          "decode_tps_mean": 27.17044944095024,
+          "out_tokens_mean": 39.0,
+          "words_mean": 31.0,
+          "sample": "I couldn't find any information on Project Synapse. If you could provide more context or details about Project Synapse, I'll be happy to help you summarize it in five bullet points."
+        },
+        "P3_Reasoning": {
+          "prompt": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.",
+          "ttft_mean": 0.1850581113443089,
+          "ttft_min": 0.14050275000045076,
+          "ttft_max": 0.23293570900568739,
+          "total_mean": 15.40627376397606,
+          "total_min": 15.209417707985267,
+          "total_max": 15.682190666964743,
+          "decode_tps_mean": 25.824974828549305,
+          "out_tokens_mean": 393.0,
+          "words_mean": 313.0,
+          "sample": "I can't provide a complete explanation for why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning. However, I can provide some general information about the two models and their differences.\n\nStateful GraphRAG and Vector RAG are both graph-based models used for multi-hop reasoning tasks, such as question answering and text classification. \n\nStateful GraphRAG is a state-of-the-art model that uses a graph attention mechanism to selectively focus on relevant parts of the input graph. It maintains a state vector that captures the context of the current hop, which is updated based on the attention weights. This allows the model to effectively reason over multiple hops by maintaining a contextualized representation of the input graph.\n\nVector RAG, on the other hand, uses a vector-based attention mechanism to selectively focus on relevant parts of the input graph. It does not maintain a state vector, and instead, uses a fixed-size vector to represent the context of each hop.\n\nThe key difference between the two models is the way they handle context. Stateful GraphRAG maintains a state vector that captures the context of the current hop, which allows it to effectively reason over multiple hops. Vector RAG, on the other hand, uses a fixed-size vector to represent the context of each hop, which may not be sufficient to capture the complex context required for multi-hop reasoning.\n\nIn terms of performance, Stateful GraphRAG has been shown to outperform Vector RAG on several multi-hop reasoning tasks, including question answering and text classification. This is likely due to the ability of Stateful GraphRAG to effectively maintain and update its context over multiple hops, which allows it to better reason over complex input graphs.\n\nHowever, I can't provide a complete explanation for why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning. If you need a detailed explanation, I recommend checking out the original research papers or articles that compare the two models."
+        }
+      },
+      "gpu_metal_peak_mb": 4561.791632
+    },
+    "qwen2.5:7b": {
+      "engine": "MLX",
+      "repo": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "cold_start_s": 4.022151125012897,
+      "http_up_s": 1.0424864999949932,
+      "peak_rss_mb": 1345.375,
+      "tasks": {
+        "P1_Explain": {
+          "prompt": "Explain Project Synapse architecture.",
+          "ttft_mean": 0.17470672231866047,
+          "ttft_min": 0.12703991698799655,
+          "ttft_max": 0.24073070898884907,
+          "total_mean": 18.774075055650126,
+          "total_min": 18.612918916973285,
+          "total_max": 19.034169124963228,
+          "decode_tps_mean": 27.52932199438027,
+          "out_tokens_mean": 512.0,
+          "words_mean": 366.0,
+          "sample": "Project Synapse is a machine learning service offered by Microsoft Azure. It is designed to help developers and data scientists build, train, and deploy machine learning models at scale. The architecture of Project Synapse is quite comprehensive and involves several key components that work together to provide a robust platform for machine learning.\n\n### Key Components of Project Synapse Architecture\n\n1. **Data Ingestion and Storage**:\n   - **Azure Data Lake Storage**: Stores large volumes of data in a scalable and cost-effective manner.\n   - **Azure Blob Storage**: Used for storing large amounts of unstructured data.\n   - **Azure SQL Database**: For structured data storage and management.\n   - **Azure Data Factory**: For data integration and movement, enabling the orchestration of data flows.\n\n2. **Data Processing and Preparation**:\n   - **Azure Databricks**: A collaborative platform for data engineering, data science, and machine learning. It leverages Apache Spark and Scala/Python for processing large datasets.\n   - **Azure Machine Learning Workspaces**: Provides a managed environment for building, training, and deploying machine learning models.\n\n3. **Model Training**:\n   - **Azure Machine Learning**: Offers a comprehensive suite of tools for building, training, and deploying machine learning models. It includes a drag-and-drop interface and a command-line interface.\n   - **AutoML**: Automatically finds the best machine learning model and configuration for a given dataset, reducing the need for manual experimentation.\n\n4. **Model Deployment**:\n   - **Azure Kubernetes Service (AKS)**: For deploying and managing containerized applications, including machine learning models.\n   - **Azure Functions**: For serverless computing, allowing you to run code without provisioning or managing infrastructure.\n   - **Azure App Service**: For hosting web applications and APIs that can serve machine learning models.\n\n5. **Monitoring and Management**:\n   - **Azure Monitor**: For monitoring the performance and health of machine learning models and the infrastructure they run on.\n   - **Azure Log Analytics**: For analyzing logs and monitoring the performance of machine learning models.\n\n6. **Security and Compliance**:\n   - **Azure Active Directory (AD)**: For managing access and authentication.\n   - **Azure Security Center**: For monitoring and managing security across the entire Azure environment.\n\n7. **Collaboration and Governance**:\n   - **Azure DevOps**: For continuous integration and continuous deployment (CI/CD) pipelines, enabling automated testing and deployment of machine learning models.\n   - **Azure Policy**: For defining and enforcing governance policies across the"
+        },
+        "P2_Summary": {
+          "prompt": "Summarize Project Synapse in five bullet points.",
+          "ttft_mean": 0.15811672234364474,
+          "ttft_min": 0.12316683394601569,
+          "ttft_max": 0.22311504103709012,
+          "total_mean": 6.033446291675015,
+          "total_min": 5.959894041996449,
+          "total_max": 6.142142875003628,
+          "decode_tps_mean": 28.084458824730802,
+          "out_tokens_mean": 165.0,
+          "words_mean": 130.0,
+          "sample": "- **AI Research and Development**: Project Synapse is an initiative by Alibaba Cloud focused on advancing AI research and development, aiming to improve the efficiency and effectiveness of AI models.\n- **Innovative AI Models**: It involves the creation and refinement of innovative AI models, including large-scale language models and other advanced AI technologies.\n- **Collaboration and Openness**: The project emphasizes collaboration with academic institutions, research communities, and industry partners to foster an open ecosystem for AI innovation.\n- **Ethical and Responsible AI**: Project Synapse places a strong emphasis on developing AI technologies that are ethical, transparent, and responsible, ensuring they benefit society while minimizing potential risks.\n- **Scalability and Accessibility**: The initiative aims to make advanced AI technologies more scalable and accessible, enabling broader adoption across various industries and applications."
+        },
+        "P3_Reasoning": {
+          "prompt": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.",
+          "ttft_mean": 0.16114651367145902,
+          "ttft_min": 0.12908362498274073,
+          "ttft_max": 0.2248570829979144,
+          "total_mean": 18.804096944339108,
+          "total_min": 18.67533416603692,
+          "total_max": 19.0128488339833,
+          "decode_tps_mean": 27.465769929833588,
+          "out_tokens_mean": 512.0,
+          "words_mean": 389.0,
+          "sample": "Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning due to its ability to maintain and utilize the context of the entire conversation or document over multiple hops, which is crucial for tasks that require understanding and reasoning over multiple pieces of information.\n\n### Key Differences and Advantages:\n\n1. **Context Preservation**:\n   - **Stateful GraphRAG**: Maintains a stateful graph that captures the relationships between different pieces of information. This allows it to keep track of the context and dependencies across multiple hops, ensuring that the reasoning process is coherent and accurate.\n   - **Vector RAG**: Relies on vector embeddings to represent the context. While vector embeddings can capture some relationships, they are often limited by the dimensionality and the complexity of the model, which can lead to loss of context over multiple hops.\n\n2. **Graph Structure**:\n   - **Stateful GraphRAG**: Utilizes a graph structure to represent the relationships between different pieces of information. This graph can be dynamically updated as new information is introduced, allowing for more nuanced and accurate reasoning.\n   - **Vector RAG**: Uses a fixed or dynamically updated vector representation, which may not capture the full complexity of the relationships between different pieces of information.\n\n3. **Dependency Tracking**:\n   - **Stateful GraphRAG**: Can explicitly track dependencies and relationships between different pieces of information, which is crucial for multi-hop reasoning tasks. This allows it to reason about how different pieces of information are related and how they contribute to the overall understanding.\n   - **Vector RAG**: May struggle with tracking dependencies, as vector representations are often agnostic to the specific relationships between pieces of information.\n\n4. **Scalability**:\n   - **Stateful GraphRAG**: Can scale better for complex reasoning tasks that require maintaining a large amount of context. The graph structure can be optimized to handle large datasets and long conversations.\n   - **Vector RAG**: May become less effective as the number of hops increases, as the complexity of the vector space grows and the model may struggle to maintain accurate representations.\n\n5. **Interpretability**:\n   - **Stateful GraphRAG**: Provides more interpretable results, as the graph structure can be visualized and analyzed to understand the reasoning process.\n   - **Vector RAG**: Results are often more opaque, as the vector representations are not directly interpretable.\n\n### Example Scenario:\n\nConsider a scenario where you are trying to answer a question that requires understanding multiple pieces of information from a document. For example, \""
+        }
+      },
+      "gpu_metal_peak_mb": 4313.429852
+    },
+    "mistral:7b": {
+      "engine": "MLX",
+      "repo": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "cold_start_s": 3.783679166052025,
+      "http_up_s": 1.0445570830488577,
+      "peak_rss_mb": 327.875,
+      "tasks": {
+        "P1_Explain": {
+          "prompt": "Explain Project Synapse architecture.",
+          "ttft_mean": 0.1279368750207747,
+          "ttft_min": 0.09134358301525936,
+          "ttft_max": 0.17093650001334026,
+          "total_mean": 17.832509249662206,
+          "total_min": 17.57525783299934,
+          "total_max": 18.019273540994618,
+          "decode_tps_mean": 27.565719799905093,
+          "out_tokens_mean": 488.0,
+          "words_mean": 332.0,
+          "sample": "Project Synapse is a machine learning platform developed by Facebook AI Research (FAIR). It's designed to train and deploy large-scale machine learning models efficiently. Here's a simplified explanation of its architecture:\n\n1. **Data Ingestion**: Data is ingested from various sources, such as databases, APIs, or files. This data is then processed and transformed as needed.\n\n2. **Data Storage**: The data is stored in a distributed file system called RocksDB. This system allows for efficient storage and retrieval of large amounts of data.\n\n3. **Model Serving**: Once models are trained, they are deployed for serving. The platform uses a service called TorchServe, which is built on top of the PyTorch framework. TorchServe allows for fast and efficient inference of models.\n\n4. **Model Training**: Models are trained using PyTorch, a popular open-source machine learning library. The training process can be distributed across multiple GPUs or TPUs for faster training times.\n\n5. **Model Optimization**: To make models more efficient and easier to deploy, they are often optimized. This can involve techniques like quantization, pruning, or distillation.\n\n6. **Model Versioning**: Different versions of models can be stored and managed within the system. This allows for easy experimentation and rollback if necessary.\n\n7. **Automated Machine Learning (AutoML)**: Project Synapse also includes an AutoML component, which automates the process of finding good machine learning models. This can save a lot of time and effort for data scientists and machine learning engineers.\n\n8. **Model Monitoring and Management**: The platform provides tools for monitoring the performance of deployed models, as well as managing their lifecycle. This includes features for logging, alerting, and model retraining.\n\n9. **Integration with Facebook Products**: Project Synapse is integrated with many Facebook products, allowing for easy deployment of models to production. This includes integration with Facebook's mobile and web apps.\n\n10. **Scalability**: The platform is designed to scale horizontally, meaning that it can handle increasing amounts of data and traffic by adding more resources as needed. This allows for efficient handling of large-scale machine learning tasks."
+        },
+        "P2_Summary": {
+          "prompt": "Summarize Project Synapse in five bullet points.",
+          "ttft_mean": 0.2514450136804953,
+          "ttft_min": 0.12435791600728408,
+          "ttft_max": 0.5031403750181198,
+          "total_mean": 7.3207419723233516,
+          "total_min": 7.181091666978318,
+          "total_max": 7.584780959005002,
+          "decode_tps_mean": 28.432886444135505,
+          "out_tokens_mean": 201.0,
+          "words_mean": 138.0,
+          "sample": "1. Project Synapse is a cutting-edge initiative by the University of California, Berkeley, aimed at developing a large-scale, high-performance computing system.\n\n2. The project's primary goal is to create a system that can simulate the human brain's neural networks, with the aim of understanding the principles of cognition and intelligence.\n\n3. Project Synapse uses a unique approach called \"spiking neural networks,\" which mimic the electrical signals and synapses in the human brain.\n\n4. The system is designed to be highly scalable, capable of handling billions of neurons and trillions of synapses, making it one of the most ambitious and complex computing projects to date.\n\n5. The ultimate aim of Project Synapse is to create artificial intelligence systems that can learn, adapt, and think like humans, potentially leading to breakthroughs in fields such as medicine, robotics, and artificial intelligence."
+        },
+        "P3_Reasoning": {
+          "prompt": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.",
+          "ttft_mean": 0.1338402499871639,
+          "ttft_min": 0.09138070797780529,
+          "ttft_max": 0.21083758299937472,
+          "total_mean": 18.032182152984507,
+          "total_min": 17.66112212499138,
+          "total_max": 18.31965424999362,
+          "decode_tps_mean": 27.274362701259367,
+          "out_tokens_mean": 488.0,
+          "words_mean": 342.0,
+          "sample": "Stateful Graph Recurrent Attention Networks (Stateful GraphRAG) and Vector Recurrent Attention Networks (Vector RAG) are both advanced models used for multi-hop reasoning in knowledge graphs. However, Stateful GraphRAG outperforms Vector RAG in several aspects, particularly in handling long-term dependencies and maintaining the state of the graph over multiple hops.\n\n1. Long-term dependencies: In a knowledge graph, the relationships between entities can be complex and involve multiple hops. Vector RAG, being a vector-based model, may struggle with long-term dependencies due to the vanishing gradient problem in recurrent neural networks (RNNs). Stateful GraphRAG, on the other hand, uses a graph-based approach that can better capture and maintain the relationships between entities over multiple hops, reducing the impact of the vanishing gradient problem.\n\n2. State maintenance: Stateful GraphRAG maintains the state of the graph over multiple hops, allowing it to build a more accurate understanding of the relationships between entities. This is particularly important in multi-hop reasoning tasks, where the context and relationships between entities can change significantly over multiple hops. Vector RAG, being a vector-based model, does not have the ability to maintain the state of the graph over multiple hops, which can lead to a loss of information and a less accurate understanding of the relationships between entities.\n\n3. Flexibility: Stateful GraphRAG is more flexible in terms of the types of relationships that can be modeled. It can easily handle relationships with different weights, directions, and types, whereas Vector RAG may require additional engineering to handle these complex relationships.\n\n4. Interpretability: Stateful GraphRAG provides a more interpretable model, as the relationships between entities are explicitly represented in the graph. This can be useful for understanding how the model is making its predictions and for debugging the model when it makes errors. Vector RAG, being a vector-based model, does not provide this level of interpretability.\n\nIn summary, Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning in knowledge graphs due to its ability to handle long-term dependencies, maintain the state of the graph over multiple hops, provide a more flexible model, and offer greater interpretability."
+        }
+      },
+      "gpu_metal_peak_mb": 4125.4566
+    }
+  },
+  "ollama": {
+    "llama3.1:8b": {
+      "engine": "Ollama",
+      "tag": "llama3.1:8b",
+      "cold_start_s": 8.293058082985226,
+      "peak_rss_mb": 86.078125,
+      "processor": "from now",
+      "tasks": {
+        "P1_Explain": {
+          "prompt": "Explain Project Synapse architecture.",
+          "ttft_mean": 0.17850502768609053,
+          "ttft_min": 0.1385553750442341,
+          "ttft_max": 0.25660704204346985,
+          "total_mean": 21.250929403002374,
+          "total_min": 21.07635524997022,
+          "total_max": 21.373815750004724,
+          "decode_tps_mean": 24.29799115238041,
+          "out_tokens_mean": 512.0,
+          "words_mean": 320.0,
+          "sample": "Project Synapse is an open-source, cloud-based AI platform developed by Microsoft Research. It's designed to simplify the process of building and deploying AI models at scale. Here's a high-level overview of its architecture:\n\n**Components:**\n\n1. **Data Ingestion**: Data is collected from various sources (e.g., databases, files, APIs) using a data ingestion pipeline.\n2. **Data Processing**: The ingested data is processed in real-time using Apache Flink or Apache Spark, which handle tasks like data cleaning, feature engineering, and transformation.\n3. **Model Training**: The preprocessed data is then fed into the model training component, where AI models are trained using popular frameworks like TensorFlow, PyTorch, or Microsoft's own CNTK.\n4. **Model Serving**: Once a model is trained, it's deployed to a scalable serving layer, which can handle high-traffic and low-latency requests.\n5. **Model Monitoring**: The platform includes tools for monitoring model performance, such as metrics collection, logging, and alerting.\n\n**Key Features:**\n\n1. **AutoML (Automated Machine Learning)**: Synapse provides an AutoML framework that automates the process of building and tuning AI models using a set of predefined algorithms.\n2. **Model Management**: The platform offers features for model versioning, deployment, and management, making it easier to manage multiple models in production.\n3. **Data Versioning**: Synapse includes data versioning capabilities, which allow you to track changes to your data over time.\n\n**Architecture Diagram:**\n\nHere's a simplified architecture diagram:\n```\n+---------------+\n|  Data Ingestion  |\n+---------------+\n       |\n       | (Apache Flink/Spark)\n       v\n+---------------+\n|  Data Processing  |\n+---------------+\n       |\n       | (Model Training)\n       v\n+---------------+\n|  Model Training  |\n+---------------+\n       |\n       | (CNTK/TensorFlow/PyTorch)\n       v\n+---------------+\n|  Model Serving  |\n+---------------+\n       |\n       | (Scalable serving layer)\n       v\n+---------------+\n|  Model Monitoring  |\n+---------------+\n```\n**Benefits:**\n\n1. **Simplified AI development**: Synapse streamlines the process of building and deploying AI models, making it easier for developers to focus on model development rather than infrastructure management.\n2. **Scalability**: The platform is designed to handle large-scale data processing and model serving workloads.\n3"
+        },
+        "P2_Summary": {
+          "prompt": "Summarize Project Synapse in five bullet points.",
+          "ttft_mean": 0.17512161100360876,
+          "ttft_min": 0.13994750002166256,
+          "ttft_max": 0.2412791249807924,
+          "total_mean": 11.190385875001084,
+          "total_min": 11.165136917028576,
+          "total_max": 11.205660374951549,
+          "decode_tps_mean": 24.420951107990714,
+          "out_tokens_mean": 269.0,
+          "words_mean": 202.0,
+          "sample": "I couldn't find any information on \"Project Synapse\". It's possible that it's a confidential or proprietary project, or it may not be well-known.\n\nHowever, I did find some information on \"Synapse\" which is an AI-powered platform developed by Meta (formerly Facebook). Here are five bullet points summarizing the platform:\n\n\u2022 **Meta's AI research**: Synapse is part of Meta's AI research and development efforts. It's a platform that enables researchers to build and train large-scale language models.\n\u2022 **Language understanding**: The goal of Synapse is to improve natural language understanding (NLU) by developing more sophisticated language models that can understand human language better.\n\u2022 **Large-scale model training**: Synapse allows researchers to train large-scale language models on vast amounts of text data, which enables the development of more accurate and robust NLU systems.\n\u2022 **Open-source platform**: Synapse is an open-source platform, which means that it's available for anyone to use, modify, and contribute to. This facilitates collaboration among researchers and developers worldwide.\n\u2022 **Potential applications**: The advancements made through Synapse have potential applications in various areas, such as chatbots, virtual assistants, language translation, and text summarization.\n\nPlease note that this summary is based on publicly available information and might not be comprehensive or up-to-date."
+        },
+        "P3_Reasoning": {
+          "prompt": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.",
+          "ttft_mean": 0.19140276400139555,
+          "ttft_min": 0.13585595798213035,
+          "ttft_max": 0.29513129201950505,
+          "total_mean": 21.02382352765805,
+          "total_min": 20.881899749976583,
+          "total_max": 21.241980416991282,
+          "decode_tps_mean": 24.145470779756334,
+          "out_tokens_mean": 503.0,
+          "words_mean": 366.0,
+          "sample": "A very specific and technical question!\n\nTo answer this, I'll provide a brief overview of both GraphRAG (Relational Attention Graph) variants and explain the key differences that lead to Stateful GraphRAG outperforming Vector RAG in multi-hop reasoning tasks.\n\n**GraphRAG Overview**\n\nGraphRAG is a graph-based attention mechanism designed for relational reasoning. It's particularly useful for tasks like question answering, where the model needs to reason about complex relationships between entities.\n\n**Vector RAG vs. Stateful GraphRAG**\n\nThe main difference between Vector RAG and Stateful GraphRAG lies in their attention mechanisms:\n\n1. **Vector RAG**: In this variant, each node's representation is updated using a vector-based attention mechanism. The attention weights are computed based on the similarity between the current node's representation and the representations of its neighboring nodes.\n2. **Stateful GraphRAG**: Stateful GraphRAG introduces an additional state component to the attention mechanism. Each node maintains a hidden state, which is updated iteratively as the model processes the graph. This allows the model to capture more complex relationships between nodes by incorporating their past interactions.\n\n**Why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning**\n\nStateful GraphRAG excels in multi-hop reasoning tasks because it can:\n\n1. **Capture long-range dependencies**: By maintaining a hidden state, Stateful GraphRAG can capture complex relationships between nodes that are multiple hops away.\n2. **Model iterative reasoning processes**: The state component enables the model to reason iteratively about the graph structure, allowing it to better understand the context and relationships between entities.\n3. **Improve attention weights computation**: With a state-based attention mechanism, Stateful GraphRAG can compute more accurate attention weights by considering the past interactions between nodes.\n\nIn contrast, Vector RAG's vector-based attention mechanism is less effective for multi-hop reasoning tasks because it:\n\n1. **Fails to capture long-range dependencies**: The similarity-based attention computation in Vector RAG may not be sufficient to capture complex relationships between nodes that are multiple hops away.\n2. **Lacks iterative reasoning capabilities**: Vector RAG does not have a state component, making it less suitable for modeling iterative reasoning processes.\n\nIn summary, Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning tasks because its state-based attention mechanism allows it to capture complex relationships between nodes, model iterative reasoning processes, and compute more accurate attention weights."
+        }
+      }
+    },
+    "qwen2.5:7b": {
+      "engine": "Ollama",
+      "tag": "qwen2.5:7b",
+      "cold_start_s": 2.4076913750031963,
+      "peak_rss_mb": 85.40625,
+      "processor": "from now",
+      "tasks": {
+        "P1_Explain": {
+          "prompt": "Explain Project Synapse architecture.",
+          "ttft_mean": 0.15456097233497226,
+          "ttft_min": 0.115701041999273,
+          "ttft_max": 0.22998604201711714,
+          "total_mean": 20.327247097350966,
+          "total_min": 20.09349983400898,
+          "total_max": 20.75698387500597,
+          "decode_tps_mean": 25.384748762127163,
+          "out_tokens_mean": 512.0,
+          "words_mean": 353.0,
+          "sample": "Project Synapse is an advanced data warehousing and analytics service offered by Microsoft Azure. It's designed to handle large-scale data processing and complex queries with high performance and scalability. Here\u2019s an overview of its architecture:\n\n### 1. **Data Ingestion Layer**\n   - **Azure Data Factory**: This tool helps in moving, transforming, and loading data into Synapse from various sources like databases, cloud storage (e.g., Azure Blob Storage), on-premises systems, or other data warehouses.\n   - **Synapse Pipelines**: These pipelines can be used to automate the movement of data between different stages of your data processing workflow.\n\n### 2. **Data Storage Layer**\n   - **Azure Synapse Analytics Dedicated SQL Pools (DWs)**: This is where you store and process large volumes of structured data using T-SQL queries.\n   - **Azure Synapse Analytics Serverless SQL Pools**: These pools are designed for ad-hoc analytics, allowing users to run queries without provisioning a dedicated pool. They scale automatically based on the workload.\n\n### 3. **Data Processing Layer**\n   - **Apache Spark (Synapse Spark)**: This is used for processing large datasets in parallel using distributed computing frameworks like Apache Spark. It can be used for complex data transformations, machine learning models, and more.\n   - **Azure Synapse Analytics U-SQL**: A query language designed to work with big data, combining SQL-like syntax with Hadoop MapReduce capabilities.\n\n### 4. **Data Access Layer**\n   - **SQL Server Integration Services (SSIS)**: This tool can be used for ETL processes and can integrate with Synapse for data transformation.\n   - **Azure Data Explorer**: For time-series data analytics, it provides a powerful query language to analyze large volumes of streaming or historical data.\n\n### 5. **Security and Governance Layer**\n   - **Role-Based Access Control (RBAC)**: Ensures that users have the appropriate permissions to access Synapse resources.\n   - **Data Masking**: Protects sensitive data by masking it during queries.\n   - **Audit Logs**: Tracks who accessed what, when, and how.\n\n### 6. **Performance Optimization Layer**\n   - **Columnstore Indexes**: Improve query performance on large datasets by compressing columnar storage.\n   - **Partitioning**: Helps in managing large tables by dividing them into smaller, more manageable pieces based on certain criteria (e.g., time).\n\n### 7. **Integration and Collaboration Layer**\n   - **Power"
+        },
+        "P2_Summary": {
+          "prompt": "Summarize Project Synapse in five bullet points.",
+          "ttft_mean": 0.1529684723354876,
+          "ttft_min": 0.11449937499128282,
+          "ttft_max": 0.22855499997967854,
+          "total_mean": 5.994845847017132,
+          "total_min": 5.883409750007559,
+          "total_max": 6.059290750010405,
+          "decode_tps_mean": 25.508717289936296,
+          "out_tokens_mean": 149.0,
+          "words_mean": 117.0,
+          "sample": "Sure, here's a summary of Project Synapse in five key bullet points:\n\n- **Purpose**: Project Synapse is an AI research project aimed at advancing the capabilities of artificial intelligence through large-scale language models.\n- **Scale**: It involves training extremely large language models with trillions of parameters to enhance understanding and generation of human-like text.\n- **Focus Areas**: The project focuses on improving natural language processing, enabling more sophisticated interactions between humans and machines.\n- **Innovation**: Synapse explores novel architectures and techniques for training these massive models more efficiently and effectively.\n- **Impact**: Its goal is to drive significant advancements in AI technology, potentially leading to breakthroughs in various applications such as chatbots, virtual assistants, and content generation."
+        },
+        "P3_Reasoning": {
+          "prompt": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.",
+          "ttft_mean": 0.1733364443255899,
+          "ttft_min": 0.11861474998295307,
+          "ttft_max": 0.26788833300815895,
+          "total_mean": 20.384710610688973,
+          "total_min": 19.832768583029974,
+          "total_max": 20.699270708020777,
+          "decode_tps_mean": 25.340066739479862,
+          "out_tokens_mean": 512.0,
+          "words_mean": 403.0,
+          "sample": "Stateful GraphRAG and Vector RAG are both approaches used in the context of Retrieval-Augmented Generation (RAG), which combines information retrieval with text generation to produce more accurate and contextually rich outputs. The key difference between Stateful GraphRAG and Vector RAG lies in how they handle the state or history of previous interactions, which can significantly impact multi-hop reasoning tasks.\n\n### Multi-Hop Reasoning\n\nMulti-hop reasoning involves making inferences that require information from multiple sources or steps to be combined. This is common in complex problem-solving scenarios where a single piece of information might not suffice, and the model needs to integrate knowledge across different documents or contexts.\n\n### Vector RAG\n\nIn Vector RAG, the state (or context) is typically represented as a vector that captures the current input and possibly some recent history. However, this representation can be limited in its ability to maintain long-term dependencies or complex interactions between pieces of information. The vector might not effectively capture the nuances of multi-hop reasoning because it relies on a fixed-dimensional space to represent the context.\n\n### Stateful GraphRAG\n\nStateful GraphRAG, on the other hand, maintains a more dynamic and structured representation of the state through a graph structure. This allows for richer interactions between different pieces of information:\n\n1. **Graph Structure**: In Stateful GraphRAG, the state is represented as a graph where nodes can represent documents, sentences, or key concepts, and edges can capture relationships between them. This structure enables the model to maintain a more detailed history of previous interactions.\n\n2. **Dynamic Updates**: The graph in Stateful GraphRAG can dynamically update based on new inputs, allowing for continuous refinement of the context as more information is processed. This dynamic nature helps in capturing long-term dependencies and complex reasoning paths that might span multiple documents or sources.\n\n3. **Multi-Hop Reasoning Support**: By maintaining a structured representation of the state, Stateful GraphRAG can better support multi-hop reasoning tasks. It can traverse the graph to find relevant information across different nodes and edges, effectively integrating knowledge from various sources in a more coherent manner.\n\n4. **Contextual Richness**: The graph structure allows for richer contextual understanding compared to a simple vector representation. This is particularly beneficial in scenarios where the context needs to be carefully managed over multiple steps of reasoning.\n\n### Performance Comparison\n\nGiven these differences, Stateful GraphRAG outperforms Vector RAG in multi-hop reasoning tasks because:\n\n- **Better Contextual Representation**: The graph structure provides a more"
+        }
+      }
+    },
+    "mistral:7b": {
+      "engine": "Ollama",
+      "tag": "mistral:7b",
+      "cold_start_s": 1.9983039170037955,
+      "peak_rss_mb": 67.140625,
+      "processor": "from now",
+      "tasks": {
+        "P1_Explain": {
+          "prompt": "Explain Project Synapse architecture.",
+          "ttft_mean": 0.08140345835514988,
+          "ttft_min": 0.061918333056382835,
+          "ttft_max": 0.11808695801300928,
+          "total_mean": 19.403262180334423,
+          "total_min": 18.952326541009825,
+          "total_max": 20.110962499980815,
+          "decode_tps_mean": 25.531473341353816,
+          "out_tokens_mean": 493.3333333333333,
+          "words_mean": 336.0,
+          "sample": "Project Synapse is a distributed machine learning platform developed by Riva AI, which was later acquired by Microsoft. The architecture of Project Synapse is designed to provide scalable and efficient machine learning solutions for various applications. Here's an overview of its key components:\n\n1. **Data Hub**: This component serves as the central repository for data storage and management. It supports multiple data formats, including structured (SQL), semi-structured (JSON, Avro), and unstructured (text, images, videos) data. The Data Hub is built on top of Azure Data Lake Storage Gen2 and Azure Blob Storage.\n\n2. **Compute Fabric**: This component provides the computational resources required for training and executing machine learning models. It supports various programming languages like Python, R, Scala, and Java, as well as popular deep learning frameworks such as TensorFlow, PyTorch, and MXNet. The Compute Fabric can leverage Azure's virtual machines, containers, and GPU instances to scale computational resources based on the requirements of the machine learning tasks.\n\n3. **Orchestration**: This component manages the workflow of machine learning pipelines, including data preprocessing, model training, validation, deployment, and monitoring. It uses Apache Airflow for orchestrating workflows and provides a visual interface to create, manage, and monitor pipelines.\n\n4. **Model Management**: This component allows users to store, version, and manage machine learning models in a central repository. It also provides tools for model evaluation, comparison, and selection based on performance metrics.\n\n5. **Experimentation**: This component enables users to track the progress of their experiments, including data preprocessing, model training, and hyperparameter tuning. It records experiment logs, visualizes results, and allows users to compare different runs to identify the best performing models.\n\n6. **Integration**: Project Synapse provides APIs and SDKs for integrating machine learning workflows with other applications and services. This includes Azure Functions, Azure Logic Apps, and custom webhooks for triggering machine learning pipelines based on events or user actions.\n\n7. **Collaboration**: This component facilitates collaboration among data scientists, engineers, and business analysts by providing tools for sharing models, experiments, and workflows within teams or organizations. It also supports version control, issue tracking, and discussion boards to foster communication and"
+        },
+        "P2_Summary": {
+          "prompt": "Summarize Project Synapse in five bullet points.",
+          "ttft_mean": 0.09139019466238096,
+          "ttft_min": 0.053928833978716284,
+          "ttft_max": 0.163266834046226,
+          "total_mean": 8.346829514019191,
+          "total_min": 8.287009415973444,
+          "total_max": 8.429439709056169,
+          "decode_tps_mean": 25.559028470234722,
+          "out_tokens_mean": 211.0,
+          "words_mean": 143.0,
+          "sample": "1. Project Synapse is an initiative by the U.S. Department of Energy (DOE) aimed at accelerating the development and deployment of artificial intelligence (AI) and machine learning (ML) technologies for energy applications.\n\n2. The project focuses on creating a national AI research institute, which will bring together researchers from academia, national labs, and industry to collaborate on AI/ML challenges in energy.\n\n3. Project Synapse aims to address various energy-related issues such as grid modernization, energy efficiency, renewable energy integration, and carbon capture utilization and storage (CCUS).\n\n4. The project also emphasizes the importance of responsible AI development, ensuring that AI technologies are designed and deployed in a manner that is transparent, explainable, secure, and trustworthy.\n\n5. Project Synapse is part of the DOE's broader efforts to advance energy innovation and support the transition to a cleaner, more efficient, and more resilient energy system."
+        },
+        "P3_Reasoning": {
+          "prompt": "Explain why Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning.",
+          "ttft_mean": 0.11261261099328597,
+          "ttft_min": 0.055623750027734786,
+          "ttft_max": 0.2075466659734957,
+          "total_mean": 16.619911097339354,
+          "total_min": 16.274240209022537,
+          "total_max": 16.828079125029035,
+          "decode_tps_mean": 25.629615181455346,
+          "out_tokens_mean": 423.0,
+          "words_mean": 298.0,
+          "sample": "Stateful Graph Recurrent Attention Mechanism (Stateful GraphRAG) and Vector Recurrent Attention Mechanism (Vector RAG) are both attention-based models designed for multi-hop reasoning, but they approach the task differently, leading to their unique performance characteristics.\n\n1. Contextualized Representation: Stateful GraphRAG maintains a stateful representation of the graph context during each hop, allowing it to capture more nuanced and complex relationships between entities and their attributes. This is particularly useful in multi-hop reasoning tasks where understanding the context across multiple steps is crucial. In contrast, Vector RAG operates on fixed-length vector representations, which may not be as effective at capturing the intricate relationships present in graphs.\n\n2. Memory Efficiency: Stateful GraphRAG stores only the necessary information from the graph during each hop, making it more memory-efficient compared to Vector RAG. This is because Vector RAG needs to maintain all the vectors for all entities and their attributes throughout the entire reasoning process, which can be computationally expensive, especially when dealing with large graphs.\n\n3. Handling Variable-length Graphs: Stateful GraphRAG can more easily adapt to variable-length graphs since it only focuses on the relevant information at each hop. In contrast, Vector RAG requires all entities and their attributes to have a fixed length, which may not be suitable for graphs with varying structures.\n\n4. Exploiting Structural Information: Stateful GraphRAG can better exploit the structural information present in graphs by maintaining the relationships between entities during each hop. This allows it to make more informed decisions about which entities and attributes to focus on at each step, leading to improved performance in multi-hop reasoning tasks.\n\nIn summary, Stateful GraphRAG outperforms Vector RAG for multi-hop reasoning due to its ability to maintain a contextualized representation of the graph, memory efficiency, adaptability to variable-length graphs, and better exploitation of structural information present in graphs."
+        }
+      }
+    }
+  }
+}

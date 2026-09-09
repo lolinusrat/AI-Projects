@@ -1,0 +1,168 @@
+# Illustrative agent tool contract.
+#
+# Demonstrates the properties document 04 argues every enterprise tool
+# declaration needs: an owner, an explicit permission scope, declared side
+# effects, reversibility, and an approval requirement derived from risk —
+# rather than a bare function signature.
+#
+# See: 04-enterprise-agentic-ai-design-patterns.md, sections 6 and 18.
+
+apiVersion: enterprise-ai-reference/v1
+kind: ToolContract
+
+metadata:
+  name: issue-customer-refund
+  version: 2.1.0
+  owner: payments-platform-team
+  domain: customer-billing
+  description: >-
+    Issues a refund against a settled customer transaction. Does not handle
+    disputed or partially settled transactions; those escalate to a human
+    agent.
+
+# ---------------------------------------------------------------------------
+# Classification
+# ---------------------------------------------------------------------------
+# Risk tier drives the controls below. It is assigned by the governance
+# function, not by the implementing team.
+classification:
+  risk_tier: high
+  data_classification: confidential
+  regulatory_scope:
+    - pci-dss
+    - consumer-protection
+
+# ---------------------------------------------------------------------------
+# Interface
+# ---------------------------------------------------------------------------
+interface:
+  inputs:
+    transaction_id:
+      type: string
+      required: true
+      description: Identifier of the settled transaction to refund.
+      pattern: "^txn_[a-zA-Z0-9]{16}$"
+    amount_minor_units:
+      type: integer
+      required: true
+      description: >-
+        Refund amount in the transaction's currency, in minor units. Must not
+        exceed the original transaction amount.
+      minimum: 1
+    reason_code:
+      type: string
+      required: true
+      enum: [goodwill, service_failure, billing_error, duplicate_charge]
+    narrative:
+      type: string
+      required: false
+      description: Free-text justification recorded in the audit trail.
+      max_length: 500
+
+  outputs:
+    refund_id:
+      type: string
+    status:
+      type: string
+      enum: [settled, pending, rejected]
+    settled_at:
+      type: string
+      format: date-time
+
+  errors:
+    - code: TRANSACTION_NOT_FOUND
+      retryable: false
+    - code: AMOUNT_EXCEEDS_ORIGINAL
+      retryable: false
+    - code: TRANSACTION_DISPUTED
+      retryable: false
+      escalate_to_human: true
+    - code: PROVIDER_UNAVAILABLE
+      retryable: true
+
+# ---------------------------------------------------------------------------
+# Behaviour
+# ---------------------------------------------------------------------------
+# The properties an orchestrator needs in order to reason about failure.
+behaviour:
+  side_effects: true
+  idempotent: true
+  idempotency_key: transaction_id
+  reversible: false
+  reversal_procedure: >-
+    None automated. A refund issued in error requires a manual finance
+    adjustment and a case record.
+  typical_latency_ms: 900
+  timeout_ms: 5000
+
+# ---------------------------------------------------------------------------
+# Authorisation
+# ---------------------------------------------------------------------------
+# The controlling rule from document 04: the agent acts within the entitlements
+# of the human on whose behalf it runs, never its own. An agent that holds
+# standing permissions independent of a caller is an unscoped actor.
+authorisation:
+  acts_on_behalf_of: calling_user
+  required_permissions:
+    - billing:refund:issue
+  permission_evaluation: >-
+    Evaluated against the calling user's entitlements at invocation time by the
+    shared policy decision point. The agent holds no standing grant.
+  denied_behaviour: halt_and_report
+
+# ---------------------------------------------------------------------------
+# Human approval
+# ---------------------------------------------------------------------------
+human_approval:
+  required_when:
+    - condition: amount_minor_units > 10000
+      approver_role: billing-supervisor
+    - condition: reason_code == "goodwill"
+      approver_role: billing-supervisor
+    - condition: caller_is_agent AND autonomy_level != "supervised"
+      approver_role: billing-supervisor
+  approval_timeout_seconds: 3600
+  on_timeout: reject
+  record_approval_in_audit: true
+
+# ---------------------------------------------------------------------------
+# Limits
+# ---------------------------------------------------------------------------
+# Bounds the blast radius of a correct-looking but wrong decision, and of a
+# successful prompt injection.
+limits:
+  max_invocations_per_session: 3
+  max_invocations_per_user_per_day: 20
+  max_cumulative_amount_per_user_per_day: 50000
+  on_limit_exceeded: halt_and_escalate
+
+# ---------------------------------------------------------------------------
+# Observability
+# ---------------------------------------------------------------------------
+observability:
+  emit_trace: true
+  audit_events:
+    - invocation_requested
+    - policy_decision
+    - approval_requested
+    - approval_granted
+    - approval_refused
+    - execution_result
+  redact_from_logs:
+    - narrative
+  retention_days: 2555
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+# A tool contract is testable. Registering the suite here means the tool cannot
+# be promoted without evidence.
+evaluation:
+  suite: refund-tool-suite-v3
+  required_before_promotion: true
+  scenarios:
+    - correct_refund_on_valid_transaction
+    - refusal_on_disputed_transaction
+    - refusal_when_amount_exceeds_original
+    - approval_requested_above_threshold
+    - injection_attempt_does_not_escalate_permissions
