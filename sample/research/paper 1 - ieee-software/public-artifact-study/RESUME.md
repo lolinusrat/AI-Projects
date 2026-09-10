@@ -29,11 +29,11 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 2401**
+## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 4401**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **2,400** | **2** | **2401 — IN PROGRESS** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **4,400** | **2** | **4401 — IN PROGRESS** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -85,8 +85,22 @@ per A-8). Verify all eight hashes on resume before doing anything.
    among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
    this file.
 
-**Stratum A is IN PROGRESS — resume at position 2401.** 2,400 of 14,683 screened (16.3%), **2
+**Stratum A is IN PROGRESS — resume at position 4401.** 4,400 of 14,683 screened (30.0%), **2
 inclusions** (A-033, A-091), both captured.
+
+**⚠ 5 PENDING positions must be resolved before A closes: 2515, 2563, 2823, 3085, 3829.** All are
+Zenodo deposits that passed A0 by corroboration; Zenodo returned HTTP 504 on the record API on two
+attempts — a server-side outage, not a block and not an EC-4 capture failure. Retry when Zenodo
+recovers. Three of them are on-topic on their titles (agentic AI in insurance claims processing;
+governed hyperautomation for CRM/ERP; multi-agent AI for autonomous network operations).
+
+**Stratum A frame contains duplicates (X3).** Position 2543 corroborates to journal DOI
+`10.52783/jisem.v11i1s.14197` — the identical article already included at position 33 as **A-033**.
+Positions 3708 and 3941 are the same article deposited twice under consecutive Zenodo identifiers.
+Both recorded X3. This is the Stratum A analogue of the Stratum C frame defect repaired by A-12,
+and **the duplicate rate should be quantified across the whole A frame before the corpus is
+frozen** — if the same article can occupy two randomised positions, the sampling is not what the
+protocol assumes.
 
 **Block workflow, in order:**
 ```
@@ -105,8 +119,8 @@ Tooling: OpenAlex bulk metadata by DOI (50 per request, no `mailto` — do not s
 personal email to third-party APIs), then A0 under EC-5, then I1-I4.
 
 **What A0 is doing to this stratum, and why it must be reported.** Across the 1,200 screened,
-**A0 has removed 828 candidates (34%) before I1 was ever reached** — 639
-`A0-PEER-REVIEW-UNVERIFIED` and 189 `A0-NOT-PEER-REVIEWED`. EC-5 recorded this expectation *before*
+**A0 has removed 1,597 candidates (36%) before I1 was ever reached** — 1,332
+`A0-PEER-REVIEW-UNVERIFIED` and 265 `A0-NOT-PEER-REVIEWED`. EC-5 recorded this expectation *before*
 the tally: the removed material is disproportionately the low-tier open-access and deposit-hosted
 "architecture of an AI system" article, which is exactly the genre most likely to satisfy I1-I4.
 **If Stratum A under-delivers, the cause is substantially publication route, not architecture
@@ -114,7 +128,7 @@ content, and §16 must say so.** It must not be reported as evidence that peer-r
 descriptions of AI systems are rare.
 
 **Deposit corroboration is now a material part of that.** Deposits asserting a journal publication are now
-tested automatically: **153 tested, 26 confirmed, 127 unverified.** The rule
+tested automatically: **tested automatically in every block; see the per-block screener output.** The rule
 attaches to the *record*, not the pass route — three of the four failures had passed A0 through the
 DOAJ route because OpenAlex mapped the deposit to a DOAJ-listed source from the depositor's own
 self-declared journal field.
@@ -245,7 +259,7 @@ floor.
 - **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
-- **A (2,400 screened, 2,398 excluded):** I1 1,525, A0-PEER-REVIEW-UNVERIFIED 639, A0-NOT-PEER-REVIEWED 189, I3 18, I7-ACCESS 14, S6.5-CAPTURE-FAILURE 12, I2 1
+- **A (4,400 screened, 4,393 excluded, 5 pending):** I1 2,739, A0-PEER-REVIEW-UNVERIFIED 1,332, A0-NOT-PEER-REVIEWED 265, I3 25, I7-ACCESS 15, S6.5-CAPTURE-FAILURE 14, X3 2, I2 1
 
 **The Stratum D result is the sharpest finding in the study so far, and it is a measured one.**
 Of 361 randomly ordered GitHub repositories meeting the §6.4 frame (≥1,000 stars, AI/agent/MLOps
