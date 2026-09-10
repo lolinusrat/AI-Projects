@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 9 September 2026 (second session: C frozen; D exhausted with a shortfall; B in progress).** Read this first. Everything is reconstructable from files on
+**Last updated: 9 September 2026 (second session: C frozen 12/12; D exhausted 1/8; B target met 8/8; only A remains).** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -25,12 +25,12 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 18 of 40 — **C 12/12 frozen; D 1/8 exhausted; B 3/8 in progress; A 2/12 paused**
+## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8 (shortfall); only A remains (2/12, paused)**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
 | A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | 50 | **2** | 51 (**PAUSED**) |
-| B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | **1,200** | **3** | **1201** |
+| B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
 
@@ -39,12 +39,33 @@ All eight hashes were re-verified on 9 Sep 2026 and match.
 Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
 per A-8). Verify all eight hashes on resume before doing anything.
 
-**Stratum B is IN PROGRESS — resume at position 1201.** 1,200 of 8,025 screened, 3 inclusions
-(B-107, B-459, B-1155), all captured. Tooling is in place and reusable:
-`screening/triage_b.py <start> <count>` writes `triage_B_<start>_<end>.json`; retrieve its
-`retrieve` list, extract, and assess. Note the script's second argument is a **count**, not an end
-position. **Observed rate is roughly 1 inclusion per 400 positions**, so reaching 8 plausibly needs
-~2,000 more positions. That is a projection, not a target — see A-14's standing instruction.
+**Execution-order rules in force (author's direction, 9 Sep 2026).**
+
+1. **Run B to 8 inclusions or frame exhaustion. Do not switch strata mid-stratum.** The order is
+   frozen and the tooling works; context-switching buys nothing and muddies the execution history.
+2. **Resolve flagged marginal cases in a single adjudication pass after B is closed**, not
+   individually as they arise. Paired adjudication reduces criterion drift. **B-459 must be
+   re-decided together with C-1507**, and not in isolation — see §8.
+3. **Do NOT re-test Stratum A's seven `I7-ACCESS` exclusions until B is frozen**, and then only if
+   there is a pre-existing protocol basis or a *newly documented* access defect. **Determination
+   made 9 Sep 2026: there is no such new defect.** The Microsoft Learn correction in §10 was a
+   different host (learn.microsoft.com) reached by a different route; Stratum A's seven were
+   IEEE/ACM/T&F/MDPI/Zenodo publisher blocks already characterised in §10 at the time they were
+   recorded, and Unpaywall was already used to separate genuinely-closed from merely-blocked. A
+   re-test now, with A material to the 30-floor arithmetic, would read as selective rescue and
+   would breach A-14's standing instruction. Leave them.
+4. **Rate figures are execution notes, never results prose.** Write "three inclusions were observed
+   among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
+   this file.
+
+**Stratum B freeze record: `records/stratum-B-freeze.json`.** **Target met: 8 inclusions,
+stopping position 2052** of a frame of 8,025. 2,052 positions screened contiguously; 2,044
+exclusions (I1 1,963, I2 63, I3 17, I7 1); evidence basis 986 artifact-based, 1,066 title/URL-based
+under EC-1. Two further ATRS records that would have satisfied I1-I4 were assessed **beyond** the
+stopping position because retrieval ran ahead of adjudication in blocks — POS 2179 (GOV.UK One
+Login liveness and likeness checks) and POS 2207 (Dorset Council Formulate for Adult Social Care).
+They are recorded in the freeze record and are **not** in the corpus, on the same basis as C-778.
+Positions 2053-2178 and 2208-8025 were never screened.
 
 **Stratum D shortfall record: `records/stratum-D-shortfall.json`.** The randomised frame is
 **exhausted** at 361 with **1** inclusion against a floor of 6. Per §8 this is reported as a
@@ -101,12 +122,20 @@ provenance only:
 
 1. ~~C: 8 → 12~~ **DONE.** Frozen at 12; `records/stratum-C-freeze.json`.
 2. ~~D: 0 → 8~~ **DONE — frame exhausted, shortfall at 1.** `records/stratum-D-shortfall.json`.
-3. **B: 3 → 8. IN PROGRESS, resume at position 1201.** See §2 for the tooling and the rate.
-4. **A: 2 → 12.** Paused. **Re-test the seven `I7-ACCESS` exclusions by simple retry first** — the
-   Microsoft Learn correction in §10 showed a recorded access wall was not real.
+3. ~~B: 0 → 8~~ **DONE — target met at position 2052.** `records/stratum-B-freeze.json`.
+4. **A: 2 → 12. THE ONLY REMAINING SCREENING WORK.** Resume at position 51. A is paused; see §5.
+   Per the execution-order rules above, the seven `I7-ACCESS` cases may now be revisited, but
+   **only** on a pre-existing protocol basis or a newly documented access defect — the 9 Sep 2026
+   determination was that no such defect exists.
 5. **Capture A-013 and A-033** into `corpus/` before any corpus freeze.
-6. **Freeze the corpus** → draw the 8 reconstruction artifacts under **A-13** → R1–R5 coding →
+6. **Adjudication pass on flagged marginals** (§8) — B-459, B-1898, B-2052 and C-1507 together,
+   plus the recorded near-misses. Do this once, before coding.
+7. **Freeze the corpus** → draw the 8 reconstruction artifacts under **A-13** → R1–R5 coding →
    reconstruction → analysis → JSS rewrite.
+
+**Corpus arithmetic now (A-14).** C 12 + B 8 + D 1 = **21 fixed**. Floor is 30, so **A must
+contribute at least 9** of its possible 12 for the corpus to clear the floor. Recorded for
+planning only; it must not influence any screening decision.
 
 ## 5. Open decisions needing the author
 
@@ -138,6 +167,7 @@ be an INCLUDE and displaced C-778 out of the corpus. See §10.
 
 ## 7. Cumulative exclusion profile (the emerging result — do NOT write it up yet)
 
+- **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
 - **A (50):** I1 30, I7-ACCESS 7, A0-NOT-PEER-REVIEWED 5, A0-PEER-REVIEW-UNVERIFIED 3
@@ -174,6 +204,31 @@ framing conceals rule-based logic** (fraud detection by Timestream queries, thre
 flagging, SAP ETD pattern analysis, MHP FleetExecuter at C/798 whose "unique combination of
 artificial intelligence" appears only in marketing prose).
 
+**The Stratum B separation — an OBSERVATION, not yet a conclusion.** Hold this until the corpus is
+frozen and coded; it is stated here so it is not lost, not so it can be written up. In Stratum B
+the clearest *consequential automated decision logic* and the *AI-bearing systems* are largely
+disjoint sets:
+
+| the tool | what it decides | why it is out |
+|---|---|---|
+| Student Loans Company Postgraduate Assessment Rules (C/314) | sole decision tool for postgraduate student finance, England and Wales | I2 — RETE rules engine, states plainly it is not AI |
+| Student Loans Company Advanced Learner Loan Rules (B/1602) | sole decision tool for Advanced Learner Loan finance, England | I2 — rules engine |
+| Probation Service Effective Proposal Framework (B/1083) | shortlists Pre-Sentence Report proposals and licence conditions; mandatory for all practitioners | I2 — "uses a rule-based algorithm" |
+| DESNZ Warm Homes: Local Grant (B/2206) | whether a household may even submit a grant referral | I2 — rule-based eligibility comparison |
+| CQC Fees Calculator (B/1790) | the annual fee a provider is invoiced | I2 — deterministic fee arithmetic |
+| STA Reception Baseline Assessment Routing (B/131) | which questions a reception-age child is shown | I2 — rules engine |
+
+while the AI-bearing records overwhelmingly fail I3 because they assist retrieval, drafting,
+classification or recommendation with no represented consequential outcome — GOV.UK Chat, Ask HMRC
+online, the Cafcass, Barnet, NS&I, LGSCO and DBT chatbots, HMT HERMeS, the CPS Correspondence
+Drafting Tool, the DBT BI Subject Tagger, HMRC Organisational Listening, Natural England Living
+England, FCDO Consular Digital Triage, and Cabinet Office Assist, whose record states it "is not to
+be used as a decision-making tool".
+
+If it survives coding, the claim is about **what public architecture artifacts represent**, and it
+must be stated against the frame and the operational criteria, never generalised. See the wording
+rule above.
+
 The I3 exclusions that most sharpen the paper's claim are the **chat, RAG and agent-framework
 reference architectures**: C/273 and C/423 (Microsoft Foundry chat), C/717 (GraphRAG), C/718 (RAG
 on Bedrock), C/749 (investment analysis), and in D the whole of LangChain, CrewAI, AutoGPT,
@@ -192,6 +247,7 @@ model answers.
 | C-706 (live chat moderation) | POS 273, 423 (Foundry chat) | All three are LLM chat architectures. C-706's model verdict withholds a message from other users and is retained as a record; the Foundry architectures return a grounded answer and stop. |
 | C-400 (travel assistant) | POS 749 (investment analysis), 718 (RAG) | C-400's agent action group "connects to booking systems to complete the booking". 749 and 718 terminate at a summary or a generated response for a human to read. |
 | C-766 (Monitron → ERP work order) | POS 778 (casino analytics, out of corpus) | Both are ML-over-telemetry. C-766 raises an ERP work order at Step 7; 778's second path only "recommends" maintenance — 778 was included on its *offer* path, not its maintenance path. |
+| **B-459 (NEET risk score)** | **B-1898, B-2052, C-1507, and against B/454 (DVSA MOT Risk Rating), excluded** | **UNRESOLVED — adjudicate as one cluster.** All four included cases are caseload prioritisation: an AI output about a *named person* determines who a caseworker contacts and when, with the record disclaiming that the tool "decides". B/454 was excluded because its subject is a *business*, the outcome is the *ordering* of routine visits every station receives anyway, and §3.1 explicitly narrows it. That line is thin. The manuscript needs an operational distinction between **output available as context** and **output contributing to a represented consequential decision or action**; until it exists these five must be re-decided together, not one at a time. |
 | C-778 (casino offers) | C-057 (problematic betting) | Same industry, comparable ML, opposite ends: one targets the player, the other protects them. A reviewer may wish to re-decide these together. |
 
 ## 9. How to screen (EC-1)

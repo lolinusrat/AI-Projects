@@ -1,0 +1,1464 @@
+
+
+<!DOCTYPE html>
+<html class="govuk-template" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title lang="en">UK Heath Security Agency: TB Country of Birth support tool - GOV.UK</title>
+
+    <script src="/assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d66192b1b665d415e1874e49a48138b7ae339548aa6cdb8687c7f9933e72b969.js" async="async"></script>
+    <script src="/assets/frontend/govuk_publishing_components/rum-custom-data-b9e1806d1da2fa8ef1855d01aa71ba5eb0afc010dd2c4de3672cc7c7a39b0c8c.js" type="module"></script>
+    <script src="/assets/frontend/govuk_publishing_components/rum-loader-a65b10e18ceeba3bd8a2eac507c7f2c513cdc82f35097df903fdea87f1dc2e33.js" async="async" data-lux-reporter-script="/assets/frontend/govuk_publishing_components/vendor/lux/lux-reporter-6d39cda3705e6dea64c8ee54a41d52526887a04dac98d19e1cd0464900d6f542.js"></script>
+
+    <meta name="govuk:components_gem_version" content="69.0.1">
+    <script src="/assets/frontend/govuk_publishing_components/load-analytics-ad855bc6d5d323fbe2be3d683cb5dd15cf884cbe864bfb965bce0d9ec4847a36.js" type="module"></script>
+
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="ZCFO6i_QdF7AWdeEVnXtdGRwY_jSeJ28hMd1s7JpoerAqAhqzQik69ZkPnP_O1GIXilujIw8KVNZMEQ6U03oCA" />
+
+    <link rel="stylesheet" href="/assets/frontend/application-956185d10b803c50408f53fef8730a20da44ce3b361f49d6de71ee9c68da4514.css" media="all" />
+    <link rel="icon" sizes="48x48" href="/assets/frontend/favicon-24f9fbe064118d58937932e73edafd1d50cb60f7bd84f52308382a309bc2d655.ico">
+    <link rel="icon" sizes="any" href="/assets/frontend/favicon-d962d21b5bb443f546c097ea21b567cde639adef7370da45be5e349ba8d62d33.svg" type="image/svg+xml">
+    <link rel="mask-icon" href="/assets/frontend/govuk-icon-mask-cdf4265165f8d7f9eec54aa2c1dfbb3d8b6d297c5d7919f0313e0836a5804bb6.svg" color="#1d70b8">
+    <link rel="apple-touch-icon" href="/assets/frontend/govuk-icon-180-d45a306f0549414cfa5085f16e4a3816a77558b139e5bc226f23162d1d0decb0.png">
+
+    <meta name="theme-color" content="#1d70b8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta property="og:image" content="https://www.gov.uk/assets/frontend/govuk-opengraph-image-4196a4d6333cf92aaf720047f56cfd91b3532d7635fc21ebcf0d5897df6b5f77.png">
+
+        <meta name="description" content="A tool to support manual processing of country of birth records, as a part of the invitation for TB testing for those from high-risk countries. ">
+    
+<script type="application/ld+json">
+  {
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.gov.uk/algorithmic-transparency-records/uk-heath-security-agency-tb-country-of-birth-support-tool"
+  },
+  "name": "UK Heath Security Agency: TB Country of Birth support tool",
+  "datePublished": "2025-09-25T08:42:30+01:00",
+  "dateModified": "2025-09-25T08:42:30+01:00",
+  "text": "A tool to support manual processing of country of birth records, as a part of the invitation for TB testing for those from high-risk countries. ",
+  "publisher": {
+    "@type": "Organization",
+    "name": "GOV.UK",
+    "url": "https://www.gov.uk",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-logo-b8553f688131fad665e52a8c2df7633f9cd1c0fffb9f69703cc68c728e7b3b74.png"
+    }
+  },
+  "image": [
+    "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-schema-placeholder-1x1-2672c0fb7a5d5f947d880522c509ebe7f2be090885883cc94418f6860e812e15.png",
+    "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-schema-placeholder-4x3-194fde4197f00e669f6f52c182df2ed707bfb2024c9ef39f7a2ed20da62b90eb.png",
+    "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-schema-placeholder-16x9-30e6c0e035636ee6b9dc72ae254bcd4a925182805afe7c5b7170cf2394894b28.png"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Cabinet Office",
+    "url": "https://www.gov.uk/government/organisations/cabinet-office"
+  },
+  "headLine": "UK Heath Security Agency: TB Country of Birth support tool",
+  "description": "A tool to support manual processing of country of birth records, as a part of the invitation for TB testing for those from high-risk countries. ",
+  "articleBody": "\u003ch2 id=\"tier-1-information\"\u003eTier 1 Information\u003c/h2\u003e\n\n\u003ch3 id=\"name\"\u003e1 - Name\u003c/h3\u003e\n\n\u003cp\u003eTB Country of Birth support tool\u003c/p\u003e\n\n\u003ch3 id=\"description\"\u003e2 - Description\u003c/h3\u003e\n\n\u003cp\u003eOne factor that contributes to the decision of the NHS offering Tuberculosis (TB) testing to recent migrants is their country of birth. This information is relevant because different countries have very different prevalence of TB. When people register for a General Practitioner (GP) they provide up to 22 characters of freetext on where they were born. To support effective data processing, we use large language models as part of a software pipeline to disambiguate countries from these free-text records. Before using this tool,  thousands of these records had to be reviewed manually due to records containing: different names for countries, mispelling of countries, or sub-country geographies. The tool can transform these inputs into a standard list of countries much more quickly and with a high degree of agreement with manual processing, leaving a reduced number of records to check manually.\u003c/p\u003e\n\n\u003ch3 id=\"website-url\"\u003e3 - Website URL\u003c/h3\u003e\n\n\u003cp\u003eN/A\u003c/p\u003e\n\n\u003ch3 id=\"contact-email\"\u003e4 - Contact email\u003c/h3\u003e\n\n\u003cp\u003e\u003ca href=\"mailto:ai@ukhsa.gov.uk\"\u003eai@ukhsa.gov.uk\u003c/a\u003e\u003c/p\u003e\n\n\u003ch2 id=\"tier-2---owner-and-responsibility\"\u003eTier 2 - Owner and Responsibility\u003c/h2\u003e\n\n\u003ch3 id=\"organisation-or-department\"\u003e1.1 - Organisation or department\u003c/h3\u003e\n\n\u003cp\u003eUK Health Security Agency\u003c/p\u003e\n\n\u003ch3 id=\"team\"\u003e1.2 - Team\u003c/h3\u003e\n\n\u003cp\u003eAdvanced Analytics\u003c/p\u003e\n\n\u003ch3 id=\"senior-responsible-owner\"\u003e1.3 - Senior responsible owner\u003c/h3\u003e\n\n\u003cp\u003eDeputy Director Advanced Analytics and Chief Economist\u003c/p\u003e\n\n\u003ch3 id=\"external-supplier-involvement\"\u003e1.4 - External supplier involvement\u003c/h3\u003e\n\n\u003cp\u003eNo\u003c/p\u003e\n\n\u003ch2 id=\"tier-2---description-and-rationale\"\u003eTier 2 - Description and Rationale\u003c/h2\u003e\n\n\u003ch3 id=\"detailed-description\"\u003e2.1 - Detailed description\u003c/h3\u003e\n\n\u003cp\u003eThe NHS in England offers post-entry Latent Tuberculosis (TB) testing to some migrants who are eligible under the programmes criteria. Migrants who are offered testing decide whether to take up this testing having been offered it; it is voluntary. A migrant’s country of birth is one factor in the NHS’s decision, about whether to offer post-entry Latent Tuberculosis (TB) testing. This information is relevant because different countries have very different prevalence of TB.  Other factors include time since entry, age, history of TB or Latent TB, previous testing, which are not covered by the scope of the tool.\u003c/p\u003e\n\n\u003cp\u003eWhen people register for a General Practitioner (GP) they provide up to 22 characters of free-text on where they were born. Not all of these free-text records can be matched with a basic automated approach like a key-word lookup or REGular EXpression (REGEX). This is because records contain: a different name for a country, a mispelled country, or a sub-country geography.\u003c/p\u003e\n\n\u003cp\u003eTo support effective data processing, we use large language models to disambiguate countries from these free-text records. Before using our tool, tens of thousands of these records had to be reviewed manually. The tool can transform these inputs into a standard list of countries much more quickly and with a high degree of agreement with manual processing (use search engines to check the location of a place), leaving a reduced number of records to review manually.\u003c/p\u003e\n\n\u003cp\u003eThis list of free-text is held on UKHSA’s secure network at all times. Each record is provided to a large language model through the Advanced Analytics’ team’s Janus system. The Janus system is a large language model Application Programming Interface (API) which sends encrypted text over UKHSA’s network to UKHSA’s High Performance Computer. This text is then decrypted and processed on one of UKHSA’s High Performance Computers before being re-encrypted and returned to the user with the processing complete.\u003c/p\u003e\n\n\u003cp\u003eThe large language model is prompted (using few-shot prompting) to generate an appropriate country from the free-text or unknown. The generated country from the LLM is then disambiguated using the country converter Python package (which uses a REGEX based approached). Currently, two LLMs are run on the data Llama-3.3, and Stable-Beluga-2 (a LLama-2 variant fine-tuned by Stability AI). The reason for running two LLMs is that LLama-3 is more accurate, but Stable-Beluga-2 outputs unknown more. We prefer the system to output unknown when uncertain, so the record can be reviewed manually.  The record is manually reviewed if: either of the LLMs say the country is unknown, the LLMs propose different countries, or a REGular EXpression (REGEX) match is found from the raw record that differs from the LLM output country.\u003c/p\u003e\n\n\u003cp\u003eThe original list of records and their resulting disambiguated countries are then returned to the TB team.\u003c/p\u003e\n\n\u003ch3 id=\"scope\"\u003e2.2 - Scope\u003c/h3\u003e\n\n\u003cp\u003eThe tool helps to disambiguate geographies based on the geography freetext only. This disambiguation aims to reduce the amount of manual processing required to accurately assign country of birth to GP registration records.\u003c/p\u003e\n\n\u003cp\u003eThe tool processes text only on place of birth inputted by the person when they registered at the GP practice. In this freetext box people normally provide a country, region, city, town or village name. No other data is provided to the model to help ascertain their country of birth (e.g. their name).\u003c/p\u003e\n\n\u003cp\u003eThe tool is not designed to support in any other part of the data processing, or overall information structuring to support the decision about who is invited for TB screening.\u003c/p\u003e\n\n\u003ch3 id=\"benefit\"\u003e2.3 - Benefit\u003c/h3\u003e\n\n\u003cp\u003eThe principal benefit of the tool is a large reduction in the number of records which require manual review. This saves significant staff time which can be better spent on planning public health action.\u003c/p\u003e\n\n\u003ch3 id=\"previous-process\"\u003e2.4 - Previous process\u003c/h3\u003e\n\n\u003cp\u003ePrior to the deployment of the tool, UKHSA staff created their own lookup of freetext to country pairs. Any records that could not be matched with this lookup, were reviewed manually, using search engines to try and determine a country of birth. New freetext to country pairs that people manually identified would be added to the lookup. This process was very time consuming, and risked the lookup going out of date (albeit very slowly) as countries and borders change over time.\u003c/p\u003e\n\n\u003ch3 id=\"alternatives-considered\"\u003e2.5 - Alternatives considered\u003c/h3\u003e\n\n\u003cp\u003eAs above. Prior to the LLM tool, a historic country lookup was used to identify countries of birth.\u003c/p\u003e\n\n\u003cp\u003eOther options considered were a purely REGEX driven approach, which matches key parts of syntax to classify it to a given country. This might work for variations of countries, but would not handle all mispellings and would definitely not handle sub-country geographies. A key term search based on a gazetteer was also considered, but coverage and variations in spellings and typos make this approach highly imperfect.\u003c/p\u003e\n\n\u003cp\u003eAs such, an LLM is used as other language-processing approaches do not have the necessary flexibility to accurately assign countries to place of birth data across the entire world.\u003c/p\u003e\n\n\u003ch2 id=\"tier-2---decision-making-process\"\u003eTier 2 - Decision making Process\u003c/h2\u003e\n\n\u003ch3 id=\"process-integration\"\u003e3.1 - Process integration\u003c/h3\u003e\n\n\u003cp\u003eThe vast majority of records mention a single country in a recognisable form directly when they sign up for the GP. An internal analysis showed that pre-deduplication more than 95% of records can be matched by simple methods like REGEX. Even once deduplicated around 50% of records can be matched by this type of straightforward approach (57% in that last batch processed).\u003c/p\u003e\n\n\u003cp\u003eHowever, the minority of harder to classify freetext entries still represent c.10,000 records per quarter. This is where the LLM-powered tool is used to disambiguate geographies into countries.\u003c/p\u003e\n\n\u003cp\u003eThe tool does not directly make decisions, it supports the processing of one data input. The LLM system agrees with a human manual annotation or outputs unknown (meaning human review is necessary) in over 90% of cases. Therefore \u0026lt;0.5% of total records are expected to have a different country of birth allocated because of use of the tool.\u003c/p\u003e\n\n\u003cp\u003eThe most likely records to be changed are sub-national geographies which exist in more than one country, which might be allocated to one or other of those countries, or unknown, by a manual process versus the tool. Often either of those countries would be in the same group with respect to TB screening (for instance, Punjab is a region in both India and Pakistan, both of which are high TB prevalence countries).\u003c/p\u003e\n\n\u003cp\u003eThe final decision about offering TB screening is based on additional criteria than just country of birth. These additional factors include time since entry, age, history of TB or Latent TB, previous testing, which are not covered by the scope of the tool. Once offered by NHS England, this post-entry TB screening is optional.\u003c/p\u003e\n\n\u003ch3 id=\"provided-information\"\u003e3.2 - Provided information\u003c/h3\u003e\n\n\u003cp\u003eOnce the place of birth information has been processed by the LLM, a list of matched countries of birth is returned to the TB team. They then check any disagreements or unknowns and integrate their manually curated data back into their other data. This is supplied as a CSV file of ID number and country of birth.\u003c/p\u003e\n\n\u003ch3 id=\"frequency-and-scale-of-usage\"\u003e3.3 - Frequency and scale of usage\u003c/h3\u003e\n\n\u003cp\u003eThe GP registration records are processed quarterly and each quarter approximately 10,000 unique records are not matchable by simple automated methods and need the tool (previously would have been reviewed manually). This is the number of records processed by the tool. The tool is used by the Advanced Analytics team on behalf of the TB Unit, no member of the public interacts with the tool directly.\u003c/p\u003e\n\n\u003ch3 id=\"human-decisions-and-review\"\u003e3.4 - Human decisions and review\u003c/h3\u003e\n\n\u003cp\u003eFor the records where LLMs and REGEX are internally consistent and neither LLM says unknown, a human reviews a sample of 100 records to check if accuracy in this batch is at least 90%, a lower bound on the accuracy based on the micro-F1 estimated in evaluation (Harris et al, 2024: \u003ca rel=\"external\" href=\"https://arxiv.org/abs/2405.14766\"\u003ehttps://arxiv.org/abs/2405.14766).\u003c/a\u003e.) These countries are assumed to be correct, and fed into the remainder of the decision process.\u003c/p\u003e\n\n\u003cp\u003eAny uncertain records (where LLMs disagree with each other or produce a different country from a REGEX match on the raw text) are reviewed manually by the TB Team.\u003c/p\u003e\n\n\u003ch3 id=\"required-training\"\u003e3.5 - Required training\u003c/h3\u003e\n\n\u003cp\u003eAll UKHSA staff are required to undertake mandatory information governance and privacy training. The Data Scientist who runs the tool has c.10 years of experience at the intersection of health and analytics and was involved in project ideation, model evaluation, tool development and continued operation. A second Data Scientist with detailed knowledge of the tool is also available to run it if needed. No specific training, past this expertise, is required to run the tool. The code is available to the whole Advanced Analytics team and is well documented.\u003c/p\u003e\n\n\u003ch3 id=\"appeals-and-review\"\u003e3.6 - Appeals and review\u003c/h3\u003e\n\n\u003cp\u003eN/A. Information does not go to the general public.\u003c/p\u003e\n\n\u003ch2 id=\"tier-2---tool-specification\"\u003eTier 2 - Tool Specification\u003c/h2\u003e\n\n\u003ch3 id=\"system-architecture\"\u003e4.1.1 - System architecture\u003c/h3\u003e\n\n\u003cp\u003eThe Janus system is a large language model (LLM) application programming interface (API) which sends encrypted text over UKHSA’s network to UKHSA’s High Performance Computer. This text is then decrypted and processed on the UKHSA’s High Performance Computer by the LLM before being re-encrypted and returned to the user.\u003c/p\u003e\n\n\u003cp\u003eSpecifically for this project, the LLM is prompted with few-shot prompting to generate an appropriate country from the freetext or unknown. The list of generated countries from the LLM are then disambiguated using the country converter Python package (which uses a regex based approach). Currently, two LLMs are run on the data Llama-3.3, and Stable-Beluga-2 (a LLama-2 variant fine-tuned by Stability AI). The reason for running two LLMs is that LLama-3.3 is more accurate, but Stable-Beluga-2 outputs “unknown” more. We prefer the system to output “unknown” when uncertain, so the record can be reviewed manually.\u003c/p\u003e\n\n\u003cp\u003eAlongside this LLM processing, the Python country converter package is used on the raw text to get a REGular EXpression (REGEX) match (where possible).\u003c/p\u003e\n\n\u003cp\u003eThe record is manually reviewed if: either of the LLMs say the country is “unknown”, the LLMs propose different countries, or a REGEX match is found that differs from the LLM output country.\u003c/p\u003e\n\n\u003cp\u003eSee Harris et al (2024) \u003ca rel=\"external\" href=\"https://arxiv.org/abs/2405.14766\"\u003ehttps://arxiv.org/abs/2405.14766\u003c/a\u003e for full model deployment\u003c/p\u003e\n\n\u003ch3 id=\"phase\"\u003e4.1.2 - Phase\u003c/h3\u003e\n\n\u003cp\u003eProduction\u003c/p\u003e\n\n\u003ch3 id=\"maintenance\"\u003e4.1.3 - Maintenance\u003c/h3\u003e\n\n\u003cp\u003eAny time major updates are made on the Janus system (e.g. a new model is launched) the model performance is evaluated on the list of validation sets (benchmarks) set out in Harris et al (2024) \u003ca rel=\"external\" href=\"https://arxiv.org/abs/2405.14766,\"\u003ehttps://arxiv.org/abs/2405.14766,\u003c/a\u003e which includes the validation set for this project. That means we have in-deployment statistical performance measures to ensure the Janus system (and models within it) are working as expected. We use greedy sampling to increase the probability of the system performing deterministically for a given record, which minimises the probability of unexpected changes. The model deployment is not changed, without testing, minimising the chance of model drift. The Data Scientist running the tool monitors for data drift. We also manually review at least 100 records every time the model is run to validate that the statistical performance is approximately that which was found in previously evaluations.\u003c/p\u003e\n\n\u003ch3 id=\"models\"\u003e4.1.4 - Models\u003c/h3\u003e\n\n\u003cp\u003eThe model used in the tool is the Meta Llama-3.3 Large Language Model (LLM) and Stability.AI’s fine-tuned Llama-2 variant Stable-Beluga-2 is run as a backup.\u003c/p\u003e\n\n\u003cp\u003e\u003ca rel=\"external\" href=\"https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/\"\u003ehttps://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/\u003c/a\u003e\u003c/p\u003e\n\n\u003cp\u003e\u003ca rel=\"external\" href=\"https://huggingface.co/stabilityai/StableBeluga2\"\u003ehttps://huggingface.co/stabilityai/StableBeluga2\u003c/a\u003e\u003c/p\u003e\n\n\u003ch2 id=\"tier-2---model-specification\"\u003eTier 2 - Model Specification\u003c/h2\u003e\n\n\u003ch3 id=\"model-name\"\u003e4.2.1 - Model name\u003c/h3\u003e\n\n\u003cp\u003eMeta Llama-3.3\n\u003ca rel=\"external\" href=\"https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/\"\u003ehttps://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/\u003c/a\u003e\u003c/p\u003e\n\n\u003ch3 id=\"model-version\"\u003e4.2.2 - Model version\u003c/h3\u003e\n\n\u003cp\u003e3.3\u003c/p\u003e\n\n\u003ch3 id=\"model-task\"\u003e4.2.3 - Model task\u003c/h3\u003e\n\n\u003cp\u003eThe model is a Large Language Model (LLM) used to read, interpret, and generate text in a human-like manner.\u003c/p\u003e\n\n\u003ch3 id=\"model-input\"\u003e4.2.4 - Model input\u003c/h3\u003e\n\n\u003cp\u003eA 22 character record with freetext data entered by a user on their place of birth information.\u003c/p\u003e\n\n\u003ch3 id=\"model-output\"\u003e4.2.5 - Model output\u003c/h3\u003e\n\n\u003cp\u003eThe assessed country of birth described in the freetext according to the LLM.\u003c/p\u003e\n\n\u003ch3 id=\"model-architecture\"\u003e4.2.6 - Model architecture\u003c/h3\u003e\n\n\u003cp\u003eTransformer \u003ca rel=\"external\" href=\"https://arxiv.org/abs/2407.21783\"\u003ehttps://arxiv.org/abs/2407.21783\u003c/a\u003e\u003c/p\u003e\n\n\u003ch3 id=\"model-performance\"\u003e4.2.7 - Model performance\u003c/h3\u003e\n\n\u003cp\u003eHarris et al (2024) \u003ca rel=\"external\" href=\"https://arxiv.org/abs/2405.14766\"\u003ehttps://arxiv.org/abs/2405.14766\u003c/a\u003e\nsets out the performance of this task (called Country Disambiguation in the pre-print).\u003c/p\u003e\n\n\u003cp\u003eIt shows that Llama-3.3 achieves a micro-F1 of 0.92. \nStable-Beluga-2 achieves a micro-F1 of 0.86. While not quantified in this pre-print, we find that Stable-Beluga-2 selects “Unknown” more which supports more human intervention in uncertain records. We also find that Stable-Beluga-2 gets some records correct that Llama-3.3 gets incorrect.\u003c/p\u003e\n\n\u003cp\u003eSo the combined performance of the tool should be higher than 0.92, even before the human intervenes to decide on uncertain records.\u003c/p\u003e\n\n\u003cp\u003ePlease note that all of these scores only refer to the c.5% of records that cannot be assigned to a country trivially via REGEX or key-word searches.\u003c/p\u003e\n\n\u003ch3 id=\"datasets\"\u003e4.2.8 - Datasets\u003c/h3\u003e\n\n\u003cp\u003eA manually annotated subset of the Flag 4 GP Registration Data - Country of Birth variable\u003c/p\u003e\n\n\u003ch3 id=\"dataset-purposes\"\u003e4.2.9 - Dataset purposes\u003c/h3\u003e\n\n\u003cp\u003eThe large language models we use are never trained on the dataset, the dataset is only used to test how well the model replicates human annotations (leaving the model state unaffected).\u003c/p\u003e\n\n\u003ch2 id=\"tier-2---data-specification\"\u003eTier 2 - Data Specification\u003c/h2\u003e\n\n\u003ch3 id=\"source-data-name\"\u003e4.3.1 - Source data name\u003c/h3\u003e\n\n\u003cp\u003eFlag 4 GP registration data\u003c/p\u003e\n\n\u003ch3 id=\"data-modality\"\u003e4.3.2 - Data modality\u003c/h3\u003e\n\n\u003cp\u003eText\u003c/p\u003e\n\n\u003ch3 id=\"data-description\"\u003e4.3.3 - Data description\u003c/h3\u003e\n\n\u003cp\u003eGeography - names of places, country of birth provided at the point of registering at the GP\u003c/p\u003e\n\n\u003ch3 id=\"data-quantities\"\u003e4.3.4 - Data quantities\u003c/h3\u003e\n\n\u003cp\u003eJust the country of birth entry for 8,000 records, along with manually allocated countries. 1,600 records were used for prompt optimisation (train) and 6,400 were used to quantify accuracy (test).\u003c/p\u003e\n\n\u003ch3 id=\"sensitive-attributes\"\u003e4.3.5 - Sensitive attributes\u003c/h3\u003e\n\n\u003cp\u003eNone\u003c/p\u003e\n\n\u003ch3 id=\"data-completeness-and-representativeness\"\u003e4.3.6 - Data completeness and representativeness\u003c/h3\u003e\n\n\u003cp\u003eN/A\u003c/p\u003e\n\n\u003ch3 id=\"source-data-url\"\u003e4.3.7 - Source data URL\u003c/h3\u003e\n\n\u003cp\u003eN/A\u003c/p\u003e\n\n\u003ch3 id=\"data-collection\"\u003e4.3.8 - Data collection\u003c/h3\u003e\n\n\u003cp\u003eNHS England dataset provided for testing and treating new entrant migrants for latent TB infection\u003c/p\u003e\n\n\u003ch3 id=\"data-cleaning\"\u003e4.3.9 - Data cleaning\u003c/h3\u003e\n\n\u003cp\u003eDeduplicated\u003c/p\u003e\n\n\u003ch3 id=\"data-sharing-agreements\"\u003e4.3.10 - Data sharing agreements\u003c/h3\u003e\n\n\u003cp\u003eN/A - no personally identifiable information (PII) is shared between teams\u003c/p\u003e\n\n\u003ch3 id=\"data-access-and-storage\"\u003e4.3.11 - Data access and storage\u003c/h3\u003e\n\n\u003cp\u003eThe Flag 4 GP registration data arrives in a dedicated NHS MESH inbox, accessible to LTBI (Latent TB Infection) team members only. The individual DAT data files are then downloaded and stored on a secure UKHSA drive, accessible only by the LTBI team. The individual DAT files are combined into a single dataset for analysis and cleaning. The Latent TB Infection Programme started in 2015 and UKHSA have permissions to store data for 20 years. MOU, CAP REG, DPIA’s are in place and assigned to an asset risk register.                                                                                                   The LTBI Team, databasedeveloper and Caldicot Guardian are responsible for its storage.\nCountry of birth is deduplicated in this dataset and this variable alone is shared with the Advanced Analytics team.\u003c/p\u003e\n\n\u003ch2 id=\"tier-2---risks-mitigations-and-impact-assessments\"\u003eTier 2 - Risks, Mitigations and Impact Assessments\u003c/h2\u003e\n\n\u003ch3 id=\"impact-assessment\"\u003e5.1 - Impact assessment\u003c/h3\u003e\n\n\u003cp\u003eWe do not process any personally identifiable information (PII) using this tool; because we only process a country name, or other geography name - that is not a person’s address - so it is not PII, and is out of the scope of UK GDPR. This processing has however been added to the existing DPIA for completeness.\u003c/p\u003e\n\n\u003cp\u003eWe have performed various internal analyses, quantifying the number of records where this tool contributes to their data processing (c.5%). And quantified the potential number of records where the LLM driven tool may vary from a manual process (\u0026lt;0.5%).\u003c/p\u003e\n\n\u003ch3 id=\"risks-and-mitigations\"\u003e5.2 - Risks and mitigations\u003c/h3\u003e\n\n\u003cp\u003eThe main risk is that the tool will output incorrect countries for a given input. This could occur due to:\u003c/p\u003e\n\n\u003col\u003e\n  \u003cli\u003ePoor model performance\u003c/li\u003e\n  \u003cli\u003eModel drift (where a previously working model stops performing)\u003c/li\u003e\n  \u003cli\u003eData drift (where data changes from the data the model was validated on)\u003c/li\u003e\n\u003c/ol\u003e\n\n\u003cp\u003eIn order to mitigate poor performance we have a comprehensive validation set used to assess the LLMs used in the tool, to quantify the level of performance on known data.\u003c/p\u003e\n\n\u003cp\u003eTo mitigate model drift, we rerun this validation whenever the model deployment code is changed. We also run a REGEX based approach as an additional check, and run a second LLM in order to identify additional uncertain records for manual review. Finally, we validate a random sample of records for which the tool has generated a country to ensure performance is in line with expectations.\u003c/p\u003e\n\n\u003cp\u003eWe monitor data drift by manually reviewing a portion of the new data each quarter to ensure the data is consistent with previous rounds.\u003c/p\u003e\n"
+}
+</script>
+
+<link rel="canonical" href="https://www.gov.uk/algorithmic-transparency-records/uk-heath-security-agency-tb-country-of-birth-support-tool">
+
+<meta property="og:site_name" content="GOV.UK">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.gov.uk/algorithmic-transparency-records/uk-heath-security-agency-tb-country-of-birth-support-tool">
+<meta property="og:title" content="UK Heath Security Agency: TB Country of Birth support tool">
+<meta property="og:description" content="A tool to support manual processing of country of birth records, as a part of the invitation for TB testing for those from high-risk countries. ">
+
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="/assets/frontend/views/_publisher_metadata-b6d0e68dd4a5d76cc46c629ccaeb97018eacfa5174996ce37cae287ef23496f7.css" media="all" />
+  <link rel="stylesheet" href="/assets/frontend/views/_sidebar-navigation-4a69bda1daf163a63fa246e08dccc5c95a9772300bf55ce6b6f5811219aa0477.css" media="all" />
+
+  <meta name="csp-nonce" content="YzfLkU84U6bntvVGr+8PCA==" />
+
+<link title="Search" rel="search" type="application/opensearchdescription+xml" href="/search/opensearch.xml">
+
+  
+  <meta name="govuk:format" content="algorithmic_transparency_record">
+  <meta name="govuk:publishing-app" content="specialist-publisher">
+  <meta name="govuk:rendering-app" content="frontend">
+  <meta name="govuk:schema-name" content="specialist_document">
+  <meta name="govuk:content-id" content="25df5efc-335f-4467-b472-91fe6e25c25d">
+  <meta name="govuk:ga4-base-path" content="/algorithmic-transparency-records/uk-heath-security-agency-tb-country-of-birth-support-tool">
+  <meta name="govuk:first-published-at" content="2025-09-25T08:42:30+01:00">
+  <meta name="govuk:updated-at" content="2026-09-09T14:53:29+01:00">
+  <meta name="govuk:public-updated-at" content="2025-09-25T08:42:30+01:00">
+  <meta name="govuk:primary-publishing-organisation" content="Cabinet Office">
+  <meta name="govuk:organisations" content="&lt;D2&gt;&lt;D1381&gt;&lt;OT1056&gt;">
+
+
+
+
+
+
+
+
+  </head>
+  <body class="gem-c-layout-for-public govuk-template__body">
+    <script nonce="YzfLkU84U6bntvVGr+8PCA==">
+//<![CDATA[
+      document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+
+//]]>
+</script>      
+<div id="global-cookie-message" data-module="cookie-banner" data-nosnippet="" aria-label="Cookies on GOV.UK" class="gem-c-cookie-banner govuk-clearfix govuk-cookie-banner js-banner-wrapper" role="region" hidden="hidden">
+  <div class="govuk-cookie-banner__message govuk-width-container">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-cookie-banner__heading govuk-heading-m">Cookies on GOV.UK</h2>
+        <div tabindex="-1" class="govuk-cookie-banner__content gem-c-cookie-banner__confirmation">
+          <div class="gem-c-cookie-banner__content"><p class='govuk-body'>We use some essential cookies to make this website work.</p><p class='govuk-body'>We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.</p><p class='govuk-body'>We also use cookies set by other sites to help us deliver content from their services.</p></div>
+          <p class="gem-c-cookie-banner__confirmation-message--accepted govuk-body" hidden
+            data-ga4-cookie-banner 
+            data-module="ga4-link-tracker"
+            data-ga4-set-indexes
+            data-ga4-link='{"event_name":"navigation","type":"cookie banner","section":"You have accepted additional cookies"}'
+          >You have accepted additional cookies. <span class="gem-c-cookie-banner__confirmation-message">You can <a class="govuk-link" href="/help/cookies">change your cookie settings</a> at any time.</span></p>
+          <p class="gem-c-cookie-banner__confirmation-message--rejected govuk-body" hidden>You have rejected additional cookies. <span class="gem-c-cookie-banner__confirmation-message">You can <a class="govuk-link" href="/help/cookies">change your cookie settings</a> at any time.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="js-confirmation-buttons govuk-button-group">
+      
+
+  <button class="gem-c-button govuk-button" type="submit" data-accept-cookies="true" data-cookie-types="all">Accept additional cookies</button>
+
+
+      
+
+  <button class="gem-c-button govuk-button" type="submit" data-reject-cookies="true">Reject additional cookies</button>
+
+
+      <a class="govuk-link" href="/help/cookies">View cookies</a>
+    </div>
+    <div hidden class="js-hide-button govuk-button-group">
+      <button
+        class="gem-c-cookie-banner__hide-button govuk-button"
+        data-hide-cookie-banner="true"
+        data-module="ga4-event-tracker"
+         data-ga4-event='{"event_name":"select_content","type":"cookie banner","action":"closed","section":"You have accepted additional cookies"}' >
+          Hide cookie message
+        </button>
+    </div>
+  </div>
+</div>
+      <a data-module="govuk-skip-link" class="gem-c-skip-link govuk-skip-link govuk-!-display-none-print" href="#content">Skip to main content</a>
+
+      <header>
+            <div data-module="ga4-event-tracker ga4-link-tracker" data-ga4-expandable="" class="gem-c-layout-super-navigation-header">
+<div class="gem-c-layout-super-navigation-header__nav-wrapper">
+  <div class="gem-c-layout-super-navigation-header__container govuk-width-container">
+    <nav
+      aria-labelledby="super-navigation-menu-heading"
+      class="gem-c-layout-super-navigation-header__content"
+      data-module="super-navigation-mega-menu">
+      <div class="gem-c-layout-super-navigation-header__header-logo">
+        <a class="govuk-header__homepage-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","external":"false","text":"GOV.UK","section":"Logo","index_link":1,"index_section":0,"index_section_count":2,"index_total":1}' id="logo" aria-label="Go to the GOV.UK homepage" href="/">
+          <svg
+  xmlns="http://www.w3.org/2000/svg"
+  focusable="false"
+  role="img"
+  viewBox="0 0 324 60"
+  height="30"
+  width="162"
+  fill="currentcolor"
+  class="govuk-header__logotype"
+  aria-label="GOV.UK">
+  <title>GOV.UK</title>
+  <g>
+    <circle cx="20" cy="17.6" r="3.7"></circle>
+    <circle cx="10.2" cy="23.5" r="3.7"></circle>
+    <circle cx="3.7" cy="33.2" r="3.7"></circle>
+    <circle cx="31.7" cy="30.6" r="3.7"></circle>
+    <circle cx="43.3" cy="17.6" r="3.7"></circle>
+    <circle cx="53.2" cy="23.5" r="3.7"></circle>
+    <circle cx="59.7" cy="33.2" r="3.7"></circle>
+    <circle cx="31.7" cy="30.6" r="3.7"></circle>
+    <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+  </g>
+  <circle class="govuk-logo-dot" cx="226" cy="36" r="7.3"></circle>
+  <path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9"></path>
+</svg>
+
+</a></div>      <h2 id="super-navigation-menu-heading" class="govuk-visually-hidden">
+        Navigation menu
+      </h2>
+
+
+      <div class="gem-c-layout-super-navigation-header__navigation-item">
+        <a class="gem-c-layout-super-navigation-header__navigation-item-link" href="/browse"><span class="gem-c-layout-super-navigation-header__navigation-item-link-inner">            Menu
+</span></a>
+        <button aria-controls="super-navigation-menu" aria-expanded="false" aria-label="Show navigation menu" class="gem-c-layout-super-navigation-header__navigation-top-toggle-button" data-text-for-hide="Hide navigation menu" data-text-for-show="Show navigation menu" data-toggle-desktop-group="top" data-toggle-mobile-group="top" data-ga4-event='{"event_name":"select_content","type":"header menu bar","text":"Menu","index_section":1,"index_section_count":2,"section":"Menu"}' hidden="hidden" id="super-navigation-menu-toggle" type="button">
+          <span class="gem-c-layout-super-navigation-header__navigation-top-toggle-button-inner">Menu</span>
+</button>      </div>
+      <div id="super-navigation-menu" hidden="hidden" class="gem-c-layout-super-navigation-header__navigation-dropdown-menu">
+        <div class="govuk-grid-row gem-c-layout-super-navigation-header__navigation-items">
+
+
+            <div class="govuk-grid-column-two-thirds-from-desktop gem-c-layout-super-navigation-header__column--services-and-information">
+              <h3 class="govuk-heading-m gem-c-layout-super-navigation-header__column-header">
+                Services and information
+              </h3>
+              <ul class="gem-c-layout-super-navigation-header__navigation-second-items gem-c-layout-super-navigation-header__navigation-second-items--services-and-information">
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":1,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/benefits">Benefits</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":2,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/births-deaths-marriages">Births, death, marriages and care</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":3,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/business">Business and self-employed</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":4,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/childcare-parenting">Childcare and parenting</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":5,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/citizenship">Citizenship and living in the UK</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":6,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/justice">Crime, justice and the law</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":7,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/disabilities">Disabled people</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":8,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/driving">Driving and transport</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":9,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/education">Education and learning</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":10,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/employing-people">Employing people</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":11,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/environment-countryside">Environment and countryside</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":12,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/housing-local-services">Housing and local services</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":13,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/tax">Money and tax</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":14,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/abroad">Passports, travel and living abroad</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":15,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/visas-immigration">Visas and immigration</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":16,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/working">Working, jobs and pensions</a>
+                      
+                    </li>
+              </ul>
+            </div>
+
+            <div class="govuk-grid-column-one-third-from-desktop gem-c-layout-super-navigation-header__column--government-activity">
+              <h3 class="govuk-heading-m gem-c-layout-super-navigation-header__column-header">
+                Government activity
+              </h3>
+              <ul class="gem-c-layout-super-navigation-header__navigation-second-items gem-c-layout-super-navigation-header__navigation-second-items--government-activity">
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":1,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/government/organisations">Departments</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Departments, agencies and public bodies</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":2,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/news-and-communications">News</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">News stories, speeches, letters and notices</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":3,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/guidance-and-regulation">Guidance and regulation</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Detailed guidance, regulations and rules</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":4,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/research-and-statistics">Research and statistics</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Reports, analysis and official statistics</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":5,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/policy-papers-and-consultations">Policy papers and consultations</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Consultations and strategy</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":6,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/transparency-and-freedom-of-information-releases">Transparency</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Data, Freedom of Information releases and corporate reports</p>
+                    </li>
+              </ul>
+            </div>
+        </div>
+</div>      <div class="gem-c-layout-super-navigation-header__search-item">
+        <button id="super-search-menu-toggle" class="gem-c-layout-super-navigation-header__search-toggle-button" aria-controls="super-search-menu" aria-expanded="true" aria-label="Hide search menu" data-text-for-hide="Hide search menu" data-text-for-show="Show search menu" data-toggle-mobile-group="top" data-toggle-desktop-group="top" data-ga4-event='{"event_name":"select_content","type":"header menu bar","text":"Search","index_section":2,"index_section_count":2,"section":"Search"}' hidden="hidden" type="button">
+          <span class="govuk-visually-hidden">
+            Search GOV.UK
+          </span>
+          
+<svg
+  class="gem-c-layout-super-navigation-header__search-toggle-button-link-icon"
+  width="27"
+  height="27"
+  viewBox="0 0 27 27"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false">
+  <circle
+    cx="12.0161"
+    cy="11.0161"
+    r="8.51613"
+    stroke="currentColor"
+    stroke-width="3" />
+  <line
+    x1="17.8668"
+    y1="17.3587"
+    x2="26.4475"
+    y2="25.9393"
+    stroke="currentColor"
+    stroke-width="3" />
+</svg>
+
+          <span
+            aria-hidden="true"
+            class="gem-c-layout-super-navigation-header__navigation-top-toggle-close-icon">
+            &times;
+          </span>
+</button>
+        <a class="gem-c-layout-super-navigation-header__search-item-link" href="/search">
+          <span class="govuk-visually-hidden">
+            Search GOV.UK
+          </span>
+          
+<svg
+  class="gem-c-layout-super-navigation-header__search-item-link-icon"
+  width="27"
+  height="27"
+  viewBox="0 0 27 27"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false">
+  <circle
+    cx="12.0161"
+    cy="11.0161"
+    r="8.51613"
+    stroke="currentColor"
+    stroke-width="3" />
+  <line
+    x1="17.8668"
+    y1="17.3587"
+    x2="26.4475"
+    y2="25.9393"
+    stroke="currentColor"
+    stroke-width="3" />
+</svg>
+
+</a>      </div>
+      <div id="super-search-menu" hidden="hidden" class="gem-c-layout-super-navigation-header__navigation-dropdown-menu">
+        <div class="gem-c-layout-super-navigation-header__search-container gem-c-layout-super-navigation-header__search-items">
+          <h3 class="govuk-visually-hidden">
+            Search
+          </h3>
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+              <form class="gem-c-layout-super-navigation-header__search-form" id="search" data-module="ga4-search-tracker" data-ga4-search-type="header menu bar" data-ga4-search-url="/search/all" data-ga4-search-section="Search GOV.UK" data-ga4-search-index-section="3" data-ga4-search-index-section-count="3" action="/search/all" method="get" role="search" aria-label="Site-wide">
+                <div class="gem-c-search-with-autocomplete gem-c-search-with-autocomplete--large govuk-!-margin-bottom-0" data-module="gem-search-with-autocomplete" data-source-url="https://www.gov.uk/api/search/autocomplete.json" data-source-key="suggestions">
+  <div data-module="gem-toggle-input-class-on-focus" class="gem-c-search govuk-!-display-none-print gem-c-search--large gem-c-search--on-white gem-c-search--separate-label govuk-!-margin-bottom-0">
+    <label for="search-main-ede48d18" class="govuk-label govuk-label--m gem-c-layout-super-navigation-header__search-label--large-navbar">Search GOV.UK</label>
+  <div class="gem-c-search__item-wrapper">
+    <div class="js-search-input-wrapper">
+      <input enterkeyhint="search" class="gem-c-search__item gem-c-search__input js-class-toggle" id="search-main-ede48d18" name="keywords" title="Search" type="search" value="" autocorrect="off" autocapitalize="off">
+    </div>
+    <div class="gem-c-search__item gem-c-search__submit-wrapper">
+      <button class="gem-c-search__submit" type="submit" enterkeyhint="search">
+        Search
+        
+<svg
+  class="gem-c-search__icon"
+  width="27"
+  height="27"
+  viewBox="0 0 27 27"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false">
+  <circle
+    cx="12.0161"
+    cy="11.0161"
+    r="8.51613"
+    stroke="currentColor"
+    stroke-width="3" />
+  <line
+    x1="17.8668"
+    y1="17.3587"
+    x2="26.4475"
+    y2="25.9393"
+    stroke="currentColor"
+    stroke-width="3" />
+</svg>
+
+</button>    </div>
+  </div>
+</div>
+</div>
+</form>            </div>
+          </div>
+        </div>
+</div>    </nav>
+  </div>
+</div>
+</div>
+
+        
+
+</header>
+      
+  
+
+  <div class="govuk-width-container">
+
+      
+<div class="gem-c-contextual-breadcrumbs">
+    
+<script type="application/ld+json">
+  {
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "name": "Home",
+        "@id": "https://www.gov.uk/"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "name": "Find out how algorithmic tools are used in public organisations",
+        "@id": "https://www.gov.uk/algorithmic-transparency-records"
+      }
+    }
+  ]
+}
+</script>
+
+<nav data-module="ga4-link-tracker" aria-label="Breadcrumb" class="gem-c-breadcrumbs govuk-breadcrumbs govuk-!-display-none-print govuk-breadcrumbs--collapse-on-mobile">
+  <ol class="govuk-breadcrumbs__list">
+        <li class="govuk-breadcrumbs__list-item">
+          <a data-ga4-link='{"event_name":"navigation","type":"breadcrumb","index_link":"1","index_total":"2"}' class="govuk-breadcrumbs__link" href="/">Home</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">
+          <a data-ga4-link='{"event_name":"navigation","type":"breadcrumb","index_link":"2","index_total":"2"}' class="govuk-breadcrumbs__link" href="/algorithmic-transparency-records">Find out how algorithmic tools are used in public organisations</a>
+        </li>
+  </ol>
+</nav>
+</div>
+
+    
+
+    <main id="content" class="govuk-main-wrapper  " >
+      <span id="Top"></span>
+      
+<div class="page-title">
+
+  <div class="page-title__column page-title__heading">
+    
+<div class="gem-c-heading govuk-!-margin-bottom-8" dir="ltr">
+
+  <h1 class="gem-c-heading__text govuk-heading-xl">
+    UK Heath Security Agency: TB Country of Birth support tool
+</h1></div>
+  </div>
+
+  <div class="page-title__column page-title__translations">
+
+
+  </div>
+
+  <div class="page-title__column page-title__lead">
+        <p class="gem-c-lead-paragraph govuk-!-margin-bottom-8" dir="ltr">
+    A tool to support manual processing of country of birth records, as a part of the invitation for TB testing for those from high-risk countries. 
+</p>
+
+
+  </div>
+</div>
+
+
+
+<div class="govuk-grid-row">
+  <div class="metadata-wrapper gem-print-columns-none ">
+    <div class="govuk-grid-column-two-thirds metadata-column">
+        <div data-module="metadata" class="gem-c-metadata">
+    <dl class="gem-c-metadata__list">
+        <dt class="gem-c-metadata__term">From:</dt>
+        <dd class="gem-c-metadata__definition">
+          <a href='/government/organisations/cabinet-office' class='govuk-link'>Cabinet Office</a>, <a href='/government/organisations/department-for-science-innovation-and-technology' class='govuk-link'>Department for Science, Innovation and Technology</a> and <a href='/government/organisations/government-digital-service' class='govuk-link'>Government Digital Service</a>
+
+        </dd>
+        <dt class="gem-c-metadata__term">Published:</dt>
+        <dd class="gem-c-metadata__definition">25 September 2025</dd>
+    </dl>
+</div>
+    </div>
+    <div class="govuk-grid-column-one-third">
+    </div>
+  </div>
+</div>
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+      <div class="important-metadata inverse-background responsive-bottom-margin">
+          <div data-module="metadata" class="gem-c-metadata gem-c-metadata--inverse gem-c-metadata--inverse-padded govuk-!-margin-bottom-0">
+    <dl class="gem-c-metadata__list">
+            <dt class="gem-c-metadata__term">Organisation:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              <a href='/algorithmic-transparency-records?algorithmic_transparency_record_organisation=department-for-health-and-social-care' class='govuk-link govuk-link--inverse'>Department for Health and Social Care</a>
+
+            </dd>
+            <dt class="gem-c-metadata__term">Organisation type:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              <a href='/algorithmic-transparency-records?algorithmic_transparency_record_organisation_type=agency-or-public-body' class='govuk-link govuk-link--inverse'>Agency or public body</a>
+
+            </dd>
+            <dt class="gem-c-metadata__term">Function:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              <a href='/algorithmic-transparency-records?algorithmic_transparency_record_function=health' class='govuk-link govuk-link--inverse'>Health</a>
+
+            </dd>
+            <dt class="gem-c-metadata__term">Capability:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              <a href='/algorithmic-transparency-records?algorithmic_transparency_record_capability=computer-linguistics' class='govuk-link govuk-link--inverse'>Computer linguistics</a>
+
+            </dd>
+            <dt class="gem-c-metadata__term">Task:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              Semantic text understanding, translation and summarisation
+
+            </dd>
+            <dt class="gem-c-metadata__term">Phase:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              <a href='/algorithmic-transparency-records?algorithmic_transparency_record_phase=production' class='govuk-link govuk-link--inverse'>Production</a>
+
+            </dd>
+            <dt class="gem-c-metadata__term">Region:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              <a href='/algorithmic-transparency-records?algorithmic_transparency_record_region=england' class='govuk-link govuk-link--inverse'>England</a>
+
+            </dd>
+            <dt class="gem-c-metadata__term">Date published:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              24 June 2025
+
+            </dd>
+            <dt class="gem-c-metadata__term">ATRS version:</dt>
+            <dd class="gem-c-metadata__definition"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top"}'
+              >
+              v3.0
+
+            </dd>
+    </dl>
+</div>
+</div>
+      <div id="contents" data-module="contents-list-with-body" class="gem-c-contents-list-with-body">
+      <div class="gem-c-contents-list-with-body__list-container">
+          <nav data-module="ga4-link-tracker" aria-label="Contents" class="gem-c-contents-list govuk-!-margin-bottom-4">
+    <h2 class="gem-c-contents-list__title">
+      Contents
+</h2>
+    <ol class="gem-c-contents-list__list">
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":1}' href="#tier-1-information">Tier 1 Information</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":2}' href="#name">1 - Name</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":3}' href="#description">2 - Description</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":4}' href="#website-url">3 - Website URL</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":5}' href="#contact-email">4 - Contact email</a>
+                </li>
+            </ol>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":6}' href="#tier-2---owner-and-responsibility">Tier 2 - Owner and Responsibility</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":7}' href="#organisation-or-department">1.1 - Organisation or department</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":8}' href="#team">1.2 - Team</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":9}' href="#senior-responsible-owner">1.3 - Senior responsible owner</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":10}' href="#external-supplier-involvement">1.4 - External supplier involvement</a>
+                </li>
+            </ol>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":11}' href="#tier-2---description-and-rationale">Tier 2 - Description and Rationale</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":12}' href="#detailed-description">2.1 - Detailed description</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":13}' href="#scope">2.2 - Scope</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":14}' href="#benefit">2.3 - Benefit</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":15}' href="#previous-process">2.4 - Previous process</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":16}' href="#alternatives-considered">2.5 - Alternatives considered</a>
+                </li>
+            </ol>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":17}' href="#tier-2---decision-making-process">Tier 2 - Decision making Process</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":18}' href="#process-integration">3.1 - Process integration</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":19}' href="#provided-information">3.2 - Provided information</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":20}' href="#frequency-and-scale-of-usage">3.3 - Frequency and scale of usage</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":21}' href="#human-decisions-and-review">3.4 - Human decisions and review</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":22}' href="#required-training">3.5 - Required training</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":23}' href="#appeals-and-review">3.6 - Appeals and review</a>
+                </li>
+            </ol>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":24}' href="#tier-2---tool-specification">Tier 2 - Tool Specification</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":25}' href="#system-architecture">4.1.1 - System architecture</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":26}' href="#phase">4.1.2 - Phase</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":27}' href="#maintenance">4.1.3 - Maintenance</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":28}' href="#models">4.1.4 - Models</a>
+                </li>
+            </ol>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":29}' href="#tier-2---model-specification">Tier 2 - Model Specification</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":30}' href="#model-name">4.2.1 - Model name</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":31}' href="#model-version">4.2.2 - Model version</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":32}' href="#model-task">4.2.3 - Model task</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":33}' href="#model-input">4.2.4 - Model input</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":34}' href="#model-output">4.2.5 - Model output</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":35}' href="#model-architecture">4.2.6 - Model architecture</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":36}' href="#model-performance">4.2.7 - Model performance</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":37}' href="#datasets">4.2.8 - Datasets</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":38}' href="#dataset-purposes">4.2.9 - Dataset purposes</a>
+                </li>
+            </ol>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":39}' href="#tier-2---data-specification">Tier 2 - Data Specification</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":40}' href="#source-data-name">4.3.1 - Source data name</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":41}' href="#data-modality">4.3.2 - Data modality</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":42}' href="#data-description">4.3.3 - Data description</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":43}' href="#data-quantities">4.3.4 - Data quantities</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":44}' href="#sensitive-attributes">4.3.5 - Sensitive attributes</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":45}' href="#data-completeness-and-representativeness">4.3.6 - Data completeness and representativeness</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":46}' href="#source-data-url">4.3.7 - Source data URL</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":47}' href="#data-collection">4.3.8 - Data collection</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":48}' href="#data-cleaning">4.3.9 - Data cleaning</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":49}' href="#data-sharing-agreements">4.3.10 - Data sharing agreements</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":50}' href="#data-access-and-storage">4.3.11 - Data access and storage</a>
+                </li>
+            </ol>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--parent" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":51}' href="#tier-2---risks-mitigations-and-impact-assessments">Tier 2 - Risks, Mitigations and Impact Assessments</a>
+            <ol class="gem-c-contents-list__nested-list">
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":52}' href="#impact-assessment">5.1 - Impact assessment</a>
+                </li>
+                <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+                  <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+                  <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":53,"index_link":53}' href="#risks-and-mitigations">5.2 - Risks and mitigations</a>
+                </li>
+            </ol>
+        </li>
+    </ol>
+</nav>
+      </div>
+    
+
+
+      <div class="responsive-bottom-margin">
+        <div data-module="govspeak" class="gem-c-govspeak gem-c-govspeak--direction-ltr govuk-!-margin-bottom-0">
+    
+          <h2 id="tier-1-information">Tier 1 Information</h2>
+
+<h3 id="name">1 - Name</h3>
+
+<p>TB Country of Birth support tool</p>
+
+<h3 id="description">2 - Description</h3>
+
+<p>One factor that contributes to the decision of the NHS offering Tuberculosis (TB) testing to recent migrants is their country of birth. This information is relevant because different countries have very different prevalence of TB. When people register for a General Practitioner (GP) they provide up to 22 characters of freetext on where they were born. To support effective data processing, we use large language models as part of a software pipeline to disambiguate countries from these free-text records. Before using this tool,  thousands of these records had to be reviewed manually due to records containing: different names for countries, mispelling of countries, or sub-country geographies. The tool can transform these inputs into a standard list of countries much more quickly and with a high degree of agreement with manual processing, leaving a reduced number of records to check manually.</p>
+
+<h3 id="website-url">3 - Website URL</h3>
+
+<p>N/A</p>
+
+<h3 id="contact-email">4 - Contact email</h3>
+
+<p><a href="mailto:ai@ukhsa.gov.uk">ai@ukhsa.gov.uk</a></p>
+
+<h2 id="tier-2---owner-and-responsibility">Tier 2 - Owner and Responsibility</h2>
+
+<h3 id="organisation-or-department">1.1 - Organisation or department</h3>
+
+<p>UK Health Security Agency</p>
+
+<h3 id="team">1.2 - Team</h3>
+
+<p>Advanced Analytics</p>
+
+<h3 id="senior-responsible-owner">1.3 - Senior responsible owner</h3>
+
+<p>Deputy Director Advanced Analytics and Chief Economist</p>
+
+<h3 id="external-supplier-involvement">1.4 - External supplier involvement</h3>
+
+<p>No</p>
+
+<h2 id="tier-2---description-and-rationale">Tier 2 - Description and Rationale</h2>
+
+<h3 id="detailed-description">2.1 - Detailed description</h3>
+
+<p>The NHS in England offers post-entry Latent Tuberculosis (TB) testing to some migrants who are eligible under the programmes criteria. Migrants who are offered testing decide whether to take up this testing having been offered it; it is voluntary. A migrant’s country of birth is one factor in the NHS’s decision, about whether to offer post-entry Latent Tuberculosis (TB) testing. This information is relevant because different countries have very different prevalence of TB.  Other factors include time since entry, age, history of TB or Latent TB, previous testing, which are not covered by the scope of the tool.</p>
+
+<p>When people register for a General Practitioner (GP) they provide up to 22 characters of free-text on where they were born. Not all of these free-text records can be matched with a basic automated approach like a key-word lookup or REGular EXpression (REGEX). This is because records contain: a different name for a country, a mispelled country, or a sub-country geography.</p>
+
+<p>To support effective data processing, we use large language models to disambiguate countries from these free-text records. Before using our tool, tens of thousands of these records had to be reviewed manually. The tool can transform these inputs into a standard list of countries much more quickly and with a high degree of agreement with manual processing (use search engines to check the location of a place), leaving a reduced number of records to review manually.</p>
+
+<p>This list of free-text is held on UKHSA’s secure network at all times. Each record is provided to a large language model through the Advanced Analytics’ team’s Janus system. The Janus system is a large language model Application Programming Interface (API) which sends encrypted text over UKHSA’s network to UKHSA’s High Performance Computer. This text is then decrypted and processed on one of UKHSA’s High Performance Computers before being re-encrypted and returned to the user with the processing complete.</p>
+
+<p>The large language model is prompted (using few-shot prompting) to generate an appropriate country from the free-text or unknown. The generated country from the LLM is then disambiguated using the country converter Python package (which uses a REGEX based approached). Currently, two LLMs are run on the data Llama-3.3, and Stable-Beluga-2 (a LLama-2 variant fine-tuned by Stability AI). The reason for running two LLMs is that LLama-3 is more accurate, but Stable-Beluga-2 outputs unknown more. We prefer the system to output unknown when uncertain, so the record can be reviewed manually.  The record is manually reviewed if: either of the LLMs say the country is unknown, the LLMs propose different countries, or a REGular EXpression (REGEX) match is found from the raw record that differs from the LLM output country.</p>
+
+<p>The original list of records and their resulting disambiguated countries are then returned to the TB team.</p>
+
+<h3 id="scope">2.2 - Scope</h3>
+
+<p>The tool helps to disambiguate geographies based on the geography freetext only. This disambiguation aims to reduce the amount of manual processing required to accurately assign country of birth to GP registration records.</p>
+
+<p>The tool processes text only on place of birth inputted by the person when they registered at the GP practice. In this freetext box people normally provide a country, region, city, town or village name. No other data is provided to the model to help ascertain their country of birth (e.g. their name).</p>
+
+<p>The tool is not designed to support in any other part of the data processing, or overall information structuring to support the decision about who is invited for TB screening.</p>
+
+<h3 id="benefit">2.3 - Benefit</h3>
+
+<p>The principal benefit of the tool is a large reduction in the number of records which require manual review. This saves significant staff time which can be better spent on planning public health action.</p>
+
+<h3 id="previous-process">2.4 - Previous process</h3>
+
+<p>Prior to the deployment of the tool, UKHSA staff created their own lookup of freetext to country pairs. Any records that could not be matched with this lookup, were reviewed manually, using search engines to try and determine a country of birth. New freetext to country pairs that people manually identified would be added to the lookup. This process was very time consuming, and risked the lookup going out of date (albeit very slowly) as countries and borders change over time.</p>
+
+<h3 id="alternatives-considered">2.5 - Alternatives considered</h3>
+
+<p>As above. Prior to the LLM tool, a historic country lookup was used to identify countries of birth.</p>
+
+<p>Other options considered were a purely REGEX driven approach, which matches key parts of syntax to classify it to a given country. This might work for variations of countries, but would not handle all mispellings and would definitely not handle sub-country geographies. A key term search based on a gazetteer was also considered, but coverage and variations in spellings and typos make this approach highly imperfect.</p>
+
+<p>As such, an LLM is used as other language-processing approaches do not have the necessary flexibility to accurately assign countries to place of birth data across the entire world.</p>
+
+<h2 id="tier-2---decision-making-process">Tier 2 - Decision making Process</h2>
+
+<h3 id="process-integration">3.1 - Process integration</h3>
+
+<p>The vast majority of records mention a single country in a recognisable form directly when they sign up for the GP. An internal analysis showed that pre-deduplication more than 95% of records can be matched by simple methods like REGEX. Even once deduplicated around 50% of records can be matched by this type of straightforward approach (57% in that last batch processed).</p>
+
+<p>However, the minority of harder to classify freetext entries still represent c.10,000 records per quarter. This is where the LLM-powered tool is used to disambiguate geographies into countries.</p>
+
+<p>The tool does not directly make decisions, it supports the processing of one data input. The LLM system agrees with a human manual annotation or outputs unknown (meaning human review is necessary) in over 90% of cases. Therefore &lt;0.5% of total records are expected to have a different country of birth allocated because of use of the tool.</p>
+
+<p>The most likely records to be changed are sub-national geographies which exist in more than one country, which might be allocated to one or other of those countries, or unknown, by a manual process versus the tool. Often either of those countries would be in the same group with respect to TB screening (for instance, Punjab is a region in both India and Pakistan, both of which are high TB prevalence countries).</p>
+
+<p>The final decision about offering TB screening is based on additional criteria than just country of birth. These additional factors include time since entry, age, history of TB or Latent TB, previous testing, which are not covered by the scope of the tool. Once offered by NHS England, this post-entry TB screening is optional.</p>
+
+<h3 id="provided-information">3.2 - Provided information</h3>
+
+<p>Once the place of birth information has been processed by the LLM, a list of matched countries of birth is returned to the TB team. They then check any disagreements or unknowns and integrate their manually curated data back into their other data. This is supplied as a CSV file of ID number and country of birth.</p>
+
+<h3 id="frequency-and-scale-of-usage">3.3 - Frequency and scale of usage</h3>
+
+<p>The GP registration records are processed quarterly and each quarter approximately 10,000 unique records are not matchable by simple automated methods and need the tool (previously would have been reviewed manually). This is the number of records processed by the tool. The tool is used by the Advanced Analytics team on behalf of the TB Unit, no member of the public interacts with the tool directly.</p>
+
+<h3 id="human-decisions-and-review">3.4 - Human decisions and review</h3>
+
+<p>For the records where LLMs and REGEX are internally consistent and neither LLM says unknown, a human reviews a sample of 100 records to check if accuracy in this batch is at least 90%, a lower bound on the accuracy based on the micro-F1 estimated in evaluation (Harris et al, 2024: <a rel="external" href="https://arxiv.org/abs/2405.14766">https://arxiv.org/abs/2405.14766).</a>.) These countries are assumed to be correct, and fed into the remainder of the decision process.</p>
+
+<p>Any uncertain records (where LLMs disagree with each other or produce a different country from a REGEX match on the raw text) are reviewed manually by the TB Team.</p>
+
+<h3 id="required-training">3.5 - Required training</h3>
+
+<p>All UKHSA staff are required to undertake mandatory information governance and privacy training. The Data Scientist who runs the tool has c.10 years of experience at the intersection of health and analytics and was involved in project ideation, model evaluation, tool development and continued operation. A second Data Scientist with detailed knowledge of the tool is also available to run it if needed. No specific training, past this expertise, is required to run the tool. The code is available to the whole Advanced Analytics team and is well documented.</p>
+
+<h3 id="appeals-and-review">3.6 - Appeals and review</h3>
+
+<p>N/A. Information does not go to the general public.</p>
+
+<h2 id="tier-2---tool-specification">Tier 2 - Tool Specification</h2>
+
+<h3 id="system-architecture">4.1.1 - System architecture</h3>
+
+<p>The Janus system is a large language model (LLM) application programming interface (API) which sends encrypted text over UKHSA’s network to UKHSA’s High Performance Computer. This text is then decrypted and processed on the UKHSA’s High Performance Computer by the LLM before being re-encrypted and returned to the user.</p>
+
+<p>Specifically for this project, the LLM is prompted with few-shot prompting to generate an appropriate country from the freetext or unknown. The list of generated countries from the LLM are then disambiguated using the country converter Python package (which uses a regex based approach). Currently, two LLMs are run on the data Llama-3.3, and Stable-Beluga-2 (a LLama-2 variant fine-tuned by Stability AI). The reason for running two LLMs is that LLama-3.3 is more accurate, but Stable-Beluga-2 outputs “unknown” more. We prefer the system to output “unknown” when uncertain, so the record can be reviewed manually.</p>
+
+<p>Alongside this LLM processing, the Python country converter package is used on the raw text to get a REGular EXpression (REGEX) match (where possible).</p>
+
+<p>The record is manually reviewed if: either of the LLMs say the country is “unknown”, the LLMs propose different countries, or a REGEX match is found that differs from the LLM output country.</p>
+
+<p>See Harris et al (2024) <a rel="external" href="https://arxiv.org/abs/2405.14766">https://arxiv.org/abs/2405.14766</a> for full model deployment</p>
+
+<h3 id="phase">4.1.2 - Phase</h3>
+
+<p>Production</p>
+
+<h3 id="maintenance">4.1.3 - Maintenance</h3>
+
+<p>Any time major updates are made on the Janus system (e.g. a new model is launched) the model performance is evaluated on the list of validation sets (benchmarks) set out in Harris et al (2024) <a rel="external" href="https://arxiv.org/abs/2405.14766,">https://arxiv.org/abs/2405.14766,</a> which includes the validation set for this project. That means we have in-deployment statistical performance measures to ensure the Janus system (and models within it) are working as expected. We use greedy sampling to increase the probability of the system performing deterministically for a given record, which minimises the probability of unexpected changes. The model deployment is not changed, without testing, minimising the chance of model drift. The Data Scientist running the tool monitors for data drift. We also manually review at least 100 records every time the model is run to validate that the statistical performance is approximately that which was found in previously evaluations.</p>
+
+<h3 id="models">4.1.4 - Models</h3>
+
+<p>The model used in the tool is the Meta Llama-3.3 Large Language Model (LLM) and Stability.AI’s fine-tuned Llama-2 variant Stable-Beluga-2 is run as a backup.</p>
+
+<p><a rel="external" href="https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/">https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/</a></p>
+
+<p><a rel="external" href="https://huggingface.co/stabilityai/StableBeluga2">https://huggingface.co/stabilityai/StableBeluga2</a></p>
+
+<h2 id="tier-2---model-specification">Tier 2 - Model Specification</h2>
+
+<h3 id="model-name">4.2.1 - Model name</h3>
+
+<p>Meta Llama-3.3
+<a rel="external" href="https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/">https://www.llama.com/docs/model-cards-and-prompt-formats/llama3_3/</a></p>
+
+<h3 id="model-version">4.2.2 - Model version</h3>
+
+<p>3.3</p>
+
+<h3 id="model-task">4.2.3 - Model task</h3>
+
+<p>The model is a Large Language Model (LLM) used to read, interpret, and generate text in a human-like manner.</p>
+
+<h3 id="model-input">4.2.4 - Model input</h3>
+
+<p>A 22 character record with freetext data entered by a user on their place of birth information.</p>
+
+<h3 id="model-output">4.2.5 - Model output</h3>
+
+<p>The assessed country of birth described in the freetext according to the LLM.</p>
+
+<h3 id="model-architecture">4.2.6 - Model architecture</h3>
+
+<p>Transformer <a rel="external" href="https://arxiv.org/abs/2407.21783">https://arxiv.org/abs/2407.21783</a></p>
+
+<h3 id="model-performance">4.2.7 - Model performance</h3>
+
+<p>Harris et al (2024) <a rel="external" href="https://arxiv.org/abs/2405.14766">https://arxiv.org/abs/2405.14766</a>
+sets out the performance of this task (called Country Disambiguation in the pre-print).</p>
+
+<p>It shows that Llama-3.3 achieves a micro-F1 of 0.92. 
+Stable-Beluga-2 achieves a micro-F1 of 0.86. While not quantified in this pre-print, we find that Stable-Beluga-2 selects “Unknown” more which supports more human intervention in uncertain records. We also find that Stable-Beluga-2 gets some records correct that Llama-3.3 gets incorrect.</p>
+
+<p>So the combined performance of the tool should be higher than 0.92, even before the human intervenes to decide on uncertain records.</p>
+
+<p>Please note that all of these scores only refer to the c.5% of records that cannot be assigned to a country trivially via REGEX or key-word searches.</p>
+
+<h3 id="datasets">4.2.8 - Datasets</h3>
+
+<p>A manually annotated subset of the Flag 4 GP Registration Data - Country of Birth variable</p>
+
+<h3 id="dataset-purposes">4.2.9 - Dataset purposes</h3>
+
+<p>The large language models we use are never trained on the dataset, the dataset is only used to test how well the model replicates human annotations (leaving the model state unaffected).</p>
+
+<h2 id="tier-2---data-specification">Tier 2 - Data Specification</h2>
+
+<h3 id="source-data-name">4.3.1 - Source data name</h3>
+
+<p>Flag 4 GP registration data</p>
+
+<h3 id="data-modality">4.3.2 - Data modality</h3>
+
+<p>Text</p>
+
+<h3 id="data-description">4.3.3 - Data description</h3>
+
+<p>Geography - names of places, country of birth provided at the point of registering at the GP</p>
+
+<h3 id="data-quantities">4.3.4 - Data quantities</h3>
+
+<p>Just the country of birth entry for 8,000 records, along with manually allocated countries. 1,600 records were used for prompt optimisation (train) and 6,400 were used to quantify accuracy (test).</p>
+
+<h3 id="sensitive-attributes">4.3.5 - Sensitive attributes</h3>
+
+<p>None</p>
+
+<h3 id="data-completeness-and-representativeness">4.3.6 - Data completeness and representativeness</h3>
+
+<p>N/A</p>
+
+<h3 id="source-data-url">4.3.7 - Source data URL</h3>
+
+<p>N/A</p>
+
+<h3 id="data-collection">4.3.8 - Data collection</h3>
+
+<p>NHS England dataset provided for testing and treating new entrant migrants for latent TB infection</p>
+
+<h3 id="data-cleaning">4.3.9 - Data cleaning</h3>
+
+<p>Deduplicated</p>
+
+<h3 id="data-sharing-agreements">4.3.10 - Data sharing agreements</h3>
+
+<p>N/A - no personally identifiable information (PII) is shared between teams</p>
+
+<h3 id="data-access-and-storage">4.3.11 - Data access and storage</h3>
+
+<p>The Flag 4 GP registration data arrives in a dedicated NHS MESH inbox, accessible to LTBI (Latent TB Infection) team members only. The individual DAT data files are then downloaded and stored on a secure UKHSA drive, accessible only by the LTBI team. The individual DAT files are combined into a single dataset for analysis and cleaning. The Latent TB Infection Programme started in 2015 and UKHSA have permissions to store data for 20 years. MOU, CAP REG, DPIA’s are in place and assigned to an asset risk register.                                                                                                   The LTBI Team, databasedeveloper and Caldicot Guardian are responsible for its storage.
+Country of birth is deduplicated in this dataset and this variable alone is shared with the Advanced Analytics team.</p>
+
+<h2 id="tier-2---risks-mitigations-and-impact-assessments">Tier 2 - Risks, Mitigations and Impact Assessments</h2>
+
+<h3 id="impact-assessment">5.1 - Impact assessment</h3>
+
+<p>We do not process any personally identifiable information (PII) using this tool; because we only process a country name, or other geography name - that is not a person’s address - so it is not PII, and is out of the scope of UK GDPR. This processing has however been added to the existing DPIA for completeness.</p>
+
+<p>We have performed various internal analyses, quantifying the number of records where this tool contributes to their data processing (c.5%). And quantified the potential number of records where the LLM driven tool may vary from a manual process (&lt;0.5%).</p>
+
+<h3 id="risks-and-mitigations">5.2 - Risks and mitigations</h3>
+
+<p>The main risk is that the tool will output incorrect countries for a given input. This could occur due to:</p>
+
+<ol>
+  <li>Poor model performance</li>
+  <li>Model drift (where a previously working model stops performing)</li>
+  <li>Data drift (where data changes from the data the model was validated on)</li>
+</ol>
+
+<p>In order to mitigate poor performance we have a comprehensive validation set used to assess the LLMs used in the tool, to quantify the level of performance on known data.</p>
+
+<p>To mitigate model drift, we rerun this validation whenever the model deployment code is changed. We also run a REGEX based approach as an additional check, and run a second LLM in order to identify additional uncertain records for manual review. Finally, we validate a random sample of records for which the tool has generated a country to ensure performance is in line with expectations.</p>
+
+<p>We monitor data drift by manually reviewing a portion of the new data each quarter to ensure the data is consistent with previous rounds.</p>
+
+
+</div>
+      </div>
+
+      <div class="responsive-bottom-margin">
+          <div class="gem-c-published-dates" lang="en">
+    <h2 class="govuk-visually-hidden">Updates to this page</h2>
+      <div>Published 25 September 2025</div>
+</div>
+      </div>
+
+
+      <div data-sticky-element class="gem-c-contents-list-with-body__link-wrapper">
+        <div class="gem-c-contents-list-with-body__link-container">
+          
+<a class="govuk-link gem-c-back-to-top-link govuk-!-display-none-print" href="#contents">
+    <svg class="gem-c-back-to-top-link__icon" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z" />
+    </svg>
+    Contents
+</a>
+        </div>
+      </div>
+</div>  </div>
+  
+<div class="govuk-grid-column-one-third sidebar-navigation">
+  
+<div class="gem-c-contextual-sidebar govuk-!-display-none-print"></div>
+</div>
+
+</div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        
+  <div class="gem-c-contextual-footer govuk-!-display-none-print" dir="ltr">
+</div>
+
+    </div>
+  </div>
+
+
+    </main>
+  </div>
+
+
+      <div class="govuk-width-container">
+          
+<div data-module="feedback ga4-event-tracker" class="gem-c-feedback govuk-!-display-none-print">
+  
+<div class="gem-c-feedback__prompt gem-c-feedback__js-show js-prompt" tabindex="-1">
+  <div class="gem-c-feedback__prompt-content">
+    <div class="gem-c-feedback__prompt-questions js-prompt-questions" hidden>
+      <div class="gem-c-feedback__prompt-question-answer">
+        <h2 class="gem-c-feedback__prompt-question">Is this page useful?</h2>
+        <ul class="gem-c-feedback__option-list">
+          <li class="gem-c-feedback__option-list-item govuk-visually-hidden" hidden>
+            <a class="gem-c-feedback__prompt-link" role="button" hidden="hidden" href="/contact/govuk">
+              Maybe
+</a>          </li>
+          <li class="gem-c-feedback__option-list-item">
+            <button class="govuk-button gem-c-feedback__prompt-link js-page-is-useful" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"Yes","section":"Is this page useful?","tool_name":"Is this page useful?"}'>
+              Yes <span class="govuk-visually-hidden">this page is useful</span>
+</button>          </li>
+          <li class="gem-c-feedback__option-list-item">
+
+            <button class="govuk-button gem-c-feedback__prompt-link js-toggle-form js-page-is-not-useful" aria-controls="page-is-not-useful" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"No","section":"Is this page useful?","tool_name":"Is this page useful?"}'>
+              No <span class="govuk-visually-hidden">this page is not useful</span>
+</button>          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gem-c-feedback__prompt-questions gem-c-feedback__prompt-success js-prompt-success" role="alert" hidden>
+      Thank you for your feedback
+    </div>
+
+    <div class="gem-c-feedback__prompt-questions gem-c-feedback__prompt-questions--something-is-wrong js-prompt-questions" hidden>
+      <button class="govuk-button gem-c-feedback__prompt-link js-toggle-form js-something-is-wrong" aria-controls="something-is-wrong" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"Report a problem with this page","section":"Is this page useful?","tool_name":"Is this page useful?"}'>
+        Report a problem with this page
+</button>    </div>
+  </div>
+</div>
+
+  <form action="/contact/govuk/problem_reports"
+  id="something-is-wrong"
+  class="gem-c-feedback__form js-feedback-form"
+  method="post"
+  hidden>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="gem-c-feedback__error-summary gem-c-feedback__js-show js-errors" tabindex="-1" hidden></div>
+
+      <input type="hidden" name="url" value="https://www.gov.uk/algorithmic-transparency-records/uk-heath-security-agency-tb-country-of-birth-support-tool">
+
+      <h2 class="gem-c-feedback__form-heading">Help us improve GOV.UK</h2>
+      <p id="feedback_explanation" class="gem-c-feedback__form-paragraph">Do not include personal or financial information like your National Insurance number or credit card details.</p>
+
+      <div class="govuk-visually-hidden" aria-hidden="true">
+        <label for="giraffe">This field is for robots only. Please leave blank</label>
+        <input id="giraffe" name="giraffe" type="text" pattern=".{0}" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="gem-c-textarea govuk-form-group govuk-!-margin-bottom-6">
+    
+  <label for="textarea-feb0cc3e" class="gem-c-label govuk-label">What were you doing?</label>
+
+
+
+
+
+  <textarea name="what_doing" class="govuk-textarea" id="textarea-feb0cc3e" rows="3" spellcheck="true" aria-describedby="feedback_explanation">
+</textarea>
+     
+</div>
+
+      <div class="gem-c-textarea govuk-form-group govuk-!-margin-bottom-6">
+    
+  <label for="textarea-5dbb351d" class="gem-c-label govuk-label">What went wrong?</label>
+
+
+
+
+
+  <textarea name="what_wrong" class="govuk-textarea" id="textarea-5dbb351d" rows="3" spellcheck="true">
+</textarea>
+     
+</div>
+
+
+      <div class="gem-c-feedback__button-wrapper">
+        
+
+  <button class="gem-c-button govuk-button govuk-!-margin-bottom-6" type="submit" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"Send","section":"Help us improve GOV.UK","tool_name":"Help us improve GOV.UK"}'>Send</button>
+
+
+
+        
+
+  <button class="gem-c-button govuk-button gem-c-button--secondary-quiet govuk-!-margin-bottom-0 js-close-form" type="submit" aria-controls="something-is-wrong">Cancel</button>
+
+
+      </div>
+    </div>
+  </div>
+</form>
+
+
+ <script nonce="YzfLkU84U6bntvVGr+8PCA==">
+//<![CDATA[
+  document.addEventListener("DOMContentLoaded", function () {
+    var input = document.querySelector("#giraffe"),
+      form = document.querySelector("#something-is-wrong")
+
+    form.addEventListener("submit", spamCapture);
+
+    function spamCapture(e) {
+      if (input.value.length !== 0) return;
+      e.preventDefault();
+    }
+  });
+
+//]]>
+</script>
+  <div id="page-is-not-useful" class="gem-c-feedback__form gem-c-feedback__form--email gem-c-feedback__js-show js-feedback-form">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds" id="survey-wrapper">
+      <div class="gem-c-feedback__error-summary js-errors" tabindex="-1" hidden></div>
+
+      <h2 class="gem-c-feedback__form-heading">Help us improve GOV.UK</h2>
+      <p id="survey_explanation" class="gem-c-feedback__form-paragraph">
+        To help us improve GOV.UK, we’d like to know more about your visit today.
+        <a href="https://www.smartsurvey.co.uk/s/gov-uk-banner/?c=no-js" class="govuk-link" target="_blank" rel="noopener noreferrer external">Please fill in this survey (opens in a new tab<noscript> and requires JavaScript</noscript>)</a>.
+      </p>
+
+      
+
+  <button class="gem-c-button govuk-button gem-c-button--secondary-quiet govuk-!-margin-bottom-6 js-close-form" type="submit" aria-controls="page-is-not-useful">Cancel</button>
+
+
+    </div>
+  </div>
+</div>
+
+</div>
+      </div>
+
+        <footer data-module="ga4-link-tracker" class="gem-c-layout-footer govuk-footer">
+  <div class="govuk-width-container">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      role="presentation"
+      viewBox="0 0 64 60"
+      height="30"
+      width="32"
+      fill="currentcolor"
+      class="govuk-footer__crown">
+      <g>
+        <circle cx="20" cy="17.6" r="3.7"></circle>
+        <circle cx="10.2" cy="23.5" r="3.7"></circle>
+        <circle cx="3.7" cy="33.2" r="3.7"></circle>
+        <circle cx="31.7" cy="30.6" r="3.7"></circle>
+        <circle cx="43.3" cy="17.6" r="3.7"></circle>
+        <circle cx="53.2" cy="23.5" r="3.7"></circle>
+        <circle cx="59.7" cy="33.2" r="3.7"></circle>
+        <circle cx="31.7" cy="30.6" r="3.7"></circle>
+        <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+      </g>
+    </svg>
+      <div class="govuk-footer__navigation">
+            <div class="govuk-grid-column-two-thirds govuk-!-display-none-print">
+              <h2 class="govuk-footer__heading govuk-heading-m">Services and information</h2>
+                <ul class="govuk-footer__list govuk-footer__list--columns-2">
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"1","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/benefits">Benefits</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"2","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/births-deaths-marriages">Births, death, marriages and care</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"3","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/business">Business and self-employed</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"4","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/childcare-parenting">Childcare and parenting</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"5","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/citizenship">Citizenship and living in the UK</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"6","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/justice">Crime, justice and the law</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"7","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/disabilities">Disabled people</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"8","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/driving">Driving and transport</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"9","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/education">Education and learning</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"10","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/employing-people">Employing people</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"11","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/environment-countryside">Environment and countryside</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"12","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/housing-local-services">Housing and local services</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"13","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/tax">Money and tax</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"14","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/abroad">Passports, travel and living abroad</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"15","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/visas-immigration">Visas and immigration</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"16","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/working">Working, jobs and pensions</a>
+                      </li>
+                </ul>
+            </div>
+            <div class="govuk-grid-column-one-third govuk-!-display-none-print">
+              <h2 class="govuk-footer__heading govuk-heading-m">Government activity</h2>
+                <ul class="govuk-footer__list govuk-footer__list--columns-1">
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"1","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/government/organisations">Departments</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"2","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/news-and-communications">News</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"3","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/guidance-and-regulation">Guidance and regulation</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"4","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/research-and-statistics">Research and statistics</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"5","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/policy-papers-and-consultations">Policy papers and consultations</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"6","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/transparency-and-freedom-of-information-releases">Transparency</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"7","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/government/how-government-works">How government works</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"8","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/government/get-involved">Get involved</a>
+                      </li>
+                </ul>
+            </div>
+      </div>
+
+      <hr class="govuk-footer__section-break govuk-!-display-none-print">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Support links</h2>
+          <ul class="govuk-footer__inline-list govuk-!-display-none-print">
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"1","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help">Help</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"2","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/privacy-notice">Privacy</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"3","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/cookies">Cookies</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"4","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/accessibility-statement">Accessibility statement</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"5","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/contact">Contact</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"6","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/terms-conditions">Terms and conditions</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" lang="cy" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"7","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/cymraeg">Rhestr o Wasanaethau Cymraeg</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"8","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/government/organisations/government-digital-service">Government Digital Service</a>
+              </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 483.2 195.7" height="17" width="41">
+            <path
+              fill="currentColor"
+              d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145" />
+          </svg>
+          <span
+            class="govuk-footer__licence-description"
+            data-ga4-link='{"event_name":"navigation","section":"Licence","index_section":"4","index_link":"1","index_section_count":"5","text":"Open Government Licence v3.0","index_total":"1","type":"footer"}'>
+            All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+      </div>
+      <div
+        class="govuk-footer__meta-item"
+        data-ga4-link='{"event_name":"navigation","section":"Copyright","index_section":"5","index_link":"1","index_section_count":"5","text":"© Crown copyright","index_total":"1","type":"footer"}'>
+        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+      </div>
+    </div>
+  </div>
+</footer>
+    <script src="/assets/frontend/application-d6e47bc88901cd8560bd9bf14e5d2cba30095365f416b40e4384b3dd50b58c26.js" type="module"></script>
+</body></html>

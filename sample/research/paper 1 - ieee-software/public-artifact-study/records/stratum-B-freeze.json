@@ -1,0 +1,88 @@
+{
+ "stratum": "B",
+ "frame_size": 8025,
+ "screened_through": 2052,
+ "screened": 2052,
+ "target": 8,
+ "floor": 6,
+ "cap": 10,
+ "included": 8,
+ "outcome": "TARGET MET",
+ "stopping_position": 2052,
+ "frame_exhausted": false,
+ "exclusions_by_first_failing": {
+  "I1": 1963,
+  "I3": 17,
+  "I2": 63,
+  "I7": 1
+ },
+ "evidence_basis": {
+  "artifact-based": 986,
+  "title/URL-based": 1066
+ },
+ "inclusions": [
+  {
+   "artifact_id": "B-107",
+   "pos": 107,
+   "title": "DfE: Recruit an Apprentice AI Vacancy Quality Assurance API",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/recruit-an-apprentice-ai-vacancy-quality-assurance-api"
+  },
+  {
+   "artifact_id": "B-459",
+   "pos": 459,
+   "title": "Bristol City Council: Not In Education, Employment or Training Model",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/bristol-city-council-not-in-education-employment-or-training-model"
+  },
+  {
+   "artifact_id": "B-1155",
+   "pos": 1155,
+   "title": "DWP: Employment and Support Allowance Online Medical Matching",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/dwp-employment-and-support-allowance-online-medical-matching"
+  },
+  {
+   "artifact_id": "B-1586",
+   "pos": 1586,
+   "title": "DWP: Universal Credit Advances Model",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/dwp-universal-credit-advances-model"
+  },
+  {
+   "artifact_id": "B-1898",
+   "pos": 1898,
+   "title": "DWP: Urgent Journal Messages",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/dwp-urgent-journal-messages"
+  },
+  {
+   "artifact_id": "B-1915",
+   "pos": 1915,
+   "title": "UK Heath Security Agency: TB Country of Birth support tool",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/uk-heath-security-agency-tb-country-of-birth-support-tool"
+  },
+  {
+   "artifact_id": "B-2007",
+   "pos": 2007,
+   "title": "DESNZ: Warm Home Discount Eligibility - Energy Cost Modelling",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/desnz-warm-home-discount-eligibility-energy-cost-modelling"
+  },
+  {
+   "artifact_id": "B-2052",
+   "pos": 2052,
+   "title": "Camden Council: RentSense",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/camden-council-rentsense"
+  }
+ ],
+ "assessed_beyond_stopping_position_not_in_corpus": [
+  {
+   "pos": 2179,
+   "title": "DSIT: GOV.UK One Login - Liveness & Likeness Checks",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/dsit-gov-uk-one-login-liveness-likeness-checks",
+   "verdict": "would satisfy I1-I4: facial matching and liveness detection contributing to the decision to verify an identity and issue a reusable GOV.UK One Login identity"
+  },
+  {
+   "pos": 2207,
+   "title": "Dorset Council: Formulate for Adult Social Care",
+   "url": "https://www.gov.uk/algorithmic-transparency-records/dorset-council-formulate-for-adult-social-care",
+   "verdict": "would satisfy I1-I4: a statistical best-fit model over needs and cost data from thousands of adults produces an individual's estimated Personal Budget under the Care Act, informing the indicative Direct Payment"
+  }
+ ],
+ "note": "Retrieval ran ahead of adjudication in blocks, so positions 2179 and 2207 were assessed before the 8th in-order inclusion at 2052 was established. They are recorded for transparency and are NOT part of the corpus, on the same basis as C-778. Positions 2053-2178 and 2208-8025 were never screened; the log is contiguous 1-2052 only."
+}
