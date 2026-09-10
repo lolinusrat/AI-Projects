@@ -94,58 +94,22 @@ attempts — a server-side outage, not a block and not an EC-4 capture failure. 
 recovers. Three of them are on-topic on their titles (agentic AI in insurance claims processing;
 governed hyperautomation for CRM/ERP; multi-agent AI for autonomous network operations).
 
-**Stratum A frame contains duplicates (X3).** Position 2543 corroborates to journal DOI
-`10.52783/jisem.v11i1s.14197` — the identical article already included at position 33 as **A-033**.
-Positions 3708 and 3941 are the same article deposited twice under consecutive Zenodo identifiers.
-Both recorded X3. This is the Stratum A analogue of the Stratum C frame defect repaired by A-12,
-and **the duplicate rate should be quantified across the whole A frame before the corpus is
-frozen** — if the same article can occupy two randomised positions, the sampling is not what the
-protocol assumes.
+**Stratum A frame duplication — AUDITED 9 Sep 2026, NOT a defect.** Positions 2543 and 9365 carry
+the same article as position 33 (A-033); 3708 and 3941 are one article deposited twice. A full-frame
+audit found **776 duplicate groups, 951 extra rows (6.48%)**. **This is the known and deliberately
+chosen consequence of Amendment A-8**, which computed both readings pre-randomisation and retained
+the duplicated frame (Reading B, 14,683) over the deduplicated one (Reading A, 13,725) on an
+explicit failure-mode argument: merging away a genuinely distinct work is irreversible, whereas a
+duplicate is recoverable at screening via X3. The audit re-derives Reading A almost exactly (13,732
+vs 13,725) and 1,692 of the 1,748 `DOI_CONFLICT` rows fall inside its merge groups. Its
+author-overlap guard independently found **7 groups where deduplication would have been wrong** —
+the population A-8 named. **Do not repair or re-randomise the frame.** Record:
+`records/A-frame-duplicate-audit-2026-09-09.md` (+ `.json`).
 
-**Block workflow, in order:**
-```
-A_SCRATCH=<scratch> python3 screening/fetch_a_block.py  <start> <end>
-A_SCRATCH=<scratch> python3 screening/screen_a_block.py <start> <end>   # A0 (EC-5 + deposit corroboration), then I1-I4
-#   -> prints the residue needing hand-reading; decide those individually and append
-python3 screening/verify_logs.py                                        # ALWAYS before committing
-```
-**`verify_logs.py` exists because a path bug silently lost a whole block.** An inline recording
-script loaded from `screening/` but wrote to the study root, creating a stray
-`screening-log-stratum-A.json` there; the next run then rebuilt the log from the stale copy and
-750 decisions vanished from the tracked file. They were recovered from the stray file and merged,
-and the verifier now checks contiguity, duplicates, and the presence of any stray log at the study
-root. Run it before every commit.
-Tooling: OpenAlex bulk metadata by DOI (50 per request, no `mailto` — do not send the author's
-personal email to third-party APIs), then A0 under EC-5, then I1-I4.
-
-**What A0 is doing to this stratum, and why it must be reported.** Across the 1,200 screened,
-**A0 has removed 1,597 candidates (36%) before I1 was ever reached** — 1,332
-`A0-PEER-REVIEW-UNVERIFIED` and 265 `A0-NOT-PEER-REVIEWED`. EC-5 recorded this expectation *before*
-the tally: the removed material is disproportionately the low-tier open-access and deposit-hosted
-"architecture of an AI system" article, which is exactly the genre most likely to satisfy I1-I4.
-**If Stratum A under-delivers, the cause is substantially publication route, not architecture
-content, and §16 must say so.** It must not be reported as evidence that peer-reviewed architecture
-descriptions of AI systems are rare.
-
-**Deposit corroboration is now a material part of that.** Deposits asserting a journal publication are now
-tested automatically: **tested automatically in every block; see the per-block screener output.** The rule
-attaches to the *record*, not the pass route — three of the four failures had passed A0 through the
-DOAJ route because OpenAlex mapped the deposit to a DOAJ-listed source from the depositor's own
-self-declared journal field.
-
-**Second effect: capture.** 13 `I7-ACCESS` (no public route at all) and 7 `S6.5-CAPTURE-FAILURE`
-(open access, uncapturable here) across the first 450. IEEE returns the empty HTTP 202 bot
-challenge, Springer and Elsevier return script shells, MDPI and ACM return 403. Both counts are
-reported separately in §16 per EC-4.
-
-**Stratum B freeze record: `records/stratum-B-freeze.json`.** **Target met: 8 inclusions,
-stopping position 2052** of a frame of 8,025. 2,052 positions screened contiguously; 2,044
-exclusions (I1 1,963, I2 63, I3 17, I7 1); evidence basis 986 artifact-based, 1,066 title/URL-based
-under EC-1. Two further ATRS records that would have satisfied I1-I4 were assessed **beyond** the
-stopping position because retrieval ran ahead of adjudication in blocks — POS 2179 (GOV.UK One
-Login liveness and likeness checks) and POS 2207 (Dorset Council Formulate for Adult Social Care).
-They are recorded in the freeze record and are **not** in the corpus, on the same basis as C-778.
-Positions 2053-2178 and 2208-8025 were never screened.
+**Two things this audit obliges the manuscript to report:** the A-8 sensitivity figure in its
+stronger form, and the unequal-sampling-probability consequence — an artifact duplicated *k* times
+had *k* chances to be drawn. A-8 accepted that trade knowingly; §16 must state it rather than leave
+it implicit.
 
 **Stratum D shortfall record: `records/stratum-D-shortfall.json`.** The randomised frame is
 **exhausted** at 361 with **1** inclusion against a floor of 6. Per §8 this is reported as a
