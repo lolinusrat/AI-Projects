@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 9 September 2026 (second session: Stratum C frozen; Stratum D exhausted with a shortfall).** Read this first. Everything is reconstructable from files on
+**Last updated: 9 September 2026 (second session: C frozen; D exhausted with a shortfall; B in progress).** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -15,20 +15,22 @@ Working venue **JSS** (A-4); final venue decided after results.
 |---|---|
 | **Protocol in force** | `../public-artifact-study-protocol-v3.7.md` |
 | Superseded, preserved | v1, v2, v3, v3.1, v3.2, v3.3, v3.4, v3.5, v3.6 — **never edit a frozen version; create the next** |
-| Amendments A-1 … A-12 | `records/amendment-A*.md` and §19 of each version |
+| Amendments A-1 … A-14 | `records/amendment-A*.md` and §19 of each version |
 | Execution clarification EC-1 | `records/execution-clarification-EC1-screening-evidence.md` |
+| Execution clarification EC-2 (Stratum D instrument corrections) | `records/execution-clarification-EC2-stratum-D-instrument-corrections.md` |
+| Execution clarification EC-3 (**how §7 applies to ATRS records — governs Stratum B**) | `records/execution-clarification-EC3-ATRS-records.md` |
 | Execution record | `records/execution-record-2026-09-06.md` |
 | A-12 position mapping | `records/A12-position-mapping.json` (old→new positions) |
 | EC-1 audit | `records/EC1-audit-stratum-C.json` |
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 15 of 40 — **C complete (12/12); D exhausted, shortfall (1/8)**
+## 2. State: corpus 18 of 40 — **C 12/12 frozen; D 1/8 exhausted; B 3/8 in progress; A 2/12 paused**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
 | A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | 50 | **2** | 51 (**PAUSED**) |
-| B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 0 | 0 | 1 (not started) |
+| B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | **1,200** | **3** | **1201** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
 
@@ -36,6 +38,13 @@ All eight hashes were re-verified on 9 Sep 2026 and match.
 
 Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
 per A-8). Verify all eight hashes on resume before doing anything.
+
+**Stratum B is IN PROGRESS — resume at position 1201.** 1,200 of 8,025 screened, 3 inclusions
+(B-107, B-459, B-1155), all captured. Tooling is in place and reusable:
+`screening/triage_b.py <start> <count>` writes `triage_B_<start>_<end>.json`; retrieve its
+`retrieve` list, extract, and assess. Note the script's second argument is a **count**, not an end
+position. **Observed rate is roughly 1 inclusion per 400 positions**, so reaching 8 plausibly needs
+~2,000 more positions. That is a projection, not a target — see A-14's standing instruction.
 
 **Stratum D shortfall record: `records/stratum-D-shortfall.json`.** The randomised frame is
 **exhausted** at 361 with **1** inclusion against a floor of 6. Per §8 this is reported as a
@@ -92,34 +101,27 @@ provenance only:
 
 1. ~~C: 8 → 12~~ **DONE.** Frozen at 12; `records/stratum-C-freeze.json`.
 2. ~~D: 0 → 8~~ **DONE — frame exhausted, shortfall at 1.** `records/stratum-D-shortfall.json`.
-   Closed; §8 forbids topping it up.
-3. **B: 0 → 8.** GOV.UK 8,146 + 288 HTML items already enumerated and frozen. **Not started — this
-   is the next block of work.**
-4. **A: 2 → 12.** Paused; see §5. **Re-test the publisher-access assumption first** — the Microsoft
-   Learn correction in §10 showed a recorded access wall was not real, and Stratum A's seven
-   `I7-ACCESS` exclusions rest on the same kind of evidence.
+3. **B: 3 → 8. IN PROGRESS, resume at position 1201.** See §2 for the tooling and the rate.
+4. **A: 2 → 12.** Paused. **Re-test the seven `I7-ACCESS` exclusions by simple retry first** — the
+   Microsoft Learn correction in §10 showed a recorded access wall was not real.
 5. **Capture A-013 and A-033** into `corpus/` before any corpus freeze.
-6. **Freeze the corpus** (now 12 C + 1 D + whatever B and A yield, against a target of 40) → draw
-   the reconstruction artifacts **before any coding** → R1–R5 coding → reconstruction → analysis →
-   JSS rewrite. **§11a.1 draws 2 per stratum; Stratum D can supply only 1.** That needs an
-   explicit decision before the draw — see §5.
+6. **Freeze the corpus** → draw the 8 reconstruction artifacts under **A-13** → R1–R5 coding →
+   reconstruction → analysis → JSS rewrite.
 
 ## 5. Open decisions needing the author
 
-1. **Stratum A publisher access.** Seven exclusions recorded `I7-ACCESS` are probably mislabelled:
-   I7 permits "standard institutional access", so a paywalled IEEE/ACM/Elsevier paper may PASS I7
-   while being unacquirable here. **Re-test all seven by simple retry first** (§10). Quantify how
-   many have a legitimate equivalent copy (author manuscript, institutional repository, accepted
-   manuscript) before drafting any acquisition amendment. **A is paused at position 50.**
-2. ~~Stratum D: continue or declare the shortfall?~~ **Resolved by execution.** The frame was
-   screened to exhaustion; the shortfall is now a measured result, not a choice.
-3. **NEW — the §11a reconstruction draw versus the D shortfall.** §11a.1 draws 2 artifacts per
-   stratum. Stratum D has only 1. Either the D draw is 1 artifact, or the sub-study runs on three
-   strata and says so. This is a real design decision and it must be made **before** the draw,
-   because §18 freezes the corpus first. Nothing else is blocked on it.
-4. **NEW — corpus size.** With C at 12 and D at 1, the maximum achievable total is 12 + 1 + 8 + 12
-   = 33 against a target of 40 and a total floor of 30. B and A must both reach target for the
-   corpus to clear its floor comfortably. Worth knowing now rather than at freeze time.
+1. **Stratum A publisher access.** Seven exclusions recorded `I7-ACCESS` may be mislabelled: I7
+   permits "standard institutional access", so a paywalled paper may PASS I7 while being
+   unacquirable here. **Re-test all seven by simple retry first** (§10). **A is paused at 50.**
+2. ~~Stratum D: continue or declare the shortfall?~~ **Resolved by execution.**
+3. ~~§11a draw versus the D shortfall.~~ **Resolved: Amendment A-13.** Up to two artifacts per
+   stratum subject to availability; freed slots reallocated in descending order of eligible stratum
+   size, ties by fixed stratum order, all draws seeded 20260906. On the corpus as it stands that
+   yields **A=2, B=2, C=3, D=1**, computed by the rule at draw time rather than fixed.
+4. ~~Corpus size wording.~~ **Resolved: Amendment A-14.** 40 is the planned maximum, not a required
+   achieved sample; the total floor of 30 stands. Maximum possible corpus is **33**; A+B must
+   contribute **≥17 of 20**. **This arithmetic must not influence any screening decision** — see
+   A-14's standing instruction.
 
 ## 6. Pending positions (blocked, not decided)
 
