@@ -49,8 +49,10 @@ the surviving population looks like, and if it does, benchmark scores describe
 performance on a slice of engineering work whose properties are unknown.
 
 Attrition itself is well known and openly reported by benchmark builders.
-SWE-Bench++ records 28,513 instances surviving from 137,048 candidate pull
-requests, with per-language yields from 41% (Python) to 9.5% (C++). SWE-bench
+SWE-Bench++ reports 28,513 of 137,048 candidate pull requests (20.8%) surviving
+environment synthesis and oracle extraction, and 11,133 instances after quality
+assurance — an end-to-end yield of 8.1% — with per-language success rates of
+41.0% for Python and 11.0% for C++. SWE-bench
 Verified retained 500 of 1,699 annotated samples after human screening. These
 numbers describe *how much* is lost. They do not describe *what* is lost, or
 whether the tasks that survive resemble the tasks that do not.
@@ -120,9 +122,10 @@ Each additional criterion is a further filter on the same underlying population.
 ### 2.2 Benchmark quality versus benchmark representativeness
 
 A substantial literature examines whether benchmark tasks are *correct*.
-SWE-bench Verified used 93 developers to screen 1,699 samples. UTBoost shows
-that adding stronger automatically generated tests changes leaderboard rankings
-in 25–41% of cases. Other work documents solution leakage and semantically
+SWE-bench Verified used 93 developers to screen 1,699 samples. UTBoost shows that adding stronger,
+automatically generated tests changes the leaderboard position of **40.9%** of
+SWE-bench Lite entries and **24.4%** of SWE-bench Verified entries, producing 18
+and 11 ranking changes respectively. Other work documents solution leakage and semantically
 incorrect "solved" instances, and reports that benchmark scores can overstate
 capability substantially.
 
@@ -132,21 +135,27 @@ a different question: whether the tasks inside the benchmark resemble the work
 well-specified, correctly validated tasks and still represent an unusual slice
 of engineering work.
 
-### 2.3 Closest prior work
+### 2.3 The gap this paper addresses
 
-The nearest predecessor observes that applying SWE-bench methodology to a corpus
-of 7,305 pull requests leaves 42 viable instances, and characterises the result
-as unrepresentatively small and heavily biased. That work also states a
-methodological principle we adopt: sampling should be anchored *before* quality
-filtering, so that later filtering cannot silently redefine the target
-distribution.
+Benchmark builders report their pipelines and yields, and a growing literature
+questions whether benchmark tasks are representative of practice. What we did
+not find, in a systematic search, is a study that reconstructs a **defined source
+population** of real merged changes and characterises how published inclusion
+criteria change its distribution.
 
-The difference is what is measured. That work reports an **attrition count**
-paired with an **asserted** representativeness concern; it does not characterise
-the excluded work or estimate how the surviving distribution differs. We
-reconstruct the source population explicitly, apply the criteria to it, and
-estimate the difference between before and after on characteristics fixed in
-advance. Our study is the measurement that the earlier observation implies.
+The distinction is between an attrition figure and a distribution comparison.
+Published yields describe how much of a candidate pool survives; they are
+computed over denominators that already embed repository selection and, in some
+pipelines, prior filters. They therefore cannot answer what the pipeline as a
+whole leaves out, because the excluded work is never characterised. Our design
+inverts this: the population is fixed first, the criteria are applied to it, and
+the difference between the two distributions is the estimand.
+
+We state the novelty claim narrowly. We do not claim to be the first to observe
+that benchmarks are curated, nor the first to raise representativeness as a
+concern — both are established. We claim to be the first to measure the shift
+against a defined population, with characteristics and thresholds fixed in
+advance.
 
 ### 2.4 Why representativeness is a separate question from correctness
 
@@ -170,9 +179,11 @@ less important.
 ### 2.5 Comparison with published construction yields
 
 Benchmark builders report their own yields, which gives a reference point for
-our admission rate. SWE-Bench++ reports 28,513 instances from 137,048 candidate
-pull requests (20.8%), with per-language yields from 41% (Python) to 9.5% (C++).
-SWE-bench Verified retained 500 of 1,699 annotated samples (29.4%).
+our admission rate. SWE-Bench++ reports 28,513 of 137,048 candidate pull requests (20.8%) passing
+environment synthesis and oracle extraction, and 11,133 instances (8.1%) after
+quality assurance, with per-language success rates from 41.0% (Python) to 11.0%
+(C++). SWE-bench Verified comprises 500 instances drawn from a larger annotated
+pool.
 
 These are not directly comparable to our 9.2%, and we do not treat them as such.
 Their denominators are *candidate* pull requests already restricted by
@@ -351,8 +362,12 @@ a sample of changed file paths, with no repository name, pull-request number,
 admission status, stratum or URL. This is stricter than the human instrument it
 replaces, and deliberately so. A human rater cannot recall a specific pull
 request; a model may recall it together with the labels and linked issue that the
-design blinds against, and models are documented to reproduce benchmark solutions
-from task identifiers alone.
+design blinds against, and models are documented to recover
+SWE-bench-specific information from issue text alone: state-of-the-art models
+identify buggy file paths with up to 76% accuracy from issue descriptions
+without repository access, against 53% on repositories outside SWE-bench, and
+reproduce ground-truth functions with up to 35% consecutive 5-gram overlap
+against 18% elsewhere.
 
 Disagreements between classifiers are resolved to `ambiguous` and carried through
 the estimator as a bounded interval, computed under both extreme imputations.
@@ -467,11 +482,16 @@ filters; in operation they are one.
 
 Second, and more consequential for interpretation, **A5 excludes systematically
 smaller work**. Pull requests failing A5 have a mean log net change size of 2.66
-against 3.67 for the population — the largest profile gap of any criterion. This
-is a direct mechanism for P2: requiring that a pull request modify test files
-preferentially removes small changes, and the admitted set is correspondingly
-larger. The distribution shift we measure in P2 is therefore not an incidental
-property of the criteria but a predictable consequence of one of them.
+against 3.67 for the population — the largest profile gap of any criterion.
+
+A5 therefore provides a clear mechanism consistent with P2: requiring that a
+pull request modify test files preferentially removes smaller changes at the
+attribute stage, and contributes to the larger net change size of the admitted
+set. We state this as a consistent mechanism rather than an identified cause.
+Because the criteria overlap — 85.2% of the population fails A2/A4, and the
+A5-failing set intersects it heavily — this decomposition does not isolate A5's
+independent marginal contribution to the observed shift, and we do not attempt
+to estimate one.
 
 Decomposing the joint structure:
 
@@ -540,11 +560,14 @@ complete SWE-bench build.
 
 ### 5.2 The shift has an identifiable cause
 
-The per-criterion decomposition connects the measured shift to a specific
-criterion. A5 — the requirement that a pull request modify test files — excludes
-work whose mean log net change size is 2.66 against a population mean of 3.67.
-Small changes are less likely to carry tests, so requiring tests selects larger
-changes, and P2 follows.
+The per-criterion decomposition points to a criterion whose profile is
+consistent with the measured shift. A5 — the requirement that a pull request
+modify test files — excludes work whose mean log net change size is 2.66 against
+a population mean of 3.67. Small changes are less likely to carry tests, so
+requiring tests plausibly contributes to the admitted set being larger. Because
+the criteria overlap substantially, we do not claim to have identified A5's
+independent contribution, and the decomposition should be read as locating a
+likely mechanism rather than apportioning the effect.
 
 This matters for how the result should be read. P2 is not evidence that
 benchmark builders made an arbitrary or careless choice. Requiring a test patch
