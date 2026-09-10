@@ -29,11 +29,11 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 451**
+## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 1201**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **450** | **2** | **451 — IN PROGRESS** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **1,200** | **2** | **1201 — IN PROGRESS** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -85,18 +85,27 @@ per A-8). Verify all eight hashes on resume before doing anything.
    among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
    this file.
 
-**Stratum A is IN PROGRESS — resume at position 451.** 450 of 14,683 screened, **3 inclusions**
-(A-013, A-033, A-091). Only A-091 is captured; **A-013 and A-033 still need capturing.**
+**Stratum A is IN PROGRESS — resume at position 1201.** 1,200 of 14,683 screened (8.2%), **2
+inclusions** (A-033, A-091), both captured. Reusable tooling: `screening/fetch_a_block.py <start>
+<end>` fetches OpenAlex metadata for a block; then A0 under EC-5 (**including the deposit
+corroboration rule**), then I1-I4.
 Tooling: OpenAlex bulk metadata by DOI (50 per request, no `mailto` — do not send the author's
 personal email to third-party APIs), then A0 under EC-5, then I1-I4.
 
-**What A0 is doing to this stratum, and why it must be reported.** Across positions 51-450, **A0
-removed 151 of 400 candidates (38%) before I1 was ever reached** — 104 `A0-PEER-REVIEW-UNVERIFIED`
-and 47 `A0-NOT-PEER-REVIEWED`. EC-5 recorded this expectation *before* the tally: the removed
-material is disproportionately the low-tier open-access "architecture of an AI system" article,
-which is exactly the genre most likely to satisfy I1-I4. **If Stratum A under-delivers, the cause
-is substantially publication route, not architecture content, and §16 must say so.** It must not
-be reported as evidence that peer-reviewed architecture descriptions of AI systems are rare.
+**What A0 is doing to this stratum, and why it must be reported.** Across the 1,200 screened,
+**A0 has removed 433 candidates (36%) before I1 was ever reached** — 274
+`A0-PEER-REVIEW-UNVERIFIED` and 159 `A0-NOT-PEER-REVIEWED`. EC-5 recorded this expectation *before*
+the tally: the removed material is disproportionately the low-tier open-access and deposit-hosted
+"architecture of an AI system" article, which is exactly the genre most likely to satisfy I1-I4.
+**If Stratum A under-delivers, the cause is substantially publication route, not architecture
+content, and §16 must say so.** It must not be reported as evidence that peer-reviewed architecture
+descriptions of AI systems are rare.
+
+**Deposit corroboration is now a material part of that.** Six deposits asserting a journal
+publication have been tested under the extended EC-5 rule: **2 confirmed, 4 unverified.** The rule
+attaches to the *record*, not the pass route — three of the four failures had passed A0 through the
+DOAJ route because OpenAlex mapped the deposit to a DOAJ-listed source from the depositor's own
+self-declared journal field.
 
 **Second effect: capture.** 13 `I7-ACCESS` (no public route at all) and 7 `S6.5-CAPTURE-FAILURE`
 (open access, uncapturable here) across the first 450. IEEE returns the empty HTTP 202 bot
@@ -224,7 +233,7 @@ floor.
 - **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
-- **A (450 screened, 447 excluded):** I1 272, A0-PEER-REVIEW-UNVERIFIED 104, A0-NOT-PEER-REVIEWED 47, I7-ACCESS 13, S6.5-CAPTURE-FAILURE 7, I3 4
+- **A (1,200 screened, 1,198 excluded):** I1 272, A0-PEER-REVIEW-UNVERIFIED 105, A0-NOT-PEER-REVIEWED 47, I7-ACCESS 13, S6.5-CAPTURE-FAILURE 7, I3 4
 
 **The Stratum D result is the sharpest finding in the study so far, and it is a measured one.**
 Of 361 randomly ordered GitHub repositories meeting the §6.4 frame (≥1,000 stars, AI/agent/MLOps

@@ -99,3 +99,27 @@ entitled to ask why the tightened standard reached exactly the artifact whose in
 independently verified**. That is not a claim that the work was not peer reviewed, and the
 manuscript must not make the stronger allegation. `A0-PEER-REVIEW-UNVERIFIED` is the correct code
 and the correct wording.
+
+## Further extension, 9 September 2026 — the DBLP/DOAJ routes are themselves spoofable via deposits
+
+Found while screening positions 451-1200. Three Zenodo deposits (positions 748, 896, 1023) passed
+A0 through the **DOAJ route**, because OpenAlex had mapped each deposit to the source *Advanced
+Engineering Science* (工程科学与技术), which is DOAJ-listed. That mapping derives from the
+**depositor's own self-declared journal field** — the same unverified metadata that produced the
+A-013 error. The DOAJ listing is real; the article's presence in that journal is not established.
+
+None of the three has any non-deposit DOI matching its title. All are re-recorded
+`A0-PEER-REVIEW-UNVERIFIED`.
+
+> **Corrected rule: the corroboration requirement attaches to the RECORD, not to the route.** Where
+> the screened record is a repository deposit, A0 requires corroboration against the publication
+> record **regardless of whether the DBLP or DOAJ route appears to pass it**, because an indexer's
+> venue attribution for a deposit may itself be derived from the depositor's assertion. A venue's
+> DOAJ listing establishes that *the venue* has a declared peer-review process; it does not
+> establish that *this artifact* appeared in it.
+
+The retrospective sweep of positions 1-450 already used this stronger test — it selected on the
+record being a deposit, not on the pass route — and is unaffected. Positions 22 and 37 remain
+corroborated and PASS; position 13 remains `A0-PEER-REVIEW-UNVERIFIED`.
+
+Running tally of deposits tested under corroboration: **6 tested, 2 confirmed, 4 unverified.**
