@@ -350,12 +350,17 @@
   "basis": "title+abstract",
   "reason": "A0 pass (JISEM). I1 fails: an analytical article examining how Dynamics 365 Sales / Copilot features reshape sales pipeline management, not an architecture description of a system. Names vendor products rather than presenting an architecture.",
   "A0": "PASS",
-  "A0_basis": "Zenodo deposit carries JISEM front matter, 2026 11(1s), e-ISSN 2468-4376, 'Research Article', Received/Accepted present",
+  "A0_basis": "CORROBORATED under the extended EC-5 rule (9 Sep 2026). The Zenodo deposit asserts JISEM; the assertion is confirmed against the publication record by an exact-title match under the journal's own DOI prefix 10.52783: 10.52783/jisem.v11i1s.14081. A0 passes on the journal publication of record, not on the deposit's self-declared front matter.",
   "pre_A9_decision": {
    "decision": "PENDING-RETRIEVAL",
    "first_failing": null
   },
-  "retrieval": "zenodo.org/api/records/18223570/files/JISEM-13.pdf (229,303 bytes)"
+  "retrieval": "zenodo.org/api/records/18223570/files/JISEM-13.pdf (229,303 bytes)",
+  "A0_corroboration": {
+   "journal_doi": "10.52783/jisem.v11i1s.14081",
+   "method": "Crossref query restricted to prefix:10.52783, exact title match",
+   "checked": "2026-09-09"
+  }
  },
  {
   "pos": 23,
@@ -541,14 +546,19 @@
   "pos": 37,
   "doi": "10.5281/zenodo.19075682",
   "title": "Event-Driven Document Processing: MongoDB, Flink, and AI Schema Evolution",
-  "A0": "PENDING-VERIFICATION",
-  "A0_basis": "Indexed venue is JISEM but the DOI is a Zenodo deposit; publication of record must be established from front matter as for POS 13/22",
+  "A0": "PASS",
+  "A0_basis": "CORROBORATED under the extended EC-5 rule (9 Sep 2026). The Zenodo deposit asserts JISEM; the assertion is confirmed against the publication record by an exact-title match under the journal's own DOI prefix 10.52783: 10.52783/jisem.v11i2s.14497. A0 passes on the journal publication of record, not on the deposit's self-declared front matter.",
   "decision": "EXCLUDE",
   "first_failing": "I3",
   "basis": "artifact retrieved and read on re-attempt 2026-09-09",
   "reason": "RESOLVED. Zenodo returned the record on retry, so the earlier block was the transient rate condition recorded at the time. A0 PASSES: OpenAlex resolves the source to the Journal of Information Systems Engineering & Management, not a bare repository deposit, and A0 provides that where a repository deposit corresponds to a peer-reviewed publication the work remains eligible - the same journal route accepted for A-033. I1 and I2 PASS: the paper proposes an architectural design combining MongoDB as a sharded event store, Apache Flink on Kubernetes for stream processing, an AI layer with large language models for entity extraction and embedding models for field matching, and lakehouse integration. I3 FAILS: the represented outcome is normalised and enriched document data, with schema drift detected and reconciled - data-processing infrastructure with no decision or action path. The paper is also explicitly conceptual ('proposes a conceptual framework', 'the framework envisions', 'would match', 'would process'), describing an envisioned rather than a deployed system.",
   "retrieval": "zenodo.org/records/19075682 -> HTTP 302 then 403",
-  "ec1_audit": "artifact-based"
+  "ec1_audit": "artifact-based",
+  "A0_corroboration": {
+   "journal_doi": "10.52783/jisem.v11i2s.14497",
+   "method": "Crossref query restricted to prefix:10.52783, exact title match",
+   "checked": "2026-09-09"
+  }
  },
  {
   "pos": 38,

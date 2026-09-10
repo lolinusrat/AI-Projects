@@ -60,3 +60,42 @@ is precisely the genre most likely to satisfy I1-I4. **Stratum A may therefore u
 against its target for reasons that are about publication route rather than about architecture
 content, and that must be reported as such in §16**, not presented as evidence that peer-reviewed
 architecture descriptions of AI systems are rare. This expectation is recorded before the tally.
+
+---
+
+## Extension, 9 September 2026 — deposit-asserted journal publication must be corroborated
+
+Added after the A-013 provenance query (`records/PROVENANCE-QUERY-A013.md`). This tightens the
+evidence standard; it changes no criterion.
+
+> **Where A0 rests on a repository deposit asserting a journal publication, the assertion must be
+> corroborated against the publication record** — an exact-title match under the journal's own DOI
+> prefix, or the article appearing in the journal's issue listing. A deposit's self-declared
+> journal, volume, issue and page metadata is supplied by the depositor and verified by no one; it
+> cannot corroborate itself. The artifact-level marker test above (ISSN, venue DOI,
+> Received/Accepted dates, article-type designation) is read off a document the depositor produced
+> and likewise cannot establish that the named venue published the work.
+
+**Applied retrospectively to every previously screened Stratum A artifact whose A0 pass rested on
+deposit-supplied publication metadata** — not only to the artifact whose inclusion was at stake.
+The full set was identified by sweeping the log for A0-PASS entries carrying a repository DOI
+(Zenodo, figshare, OSF, arXiv, SSRN, Research Square, TechRxiv) or an A0 basis citing a deposit.
+**Three artifacts qualified**, and the rule went both ways:
+
+| pos | deposit | asserted venue | corroboration | A0 |
+|--:|---|---|---|---|
+| 13 | `10.5281/zenodo.21362708` | SACJ 38(2):22-33 | **FAILS** — no `10.18489` DOI matches the title; Crossref shows SACJ 38(1) but no 38(2) | **`A0-PEER-REVIEW-UNVERIFIED`** (was PASS; removed from corpus) |
+| 22 | `10.5281/zenodo.18223569` | JISEM 11(1s) | **CONFIRMED** — exact title match at `10.52783/jisem.v11i1s.14081` | **PASS** (basis updated) |
+| 37 | `10.5281/zenodo.19075682` | JISEM 11(2s) | **CONFIRMED** — exact title match at `10.52783/jisem.v11i2s.14497` | **PASS** (basis updated) |
+
+Positions 22 and 37 keep their recorded outcomes (excluded at I1 and I3 respectively, on the
+artifact). Only position 13's outcome changes.
+
+That the rule **confirms two and rejects one** is the point: it is an evidence test, not a device
+for removing an inconvenient artifact. Had it been applied only to position 13, a reviewer would be
+entitled to ask why the tightened standard reached exactly the artifact whose inclusion mattered.
+
+**Language discipline.** The finding for position 13 is that the peer-review route **cannot be
+independently verified**. That is not a claim that the work was not peer reviewed, and the
+manuscript must not make the stronger allegation. `A0-PEER-REVIEW-UNVERIFIED` is the correct code
+and the correct wording.
