@@ -153,11 +153,18 @@ topic), **209 have no architecture document at all**. Of the **152 that do**, th
 | I2 | 30 | a genuine architecture description with no AI component in it |
 | INCLUDE | 1 | D-356 |
 
-**Exactly one open-source repository in 361 documents a system in which an AI component's output
-reaches a consequential outcome** — Fincept Terminal, where an LLM tool call
-`place_order(symbol, qty, side)` routes through `UnifiedTrading` to `BrokerAdapter::place_order`
-against 16 live brokers. Everything else in the open-source AI ecosystem, at this star threshold,
-documents **frameworks, runtimes, serving infrastructure and developer tooling**.
+**Among the 361 repositories in the frozen Stratum D frame, only one satisfied the study's full
+architecture and consequential-outcome inclusion criteria** — Fincept Terminal, where an LLM tool
+call `place_order(symbol, qty, side)` routes through `UnifiedTrading` to
+`BrokerAdapter::place_order` against 16 live brokers. The rest of the frame documents
+**frameworks, runtimes, serving infrastructure and developer tooling**.
+
+> **Manuscript wording rule — apply to every stratum.** Claims of this kind must stay tied to the
+> frame and the operational criteria, never generalised to the ecosystem. Write "among the N
+> artifacts in the frozen Stratum X frame, only k satisfied the study's inclusion criteria", not
+> "only k repositories/architectures in the world do Y". The measured statement is the stronger
+> one because it is exactly what was measured, and the generalised one invites the obvious
+> challenge that the frame, the star threshold and the §4 window did the work.
 
 Recurring shapes worth remembering when coding: AI systems whose represented outcome is an
 **insight, a query result, a generated artefact, or a trained model** fail I3; and repeatedly a
