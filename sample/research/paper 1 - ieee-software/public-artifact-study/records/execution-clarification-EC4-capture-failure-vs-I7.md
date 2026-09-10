@@ -1,0 +1,54 @@
+# Execution Clarification EC-4 — §6.5 capture failure is not an I7 eligibility failure
+
+**Recorded 9 September 2026**, during Stratum A screening, while resolving the three positions left
+PENDING-RETRIEVAL in the previous session. **Not a protocol amendment.** It changes no criterion
+and no criterion ordering. It separates two outcomes the protocol already defines but which a
+screener can easily conflate, and fixes the label so the distinction survives into the results.
+
+## The two outcomes
+
+**I7 — Retrievable.** "Publicly retrievable without payment beyond standard institutional access,
+and capturable per §6.5." This is a property **of the artifact**. A paywalled paper with no
+open-access route fails I7.
+
+**§6.5 — Snapshot requirement.** "An artifact that cannot be captured is excluded, with the reason
+recorded." This is an outcome of **this execution environment** meeting the artifact. An
+open-access artifact that a person could download in a browser, but which this environment cannot
+fetch because of bot protection, satisfies I7 and fails §6.5.
+
+Collapsing the second into the first would misreport an environment limitation as a property of the
+literature. It would also inflate the apparent inaccessibility of the peer-reviewed corpus, which
+is a claim the paper must not make on this evidence.
+
+## The rule
+
+> Where an artifact is established as publicly retrievable — an OA flag from an independent source,
+> a publisher PDF URL, or an institutional-repository copy — but **this environment** cannot fetch
+> it after a documented retry, record the exclusion as **`S6.5-CAPTURE-FAILURE`**, state that I7
+> **passes**, and name the specific block encountered. Where no public route exists at all, the
+> exclusion is **`I7`**.
+
+Both are reported in §16, separately, with counts.
+
+## Applied in this pass
+
+| pos | artifact | evidence of public availability | block encountered | recorded |
+|--:|---|---|---|---|
+| 32 | *Building a Self-Explanatory Social Robot on the Basis of an Explanation-Oriented Runtime Knowledge Model*, Electronics 14(16):3178 | OpenAlex lists an OA publisher PDF **and** a second OA copy in DiVA at Umeå University | MDPI PDF returns HTTP 403; the DiVA copy sits behind an Anubis proof-of-work bot challenge | `S6.5-CAPTURE-FAILURE`, I7 PASSES |
+| 50 | *Architecture and knowledge modelling for self-organized reconfiguration management of cyber-physical production systems*, Int. J. Computer Integrated Manufacturing | Unpaywall `is_oa=true`, publishedVersion; OpenAlex lists the location as OA | Taylor & Francis landing page returns HTTP 403 to curl and to WebFetch; no alternative location listed | `S6.5-CAPTURE-FAILURE`, I7 PASSES |
+
+Position 37 was resolved on its merits and is not a capture failure: Zenodo returned the record on
+retry, OpenAlex resolves its source to the *Journal of Information Systems Engineering & Management*
+rather than to a bare repository deposit, so **A0 passes** on the same basis as the included A-033,
+and the artifact was assessed and excluded at I3.
+
+## What this pass deliberately does NOT do
+
+**The seven existing `I7-ACCESS` exclusions in Stratum A are not relabelled here.** Several of them
+may well belong under `S6.5-CAPTURE-FAILURE` by this rule — that is the suspicion already recorded
+as open decision 1 in `RESUME.md` §5. But relabelling them is a **correction to be applied to all
+seven together**, as a bounded maintenance task after Stratum A is closed, and never selectively
+while A is the stratum that decides whether the corpus clears its floor. Applying it now, one case
+at a time, would be indistinguishable from quota rescue and would breach A-14's standing
+instruction. The rule is recorded now precisely so that the later correction is applied
+mechanically rather than invented then.

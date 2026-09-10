@@ -19,6 +19,7 @@ Working venue **JSS** (A-4); final venue decided after results.
 | Execution clarification EC-1 | `records/execution-clarification-EC1-screening-evidence.md` |
 | Execution clarification EC-2 (Stratum D instrument corrections) | `records/execution-clarification-EC2-stratum-D-instrument-corrections.md` |
 | Execution clarification EC-3 (**how §7 applies to ATRS records — governs Stratum B**) | `records/execution-clarification-EC3-ATRS-records.md` |
+| Execution clarification EC-4 (**§6.5 capture failure vs I7 — governs Stratum A**) | `records/execution-clarification-EC4-capture-failure-vs-I7.md` |
 | Execution record | `records/execution-record-2026-09-06.md` |
 | A-12 position mapping | `records/A12-position-mapping.json` (old→new positions) |
 | EC-1 audit | `records/EC1-audit-stratum-C.json` |
@@ -29,7 +30,7 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | 50 | **2** | 51 (**PAUSED**) |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | 50 | **2** | **51 — IN PROGRESS** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -139,9 +140,11 @@ planning only; it must not influence any screening decision.
 
 ## 5. Open decisions needing the author
 
-1. **Stratum A publisher access.** Seven exclusions recorded `I7-ACCESS` may be mislabelled: I7
-   permits "standard institutional access", so a paywalled paper may PASS I7 while being
-   unacquirable here. **Re-test all seven by simple retry first** (§10). **A is paused at 50.**
+1. **Stratum A publisher access.** Seven exclusions recorded `I7-ACCESS` may be mislabelled.
+   **EC-4 now gives the rule**: publicly retrievable but uncapturable here is
+   `S6.5-CAPTURE-FAILURE` with I7 passing; no public route at all is `I7`. Apply it to all seven
+   **together, after A closes**, as a labelling correction — not selectively, and not now. Two
+   fresh cases (positions 32 and 50) were recorded under the new label in this pass.
 2. ~~Stratum D: continue or declare the shortfall?~~ **Resolved by execution.**
 3. ~~§11a draw versus the D shortfall.~~ **Resolved: Amendment A-13.** Up to two artifacts per
    stratum subject to availability; freed slots reallocated in descending order of eligible stratum
@@ -154,16 +157,23 @@ planning only; it must not influence any screening decision.
 
 ## 6. Pending positions (blocked, not decided)
 
-- **A:** 32, 37, 50
-- **C:** none below the stopping position. Seven remain above it (818, 3610, 3657, 3849, 4174,
-  4218, 4962) and are out of scope — screening stopped at 766.
-- **D:** none
+**None. All strata are free of unresolved pendings below their stopping positions.**
 
-**All ten C pendings below the stopping position were resolved on 9 Sep 2026 by simply retrying
-retrieval.** Every one returned HTTP 200 on the first re-attempt, including the three Microsoft
-Learn pages previously recorded as authorization walls (POS 273, 423, 585) and the AWS
-Prescriptive Guidance pages recorded as "no usable data". One of the ten (POS 400) turned out to
-be an INCLUDE and displaced C-778 out of the corpus. See §10.
+- **A:** positions 32, 37 and 50 were resolved on 9 Sep 2026. 37 was a transient Zenodo rate block
+  — it retrieved on retry, A0 passed on the journal route, and it was excluded at I3 on the
+  artifact. 32 and 50 are **`S6.5-CAPTURE-FAILURE`** under EC-4: both are open access and publicly
+  retrievable, but this environment cannot capture them (MDPI 403 plus an Anubis proof-of-work
+  challenge on the Umeå DiVA copy; Taylor & Francis 403 with no alternative location). **I7 passes
+  for both.** A now has 0 pendings, 2 inclusions and 48 exclusions across positions 1-50.
+- **B:** none below the stopping position (2052).
+- **C:** none below the stopping position (766); seven remain above it and are out of scope.
+- **D:** none; frame exhausted.
+
+**EC-4 matters for the §5 open decision.** It gives the mechanical rule for separating an
+environment capture failure from an I7 eligibility failure. The seven existing `I7-ACCESS`
+exclusions were **deliberately not relabelled** in this pass — that correction is applied to all
+seven together after A closes, never selectively while A decides whether the corpus clears its
+floor.
 
 ## 7. Cumulative exclusion profile (the emerging result — do NOT write it up yet)
 

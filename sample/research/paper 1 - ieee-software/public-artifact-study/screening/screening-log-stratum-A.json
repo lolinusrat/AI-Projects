@@ -476,11 +476,12 @@
   "title": "Building a Self-Explanatory Social Robot on the Basis of an Explanation-Oriented Runtime Knowledge Model",
   "A0": "PASS",
   "A0_basis": "Electronics (MDPI), peer-reviewed open access",
-  "decision": "PENDING-RETRIEVAL",
-  "first_failing": null,
-  "basis": "retrieval blocked",
-  "reason": "Unpaywall confirms is_oa=TRUE with a publisher PDF URL. Retrieval nonetheless blocked: HTTP 403 from curl (two user agents, with referer) and from WebFetch. The artifact is publicly available; THIS ENVIRONMENT cannot fetch it. Explicitly NOT an I7 eligibility failure.",
-  "retrieval": "mdpi.com/.../3178 and /pdf?version=... -> 403 x4; WebFetch -> 403"
+  "decision": "EXCLUDE",
+  "first_failing": "S6.5-CAPTURE-FAILURE",
+  "basis": "retrieval re-attempted 2026-09-09 via two independent open-access routes",
+  "reason": "RESOLVED under EC-4. I7 PASSES: OpenAlex lists an open-access publisher PDF at MDPI and a second open-access copy in DiVA at Ume\u00e5 University, so the artifact is publicly retrievable without payment. Capture nonetheless failed again on re-attempt: the MDPI PDF returns HTTP 403 with a browser user agent and referer, and the DiVA copy sits behind an Anubis proof-of-work bot challenge that this environment cannot complete. Excluded under \u00a76.5 ('An artifact that cannot be captured is excluded, with the reason recorded'), NOT as an I7 eligibility failure. To be reported in \u00a716 as an environment limitation, separately from I7.",
+  "retrieval": "mdpi.com/.../3178 and /pdf?version=... -> 403 x4; WebFetch -> 403",
+  "ec1_audit": "environment-limited"
  },
  {
   "pos": 33,
@@ -537,11 +538,12 @@
   "title": "Event-Driven Document Processing: MongoDB, Flink, and AI Schema Evolution",
   "A0": "PENDING-VERIFICATION",
   "A0_basis": "Indexed venue is JISEM but the DOI is a Zenodo deposit; publication of record must be established from front matter as for POS 13/22",
-  "decision": "PENDING-RETRIEVAL",
-  "first_failing": null,
-  "basis": "title+abstract",
-  "reason": "A0 verification and I1/I2 assessment both blocked: Zenodo returned HTTP 403 after the day's request volume. Transient host/rate condition, not an eligibility outcome. Retained pending retry.",
-  "retrieval": "zenodo.org/records/19075682 -> HTTP 302 then 403"
+  "decision": "EXCLUDE",
+  "first_failing": "I3",
+  "basis": "artifact retrieved and read on re-attempt 2026-09-09",
+  "reason": "RESOLVED. Zenodo returned the record on retry, so the earlier block was the transient rate condition recorded at the time. A0 PASSES: OpenAlex resolves the source to the Journal of Information Systems Engineering & Management, not a bare repository deposit, and A0 provides that where a repository deposit corresponds to a peer-reviewed publication the work remains eligible - the same journal route accepted for A-033. I1 and I2 PASS: the paper proposes an architectural design combining MongoDB as a sharded event store, Apache Flink on Kubernetes for stream processing, an AI layer with large language models for entity extraction and embedding models for field matching, and lakehouse integration. I3 FAILS: the represented outcome is normalised and enriched document data, with schema drift detected and reconciled - data-processing infrastructure with no decision or action path. The paper is also explicitly conceptual ('proposes a conceptual framework', 'the framework envisions', 'would match', 'would process'), describing an envisioned rather than a deployed system.",
+  "retrieval": "zenodo.org/records/19075682 -> HTTP 302 then 403",
+  "ec1_audit": "artifact-based"
  },
  {
   "pos": 38,
@@ -683,10 +685,11 @@
   "title": "Architecture and knowledge modelling for self-organized reconfiguration management of cyber-physical production systems",
   "A0": "PASS",
   "A0_basis": "International Journal of Computer Integrated Manufacturing",
-  "decision": "PENDING-RETRIEVAL",
-  "first_failing": null,
-  "basis": "title only",
-  "reason": "Unpaywall confirms is_oa=TRUE (publisher, publishedVersion) but lists only the DOI landing page, which returns 403. Open access, retrieval blocked by bot protection. NOT an I7 eligibility failure.",
-  "retrieval": "unpaywall -> is_oa=true; doi.org/10.1080/... -> 403"
+  "decision": "EXCLUDE",
+  "first_failing": "S6.5-CAPTURE-FAILURE",
+  "basis": "retrieval re-attempted 2026-09-09",
+  "reason": "RESOLVED under EC-4. I7 PASSES: Unpaywall reports is_oa=true with a publishedVersion, and OpenAlex lists the location as open access, so the artifact is publicly retrievable. Capture failed again on re-attempt: the Taylor & Francis landing page returns HTTP 403, and OpenAlex lists no alternative location. Excluded under \u00a76.5, NOT as an I7 eligibility failure. To be reported in \u00a716 as an environment limitation, separately from I7.",
+  "retrieval": "unpaywall -> is_oa=true; doi.org/10.1080/... -> 403",
+  "ec1_audit": "environment-limited"
  }
 ]
