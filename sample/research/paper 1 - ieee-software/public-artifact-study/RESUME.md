@@ -29,11 +29,11 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 4401**
+## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 6401**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **4,400** | **2** | **4401 — IN PROGRESS** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **6,400** | **2** | **6401 — IN PROGRESS** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -85,10 +85,10 @@ per A-8). Verify all eight hashes on resume before doing anything.
    among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
    this file.
 
-**Stratum A is IN PROGRESS — resume at position 4401.** 4,400 of 14,683 screened (30.0%), **2
+**Stratum A is IN PROGRESS — resume at position 6401.** 6,400 of 14,683 screened (43.6%), **2
 inclusions** (A-033, A-091), both captured.
 
-**⚠ 5 PENDING positions must be resolved before A closes: 2515, 2563, 2823, 3085, 3829.** All are
+**⚠ 5 PENDING positions: 2515, 2563, 2823, 3085, 3829.** Retried 3× (all HTTP 504). **EC-4 now carries a terminal rule fixed in advance**: retry ≥3× on separate occasions, and if still unresolved when A reaches its stopping condition, record terminally as `S6.5-CAPTURE-FAILURE` and add to the hand-off list — never `I7` — applied in position order without reference to apparent relevance. All are
 Zenodo deposits that passed A0 by corroboration; Zenodo returned HTTP 504 on the record API on two
 attempts — a server-side outage, not a block and not an EC-4 capture failure. Retry when Zenodo
 recovers. Three of them are on-topic on their titles (agentic AI in insurance claims processing;
@@ -223,7 +223,7 @@ floor.
 - **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
-- **A (4,400 screened, 4,393 excluded, 5 pending):** I1 2,739, A0-PEER-REVIEW-UNVERIFIED 1,332, A0-NOT-PEER-REVIEWED 265, I3 25, I7-ACCESS 15, S6.5-CAPTURE-FAILURE 14, X3 2, I2 1
+- **A (6,400 screened, 6,393 excluded, 5 pending):** I1 3,988, A0-PEER-REVIEW-UNVERIFIED 1,993, A0-NOT-PEER-REVIEWED 337, I3 41, I7-ACCESS 15, S6.5-CAPTURE-FAILURE 15, I2 2, X3 2
 
 **The Stratum D result is the sharpest finding in the study so far, and it is a measured one.**
 Of 361 randomly ordered GitHub repositories meeting the §6.4 frame (≥1,000 stars, AI/agent/MLOps
