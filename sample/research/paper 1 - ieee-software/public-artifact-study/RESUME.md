@@ -66,6 +66,28 @@ per A-8). Verify all eight hashes on resume before doing anything.
 > dates) is read off a document the depositor produced and cannot by itself establish that the
 > named venue published the work.
 
+> ### ▶ NEXT ACTION — resume Stratum A at position 6401
+>
+> State is clean and verified: `screening/verify_logs.py` exits 0, A is contiguous 1..6400.
+>
+> ```
+> SC=<scratch>
+> A_SCRATCH=$SC python3 screening/fetch_a_block.py  6401 8400   # DONE — ameta_6401_8400.json already fetched (1,914 works, 1,601 abstracts)
+> A_SCRATCH=$SC python3 screening/screen_a_block.py 6401 8400   # ~30 min: Crossref corroboration per deposit
+> #   -> prints residue; decide those individually and append; then:
+> python3 screening/verify_logs.py    # must exit 0 before committing
+> python3 make_review.py
+> ```
+> **The 6401-8400 metadata is already fetched**, so the next run can start at the screening step.
+> A screening run was interrupted mid-block on 10 Sep; `screen_a_block.py` writes the log only on
+> completion, so nothing was partially written and the log is untouched at 6,400.
+>
+> **Do NOT use a shell wait-loop whose own command line contains the string it greps for**
+> (`until ! pgrep -f "screen_a_block"`) — `pgrep` matches the waiter itself and it never exits.
+> Two such loops hung on 9 Sep.
+>
+> Remaining after this block: 8401-14683, roughly three more blocks.
+
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
 1. **Run B to 8 inclusions or frame exhaustion. Do not switch strata mid-stratum.** The order is
@@ -88,7 +110,7 @@ per A-8). Verify all eight hashes on resume before doing anything.
 **Stratum A is IN PROGRESS — resume at position 6401.** 6,400 of 14,683 screened (43.6%), **2
 inclusions** (A-033, A-091), both captured.
 
-**⚠ 5 PENDING positions: 2515, 2563, 2823, 3085, 3829.** Retried 3× (all HTTP 504). **EC-4 now carries a terminal rule fixed in advance**: retry ≥3× on separate occasions, and if still unresolved when A reaches its stopping condition, record terminally as `S6.5-CAPTURE-FAILURE` and add to the hand-off list — never `I7` — applied in position order without reference to apparent relevance. All are
+**⚠ 5 PENDING positions: 2515, 2563, 2823, 3085, 3829.** Retried **4×** (9 Sep ×3, 10 Sep ×1 — all HTTP 504), so EC-4's minimum of three separate occasions is already exceeded. **EC-4 now carries a terminal rule fixed in advance**: retry ≥3× on separate occasions, and if still unresolved when A reaches its stopping condition, record terminally as `S6.5-CAPTURE-FAILURE` and add to the hand-off list — never `I7` — applied in position order without reference to apparent relevance. All are
 Zenodo deposits that passed A0 by corroboration; Zenodo returned HTTP 504 on the record API on two
 attempts — a server-side outage, not a block and not an EC-4 capture failure. Retry when Zenodo
 recovers. Three of them are on-topic on their titles (agentic AI in insurance claims processing;
