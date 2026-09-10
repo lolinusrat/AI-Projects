@@ -15,12 +15,14 @@ Working venue **JSS** (A-4); final venue decided after results.
 |---|---|
 | **Protocol in force** | `../public-artifact-study-protocol-v3.7.md` |
 | Superseded, preserved | v1, v2, v3, v3.1, v3.2, v3.3, v3.4, v3.5, v3.6 — **never edit a frozen version; create the next** |
-| Amendments A-1 … A-14 | `records/amendment-A*.md` and §19 of each version |
+| Amendments A-1 … A-15 | `records/amendment-A*.md` and §19 of each version |
 | Execution clarification EC-1 | `records/execution-clarification-EC1-screening-evidence.md` |
 | Execution clarification EC-2 (Stratum D instrument corrections) | `records/execution-clarification-EC2-stratum-D-instrument-corrections.md` |
 | Execution clarification EC-3 (**how §7 applies to ATRS records — governs Stratum B**) | `records/execution-clarification-EC3-ATRS-records.md` |
 | Execution clarification EC-4 (**§6.5 capture failure vs I7 — governs Stratum A**) | `records/execution-clarification-EC4-capture-failure-vs-I7.md` |
 | Execution clarification EC-5 (**what establishes the A0 peer-review route — governs Stratum A**) | `records/execution-clarification-EC5-A0-evidence.md` |
+| **A-15 human screening validation** (design frozen; sample NOT yet drawn) | `records/amendment-A15.md`, `human-validation/draw_validation_sample.py` |
+| Human checking sheet (regenerable) | `REVIEW.md` ← `make_review.py` |
 | Execution record | `records/execution-record-2026-09-06.md` |
 | A-12 position mapping | `records/A12-position-mapping.json` (old→new positions) |
 | EC-1 audit | `records/EC1-audit-stratum-C.json` |
@@ -40,6 +42,22 @@ All eight hashes were re-verified on 9 Sep 2026 and match.
 
 Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
 per A-8). Verify all eight hashes on resume before doing anything.
+
+> ### ⚠ BLOCKING before corpus freeze — A-013 provenance
+>
+> **A-013's claimed publication of record does not appear to exist.** Its A0 pass rests on the
+> Zenodo deposit corresponding to *South African Computer Journal* 38(2):22-33. SACJ's own site
+> shows **Vol. 35 No. 1 (2023)** as its current issue, with the archive paginating backwards from
+> there; there is no volume 38, and a title search returns nothing. Zenodo returned HTTP 504 on
+> three attempts and on its API, so the deposit could not be re-read to check its front matter.
+> **The INCLUDE decision is unchanged pending resolution.** Full record and the required steps:
+> `records/PROVENANCE-QUERY-A013.md`. This was found while performing the §6.5 capture, which is
+> the only condition under which an accepted inclusion is reconsidered — and it cuts against the
+> study's interest, since A is the stratum that decides whether the corpus clears its floor.
+>
+> General lesson for the rest of Stratum A: **where A0 rests on a deposit asserting a journal
+> publication, corroborate the assertion against the journal.** EC-5's marker test is read off the
+> artifact and does not by itself confirm the named venue published the work.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
