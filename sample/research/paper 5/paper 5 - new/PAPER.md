@@ -122,7 +122,8 @@ Each additional criterion is a further filter on the same underlying population.
 ### 2.2 Benchmark quality versus benchmark representativeness
 
 A substantial literature examines whether benchmark tasks are *correct*.
-SWE-bench Verified used 93 developers to screen 1,699 samples. UTBoost shows that adding stronger,
+SWE-bench Verified used 93 software developers to screen 1,699 random samples
+from the SWE-bench test set, yielding 500 instances. UTBoost shows that adding stronger,
 automatically generated tests changes the leaderboard position of **40.9%** of
 SWE-bench Lite entries and **24.4%** of SWE-bench Verified entries, producing 18
 and 11 ranking changes respectively. Other work documents solution leakage and semantically
@@ -182,8 +183,8 @@ Benchmark builders report their own yields, which gives a reference point for
 our admission rate. SWE-Bench++ reports 28,513 of 137,048 candidate pull requests (20.8%) passing
 environment synthesis and oracle extraction, and 11,133 instances (8.1%) after
 quality assurance, with per-language success rates from 41.0% (Python) to 11.0%
-(C++). SWE-bench Verified comprises 500 instances drawn from a larger annotated
-pool.
+(C++). SWE-bench Verified comprises 500 instances, produced by having 93 software
+developers annotate 1,699 random samples from the SWE-bench test set.
 
 These are not directly comparable to our 9.2%, and we do not treat them as such.
 Their denominators are *candidate* pull requests already restricted by
@@ -380,8 +381,8 @@ both model outputs. Agreement with the classifiers was substantial and, on the
 binary outcome P3 uses, near-complete: human↔qwen κ = 0.787 (binary κ = 0.918)
 and human↔llama κ = 0.725 (binary κ = 0.920), against model↔model κ = 0.728
 (binary 0.839). Human–model agreement is therefore at least as high as
-model–model agreement, indicating that the two classifiers are not agreeing
-through a shared bias that diverges from human judgement. Both models matched
+model–model agreement, which provides no evidence that model–model agreement is
+primarily driven by a shared bias diverging from human judgement. Both models matched
 the human on 24 of 25 items on the bug-fix/other distinction. The human also
 used `unclear` zero times, as both models did.
 
@@ -691,8 +692,9 @@ behaviour would forfeit pre-commitment.
 A human validation anchor on the disjoint 25-item pilot addresses both concerns
 in part. Human–model agreement (κ = 0.787 and 0.725 across eight categories;
 0.918 and 0.920 on the binary outcome) equals or exceeds model–model agreement
-(κ = 0.728), so the classifiers do not appear to share a bias that diverges from
-human judgement. The human independently used `unclear` zero times, suggesting
+(κ = 0.728). This provides no evidence that model–model agreement is primarily
+driven by a shared bias diverging from human judgement, though with one rater on
+25 items it cannot establish the absence of one. The human independently used `unclear` zero times, suggesting
 that the category went unused because the supplied evidence was sufficient
 rather than because the models were miscalibrated. The anchor is one rater on 25
 items and cannot rule out subtler systematic error at the scale of the full
@@ -760,6 +762,35 @@ measure with little room to vary.
 Within the attribute stage, benchmark construction is not a neutral sampling
 process. Whether the same holds once execution-based filtering is applied is the
 obvious next measurement, and the method here extends to it directly.
+
+## References
+
+Baltes S, Ralph P (2022) Sampling in software engineering research: a critical
+review and guidelines. Empir Softw Eng 27(4):94.
+https://doi.org/10.1007/s10664-021-10072-8
+
+Jimenez CE, Yang J, Wettig A, Yao S, Pei K, Press O, Narasimhan K (2024)
+SWE-bench: can language models resolve real-world GitHub issues? In: Proceedings
+of the 12th International Conference on Learning Representations (ICLR 2024)
+
+Liang S, Garg S, Zilouchian Moghaddam R (2026) The SWE-bench illusion: when
+state-of-the-art LLMs remember instead of reason. In: Proceedings of the
+IEEE/ACM 48th International Conference on Software Engineering: Software
+Engineering in Practice (ICSE-SEIP 2026).
+https://doi.org/10.1145/3786583.3786882
+
+OpenAI (2024) Introducing SWE-bench Verified.
+https://openai.com/index/introducing-swe-bench-verified/. Accessed 10 Sep 2026
+
+SWE-bench project (2024) Collection code, `swebench/collect`. MIT licence.
+https://github.com/SWE-bench/SWE-bench. Accessed 10 Sep 2026
+
+Wang L, Ramalho L, Celestino A, Pham PA, Liu Y, Sinha UK, Portillo A, Osunwa O,
+Maduekwe G (2025) SWE-Bench++: a framework for the scalable generation of
+software engineering benchmarks from open-source repositories. arXiv:2512.17419
+
+Yu B, Zhu Y, He P, Kang D (2025) UTBoost: rigorous evaluation of coding agents on
+SWE-Bench. arXiv:2506.09289
 
 ## Data Availability
 

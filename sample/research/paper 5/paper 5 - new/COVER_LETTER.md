@@ -52,11 +52,13 @@ manufacture one.
 **Scope and limitations, stated plainly.** We measure only the attribute stage
 of benchmark construction, not the subsequent execution-based filtering, which
 could attenuate or reverse the effects we report; this is stated in the title,
-abstract and research question. One primary outcome (change type) is classified
-by two frozen local models rather than human raters, with de-identified input and
-inter-model agreement of κ = 0.721; the manuscript reports this as an
-evidence-bounded automated classification and marks the human validation anchor
-explicitly.
+abstract and research question. One primary outcome (change type) is classified by two frozen local models
+rather than human raters, with de-identified input and inter-model agreement of
+κ = 0.721. An independent human validation anchor on a disjoint 25-item pilot
+gives human–model agreement of κ = 0.787 and 0.725 across eight categories, and
+κ = 0.918 and 0.920 on the binary outcome the estimate uses — at least as high as
+model–model agreement. The manuscript reports this as an evidence-bounded
+automated classification and retains the one-rater limitation explicitly.
 
 The manuscript is original, is not under consideration elsewhere, and all
 authors have approved the submission. We have no competing interests to declare.
