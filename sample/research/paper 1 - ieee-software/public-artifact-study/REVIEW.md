@@ -22,7 +22,7 @@ Three things need a human, in this order:
 
 | stratum | frame | screened | stop | in corpus | target | outcome |
 |---|--:|--:|--:|--:|--:|---|
-| A | 14,683 | 450 | — | **2** | 12 | IN PROGRESS — resume at 451 |
+| A | 14,683 | 2,400 | — | **2** | 12 | IN PROGRESS — resume at 451 |
 | B | 8,025 | 2,052 | 2052 | **8** | 8 | target met |
 | C | 4,996 | 1,246 | 766 | **12** | 12 | target met |
 | D | 361 | 361 | 361 | **1** | 8 | SHORTFALL, frame exhausted |
@@ -241,7 +241,7 @@ Each was recorded **before** the decisions it governs. Affected counts given.
 
 ## 6. Exclusion arithmetic
 
-- **A** (448 excluded): I1 272, A0-PEER-REVIEW-UNVERIFIED 105, A0-NOT-PEER-REVIEWED 47, I7-ACCESS 13, S6.5-CAPTURE-FAILURE 7, I3 4
+- **A** (2,398 excluded): I1 1,525, A0-PEER-REVIEW-UNVERIFIED 639, A0-NOT-PEER-REVIEWED 189, I3 18, I7-ACCESS 14, S6.5-CAPTURE-FAILURE 12, I2 1
 - **B** (2,044 excluded): I1 1,963, I2 63, I3 17, I7 1
 - **C** (1,222 excluded): I1 730, I2 391, I3 86, I7 13, I5 2
 - **D** (360 excluded): D-FRAME 208, I3 83, I1 39, I2 30

@@ -29,11 +29,11 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 1201**
+## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 2401**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **1,200** | **2** | **1201 — IN PROGRESS** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **2,400** | **2** | **2401 — IN PROGRESS** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -85,24 +85,36 @@ per A-8). Verify all eight hashes on resume before doing anything.
    among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
    this file.
 
-**Stratum A is IN PROGRESS — resume at position 1201.** 1,200 of 14,683 screened (8.2%), **2
-inclusions** (A-033, A-091), both captured. Reusable tooling: `screening/fetch_a_block.py <start>
-<end>` fetches OpenAlex metadata for a block; then A0 under EC-5 (**including the deposit
-corroboration rule**), then I1-I4.
+**Stratum A is IN PROGRESS — resume at position 2401.** 2,400 of 14,683 screened (16.3%), **2
+inclusions** (A-033, A-091), both captured.
+
+**Block workflow, in order:**
+```
+A_SCRATCH=<scratch> python3 screening/fetch_a_block.py  <start> <end>
+A_SCRATCH=<scratch> python3 screening/screen_a_block.py <start> <end>   # A0 (EC-5 + deposit corroboration), then I1-I4
+#   -> prints the residue needing hand-reading; decide those individually and append
+python3 screening/verify_logs.py                                        # ALWAYS before committing
+```
+**`verify_logs.py` exists because a path bug silently lost a whole block.** An inline recording
+script loaded from `screening/` but wrote to the study root, creating a stray
+`screening-log-stratum-A.json` there; the next run then rebuilt the log from the stale copy and
+750 decisions vanished from the tracked file. They were recovered from the stray file and merged,
+and the verifier now checks contiguity, duplicates, and the presence of any stray log at the study
+root. Run it before every commit.
 Tooling: OpenAlex bulk metadata by DOI (50 per request, no `mailto` — do not send the author's
 personal email to third-party APIs), then A0 under EC-5, then I1-I4.
 
 **What A0 is doing to this stratum, and why it must be reported.** Across the 1,200 screened,
-**A0 has removed 433 candidates (36%) before I1 was ever reached** — 274
-`A0-PEER-REVIEW-UNVERIFIED` and 159 `A0-NOT-PEER-REVIEWED`. EC-5 recorded this expectation *before*
+**A0 has removed 828 candidates (34%) before I1 was ever reached** — 639
+`A0-PEER-REVIEW-UNVERIFIED` and 189 `A0-NOT-PEER-REVIEWED`. EC-5 recorded this expectation *before*
 the tally: the removed material is disproportionately the low-tier open-access and deposit-hosted
 "architecture of an AI system" article, which is exactly the genre most likely to satisfy I1-I4.
 **If Stratum A under-delivers, the cause is substantially publication route, not architecture
 content, and §16 must say so.** It must not be reported as evidence that peer-reviewed architecture
 descriptions of AI systems are rare.
 
-**Deposit corroboration is now a material part of that.** Six deposits asserting a journal
-publication have been tested under the extended EC-5 rule: **2 confirmed, 4 unverified.** The rule
+**Deposit corroboration is now a material part of that.** Deposits asserting a journal publication are now
+tested automatically: **153 tested, 26 confirmed, 127 unverified.** The rule
 attaches to the *record*, not the pass route — three of the four failures had passed A0 through the
 DOAJ route because OpenAlex mapped the deposit to a DOAJ-listed source from the depositor's own
 self-declared journal field.
@@ -233,7 +245,7 @@ floor.
 - **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
-- **A (1,200 screened, 1,198 excluded):** I1 272, A0-PEER-REVIEW-UNVERIFIED 105, A0-NOT-PEER-REVIEWED 47, I7-ACCESS 13, S6.5-CAPTURE-FAILURE 7, I3 4
+- **A (2,400 screened, 2,398 excluded):** I1 1,525, A0-PEER-REVIEW-UNVERIFIED 639, A0-NOT-PEER-REVIEWED 189, I3 18, I7-ACCESS 14, S6.5-CAPTURE-FAILURE 12, I2 1
 
 **The Stratum D result is the sharpest finding in the study so far, and it is a measured one.**
 Of 361 randomly ordered GitHub repositories meeting the §6.4 frame (≥1,000 stars, AI/agent/MLOps
