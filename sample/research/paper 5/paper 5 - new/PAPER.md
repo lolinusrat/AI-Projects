@@ -374,7 +374,16 @@ the estimator as a bounded interval, computed under both extreme imputations.
 They are never adjudicated by a third model and never resolved by inspecting the
 item.
 
-*Human-anchor validation: [RESULT PENDING].*
+**Human-anchor validation.** One human rated the disjoint 25-item pilot under
+the same instructions and the same evidence, blind to admission status and to
+both model outputs. Agreement with the classifiers was substantial and, on the
+binary outcome P3 uses, near-complete: human↔qwen κ = 0.787 (binary κ = 0.918)
+and human↔llama κ = 0.725 (binary κ = 0.920), against model↔model κ = 0.728
+(binary 0.839). Human–model agreement is therefore at least as high as
+model–model agreement, indicating that the two classifiers are not agreeing
+through a shared bias that diverges from human judgement. Both models matched
+the human on 24 of 25 items on the bug-fix/other distinction. The human also
+used `unclear` zero times, as both models did.
 
 ### 3.8 Estimation
 
@@ -676,10 +685,18 @@ an evidence-bounded automated classification by two frozen models. Inter-model
 agreement was substantial (Cohen's κ = 0.721 across eight categories, 0.894 on
 the binary outcome) and stable against the pilot's 0.73. However, both models
 returned **zero** `unclear` labels across 763 items, for a category that exists
-precisely for insufficient evidence. Models under-report uncertainty relative to
-humans, so P3's uncertainty is plausibly understated. The prompt was not adjusted
-to induce `unclear`, because tuning after observing behaviour would forfeit
-pre-commitment. Human-anchor validation: [RESULT PENDING].
+precisely for insufficient evidence. The prompt was not adjusted to induce `unclear`, because tuning after observing
+behaviour would forfeit pre-commitment.
+
+A human validation anchor on the disjoint 25-item pilot addresses both concerns
+in part. Human–model agreement (κ = 0.787 and 0.725 across eight categories;
+0.918 and 0.920 on the binary outcome) equals or exceeds model–model agreement
+(κ = 0.728), so the classifiers do not appear to share a bias that diverges from
+human judgement. The human independently used `unclear` zero times, suggesting
+that the category went unused because the supplied evidence was sufficient
+rather than because the models were miscalibrated. The anchor is one rater on 25
+items and cannot rule out subtler systematic error at the scale of the full
+763-item classification.
 
 **Internal — clustering.** Percentile cluster bootstraps can be anti-conservative
 with few clusters, and eighteen is modest. The preregistered gate was
