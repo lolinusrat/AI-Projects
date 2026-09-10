@@ -29,11 +29,11 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 24 of 40 — **C 12/12, B 8/8, D 1/8; A 3/12 in progress at position 451**
+## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 451**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **450** | **3** | **451 — IN PROGRESS** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **450** | **2** | **451 — IN PROGRESS** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -43,21 +43,28 @@ All eight hashes were re-verified on 9 Sep 2026 and match.
 Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
 per A-8). Verify all eight hashes on resume before doing anything.
 
-> ### ⚠ BLOCKING before corpus freeze — A-013 provenance
+> ### A-013 REMOVED FROM THE CORPUS — resolved 9 Sep 2026
 >
-> **A-013's claimed publication of record does not appear to exist.** Its A0 pass rests on the
-> Zenodo deposit corresponding to *South African Computer Journal* 38(2):22-33. SACJ's own site
-> shows **Vol. 35 No. 1 (2023)** as its current issue, with the archive paginating backwards from
-> there; there is no volume 38, and a title search returns nothing. Zenodo returned HTTP 504 on
-> three attempts and on its API, so the deposit could not be re-read to check its front matter.
-> **The INCLUDE decision is unchanged pending resolution.** Full record and the required steps:
-> `records/PROVENANCE-QUERY-A013.md`. This was found while performing the §6.5 capture, which is
-> the only condition under which an accepted inclusion is reconsidered — and it cuts against the
-> study's interest, since A is the stratum that decides whether the corpus clears its floor.
+> **A-013 failed A0 on corroboration and is no longer an inclusion.** Its A0 pass rested on the
+> Zenodo deposit asserting *South African Computer Journal* 38(2):22-33 — depositor-supplied
+> metadata Zenodo does not verify. Corroboration failed: genuine SACJ articles carry DOI prefix
+> `10.18489` and no such DOI matches this title in OpenAlex or Crossref; Crossref's complete SACJ
+> record shows volume 38 **issue 1** but no issue 2; and the deposit sits in a bulk pattern of
+> consecutive duplicate Zenodo DOIs asserting SACJ. Re-recorded `EXCLUDE` /
+> `A0-PEER-REVIEW-UNVERIFIED`. **Corpus 24 → 23; Stratum A 3 → 2.** Full evidence:
+> `records/PROVENANCE-QUERY-A013.md`.
 >
-> General lesson for the rest of Stratum A: **where A0 rests on a deposit asserting a journal
-> publication, corroborate the assertion against the journal.** EC-5's marker test is read off the
-> artifact and does not by itself confirm the named venue published the work.
+> *(An earlier note here said "there is no volume 38". That was wrong — SACJ does have a volume 38;
+> the `sacj.cs.uct.ac.za` OJS site is simply stale at Vol. 35 No. 1 (2023). The corroboration fails
+> for the stronger reason above.)*
+>
+> ### EC-5 IS EXTENDED BY THAT RECORD — applies from position 451
+>
+> **Where A0 rests on a deposit asserting a journal publication, corroborate the assertion against
+> the publication record** — a matching DOI under the journal's own prefix, or the article in the
+> journal's issue listing. EC-5's artifact-level marker test (ISSN, venue DOI, Received/Accepted
+> dates) is read off a document the depositor produced and cannot by itself establish that the
+> named venue published the work.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 

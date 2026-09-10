@@ -199,13 +199,13 @@
   "pos": 13,
   "doi": "10.5281/zenodo.21362708",
   "title": "Neural Graph-Augmented Retrieval for Trustworthy Generative Voice AI in Healthcare Insurance",
-  "decision": "INCLUDE",
-  "first_failing": null,
-  "basis": "title+abstract",
-  "reason": "A0 pass (SACJ). I1: presents an architectural framework for a named system (RAG-VAI). I2: LLM/generative. I3: healthcare-insurance coverage and eligibility determination affects access and money. I4: names semantic retrieval, neural knowledge-graph layer, constrained generative response generation and real-time voice execution, with interactions. 12pp, 44,835 chars.",
+  "decision": "EXCLUDE",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "Zenodo API record plus independent corroboration against OpenAlex and Crossref",
+  "reason": "A0 FAILS. The artifact is a Zenodo deposit whose peer-reviewed publication of record cannot be established. Its SACJ 38(2):22-33 attribution is depositor-supplied Zenodo metadata; no article under SACJ's own DOI prefix 10.18489 matches this title, Crossref shows no SACJ issue 38(2), and the deposit sits in a bulk pattern of duplicate consecutive Zenodo DOIs asserting SACJ. Under A-9 a repository deposit is eligible only where it corresponds to a peer-reviewed publication; that correspondence is not establishable here. I1-I7 were not reached. NOTE: this reverses an earlier INCLUDE recorded in a previous session; the reversal was triggered by the \u00a76.5 capture step revealing that the artifact screened was not the artifact recorded, which is the only condition under which an accepted inclusion is reconsidered.",
   "note": "Venue recorded as South African Computer Journal but DOI is a Zenodo deposit; provenance to check at retrieval.",
-  "A0": "PASS",
-  "A0_basis": "Zenodo deposit corresponds to South African Computer Journal 38(2):22-33, ISSN 1015-7999/2313-7835, 'Research Article', Received/Accepted present. SACJ is the publication of record; deposit used as the accessible copy.",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "Zenodo deposit self-asserts South African Computer Journal 38(2):22-33 in depositor-supplied metadata. Not corroborated: genuine SACJ articles carry DOI prefix 10.18489 and no such DOI matches this title in OpenAlex or Crossref; Crossref's complete SACJ prefix record shows volume 38 issue 1 but no issue 2; and the deposit belongs to a bulk pattern of consecutive duplicate Zenodo DOIs asserting SACJ without authoritative volume/issue data.",
   "pre_A9_decision": {
    "decision": "PENDING-RETRIEVAL",
    "first_failing": null
@@ -215,9 +215,10 @@
   "accessible_copy": "Zenodo deposit 21362708 -> file SACJ38426.pdf (786,259 bytes), retrieved 7 Sep 2026.",
   "peer_review_evidence": "PDF front matter: journal name, volume/issue/page range, both ISSNs, 'Research Article' designation, Received and Accepted date markers, CC-NC licence statement. Bibliographic equivalence of deposit to publication of record established from this front matter.",
   "note_year": "Front matter reads 'SACJ 38(2) July 2025' while the citation line and index metadata give 2026; recorded, both in the \u00a74 window.",
-  "artifact_id": "A-013",
+  "artifact_id": null,
   "provenance_query": "records/PROVENANCE-QUERY-A013.md",
-  "provenance_status": "OPEN \u2014 BLOCKING before corpus freeze. The claimed publication of record, South African Computer Journal 38(2):22-33, could not be corroborated: SACJ's current issue is Vol. 35 No. 1 (2023) and its archive paginates backwards from there, so no volume 38 exists. Zenodo returned HTTP 504 on three attempts and on its API, so the deposit's front matter could not be re-read. The INCLUDE decision is UNCHANGED pending resolution; if the SACJ publication cannot be corroborated, A0 fails and this artifact leaves the corpus."
+  "provenance_status": "RESOLVED 2026-09-09 \u2014 see records/PROVENANCE-QUERY-A013.md. Previously recorded as INCLUDE (A-013); the A0 pass rested on a deposit-asserted journal publication that the publication record does not support. Decision changed to EXCLUDE at A0.",
+  "ec1_audit": "metadata-based"
  },
  {
   "pos": 14,

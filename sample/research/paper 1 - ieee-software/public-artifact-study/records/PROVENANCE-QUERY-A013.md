@@ -75,3 +75,65 @@ asserting a journal publication, the assertion must be corroborated against the 
 "ISSN or venue DOI together with editorial-process markers" test is read off the artifact; it does
 not by itself confirm that the named venue published the work. A-033, captured in the same pass,
 resolves cleanly — it was retrieved directly from the JISEM journal platform, not from a deposit.
+
+---
+
+# RESOLVED — 9 September 2026. A0 fails; A-013 leaves the corpus.
+
+Zenodo recovered and the corroboration was completed. **My earlier statement that "there is no
+volume 38" was wrong and is corrected here**: SACJ *does* have a volume 38. The
+`sacj.cs.uct.ac.za` OJS site is stale, stopping at Vol. 35 No. 1 (2023), and is not the journal's
+live record. That does not rescue A-013 — the corroboration fails for a different and stronger
+reason.
+
+## Evidence
+
+**1. The SACJ claim is depositor-supplied.** The Zenodo API record for 10.5281/zenodo.21362708
+carries a self-declared journal field: `{"title": "South African Computer Journal", "volume": "38",
+"issue": "2", "pages": "22-33"}`. Zenodo does not verify this field. It is an assertion by the
+depositor, not a publication record.
+
+**2. Genuine SACJ articles carry DOI prefix 10.18489, and this article has no such DOI.** Of 62
+works OpenAlex attributes to SACJ for 2024-2026, 40 carry real `10.18489/sacj…` DOIs and 22 are
+Zenodo deposits asserting SACJ. **No real SACJ DOI matches this title**, in either OpenAlex or
+Crossref.
+
+**3. SACJ 38(2) does not appear to exist.** Crossref's complete `prefix:10.18489` record shows
+volume 38 **issue 1** (3 articles) and no issue 2. The real SACJ volume-38 article that does exist
+is `10.18489/sacjv38i1/22847`.
+
+**4. The deposit is part of a bulk pattern.** OpenAlex shows consecutive duplicate Zenodo DOIs for
+the same titles — 21362708/21362709 for this paper, 21362632/21362633 and 21362533/21362534 for two
+others — all asserting SACJ, all lacking volume/issue in authoritative bibliographic data.
+
+## Determination
+
+A0 provides that a repository deposit is eligible only "where a repository deposit corresponds to a
+peer-reviewed publication", with the peer-reviewed version as the publication of record, and that a
+candidate fails A0 "where peer-review status cannot be established from saved metadata or the
+publication record". The publication record does not place this article in SACJ. The only support
+for the claim is the deposit's own metadata.
+
+**A-013 is re-recorded as `EXCLUDE` / `A0-PEER-REVIEW-UNVERIFIED`** — the correct code, since the
+evidence establishes that the route *cannot be verified*, not that the article was definitively
+never reviewed.
+
+**Corpus: 24 → 23.** Stratum A: 3 inclusions → 2 (A-033, A-091).
+
+## Consequences for the rest of the study
+
+**EC-5 is extended by this record.** Where A0 rests on a deposit asserting a journal publication,
+the assertion **must be corroborated against the publication record** — a matching DOI under the
+journal's own prefix, or the article appearing in the journal's issue listing. The artifact-level
+marker test in EC-5 (ISSN, venue DOI, Received/Accepted dates) is read off a document the depositor
+produced and cannot by itself establish that the named venue published the work. This applies to
+all remaining Stratum A screening from position 451 onward.
+
+**One prior decision is affected in reasoning but not in outcome.** Position 37 (Zenodo deposit
+resolving to *Journal of Information Systems Engineering & Management*) was passed at A0 on the
+same deposit-to-journal basis now found insufficient. Its recorded outcome is unchanged because it
+was excluded at I3 on the artifact regardless, but the A0 reasoning in that entry should be read
+subject to this record.
+
+**A-033 is unaffected.** It was retrieved directly from the JISEM journal platform at
+`jisem-journal.com`, which is the publication record itself, not a deposit asserting one.

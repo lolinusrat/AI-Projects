@@ -22,12 +22,12 @@ Three things need a human, in this order:
 
 | stratum | frame | screened | stop | in corpus | target | outcome |
 |---|--:|--:|--:|--:|--:|---|
-| A | 14,683 | 450 | — | **3** | 12 | IN PROGRESS — resume at 451 |
+| A | 14,683 | 450 | — | **2** | 12 | IN PROGRESS — resume at 451 |
 | B | 8,025 | 2,052 | 2052 | **8** | 8 | target met |
 | C | 4,996 | 1,246 | 766 | **12** | 12 | target met |
 | D | 361 | 361 | 361 | **1** | 8 | SHORTFALL, frame exhausted |
 
-**Corpus: 24 of a target 40, floor 30.** A must contribute at least 6 more to clear the floor.
+**Corpus: 23 of a target 40, floor 30.** A must contribute at least 7 more to clear the floor.
 
 **5 further inclusions were found beyond a stopping position and are NOT in the corpus** (A-12: the repaired randomisation governs; C-778 precedent):
 
@@ -41,13 +41,7 @@ Three things need a human, in this order:
 
 ## 2. The corpus — check each of these
 
-### Stratum A — 3 artifacts
-
-**A-013** · pos 13 · **NOT CAPTURED**
-
-- Neural Graph-Augmented Retrieval for Trustworthy Generative Voice AI in Healthcare Insurance
-- `https://doi.org/10.5281/zenodo.21362708`
-- A0 pass (SACJ). I1: presents an architectural framework for a named system (RAG-VAI). I2: LLM/generative. I3: healthcare-insurance coverage and eligibility determination affects access and money. I4: names semantic retrieval, neural knowledge-graph layer, constrained generative response generation and real-time voice execution, with interactions. 12pp, 44,835 chars.
+### Stratum A — 2 artifacts
 
 **A-033** · pos 33 · captured
 
@@ -237,7 +231,7 @@ Each was recorded **before** the decisions it governs. Affected counts given.
 
 ## 5. Deliberately not done
 
-- **Uncaptured inclusions: A-013.** §6.5 requires capture before corpus freeze.
+- **Uncaptured inclusions: none.** §6.5 requires capture before corpus freeze.
 - **The 13 `I7-ACCESS` exclusions are NOT relabelled.** EC-4 gives the rule; applied to all together after A closes, never selectively while A decides whether the corpus clears its floor.
 - **The marginal cluster in §3 is NOT resolved.**
 - **Stratum A is unfinished** — 450 of 14,683, resume at 451.
@@ -247,7 +241,7 @@ Each was recorded **before** the decisions it governs. Affected counts given.
 
 ## 6. Exclusion arithmetic
 
-- **A** (447 excluded): I1 272, A0-PEER-REVIEW-UNVERIFIED 104, A0-NOT-PEER-REVIEWED 47, I7-ACCESS 13, S6.5-CAPTURE-FAILURE 7, I3 4
+- **A** (448 excluded): I1 272, A0-PEER-REVIEW-UNVERIFIED 105, A0-NOT-PEER-REVIEWED 47, I7-ACCESS 13, S6.5-CAPTURE-FAILURE 7, I3 4
 - **B** (2,044 excluded): I1 1,963, I2 63, I3 17, I7 1
 - **C** (1,222 excluded): I1 730, I2 391, I3 86, I7 13, I5 2
 - **D** (360 excluded): D-FRAME 208, I3 83, I1 39, I2 30
