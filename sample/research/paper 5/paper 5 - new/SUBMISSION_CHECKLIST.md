@@ -8,10 +8,11 @@ Guest editors: Ahmed E. Hassan, Hao Li, Haoxiang Zhang.
 
 | item | file | status |
 |---|---|---|
-| Manuscript (6,535 words) | `PAPER.md` | ready |
+| Manuscript — Word | **`PAPER.docx`** | ready (author fields to complete) |
+| Manuscript — source | `PAPER.md` / `build_docx.md` | ready |
 | Cover letter | `COVER_LETTER.md` | **needs author name** |
-| Figure 1 — study flow | `figures/fig1_flow.svg` | ready |
-| Figure 2 — effect estimates | `figures/fig2_effects.svg` | ready |
+| Figure 1 — study flow | `figures/fig1_flow.svg` + `.png` | embedded in docx |
+| Figure 2 — effect estimates | `figures/fig2_effects.svg` + `.png` | embedded in docx |
 | Table 1 — 18 repositories | `figures/table1_repos.tex` | ready |
 | References (Springer style) | in `PAPER.md` §References | ready |
 | Reference verification log | `REFERENCES.md` | ready |
@@ -37,13 +38,16 @@ prompt, classifier outputs, human anchor · `scripts/` full chain ·
 
 ## Remaining before upload
 
-1. **Insert author name(s), affiliation, ORCID** — `[Author]` in the cover letter.
-2. Convert `PAPER.md` to the journal's template (Springer LaTeX or Word).
-3. Convert figures SVG → PDF/EPS if the template requires.
-4. Deposit the reproducibility archive (Zenodo or figshare) and paste the DOI
-   into the Data Availability statement.
-5. Declarations: competing interests, funding, author contributions, ethics
-   (none — public repository metadata only).
+1. **Affiliation** — `[Affiliation to be completed]` in `PAPER.docx` front matter.
+2. **ORCID** — `[to be completed]` in `PAPER.docx` front matter.
+3. **Author name** — `[Author]` in `COVER_LETTER.md`.
+4. **Zenodo DOI** — `[DOI to be inserted on deposit]` in the Data Availability
+   declaration. Deposit the archive, then rebuild the docx (one command).
+5. Optional: rebuild after any edit with
+   `docker run --rm -v "$PWD":/data pandoc/core --from=gfm --to=docx --resource-path=/data -o /data/PAPER.docx /data/build_docx.md`
+
+Declarations (funding, competing interests, author contributions, ethics) are
+already written into the manuscript.
 
 ## Known limitations carried into the submission
 
