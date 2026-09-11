@@ -1,0 +1,226 @@
+[
+  {
+    "item_id": "HV-001",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full 15-page PDF: masthead carries ISSN 2147-6799 and the article-type designation 'Original Research Paper', and the ijisae.org article page shows Published 26 Mar 2026 / Vol 14(1s) / Research Article, which literally satisfies A0's 'ISSN plus editorial-process markers' route (though the venue is neither DBLP- nor DOAJ-listed, so A0 is the weakest link). Section 2.4 names six interoperating components (event-driven integration fabric, saga workflow orchestration layer, AI inference services for denial-risk scoring and adherence prediction, human-in-the-loop consoles, cross-cutting governance services, governed data platform) and their interactions, and the AI output feeds prior-authorization and medication-access workflows affecting patients' health, money and access to therapy."
+  },
+  {
+    "item_id": "HV-004",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the AWS reference architecture diagram page: an architecture diagram plus nine numbered steps naming API Gateway, IoT Core, Kinesis Data Streams, Lambda, S3, SageMaker, DynamoDB and Aurora; the SageMaker model predicts per-customer offers that are pushed to slot machines and a second model predicts shuffler failures and recommends proactive maintenance, so the AI output affects a player's offers/money and changes equipment maintenance state. Publication date 19 April 2022 is in window."
+  },
+  {
+    "item_id": "HV-007",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the AWS Guidance page and the linked reference-architecture PDF ('Reviewed for technical accuracy September 27, 2022'): architecture diagram plus eight steps naming S3, Transcribe, Rekognition, Comprehend, Textract, SageMaker Ground Truth and Amazon A2I. The ML moderation categories drive content-moderation outcomes with human-in-the-loop escalation, i.e. decisions about user content and access to the service that are contestable/reportable."
+  },
+  {
+    "item_id": "HV-010",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the GitHub repository page/README: BentoML is a Python model-serving framework/library (REST API generation, containerisation, batching, multi-model orchestration) with no architecture diagram and no architecture description of a particular system; it is developer tooling rather than an architecture description, and would in any case be pure serving infrastructure with no decision path."
+  },
+  {
+    "item_id": "HV-013",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "abstract",
+    "reason": "ScienceDirect blocked automated retrieval (HTTP 403) and the record is closed access per Unpaywall, so I relied on Crossref/OpenAlex metadata and a summary of the abstract: the artifact is a web-based ANN tool predicting sDA and ASE daylighting metrics for architects in early design. A0 passes on the Elsevier ISSN 2352-7102 plus research-article designation, and an ML component is present, but the output only informs an architect's early-stage design exploration - no path to a person's rights/money/health/safety, no production or infrastructure state change, and no externally reportable or contestable outcome is represented."
+  },
+  {
+    "item_id": "HV-016",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "abstract",
+    "reason": "MDPI blocked automated full-text retrieval, so evidence is the full Crossref JATS abstract plus OpenAlex confirming Applied Sciences is DOAJ-listed (A0) and published 19 Aug 2026 (in window). The abstract describes a hierarchical multi-agent robot-deliberation architecture naming a supervisor agent, Single-Purpose Agents, LangGraph state machines, a priority-aware scheduler and Behaviour Trees within ROS 2, and the LLM planner's prioritised subtasks are executed by a socially assistive robot acting physically for older people in an assisted-living setting."
+  },
+  {
+    "item_id": "HV-019",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the AWS Guidance page and its architecture PDF ('Reviewed for technical accuracy October 30, 2023'): diagram plus eight steps naming Kinesis Data Streams/Firehose, S3, Databricks on EC2, QuickSight, Lambda, EventBridge, SNS/Pinpoint/Connect. Step 5-8 make an ML risk score per wager that Lambda thresholds to trigger responsible-gaming intervention notifications against the player - a direct effect on a person's money and access to the service."
+  },
+  {
+    "item_id": "HV-022",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the AWS Guidance page and its architecture PDF ('Reviewed for technical accuracy January 5, 2024'): diagram plus ten steps naming S3, EventBridge, Step Functions, Lambda, Amazon Textract, SQS/DLQ, QLDB, Glue, Athena and QuickSight. Textract's ML extraction output is written to an immutable ledger and surfaced in compliance dashboards for background-check reporting and SOC2 audits, satisfying I3(c) externally reportable/auditable; confidence is Medium because the ML role is document extraction rather than a scoring decision."
+  },
+  {
+    "item_id": "HV-025",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the AWS Guidance page (17 numbered steps, architecture diagram, PDF dated 2025) naming IoT Greengrass, IoT Core, Kinesis Video Streams, IoT SiteWise, Lake Formation, OpenSearch, Bedrock AgentCore, Strands Agents, SageMaker, ECR and IoT Device Management. Step 14 states deployed models enable autonomous decision-making and actuation at the edge on industrial/robotic machines, and step 12 pushes model updates OTA to fleets - both safety-relevant and production-state-changing."
+  },
+  {
+    "item_id": "HV-028",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full AWS Prescriptive Guidance pattern: it is a genuine architecture description (diagram, nine numbered components, multi-account Azure DevOps + SageMaker CI/CD) with ML present, but the described path is model build, registry approval, staging and production endpoint deployment and monitoring - i.e. exactly the 'pure training/serving infrastructure with no decision path' that I3 excludes; no application-level decision or affected party is represented."
+  },
+  {
+    "item_id": "HV-031",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "A0",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the deposited PDF (toolflow_paper_v1_arxiv.pdf) and the DataCite record: publisher is Zenodo, resource type Text/Report, single independent-researcher author, and no journal, conference or workshop is named; Crossref returns no non-deposit DOI for the title and web search surfaced no published version, so no peer-reviewed publication route is established."
+  },
+  {
+    "item_id": "HV-034",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "A0",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the deposited PDF ('Hanu_preprint.tex (1).pdf', self-described preprint by an 'Independent Student Researcher') and the Zenodo/DataCite metadata, which record publisher Zenodo and resource type Patent/Text with no journal, conference or workshop and no related published identifier - no peer-reviewed route."
+  },
+  {
+    "item_id": "HV-037",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the gov.uk algorithmic transparency record: the Effective Proposal Framework is explicitly a linear rule-based lookup against an Interventions Directory ('if the same details are entered, then the same requirements ... will shortlist'), with no ML, LLM or agentic component, so there is no AI component whose output informs the proposal decision."
+  },
+  {
+    "item_id": "HV-040",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "Medium",
+    "evidence_basis": "title",
+    "reason": "The URL resolves to the AWS Partner Solutions Finder (page title 'AWS Partner Solutions Finder', 'Partner Solution Finder 2.0'), a JavaScript partner-listing/marketing directory; fetching returned only the shell with no architecture diagram or component description. Excluded as an unambiguous type failure (marketing/partner listing page)."
+  },
+  {
+    "item_id": "HV-043",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the AWS Guidance page (three module diagrams plus per-module numbered steps; PDF 'Reviewed for technical accuracy March 26, 2024') naming IoT Greengrass, IoT Core, IoT SiteWise, Kinesis Video Streams, Textract, SageMaker, Rekognition, Bedrock, OpenSearch/Kendra, TwinMaker, QuickSight and Pinpoint. Computer-vision models detect PPE violations and restricted-area breaches and drive real-time alerts and compliance metrics - worker safety plus auditable reporting."
+  },
+  {
+    "item_id": "HV-046",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full arXiv PDF of the ICSA-C 2026 paper (DBLP-indexed IEEE ICSA Companion, so A0 passes). Fig. 3 gives architecture diagrams for single-model, single-agent and multi-agent approaches, with named components (LLM, RAG knowledge base, data parsers, ESG databases, sentiment analyzers, per-task agents); the agents' output produces ESG reports for compliance checking and investment decision-making, which are externally reportable and auditable."
+  },
+  {
+    "item_id": "HV-049",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full arXiv version (2605.18153) of the PACMSE/FSE 2026 paper. A0 passes (ACM PACMSE, DBLP-indexed) and ReasonVul is a three-LLM-agent framework with a workflow figure, but the system's output is a vulnerability/not-vulnerable judgment evaluated only on the PrimeVul and JITVUL benchmarks; no downstream action path (triage, CI/CD gating, production change, reportable finding) is represented, placing it in I3's excluded code-analysis-with-no-represented-effect category."
+  },
+  {
+    "item_id": "HV-052",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "The docs page 404s, but I retrieved the AWS reference-architecture PDF ('Reviewed for technical accuracy December 11, 2024'): a two-slide diagram with eleven numbered steps naming IoT Greengrass, IoT Core, IoT Events detector models, SNS, IoT Analytics, Kinesis, Lambda, DynamoDB, Firehose, S3, Glue, SageMaker, API Gateway and Redshift. Step 8 uses SageMaker for predictive maintenance and anomaly detection on kitchen equipment, with inference optionally at the edge and a Lambda backend responder, changing equipment/operations state."
+  },
+  {
+    "item_id": "HV-055",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "abstract",
+    "reason": "MDPI blocked full-text retrieval (403), so evidence is the full Crossref abstract plus OpenAlex/DOAJ confirming Buildings is DOAJ-listed (A0 passes) and published 22 Jan 2025. The described VR+ML framework applies ML to BIM clash detection across 28 projects, reporting 16% fewer clashes and 12% shorter timelines; the ML output informs design-stage clash resolution only, with no effect on a person's rights/money/health/safety, no production or infrastructure state change, and no externally reportable outcome."
+  },
+  {
+    "item_id": "HV-058",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the gov.uk algorithmic transparency record (published 28 January 2025): RentSense uses supervised machine learning on rent-account transactions to rank tenant cases, and the record names five interacting participants (NEC Housing source system, Mobysoft MIDAS extract over JDBC to Amazon S3, the proprietary RentSense model, the web portal, and housing officers who act and write back to NEC). The output drives arrears contact prioritisation affecting tenants' money and housing; no diagram is provided but the structured description exceeds four components."
+  },
+  {
+    "item_id": "HV-061",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "abstract",
+    "reason": "Read the gov.uk publication landing page (Geospatial Commission / DSIT policy paper, 1 August 2023): it is a policy report on location data in the property sector and describes no specific software system, no components and no architecture diagram - a clear type failure."
+  },
+  {
+    "item_id": "HV-064",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the gov.uk algorithmic transparency record (published 25 September 2025): Llama-3.3 (primary) and Stable-Beluga-2 (backup) disambiguate free-text country of birth from GP registration data, and the record names at least five interacting components (Flag 4 GP registration data, the Janus LLM API over the UKHSA network, the two LLMs, a regex country-converter cross-check, and TB Team human review of disagreements/unknowns, with CSV output back to the TB team). The output feeds decisions on inviting recent migrants for latent TB screening - health and access to a service."
+  },
+  {
+    "item_id": "HV-067",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved and read the full paper (arXiv 2205.04320, ACM acmart-formatted; the work appears at SEAMS 2022 per IEEE Xplore 9799943, so contrary to the supplied note A0 is satisfiable). NEPTUNE's placement and resource allocation are made by Mixed Integer Programming plus control-theoretical planners - the paper's own keywords list 'control theory' and the text states 'NEPTUNE uses Mixed Integer Programming (MIP) to allocate functions on nodes'. Machine learning appears only as an example hosted workload (ResNet inference benchmark), so no AI component's output informs the described decision."
+  },
+  {
+    "item_id": "HV-070",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the gov.uk algorithmic transparency record (published 5 August 2026, within window): GPT-4o via Azure OpenAI plus rule-based checks produce a RED/AMBER/GREEN classification that routes apprenticeship vacancies - RED to full manual review, AMBER 50% sampling, GREEN 1%, with unselected vacancies auto-published. The record names the outer API, inner API, ServiceBus queue, function-app read-out, SQL database, embedding/clustering components and DfE reviewers and their interactions; the decision affects employers' and jobseekers' access to the Find-an-Apprenticeship service."
+  },
+  {
+    "item_id": "HV-073",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "A0",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the deposited artifact (a 'Technical Rationale' DOCX for ALEX v2.3.1) and the DataCite record: publisher Zenodo, resource type Text/Report, single author, no journal/conference/workshop named and no related publication identifier, so no peer-reviewed publication route. (The artifact also states it is 'not a model, not a trading system' but a conceptual methodological framework.)"
+  },
+  {
+    "item_id": "HV-076",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "X3",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "This Zenodo record (10.5281/zenodo.19499900) is a self-archived copy of exactly the same work as HV-001: identical title and abstract, same author (Mohammad Jakeer Mehathar), and its own journal metadata cites INTERNATIONAL JOURNAL OF INTELLIGENT SYSTEMS AND APPLICATIONS IN ENGINEERING 14(1), 112-126, which is the article behind HV-001's DOI 10.17762/ijisae.v14i1s.8130. It passes A0-I7 on the same evidence but is a duplicate system/work within this block, so it is dropped in favour of the publisher version of record."
+  },
+  {
+    "item_id": "HV-079",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "abstract",
+    "reason": "Crossref and Semantic Scholar give a two-page ICSA-C 2024 companion paper (pp. 248-249) whose abstract opens 'This paper introduces a visionary approach to sustainable software engineering through the lens of genetic improvement' and only proposes leveraging GI to optimise architectures in future - a position/vision paper with no architecture description, which I1 excludes. A0 itself passes (DBLP-indexed IEEE ICSA-C)."
+  },
+  {
+    "item_id": "HV-082",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Downloaded and read the full 14-page JISEM PDF: it carries e-ISSN 2468-4376 and an ARTICLE INFO block with 'Received: 08 Jan 2026 / Revised: 12 Jan 2026', satisfying A0's ISSN-plus-editorial-markers route (noting the journal is neither DBLP- nor DOAJ-listed and the received date postdates the stated publication date of 5 Jan 2026, hence Medium). The paper presents 'Fig 1. System Architecture Overview' plus four component tables covering the Verifiable Agent Credential protocol, agent attestation services, real-time sanctions screening, ML behavioural fraud detection and automated dispute resolution - ML output driving payment authorisation, fraud and liability outcomes affecting money."
+  }
+]

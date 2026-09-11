@@ -1,0 +1,218 @@
+[
+  {
+    "item_id": "HV-002",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the 13-page JISEM PDF: masthead carries 'Research Article' plus Received 05 Jan 2026 / Revised 08 Jan 2026 and e-ISSN 2468-4376, so A0's ISSN-plus-editorial-markers route is satisfied; Section 3 gives a layered Neural-ERP architectural framework (Fig 2) and Table 2 enumerates BCI Device Interface, local processing unit, encrypted application-layer gateway and ERP middleware with data-flow direction, and ML classification of neural signals drives ERP API calls in surgical/pharmacy-compounding settings."
+  },
+  {
+    "item_id": "HV-005",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full MDPI PDF (Architecture 2025, 5, 36): it is a comparative/review essay on Digital Twins versus the Metaverse in *building* architecture and architectural education, with figures that are a conceptual Venn overlap, a platform assessment table and project screenshots; there is no architecture description or architectural design of a software system."
+  },
+  {
+    "item_id": "HV-008",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full Applied Sciences PDF: Section 2.1 'System Architecture' plus Figure 1 name a sensor acquisition layer, data aggregation module, Python/Scikit-learn processing engine and GUI visualisation interface with their interactions; a Decision Tree classifier emits probabilistic fault predictions in a deployed industrial laser-cutter so operators intervene before damage escalates into shutdown, which is a represented action path on production machinery."
+  },
+  {
+    "item_id": "HV-011",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the AWS Prescriptive Guidance page in full (HTTP 200): it is a SQL-syntax conversion recipe for the Teradata RESET WHEN feature, containing zero images, and its own 'Architecture' section defers to a different pattern rather than describing one. It is a tutorial; separately there is no AI/ML component anywhere on the page (I2 would also fail)."
+  },
+  {
+    "item_id": "HV-014",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "A0",
+    "confidence": "High",
+    "evidence_basis": "abstract",
+    "reason": "OpenAlex and the arXiv abs page for 2607.18504 show type 'preprint', host source arXiv, submitted 20 Jul 2026 (v2 24 Jul 2026), with no journal-ref and no non-arXiv DOI; there is no DBLP-indexed or DOAJ-listed venue and no editorial-process markers, so the Stratum A peer-review route is not evidenced."
+  },
+  {
+    "item_id": "HV-017",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the AWS Guidance page: it carries an architecture diagram plus a seven-step flow naming S3, Bedrock Knowledge Bases, Cognito, API Gateway, Lambda, Bedrock Agents and Bedrock Guardrails and their interactions; the Bedrock agent's action groups query loyalty/booking systems and 'the booking action will connect to booking systems to complete the booking', a money- and service-access-affecting write, not merely chat."
+  },
+  {
+    "item_id": "HV-020",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the repo README and DESIGN.md: Archify is a Node.js diagram rendering/validation agent skill; the README is product and install documentation and DESIGN.md is a visual design-token spec (colors, typography, spacing), so the repository presents no architecture description of a software system. Its output is diagram content generation (I3 would also fail)."
+  },
+  {
+    "item_id": "HV-023",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full Computers 13(5):118 PDF: Figure 3 and Section 4.1 do give a system framework (central authority, attribute authorities, task publisher, participants, central server, consortium blockchain), but the whole contribution is CP-ABE participant selection, incentives and blockchain audit for federated-learning *training*; the selection decision is cryptographic, not model-driven, and no downstream use of the trained model's output is represented — training infrastructure with no decision path."
+  },
+  {
+    "item_id": "HV-026",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "Medium",
+    "evidence_basis": "abstract",
+    "reason": "ACM DL refused automated fetch (403) and no repository copy exists, so I relied on the Crossref/OpenAlex/Semantic Scholar abstract plus the ICSE 2022 track listing: it is a 3-page Doctoral Symposium paper (pp. 291-293) stating 'This research project will explore the following three pillars', i.e. a research-agenda/position paper rather than an architecture description."
+  },
+  {
+    "item_id": "HV-029",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Low",
+    "evidence_basis": "artifact",
+    "reason": "Read the full ATRS record: a logistic-regression/regex model scores Universal Credit journal messages for risk of harm and applies an urgent flag surfaced in red on agents' caseload dashboards (~2m messages/month), which affects claimants' access to a service and safety. I1/I4 are the judgement calls — field 4.1.1 describes the scoring pipeline rather than infrastructure, but sections 3.1, 3.2, 4.1.3 together name the UC Digital Service journal, the model, the flag, the caseload dashboard, the monitoring dashboard and the retraining loop with their interactions."
+  },
+  {
+    "item_id": "HV-032",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "Medium",
+    "evidence_basis": "abstract",
+    "reason": "IEEE is closed and the ANU Open Research copy is 'Restricted until', so I had only the abstract: the paper presents RIdiom, an automatic refactoring technique built from syntactic patterns and atomic AST-rewriting operations. That is a technique/tool paper, not an architecture description. It also contains no AI/ML component (I2 would fail) and refactoring is code-assist (I3 would fail)."
+  },
+  {
+    "item_id": "HV-035",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the SAP Architecture Center page (last updated 12 May 2026) and downloaded its solution SVG, whose labels include Joule Agents, Digital/Embodied AI Agents, Autonomy Guardrails, Fleet Connector, Robot Orchestration Platforms, Cognitive Robots, Physical AI Models, SAP Business Data Cloud and S/4HANA EHS; embodied AI agents run health-and-safety inspections whose results are written to SAP EHS against compliance regulations, i.e. safety-affecting and auditable."
+  },
+  {
+    "item_id": "HV-038",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the Google Cloud Architecture Center page (last reviewed 2024-08-19): an explicit reference architecture for automating health-insurance prior authorisation, with three diagrams and named components (pa_forms_bkt, ingestion_service, Document AI form_processors, Firestore pa_form_collection, hitl_app, ur_app, prompt_model, ur_model, ur_search_app) and their flows; the LLM generates the utilisation-review recommendation on a PA request, which affects a person's health, money and access to care."
+  },
+  {
+    "item_id": "HV-041",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "The README is product/self-hosting material, but docs/development/basic/architecture.mdx is a genuine architecture doc (Next.js frontend, tRPC/WebAPI backend, Model Runtime, Agent Runtime plan-execute loop with human-in-the-loop, Better Auth, PostgreSQL/Redis/S3), so I1 and I4 pass. It fails I3: the represented behaviour is a general-purpose chat/agent workspace with generic MCP tool calls and no decision or action path whose outcome touches rights, money, health, safety, production state or an auditable record."
+  },
+  {
+    "item_id": "HV-044",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the AWS pattern in full: it does pass I1, with source-state and target-state architecture diagrams (two images) and a design naming VPC/subnets, Network Load Balancer as reverse proxy, Amazon RDS for SQL Server Multi-AZ, AWS DMS and Direct Connect/VPN. But nothing in the pattern involves any AI/ML/LLM component."
+  },
+  {
+    "item_id": "HV-047",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Downloaded the 15-page IJRSI PDF: it prints 'Received: 27 July 2026; Accepted: 01 August 2026; Published: 29 August 2026' alongside ISSN and a venue DOI, satisfying A0's editorial-marker route and placing it inside the window; Figure 1 is an end-to-end reference architecture (telematics gateways, edge analytics, fleet data platform, digital twin, decision-intelligence layer, feedback loop) and Figure 3 is a risk-to-work-order workflow converting AI fault/RUL estimates into maintenance work orders."
+  },
+  {
+    "item_id": "HV-050",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the SAP Architecture Center page (last updated 18 Jun 2026): it has a downloadable solution diagram and an 'Architecture at a Glance' layer/component/role table (Copilot Studio agent, Microsoft Entra ID federated with SAP Cloud Identity Services, MCP Gateway in SAP Integration Suite, S/4HANA, SuccessFactors, Concur, Business Data Cloud) with the OAuth/OIDC call flow; the agent invokes SAP write actions such as submitting a vacation request or creating an expense report under the user's own authorisations, with end-to-end traceability for audit."
+  },
+  {
+    "item_id": "HV-053",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full text via the Europe PMC fullTextXML for PMC9002606: the prototyped system is NFT smart contracts plus IPFS with ECDSA and CID-based version control for pathology image storage and sharing. Every AI/ML/deep-learning mention is motivation, related work, or a stated future benefit ('such data can later be used downstream as inputs to training'); no AI component in the described architecture produces output that informs the described action."
+  },
+  {
+    "item_id": "HV-056",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Downloaded the IEEE Access PDF (DOAJ-listed venue, 2022): Figure 2 is the general O-RAN architecture, Figure 5 a network-wide telemetry collection scheme and Figure 13 a UML AI/ML delivery cycle; the paper implements an LSTM cell-load predictor and a multi-agent DRL energy-efficiency scheme as xApps on the RAN Intelligent Controller, whose outputs drive resource allocation and power decisions in the network — a change of production infrastructure state."
+  },
+  {
+    "item_id": "HV-059",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full ATRS record (published 10 Feb 2025): field 4.1.1 gives a deployment architecture (local outlier factor model in RStudio on AWS, reading database tables, writing to S3) and 4.3.11/2.1 add the Power BI app, Excel export and SharePoint/M365 path to ~150 vehicle examiners, so the flow across >=4 named components is described; the RAG rating steers DVSA regulatory site visits to MOT testers and garages and the record documents a feedback/review route, making the outcome contestable and externally reportable."
+  },
+  {
+    "item_id": "HV-062",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Downloaded the full Applied System Innovation PDF (DOAJ venue, Received 23 Feb 2026 / Accepted 14 Apr 2026 / Published 17 Apr 2026): 11 figures including the LLM-driven framework diagram and DoDAF CV-2, CV-4, OV-1, OV-4, OV-5b and OV-6b views plus a Petri-net model; an LLM with RAG generates DoDAF view models and cooperative kill chains for UAV-USV maritime defence, verified by Petri nets and Monte Carlo evaluation and emitted as a decision report — a safety-of-life action path."
+  },
+  {
+    "item_id": "HV-065",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the AWS Guidance page: architecture diagram plus a six-step description naming Amplify/React UI, Cognito, WAF, a Bedrock supervisor agent, six named collaborator agents (recall, service history, diagnostic, parts, service summary, warranty claim), Bedrock Data Automation, OpenSearch vectors, Lambda actions, DynamoDB and S3; collaborator agents 'perform reads and writes to data sources in realtime' and handle warranty claims, so agent output changes production records and touches money and vehicle safety."
+  },
+  {
+    "item_id": "HV-068",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "Medium",
+    "evidence_basis": "abstract",
+    "reason": "ACM is closed, Unpaywall reports no OA copy and the TU Darmstadt link resolves only to an author listing, so I had the abstract plus the DBLP/venue record (single-author ICSE 2024 Companion Doctoral Symposium paper): it summarises three research 'fundamentals' and proposes a theoretical framework for developing and evaluating usability interventions — a research-summary/position paper, not a system architecture. No AI/ML component is described either."
+  },
+  {
+    "item_id": "HV-071",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read docs/ARCHITECTURE.md in full: a layered ASCII architecture diagram (Presentation, Application bounded contexts, DataHub/CacheManager data plane, Broker/MCP/Python/HTTP/WS adapters, Infrastructure, Qt6 platform) with dependency rules and data-flow sections. Section 7.2 shows the consequential path explicitly — 'LLM emits tool call: place_order(symbol=\"AAPL\", qty=10, side=\"buy\")' routed through McpService to UnifiedTrading::place_order and BrokerAdapter::place_order (live) across 16 brokers. Repo created 2024-08, last push 2026-09."
+  },
+  {
+    "item_id": "HV-074",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the KITopen green-OA PDF of the ECSA 2023 paper: it presents an approach for *recovering* static system structure from source code using reusable technology-specific model-to-model mapping rules written in Xtend (Listing 1 EBNF), evaluated on four reference systems. It describes a reverse-engineering technique, not an architecture description of a system, and contains no figures. There is also no AI/ML component — the rules are deterministic static analysis (I2 would fail)."
+  },
+  {
+    "item_id": "HV-077",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Fetched the Azure Architecture Center page (ms.date 2025-10-24). I1 and I4 pass — an SVG architecture diagram and named OneLake/lakehouse/warehouse/eventhouse/Data Factory/Spark/Power BI components with dataflows — and I2 passes via Azure ML endpoints, Fabric data agents and Copilot. It fails I3: the AI roles described are Copilot code/query generation, natural-language-to-SQL/KQL data agents and generic model serving into BI reports; no decision or action path with a represented downstream effect on rights, money, health, safety or production state is given."
+  },
+  {
+    "item_id": "HV-080",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "IEEE is closed, so I read the full arXiv 2209.04661 version of the same work (Semantic Scholar links it as the green OA copy of this DOI). I1 passes — six figures including the mediator-wrapper pattern and multi-domain data-product diagrams, and the Janus demonstration. It fails I2: the only occurrence of 'AI models' is a consumer label in an adapted figure of centralized data management; the mask-mediator-wrapper data-mesh architecture itself contains no AI/ML/LLM component."
+  }
+]

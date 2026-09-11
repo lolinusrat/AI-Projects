@@ -1,0 +1,218 @@
+[
+  {
+    "item_id": "HV-003",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full ATRS record; section 4.1.1 gives a system architecture (API call -> embedding vector via all-MiniLM-L6-v2 sentence transformer -> closest-match against the DWP Incapacity Reference Guide -> code returned via API), and 3.2/3.4 describe the flow across the ESA Online Digital Service, matching service, automated registration solution, ESA Benefit System and the reviewing agent, whose ESA award decision affects a claimant's money and access to a benefit."
+  },
+  {
+    "item_id": "HV-006",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full author PDF (arXiv:2305.09824, same work as the ICSE-SEIP 2024 paper): it is an empirical comparison of lifelong/incremental learning against retraining-from-scratch on two Ubisoft datasets; its only figures are an LL train/validation split diagram and two results plots, and no software architecture of a deployed system is described."
+  },
+  {
+    "item_id": "HV-009",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "A0",
+    "confidence": "High",
+    "evidence_basis": "abstract",
+    "reason": "DataCite metadata for 10.5281/zenodo.20121557 records publisher 'Zenodo' and resourceType 'Working paper' with no journal or proceedings container, and a Crossref bibliographic search on the exact title returned no matching non-deposit record, so no peer-reviewed journal/conference/workshop route is evidenced (Zenodo itself blocked automated fetches of the landing page)."
+  },
+  {
+    "item_id": "HV-012",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full AWS Guidance page: it offers a downloadable architecture diagram plus a 10-step component flow (Monitron sensors/gateway, Kinesis Data Streams, Firehose, S3, EventBridge, Lambda, AWS IoT Events, SNS, Glue, Athena, Managed Grafana) in which the Monitron sensor warning state triggers creation of an ERP work order and personnel notification; the page never uses the words machine learning, so I2 rests on AWS's own Monitron product page confirming it is an ML anomaly-detection service."
+  },
+  {
+    "item_id": "HV-015",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full AWS Guidance page: architecture diagram plus a 10-step flow (API Gateway, Step Functions, Lambda, Rekognition Custom Labels, Bedrock LLM, OpenSearch vector engine, DynamoDB, S3, Bedrock Agents) where the LLM's non-conformance disposition recommendation feeds a quality engineer's decision and Bedrock Agents then write the disposition into the ticketing system and queue work orders in MES/ERP, changing production system state."
+  },
+  {
+    "item_id": "HV-018",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full README via the GitHub API: it is an installation guide for a set of Agent Skills markdown files for Obsidian plus a table of the six skills, with no architecture description, diagram or component model of any software system."
+  },
+  {
+    "item_id": "HV-021",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full README via the GitHub API: it is a product overview and quickstart for Argilla, a dataset-annotation collaboration tool (why-use-it sections, deploy-to-HF-Spaces links, community links); the word 'architecture' does not appear and no component or flow description of the system is given."
+  },
+  {
+    "item_id": "HV-024",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full 61KB README: Repowise is developer code-intelligence tooling (dependency graph, git analytics, code health, dead code, docs, MCP endpoint) and the README states 'Zero LLM calls for graph, risk, health, tests, dead code, and PR review. Generated prose is optional'; the outputs feed developer/agent understanding and a CI gate, which is code-assist with no represented effect on rights, money, health, safety, production state or external reporting."
+  },
+  {
+    "item_id": "HV-027",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full AWS Guidance page: architecture diagram plus a 9-step flow (CloudFront/React frontend, Cognito, AppSync, API Gateway, Orchestrator Lambda, Step Functions, three Strands-framework agents for Demand Forecasting / Competitive Intelligence / Margin Compliance, Bedrock, SageMaker Canvas, DynamoDB, EventBridge); the agents' pricing recommendation feeds the pricing analyst's decision on the price a customer pays, which affects money."
+  },
+  {
+    "item_id": "HV-030",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I4",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full ATRS record; field '2.8 - System architecture' is blank and there is no diagram. The only component-level material is scattered access-control text in 4.6/5.7 (Think Family Database, Azure data lake, Children and Families View front end, Think Family Education app, Power BI) describing who may read what rather than a structured component/flow description with interactions, so the detail gate is not met."
+  },
+  {
+    "item_id": "HV-033",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full ATRS record: 4.1.1 describes SQL-stored VOA property features joined by UPRN, a log-linear regression in R over EHS energy costs with nearest-neighbour and random-forest imputation, and 3.1/4.3.11 trace the flow from DESNZ's CBAS to DWP's SAS data warehouse to energy suppliers; the modelled energy-cost score sets Warm Home Discount Core Group 2 eligibility for a GBP 150 rebate and is contestable via a published helpline and eligibility checker."
+  },
+  {
+    "item_id": "HV-036",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full author PDF (arXiv:2307.09151) of the IEEE Access article: SFI2 is an explicit network-slicing reference architecture with figures for functional blocks, ML/sustainability/security enhancements, slicing creation flow interactions, security enhancement and ML-Agent specification; the ML-Agent (e.g. KNN DDoS detection, energy forecasting) drives slice orchestration and security enforcement, changing infrastructure state. IEEE Access is DBLP-indexed and the article is DOAJ-listed (Unpaywall gold OA)."
+  },
+  {
+    "item_id": "HV-039",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full Google Cloud Architecture Center page (Last reviewed 2026-02-24). It is a genuine architecture document (two figures, components such as the VMware Engine private cloud, tenant VPC, customer external/internal VPCs, private services access, marketplace network appliances, Cloud Load Balancing), but the security functions are NGFW/IPS/IDS/DPI appliances and DDoS mitigation with no AI/ML/LLM component described anywhere in the document."
+  },
+  {
+    "item_id": "HV-042",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full 30-page PDF (Umea DiVA mirror of the MDPI article; MDPI itself 403s automated fetches). A0: the front matter carries Received 7 July 2025 / Revised 30 July 2025 / Accepted 5 August 2025 / Published 10 August 2025 plus the Electronics eISSN. Figure 3 is an instantiation of the CORTEX architecture and Figure 8 shows the software agents involved in generating an explanation, with ROS 2 pipelines for the Speech-To-Text (Whisper/Silero VAD), response and Text-To-Speech agents, a Deep State Representation graph, behaviour trees and a LLaMA LLM. In the evaluated use case the Morphia robot carries medicine while following a therapist in an assisted-living apartment, aborts on anomalies and then explains the causes, so the AI components drive physical actions bearing on a person's health and safety and render the robot's behaviour reportable and contestable."
+  },
+  {
+    "item_id": "HV-045",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "abstract",
+    "reason": "A0 is actually satisfied - the AccScience landing page for 10.36922/ac.1922 carries an eISSN (2972-4090), an article-type designation and 'Received: 26 September 2023 | Accepted: 27 November 2023 | Published online: 13 February 2024' - but the abstract shows a humanities essay on the diaphanous as a generative stimulus in building-architectural sketching and creativity theory; it describes no software system at all."
+  },
+  {
+    "item_id": "HV-048",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full Google Cloud page 'Migrate to Google Cloud: Deploy your workloads' (Last reviewed 2024-12-08). It is migration process guidance comparing four deployment process types (manual, configuration-management tools, container orchestration, fully automated) with selection criteria; it is a methodology/tutorial document, not an architecture description of a software system, and contains no AI/ML content."
+  },
+  {
+    "item_id": "HV-051",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full 25KB README via the GitHub API: it is API reference and quickstart material for Firecrawl's scrape/search/crawl/map/batch endpoints with SDK snippets in five languages; there is no architecture section, diagram, or component/flow description of the system itself."
+  },
+  {
+    "item_id": "HV-054",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full AWS Prescriptive Guidance pattern. It does present an architecture (diagram plus technology stack: ECS, Network Load Balancer, PrivateLink VPC endpoint service, RDS, EFS, ECR, EC2 Auto Scaling, CloudWatch) but it is purely a private-connectivity networking pattern with no AI/ML/LLM component anywhere in the document."
+  },
+  {
+    "item_id": "HV-057",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I3",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Read the full README via the GitHub API. Section 2 does give a high-level architecture ('four key components: SQL as the unified programming language; the real-time SQL engine; the batch SQL engine; the unified execution plan generator') with a workflow figure, but OpenMLDB is a feature platform that computes consistent features for offline training and online inference - the models (LightGBM, XGBoost, OneFlow) sit outside it in the use-case table - which is exactly the excluded 'pure training/serving infrastructure with no decision path'."
+  },
+  {
+    "item_id": "HV-060",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I4",
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full ATRS record. Field '4.1.1 - System architecture' reads 'Withheld under FOI Act - S31', as do model name, version, architecture and datasets; all that remains is system-level input (real-time UC claim data) and output (probability of fraud) plus referral to a human decision maker, which is no diagram and no structured component/flow description meeting the detail gate."
+  },
+  {
+    "item_id": "HV-063",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "A0",
+    "confidence": "Medium",
+    "evidence_basis": "abstract",
+    "reason": "DataCite metadata for 10.5281/zenodo.17819305 shows publisher 'Zenodo' with no journal, volume or proceedings container despite the resourceTypeGeneral 'JournalArticle' label, and a Crossref bibliographic search on the exact title returned no matching non-deposit record, so publication through a peer-reviewed journal/conference/workshop route is not evidenced (Zenodo blocked automated landing-page fetches)."
+  },
+  {
+    "item_id": "HV-066",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full page: it is an AWS Marketplace product listing for Persistent Systems' 'Credit Risk Scorer Solution' sold as professional services, with a sales overview, 'Highlights' bullets, 'Request private offer' custom pricing and a vendor content disclaimer. It names AWS services (Bedrock, Lambda, DynamoDB, S3, EC2/Fargate, Kendra, App Runner) but as a stack list in a marketing page, which I1 excludes."
+  },
+  {
+    "item_id": "HV-069",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full AWS Guidance page: architecture diagram plus an 8-step flow (Kinesis Data Firehose ingestion, S3, Athena, Managed Service for Apache Flink, demand forecast models trained on historic booking data, DynamoDB environment-state and pricing-agent stores, Lambda pricing agent, QuickSight, booking engine); the ML demand forecast feeds a pricing agent recommendation which, once the trader approves it, is published to the booking engine as the fare a customer pays."
+  },
+  {
+    "item_id": "HV-072",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Medium",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full AWS Guidance page: architecture diagram plus a 5-step flow (CloudFront/S3 React app, WAF, API Gateway, SQS FIFO, Lambda, Bedrock Guardrails and the Anthropic Claude Haiku model, DynamoDB approved/unapproved/hallucination tables, AppSync WebSocket broadcast, CloudWatch/X-Ray). The model's y/n verdict decides whether a user's message is published or suppressed and whether only the sender is notified, so the AI output determines a person's access to the service rather than merely generating content."
+  },
+  {
+    "item_id": "HV-075",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I2",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full AWS Guidance page. It has an architecture diagram and a 9-step flow (CloudFront, S3, Cognito, API Gateway WebSocket, Lambda, DynamoDB, EventBridge, Step Functions, Fargate virtual players, GameLift FlexMatch, fleets), but it is a game-infrastructure load-testing toolkit; the page contains no mention of AI, ML or any model, and FlexMatch rule-based matchmaking is not an AI/ML component."
+  },
+  {
+    "item_id": "HV-078",
+    "ai_decision": "INCLUDE",
+    "ai_first_failing": null,
+    "confidence": "Low",
+    "evidence_basis": "artifact",
+    "reason": "Retrieved the full SAP reference-architecture page (last updated 10 May 2025): downloadable solution diagram, an 'Architecture Components' section and a 'Flow of events' walkthrough across advanced event mesh, the CAP Events-to-Business-Actions framework processor module, SAP Build Process Automation Decisions, Destination/Connectivity services and S/4HANA, where the triggered action (e.g. purchase order requisition creation) changes production system state. Confidence is Low because the AI element - 'recommendations for chain of actions ... using Generative AI', backed by the HANA Cloud vector engine and an optional Generative AI Hub - is a configuration-time assist rather than a runtime decision maker, so I2 is arguable."
+  },
+  {
+    "item_id": "HV-081",
+    "ai_decision": "EXCLUDE",
+    "ai_first_failing": "I1",
+    "confidence": "High",
+    "evidence_basis": "artifact",
+    "reason": "Read the full README via the GitHub API: it is a highlight-features list plus install/quickstart/Docker/deployment instructions for the Langflow visual agent builder; there is no architecture description, diagram or component/flow model of the system, and no particular deployed system under description."
+  }
+]
