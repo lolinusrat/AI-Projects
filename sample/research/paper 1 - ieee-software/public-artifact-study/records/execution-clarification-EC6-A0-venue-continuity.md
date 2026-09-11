@@ -95,3 +95,34 @@ EC-6's "publication state applicable at the article's publication date" cuts bot
 whether the publication sequence the article sits in is a legitimate continuation of the journal
 that holds ISSN 1361-3723 at that date. That is exactly the evidence the audit must gather. It is
 recorded here so the audit is not tempted to read EC-6 as a blanket rescue.
+
+---
+
+## Feasibility probe, 10 September 2026 — the audit is executable from this environment
+
+Recorded so the audit is not started blind. **No continuity determination is made here.**
+
+| source | result |
+|---|---|
+| `portal.issn.org/resource/ISSN/<issn>` | HTTP 200, reachable |
+| `publishers.issn.org/resource/ISSN/<issn>` | HTTP 200, reachable, larger record |
+
+Two notes for whoever runs the audit:
+
+1. **Publisher detail on the public `portal.issn.org` record is partly behind paid full access.**
+   The freely visible fields include title proper, title variants, country, medium, dates of
+   publication and URL. The `publishers.issn.org` view returns more. Budget for the possibility that
+   the publisher field itself is not freely readable for every ISSN, and have a second authoritative
+   route ready (the journal's own archive of back issues, a national library catalogue, or the
+   Keepers registry, all of which the ISSN record links).
+2. **A field-level parser is needed.** A naive regex over the rendered HTML mis-picks the publisher
+   field because the label appears in navigation furniture as well as in the record. The ISSN 
+   2468-4376 record did cleanly yield `Dates of publication: 2016-9999` and
+   `URL: https://www.jisem-journal.com`, which is consistent with what the author reported: the ISSN
+   Centre treats it as a **real continuing journal** whose current URL is the site now in question.
+   That is why EC-6 requires article-specific verification rather than a site-level verdict.
+
+**Order of evidence for each record in the audit:** authoritative ISSN record (title, dates,
+URL, publisher where readable) → the journal's own issue sequence around the article's date →
+the article's place in that sequence → only then a conclusion of `PASS` or
+`A0-PEER-REVIEW-UNVERIFIED`.
