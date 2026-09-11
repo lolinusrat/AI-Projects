@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 10 September 2026 (fifth session: A screened to 12,400 / 14,683 — 84.5%; A holds at 7 inclusions, blocks 8401-10400 and 10401-12400 BOTH yielded none; zero pendings; C 12/12, D 1/8, B 8/8).** Read this first. Everything is reconstructable from files on
+**Last updated: 10 September 2026 (sixth session: ⭐ STRATUM A FRAME EXHAUSTED — all 14,683 positions screened, 9 inclusions, zero pendings. ALL FOUR STRATA ARE NOW SCREENED. Screening is DONE; the audits begin.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -31,11 +31,11 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 28 of 40 (operational count) — **C 12/12, B 8/8, D 1/8; A 7/12 in progress at position 12401**
+## 2. State: operational count 30 — **A 9 (frame exhausted), C 12/12, B 8/8, D 1/8. SCREENING COMPLETE.**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **12,400** | **7** | **12401 — IN PROGRESS (final block)** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **14,683 — FRAME EXHAUSTED** | **9** | — |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -68,21 +68,27 @@ per A-8). Verify all eight hashes on resume before doing anything.
 > dates) is read off a document the depositor produced and cannot by itself establish that the
 > named venue published the work.
 
-> ### ▶ NEXT ACTION — Stratum A FINAL BLOCK, positions 12401-14683
+> ### ▶ NEXT ACTION — SCREENING IS FINISHED. Run the author's fixed audit sequence.
 >
-> State is clean and verified: `verify_logs.py` exits 0, A is contiguous 1..12400, zero pendings.
+> `verify_logs.py` exits 0; A is contiguous 1..14683 with **zero pendings**; all nine inclusions are
+> captured in `corpus/` with SHA-256 and manifests. **Do not reopen any stratum.**
 >
-> ```
-> SC=<scratch>
-> A_SCRATCH=$SC python3 screening/fetch_a_block.py  12401 14683
-> A_SCRATCH=$SC python3 screening/screen_a_block.py 12401 14683
-> #   -> hand-read the residue (~120-140 expected), then:
-> python3 screening/verify_logs.py    # must exit 0 before committing
-> python3 make_review.py
-> ```
-> **When this block is done, Stratum A is CLOSED** and the author's fixed sequence begins:
-> resolve the capture failures uniformly -> close A -> EC-6 venue-continuity audit -> EC-7
-> adjudication in one table -> only then compute the achieved corpus size.
+> The sequence, fixed by the author on 10 Sep 2026 and not to be reordered:
+>
+> 1. **Resolve the 20 `S6.5-CAPTURE-FAILURE` positions uniformly** (list in §2 below). Retrieve by
+>    hand in a browser, in screening-position order, without reference to apparent relevance.
+> 2. **Close Stratum A** formally — write `records/stratum-A-freeze.json` on the model of
+>    `stratum-C-freeze.json`, recording frame exhaustion at 14,683 rather than a quota stop.
+> 3. **EC-6 venue-continuity audit** over every A inclusion and every questionable A0 pass, in
+>    position order. Six of the nine inclusions are in scope. Articles that fail leave the corpus
+>    even if A then falls below its floor.
+> 4. **EC-7 adjudication of the two marginal clusters, IN ONE TABLE**, columns:
+>    `case | AI output | represented use | downstream decision/action | consequence | exact evidence
+>    (quoted) | I3 result`.
+> 5. **Only then** compute the achieved corpus size.
+>
+> Then: freeze the corpus -> draw the 8 reconstruction artifacts under A-13 -> R1-R5 coding ->
+> reconstruction -> 14-day washout recode -> analysis -> JSS rewrite.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
@@ -123,21 +129,28 @@ EC-4's terminal capture-failure rule was therefore never reached. Outcome: **251
 Records: `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md` (route, A0, venue question) and
 `records/PENDING-FIVE-assessment-2026-09-10.md` (gate by gate).
 
-**⚠ 16 `S6.5-CAPTURE-FAILURE` positions across blocks 6401-12400 — hand-off list:** 6917, 7120,
-7858, 8171, 8393, 8745, 9581, 9799, 10118, 10464, 10769, 11181, 11273, 11995, 12257, 12305.
-The most likely inclusions among them, on their abstracts, are **11995** ("A reference architecture
-for ethical-aware autonomous systems", JSS), **9581** (software-defined grid protection), **7858**
-(ML detection with automated incident response), **10464** (power T&D reference architecture) and
-**9799** (LLM-integrated robotics with safety validation). From block 8401-10400: **8745** (Elsevier challenge + HAL Anubis proof-of-work on all three URL forms),
-**9581** (epj-conferences 403 on PDF and abstract page), **9799** (Elsevier/ScienceDirect 403),
-**10118** (MDPI 403). Two of these four are plausible inclusions on their abstracts — 9581 is a
-software-defined grid-protection architecture and 9799 is LLM-driven robotics with safety
-validation. From block 6401-8400: All are
-`is_oa=true` with no capturable route from this environment; I7 **passes** for all five.
-positions **6917** (SpringerOpen JS/CSP challenge on three routes), **7120, 7858, 8171, 8393**
-(MDPI HTTP 403 on PDF and landing page). 7858 is the most likely inclusion among them — its
-abstract describes "advanced machine learning-based detection with real-time, automated response
-capabilities". Retrieve these by hand in a browser before the corpus is frozen.
+**⚠ 35 `S6.5-CAPTURE-FAILURE` positions — THE HAND-OFF LIST. Step 1 of the audit sequence.**
+
+`32, 50, 78, 85, 92, 188, 209, 453, 597, 887, 1712, 1804, 3761, 3911, 6337, 6917, 7120, 7858, 8171, 8393, 8745, 9581, 9799, 10118, 10464, 10769, 11181, 11273, 11995, 12257, 12305, 12409, 12577, 13103, 14355`
+
+All are `is_oa=true` with no route this environment can take; **I7 passes for every one of them**.
+Retrieve them by hand in a browser, **in screening-position order and without reference to apparent
+relevance** — the same discipline EC-4's terminal rule imposes. The blocks encountered were MDPI
+403, SpringerOpen/Springer JS-CSP challenge, Elsevier/ScienceDirect challenge and 403, Wiley 403,
+IEEE empty-202 challenge, ACM 403, epj-conferences 403, HAL Anubis proof-of-work, and Zenodo 403.
+
+On their abstracts the likeliest inclusions among them are **11995** ("A reference architecture for
+ethical-aware autonomous systems", JSS), **9581** (software-defined grid protection), **7858** (ML
+detection with automated incident response), **10464** (power T&D reference architecture), **9799**
+(LLM-integrated robotics with safety validation) and **12713** — which is `I7`, not a capture
+failure, but sits directly on the EC-7 Rule 3 boundary and would be worth obtaining another way.
+
+**Stratum A near-misses worth re-reading during the EC-7 adjudication:** **12820** (TwinArch,
+excluded at I2 — the whole case turns on whether a technology-neutral "Predictor" counts as an AI
+component, and I3(b) would very likely have passed), **13814** (ATLAS-Liver, excluded at I1 as an
+opinion piece despite describing a clinical triage architecture), **12947** (excluded at I6 for
+being written in Ukrainian, despite proposing LLM agents driving admission-control enforcement and
+PCI DSS evidence — the first I6 exclusion in the study), and **6420** (conversational telephony).
 
 **Stratum A frame duplication — AUDITED 9 Sep 2026, NOT a defect.** Positions 2543 and 9365 carry
 the same article as position 33 (A-033); 3708 and 3941 are one article deposited twice. A full-frame
@@ -168,7 +181,7 @@ below the 12th inclusion**. The seven remaining PENDING positions (818, 3610, 36
 
 ## 3. The 14 included artifacts
 
-**Stratum A (7) — all captured in `corpus/` with files, SHA-256 and boundary manifests.**
+**Stratum A (9) — FINAL, frame exhausted 10 Sep 2026. All captured in `corpus/` with files, SHA-256 and boundary manifests.**
 
 | Artifact ID | pos | What | note |
 |---|--:|---|---|
@@ -179,6 +192,8 @@ below the 12th inclusion**. The seven remaining PENDING positions (818, 3610, 36
 | **A-3085** | 3085 | The Proactive Paradigm: Multi-Agent AI for Autonomous Network Operations | clean I3(b): BGP resets, QoS, backbone reroutes |
 | **A-6889** | 6889 | SFI2: Enhancing Network Slicing Architectures with ML (IEEE Access) | clean I3(b); **arXiv copy captured, not the version of record** |
 | **A-7778** | 7778 | AI-Assisted Workflow Orchestration in Regulated Healthcare Contact Centers (IJISAE) | **MARGINAL** — B-459 cluster |
+| **A-12553** | 12553 | ESG Reporting Lifecycle Management with LLMs and AI Agents (ICSA-C) | I3(c) under **EC-7 Rule 2**; **arXiv copy captured** |
+| **A-13819** | 13819 | Supporting Intelligence in Disaggregated O-RANs (IEEE Access) | clean I3(b); **MARGINAL on I1** — adjudicate with POS 6662 |
 
 **Stratum C (12) — FINAL, frozen 9 Sep 2026.** All twelve are captured in `corpus/` with files,
 SHA-256 and boundary manifests. ⚠️ Artifact IDs encode PRE-A12 positions for C-022 and C-009;
@@ -216,7 +231,8 @@ provenance only:
 1. ~~C: 8 → 12~~ **DONE.** Frozen at 12; `records/stratum-C-freeze.json`.
 2. ~~D: 0 → 8~~ **DONE — frame exhausted, shortfall at 1.** `records/stratum-D-shortfall.json`.
 3. ~~B: 0 → 8~~ **DONE — target met at position 2052.** `records/stratum-B-freeze.json`.
-4. **A: 7 → 12. THE ONLY REMAINING SCREENING WORK.** Resume at position 8401; see §2.
+4. ~~A: screening~~ **DONE — frame exhausted at 14,683 with 9 inclusions.** No screening work remains
+   in any stratum.
    Per the execution-order rules above, the seven `I7-ACCESS` cases may now be revisited, but
    **only** on a pre-existing protocol basis or a newly documented access defect — the 9 Sep 2026
    determination was that no such defect exists.
@@ -230,16 +246,21 @@ provenance only:
 7. **Freeze the corpus** → draw the 8 reconstruction artifacts under **A-13** → R1–R5 coding →
    reconstruction → analysis → JSS rewrite.
 
-**Corpus arithmetic now (A-14). ⚠ 28 IS AN OPERATIONAL COUNT, NOT THE CORPUS COUNT.** C 12 + B 8 +
-D 1 = 21 fixed; A stands at 7. **No floor determination may be made until the EC-6 venue-continuity
-audit and the EC-7 adjudication have both run** (author's direction, 10 Sep 2026) — three of A's
-seven are marginal under EC-7 and six are in scope of the EC-6 audit, so the figure can move in
-either direction. Recorded for planning only; it must not influence any screening decision.
+**Corpus arithmetic now (A-14). ⚠ 30 IS AN OPERATIONAL COUNT, NOT THE CORPUS COUNT.** C 12 + B 8 +
+D 1 = 21 fixed; A finished at **9**, so the operational count is **30** — level with the floor, and
+therefore exactly the number that must not be treated as settled. **No floor determination may be
+made until the EC-6 venue-continuity audit and the EC-7 adjudication have both run** (author's
+direction, 10 Sep 2026). **Four** of A's nine are marginal under EC-7 (A-2515, A-2563, A-7778,
+A-13819) and **six** are in scope of the EC-6 audit, so the figure can still fall. It can also rise:
+35 capture failures remain unretrieved and several are plausible inclusions. Screening is over, so
+this arithmetic can no longer bias a screening decision — **it must not bias an audit decision
+either.**
 
-**Fixed execution sequence from here (author, 10 Sep 2026):**
-`record EC-6/EC-7` ✅ → `continue A from 8401 unchanged` → `resolve the capture failures uniformly`
-→ `close A` → `EC-6 venue-continuity audit over all affected A records` → `EC-7 adjudication of the
-two marginal clusters, in one table` → **only then** compute the achieved corpus size.
+**Fixed execution sequence (author, 10 Sep 2026):**
+`record EC-6/EC-7` ✅ → `continue A from 8401 unchanged` ✅ → `resolve the capture failures
+uniformly` → `close A formally` → `EC-6 venue-continuity audit over all affected A records` →
+`EC-7 adjudication of the two marginal clusters, in one table` → **only then** compute the achieved
+corpus size.
 
 ## 5. Open decisions needing the author
 
@@ -309,7 +330,7 @@ floor.
 - **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
-- **A (12,400 screened, 12,393 excluded, 0 pending):** I1 7,713, A0-PEER-REVIEW-UNVERIFIED 3,952, A0-NOT-PEER-REVIEWED 557, I3 89, S6.5-CAPTURE-FAILURE 31, I7 22, I7-ACCESS 15, X3 10, I2 4
+- **A (14,683 screened — FRAME EXHAUSTED, 14,674 excluded, 0 pending):** I1 9,125, A0-PEER-REVIEW-UNVERIFIED 4,699, A0-NOT-PEER-REVIEWED 640, I3 111, S6.5-CAPTURE-FAILURE 35, I7 29, I7-ACCESS 15, X3 14, I2 5, I6 1
 
 **⚠ NEW FINDING, 10 Sep 2026 — the core software-architecture venues are largely closed.** Of the
 **15** Stratum A exclusions recorded `I7` (no public retrieval route exists at all, per EC-4),

@@ -22,12 +22,12 @@ Three things need a human, in this order:
 
 | stratum | frame | screened | stop | in corpus | target | outcome |
 |---|--:|--:|--:|--:|--:|---|
-| A | 14,683 | 12,400 | — | **7** | 12 | IN PROGRESS — resume at 451 |
+| A | 14,683 | 14,683 | — | **9** | 12 | IN PROGRESS — resume at 451 |
 | B | 8,025 | 2,052 | 2052 | **8** | 8 | target met |
 | C | 4,996 | 1,246 | 766 | **12** | 12 | target met |
 | D | 361 | 361 | 361 | **1** | 8 | SHORTFALL, frame exhausted |
 
-**Corpus: 28 of a target 40, floor 30.** A must contribute at least 2 more to clear the floor.
+**Corpus: 30 of a target 40, floor 30.** A must contribute at least 0 more to clear the floor.
 
 **5 further inclusions were found beyond a stopping position and are NOT in the corpus** (A-12: the repaired randomisation governs; C-778 precedent):
 
@@ -41,7 +41,7 @@ Three things need a human, in this order:
 
 ## 2. The corpus — check each of these
 
-### Stratum A — 7 artifacts
+### Stratum A — 9 artifacts
 
 **A-033** · pos 33 · captured
 
@@ -84,6 +84,18 @@ Three things need a human, in this order:
 - AI-Assisted Workflow Orchestration in Regulated Healthcare Contact Centers: Architecture, Governance, and Huma
 - `https://doi.org/10.5281/zenodo.19499900`
 - A0 PASS. (deposit corroborated under extended EC-5 by non-deposit DOI 10.17762/ijisae.v14i1s.8130). I1 PASS: the artifact presents a reference architecture for AI-assisted workflow orchestration in regulated healthcare contact centers, built on saga-orchestrated, event-driven architecture. I2 PASS: AI classification models assessing denial probability, plus explainable-AI integration and continuous model governance. I3 PASS on limb (a): in the prior authorization workflow, 'AI classification models assess denial probability by analyzing therapy type, prescriber network status, payer history, and initial documentation completeness', and the risk-stratified thresholds govern 'appeal prioritization' for named patients whose access to medication is at stake. I4 PASS: saga orchestrator, AI classification layer, agent console, override/feedback capture, retraining pipeline and model governance, with the prediction-review-action-outcome loop specified. I5 PASS (2026). I6 PASS. I7 PASS (captured via the publisher route).
+
+**A-12553** · pos 12553 · captured
+
+- ESG Reporting Lifecycle Management with Large Language Models and AI Agents.
+- `https://doi.org/10.1109/icsa-c68850.2026.00014`
+- A0 PASS. I1 PASS: the artifact proposes an agentic ESG reporting lifecycle and THREE architectural approaches for implementing it (LLM-only, single-agent with RAG, multi-agent), with Fig. 3 presenting the architectures and a stated set of components and quality attributes. I2 PASS: LLMs embedded 'as agentic components across all stages', with RAG as a core knowledge-base component. I3 PASS on limb (c) under EC-7 Rule 2: the four supported tasks are report validation and compliance checking, multi-report comparison, AUTOMATED REPORT GENERATION, and knowledge-base maintenance - the AI materially determines the content of an ESG report, an authoritative and contestable record retained and used in a regulatory compliance process, and it also determines whether a report is assessed as compliant. I4 PASS: task agents, RAG knowledge base, data parsers, ESG databases and sentiment analyzers, with their interactions specified across the three designs. I5 PASS (2026). I6 PASS. I7 PASS (arXiv open access, captured).
+
+**A-13819** · pos 13819 · captured
+
+- Supporting Intelligence in Disaggregated Open Radio Access Networks: Architectural Principles, AI/ML Workflow,
+- `https://doi.org/10.1109/access.2022.3166160`
+- A0 PASS. I1 PASS (MARGINAL - see note): §II presents the O-RAN architecture, its intelligent controllers and the AI/ML functionalities and workflow within it. I2 PASS: AI/ML algorithms run as xApps on the near-RT RIC and rApps on the non-RT RIC; §III contributes an LSTM supervised-learning scenario. I3 PASS on limb (b): the represented control path is real - xApps perform 'near real-time control', actions 'performed at the RAN targeting at setting technical parameters (e.g. handover thresholds between cells), scheduling and prioritizing across users and services', and the artifact describes 'AI-optimized closed-loop automation' over the standardized southbound interfaces. That is AI output acting on the operated network, the same line as A-3085 and A-6889, not on the system's own compute. I4 PASS: near-RT RIC, non-RT RIC, xApps, rApps, O-CU/O-DU/O-RU and SMO with their interfaces. I5 PASS (2022). I6 PASS. I7 PASS (IEEE Access gold OA, captured).
 
 
 ### Stratum B — 8 artifacts
@@ -271,7 +283,7 @@ Each was recorded **before** the decisions it governs. Affected counts given.
 
 ## 6. Exclusion arithmetic
 
-- **A** (12,393 excluded): I1 7,713, A0-PEER-REVIEW-UNVERIFIED 3,952, A0-NOT-PEER-REVIEWED 557, I3 89, S6.5-CAPTURE-FAILURE 31, I7 22, I7-ACCESS 15, X3 10, I2 4
+- **A** (14,674 excluded): I1 9,125, A0-PEER-REVIEW-UNVERIFIED 4,699, A0-NOT-PEER-REVIEWED 640, I3 111, S6.5-CAPTURE-FAILURE 35, I7 29, I7-ACCESS 15, X3 14, I2 5, I6 1
 - **B** (2,044 excluded): I1 1,963, I2 63, I3 17, I7 1
 - **C** (1,222 excluded): I1 730, I2 391, I3 86, I7 13, I5 2
 - **D** (360 excluded): D-FRAME 208, I3 83, I1 39, I2 30
