@@ -77,7 +77,10 @@ def main():
         elif is_dep:
             j = corroborate(doi, o.get("title") or "")
             corro.append((p, j))
-            if j: a0, bas = "PASS", f"deposit CORROBORATED under extended EC-5: non-deposit DOI {j} matches this title"
+            if j:
+                a0, bas = "PASS", f"deposit CORROBORATED under extended EC-5: non-deposit DOI {j} matches this title"
+                # the corroborating DOI is also a RETRIEVAL ROUTE - persist it (RESUME §5.7, §10)
+                e["corroborating_doi"] = j
             else: a0, bas = "A0-PEER-REVIEW-UNVERIFIED", "repository deposit; no non-deposit DOI matching this title found in Crossref, so the asserted journal publication is not corroborated (extended EC-5: the requirement attaches to the record, not the pass route)"
             time.sleep(0.7)
         elif v.get("found_dblp"): a0, bas = "PASS", "DBLP-indexed venue"

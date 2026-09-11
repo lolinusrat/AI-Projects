@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 9 September 2026 (second session: C frozen 12/12; D exhausted 1/8; B target met 8/8; only A remains).** Read this first. Everything is reconstructable from files on
+**Last updated: 10 September 2026 (third session: A screened to 8,400 / 14,683; A now 7 inclusions; ALL pendings resolved; C frozen 12/12, D exhausted 1/8, B met 8/8).** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -29,16 +29,16 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 23 of 40 — **C 12/12, B 8/8, D 1/8; A 2/12 in progress at position 6401**
+## 2. State: corpus 28 of 40 — **C 12/12, B 8/8, D 1/8; A 7/12 in progress at position 8401**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **6,400** | **2** | **6401 — IN PROGRESS** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **8,400** | **7** | **8401 — IN PROGRESS** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
 
-All eight hashes were re-verified on 9 Sep 2026 and match.
+All eight hashes were re-verified on 10 Sep 2026 and match.
 
 Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
 per A-8). Verify all eight hashes on resume before doing anything.
@@ -66,27 +66,27 @@ per A-8). Verify all eight hashes on resume before doing anything.
 > dates) is read off a document the depositor produced and cannot by itself establish that the
 > named venue published the work.
 
-> ### ▶ NEXT ACTION — resume Stratum A at position 6401
+> ### ▶ NEXT ACTION — resume Stratum A at position 8401
 >
-> State is clean and verified: `screening/verify_logs.py` exits 0, A is contiguous 1..6400.
+> State is clean and verified: `screening/verify_logs.py` exits 0, A is contiguous 1..8400,
+> **zero pending positions**.
 >
 > ```
 > SC=<scratch>
-> A_SCRATCH=$SC python3 screening/fetch_a_block.py  6401 8400   # DONE — ameta_6401_8400.json already fetched (1,914 works, 1,601 abstracts)
-> A_SCRATCH=$SC python3 screening/screen_a_block.py 6401 8400   # ~30 min: Crossref corroboration per deposit
-> #   -> prints residue; decide those individually and append; then:
+> A_SCRATCH=$SC python3 screening/fetch_a_block.py  8401 10400
+> A_SCRATCH=$SC python3 screening/screen_a_block.py 8401 10400   # ~30 min: Crossref corroboration per deposit
+> #   -> prints residue; hand-read those and append; then:
 > python3 screening/verify_logs.py    # must exit 0 before committing
 > python3 make_review.py
 > ```
-> **The 6401-8400 metadata is already fetched**, so the next run can start at the screening step.
-> A screening run was interrupted mid-block on 10 Sep; `screen_a_block.py` writes the log only on
-> completion, so nothing was partially written and the log is untouched at 6,400.
+> The 6401-8400 block took ~7 minutes to screen and produced a residue of 137 needing hand-reading,
+> of which 16 needed retrieval. Budget for that: the residue, not the block, is the work.
 >
 > **Do NOT use a shell wait-loop whose own command line contains the string it greps for**
 > (`until ! pgrep -f "screen_a_block"`) — `pgrep` matches the waiter itself and it never exits.
 > Two such loops hung on 9 Sep.
 >
-> Remaining after this block: 8401-14683, roughly three more blocks.
+> Remaining after this block: 10401-14683, roughly two more blocks.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
@@ -107,14 +107,24 @@ per A-8). Verify all eight hashes on resume before doing anything.
    among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
    this file.
 
-**Stratum A is IN PROGRESS — resume at position 6401.** 6,400 of 14,683 screened (43.6%), **2
-inclusions** (A-033, A-091), both captured.
+**Stratum A is IN PROGRESS — resume at position 8401.** 8,400 of 14,683 screened (57.2%), **7
+inclusions** (A-033, A-091, A-2515, A-2563, A-3085, A-6889, A-7778), all seven captured.
 
-**⚠ 5 PENDING positions: 2515, 2563, 2823, 3085, 3829.** Retried **4×** (9 Sep ×3, 10 Sep ×1 — all HTTP 504), so EC-4's minimum of three separate occasions is already exceeded. **EC-4 now carries a terminal rule fixed in advance**: retry ≥3× on separate occasions, and if still unresolved when A reaches its stopping condition, record terminally as `S6.5-CAPTURE-FAILURE` and add to the hand-off list — never `I7` — applied in position order without reference to apparent relevance. All are
-Zenodo deposits that passed A0 by corroboration; Zenodo returned HTTP 504 on the record API on two
-attempts — a server-side outage, not a block and not an EC-4 capture failure. Retry when Zenodo
-recovers. Three of them are on-topic on their titles (agentic AI in insurance claims processing;
-governed hyperautomation for CRM/ERP; multi-agent AI for autonomous network operations).
+**✅ THE FIVE PENDING POSITIONS ARE RESOLVED — 10 September 2026. Stratum A has no pendings.**
+Zenodo's HTTP 504 outage had become an HTTP 403 network block, so they were resolved *without*
+Zenodo: each deposit's **corroborating non-deposit DOI — the one that carried A0 — is itself a
+retrieval route**, and it had never been tried. All five retrieved from the publisher at HTTP 200.
+EC-4's terminal capture-failure rule was therefore never reached. Outcome: **2515 INCLUDE
+(marginal), 2563 INCLUDE (marginal), 3085 INCLUDE, 2823 EXCLUDE I3, 3829 EXCLUDE I3.**
+Records: `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md` (route, A0, venue question) and
+`records/PENDING-FIVE-assessment-2026-09-10.md` (gate by gate).
+
+**⚠ 5 NEW `S6.5-CAPTURE-FAILURE` positions from block 6401-8400 — hand-off list.** All are
+`is_oa=true` with no capturable route from this environment; I7 **passes** for all five.
+positions **6917** (SpringerOpen JS/CSP challenge on three routes), **7120, 7858, 8171, 8393**
+(MDPI HTTP 403 on PDF and landing page). 7858 is the most likely inclusion among them — its
+abstract describes "advanced machine learning-based detection with real-time, automated response
+capabilities". Retrieve these by hand in a browser before the corpus is frozen.
 
 **Stratum A frame duplication — AUDITED 9 Sep 2026, NOT a defect.** Positions 2543 and 9365 carry
 the same article as position 33 (A-033); 3708 and 3941 are one article deposited twice. A full-frame
@@ -145,13 +155,17 @@ below the 12th inclusion**. The seven remaining PENDING positions (818, 3610, 36
 
 ## 3. The 14 included artifacts
 
-**Stratum A (2) — NOT YET CAPTURED. Must create `corpus/A-013/` and `corpus/A-033/` with files,
-SHA-256 and boundary manifests before corpus freeze.**
+**Stratum A (7) — all captured in `corpus/` with files, SHA-256 and boundary manifests.**
 
-| pos | What |
-|---|---|
-| A/13 | *Neural Graph-Augmented Retrieval for Generative Voice AI in Healthcare Insurance* — South African Computer Journal 38(2) |
-| A/33 | *Engineering Scalable and Compliant Payment Systems for Autonomous Agentic Commerce* — JISEM |
+| Artifact ID | pos | What | note |
+|---|--:|---|---|
+| A-033 | 33 | Engineering Scalable and Compliant Payment Systems for Autonomous Agentic Commerce (JISEM) | |
+| A-091 | 91 | The Future of Vehicle Maintenance: Fleet Management through Auto Diagnosis, Digital Twins and AI (IJRSI) | |
+| **A-2515** | 2515 | Neural ERP Mesh: BCI for Cognitive ERP Navigation in High-Stakes Medical Environments | **MARGINAL** — I3(c), the C-070 line |
+| **A-2563** | 2563 | Agentic AI in Claims Processing (JoCAAA) | **MARGINAL** — B-459 cluster |
+| **A-3085** | 3085 | The Proactive Paradigm: Multi-Agent AI for Autonomous Network Operations | clean I3(b): BGP resets, QoS, backbone reroutes |
+| **A-6889** | 6889 | SFI2: Enhancing Network Slicing Architectures with ML (IEEE Access) | clean I3(b); **arXiv copy captured, not the version of record** |
+| **A-7778** | 7778 | AI-Assisted Workflow Orchestration in Regulated Healthcare Contact Centers (IJISAE) | **MARGINAL** — B-459 cluster |
 
 **Stratum C (12) — FINAL, frozen 9 Sep 2026.** All twelve are captured in `corpus/` with files,
 SHA-256 and boundary manifests. ⚠️ Artifact IDs encode PRE-A12 positions for C-022 and C-009;
@@ -189,19 +203,24 @@ provenance only:
 1. ~~C: 8 → 12~~ **DONE.** Frozen at 12; `records/stratum-C-freeze.json`.
 2. ~~D: 0 → 8~~ **DONE — frame exhausted, shortfall at 1.** `records/stratum-D-shortfall.json`.
 3. ~~B: 0 → 8~~ **DONE — target met at position 2052.** `records/stratum-B-freeze.json`.
-4. **A: 2 → 12. THE ONLY REMAINING SCREENING WORK.** Resume at position 51. A is paused; see §5.
+4. **A: 7 → 12. THE ONLY REMAINING SCREENING WORK.** Resume at position 8401; see §2.
    Per the execution-order rules above, the seven `I7-ACCESS` cases may now be revisited, but
    **only** on a pre-existing protocol basis or a newly documented access defect — the 9 Sep 2026
    determination was that no such defect exists.
-5. **Capture A-013 and A-033** into `corpus/` before any corpus freeze.
-6. **Adjudication pass on flagged marginals** (§8) — B-459, B-1898, B-2052 and C-1507 together,
-   plus the recorded near-misses. Do this once, before coding.
+5. ~~Capture the Stratum A inclusions~~ **DONE — all seven are in `corpus/`.** Two follow-ups:
+   compare A-6889's captured arXiv copy against the IEEE Access version of record, and retrieve the
+   five `S6.5-CAPTURE-FAILURE` positions by hand (§2).
+6. **Adjudication pass on flagged marginals** (§8). The cluster has grown to **seven**: B-459,
+   B-1898, B-2052, C-1507, B/454, **A-2563** and **A-7778**; plus the separate records cluster
+   C-070 / POS 141 / POS 615 / **A-2515**; plus the recorded near-misses including **pos 6420**.
+   Do this once, before coding.
 7. **Freeze the corpus** → draw the 8 reconstruction artifacts under **A-13** → R1–R5 coding →
    reconstruction → analysis → JSS rewrite.
 
-**Corpus arithmetic now (A-14).** C 12 + B 8 + D 1 = **21 fixed**. Floor is 30, so **A must
-contribute at least 9** of its possible 12 for the corpus to clear the floor. Recorded for
-planning only; it must not influence any screening decision.
+**Corpus arithmetic now (A-14).** C 12 + B 8 + D 1 = **21 fixed**; A stands at **7** of a possible
+12, so the corpus is at **28**. Floor is 30, so **A must reach at least 9**. Recorded for planning
+only; it must not influence any screening decision — and note that three of A's seven are marginal
+and two more sit behind the venue question in §5.6, so this number is softer than it looks.
 
 ## 5. Open decisions needing the author
 
@@ -215,6 +234,31 @@ planning only; it must not influence any screening decision.
    stratum subject to availability; freed slots reallocated in descending order of eligible stratum
    size, ties by fixed stratum order, all draws seeded 20260906. On the corpus as it stands that
    yields **A=2, B=2, C=3, D=1**, computed by the rule at draw time rather than fixed.
+6. **⚠ NEW, 10 Sep 2026 — VENUE LEGITIMACY. The biggest open question in Stratum A.**
+   Several Stratum A candidates sit at venues whose **current Crossref registrant is not the
+   publisher historically associated with the ISSN**: *Computer Fraud & Security* (ISSN 1361-3723,
+   Elsevier's former title) now registers under Auricle Global Society at prefix `10.52710`; JISEM
+   (ISSN 2468-4376) under "Science Research Society" at `10.52783` and the domain
+   `jisem-journal.com`; JoCAAA's Crossref journal record says Springer while the article sits at
+   eudoxuspress.com under `10.48047`. **A0 as written, and the extended EC-5 test, are satisfied in
+   every one of these cases** — the article is in the journal's own issue listing under a DOI
+   registered by that ISSN's registrant. This is what distinguishes them from A-013, where no such
+   article existed at all.
+   **Deliberately not acted on.** A venue-legitimacy test would be a NEW criterion, and introducing
+   one selectively while A decides whether the corpus clears its floor is the selective-rescue
+   failure mode A-14's standing instruction forbids. **It must be decided uniformly across Stratum A
+   or not at all — and note its reach: it would also take out A-033 (jisem-journal.com) and A-091
+   (IJRSI/RSIS International), so it plausibly empties Stratum A rather than trimming it.**
+   Evidence: §4 of `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md`. Candidate §16 threat.
+
+7. **Evidence defect in the A0 record (bounded, mostly harmless).** `screen_a_block.py` writes the
+   generic `A0_basis` "see screen_a_block A0 determination (DBLP, DOAJ, or corroborated deposit)"
+   and **discards the corroborating DOI it computed**. 67 Stratum A positions passed A0 by the
+   deposit-corroboration route; 53 carry the specific DOI, 14 did not. Five of those 14 are the
+   positions resolved on 10 Sep and now carry it; the other nine are all excluded at I1 or X3, where
+   the A0 evidence is not load-bearing. **Fix the script to persist `corroborating_doi` before
+   screening block 8401-10400** — it is also a retrieval route (§10).
+
 4. ~~Corpus size wording.~~ **Resolved: Amendment A-14.** 40 is the planned maximum, not a required
    achieved sample; the total floor of 30 stands. Maximum possible corpus is **33**; A+B must
    contribute **≥17 of 20**. **This arithmetic must not influence any screening decision** — see
@@ -222,9 +266,10 @@ planning only; it must not influence any screening decision.
 
 ## 6. Pending positions (blocked, not decided)
 
-**None. All strata are free of unresolved pendings below their stopping positions.**
+**None. All four strata are free of unresolved pendings — Stratum A included, as of 10 Sep 2026.**
 
-- **A:** positions 32, 37 and 50 were resolved on 9 Sep 2026. 37 was a transient Zenodo rate block
+- **A:** **no pendings remain.** The five Zenodo pendings were resolved on 10 Sep 2026 via the
+  corroborating-DOI publisher route (see §2). Earlier: positions 32, 37 and 50 were resolved on 9 Sep 2026. 37 was a transient Zenodo rate block
   — it retrieved on retry, A0 passed on the journal route, and it was excluded at I3 on the
   artifact. 32 and 50 are **`S6.5-CAPTURE-FAILURE`** under EC-4: both are open access and publicly
   retrievable, but this environment cannot capture them (MDPI 403 plus an Anubis proof-of-work
@@ -245,7 +290,7 @@ floor.
 - **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
-- **A (6,400 screened, 6,393 excluded, 5 pending):** I1 3,988, A0-PEER-REVIEW-UNVERIFIED 1,993, A0-NOT-PEER-REVIEWED 337, I3 41, I7-ACCESS 15, S6.5-CAPTURE-FAILURE 15, I2 2, X3 2
+- **A (8,400 screened, 8,393 excluded, 0 pending):** I1 5,231, A0-PEER-REVIEW-UNVERIFIED 2,654, A0-NOT-PEER-REVIEWED 403, I3 60, S6.5-CAPTURE-FAILURE 20, I7-ACCESS 15, X3 4, I2 3, I7 3
 
 **The Stratum D result is the sharpest finding in the study so far, and it is a measured one.**
 Of 361 randomly ordered GitHub repositories meeting the §6.4 frame (≥1,000 stars, AI/agent/MLOps
@@ -323,6 +368,8 @@ model answers.
 | C-400 (travel assistant) | POS 749 (investment analysis), 718 (RAG) | C-400's agent action group "connects to booking systems to complete the booking". 749 and 718 terminate at a summary or a generated response for a human to read. |
 | C-766 (Monitron → ERP work order) | POS 778 (casino analytics, out of corpus) | Both are ML-over-telemetry. C-766 raises an ERP work order at Step 7; 778's second path only "recommends" maintenance — 778 was included on its *offer* path, not its maintenance path. |
 | **B-459 (NEET risk score)** | **B-1898, B-2052, C-1507, and against B/454 (DVSA MOT Risk Rating), excluded** | **UNRESOLVED — adjudicate as one cluster.** All four included cases are caseload prioritisation: an AI output about a *named person* determines who a caseworker contacts and when, with the record disclaiming that the tool "decides". B/454 was excluded because its subject is a *business*, the outcome is the *ordering* of routine visits every station receives anyway, and §3.1 explicitly narrows it. That line is thin. The manuscript needs an operational distinction between **output available as context** and **output contributing to a represented consequential decision or action**; until it exists these five must be re-decided together, not one at a time. |
+| **A-3085, A-6889 (network actuation)** | **POS 7143, POS 7550 (autoscaling one's own microservices)** | **NOT DECIDED — flagged 10 Sep 2026.** A-3085 resets BGP sessions and reroutes backbone traffic; A-6889's slice supervision drives on-the-fly slice reconfiguration through a slice actuator. Both were included on I3 limb (b). 7143 and 7550 also change production infrastructure state, but were excluded at **I1** (an evaluation study and a technique paper), so the I3 question was never reached. The corpus therefore contains no ruling on whether a system's AI acting on **its own** compute resources satisfies limb (b), as distinct from acting on the **operated domain**. Settle this in the adjudication pass before coding. |
+| **A-2515 (neural ERP selection written to the case record)** | **POS 6420 (conversational telephony, near miss)** | Both are AI-mediated interfaces to enterprise systems of record. A-2515 was included because the classifier's confirmation "automatically enters the selection decision into the surgical case documentation system". 6420 was excluded because its own stated principle is a "divide between conversational intelligence and data access", with consequential operations held under deterministic control. Thin; re-decide together. |
 | C-778 (casino offers) | C-057 (problematic betting) | Same industry, comparable ML, opposite ends: one targets the player, the other protects them. A reviewer may wish to re-decide these together. |
 
 ## 9. How to screen (EC-1)
@@ -359,6 +406,21 @@ Gates in order: **A0 (Stratum A only) → I1 → I2 → I3 → I4 → I5 → I6 
   banner is not evidence of a block. One of the ten re-retrievals (POS 400) was an INCLUDE that
   changed the corpus. Any remaining `I7-ACCESS` exclusion in Stratum A should be re-tested the
   same way before §5's acquisition amendment is drafted.
+- **A deposit's corroborating DOI is a RETRIEVAL ROUTE, not just an A0 evidence token.** This is
+  how the five Zenodo pendings were cleared on 10 Sep 2026 after Zenodo blocked us outright. Where
+  A0 passed by corroboration, try the publisher copy (`https://doi.org/<corroborating DOI>`, then
+  the article page's `citation_pdf_url` meta tag) **before** considering `S6.5-CAPTURE-FAILURE` or
+  `I7`. Small OJS publishers do not bot-block. `screen_a_block.corroborate()` computes this DOI and
+  currently throws it away — see §5.7.
+- **MDPI and SpringerOpen cannot be captured from here, by any route tried.** MDPI returns HTTP 403
+  on both the PDF URL and the article landing page; SpringerOpen/link.springer.com return a
+  3,038-byte JavaScript/CSP challenge on the counter PDF, the article page and the content PDF.
+  Unpaywall and OpenAlex list no alternative location for these records. Both are EC-4
+  `S6.5-CAPTURE-FAILURE` with I7 passing — not I7 failures.
+- **arXiv and institutional preprints are a real capture route for closed publisher venues.**
+  Unpaywall indexes them: it found the arXiv copy for IEEE Access (A-6889) and for an ECSA paper
+  (pos 7350). Check `oa_locations`, not just `best_oa_location`. Where the captured copy is a
+  preprint rather than the version of record, say so in the manifest — A-6889 carries that caveat.
 - **Watch for over-narrow regex when detecting AI vocabulary.** A detector written as
   `\b(...|predict)\b` silently misses "predictive", which made Amazon Monitron predictive
   maintenance and retail video analytics look AI-free. Two genuine candidates were nearly excluded

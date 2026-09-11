@@ -22,12 +22,12 @@ Three things need a human, in this order:
 
 | stratum | frame | screened | stop | in corpus | target | outcome |
 |---|--:|--:|--:|--:|--:|---|
-| A | 14,683 | 6,400 | — | **2** | 12 | IN PROGRESS — resume at 451 |
+| A | 14,683 | 8,400 | — | **7** | 12 | IN PROGRESS — resume at 451 |
 | B | 8,025 | 2,052 | 2052 | **8** | 8 | target met |
 | C | 4,996 | 1,246 | 766 | **12** | 12 | target met |
 | D | 361 | 361 | 361 | **1** | 8 | SHORTFALL, frame exhausted |
 
-**Corpus: 23 of a target 40, floor 30.** A must contribute at least 7 more to clear the floor.
+**Corpus: 28 of a target 40, floor 30.** A must contribute at least 2 more to clear the floor.
 
 **5 further inclusions were found beyond a stopping position and are NOT in the corpus** (A-12: the repaired randomisation governs; C-778 precedent):
 
@@ -41,7 +41,7 @@ Three things need a human, in this order:
 
 ## 2. The corpus — check each of these
 
-### Stratum A — 2 artifacts
+### Stratum A — 7 artifacts
 
 **A-033** · pos 33 · captured
 
@@ -54,6 +54,36 @@ Three things need a human, in this order:
 - The Future of Vehicle Maintenance: Revolutionizing Fleet Management through Auto Diagnosis, Digital Twins, IoT
 - `https://doi.org/10.51244/ijrsi.2026.1308000038`
 - A0 PASS under EC-5: ISSN 2321-2705, venue DOI 10.51244/IJRSI, and 'Received: 27 July 2026; Accepted: 01 August 2026; Published: 29 August 2026'. I1 PASS: the paper presents an end-to-end reference architecture for AI-enabled fleet maintenance, introduced at Figure 1 as 'a closed-loop cyber-physical maintenance system', with a layered decomposition and a phased implementation roadmap. I2 PASS: AI models for fault classification, remaining-useful-life estimation, maintenance prioritisation and parts planning, plus edge analytics for safety-critical anomaly detection and physics-informed digital twins. I3 PASS on limb (a) and limb (b): the decision-intelligence layer estimates fault probability, RUL, maintenance urgency and resource requirements, edge processing performs safety-critical alerting on a moving vehicle, and the closed loop returns inspection outcomes and confirmed repairs to recalibrate future maintenance decisions. The paper states its own thesis in these terms - 'successful AI-enabled maintenance is not a standalone prediction problem: it is an operational decision system connecting vehicle condition, uncertainty, safety, maintenance capacity, parts availability, and economic consequence'. I4 PASS: telematics gateways, edge processing, the fleet data platform, the digital twin, the decision-intelligence layer, workshop and parts systems, and human maintenance operations, with the interactions among them and an explicit feedback loop. I5, I6, I7 PASS. Captured as A-091.
+
+**A-2515** · pos 2515 · captured
+
+- Neural ERP Mesh: Brain-Computer Interfaces for Cognitive ERP Navigation in High-Stakes Medical Environments
+- `https://doi.org/10.5281/zenodo.18317041`
+- A0 PASS (deposit corroborated under extended EC-5). I1 PASS: §3 'Architectural Framework for Neural-ERP Integration' - layered architecture, Fig 2, Table 2. I2 PASS: EEG and eye-tracking signals classified by ML; an intent-recognition layer translates classified neural patterns into ERP operations. I3 PASS on limb (c): a motor-imagery confirmation pattern 'causes backend queries on several ERP modules ... and automatically enters the selection decision into the surgical case documentation system' - the classifier's output determines the content of an auditable clinical record about a named patient's procedure; patient safety engages limb (a). I4 PASS: BCI hardware, intent-recognition layer, protocol layer, ERP middleware, ERP modules, feedback layer. I5 PASS (2025-12-13). I6 PASS. I7 PASS (captured via the publisher route).
+
+**A-2563** · pos 2563 · captured
+
+- Agentic AI in Claims Processing: Transforming Insurance Operations through Autonomous AI Systems
+- `https://doi.org/10.5281/zenodo.18748970`
+- A0 PASS (deposit corroborated under extended EC-5). I1 PASS: §3 'Technical Architecture and Implementation Framework' - functional layers plus a specialized-agent architecture, Table 3 maps component to function to implementation status. I2 PASS: notification, classification, coverage, investigation and settlement agents, each combining neural processing with symbolic reasoning; supervised ML fraud scoring. I3 PASS on limb (a): the coverage agent performs policy interpretation, the investigation agent scores fraud, and the settlement agent performs payment calculation ('Automated + human approval') - all bearing on a claimant's money. I4 PASS: five agents plus workflow orchestration, shared enterprise knowledge system and compliance framework. I5 PASS (2026-02-17). I6 PASS. I7 PASS (captured via the publisher route).
+
+**A-3085** · pos 3085 · captured
+
+- The Proactive Paradigm: Leveraging Multi-Agent AI Systems for Autonomous Network Operations
+- `https://doi.org/10.5281/zenodo.19487264`
+- A0 PASS (deposit corroborated under extended EC-5). I1 PASS: §3 'A Multi-Agent AI Framework for Network Operations', agent class by agent class, with §5 on implementation and system integration. I2 PASS: Analyst Agents perform anomaly detection, pattern recognition and predictive forecasting; §4 compares model families for the Analyst role. I3 PASS on limb (b): Resolver Agents are 'the action-oriented layer' across three autonomy tiers - at Level 2 the agent 'executes pre-approved actions independently, without requiring human intervention', naming QoS policy adjustments and targeted BGP session resets; at Level 3 it reroutes traffic across the global backbone, validated in the Network Digital Twin 'before any modification reaches the production environment'. The AI component's output changes production infrastructure state. I4 PASS: Collector, Analyst, Resolver and Coordinator agents plus the Network Digital Twin, with tasking, prioritisation, conflict prevention and the validation gate specified. I5 PASS (2026-04-07). I6 PASS. I7 PASS (captured via the publisher route).
+
+**A-6889** · pos 6889 · captured
+
+- Enhancing Network Slicing Architectures With Machine Learning, Security, Sustainability and Experimental Netwo
+- `https://doi.org/10.1109/access.2023.3292788`
+- A0 PASS. I1 PASS: the SFI2 network slicing reference architecture, presented as a reference architecture with named domains and managers. I2 PASS: an explicitly 'ML-native approach to improve performance on complex decision-making problems throughout the slicing life cycle'. I3 PASS on limb (b), with limb (a) also engaged: 'Slice supervision in the SFI2 architecture uses machine learning techniques to support on-the-fly slice reconfiguration and slice elasticity', executed through a named slice actuator; slices carry production services for verticals such as the Internet of Vehicles and industrial IoT, so reconfiguration changes production infrastructure state and bears on subscribers' access to a service. I4 PASS: slice supervision, slice actuator, monitoring interface managers (DOM-MON), application monitoring (APP-MON) and the orchestrator, with the notification and reconfiguration interactions among them specified. I5 PASS (2023). I6 PASS. I7 PASS (arXiv open access, captured).
+
+**A-7778** · pos 7778 · captured
+
+- AI-Assisted Workflow Orchestration in Regulated Healthcare Contact Centers: Architecture, Governance, and Huma
+- `https://doi.org/10.5281/zenodo.19499900`
+- A0 PASS. (deposit corroborated under extended EC-5 by non-deposit DOI 10.17762/ijisae.v14i1s.8130). I1 PASS: the artifact presents a reference architecture for AI-assisted workflow orchestration in regulated healthcare contact centers, built on saga-orchestrated, event-driven architecture. I2 PASS: AI classification models assessing denial probability, plus explainable-AI integration and continuous model governance. I3 PASS on limb (a): in the prior authorization workflow, 'AI classification models assess denial probability by analyzing therapy type, prescriber network status, payer history, and initial documentation completeness', and the risk-stratified thresholds govern 'appeal prioritization' for named patients whose access to medication is at stake. I4 PASS: saga orchestrator, AI classification layer, agent console, override/feedback capture, retraining pipeline and model governance, with the prediction-review-action-outcome loop specified. I5 PASS (2026). I6 PASS. I7 PASS (captured via the publisher route).
 
 
 ### Stratum B — 8 artifacts
@@ -241,7 +271,7 @@ Each was recorded **before** the decisions it governs. Affected counts given.
 
 ## 6. Exclusion arithmetic
 
-- **A** (6,393 excluded): I1 3,988, A0-PEER-REVIEW-UNVERIFIED 1,993, A0-NOT-PEER-REVIEWED 337, I3 41, I7-ACCESS 15, S6.5-CAPTURE-FAILURE 15, I2 2, X3 2
+- **A** (8,393 excluded): I1 5,231, A0-PEER-REVIEW-UNVERIFIED 2,654, A0-NOT-PEER-REVIEWED 403, I3 60, S6.5-CAPTURE-FAILURE 20, I7-ACCESS 15, X3 4, I2 3, I7 3
 - **B** (2,044 excluded): I1 1,963, I2 63, I3 17, I7 1
 - **C** (1,222 excluded): I1 730, I2 391, I3 86, I7 13, I5 2
 - **D** (360 excluded): D-FRAME 208, I3 83, I1 39, I2 30
