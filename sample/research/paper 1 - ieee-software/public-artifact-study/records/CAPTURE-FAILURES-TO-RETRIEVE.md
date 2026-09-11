@@ -4,11 +4,30 @@
 retrievable (`is_oa=true` from an independent source); **I7 passes for all 35**. What failed is this
 execution environment, not the artifact.
 
+> **These 35 are UNKNOWN with respect to I1–I6 — not substantive exclusions.** Enough evidence was
+> never obtained to apply those criteria. `S6.5-CAPTURE-FAILURE` means the artifact appears to have
+> an appropriate retrieval route but the study execution could not obtain it sufficiently to screen
+> or capture it. That is a different claim from `I7-ACCESS`, which says the artifact fails the
+> study's accessibility requirement. **§16 must report them as unresolved execution cases and must
+> not read them as evidence about the literature's content.** After 71 attempts across 35 artifacts
+> and 16 hosts, this is an empirical execution limitation of the study, not a casual technical
+> failure — preserve the category, and do not overinterpret it.
+
+> **Stratum A's state, stated precisely:** *screening frame exhausted; final eligibility unresolved
+> pending pre-specified capture-failure resolution and adjudication.* These 35 are **not** a
+> continuation of sequential frame screening — the frame was exhausted at position 14,683. They are
+> already-encountered execution cases being resolved. The manuscript must never say that Stratum A
+> screening continued after frame exhaustion, because it did not.
+
 ---
 
 ## Rules for this pass (author's direction, 10 September 2026)
 
-1. **This is a BLINDED RETRIEVAL PASS. It runs before any adjudication.**
+1. **This is a RETRIEVAL-ORDER-BLINDED (NON-TRIAGE) PASS. It runs before any adjudication.**
+   The protection is **not** literal title blindness — the retriever can see titles, and needs to.
+   The protection is that **relevance cannot determine retrieval selection or effort**: all 35 are
+   attempted, in predetermined position order, under the same procedure. Describe it that way in
+   the manuscript; claiming the retriever was blind to relevance would be untrue and is unnecessary.
 2. **Process strictly in screening-position order. Do not reorder, skip, or triage.** Do not read
    titles to decide which are worth chasing. Titles appear below **only** so that artifact identity
    and version can be verified on capture — never as grounds for deciding what to pursue.
@@ -36,22 +55,38 @@ execution environment, not the artifact.
    EC-7 adjudication could drop it below. **The achieved N is computed only after retrieval, EC-6,
    EC-7 and the A-13819/POS-6662 I1 adjudication are all finished.**
 
-### ⚠ A blinding defect in the existing record, stated plainly
+### ⚠ A procedural imperfection in the existing record, stated plainly
 
 The screening log's `note` field for the 20 positions recorded on 10 Sep 2026 already carries
 relevance impressions written during screening ("Potentially material: ..."), and an earlier version
-of `RESUME.md` named five positions as the "likeliest inclusions". **That prose pre-dates this
-blinding rule and cannot be unwritten** — it is part of the recorded provenance. It has been removed
-from `RESUME.md`'s hand-off paragraph and appears nowhere in this queue. Whoever runs this pass
-should work from this file and **not** consult those `note` fields until retrieval is complete.
+of `RESUME.md` named five positions as the "likeliest inclusions". **That prose pre-dates the
+uniform procedure and is deliberately NOT deleted** — it is part of the recorded provenance, and
+erasing it would be the worse fault. It is removed from `RESUME.md`'s hand-off paragraph and appears
+nowhere in this queue. Whoever runs this pass should work from this file and **not** consult those
+`note` fields until retrieval is complete.
+
+**The statement for §16, which is what should appear in the manuscript:**
+
+> Relevance impressions had been recorded for a subset of artifacts before the uniform
+> manual-retrieval procedure was established. These historical records were preserved for provenance
+> but excluded from the retrieval work queue. Retrieval was subsequently attempted for all
+> capture-failure artifacts in predetermined position order without relevance-based prioritisation.
+
+A minor procedural imperfection with a transparent mitigation. **Do not claim the retriever is
+completely blind to relevance** — that is no longer true, and it is not the load-bearing claim. The
+defensible claim is that **relevance could not determine retrieval selection or effort.**
 
 ---
 
 ## Order of remaining work (fixed; do not reorder)
 
-`35-artifact manual retrieval` → `screen successful retrievals` → `EC-6 venue audit` →
-`EC-7 marginal clusters` → `A-13819 vs POS 6662 I1 adjudication` → `recompute achieved corpus` →
-`freeze CORPUS_FROZEN.json` → `A-15 human-validation draw`.
+`manual retrieval of all 35` → `identity + hash of successful captures` → `frozen-criteria screening
+of successful captures` → `EC-6 venue audit` → `EC-7 adjudication` → `A-13819 / POS 6662 I1
+adjudication` → `resolve the final Stratum A inclusion set` → `calculate achieved N` →
+`corpus freeze (CORPUS_FROZEN.json)` → `A-15 human-validation draw`.
+
+There is no separate "close Stratum A" step before the audits: the frame is already exhausted, and
+the inclusion set is what the audits resolve.
 
 **No R1–R5 coding before that freeze.**
 

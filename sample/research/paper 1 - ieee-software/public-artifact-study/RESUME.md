@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 10 September 2026 (sixth session: ⭐ STRATUM A FRAME EXHAUSTED — all 14,683 positions screened, 9 inclusions, zero pendings. ALL FOUR STRATA ARE NOW SCREENED. Screening is DONE; the audits begin.)** Read this first. Everything is reconstructable from files on
+**Last updated: 10 September 2026 (sixth session: ⭐ STRATUM A SCREENING FRAME EXHAUSTED at 14,683 — 9 inclusions (provisional), zero pendings. All four frames are now exhausted or stopped. Final eligibility is UNRESOLVED pending capture-failure resolution and adjudication; corpus construction is nearly done and the empirical study has not started.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -31,7 +31,12 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: operational count 30 — **A 9 (frame exhausted), C 12/12, B 8/8, D 1/8. SCREENING COMPLETE.**
+## 2. State — **Stratum A screening frame exhausted; final eligibility unresolved pending pre-specified capture-failure resolution and adjudication.** A 9 (provisional), C 12/12, B 8/8, D 1/8; operational count 30.
+
+> **Say it that way, and not "screening complete".** The frame was exhausted at position 14,683.
+> The 35 capture failures are **not** a continuation of sequential frame screening — they are
+> already-encountered execution cases awaiting resolution. **The manuscript must never say Stratum A
+> screening continued after frame exhaustion, because it did not.**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
@@ -68,36 +73,39 @@ per A-8). Verify all eight hashes on resume before doing anything.
 > dates) is read off a document the depositor produced and cannot by itself establish that the
 > named venue published the work.
 
-> ### ▶ NEXT ACTION — SCREENING IS FINISHED. Run the author's fixed sequence.
+> ### ▶ NEXT ACTION — the frame is exhausted; resolve the open execution cases, then adjudicate.
 >
-> `verify_logs.py` exits 0; A is contiguous 1..14683 with **zero pendings**; all nine inclusions are
-> captured in `corpus/` with SHA-256 and manifests. **Do not reopen any stratum.**
+> `verify_logs.py` exits 0; A is contiguous 1..14683 with **zero pendings**; all nine current
+> inclusions are captured in `corpus/` with SHA-256 and manifests. **Do not reopen any stratum, and
+> do not add methodological machinery** unless retrieval or adjudication exposes an actual defect —
+> the protocol has accumulated enough safeguards (author, 10 Sep 2026).
 >
-> **Order fixed by the author 10 Sep 2026. Do not reorder, and do not compute the achieved N until
-> every step before it is finished.**
+> **Order fixed by the author. Do not reorder. Do not compute N until every step before it is done.**
 >
-> 1. **35-artifact manual retrieval pass — BLINDED.** Queue:
->    `records/CAPTURE-FAILURES-TO-RETRIEVE.md`. Strict position order, no triage, no eligibility
->    impressions recorded. Automated routes are exhausted (71 attempts, 0 PDFs); needs a browser.
-> 2. **Screen the successful retrievals** under the frozen A criteria — **without looking at the
->    corpus count.** Stage into `retrieval-staging/<pos>/`, hash on arrival.
-> 3. **Close Stratum A formally** — `records/stratum-A-freeze.json`, on the model of
->    `stratum-C-freeze.json`, recording **frame exhaustion at 14,683**, not a quota stop.
-> 4. **EC-6 venue-continuity audit** over every A inclusion and every questionable A0 pass, in
->    position order. Six of the nine inclusions are in scope. Failures leave the corpus even if A
->    then falls below its floor.
-> 5. **EC-7 adjudication of the two marginal clusters, IN ONE TABLE**, columns:
+> 1. **Manual retrieval of all 35**, queue `records/CAPTURE-FAILURES-TO-RETRIEVE.md`. Strict
+>    position order, no triage, no eligibility impression recorded. Automated routes exhausted
+>    (71 attempts, 16 hosts, 0 PDFs) — needs a browser, and a library login where available
+>    (logged as a route class distinct from public OA).
+> 2. **Identity + hash of successful captures.** Stage to `retrieval-staging/<pos>/`, hash on
+>    arrival, establish identity against the DOI and publication record.
+> 3. **Frozen-criteria screening of successful captures** — A0 → I1 … X3, per EC-1/4/5/6/7.
+>    **Without looking at the corpus count.**
+> 4. **EC-6 venue-continuity audit**, position order, over every A inclusion and questionable A0
+>    pass. Six of the nine are in scope. Failures leave even if A then falls below its floor.
+> 5. **EC-7 adjudication of the two marginal clusters, IN ONE TABLE**:
 >    `case | AI output | represented use | downstream decision/action | consequence | exact evidence
 >    (quoted) | I3 result`.
-> 6. **A-13819 vs POS 6662 — the I1 adjudication.** Both are expository-leaning architecture
->    papers; one was retained under A-8, the other excluded at I1. Re-decide them together.
-> 7. **Recompute the achieved corpus size.** Only here.
-> 8. **Freeze `CORPUS_FROZEN.json`.**
-> 9. **Run the A-15 human-validation draw** (`human-validation/draw_validation_sample.py`; design
->    frozen, sample not yet drawn).
+> 6. **A-13819 vs POS 6662 — the I1 adjudication.** Re-decide the two expository-leaning cases
+>    together.
+> 7. **Resolve the final Stratum A inclusion set** (and write `records/stratum-A-freeze.json` here,
+>    recording **frame exhaustion at 14,683**, not a quota stop — there is no separate "close A"
+>    step before the audits, because the audits are what settle the set).
+> 8. **Calculate achieved N.** Only here.
+> 9. **Corpus freeze — `CORPUS_FROZEN.json`.**
+> 10. **A-15 human-validation draw** (`human-validation/draw_validation_sample.py`).
 >
-> **No R1–R5 coding before that freeze** (author, 10 Sep 2026). Then: draw the 8 reconstruction
-> artifacts under A-13 → coding → reconstruction → 14-day washout recode → analysis → JSS rewrite.
+> **No R1–R5 coding before that freeze.** Then: A-13 reconstruction draw → R1–R5 coding →
+> reconstruction → 14-day washout recode → fragmentation/coverage analysis → JSS rewrite.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
@@ -138,12 +146,15 @@ EC-4's terminal capture-failure rule was therefore never reached. Outcome: **251
 Records: `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md` (route, A0, venue question) and
 `records/PENDING-FIVE-assessment-2026-09-10.md` (gate by gate).
 
-**⚠ 35 `S6.5-CAPTURE-FAILURE` positions — step 1 of the audit sequence, and it is a BLINDED pass.**
+**⚠ 35 `S6.5-CAPTURE-FAILURE` positions — step 1, a RETRIEVAL-ORDER-BLINDED (NON-TRIAGE) pass.**
 
 **The work queue is `records/CAPTURE-FAILURES-TO-RETRIEVE.md`.** Work from that file, in strict
-screening-position order, with no triage: do not read titles to decide which are worth chasing, and
-record **no eligibility impression** during retrieval. Retrieval and eligibility are separate passes
-(author's direction, 10 Sep 2026). All 35 are `is_oa=true`; **I7 passes for every one**. On failure
+screening-position order, with no triage, and record **no eligibility impression** during retrieval.
+The protection is **not** literal title blindness — the retriever sees titles and needs them to
+verify identity. The protection is that **relevance cannot determine retrieval selection or
+effort**. All 35 are `is_oa=true`; **I7 passes for every one**, and all 35 are **UNKNOWN with
+respect to I1–I6** — never substantive exclusions, because the evidence to apply those criteria was
+never obtained. §16 reports them as unresolved execution cases. On failure
 the `S6.5-CAPTURE-FAILURE` outcome stays intact — **a browser failure is NOT converted to
 `I7-ACCESS`**, which the protocol nowhere defines as a terminal classification after a manual pass.
 
@@ -244,8 +255,9 @@ provenance only:
 1. ~~C: 8 → 12~~ **DONE.** Frozen at 12; `records/stratum-C-freeze.json`.
 2. ~~D: 0 → 8~~ **DONE — frame exhausted, shortfall at 1.** `records/stratum-D-shortfall.json`.
 3. ~~B: 0 → 8~~ **DONE — target met at position 2052.** `records/stratum-B-freeze.json`.
-4. ~~A: screening~~ **DONE — frame exhausted at 14,683 with 9 inclusions.** No screening work remains
-   in any stratum.
+4. ~~A: screening~~ **Frame exhausted at 14,683 with 9 inclusions (provisional).** No sequential
+   frame screening remains in any stratum. What remains in A is resolution of 35 already-encountered
+   capture failures, plus the EC-6 and EC-7 audits — see §2.
    Per the execution-order rules above, the seven `I7-ACCESS` cases may now be revisited, but
    **only** on a pre-existing protocol basis or a newly documented access defect — the 9 Sep 2026
    determination was that no such defect exists.
@@ -260,8 +272,8 @@ provenance only:
    reconstruction → analysis → JSS rewrite.
 
 **Corpus arithmetic now (A-14). ⚠ 30 IS AN OPERATIONAL COUNT, NOT THE CORPUS COUNT.** C 12 + B 8 +
-D 1 = 21 fixed; A finished at **9**, so the operational count is **30** — level with the floor, and
-therefore exactly the number that must not be treated as settled. **No floor determination may be
+D 1 = 21 fixed; A stands **provisionally** at 9, so the operational count is **30** — level with the
+floor, and therefore exactly the number that must not be treated as settled. **No floor determination may be
 made until the EC-6 venue-continuity audit and the EC-7 adjudication have both run** (author's
 direction, 10 Sep 2026). **Four** of A's nine are marginal under EC-7 (A-2515, A-2563, A-7778,
 A-13819) and **six** are in scope of the EC-6 audit, so the figure can still fall. It can also rise:
