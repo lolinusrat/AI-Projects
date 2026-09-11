@@ -21,6 +21,8 @@ Working venue **JSS** (A-4); final venue decided after results.
 | Execution clarification EC-3 (**how §7 applies to ATRS records — governs Stratum B**) | `records/execution-clarification-EC3-ATRS-records.md` |
 | Execution clarification EC-4 (**§6.5 capture failure vs I7 — governs Stratum A**) | `records/execution-clarification-EC4-capture-failure-vs-I7.md` |
 | Execution clarification EC-5 (**what establishes the A0 peer-review route — governs Stratum A**) | `records/execution-clarification-EC5-A0-evidence.md` |
+| **EC-6 (A0 venue continuity — FROZEN 10 Sep 2026, before A closes)** | `records/execution-clarification-EC6-A0-venue-continuity.md` |
+| **EC-7 (the I3 consequential boundary — FROZEN 10 Sep 2026, before adjudication)** | `records/execution-clarification-EC7-I3-consequential-boundary.md` |
 | **A-15 human screening validation** (design frozen; sample NOT yet drawn) | `records/amendment-A15.md`, `human-validation/draw_validation_sample.py` |
 | Human checking sheet (regenerable) | `REVIEW.md` ← `make_review.py` |
 | Execution record | `records/execution-record-2026-09-06.md` |
@@ -103,7 +105,12 @@ per A-8). Verify all eight hashes on resume before doing anything.
    recorded, and Unpaywall was already used to separate genuinely-closed from merely-blocked. A
    re-test now, with A material to the 30-floor arithmetic, would read as selective rescue and
    would breach A-14's standing instruction. Leave them.
-4. **Rate figures are execution notes, never results prose.** Write "three inclusions were observed
+4. **Do NOT project inclusion rates in either direction (author, 10 Sep 2026).** 7 inclusions by
+   position 8,400 is a major change from 2 by 4,400 — so the early "one per ~2,000" figure is dead.
+   But the recent burst must not be projected either. **Sequential random screening does exactly
+   this: yield clusters.** Do not use any running rate to decide how much of the frame to screen,
+   how hard to retry a retrieval, or how to read a marginal case.
+5. **Rate figures are execution notes, never results prose.** Write "three inclusions were observed
    among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
    this file.
 
@@ -217,10 +224,16 @@ provenance only:
 7. **Freeze the corpus** → draw the 8 reconstruction artifacts under **A-13** → R1–R5 coding →
    reconstruction → analysis → JSS rewrite.
 
-**Corpus arithmetic now (A-14).** C 12 + B 8 + D 1 = **21 fixed**; A stands at **7** of a possible
-12, so the corpus is at **28**. Floor is 30, so **A must reach at least 9**. Recorded for planning
-only; it must not influence any screening decision — and note that three of A's seven are marginal
-and two more sit behind the venue question in §5.6, so this number is softer than it looks.
+**Corpus arithmetic now (A-14). ⚠ 28 IS AN OPERATIONAL COUNT, NOT THE CORPUS COUNT.** C 12 + B 8 +
+D 1 = 21 fixed; A stands at 7. **No floor determination may be made until the EC-6 venue-continuity
+audit and the EC-7 adjudication have both run** (author's direction, 10 Sep 2026) — three of A's
+seven are marginal under EC-7 and six are in scope of the EC-6 audit, so the figure can move in
+either direction. Recorded for planning only; it must not influence any screening decision.
+
+**Fixed execution sequence from here (author, 10 Sep 2026):**
+`record EC-6/EC-7` ✅ → `continue A from 8401 unchanged` → `resolve the capture failures uniformly`
+→ `close A` → `EC-6 venue-continuity audit over all affected A records` → `EC-7 adjudication of the
+two marginal clusters, in one table` → **only then** compute the achieved corpus size.
 
 ## 5. Open decisions needing the author
 
@@ -234,35 +247,35 @@ and two more sit behind the venue question in §5.6, so this number is softer th
    stratum subject to availability; freed slots reallocated in descending order of eligible stratum
    size, ties by fixed stratum order, all draws seeded 20260906. On the corpus as it stands that
    yields **A=2, B=2, C=3, D=1**, computed by the rule at draw time rather than fixed.
-6. **⚠ NEW, 10 Sep 2026 — VENUE LEGITIMACY. The biggest open question in Stratum A.**
-   Several Stratum A candidates sit at venues whose **current Crossref registrant is not the
-   publisher historically associated with the ISSN**: *Computer Fraud & Security* (ISSN 1361-3723,
-   Elsevier's former title) now registers under Auricle Global Society at prefix `10.52710`; JISEM
-   (ISSN 2468-4376) under "Science Research Society" at `10.52783` and the domain
-   `jisem-journal.com`; JoCAAA's Crossref journal record says Springer while the article sits at
-   eudoxuspress.com under `10.48047`. **A0 as written, and the extended EC-5 test, are satisfied in
-   every one of these cases** — the article is in the journal's own issue listing under a DOI
-   registered by that ISSN's registrant. This is what distinguishes them from A-013, where no such
-   article existed at all.
-   **Deliberately not acted on.** A venue-legitimacy test would be a NEW criterion, and introducing
-   one selectively while A decides whether the corpus clears its floor is the selective-rescue
-   failure mode A-14's standing instruction forbids. **It must be decided uniformly across Stratum A
-   or not at all — and note its reach: it would also take out A-033 (jisem-journal.com) and A-091
-   (IJRSI/RSIS International), so it plausibly empties Stratum A rather than trimming it.**
-   Evidence: §4 of `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md`. Candidate §16 threat.
-
-7. **Evidence defect in the A0 record (bounded, mostly harmless).** `screen_a_block.py` writes the
-   generic `A0_basis` "see screen_a_block A0 determination (DBLP, DOAJ, or corroborated deposit)"
-   and **discards the corroborating DOI it computed**. 67 Stratum A positions passed A0 by the
-   deposit-corroboration route; 53 carry the specific DOI, 14 did not. Five of those 14 are the
-   positions resolved on 10 Sep and now carry it; the other nine are all excluded at I1 or X3, where
-   the A0 evidence is not load-bearing. **Fix the script to persist `corroborating_doi` before
-   screening block 8401-10400** — it is also a retrieval route (§10).
-
 4. ~~Corpus size wording.~~ **Resolved: Amendment A-14.** 40 is the planned maximum, not a required
    achieved sample; the total floor of 30 stands. Maximum possible corpus is **33**; A+B must
    contribute **≥17 of 20**. **This arithmetic must not influence any screening decision** — see
    A-14's standing instruction.
+
+5. **VENUE CONTINUITY — RESOLVED AS A RULE, PENDING AS AN AUDIT. See `EC-6`.** The screener's
+   original framing was wrong and is corrected there: **current Crossref registrant metadata is not
+   reliable evidence of who published an article**, because a DOI prefix transfer rewrites the
+   metadata attached to genuine historical articles. The frozen rule tests **publication-sequence
+   continuity at the article's own publication date**, and explicitly forbids "looks predatory",
+   publisher reputation, APCs and the current registrant as criteria.
+   **A-033 and A-091 do NOT leave the corpus merely because their publisher metadata looks odd** —
+   each needs article-specific continuity verification, and each stands or falls on that.
+   **Outstanding work:** run the audit **uniformly over every A inclusion and every questionable A0
+   pass**, in position order, **after A closes** — never selectively, never before. Articles that
+   fail leave the corpus even if A then falls below the floor. Six inclusions are in scope today
+   (A-033, A-091, A-2515, A-2563, A-3085, A-7778); EC-6 carries the table and the note that a
+   **2026** Computer Fraud & Security article needs continuity established *to 2026*, so EC-6 must
+   not be read as a blanket rescue.
+
+6. **Evidence defect in the A0 record (bounded, mostly harmless).** `screen_a_block.py` writes the
+   generic `A0_basis` "see screen_a_block A0 determination (DBLP, DOAJ, or corroborated deposit)"
+   and **discards the corroborating DOI it computed**. 67 Stratum A positions passed A0 by the
+   deposit-corroboration route; 53 carry the specific DOI, 14 did not. Five of those 14 are the
+   positions resolved on 10 Sep and now carry it; the other nine are all excluded at I1 or X3, where
+   the A0 evidence is not load-bearing. ~~Fix the script to persist `corroborating_doi`~~ **DONE 10 Sep 2026** — `screen_a_block.py` now
+   writes `corroborating_doi` into the log entry; it is also a retrieval route (§10). The nine
+   historical entries are left as they are, the A0 evidence not being load-bearing for an I1/X3
+   exclusion.
 
 ## 6. Pending positions (blocked, not decided)
 
@@ -358,6 +371,20 @@ model answers.
 
 ## 8. Recorded consistency pairs — a reviewer may re-decide these together
 
+> **The I3 boundary is now FROZEN in `EC-7` (10 Sep 2026), before the adjudication pass and before
+> Stratum A closes.** Three rules: (1) an AI output satisfies I3 only where the represented workflow
+> shows it **changes, constrains, prioritises, triggers, recommends, determines, or supplies
+> substantive content to** a consequential decision or action — mere availability to a human,
+> informational display or generic "decision support" language is **insufficient**, an explicit
+> "not used to make decisions" disclaimer is strong contrary evidence, and where the only
+> represented fact is that practitioners may see the output, **I3 fails**; (2) I3(c) requires that
+> the AI output **materially determines the content of an authoritative or contestable record**
+> retained or used in a consequential process; (3) self-directed elasticity does not satisfy I3(b).
+>
+> **The seven-case cluster is adjudicated in ONE TABLE, not narratively case by case**, with
+> columns: `case | AI output | represented use | downstream decision/action | consequence | exact
+> evidence (quoted) | I3 result`. Narrative adjudication is what produced the drift EC-7 removes.
+
 | Included | Excluded | The line drawn |
 |---|---|---|
 | C-009 (hotel) | POS 212 (airports) | Structurally near-identical IoT+edge-ML. C-009's guidance describes "intelligent room controls" and its diagram shows arrows back into device groups; 212's outcome is monitoring, dashboards and notification. |
@@ -367,8 +394,8 @@ model answers.
 | C-706 (live chat moderation) | POS 273, 423 (Foundry chat) | All three are LLM chat architectures. C-706's model verdict withholds a message from other users and is retained as a record; the Foundry architectures return a grounded answer and stop. |
 | C-400 (travel assistant) | POS 749 (investment analysis), 718 (RAG) | C-400's agent action group "connects to booking systems to complete the booking". 749 and 718 terminate at a summary or a generated response for a human to read. |
 | C-766 (Monitron → ERP work order) | POS 778 (casino analytics, out of corpus) | Both are ML-over-telemetry. C-766 raises an ERP work order at Step 7; 778's second path only "recommends" maintenance — 778 was included on its *offer* path, not its maintenance path. |
-| **B-459 (NEET risk score)** | **B-1898, B-2052, C-1507, and against B/454 (DVSA MOT Risk Rating), excluded** | **UNRESOLVED — adjudicate as one cluster.** All four included cases are caseload prioritisation: an AI output about a *named person* determines who a caseworker contacts and when, with the record disclaiming that the tool "decides". B/454 was excluded because its subject is a *business*, the outcome is the *ordering* of routine visits every station receives anyway, and §3.1 explicitly narrows it. That line is thin. The manuscript needs an operational distinction between **output available as context** and **output contributing to a represented consequential decision or action**; until it exists these five must be re-decided together, not one at a time. |
-| **A-3085, A-6889 (network actuation)** | **POS 7143, POS 7550 (autoscaling one's own microservices)** | **NOT DECIDED — flagged 10 Sep 2026.** A-3085 resets BGP sessions and reroutes backbone traffic; A-6889's slice supervision drives on-the-fly slice reconfiguration through a slice actuator. Both were included on I3 limb (b). 7143 and 7550 also change production infrastructure state, but were excluded at **I1** (an evaluation study and a technique paper), so the I3 question was never reached. The corpus therefore contains no ruling on whether a system's AI acting on **its own** compute resources satisfies limb (b), as distinct from acting on the **operated domain**. Settle this in the adjudication pass before coding. |
+| **B-459 (NEET risk score)** | **B-1898, B-2052, C-1507, and against B/454 (DVSA MOT Risk Rating), excluded** | **ADJUDICATE AS ONE CLUSTER UNDER EC-7, IN ONE TABLE.** The cluster is now seven: B-459, B-1898, B-2052, C-1507, B/454, **A-2563**, **A-7778**. All four included cases are caseload prioritisation: an AI output about a *named person* determines who a caseworker contacts and when, with the record disclaiming that the tool "decides". B/454 was excluded because its subject is a *business*, the outcome is the *ordering* of routine visits every station receives anyway, and §3.1 explicitly narrows it. That line is thin. The manuscript needs an operational distinction between **output available as context** and **output contributing to a represented consequential decision or action**; until it exists these five must be re-decided together, not one at a time. |
+| **A-3085, A-6889 (network actuation)** | **POS 7143, POS 7550 (autoscaling one's own microservices)** | **DECIDED — EC-7 Rule 3, frozen 10 Sep 2026.** AI acting on the **operated domain** (BGP reset, QoS modification, rerouting, slice reconfiguration) alters externally meaningful operational state and **can pass I3(b)**. A system adjusting **its own computational resources** to maintain its own performance is internal runtime control and is **excluded**, unless the source explicitly connects it to a separately represented consequential outcome. Otherwise Kubernetes HPA, serverless scaling and replica management would all become "consequential AI action". 7143/7550 were excluded at I1 in any case, so I3 was never reached for either. |
 | **A-2515 (neural ERP selection written to the case record)** | **POS 6420 (conversational telephony, near miss)** | Both are AI-mediated interfaces to enterprise systems of record. A-2515 was included because the classifier's confirmation "automatically enters the selection decision into the surgical case documentation system". 6420 was excluded because its own stated principle is a "divide between conversational intelligence and data access", with consequential operations held under deterministic control. Thin; re-decide together. |
 | C-778 (casino offers) | C-057 (problematic betting) | Same industry, comparable ML, opposite ends: one targets the player, the other protects them. A reviewer may wish to re-decide these together. |
 
