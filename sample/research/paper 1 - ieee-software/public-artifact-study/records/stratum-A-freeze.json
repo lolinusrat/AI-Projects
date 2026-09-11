@@ -1,0 +1,46 @@
+{
+  "stratum": "A",
+  "frozen": "2026-09-10",
+  "stop_reason": "FRAME EXHAUSTED \u2014 not a quota stop",
+  "frame_size": 14683,
+  "screened": 14683,
+  "stopping_position": 14683,
+  "target": 12,
+  "floor": 6,
+  "cap": 14,
+  "inclusions": 7,
+  "inclusion_ids": [
+    "A-033",
+    "A-091",
+    "A-12553",
+    "A-13819",
+    "A-2515",
+    "A-6889",
+    "A-7778"
+  ],
+  "pending_positions": [],
+  "exclusion_profile": {
+    "I1": 9105,
+    "A0-PEER-REVIEW-UNVERIFIED": 4724,
+    "A0-NOT-PEER-REVIEWED": 640,
+    "I3": 109,
+    "I7": 41,
+    "S6.5-CAPTURE-FAILURE": 37,
+    "X3": 14,
+    "I2": 5,
+    "I6": 1
+  },
+  "frame_sha256": "d8e959f8e8d6cdba (prefix; full hash verified 2026-09-10)",
+  "order_sha256": "015ef6988bfbe653 (prefix; full hash verified 2026-09-10)",
+  "post_close_reviews_executed": [
+    "EC-4 labelling review across ALL 15 I7-ACCESS cases together (12 confirmed I7, 3 relabelled S6.5-CAPTURE-FAILURE)",
+    "EC-6 venue-continuity audit over every inclusion and, venue-wide, every A0 pass at an audited venue (2 inclusions removed)",
+    "EC-7 adjudication of both marginal clusters and the A-13819/POS 6662 I1 pair (all decisions upheld)",
+    "manual retrieval pass, automated portion (1 of 35 retrieved; 597 screened and excluded at I3)"
+  ],
+  "outstanding": [
+    "37 S6.5-CAPTURE-FAILURE positions remain unretrieved and are UNKNOWN with respect to I1-I6; they need a browser session and, for the closed portion, institutional access",
+    "A-6889 and A-12553 were captured as author/arXiv versions, not the versions of record; compare by hand"
+  ],
+  "notes": "Stopped by frame exhaustion at 14,683, never reaching the target of 12. Inclusions are 7 after the EC-6 audit removed A-2563 and A-3085 (retained under corpus-removed/ for provenance, reversible on better evidence)."
+}

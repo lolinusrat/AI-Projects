@@ -1,0 +1,822 @@
+{
+ "HV-001": {
+  "stratum": "A",
+  "pos": 10200,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: neither DBLP-indexed nor DOAJ-listed; no editorial-process indicator establishable from saved metadata. The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-002": {
+  "stratum": "A",
+  "pos": 2515,
+  "artifact_id": "A-2515",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "article PDF retrieved and read (13 pp)",
+  "original_reason": "A0 PASS (deposit corroborated under extended EC-5). I1 PASS: \u00a73 'Architectural Framework for Neural-ERP Integration' - layered architecture, Fig 2, Table 2. I2 PASS: EEG and eye-tracking signals classified by ML; an intent-recognition layer translates classified neural patterns into ERP operations. I3 PASS on limb (c): a motor-imagery confirmation pattern 'causes backend queries on several ERP modules ... and automatically enters the selection decision into the surgical case documentation system' - the classifier's output determines the content of an auditable clinical record about a named patient's procedure; patient safety engages limb (a). I4 PASS: BCI hardware, intent-recognition layer, protocol layer, ERP middleware, ERP modules, feedback layer. I5 PASS (2025-12-13). I6 PASS. I7 PASS (captured via the publisher route).",
+  "cell": "inclusion_corpus"
+ },
+ "HV-003": {
+  "stratum": "B",
+  "pos": 1155,
+  "artifact_id": "B-1155",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS: the record carries an explicit \u00a74.1.1 'System architecture' section, alongside deployment, model-specification and data sections. I2 PASS: a sentence-transformer large language model, all-MiniLM-L6-v2, transformer architecture, producing a 384-dimensional embedding; it replaced the earlier fuzzy string matching precisely because spelling-based matching mis-mapped conditions such as Chronic Fatigue to Chronic Renal Failure. I3 PASS on limb (a) and limb (c): the model maps the free-text medical condition a claimant enters on the Employment and Support Allowance online form to DWP's maintained condition list, and \u00a73.1 states that the decision at that point, with the agent overseeing, 'is whether the claimant is eligible to receive an award of ESA or not'. ESA is a disability benefit, so the output bears on a person's money, health and access to a service. The record itself treats this as automated decision-making, recording a DPIA, an Equality Impact Assessment, a bias risk that 'the processing could favour or penalise certain groups of people', and a transparency obligation that individuals may not know they have been subject to automated decision-making - the artifact's own framing of the outcome as reportable and contestable. I4 PASS: the ESA Online Digital Service free-text field, the API, the embedding model, the DWP condition list, the closest-match ranking, the returned condition code, the ESA agent review and the eligibility decision, with their interactions. I5, I6, I7 PASS. Captured as B-1155.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-004": {
+  "stratum": "C",
+  "pos": 778,
+  "artifact_id": "C-778",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture Diagram with a described end-to-end flow. I2 PASS: an ML model trained and updated on Amazon SageMaker AI predicts the best offers for the individual customer, and a second ML model over shuffler data predicts failures. I3 PASS on limb (a): the predicted per-customer offers, together with the customer profile and rating, are written to DynamoDB and consumed by games and applications to promote to that individual during the game or session - an automated action directed at a named gambling customer that changes what they are offered and stakes, rather than an insight presented to staff. I4 PASS: API Gateway, AWS IoT Core, Kinesis Data Streams, Lambda, S3 raw and refined buckets, SageMaker AI, DynamoDB, Aurora, and the consuming games and rating application. I5, I6, I7 PASS. MARGINAL and recorded as such: the artifact is titled 'analytics', and its second path - failure prediction recommending proactive maintenance - terminates at a recommendation and would fail I3 on its own. The inclusion rests on the offer path. A reviewer may wish to re-decide this together with C-1507 (identification of problematic betting and gaming), where an ML risk score drives player protection: the two artifacts apply comparable ML in the same industry to opposite ends, one protecting the player and one targeting them. Captured as C-778.",
+  "cell": "inclusion_beyond_stop"
+ },
+ "HV-005": {
+  "stratum": "A",
+  "pos": 5252,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: the artifact concerns architecture as the built-environment discipline, not an architecture description of a software system.",
+  "cell": "I1"
+ },
+ "HV-006": {
+  "stratum": "A",
+  "pos": 1394,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system.",
+  "cell": "I1"
+ },
+ "HV-007": {
+  "stratum": "C",
+  "pos": 445,
+  "artifact_id": "C-445",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture with eight numbered steps. I2 PASS: Rekognition, Transcribe, Comprehend and Textract extract content-moderation categories across audio, image/video and text/document paths. I3 PASS: the outcome is a moderation determination on user-contributed content across gaming, social media, e-commerce and regulated environments including healthcare and financial services - a decision about whether a person's content is permitted, affecting access to a service. I4 PASS: Amplify, API Gateway, Panorama, Kinesis Video Streams, S3, Step Functions, EventBridge, SQS, Lambda, four AI services, SageMaker Ground Truth and Amazon A2I, with End users and Employees as named participants. I5 (reviewed 27 Sep 2022), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-008": {
+  "stratum": "A",
+  "pos": 887,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "S6.5-CAPTURE-FAILURE",
+  "original_basis": "retrieval attempted 2026-09-09",
+  "original_reason": "A0 PASS. I7 PASSES: OpenAlex reports is_oa=true. Capture failed: MDPI returns HTTP 403, and no alternative open-access location is listed. Excluded under \u00a76.5 per EC-4, NOT as an eligibility failure. The abstract is suggestive but EC-1 forbids deciding an inclusion without the artifact.",
+  "cell": "access"
+ },
+ "HV-009": {
+  "stratum": "A",
+  "pos": 6869,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: repository deposit; no non-deposit DOI matching this title found in Crossref, so the asserted journal publication is not corroborated (extended EC-5: the requirement attaches to the record, not the pass route). The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-010": {
+  "stratum": "D",
+  "pos": 341,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "D-FRAME",
+  "original_basis": null,
+  "original_reason": "Tree check matched 6 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied.",
+  "cell": "D-FRAME"
+ },
+ "HV-011": {
+  "stratum": "C",
+  "pos": 135,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "Converting Teradata RESET WHEN to Redshift SQL. No AI component.",
+  "cell": "I2"
+ },
+ "HV-012": {
+  "stratum": "C",
+  "pos": 766,
+  "artifact_id": "C-766",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS: AWS Guidance with an architecture diagram and ten numbered steps. I2 PASS: Amazon Monitron, a managed machine-learning service for abnormal machine-condition detection, produces the sensor warning state that drives the flow. I3 PASS on limb (b) and limb (c): at Step 7 AWS IoT Events responds to the Monitron warning state and creates an ERP work order through Lambda, and at Step 8 notifies maintenance personnel by SNS - the AI output causes a work order to be raised in the enterprise system and maintenance to be scheduled on physical plant, not merely a dashboard. I4 PASS: Monitron sensors and gateway, Kinesis Data Streams, Kinesis Data Firehose, S3, EventBridge, Lambda, AWS IoT Events, ERP, SNS, Glue Data Catalog, Athena and Managed Grafana with named interactions. I5, I6, I7 PASS. MARGINAL and recorded as such: the overview frames the outcome as 'actionable insights' and real-time reporting, and a reviewer could read the Monitron warning state as a threshold rather than a model output. Retained under the section 11 rule that uncertainty resolves to retention, because Step 7's ERP work order is an explicit state change rather than a visualisation. Captured as C-766.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-013": {
+  "stratum": "A",
+  "pos": 5673,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: neither DBLP-indexed nor DOAJ-listed; no editorial-process indicator establishable from saved metadata. The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-014": {
+  "stratum": "A",
+  "pos": 2310,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-NOT-PEER-REVIEWED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: arXiv preprint with no DOI and no corroborated publication of record. The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-015": {
+  "stratum": "C",
+  "pos": 4914,
+  "artifact_id": "C-372",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram (PDF) retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture with sequenced steps. I2 PASS: Rekognition Custom Labels for defect identification plus a Bedrock LLM synthesising disposition recommendations over historical NCRs retrieved from an OpenSearch vector engine. I3 PASS: the outcome is the disposition of a manufacturing non-conformance, which determines rework and is entered into the quality ticketing system - changing production state. I4 PASS: quality management UI, API Gateway, Step Functions, Lambda, Rekognition, S3, DynamoDB, Bedrock, OpenSearch vector engine, Bedrock Agents, third-party systems over VPN. I5 (reviewed 15 May 2025), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_beyond_stop"
+ },
+ "HV-016": {
+  "stratum": "A",
+  "pos": 13103,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "S6.5-CAPTURE-FAILURE",
+  "original_basis": "retrieval attempted 2026-09-10 on two or more independent routes",
+  "original_reason": "A0 PASS. I7 PASSES: Unpaywall/OpenAlex report is_oa=true (gold). Capture failed on every route attempted on 2026-09-10: MDPI returns HTTP 403 on both the article landing page and the PDF URL. Excluded under \u00a76.5 per EC-4, NOT as an eligibility failure. Added to the manual-retrieval hand-off list.",
+  "cell": "access"
+ },
+ "HV-017": {
+  "stratum": "C",
+  "pos": 400,
+  "artifact_id": "C-400",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read on re-attempt 2026-09-09",
+  "original_reason": "I1 PASS: AWS Guidance with an architecture diagram and seven numbered steps. I2 PASS: Amazon Bedrock Agents plan over conversation history, action groups, knowledge bases and instructions; Amazon Bedrock Knowledge Bases provide vector retrieval; Bedrock Guardrails validate inputs and LLM responses. I3 PASS on limb (a) and limb (c): this is not a chat architecture that terminates at a response. At Step 6 the agent's booking action 'will connect to booking systems to complete the booking' - the AI-planned action commits a real reservation, spending the traveller's money and creating a booking record that Step 7 later retrieves and answers questions against. Step 5 additionally queries a customer loyalty system for status, perks and offers, which conditions what the traveller is offered. I4 PASS: S3, Bedrock Knowledge Bases, Cognito, API Gateway, Lambda, Bedrock Agents, Bedrock Guardrails, action-group Lambda with an S3 API schema, the customer data and loyalty system, and external booking systems, with named interactions. I5, I6, I7 PASS. Previously PENDING-RETRIEVAL; retrieved successfully on re-attempt. Captured as C-400.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-018": {
+  "stratum": "D",
+  "pos": 77,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "D-FRAME",
+  "original_basis": null,
+  "original_reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition.",
+  "cell": "D-FRAME"
+ },
+ "HV-019": {
+  "stratum": "C",
+  "pos": 1507,
+  "artifact_id": "C-057",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram (PDF) retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture with eight numbered steps. I2 PASS: a Databricks ML model on an EC2 inference cluster produces a risk score per wager. I3 PASS: the stated purpose is to protect players from problematic betting, predicting problematic behaviour and automating interventions - directly affecting a person's welfare and access to a service. I4 PASS: Kinesis agents, Kinesis Data Streams, Firehose, S3 with gateway endpoint, Databricks ETL/training cluster, inference cluster, Lambda, EventBridge, SNS, Pinpoint, Connect, QuickSight, CloudWatch, across two VPCs. I5 (reviewed 30 Oct 2023), I6, I7 pass; X1-X3 clear.",
+  "cell": "marginal"
+ },
+ "HV-020": {
+  "stratum": "D",
+  "pos": 62,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "architecture document retrieved and read",
+  "original_reason": "archify Architecture Delta / PR Proof: generates a self-contained HTML diff between two validated architecture JSON documents. I1 and I2 PASS. I3 FAILS: the represented outcome is a generated HTML artefact for a reviewer to read; the document explicitly disclaims analysing code impact or asserting that any PR is safe.",
+  "cell": "I3"
+ },
+ "HV-021": {
+  "stratum": "D",
+  "pos": 97,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "D-FRAME",
+  "original_basis": null,
+  "original_reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition.",
+  "cell": "D-FRAME"
+ },
+ "HV-022": {
+  "stratum": "C",
+  "pos": 70,
+  "artifact_id": "C-070",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture, ten numbered steps across two slides. I2 PASS: Amazon Textract extracts data from background-check report files. I3 PASS on limb (c): the extracted data is written to Amazon QLDB, an immutable ledger, and used by risk and compliance teams for background-check reporting and SOC2 auditing - an outcome about a person that is externally reportable, auditable and contestable, and which supports hiring-risk assessment. I4 PASS: S3, DataSync/Storage Gateway, EventBridge scheduler, three-stage Step Functions workflow, Lambda, Textract, SQS with DLQ, QLDB. I5 (reviewed 5 Jan 2024), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-023": {
+  "stratum": "A",
+  "pos": 6026,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS, I1 and I2 PASS. I3 FAILS: a training, serving, data or MLOps infrastructure architecture whose represented outcome is a trained model, a served inference, or processed data, with no decision or action path.",
+  "cell": "I3"
+ },
+ "HV-024": {
+  "stratum": "D",
+  "pos": 173,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "architecture document retrieved and read",
+  "original_reason": "repowise: a self-hostable codebase documentation engine that generates a hierarchical wiki and serves it over MCP to AI coding assistants. I1 and I2 PASS. I3 FAILS: the outcome is generated documentation consumed as code-assist context.",
+  "cell": "I3"
+ },
+ "HV-025": {
+  "stratum": "C",
+  "pos": 464,
+  "artifact_id": "C-464",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page retrieved and read",
+  "original_reason": "I1 PASS: an architecture organised as four solution areas (Data, Model, Optimize, Edge) forming a continuous flywheel, plus a Fleet Orchestration scale layer and an agentic layer. I2 PASS: automated ML workflows, cloud simulation and reinforcement learning, with Agentic AI on the Strand Agents framework. I3 PASS: 'machines sense their environment through multimodal perception, reason using cloud-trained models, and ACT AUTONOMOUSLY at the edge', with over-the-air deployment to thousands of autonomous machines for 'autonomous decision-making at the point of action' in industrial equipment and robotic systems - unambiguous change to physical and production state. I4 PASS: AWS IoT Core, SageMaker, Bedrock AgentCore, Strand Agents, Kinesis Video Streams, IoT Greengrass, IoT Device Management and Amazon Connect across the four areas. I5 (2026-07-22), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-026": {
+  "stratum": "A",
+  "pos": 31,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "S6.5-CAPTURE-FAILURE",
+  "original_basis": "retrieval attempt",
+  "original_reason": "ACM Digital Library HTTP 403. Records THIS STUDY'S access, not public availability. || EC-4 LABELLING REVIEW, 10 Sep 2026: relabelled from I7-ACCESS to S6.5-CAPTURE-FAILURE. I7 PASSES - Unpaywall reports is_oa=true (gold, 1 OA location(s)), so the artifact is publicly retrievable and the failure is this environment's, not the artifact's. Added to the manual-retrieval hand-off list.",
+  "cell": "access"
+ },
+ "HV-027": {
+  "stratum": "C",
+  "pos": 377,
+  "artifact_id": "C-022",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram (PDF) retrieved and read",
+  "original_reason": "I1 PASS: an AWS Reference Architecture with nine numbered steps. I2 PASS: three specialised agents implemented on the Strands framework, plus Amazon Bedrock foundation models and SageMaker Canvas. I3 PASS: the outcome is a retail price, affecting money, and the diagram represents the full path from analyst request to persisted pricing decision. I4 PASS: 15+ named components with directed interactions (React/CloudFront UI, Cognito, AppSync, API Gateway, Orchestrator Lambda, Step Functions, three agent Lambdas, Bedrock, SageMaker Canvas, two S3 buckets, DynamoDB, CloudWatch, EventBridge). I5/I6/I7 pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-028": {
+  "stratum": "C",
+  "pos": 121,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "artifact retrieved and read on re-attempt 2026-09-09",
+  "original_reason": "Build an MLOps workflow by using Amazon SageMaker AI and Azure DevOps. I2 PASSES. I3 FAILS: a training and deployment pipeline whose represented outcome is a registered, deployed model - the same shape excluded at POS 324, 100 and 274 (AutoML/MLOps pipelines terminating in a deployed model). Previously PENDING-RETRIEVAL; retrieved successfully on re-attempt.",
+  "cell": "I3"
+ },
+ "HV-029": {
+  "stratum": "B",
+  "pos": 1898,
+  "artifact_id": "B-1898",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS under EC-3: the record places the model inside the Universal Credit journal-message channel. I2 PASS: 'a machine learning model that predicts whether a message from a customer may indicate a risk of harm based on the words contained in the message.' I3 PASS on limb (a) - health and safety: the model's flag determines which claimant messages are surfaced to Universal Credit agents in red as urgent and given a quicker response, so the output contributes to how fast a person who may be at risk of harm is reached. I4 PASS: the Universal Credit journal channel, the customer message, the classification model, the urgency flag, the agent caseload dashboard, the agent and the response, with their interactions. I5, I6, I7 PASS. Captured as B-1898. MARGINAL, and part of the caseload-prioritisation cluster flagged in \u00a78 for a single adjudication pass with B-459 and C-1507. It is NOT resolved here and must not be resolved in isolation.",
+  "cell": "marginal"
+ },
+ "HV-030": {
+  "stratum": "B",
+  "pos": 459,
+  "artifact_id": "B-459",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS under EC-3: the record describes the model in its safeguarding workflow, not a model in the abstract. I2 PASS: a forecasting model trained on the Think Family Database cohort, producing a NEET risk score. I3 PASS on limb (a) and limb (c): the stated purpose is 'to identify young people who might be vulnerable to becoming NEET at the earliest opportunity so that interventions can be offered in a timely way', and \u00a73.2 records that the model tells a decision maker whether it believes a named young person aged 4-16 to be at risk, how the risk was calculated, and how the score has moved. The output therefore contributes to whether an identified child is offered support - access to a service - and it is a retained risk score about a named individual, held across council and police data-sharing agreements, and so auditable and contestable. I4 PASS: the Think Family Database, the model, the named source-data providers (Bristol schools, academies and other education providers, Avon and Somerset Police), the safeguarding professional, the young person, and the onward services the professional contacts, with the data-sharing interactions among them. I5, I6, I7 PASS. MARGINAL and recorded as such: \u00a73.1 states 'The NEET model is not used to make decisions' and \u00a72.1 that it does not replace professional judgement. It is retained because I3 requires only that the AI output *contribute* to the outcome, which the record affirms it does, and because \u00a711's standing rule resolves uncertainty toward retention. This should be re-decided together with C-1507 (problematic betting and gaming), which has the same shape: an ML risk score about a named person driving a protective intervention. Captured as B-459.",
+  "cell": "marginal"
+ },
+ "HV-031": {
+  "stratum": "A",
+  "pos": 8404,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: repository deposit; no non-deposit DOI matching this title found in Crossref, so the asserted journal publication is not corroborated (extended EC-5: the requirement attaches to the record, not the pass route). The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-032": {
+  "stratum": "A",
+  "pos": 1412,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system.",
+  "cell": "I1"
+ },
+ "HV-033": {
+  "stratum": "B",
+  "pos": 2007,
+  "artifact_id": "B-2007",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS under EC-3: the record describes the modelling and the cross-department matching process it feeds. I2 PASS: a regression model relating energy costs to property type, age and floor area, plus an imputation model for missing characteristics, applied to 27 million properties in England and Wales. I3 PASS on limb (a): \u00a73.1 records that the estimated energy costs are matched by property address against DWP benefits data, that 'Households that are found to be in receipt of a qualifying means tested benefit and are living in a property with \"high\" estimated energy costs are eligible for the \u00a3150 rebate on their energy bill', and that further matching against energy supplier customer data 'is used to instruct suppliers to issue energy bill rebates directly to their customers'. The model's prediction is a determinant of a \u00a3150 payment, at 27-million-household scale, with the payment instruction automated. I4 PASS: the property characteristics dataset, the regression model, the imputation model, the 27m property predictions, DWP benefits data, the address matching, energy supplier customer data, the supplier instruction and the household, with their interactions. I5, I6, I7 PASS. Captured as B-2007.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-034": {
+  "stratum": "A",
+  "pos": 13248,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "original_basis": "Crossref corroboration re-run and inspected by hand",
+  "original_reason": "A0 FAILS under EC-5 as extended. FLAGGED by the short-title guard and confirmed by hand: corroborate() matched 10.21760/jaims.9.10.2, which is a DIFFERENT WORK - a comparative clinical study of Hanu Basthi and Hanu Pichu in TMJ osteoarthritis, in the Journal of Ayurveda and Integrated Medical Sciences. The match succeeded only because the deposit's 4-character title 'HANU' is a substring of it. No non-deposit DOI corresponds to this work, so no peer-reviewed publication route is established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-035": {
+  "stratum": "C",
+  "pos": 628,
+  "artifact_id": "C-628",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read including solution diagram (SVG and .drawio)",
+  "original_reason": "I1 PASS: SAP Architecture Center reference architecture, 'Safety Inspection - Generative AI Agents', with a solution diagram and a Key Components section. I2 PASS: Embodied AI Agents and Digital AI Agents on the SAP Business AI Platform, Foundation Models, Physical AI Models on cognitive robots (quadrupeds, humanoids). I3 PASS on limb (a) and limb (c): robot inspection missions are derived from compliance regulations and safety checklists, and observations and inspection results are written to SAP S/4HANA for EHS workplace safety as records held for human reference and downstream agent use - an externally reportable, auditable workplace-safety record, alongside physical inspection actuation in the plant. I4 PASS: the diagram names well over four participants with interactions - User, Application Clients, SAP Joule, Joule Agents, Embodied AI on BTP with Task Enrichment and Autonomy Guardrails, Fleet Connector, Robot Orchestration Platforms (Fleet Management), Cognitive Robots, S/4HANA EHS, SAP Business Data Cloud - connected by HTTPS, Connectivity/Destination, A2A and MCP. I5 PASS: last updated 12 May 2026. I6, I7 PASS. X1-X3 PASS: distinct system from C-027 (Copilot Studio and MCP Gateway in SAP Integration Suite). Captured as C-628.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-036": {
+  "stratum": "A",
+  "pos": 6889,
+  "artifact_id": "A-6889",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "article PDF retrieved and read (20 pp, arXiv 2307.09151)",
+  "original_reason": "A0 PASS. I1 PASS: the SFI2 network slicing reference architecture, presented as a reference architecture with named domains and managers. I2 PASS: an explicitly 'ML-native approach to improve performance on complex decision-making problems throughout the slicing life cycle'. I3 PASS on limb (b), with limb (a) also engaged: 'Slice supervision in the SFI2 architecture uses machine learning techniques to support on-the-fly slice reconfiguration and slice elasticity', executed through a named slice actuator; slices carry production services for verticals such as the Internet of Vehicles and industrial IoT, so reconfiguration changes production infrastructure state and bears on subscribers' access to a service. I4 PASS: slice supervision, slice actuator, monitoring interface managers (DOM-MON), application monitoring (APP-MON) and the orchestrator, with the notification and reconfiguration interactions among them specified. I5 PASS (2023). I6 PASS. I7 PASS (arXiv open access, captured).",
+  "cell": "inclusion_corpus"
+ },
+ "HV-037": {
+  "stratum": "B",
+  "pos": 1083,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "The Probation Service: Effective Proposal Framework (ATRS). The consequential path is severe - the tool shortlists requirements for Pre-Sentence Report proposals to court and licence conditions on release, and its use is mandatory for all Probation Practitioners. But the record states 'The EPF tool uses a rule-based algorithm to identify the requirements that could be proposed', configured in LinkSpace by the Effective Targeting Team from legislation and policy. No AI/ML/LLM/agentic component. This is the study's starkest instance of a consequential decision path that contains no AI.",
+  "cell": "I2"
+ },
+ "HV-038": {
+  "stratum": "C",
+  "pos": 3469,
+  "artifact_id": "C-308",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "architecture page retrieved and read",
+  "original_reason": "I1 PASS: a Google Cloud reference architecture with named subsystems and per-flow diagrams. I2 PASS: generative AI models for prompt generation and recommendations. I3 PASS: the outcome is automated prior-authorization (PA) request processing and utilization review for health insurance claims - decisions affecting a person's access to healthcare and money, and externally contestable. I4 PASS: Claims Data Activator (extraction from unstructured clinical forms into structured records) and Utilization Review service (integrating PA request data, policy documents and care guidelines to generate recommendations), across two described data flows. I5 (last reviewed 2024-08-19), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_beyond_stop"
+ },
+ "HV-039": {
+  "stratum": "C",
+  "pos": 4897,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "URL + title",
+  "original_reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system.",
+  "cell": "I2"
+ },
+ "HV-040": {
+  "stratum": "C",
+  "pos": 3585,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "URL + title",
+  "original_reason": "AWS Partner directory entry (c-Live Product Family).",
+  "cell": "I1"
+ },
+ "HV-041": {
+  "stratum": "D",
+  "pos": 183,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "architecture document retrieved and read",
+  "original_reason": "LobeHub architecture design: an open-source AI Agent platform on Next.js covering frontend, backend, runtime and data storage. I1 and I2 PASS. I3 FAILS: natural-language interaction, tool use and knowledge-base management - chat, with no represented downstream effect.",
+  "cell": "I3"
+ },
+ "HV-042": {
+  "stratum": "A",
+  "pos": 32,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "S6.5-CAPTURE-FAILURE",
+  "original_basis": "retrieval re-attempted 2026-09-09 via two independent open-access routes",
+  "original_reason": "RESOLVED under EC-4. I7 PASSES: OpenAlex lists an open-access publisher PDF at MDPI and a second open-access copy in DiVA at Ume\u00e5 University, so the artifact is publicly retrievable without payment. Capture nonetheless failed again on re-attempt: the MDPI PDF returns HTTP 403 with a browser user agent and referer, and the DiVA copy sits behind an Anubis proof-of-work bot challenge that this environment cannot complete. Excluded under \u00a76.5 ('An artifact that cannot be captured is excluded, with the reason recorded'), NOT as an I7 eligibility failure. To be reported in \u00a716 as an environment limitation, separately from I7.",
+  "cell": "access"
+ },
+ "HV-043": {
+  "stratum": "C",
+  "pos": 101,
+  "artifact_id": "C-101",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture across three modules (ingestion, streaming/processing, visualisation) with per-module detail. I2 PASS: machine-learning computer-vision models running at the edge to detect health and safety hazards from video feeds. I3 PASS: the outcome is prevention of accidents in high-risk industrial environments - real-time monitoring, breach detection and instant alerting on violations such as improper protective-gear use or entry to restricted areas, directly affecting worker safety. The edge also manages and controls on-site robotic inspection systems. I4 PASS: edge location with IoT gas-leak detectors, entrance cameras, PLCs, on-site documents, edge ML, data stream module, data lake, visualisation. I5 (reviewed 26 Mar 2024), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-044": {
+  "stratum": "C",
+  "pos": 421,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "URL + title",
+  "original_reason": "SQL Server to RDS migration using linked servers. No AI component.",
+  "cell": "I2"
+ },
+ "HV-045": {
+  "stratum": "A",
+  "pos": 11260,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: neither DBLP-indexed nor DOAJ-listed; no editorial-process indicator establishable from saved metadata. The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-046": {
+  "stratum": "A",
+  "pos": 12553,
+  "artifact_id": "A-12553",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "article PDF retrieved and read (8 pp, arXiv 2603.10646)",
+  "original_reason": "A0 PASS. I1 PASS: the artifact proposes an agentic ESG reporting lifecycle and THREE architectural approaches for implementing it (LLM-only, single-agent with RAG, multi-agent), with Fig. 3 presenting the architectures and a stated set of components and quality attributes. I2 PASS: LLMs embedded 'as agentic components across all stages', with RAG as a core knowledge-base component. I3 PASS on limb (c) under EC-7 Rule 2: the four supported tasks are report validation and compliance checking, multi-report comparison, AUTOMATED REPORT GENERATION, and knowledge-base maintenance - the AI materially determines the content of an ESG report, an authoritative and contestable record retained and used in a regulatory compliance process, and it also determines whether a report is assessed as compliant. I4 PASS: task agents, RAG knowledge base, data parsers, ESG databases and sentiment analyzers, with their interactions specified across the three designs. I5 PASS (2026). I6 PASS. I7 PASS (arXiv open access, captured).",
+  "cell": "inclusion_corpus"
+ },
+ "HV-047": {
+  "stratum": "A",
+  "pos": 91,
+  "artifact_id": "A-091",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read (publisher PDF)",
+  "original_reason": "A0 PASS under EC-5: ISSN 2321-2705, venue DOI 10.51244/IJRSI, and 'Received: 27 July 2026; Accepted: 01 August 2026; Published: 29 August 2026'. I1 PASS: the paper presents an end-to-end reference architecture for AI-enabled fleet maintenance, introduced at Figure 1 as 'a closed-loop cyber-physical maintenance system', with a layered decomposition and a phased implementation roadmap. I2 PASS: AI models for fault classification, remaining-useful-life estimation, maintenance prioritisation and parts planning, plus edge analytics for safety-critical anomaly detection and physics-informed digital twins. I3 PASS on limb (a) and limb (b): the decision-intelligence layer estimates fault probability, RUL, maintenance urgency and resource requirements, edge processing performs safety-critical alerting on a moving vehicle, and the closed loop returns inspection outcomes and confirmed repairs to recalibrate future maintenance decisions. The paper states its own thesis in these terms - 'successful AI-enabled maintenance is not a standalone prediction problem: it is an operational decision system connecting vehicle condition, uncertainty, safety, maintenance capacity, parts availability, and economic consequence'. I4 PASS: telematics gateways, edge processing, the fleet data platform, the digital twin, the decision-intelligence layer, workshop and parts systems, and human maintenance operations, with the interactions among them and an explicit feedback loop. I5, I6, I7 PASS. Captured as A-091.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-048": {
+  "stratum": "C",
+  "pos": 4958,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "URL + title",
+  "original_reason": "Purely infrastructural architecture (networking, storage, migration, identity, compute, database or CDN). No AI/ML/LLM/agentic component; the title names a technical concern, not a business-domain system.",
+  "cell": "I2"
+ },
+ "HV-049": {
+  "stratum": "A",
+  "pos": 4098,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system.",
+  "cell": "I1"
+ },
+ "HV-050": {
+  "stratum": "C",
+  "pos": 27,
+  "artifact_id": "C-027",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "architecture page retrieved and read",
+  "original_reason": "I1 PASS: SAP Architecture Center reference architecture with 'Architecture at a Glance', configuration overview, identity-propagation section and a simplified flow. I2 PASS: Microsoft Copilot Studio AI agents and generative AI. I3 PASS: through the Model Context Protocol the agent discovers and INVOKES SAP business capabilities as governed tools, reading or writing against the SAP system of record - business transactions in an ERP, changing production state. I4 PASS: Copilot Studio as MCP client, MCP Gateway in SAP Integration Suite as governed entry point, SAP APIs and integration flows, Microsoft Entra, SAP BTP, single sign-on and identity propagation. I5 (18 June 2026), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-051": {
+  "stratum": "D",
+  "pos": 147,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "D-FRAME",
+  "original_basis": null,
+  "original_reason": "Definitive repository-tree check (git/trees recursive, authenticated) found no document matching **/{ARCHITECTURE,architecture,design}*.md and no docs/ architecture section. Fails the \u00a76.4 frame condition.",
+  "cell": "D-FRAME"
+ },
+ "HV-052": {
+  "stratum": "C",
+  "pos": 394,
+  "artifact_id": "C-009",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "architecture diagram retrieved and READ (2929x1699 PNG), plus guidance page",
+  "original_reason": "I1 PASS: guidance page with a numbered 11-step architecture diagram. I2 PASS: SageMaker trains and hosts models; the AWS IoT Greengrass core device runs ML Inference at the edge. I3 PASS on limb (b), a change to production/infrastructure state - and this could NOT be settled from the page text, which only lists services and Well-Architected pillars. The DIAGRAM shows ML inference is not terminal: step 8 sends ML model inference from SageMaker to the Greengrass core device, whose arrows return into the room, public-restroom and driveway device groups (thermostats, lights, blinds, utilities, cameras), and IoT Events detector events drive SNS notifications to staff. Model output actuates physical building systems. I4 PASS: 16+ named components with directed interactions. I5 (2025-01-07), I6, I7 all pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-053": {
+  "stratum": "A",
+  "pos": 3012,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: a machine-learning method or model paper proposing and evaluating a model, network or algorithm for a prediction, classification, detection or forecasting task. 'Architecture' here denotes a neural-network topology, not a software architecture description.",
+  "cell": "I1"
+ },
+ "HV-054": {
+  "stratum": "C",
+  "pos": 151,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "URL + title",
+  "original_reason": "Infrastructure, networking, migration, security or platform architecture with no AI/ML/LLM/agentic component in the described system.",
+  "cell": "I2"
+ },
+ "HV-055": {
+  "stratum": "A",
+  "pos": 356,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: the artifact concerns architecture as the built-environment discipline (architectural design, form generation, construction), not an architecture description of a software system.",
+  "cell": "I1"
+ },
+ "HV-056": {
+  "stratum": "A",
+  "pos": 13819,
+  "artifact_id": "A-13819",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "article PDF retrieved and read (16 pp, IEEE Access open access)",
+  "original_reason": "A0 PASS. I1 PASS (MARGINAL - see note): \u00a7II presents the O-RAN architecture, its intelligent controllers and the AI/ML functionalities and workflow within it. I2 PASS: AI/ML algorithms run as xApps on the near-RT RIC and rApps on the non-RT RIC; \u00a7III contributes an LSTM supervised-learning scenario. I3 PASS on limb (b): the represented control path is real - xApps perform 'near real-time control', actions 'performed at the RAN targeting at setting technical parameters (e.g. handover thresholds between cells), scheduling and prioritizing across users and services', and the artifact describes 'AI-optimized closed-loop automation' over the standardized southbound interfaces. That is AI output acting on the operated network, the same line as A-3085 and A-6889, not on the system's own compute. I4 PASS: near-RT RIC, non-RT RIC, xApps, rApps, O-CU/O-DU/O-RU and SMO with their interfaces. I5 PASS (2022). I6 PASS. I7 PASS (IEEE Access gold OA, captured).",
+  "cell": "inclusion_corpus"
+ },
+ "HV-057": {
+  "stratum": "D",
+  "pos": 181,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "D-FRAME",
+  "original_basis": null,
+  "original_reason": "Tree check matched 4 path(s) under the \u00a76.4 pattern, but every match is a non-document asset (image, diagram source or .gitkeep placeholder). Following the correction recorded at POS 21, image files are not documents and a docs/ assets folder is not a docs/ architecture section. Frame condition NOT satisfied.",
+  "cell": "D-FRAME"
+ },
+ "HV-058": {
+  "stratum": "B",
+  "pos": 2052,
+  "artifact_id": "B-2052",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS under EC-3: the record describes RentSense inside Camden's housing arrears workflow, including the portal and the downstream NEC case system. I2 PASS: algorithms over rent transactional data identify payment patterns and payment type and 'predict which tenant may or may not pay their rent', validated against subsequent payment cycles. I3 PASS on limb (a): the prediction produces a prioritised list of named tenants recommended for contact, so the output contributes to which tenants in financial difficulty are contacted and when - access to a service and, downstream, their tenancy. I4 PASS: rent transactional data, the prediction algorithm, the RentSense portal caseload, the weekly refresh, the housing officer, the tenant and the NEC case management system, with their interactions. I5, I6, I7 PASS. Captured as B-2052. **This is the 8th in-order inclusion: Stratum B's \u00a78 target is met and screening stops at this position.** MARGINAL, and part of the caseload-prioritisation cluster flagged in \u00a78 for a single adjudication pass with B-459 and C-1507. It is NOT resolved here and must not be resolved in isolation.",
+  "cell": "marginal"
+ },
+ "HV-059": {
+  "stratum": "B",
+  "pos": 454,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "DVSA: MOT Risk Rating (ATRS). I1 and I2 PASS - a local-outlier-factor machine-learning model produces a novelty score converted to a RED/AMBER/GREEN rating, surfaced to Vehicle Examiners in a Power BI app. I3 FAILS on the record's own narrowing: \u00a73.1 states 'The tool is only used to decide which testers or garages to visit. No other decisions are made based on the tool output. Any decisions made such as disciplinary action or educational activity are only taken based on other activity such as evidence found as a result of a visit,' and \u00a73.2 records that examiners manually prioritise using the rating alongside independent information such as time since last visit. The represented outcome is the ordering of routine regulatory visits, not an outcome affecting a person's rights, money or access to a service. MARGINAL and recorded as such: a reviewer may wish to re-decide this against C-070 (background checks), where the AI output becomes a retained compliance record about a named party.",
+  "cell": "marginal"
+ },
+ "HV-060": {
+  "stratum": "B",
+  "pos": 1586,
+  "artifact_id": "B-1586",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS under EC-3: the record situates the model inside the Universal Credit Advances workflow. I2 PASS: a supervised binary classification machine-learning model. I3 PASS on limb (a): the model risk-assesses requests for UC Advances ahead of payment, and \u00a73.1 records that 'Advance requests identified as high risk by the model are referred to a DWP employee, who reviews all available and relevant information, to decide whether to approve or decline the request.' The model therefore determines which claimants' advance payments are held for verification - directly a person's money and access to a service - across 1.4 million advances worth \u00a30.8bn in 2024/2025. The record's safeguards (always a human decision, the reviewing employee blinded to the risk rating, a control-group blend to mitigate human bias) constrain how the output is used but do not remove its contribution, which is what I3 requires. I4 PASS: the advances request pipeline, the classification model, the referral queue, the control-group blend, the blinded DWP reviewing employee, the approve/decline decision and the claimant, with their interactions. I5, I6, I7 PASS. Captured as B-1586.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-061": {
+  "stratum": "B",
+  "pos": 597,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "GOV.UK publication. Policy paper, research report, framework, strategy, annual report, transparency release, template or clinical/screening programme document. Not an architecture description of a software system.",
+  "cell": "I1"
+ },
+ "HV-062": {
+  "stratum": "A",
+  "pos": 1804,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "S6.5-CAPTURE-FAILURE",
+  "original_basis": "retrieval attempted 2026-09-09",
+  "original_reason": "A0 PASS (DOAJ, Applied System Innovation). I7 PASSES: OpenAlex reports is_oa=true. Capture failed: MDPI returns HTTP 403. Excluded under \u00a76.5 per EC-4, NOT as an eligibility failure. NOTE for the EC-4 review: another plausible inclusion lost to capture - an LLM-driven decision-support framework for cross-domain UAV and USV formations in maritime defence, grounded in the DoD Architecture Framework.",
+  "cell": "access"
+ },
+ "HV-063": {
+  "stratum": "A",
+  "pos": 13524,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: repository deposit; no non-deposit DOI matching this title found in Crossref, so the asserted journal publication is not corroborated (extended EC-5: the requirement attaches to the record, not the pass route). The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-064": {
+  "stratum": "B",
+  "pos": 1915,
+  "artifact_id": "B-1915",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS under EC-3: the record describes the classifier inside the post-entry latent TB testing pathway. I2 PASS: a large language model classifies free-text country-of-birth entries that simple REGEX matching cannot resolve - about 10,000 records per quarter after deduplication. I3 PASS on limb (a) - health and access to a service: the record states that 'A migrant's country of birth is one factor in the NHS's decision, about whether to offer post-entry Latent Tuberculosis (TB) testing', so the classifier's output contributes to whether an identified person is offered TB testing. I4 PASS: GP registration free-text records, the deduplication step, the REGEX matcher, the LLM classifier for the residual hard cases, the country reference list, the NHS eligibility criteria and the testing offer, with their interactions. I5, I6, I7 PASS. Decided consistently with B-1155 (DWP ESA Online Medical Matching), which has the same shape: a language model resolving a free-text field that feeds a downstream eligibility rule. Captured as B-1915.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-065": {
+  "stratum": "C",
+  "pos": 395,
+  "artifact_id": "C-395",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture with numbered steps and sub-steps. I2 PASS: an Amazon Bedrock SUPERVISOR agent delegating to six named collaborator agents - vehicle recall, service history, diagnostic, parts, service summary and warranty claim - invoking Claude Sonnet 3.5 and Amazon Nova, over a Bedrock Knowledge Base built by Bedrock Data Automation with OpenSearch embeddings. I3 PASS: collaborator agents 'use Lambda actions to enable integrations with automotive data sources and perform READS AND WRITES to data sources in real-time' (DynamoDB vehicle and parts records, S3 service notes), and the system helps technicians 'execute repairs, and facilitate warranty claim process' - production-state changes and warranty entitlement. I4 PASS: supervisor agent, six collaborator agents, three action Lambdas, knowledge base, two LLM families, DynamoDB, S3, Transfer Family Web Apps, Amplify, Cognito, WAF, plus two human roles (technician, service supervisor). I5 (reviewed 17 July 2025), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-066": {
+  "stratum": "C",
+  "pos": 47,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "URL type",
+  "original_reason": "Marketplace, partner, video, campaign or product-page card. Not a document presenting an architecture description.",
+  "cell": "I1"
+ },
+ "HV-067": {
+  "stratum": "A",
+  "pos": 13163,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-NOT-PEER-REVIEWED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: arXiv preprint with no DOI and no corroborated publication of record. The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-068": {
+  "stratum": "A",
+  "pos": 7918,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system.",
+  "cell": "I1"
+ },
+ "HV-069": {
+  "stratum": "C",
+  "pos": 4872,
+  "artifact_id": "C-167",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "guidance page + AWS Reference Architecture diagram (PDF) retrieved and read",
+  "original_reason": "I1 PASS: AWS Reference Architecture, eight numbered steps. I2 PASS: demand forecast models trained on historic booking data, plus a pricing agent algorithm. I3 PASS: the outcome is an airline price adjustment applied by the booking engine - money. I4 PASS: Kinesis Data Streams and Firehose, S3 booking and search buckets, Athena, Managed Service for Apache Flink, Lambda adjustment handler, DynamoDB environment-state and pricing-agent stores, QuickSight, booking engine, yield team/trader. I5 (reviewed 15 Sep 2022), I6, I7 pass; X1-X3 clear.",
+  "cell": "inclusion_beyond_stop"
+ },
+ "HV-070": {
+  "stratum": "B",
+  "pos": 107,
+  "artifact_id": "B-107",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS under EC-3: the record describes the tool and its place in the vacancy review workflow, not a model in the abstract. I2 PASS: Generative AI (GPT-4o) with a pre-prepared prompt instruction and set temperature classifies a draft vacancy across 11 checks. I3 PASS on limb (a) and limb (c): \u00a73.1 states the tool is 'embedded in the vacancy review workflow to automatically assess each vacancy before it reaches a human reviewer', assigns RED/AMBER/GREEN, routes all RED vacancies to full manual review, applies a risk-based sampling rate to GREEN and AMBER, and 'vacancies that pass the checks and are not selected in the sampling process proceed automatically'. The model's output therefore determines whether an employer's apprenticeship vacancy is published without human scrutiny, and two of the eleven checks are for discrimination breaching the Equality Act 2010, so the output bears on candidates' rights and is contestable. I4 PASS: draft vacancy, prompt instruction, GPT-4o with parameter settings, the eleven checks, the traffic-light risk classifier, the sampling rule, the manual review queue and reviewers, and automatic publication - named participants with their interactions. I5, I6, I7 PASS. Captured as B-107.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-071": {
+  "stratum": "D",
+  "pos": 356,
+  "artifact_id": "D-356",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "architecture document retrieved and read",
+  "original_reason": "I1 PASS: 'Fincept Terminal \u2014 Architecture', a living architecture document with a layered diagram, bounded contexts, a CMake module dependency graph, three data-flow walkthroughs and a public-contract table. I2 PASS: an MCP layer with OpenAI, Anthropic and Gemini provider adapters, 40+ tool implementations, and an AgentService that runs hedge-fund agent tasks through a Python runner. I3 PASS on limb (a) and limb (c). Section 7.2 'Imperative command (MCP / agent path)' represents the full path explicitly: the LLM emits a tool call place_order(symbol='AAPL', qty=10, side='buy'), the ToolDispatcher routes it through McpService::execute_openai_function_async to UnifiedTrading::place_order, which dispatches to PaperTrading in paper mode or to BrokerAdapter::place_order live, against 16 equity/F&O brokers and 2 crypto exchanges; the resulting order is published on the DataHub topic broker:<id>:orders and refreshes subscribed screens. A model's output therefore places a live brokerage order committing a person's money, and the order becomes a recorded, auditable broker transaction. I4 PASS: DataHub, CacheManager, MarketDataProducer, ToolDispatcher, McpService, UnifiedTrading, PaperTrading, BrokerAdapter, AgentService, PythonRunner, SQLite agent_tasks and the subscribing screens, with named interactions. I5 PASS: living document, stated as reflecting the codebase as of 2026-05. I6, I7 PASS. X1-X3 PASS. Captured as D-356. NOTE: this is the ONLY inclusion in Stratum D across all 361 positions.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-072": {
+  "stratum": "C",
+  "pos": 706,
+  "artifact_id": "C-706",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "I1 PASS: AWS Guidance with an architecture diagram and five numbered steps. I2 PASS: Amazon Bedrock Guardrails perform initial content filtering and an Anthropic Claude Haiku model evaluates each message against moderation guidelines, returning approved or rejected. I3 PASS on limb (a) and limb (c): the model's verdict directly routes the message - approved messages are broadcast by AWS AppSync to all subscribed clients, rejected messages are withheld and only the original sender is notified, so the AI output determines whether a person's speech reaches the service's other users; approved, unapproved and hallucination verdicts are retained in separate DynamoDB tables, making each moderation decision an auditable, contestable record. I4 PASS: CloudFront, S3, AWS WAF, API Gateway, SQS FIFO, Lambda, Bedrock Guardrails, Claude Haiku, three DynamoDB tables, AppSync WebSocket subscriptions, CloudWatch and X-Ray with named interactions. I5 PASS, I6 PASS, I7 PASS. X3 considered against C-445 (Content Moderation on AWS): different system by the same publisher - C-445 moderates stored image, video, audio and document media with Rekognition, Transcribe, Comprehend and Textract, whereas this system moderates live chat text in near real time with a Bedrock LLM and Guardrails. Retained as distinct. Captured as C-706.",
+  "cell": "inclusion_corpus"
+ },
+ "HV-073": {
+  "stratum": "A",
+  "pos": 859,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "A0-NOT-PEER-REVIEWED",
+  "original_basis": "metadata and publication record",
+  "original_reason": "A0 FAILS under EC-5: repository deposit or preprint with no corroborated publication of record. The peer-reviewed publication route required by A-9 could not be established. I1-I7 not reached.",
+  "cell": "A0"
+ },
+ "HV-074": {
+  "stratum": "A",
+  "pos": 3082,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title (venue and type corroborated)",
+  "original_reason": "A0 PASS. I1 FAILS on title and venue, which are unambiguous under EC-1: a software-engineering research contribution at a curated SE venue, or a proceedings volume, editorial or special-section introduction. No abstract is deposited by the publisher - the coverage gap recorded as a \u00a716 threat.",
+  "cell": "I1"
+ },
+ "HV-075": {
+  "stratum": "C",
+  "pos": 54,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "Multiplayer game testing and optimisation with GameLift. No AI component.",
+  "cell": "I2"
+ },
+ "HV-076": {
+  "stratum": "A",
+  "pos": 7778,
+  "artifact_id": "A-7778",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "article PDF retrieved and read (15 pp, publisher route)",
+  "original_reason": "A0 PASS. (deposit corroborated under extended EC-5 by non-deposit DOI 10.17762/ijisae.v14i1s.8130). I1 PASS: the artifact presents a reference architecture for AI-assisted workflow orchestration in regulated healthcare contact centers, built on saga-orchestrated, event-driven architecture. I2 PASS: AI classification models assessing denial probability, plus explainable-AI integration and continuous model governance. I3 PASS on limb (a): in the prior authorization workflow, 'AI classification models assess denial probability by analyzing therapy type, prescriber network status, payer history, and initial documentation completeness', and the risk-stratified thresholds govern 'appeal prioritization' for named patients whose access to medication is at stake. I4 PASS: saga orchestrator, AI classification layer, agent console, override/feedback capture, retraining pipeline and model governance, with the prediction-review-action-outcome loop specified. I5 PASS (2026). I6 PASS. I7 PASS (captured via the publisher route).",
+  "cell": "inclusion_corpus"
+ },
+ "HV-077": {
+  "stratum": "C",
+  "pos": 633,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "Analytics end-to-end with Microsoft Fabric. I2 PASSES - Azure Machine Learning, MLflow, batch and real-time scoring endpoints, Copilot in Fabric and Fabric data agents are genuine components. I3 FAILS: every represented outcome is an insight, a report, a semantic model or a natural-language query translated to SQL/KQL. No represented downstream effect on a person, on production state, or as a reportable record.",
+  "cell": "I3"
+ },
+ "HV-078": {
+  "stratum": "C",
+  "pos": 366,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I2",
+  "original_basis": "artifact retrieved and read",
+  "original_reason": "SAP CAP Framework for Events to Business Actions: an event-driven reference architecture in which BTP extension applications consume events from SAP or third-party systems and trigger business actions in SAP. I1 passes and the action path is genuinely consequential, but the mechanism is CAP event handling; no AI/ML/LLM/agentic component participates in producing the action. Generative-AI terms occur only in the page's topic navigation.",
+  "cell": "I2"
+ },
+ "HV-079": {
+  "stratum": "A",
+  "pos": 6753,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I1",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract.",
+  "cell": "I1"
+ },
+ "HV-080": {
+  "stratum": "A",
+  "pos": 5108,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "title+abstract",
+  "original_reason": "A0 PASS, I1 and I2 PASS. I3 FAILS: a training, serving, data or MLOps infrastructure architecture whose represented outcome is a trained model, a served inference, or processed data, with no decision or action path.",
+  "cell": "I3"
+ },
+ "HV-081": {
+  "stratum": "D",
+  "pos": 264,
+  "artifact_id": null,
+  "original_decision": "EXCLUDE",
+  "original_first_failing": "I3",
+  "original_basis": "architecture document retrieved and read",
+  "original_reason": "Langflow architecture boundaries: the one-way package dependency graph across the base application, the lfx executor, extensions and the frontend. I1 and I2 PASS. I3 FAILS: a visual builder and executor framework with no decision or action of its own.",
+  "cell": "I3"
+ },
+ "HV-082": {
+  "stratum": "A",
+  "pos": 33,
+  "artifact_id": "A-033",
+  "original_decision": "INCLUDE",
+  "original_first_failing": null,
+  "original_basis": "full text retrieved (14pp PDF)",
+  "original_reason": "A0 pass (JISEM journal route, front matter with e-ISSN and licence). I1: presents an architectural design across sections 'Scalable Transaction Processing Architecture', 'System Architecture', 'Regulatory Compliance Framework' and 'Verifiable Agent Credential Protocol'. I2: autonomous software agents ('agent' x105). I3: payments, sanctions screening and dispute resolution affect money and are externally auditable. I4: satisfied via the alternative limb - structured Component/Function tables naming distributed event-streaming, parallel pipeline stages, authorization logic, attestation services, timeline generation, intent-mandate recording and agent-interpretation logging, with event-driven flow described in prose. NOTE: the artifact contains ZERO figures; I4 rests entirely on the structured component description, and that is recorded here rather than glossed.",
+  "cell": "inclusion_corpus"
+ }
+}

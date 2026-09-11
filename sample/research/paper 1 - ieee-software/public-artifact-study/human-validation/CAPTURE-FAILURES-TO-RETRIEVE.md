@@ -1,3 +1,17 @@
+> # ⚠ SUPERSEDED — 10 September 2026
+>
+> This file was generated **9 Sep 2026**, when 12 positions carried `S6.5-CAPTURE-FAILURE`.
+> There are now **37**. The current work queue is **`../records/CAPTURE-FAILURES-TO-RETRIEVE.md`**,
+> which covers all 37 in strict screening-position order with per-position route logs.
+>
+> Kept unmodified for provenance: it records the 9 Sep uniform retry (0 of 12) and the Europe PMC and
+> Semantic Scholar routes attempted then.
+>
+> **One correction belongs here.** On 10 Sep the agent stated that no
+> `CAPTURE-FAILURES-TO-RETRIEVE.md` existed. That was wrong — this file existed, in
+> `human-validation/` rather than `records/`, and only `records/` had been searched. The new file
+> does not replace this one's history; it supersedes it as the working queue.
+
 # Capture failures — artifacts needing manual retrieval
 
 **Generated 9 September 2026.** These 12 artifacts are recorded

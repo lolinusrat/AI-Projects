@@ -117,9 +117,9 @@
   "doi": "10.1145/3803437.3805245",
   "title": "Reflex: Event-Driven Automated Fault Localization for Large-Scale LLM Training",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "S6.5-CAPTURE-FAILURE",
   "basis": "retrieval attempt",
-  "reason": "ACM Digital Library returns HTTP 403 to this researcher. NOTE: this records THIS STUDY'S inability to retrieve, not the artifact's public availability. See the systematic-access note in the execution record.",
+  "reason": "ACM Digital Library returns HTTP 403 to this researcher. NOTE: this records THIS STUDY'S inability to retrieve, not the artifact's public availability. See the systematic-access note in the execution record. || EC-4 LABELLING REVIEW, 10 Sep 2026: relabelled from I7-ACCESS to S6.5-CAPTURE-FAILURE. I7 PASSES - Unpaywall reports is_oa=true (gold, 1 OA location(s)), so the artifact is publicly retrievable and the failure is this environment's, not the artifact's. Added to the manual-retrieval hand-off list.",
   "uncertain_earlier": null,
   "retrieval": "https://doi.org/10.1145/3803437.3805245 -> HTTP 403",
   "A0": "PASS",
@@ -127,7 +127,11 @@
   "pre_A9_decision": {
    "decision": "EXCLUDE",
    "first_failing": "I7-ACCESS"
-  }
+  },
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=True, oa_status=gold, oa_locations=1",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 9,
@@ -315,16 +319,20 @@
   "doi": "10.1016/j.jss.2022.111546",
   "title": "A mobile intelligent guide system for visually impaired pedestrian",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "title only",
-  "reason": "A0 pass (JSS). Full text redirects to ScienceDirect paywall; not retrievable by this researcher. Records THIS STUDY'S access, not public availability.",
+  "reason": "A0 pass (JSS). Full text redirects to ScienceDirect paywall; not retrievable by this researcher. Records THIS STUDY'S access, not public availability. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
   "A0": "PASS",
   "A0_basis": "Journal of Systems and Software",
   "pre_A9_decision": {
    "decision": "PENDING-RETRIEVAL",
    "first_failing": null
   },
-  "retrieval": "doi.org/10.1016/j.jss.2022.111546 -> Elsevier redirect, no full text"
+  "retrieval": "doi.org/10.1016/j.jss.2022.111546 -> Elsevier redirect, no full text",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 21,
@@ -429,10 +437,14 @@
   "A0": "PASS",
   "A0_basis": "Information and Software Technology",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "S6.5-CAPTURE-FAILURE",
   "basis": "retrieval attempt",
-  "reason": "Elsevier redirect page only (2,701 bytes); full text behind ScienceDirect paywall. Records THIS STUDY'S access, not public availability.",
-  "retrieval": "doi.org/10.1016/j.infsof.2026.108016 -> redirect, no full text"
+  "reason": "Elsevier redirect page only (2,701 bytes); full text behind ScienceDirect paywall. Records THIS STUDY'S access, not public availability. || EC-4 LABELLING REVIEW, 10 Sep 2026: relabelled from I7-ACCESS to S6.5-CAPTURE-FAILURE. I7 PASSES - Unpaywall reports is_oa=true (hybrid, 4 OA location(s)), so the artifact is publicly retrievable and the failure is this environment's, not the artifact's. Added to the manual-retrieval hand-off list.",
+  "retrieval": "doi.org/10.1016/j.infsof.2026.108016 -> redirect, no full text",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=True, oa_status=hybrid, oa_locations=4",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 28,
@@ -474,10 +486,14 @@
   "A0": "PASS",
   "A0_basis": "ICSE Companion",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "S6.5-CAPTURE-FAILURE",
   "basis": "retrieval attempt",
-  "reason": "ACM Digital Library HTTP 403. Records THIS STUDY'S access, not public availability.",
-  "retrieval": "doi.org/10.1145/3510454.3517067 -> HTTP 403"
+  "reason": "ACM Digital Library HTTP 403. Records THIS STUDY'S access, not public availability. || EC-4 LABELLING REVIEW, 10 Sep 2026: relabelled from I7-ACCESS to S6.5-CAPTURE-FAILURE. I7 PASSES - Unpaywall reports is_oa=true (gold, 1 OA location(s)), so the artifact is publicly retrievable and the failure is this environment's, not the artifact's. Added to the manual-retrieval hand-off list.",
+  "retrieval": "doi.org/10.1145/3510454.3517067 -> HTTP 403",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=True, oa_status=gold, oa_locations=1",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 32,
@@ -537,10 +553,14 @@
   "A0": "PASS",
   "A0_basis": "Journal of Systems and Software",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempt",
-  "reason": "Elsevier redirect page only (2,676 bytes); full text behind ScienceDirect paywall.",
-  "retrieval": "doi.org/10.1016/j.jss.2025.112389 -> redirect, no full text"
+  "reason": "Elsevier redirect page only (2,676 bytes); full text behind ScienceDirect paywall. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
+  "retrieval": "doi.org/10.1016/j.jss.2025.112389 -> redirect, no full text",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 37,
@@ -666,10 +686,14 @@
   "A0": "PASS",
   "A0_basis": "ICSE-SEIP",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "Unpaywall determination",
-  "reason": "Unpaywall reports is_oa=false: no open-access copy exists. IEEE returns an empty HTTP 202 bot challenge. Genuinely closed access; not retrievable by this researcher.",
-  "retrieval": "unpaywall v2 10.1109/icse-seip58684.2023.00026 -> is_oa=false, no oa_locations"
+  "reason": "Unpaywall reports is_oa=false: no open-access copy exists. IEEE returns an empty HTTP 202 bot challenge. Genuinely closed access; not retrievable by this researcher. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
+  "retrieval": "unpaywall v2 10.1109/icse-seip58684.2023.00026 -> is_oa=false, no oa_locations",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 48,
@@ -678,10 +702,14 @@
   "A0": "PASS",
   "A0_basis": "IEEE Software",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "Unpaywall determination",
-  "reason": "Unpaywall reports is_oa=false: no open-access copy exists. Genuinely closed access.",
-  "retrieval": "unpaywall v2 10.1109/ms.2022.3189904 -> is_oa=false, no oa_locations"
+  "reason": "Unpaywall reports is_oa=false: no open-access copy exists. Genuinely closed access. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
+  "retrieval": "unpaywall v2 10.1109/ms.2022.3189904 -> is_oa=false, no oa_locations",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 49,
@@ -1754,12 +1782,16 @@
   "title": "From reactive to predictive: A pattern-Aware framework for kubernetes autoscaling with large language model integration.",
   "venue": "J. Syst. Softw.",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes.",
+  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
   "A0": "PASS",
-  "A0_basis": "DBLP-indexed venue"
+  "A0_basis": "DBLP-indexed venue",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 132,
@@ -4081,12 +4113,16 @@
   "title": "Orchestrating Cross-Layer Anomaly Detection and Mitigation to Address Gray Failures in Large-Scale Cloud Infrastructure.",
   "venue": "AIOps",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes.",
+  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
   "A0": "PASS",
-  "A0_basis": "DBLP-indexed venue"
+  "A0_basis": "DBLP-indexed venue",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 311,
@@ -4614,12 +4650,16 @@
   "title": "Leveraging Large Language Models for Automated Access Policies Generation: An Agentware Approach",
   "venue": "IEEE Software",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes.",
+  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
   "A0": "PASS",
-  "A0_basis": "DBLP-indexed venue"
+  "A0_basis": "DBLP-indexed venue",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 352,
@@ -5004,12 +5044,16 @@
   "title": "A Visionary Architecture for Adaptive Data Contracts in Behavior-Driven IoT Systems.",
   "venue": "ECSA",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes.",
+  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
   "A0": "PASS",
-  "A0_basis": "DBLP-indexed venue"
+  "A0_basis": "DBLP-indexed venue",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 382,
@@ -5134,12 +5178,16 @@
   "title": "Analysing Interoperability in Digital Twin Software Architectures for Manufacturing.",
   "venue": "ECSA",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes.",
+  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
   "A0": "PASS",
-  "A0_basis": "DBLP-indexed venue"
+  "A0_basis": "DBLP-indexed venue",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 392,
@@ -5186,12 +5234,16 @@
   "title": "Tool-Based Attack Graph Estimation and Scenario Analysis for Software Architectures.",
   "venue": "ECSA",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes.",
+  "reason": "A0 PASS. I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and direct retrieval confirmed the paywall - IEEE returns the empty HTTP 202 bot challenge, Springer and Elsevier return a script shell with no article text. No public route exists without payment, so this is an I7 eligibility failure rather than an EC-4 capture failure. Recorded with the same label as the seven pre-existing I7-ACCESS exclusions, and included in the labelling review scheduled for after Stratum A closes. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
   "A0": "PASS",
-  "A0_basis": "DBLP-indexed venue"
+  "A0_basis": "DBLP-indexed venue",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 396,
@@ -7812,12 +7864,18 @@
   "title": "Leveraging IoT-Aware Technologies and AI Techniques for Real-Time Critical Healthcare Applications",
   "venue": "Sensors",
   "decision": "EXCLUDE",
-  "first_failing": "S6.5-CAPTURE-FAILURE",
-  "basis": "retrieval attempted 2026-09-09",
-  "ec1_audit": "environment-limited",
-  "reason": "A0 PASS. I7 PASSES: OpenAlex reports is_oa=true. Capture failed: MDPI returns HTTP 403, and no alternative open-access location is listed. Excluded under \u00a76.5 per EC-4, NOT as an eligibility failure. The abstract is suggestive but EC-1 forbids deciding an inclusion without the artifact.",
+  "first_failing": "I3",
+  "basis": "full text retrieved and read (PubMed Central, publisher-deposited)",
+  "ec1_audit": "artifact-based",
+  "reason": "RESOLVED by the manual retrieval pass, 10 Sep 2026: previously S6.5-CAPTURE-FAILURE, now retrieved from PubMed Central (identity verified - PMC citation_doi 10.3390/s22197675 and citation_title both exact matches). A0 PASS (Sensors, DOAJ-listed). I1 PASS: \u00a74 'System Architecture' presents a three-layer architecture - Intelligent Data Acquisition Layer, Edge Computing Layer, Data Visualisation Layer - with Figures 2 and 3 and a stated account of the interactions between layers and modules. I2 PASS: an Artificial Intelligence module in the iDAL, with edge-based and on-device AI, and a partitioned model optionally deployed in the Edge Computing Layer. I3 FAILS under EC-7 Rule 1: the represented outcome is display and human judgement. The Data Visualisation Layer is where the path terminates - 'Authorised users can view available data such as warnings generated by local devices and customised views of historical events through a Web Dashboard', and 'Healthcare professionals can also use the dashboard to provide recommendations that users can receive through the available communication channels'. The AI produces warnings; a clinician reads them and authors the recommendation. Mere availability to a human and informational display are insufficient under Rule 1. The Edge Computing Layer's downward path 'send updates to the iDAL' is model and configuration update, not clinical actuation. I4 not reached.",
   "A0": "PASS",
-  "A0_basis": "venue listed in DOAJ"
+  "A0_basis": "venue listed in DOAJ",
+  "retrieval_resolved": "2026-09-10",
+  "retrieved_from": "https://www.ncbi.nlm.nih.gov/pmc/articles/9571691",
+  "retrieval_route_class": "public OA (PubMed Central)",
+  "staging": "retrieval-staging/597/article-pmc.html",
+  "sha256": "b5356964ce18df841f5aafc5ade665a4ad450ccec636a56d033e6f83d68cd14a",
+  "note": "This is the POS 212 (airports) and C-009 (hotel) line: IoT plus edge ML, decided on where the represented flow terminates. C-009 was included because its diagram shows arrows back into device groups; here the terminus is a dashboard. Emergency notification to hospitals appears in this artifact's related-work discussion of OTHER systems, not in the proposed architecture - do not read it across. Screened without reference to the corpus count, per the author's direction."
  },
  {
   "pos": 598,
@@ -19433,13 +19491,15 @@
   "doi": "10.5281/zenodo.20040882",
   "title": "Secure Kubernetes Reference Architecture for Enterprise and Artificial Intelligence Workloads",
   "venue": "Computer Fraud & Security",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.1053 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 1492,
@@ -23219,10 +23279,14 @@
   "A0": "PASS",
   "A0_basis": "DBLP-indexed venue",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS (DBLP, ICSA-C). I7 FAILS: OpenAlex reports is_oa=false with no open-access location. No public route exists without payment. NOTE for the EC-4 review: 'Towards Responsible Generative AI: A Reference Architecture for Designing Foundation Model based Agents' is, on its title and abstract, among the most on-topic artifacts encountered in Stratum A, and it is lost to access rather than to eligibility."
+  "reason": "A0 PASS (DBLP, ICSA-C). I7 FAILS: OpenAlex reports is_oa=false with no open-access location. No public route exists without payment. NOTE for the EC-4 review: 'Towards Responsible Generative AI: A Reference Architecture for Designing Foundation Model based Agents' is, on its title and abstract, among the most on-topic artifacts encountered in Stratum A, and it is lost to access rather than to eligibility. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 1783,
@@ -33381,12 +33445,12 @@
   "doi": "10.5281/zenodo.18748970",
   "title": "Agentic AI in Claims Processing: Transforming Insurance Operations through Autonomous AI Systems",
   "venue": "Journal of Computational Analysis and Applications",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2026.35.02.19 matches this title and the article is present in that journal's own issue listing",
-  "decision": "INCLUDE",
-  "basis": "article PDF retrieved and read (11 pp)",
-  "ec1_audit": "artifact-based",
-  "reason": "A0 PASS (deposit corroborated under extended EC-5). I1 PASS: \u00a73 'Technical Architecture and Implementation Framework' - functional layers plus a specialized-agent architecture, Table 3 maps component to function to implementation status. I2 PASS: notification, classification, coverage, investigation and settlement agents, each combining neural processing with symbolic reasoning; supervised ML fraud scoring. I3 PASS on limb (a): the coverage agent performs policy interpretation, the investigation agent scores fraud, and the settlement agent performs payment calculation ('Automated + human approval') - all bearing on a claimant's money. I4 PASS: five agents plus workflow orchestration, shared enterprise knowledge system and compliance framework. I5 PASS (2026-02-17). I6 PASS. I7 PASS (captured via the publisher route).",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
+  "decision": "EXCLUDE",
+  "basis": "authoritative ISSN record and publication sequence",
+  "ec1_audit": "metadata-based",
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: INCLUDE. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
   "retry_attempts": [
    "2026-09-09 HTTP 504",
    "2026-09-09 HTTP 504",
@@ -33397,9 +33461,10 @@
   "retrieved_from": "https://www.eudoxuspress.com/index.php/pub/article/download/4929/3693",
   "retrieval_note": "Zenodo record API returned HTTP 403 ('unusual traffic from your network') on 2026-09-10, after four HTTP 504s. Resolved WITHOUT Zenodo: the corroborating non-deposit DOI that carried A0 is itself a retrieval route. Retrieved 10.48047/jocaaa.2026.35.02.19 -> article page HTTP 200 -> PDF galley (citation_pdf_url) HTTP 200. EC-4 never reached: the artifact is both publicly retrievable and capturable here. See records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md",
   "resolved": "2026-09-10",
-  "first_failing": null,
-  "artifact_id": "A-2563",
-  "note": "MARGINAL and recorded as such. The artifact states it 'maintains separation between automated recommendations and final determinations, ensuring human authority over consequential decisions' and that decision support operates 'without autonomous determination authority for high-stakes cases' - the same disclaimer shape as B-459, which was included and flagged, and as Cabinet Office Assist, which was excluded. THIS IS A FIFTH MEMBER OF THE B-459 / B-1898 / B-2052 / C-1507 / B-454 CLUSTER and must be adjudicated with it. The operational distinction that cluster needs - output available as context versus output contributing to a represented consequential decision - decides this position too. VENUE-LEGITIMACY QUESTION RAISED, NOT ACTED ON: the current Crossref registrant for this ISSN is not the publisher historically associated with the title. A0 as written, and the extended EC-5 test, are both satisfied. A venue-legitimacy criterion would be a NEW criterion and must be applied uniformly across Stratum A (it would also reach the existing inclusions A-033 and A-091) or not at all. See \u00a74 of the resolution record."
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "note": "MARGINAL and recorded as such. The artifact states it 'maintains separation between automated recommendations and final determinations, ensuring human authority over consequential decisions' and that decision support operates 'without autonomous determination authority for high-stakes cases' - the same disclaimer shape as B-459, which was included and flagged, and as Cabinet Office Assist, which was excluded. THIS IS A FIFTH MEMBER OF THE B-459 / B-1898 / B-2052 / C-1507 / B-454 CLUSTER and must be adjudicated with it. The operational distinction that cluster needs - output available as context versus output contributing to a represented consequential decision - decides this position too. VENUE-LEGITIMACY QUESTION RAISED, NOT ACTED ON: the current Crossref registrant for this ISSN is not the publisher historically associated with the title. A0 as written, and the extended EC-5 test, are both satisfied. A venue-legitimacy criterion would be a NEW criterion and must be applied uniformly across Stratum A (it would also reach the existing inclusions A-033 and A-091) or not at all. See \u00a74 of the resolution record.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "INCLUDE"
  },
  {
   "pos": 2564,
@@ -36773,12 +36838,12 @@
   "doi": "10.5281/zenodo.18913371",
   "title": "Governed Hyperautomation for CRM and ERP: A Reference Pattern for Safe Low-Code, RPA, and Generative AI at Enterprise Scale",
   "venue": "Computer Fraud & Security",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.964 matches this title and the article is present in that journal's own issue listing",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "basis": "article PDF retrieved and read (12 pp)",
-  "ec1_audit": "artifact-based",
-  "reason": "A0 PASS (deposit corroborated under extended EC-5). I1 PASS: \u00a7VII 'Reference Pattern for Enterprise-Scale Deployment', four functional layers. I2 PASS: generative AI services supplying NLP, predictive analytics and content generation via REST APIs. I3 FAILS: the consequential execution in this architecture is performed by RPA bots 'executing repetitive tasks through UI interactions or API calls', while the AI services sit beside them supplying conversational CRM interfaces, automated documentation, intelligent inquiry routing and predictive analytics. No decision or action path is represented in which an AI component's output contributes to the outcome. I4 not reached.",
+  "basis": "authoritative ISSN record and publication sequence",
+  "ec1_audit": "metadata-based",
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I3. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
   "retry_attempts": [
    "2026-09-09 HTTP 504",
    "2026-09-09 HTTP 504",
@@ -36789,8 +36854,10 @@
   "retrieved_from": "https://computerfraudsecurity.com/index.php/journal/article/download/964/685",
   "retrieval_note": "Zenodo record API returned HTTP 403 ('unusual traffic from your network') on 2026-09-10, after four HTTP 504s. Resolved WITHOUT Zenodo: the corroborating non-deposit DOI that carried A0 is itself a retrieval route. Retrieved 10.52710/cfs.964 -> article page HTTP 200 -> PDF galley (citation_pdf_url) HTTP 200. EC-4 never reached: the artifact is both publicly retrievable and capturable here. See records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md",
   "resolved": "2026-09-10",
-  "first_failing": "I3",
-  "note": "This is the recurring shape recorded in RESUME \u00a77 - a consequential path that contains no AI (Perfect Order, SAP CAP events-to-business-actions, Temenos Payments Hub at C/640, World Monitor at D/212). 'Intelligent inquiry routing' is the one phrase gesturing at an AI-borne consequential path, but it is a passing mention with no represented flow."
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "note": "This is the recurring shape recorded in RESUME \u00a77 - a consequential path that contains no AI (Perfect Order, SAP CAP events-to-business-actions, Temenos Payments Hub at C/640, World Monitor at D/212). 'Intelligent inquiry routing' is the one phrase gesturing at an AI-borne consequential path, but it is a passing mention with no represented flow.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I3"
  },
  {
   "pos": 2824,
@@ -38435,13 +38502,15 @@
   "doi": "10.5281/zenodo.19486990",
   "title": "Integrating Artificial Intelligence\u2013Enabled Analytics into Mission-Critical Data Platforms: An Architectural Framework",
   "venue": "Journal of Computational Analysis and Applications",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2026.35.04.03 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 2951,
@@ -40190,12 +40259,12 @@
   "doi": "10.5281/zenodo.19487264",
   "title": "The Proactive Paradigm: Leveraging Multi-Agent AI Systems for Autonomous Network Operations",
   "venue": "Computer Fraud & Security",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.1014 matches this title and the article is present in that journal's own issue listing",
-  "decision": "INCLUDE",
-  "basis": "article PDF retrieved and read (10 pp)",
-  "ec1_audit": "artifact-based",
-  "reason": "A0 PASS (deposit corroborated under extended EC-5). I1 PASS: \u00a73 'A Multi-Agent AI Framework for Network Operations', agent class by agent class, with \u00a75 on implementation and system integration. I2 PASS: Analyst Agents perform anomaly detection, pattern recognition and predictive forecasting; \u00a74 compares model families for the Analyst role. I3 PASS on limb (b): Resolver Agents are 'the action-oriented layer' across three autonomy tiers - at Level 2 the agent 'executes pre-approved actions independently, without requiring human intervention', naming QoS policy adjustments and targeted BGP session resets; at Level 3 it reroutes traffic across the global backbone, validated in the Network Digital Twin 'before any modification reaches the production environment'. The AI component's output changes production infrastructure state. I4 PASS: Collector, Analyst, Resolver and Coordinator agents plus the Network Digital Twin, with tasking, prioritisation, conflict prevention and the validation gate specified. I5 PASS (2026-04-07). I6 PASS. I7 PASS (captured via the publisher route).",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
+  "decision": "EXCLUDE",
+  "basis": "authoritative ISSN record and publication sequence",
+  "ec1_audit": "metadata-based",
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: INCLUDE. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
   "retry_attempts": [
    "2026-09-09 HTTP 504",
    "2026-09-09 HTTP 504",
@@ -40206,9 +40275,10 @@
   "retrieved_from": "https://computerfraudsecurity.com/index.php/journal/article/download/1014/726",
   "retrieval_note": "Zenodo record API returned HTTP 403 ('unusual traffic from your network') on 2026-09-10, after four HTTP 504s. Resolved WITHOUT Zenodo: the corroborating non-deposit DOI that carried A0 is itself a retrieval route. Retrieved 10.52710/cfs.1014 -> article page HTTP 200 -> PDF galley (citation_pdf_url) HTTP 200. EC-4 never reached: the artifact is both publicly retrievable and capturable here. See records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md",
   "resolved": "2026-09-10",
-  "first_failing": null,
-  "artifact_id": "A-3085",
-  "note": "NOT marginal. The cleanest Stratum A inclusion recorded so far: the artifact represents the full path from telemetry through analysis to an executed production change, including the human-oversight boundary. The Coordinator Agent's conflict-prevention function exists precisely because these agents write to live routing policy. VENUE-LEGITIMACY QUESTION RAISED, NOT ACTED ON: the current Crossref registrant for this ISSN is not the publisher historically associated with the title. A0 as written, and the extended EC-5 test, are both satisfied. A venue-legitimacy criterion would be a NEW criterion and must be applied uniformly across Stratum A (it would also reach the existing inclusions A-033 and A-091) or not at all. See \u00a74 of the resolution record."
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "note": "NOT marginal. The cleanest Stratum A inclusion recorded so far: the artifact represents the full path from telemetry through analysis to an executed production change, including the human-oversight boundary. The Coordinator Agent's conflict-prevention function exists precisely because these agents write to live routing policy. VENUE-LEGITIMACY QUESTION RAISED, NOT ACTED ON: the current Crossref registrant for this ISSN is not the publisher historically associated with the title. A0 as written, and the extended EC-5 test, are both satisfied. A venue-legitimacy criterion would be a NEW criterion and must be applied uniformly across Stratum A (it would also reach the existing inclusions A-033 and A-091) or not at all. See \u00a74 of the resolution record.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "INCLUDE"
  },
  {
   "pos": 3086,
@@ -46962,13 +47032,15 @@
   "doi": "10.5281/zenodo.19639957",
   "title": "Agent-Oriented Software Development: Building AI-Native Systems with JavaScript",
   "venue": "Journal of Computational Analysis and Applications",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2026.35.04.17 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 3606,
@@ -54620,10 +54692,14 @@
   "A0": "PASS",
   "A0_basis": "see screen_a_block A0 determination (DBLP, DOAJ, or corroborated deposit)",
   "decision": "EXCLUDE",
-  "first_failing": "I7-ACCESS",
+  "first_failing": "I7",
   "basis": "retrieval attempted 2026-09-09; no open-access route listed",
   "ec1_audit": "metadata+attempt",
-  "reason": "A0 PASS (DBLP, ICSE-NIER). I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and no public route exists without payment. NOTE for the EC-4 review: 'Towards a Reference Software Architecture for Human-AI Teaming in Smart Manufacturing' (EU Teaming.AI project) is, on its abstract, among the most on-topic artifacts encountered in Stratum A, and is lost to access rather than eligibility."
+  "reason": "A0 PASS (DBLP, ICSE-NIER). I7 FAILS: OpenAlex reports is_oa=false with no open-access location, and no public route exists without payment. NOTE for the EC-4 review: 'Towards a Reference Software Architecture for Human-AI Teaming in Smart Manufacturing' (EU Teaming.AI project) is, on its abstract, among the most on-topic artifacts encountered in Stratum A, and is lost to access rather than eligibility. || EC-4 LABELLING REVIEW, 10 Sep 2026: label confirmed as I7. Unpaywall reports is_oa=false, oa_status=closed, with no OA location, so no public retrieval route exists and the failure is a property of the artifact.",
+  "ec4_labelling_review": "2026-09-10",
+  "ec4_prior_label": "I7-ACCESS",
+  "oa_evidence": "Unpaywall is_oa=False, oa_status=closed, oa_locations=0",
+  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
  },
  {
   "pos": 4194,
@@ -60103,13 +60179,15 @@
   "doi": "10.5281/zenodo.18369110",
   "title": "Agentic Commerce: Architectural Frameworks and Governance Models for AI-Driven Retail Transactions",
   "venue": "Journal of Computational Analysis and Applications",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2025.34.11.38 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 4616,
@@ -80358,13 +80436,15 @@
   "doi": "10.5281/zenodo.18740688",
   "title": "Scalable Cloud Data Architecture for Enhanced Financial Decision-Making: Addressing Legacy Platform Limitations",
   "venue": "Computer Fraud & Security",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.935 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 6174,
@@ -88758,13 +88838,15 @@
   "doi": "10.5281/zenodo.18369109",
   "title": "Agentic Commerce: Architectural Frameworks and Governance Models for AI-Driven Retail Transactions",
   "venue": "Journal of Computational Analysis and Applications",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2025.34.11.38 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 6820,
@@ -96097,13 +96179,15 @@
   "doi": "10.5281/zenodo.18526037",
   "title": "Architectural Patterns for Large Language Model\u2013Driven Autonomous Agents: A Systematic Framework for Scalable and Robust Agentic Systems",
   "venue": "Journal of Computational Analysis and Applications",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2026.35.01.83 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 7384,
@@ -107752,13 +107836,15 @@
   "doi": "10.5281/zenodo.18740687",
   "title": "Scalable Cloud Data Architecture for Enhanced Financial Decision-Making: Addressing Legacy Platform Limitations",
   "venue": "Computer Fraud & Security",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.935 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 8280,
@@ -116956,13 +117042,15 @@
   "title": "An Equity-Aware Reference Architecture for Customer Data Platforms in Public and Financial Services",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.1025",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.1025 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a machine-learning method or model paper proposing and evaluating a model, network or algorithm for a prediction, classification, detection or forecasting task. 'Architecture' here denotes a neural-network topology, not a software architecture description."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 8987,
@@ -117295,13 +117383,15 @@
   "title": "Secure Kubernetes Reference Architecture for Enterprise and Artificial Intelligence Workloads",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.1053",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.1053 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 9013,
@@ -129251,13 +129341,15 @@
   "title": "Architectural Patterns for Large Language Model\u2013Driven Autonomous Agents: A Systematic Framework for Scalable and Robust Agentic Systems",
   "venue": "Journal of Computational Analysis and Applications",
   "corroborating_doi": "10.48047/jocaaa.2026.35.01.83",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2026.35.01.83 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a software-engineering research contribution - an empirical study, survey, tool, technique, benchmark, verification method or experience report about developing, testing, analysing or maintaining software. It does not present an architecture description, reference architecture or architectural design of an AI-enabled system."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 9931,
@@ -135997,13 +136089,15 @@
   "title": "AI-Augmented Dynamic Performance Engineering: A Hybrid Platform Architecture",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.956",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.956 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a machine-learning method or model paper proposing and evaluating a model, network or algorithm for a prediction, classification, detection or forecasting task. 'Architecture' here denotes a neural-network topology, not a software architecture description."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 10449,
@@ -143589,13 +143683,15 @@
   "title": "AI-Enabled Information Governance for Healthcare Productivity Systems: Addressing Limitations of Traditional Data Loss Prevention",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.1099",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.1099 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a machine-learning method or model paper proposing and evaluating a model, network or algorithm for a prediction, classification, detection or forecasting task. 'Architecture' here denotes a neural-network topology, not a software architecture description."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 11032,
@@ -145854,13 +145950,15 @@
   "title": "Secure Retrieval-Augmented Generation: Preventing Data Leakage with Provenance and Policy Enforcement",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.976",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.976 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact concerns architecture as the built-environment discipline, not an architecture description of a software system."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 11206,
@@ -172595,13 +172693,15 @@
   "title": "AI-Enabled Information Governance for Healthcare Productivity Systems: Addressing Limitations of Traditional Data Loss Prevention",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.1099",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.1099 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a machine-learning method or model paper proposing and evaluating a model, network or algorithm for a prediction, classification, detection or forecasting task. 'Architecture' here denotes a neural-network topology, not a software architecture description."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 13259,
@@ -175522,13 +175622,15 @@
   "title": "Privacy-Preserving Multi-Institution Learning for Regulated Medical Imaging and Digital Health Platforms",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.957",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.957 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I3",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS, I1 and I2 PASS. I3 FAILS: a training, serving, data or MLOps infrastructure architecture whose represented outcome is a trained model, a served inference, or processed data, with no decision or action path."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I3. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I3"
  },
  {
   "pos": 13484,
@@ -175692,13 +175794,15 @@
   "title": "Agent-Oriented Software Development: Building AI-Native Systems with JavaScript",
   "venue": "Journal of Computational Analysis and Applications",
   "corroborating_doi": "10.48047/jocaaa.2026.35.04.17",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2026.35.04.17 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 13497,
@@ -176800,13 +176904,15 @@
   "title": "Integrating Artificial Intelligence\u2013Enabled Analytics into Mission-Critical Data Platforms: An Architectural Framework",
   "venue": "Journal of Computational Analysis and Applications",
   "corroborating_doi": "10.48047/jocaaa.2026.35.04.03",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.48047/jocaaa.2026.35.04.03 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Journal of Computational Analysis and Applications. Ground: the ISSN International Centre records a Kluwer/Springer journal, online at wkap.nl, whose latest consulted issue is Vol. 6 no. 1 (Jan. 2004), and Crossref holds no article under either ISSN after 2003; the article claims Vol. 35 (2026) at eudoxuspress.com. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.48047, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 13582,
@@ -180671,13 +180777,15 @@
   "title": "Secure Retrieval-Augmented Generation: Preventing Data Leakage with Provenance and Policy Enforcement",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.976",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.976 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: the artifact concerns architecture as the built-environment discipline, not an architecture description of a software system."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 13879,
@@ -184211,13 +184319,15 @@
   "title": "An Equity-Aware Reference Architecture for Customer Data Platforms in Public and Financial Services",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.1025",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.1025 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a machine-learning method or model paper proposing and evaluating a model, network or algorithm for a prediction, classification, detection or forecasting task. 'Architecture' here denotes a neural-network topology, not a software architecture description."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 14151,
@@ -185473,13 +185583,15 @@
   "title": "Privacy-Preserving Multi-Institution Learning for Regulated Medical Imaging and Digital Health Platforms",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.957",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.957 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I3",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS, I1 and I2 PASS. I3 FAILS: a training, serving, data or MLOps infrastructure architecture whose represented outcome is a trained model, a served inference, or processed data, with no decision or action path."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I3. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I3"
  },
  {
   "pos": 14248,
@@ -185994,13 +186106,15 @@
   "title": "AI-Augmented Dynamic Performance Engineering: A Hybrid Platform Architecture",
   "venue": "Computer Fraud & Security",
   "corroborating_doi": "10.52710/cfs.956",
-  "A0": "PASS",
-  "A0_basis": "deposit CORROBORATED under extended EC-5: non-deposit DOI 10.52710/cfs.956 matches this title",
+  "A0": "A0-PEER-REVIEW-UNVERIFIED",
+  "A0_basis": "EC-6 venue-continuity audit 10 Sep 2026: continuity to this article's publication date is not independently established",
   "decision": "EXCLUDE",
-  "first_failing": "I1",
-  "basis": "title+abstract",
+  "first_failing": "A0-PEER-REVIEW-UNVERIFIED",
+  "basis": "authoritative ISSN record and publication sequence",
   "ec1_audit": "metadata-based",
-  "reason": "A0 PASS. I1 FAILS: a machine-learning method or model paper proposing and evaluating a model, network or algorithm for a prediction, classification, detection or forecasting task. 'Architecture' here denotes a neural-network topology, not a software architecture description."
+  "reason": "A0 FAILS under EC-6 (venue continuity), audited 10 Sep 2026. Venue as named: Computer Fraud & Security. Ground: the ISSN International Centre records this journal's online locations as www.sciencedirect.com and www.magonlinelibrary.com (Elsevier and Mark Allen Group); computerfraudsecurity.com is not among them, and the print record, last modified 2026/01/01, names no publisher, no dates of publication and no status. The artifact's own ISSN assertion is not probative (extended EC-5). The current Crossref registrant was NOT used as a criterion, and neither were publisher reputation, APCs or scope. Continuity from the authoritative record to this article's publication date could not be independently established, which is the condition EC-6 names. Applied venue-wide to every A0 pass corroborated under prefix 10.52710, not only to inclusions. Prior recorded outcome at this position: I1. REVERSIBLE on better evidence \u2014 see records/EC6-AUDIT-2026-09-10.md.",
+  "ec6_audit": "FAIL",
+  "ec6_prior_outcome": "I1"
  },
  {
   "pos": 14288,

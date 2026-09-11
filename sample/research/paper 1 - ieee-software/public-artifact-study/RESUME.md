@@ -31,81 +31,67 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State — **Stratum A screening frame exhausted; final eligibility unresolved pending pre-specified capture-failure resolution and adjudication.** A 9 (provisional), C 12/12, B 8/8, D 1/8; operational count 30.
+## 2. State — **CORPUS FROZEN 10 September 2026. Achieved N = 28 against a planned floor of 30.**
 
-> **Say it that way, and not "screening complete".** The frame was exhausted at position 14,683.
-> The 35 capture failures are **not** a continuation of sequential frame screening — they are
-> already-encountered execution cases awaiting resolution. **The manuscript must never say Stratum A
-> screening continued after frame exhaustion, because it did not.**
+`records/CORPUS_FROZEN.json` · A 7 / B 8 / C 12 / D 1 · **shortfall of 2, reported and never topped up.**
 
-| Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
-|---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **14,683 — FRAME EXHAUSTED** | **9** | — |
-| B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
-| C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
-| D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
+| Stratum | Frame | Screened | In corpus | Stop |
+|---|--:|--:|--:|---|
+| A | 14,683 | **14,683** | **7** | frame exhausted — never reached its target of 12 |
+| B | 8,025 | 2,052 | 8 | quota met |
+| C | 4,996 | 766 | 12 | quota met |
+| D | 361 | 361 | 1 | frame exhausted — floor 6, shortfall |
 
-All eight hashes were re-verified on 10 Sep 2026 and match.
+**The shortfall is reported, not repaired.** `records/prospective-note-2026-09-09-corpus-floor-reporting.md`
+fixed this posture on 9 Sep, before anyone knew the result: the corpus is not supplemented, criteria
+are not relaxed, exclusions are not reconsidered to reach the floor, and claims are calibrated to
+the achieved corpus. **28 is the number the paper reports.**
 
-Stratum A's canonical frame is `searches/stratum-A/stratum-A-frame-doi-governs.json` (Reading B,
-per A-8). Verify all eight hashes on resume before doing anything.
+### What was executed after the frame was exhausted, in the author's fixed order
 
-> ### A-013 REMOVED FROM THE CORPUS — resolved 9 Sep 2026
->
-> **A-013 failed A0 on corroboration and is no longer an inclusion.** Its A0 pass rested on the
-> Zenodo deposit asserting *South African Computer Journal* 38(2):22-33 — depositor-supplied
-> metadata Zenodo does not verify. Corroboration failed: genuine SACJ articles carry DOI prefix
-> `10.18489` and no such DOI matches this title in OpenAlex or Crossref; Crossref's complete SACJ
-> record shows volume 38 **issue 1** but no issue 2; and the deposit sits in a bulk pattern of
-> consecutive duplicate Zenodo DOIs asserting SACJ. Re-recorded `EXCLUDE` /
-> `A0-PEER-REVIEW-UNVERIFIED`. **Corpus 24 → 23; Stratum A 3 → 2.** Full evidence:
-> `records/PROVENANCE-QUERY-A013.md`.
->
-> *(An earlier note here said "there is no volume 38". That was wrong — SACJ does have a volume 38;
-> the `sacj.cs.uct.ac.za` OJS site is simply stale at Vol. 35 No. 1 (2023). The corroboration fails
-> for the stronger reason above.)*
->
-> ### EC-5 IS EXTENDED BY THAT RECORD — applies from position 451
->
-> **Where A0 rests on a deposit asserting a journal publication, corroborate the assertion against
-> the publication record** — a matching DOI under the journal's own prefix, or the article in the
-> journal's issue listing. EC-5's artifact-level marker test (ISSN, venue DOI, Received/Accepted
-> dates) is read off a document the depositor produced and cannot by itself establish that the
-> named venue published the work.
+1. **Manual retrieval pass (automated portion).** 1 of 35 retrieved — position 597, from PubMed
+   Central, identity verified, staged, hashed, screened: **EXCLUDE at I3** under EC-7 Rule 1.
+   `records/RETRIEVAL-PASS-2026-09-10.md`.
+2. **EC-4 labelling review** across **all 15** `I7-ACCESS` cases together: 12 confirmed `I7`
+   (is_oa=false, no OA location), 3 relabelled `S6.5-CAPTURE-FAILURE` (positions 8, 27, 31).
+3. **EC-6 venue-continuity audit.** `records/EC6-AUDIT-2026-09-10.md`. Four inclusions cleared
+   (A-033, A-2515, A-091, A-7778); **two failed and left the corpus — A-2563 and A-3085**. Applied
+   venue-wide, relabelling 25 positions in all, not only the two inclusions.
+4. **EC-7 adjudication**, one table per cluster. `records/EC7-ADJUDICATION-2026-09-10.md`.
+   **Every prior decision upheld; no corpus change.**
+5. **A-13819 vs POS 6662 I1 adjudication.** Both upheld.
+6. **Corpus frozen.** `records/CORPUS_FROZEN.json`, `records/stratum-A-freeze.json`.
+7. **A-15 validation draw executed** — 82 of 18,342 decisions, seed 20260906, frozen script hash
+   unchanged before and after. `records/A15-VALIDATION-DRAW-2026-09-10.md`.
 
-> ### ▶ NEXT ACTION — the frame is exhausted; resolve the open execution cases, then adjudicate.
+> ### ▶ NEXT ACTION — the corpus is frozen; the empirical study begins.
 >
-> `verify_logs.py` exits 0; A is contiguous 1..14683 with **zero pendings**; all nine current
-> inclusions are captured in `corpus/` with SHA-256 and manifests. **Do not reopen any stratum, and
-> do not add methodological machinery** unless retrieval or adjudication exposes an actual defect —
-> the protocol has accumulated enough safeguards (author, 10 Sep 2026).
+> 1. **Human screening validation (A-15).** Judge `human-validation/HUMAN_SCREENING_CHECK.xlsx`
+>    **without opening `validation_key.json`**, then compare.
+> 2. **A-13 reconstruction draw** — up to two artifacts per stratum, freed slots reallocated by
+>    descending eligible stratum size, seed 20260906. Compute the allocation at draw time against
+>    the frozen corpus (A 7 / B 8 / C 12 / D 1), not against the old A=2,B=2,C=3,D=1 figure.
+> 3. **R1–R5 coding** → reconstruction → 14-day washout recode → fragmentation/coverage analysis
+>    → JSS rewrite.
 >
-> **Order fixed by the author. Do not reorder. Do not compute N until every step before it is done.**
->
-> 1. **Manual retrieval of all 35**, queue `records/CAPTURE-FAILURES-TO-RETRIEVE.md`. Strict
->    position order, no triage, no eligibility impression recorded. Automated routes exhausted
->    (71 attempts, 16 hosts, 0 PDFs) — needs a browser, and a library login where available
->    (logged as a route class distinct from public OA).
-> 2. **Identity + hash of successful captures.** Stage to `retrieval-staging/<pos>/`, hash on
->    arrival, establish identity against the DOI and publication record.
-> 3. **Frozen-criteria screening of successful captures** — A0 → I1 … X3, per EC-1/4/5/6/7.
->    **Without looking at the corpus count.**
-> 4. **EC-6 venue-continuity audit**, position order, over every A inclusion and questionable A0
->    pass. Six of the nine are in scope. Failures leave even if A then falls below its floor.
-> 5. **EC-7 adjudication of the two marginal clusters, IN ONE TABLE**:
->    `case | AI output | represented use | downstream decision/action | consequence | exact evidence
->    (quoted) | I3 result`.
-> 6. **A-13819 vs POS 6662 — the I1 adjudication.** Re-decide the two expository-leaning cases
->    together.
-> 7. **Resolve the final Stratum A inclusion set** (and write `records/stratum-A-freeze.json` here,
->    recording **frame exhaustion at 14,683**, not a quota stop — there is no separate "close A"
->    step before the audits, because the audits are what settle the set).
-> 8. **Calculate achieved N.** Only here.
-> 9. **Corpus freeze — `CORPUS_FROZEN.json`.**
-> 10. **A-15 human-validation draw** (`human-validation/draw_validation_sample.py`).
->
-> **No R1–R5 coding before that freeze.** Then: A-13 reconstruction draw → R1–R5 coding →
-> reconstruction → 14-day washout recode → fragmentation/coverage analysis → JSS rewrite.
+> **Everything to date is corpus construction.** The analytical evidence starts at step 1. The
+> question the study actually answers is not that architecture artifacts are hard to find, but
+> whether independently authored architecture descriptions make **contributors, evidence,
+> authority, containment/control, accountability and reconstructability** explicit, or leave them
+> implicit and fragmented.
+
+### Still outstanding, and honest about it
+
+- **37 `S6.5-CAPTURE-FAILURE` positions remain unretrieved** and are **UNKNOWN with respect to
+  I1–I6**. Queue: `records/CAPTURE-FAILURES-TO-RETRIEVE.md` (the older
+  `human-validation/CAPTURE-FAILURES-TO-RETRIEVE.md`, written for the then-12, is marked
+  superseded). Three route classes are exhausted from here — automated HTTP, server-side fetch, and
+  repository-specific routes including a full PMC sweep. **They need a browser and, for the closed
+  portion, institutional access.** If any are later retrieved they could only **add** to the corpus,
+  and the freeze would have to be reopened explicitly and recorded.
+- **A-6889 and A-12553 are author/arXiv copies, not versions of record.** Compare by hand.
+- **A-2563 and A-3085 are reversible** on authoritative evidence of publisher continuity; files kept
+  under `corpus-removed/`.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
@@ -146,7 +132,15 @@ EC-4's terminal capture-failure rule was therefore never reached. Outcome: **251
 Records: `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md` (route, A0, venue question) and
 `records/PENDING-FIVE-assessment-2026-09-10.md` (gate by gate).
 
-**⚠ 35 `S6.5-CAPTURE-FAILURE` positions — step 1, a RETRIEVAL-ORDER-BLINDED (NON-TRIAGE) pass.**
+**⚠ 34 `S6.5-CAPTURE-FAILURE` positions remain — step 1 partly done. See `records/RETRIEVAL-PASS-2026-09-10.md`.**
+
+**Automated portion done 10 Sep 2026: 1 of 35 retrieved.** Position **597** came back from PubMed
+Central (identity verified), was staged, hashed and screened — **EXCLUDE at I3** under EC-7 Rule 1.
+**34 remain.** Three route classes were attempted uniformly and all are exhausted: automated HTTP
+(71 attempts, 16 hosts), server-side fetch from different infrastructure (every dominant blocking
+host still refuses), and repository-specific routes including a full PubMed Central sweep of all 35
+DOIs — only one had a PMC copy. **What remains needs a real browser session and, for the closed
+portion, institutional access.**
 
 **The work queue is `records/CAPTURE-FAILURES-TO-RETRIEVE.md`.** Work from that file, in strict
 screening-position order, with no triage, and record **no eligibility impression** during retrieval.
