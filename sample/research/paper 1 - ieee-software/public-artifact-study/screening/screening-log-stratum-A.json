@@ -437,14 +437,19 @@
   "A0": "PASS",
   "A0_basis": "Information and Software Technology",
   "decision": "EXCLUDE",
-  "first_failing": "S6.5-CAPTURE-FAILURE",
-  "basis": "retrieval attempt",
-  "reason": "Elsevier redirect page only (2,701 bytes); full text behind ScienceDirect paywall. Records THIS STUDY'S access, not public availability. || EC-4 LABELLING REVIEW, 10 Sep 2026: relabelled from I7-ACCESS to S6.5-CAPTURE-FAILURE. I7 PASSES - Unpaywall reports is_oa=true (hybrid, 4 OA location(s)), so the artifact is publicly retrievable and the failure is this environment's, not the artifact's. Added to the manual-retrieval hand-off list.",
+  "first_failing": "I1",
+  "basis": "author version retrieved and read (61 pp, arXiv 2504.18602)",
+  "reason": "RESOLVED under Amendment A-18 Part 2: previously S6.5-CAPTURE-FAILURE, now retrieved by a route class the A-16 audit demonstrated \u2014 Semantic Scholar's openAccessPdf, which surfaces an arXiv copy where Unpaywall reports the record closed. A0 PASS (Information and Software Technology, DBLP-indexed). I1 FAILS: the artifact 'reports empirical qualitative research on the development and governance of the Beckn Protocol', applying 'a case study approach, combining interviews with core members of the Beckn community', with a Research Method section, a Trustworthiness subsection and an interview guideline appendix. It is an empirical study of how a protocol community evolves and governs, not an architecture description of an AI-enabled system. \u00a72.1 'Key Architectural Characteristics' describes Beckn but is background to the empirical contribution. I2 would also fail \u2014 Beckn is a decentralised commerce protocol with no AI component. I2-I7 not reached.",
   "retrieval": "doi.org/10.1016/j.infsof.2026.108016 -> redirect, no full text",
   "ec4_labelling_review": "2026-09-10",
   "ec4_prior_label": "I7-ACCESS",
   "oa_evidence": "Unpaywall is_oa=True, oa_status=hybrid, oa_locations=4",
-  "note": "Reviewed as part of the uniform EC-4 labelling pass applied to ALL 15 I7-ACCESS cases together after Stratum A closed, per RESUME \u00a75.1 and EC-4 - never selectively, and after the stratum could no longer be influenced by it."
+  "note": "Captured copy is the author's arXiv version, not the version of record \u2014 same caveat as A-6889. Immaterial here, since the artifact is excluded at I1.",
+  "a18_prior_outcome": "S6.5-CAPTURE-FAILURE",
+  "ec1_audit": "artifact-based",
+  "a18_resolved": "2026-09-10",
+  "retrieved_from": "https://arxiv.org/pdf/2504.18602",
+  "sha256": "32aa7575c052fc367c16295aa297142dc57b30331b3aeb79b99566f299a8f87b"
  },
  {
   "pos": 28,
