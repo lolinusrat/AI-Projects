@@ -68,27 +68,36 @@ per A-8). Verify all eight hashes on resume before doing anything.
 > dates) is read off a document the depositor produced and cannot by itself establish that the
 > named venue published the work.
 
-> ### ▶ NEXT ACTION — SCREENING IS FINISHED. Run the author's fixed audit sequence.
+> ### ▶ NEXT ACTION — SCREENING IS FINISHED. Run the author's fixed sequence.
 >
 > `verify_logs.py` exits 0; A is contiguous 1..14683 with **zero pendings**; all nine inclusions are
 > captured in `corpus/` with SHA-256 and manifests. **Do not reopen any stratum.**
 >
-> The sequence, fixed by the author on 10 Sep 2026 and not to be reordered:
+> **Order fixed by the author 10 Sep 2026. Do not reorder, and do not compute the achieved N until
+> every step before it is finished.**
 >
-> 1. **Resolve the 20 `S6.5-CAPTURE-FAILURE` positions uniformly** (list in §2 below). Retrieve by
->    hand in a browser, in screening-position order, without reference to apparent relevance.
-> 2. **Close Stratum A** formally — write `records/stratum-A-freeze.json` on the model of
->    `stratum-C-freeze.json`, recording frame exhaustion at 14,683 rather than a quota stop.
-> 3. **EC-6 venue-continuity audit** over every A inclusion and every questionable A0 pass, in
->    position order. Six of the nine inclusions are in scope. Articles that fail leave the corpus
->    even if A then falls below its floor.
-> 4. **EC-7 adjudication of the two marginal clusters, IN ONE TABLE**, columns:
+> 1. **35-artifact manual retrieval pass — BLINDED.** Queue:
+>    `records/CAPTURE-FAILURES-TO-RETRIEVE.md`. Strict position order, no triage, no eligibility
+>    impressions recorded. Automated routes are exhausted (71 attempts, 0 PDFs); needs a browser.
+> 2. **Screen the successful retrievals** under the frozen A criteria — **without looking at the
+>    corpus count.** Stage into `retrieval-staging/<pos>/`, hash on arrival.
+> 3. **Close Stratum A formally** — `records/stratum-A-freeze.json`, on the model of
+>    `stratum-C-freeze.json`, recording **frame exhaustion at 14,683**, not a quota stop.
+> 4. **EC-6 venue-continuity audit** over every A inclusion and every questionable A0 pass, in
+>    position order. Six of the nine inclusions are in scope. Failures leave the corpus even if A
+>    then falls below its floor.
+> 5. **EC-7 adjudication of the two marginal clusters, IN ONE TABLE**, columns:
 >    `case | AI output | represented use | downstream decision/action | consequence | exact evidence
 >    (quoted) | I3 result`.
-> 5. **Only then** compute the achieved corpus size.
+> 6. **A-13819 vs POS 6662 — the I1 adjudication.** Both are expository-leaning architecture
+>    papers; one was retained under A-8, the other excluded at I1. Re-decide them together.
+> 7. **Recompute the achieved corpus size.** Only here.
+> 8. **Freeze `CORPUS_FROZEN.json`.**
+> 9. **Run the A-15 human-validation draw** (`human-validation/draw_validation_sample.py`; design
+>    frozen, sample not yet drawn).
 >
-> Then: freeze the corpus -> draw the 8 reconstruction artifacts under A-13 -> R1-R5 coding ->
-> reconstruction -> 14-day washout recode -> analysis -> JSS rewrite.
+> **No R1–R5 coding before that freeze** (author, 10 Sep 2026). Then: draw the 8 reconstruction
+> artifacts under A-13 → coding → reconstruction → 14-day washout recode → analysis → JSS rewrite.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
@@ -129,28 +138,32 @@ EC-4's terminal capture-failure rule was therefore never reached. Outcome: **251
 Records: `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md` (route, A0, venue question) and
 `records/PENDING-FIVE-assessment-2026-09-10.md` (gate by gate).
 
-**⚠ 35 `S6.5-CAPTURE-FAILURE` positions — THE HAND-OFF LIST. Step 1 of the audit sequence.**
+**⚠ 35 `S6.5-CAPTURE-FAILURE` positions — step 1 of the audit sequence, and it is a BLINDED pass.**
 
-`32, 50, 78, 85, 92, 188, 209, 453, 597, 887, 1712, 1804, 3761, 3911, 6337, 6917, 7120, 7858, 8171, 8393, 8745, 9581, 9799, 10118, 10464, 10769, 11181, 11273, 11995, 12257, 12305, 12409, 12577, 13103, 14355`
+**The work queue is `records/CAPTURE-FAILURES-TO-RETRIEVE.md`.** Work from that file, in strict
+screening-position order, with no triage: do not read titles to decide which are worth chasing, and
+record **no eligibility impression** during retrieval. Retrieval and eligibility are separate passes
+(author's direction, 10 Sep 2026). All 35 are `is_oa=true`; **I7 passes for every one**. On failure
+the `S6.5-CAPTURE-FAILURE` outcome stays intact — **a browser failure is NOT converted to
+`I7-ACCESS`**, which the protocol nowhere defines as a terminal classification after a manual pass.
 
-All are `is_oa=true` with no route this environment can take; **I7 passes for every one of them**.
-Retrieve them by hand in a browser, **in screening-position order and without reference to apparent
-relevance** — the same discipline EC-4's terminal rule imposes. The blocks encountered were MDPI
-403, SpringerOpen/Springer JS-CSP challenge, Elsevier/ScienceDirect challenge and 403, Wiley 403,
-IEEE empty-202 challenge, ACM 403, epj-conferences 403, HAL Anubis proof-of-work, and Zenodo 403.
+**Automated routes are exhausted.** On 10 Sep 2026 every OA location listed by Unpaywall and
+OpenAlex was attempted for all 35 — 71 route attempts across 16 hosts. **Zero PDFs were obtained**;
+every HTTP 200 returned a bot challenge or a metadata-only landing page. This pass needs a real
+browser, and where available an institutional login (recorded as a distinct route class from public
+OA). Per-position attempt logs are in the queue file.
 
-On their abstracts the likeliest inclusions among them are **11995** ("A reference architecture for
-ethical-aware autonomous systems", JSS), **9581** (software-defined grid protection), **7858** (ML
-detection with automated incident response), **10464** (power T&D reference architecture), **9799**
-(LLM-integrated robotics with safety validation) and **12713** — which is `I7`, not a capture
-failure, but sits directly on the EC-7 Rule 3 boundary and would be worth obtaining another way.
+> **Blinding defect, stated rather than hidden.** The screening log's `note` field for the 20
+> positions recorded on 10 Sep 2026 already carries relevance impressions written during screening,
+> and an earlier version of this paragraph named five of them as "likeliest inclusions". That prose
+> pre-dates the blinding rule and is part of the recorded provenance, so it has not been deleted from
+> the log — but it is removed from here, and appears nowhere in the queue file. **Do not consult
+> those `note` fields until retrieval is complete.**
 
-**Stratum A near-misses worth re-reading during the EC-7 adjudication:** **12820** (TwinArch,
-excluded at I2 — the whole case turns on whether a technology-neutral "Predictor" counts as an AI
-component, and I3(b) would very likely have passed), **13814** (ATLAS-Liver, excluded at I1 as an
-opinion piece despite describing a clinical triage architecture), **12947** (excluded at I6 for
-being written in Ukrainian, despite proposing LLM agents driving admission-control enforcement and
-PCI DSS evidence — the first I6 exclusion in the study), and **6420** (conversational telephony).
+**Stratum A near-misses for the EC-7 adjudication (a separate, later pass — not retrieval):**
+**12820** (TwinArch, excluded at I2), **13814** (ATLAS-Liver, excluded at I1 as an opinion piece),
+**12947** (excluded at I6, the study's first, for being written in Ukrainian) and **6420**
+(conversational telephony).
 
 **Stratum A frame duplication — AUDITED 9 Sep 2026, NOT a defect.** Positions 2543 and 9365 carry
 the same article as position 33 (A-033); 3708 and 3941 are one article deposited twice. A full-frame
