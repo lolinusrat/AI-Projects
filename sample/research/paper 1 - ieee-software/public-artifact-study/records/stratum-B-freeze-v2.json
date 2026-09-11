@@ -1,0 +1,43 @@
+{
+  "stratum": "B",
+  "frozen": "2026-09-11",
+  "supersedes": "records/stratum-B-freeze.json (original stop 2052, later invalidated)",
+  "stop_reason": "QUOTA MET \u2014 eighth eligible artifact at position 2224",
+  "resumed_under": "records/amendment-A18.md (Part 1)",
+  "why_resumed": "B originally stopped at 2052 on reaching eight eligible artifacts. A-17 removed two of those eight at I4 (B-459, B-1586), so under the corrected eligibility state the stopping condition was never satisfied at 2052. Screening resumed at 2053 in the unchanged frozen random order and ran to the eighth eligible artifact. The floor of 6 was explicitly NOT used as a reason to stop.",
+  "frame_size": 8025,
+  "screened": 2224,
+  "stopping_position": 2224,
+  "target": 8,
+  "floor": 6,
+  "cap": 14,
+  "inclusions": 8,
+  "inclusion_ids": [
+    "B-107",
+    "B-1155",
+    "B-1898",
+    "B-1915",
+    "B-2007",
+    "B-2052",
+    "B-2179",
+    "B-2224"
+  ],
+  "added_on_resume": [
+    "B-2179",
+    "B-2224"
+  ],
+  "removed_under_A17": [
+    "B-459",
+    "B-1586"
+  ],
+  "exclusion_profile": {
+    "I1": 2130,
+    "I2": 64,
+    "I3": 18,
+    "I4": 3,
+    "I7": 1
+  },
+  "frame_sha256": "0eabbc4c95376d02 (prefix; re-verified 2026-09-10 before resuming)",
+  "order_sha256": "4ef0bf3ef8923538 (prefix; re-verified 2026-09-10 before resuming)",
+  "notes": "172 further positions screened (2053-2224). Of the six ATRS records encountered: 2179 INCLUDE (One Login genuine presence assurance), 2224 INCLUDE (Salix fraud risk Copilot, MARGINAL), 2070 EXCLUDE I1 (one-off analysis), 2185 EXCLUDE I3 (chatbot), 2206 EXCLUDE I2 (deterministic rules, no ML), 2207 EXCLUDE I4 (architecture field is a bare URL to a diagram that returns HTTP 404)."
+}

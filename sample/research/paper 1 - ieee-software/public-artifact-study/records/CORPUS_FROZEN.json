@@ -1,11 +1,17 @@
 {
-  "freeze_version": "v2 \u2014 final corrected corpus",
-  "frozen": "2026-09-10",
+  "freeze_version": "v3 \u2014 FINAL analytical freeze",
+  "frozen": "2026-09-11",
   "seed": 20260906,
-  "supersedes": "records/CORPUS_FROZEN_v1_pre-audit.json (N=28, preserved unmodified)",
-  "reopened_under": "records/amendment-A17.md",
+  "supersedes": [
+    "records/CORPUS_FROZEN_v1_pre-audit.json (N=28)",
+    "Freeze v2 (N=31, superseded in place)"
+  ],
+  "amendments_applied": [
+    "A-17 corrective adjudication",
+    "A-18 Stratum B resume and Stratum A stop probe"
+  ],
   "protocol_in_force": "public-artifact-study-protocol-v3.7.md",
-  "achieved_corpus_size": 31,
+  "achieved_corpus_size": 33,
   "planned_floor": 30,
   "planned_maximum": 40,
   "floor_met": true,
@@ -17,7 +23,7 @@
       "cap": 14,
       "achieved": 12,
       "stopping_position": 8393,
-      "stop": "QUOTA MET at position 8393 (frame had been screened to 14,683; inclusions beyond 8393 displaced)",
+      "stop": "QUOTA MET at position 8393",
       "artifact_ids": [
         "A-32",
         "A-033",
@@ -37,16 +43,18 @@
       "target": 8,
       "floor": 6,
       "cap": 14,
-      "achieved": 6,
-      "stopping_position": 2052,
-      "stop": "quota met at position 2052, but 2 members later removed under A-17 \u2014 now 6",
+      "achieved": 8,
+      "stopping_position": 2224,
+      "stop": "QUOTA MET at position 2224 (resumed under A-18)",
       "artifact_ids": [
         "B-107",
         "B-1155",
         "B-1898",
         "B-1915",
         "B-2007",
-        "B-2052"
+        "B-2052",
+        "B-2179",
+        "B-2224"
       ]
     },
     "C": {
@@ -55,7 +63,7 @@
       "cap": 14,
       "achieved": 12,
       "stopping_position": 766,
-      "stop": "quota met at position 766",
+      "stop": "QUOTA MET at position 766",
       "artifact_ids": [
         "C-027",
         "C-070",
@@ -77,7 +85,7 @@
       "cap": 14,
       "achieved": 1,
       "stopping_position": 361,
-      "stop": "frame exhausted at 361",
+      "stop": "FRAME EXHAUSTED at 361 \u2014 shortfall against floor 6",
       "artifact_ids": [
         "D-356"
       ]
@@ -95,8 +103,7 @@
           "bytes": 9074192,
           "sha256": "17bf9821c8bc22643fe3c0b17b615476fd1a220438c9098b171d6bea9af82324"
         }
-      },
-      "added_by_A17": true
+      }
     },
     {
       "artifact_id": "A-033",
@@ -109,8 +116,7 @@
           "bytes": 528057,
           "sha256": "43819b039f4250cc169edb680c4ea0198156139fbe330aa8e02379f42ed72dad"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "A-091",
@@ -123,8 +129,7 @@
           "bytes": 805159,
           "sha256": "68d4dc5e1149bc24dc023e24b7cf4dd53ad5aedac5a97c2912e4c1b08735bd50"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "A-1804",
@@ -137,8 +142,7 @@
           "bytes": 25426517,
           "sha256": "9e6466e910f2b992c7fd2f67af6f6bc982774667a13075d3f7d322777ceed950"
         }
-      },
-      "added_by_A17": true
+      }
     },
     {
       "artifact_id": "A-2515",
@@ -151,8 +155,7 @@
           "bytes": 383847,
           "sha256": "bcd0c632006c0ec3713d772308e4a9f51939f6119889931915ff875e9e79dd7c"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "A-6337",
@@ -165,8 +168,7 @@
           "bytes": 1207033,
           "sha256": "9e1ff82a5ad82349e3f412c6ade427876531e463917f77ebba39bad23807c199"
         }
-      },
-      "added_by_A17": true
+      }
     },
     {
       "artifact_id": "A-6889",
@@ -179,8 +181,7 @@
           "bytes": 19980627,
           "sha256": "7e3cb7003a759041e356cfb0fb2c03ef96a0d2c72056746784d1fedd98d775ab"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "A-7120",
@@ -193,8 +194,7 @@
           "bytes": 6979026,
           "sha256": "5e6b14612aa3c6424fa65e18812bbbf71501b1523f22808194e8c119efa258ea"
         }
-      },
-      "added_by_A17": true
+      }
     },
     {
       "artifact_id": "A-7778",
@@ -207,8 +207,7 @@
           "bytes": 354179,
           "sha256": "9d226def4c4b4be6401ac38e8b09aacde66791bc95ed614fd1c563cc8542faa1"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "A-7858",
@@ -221,8 +220,7 @@
           "bytes": 901271,
           "sha256": "bef3cae41e5cad7a807e1f8ad522a67bb4835e37de9d15e1e686c6010e1f3646"
         }
-      },
-      "added_by_A17": true
+      }
     },
     {
       "artifact_id": "A-8171",
@@ -235,8 +233,7 @@
           "bytes": 3468659,
           "sha256": "9275185e64393a92e54164320e61f1a8b6678cc939a846439fd8c76555e5ca64"
         }
-      },
-      "added_by_A17": true
+      }
     },
     {
       "artifact_id": "A-8393",
@@ -249,8 +246,7 @@
           "bytes": 1946030,
           "sha256": "3f02cec38aa0c49786fd247745b66f6fead37490ea1bc96cc4855c89d48d3e29"
         }
-      },
-      "added_by_A17": true
+      }
     },
     {
       "artifact_id": "B-107",
@@ -263,8 +259,7 @@
           "bytes": 171000,
           "sha256": "dd9433a7ca56cb817b7dc090585cd314c77fdf6b3a073bc1460fefe4535e23af"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "B-1155",
@@ -277,8 +272,7 @@
           "bytes": 147914,
           "sha256": "16eaf4b212fa9dca2b7612bebe17d87aa304a574d4224512f0e33aa48361c47e"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "B-1898",
@@ -291,8 +285,7 @@
           "bytes": 120485,
           "sha256": "b7ca34069fd597e544a8833d7ff63d74e2aa565e28424f3adf7be086feab19aa"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "B-1915",
@@ -305,8 +298,7 @@
           "bytes": 137608,
           "sha256": "61c8eacccec638fb6f94c9ebb01ad610a69ca5a2a2ad0ff57c8f2499e588552a"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "B-2007",
@@ -319,8 +311,7 @@
           "bytes": 146075,
           "sha256": "ebc5f4fba74d6a4ef6ac2e33e5bbd05edcba362c27aa2f0defca6ac010c0be18"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "B-2052",
@@ -333,8 +324,33 @@
           "bytes": 142880,
           "sha256": "b8a6ce981877d68853bbc359b81c4c200ff686a183cf0be9f4fc666432afb40a"
         }
-      },
-      "added_by_A17": false
+      }
+    },
+    {
+      "artifact_id": "B-2179",
+      "stratum": "B",
+      "screening_position": 2179,
+      "title": "DSIT: GOV.UK One Login - Liveness & Likeness Checks",
+      "corpus_dir": "corpus/B-2179",
+      "files": {
+        "atrs-record.html": {
+          "bytes": 141899,
+          "sha256": "42b0d8332f403a95ef21ff8f8fc62ec778f7668d4a3b133269ef6de87e810d86"
+        }
+      }
+    },
+    {
+      "artifact_id": "B-2224",
+      "stratum": "B",
+      "screening_position": 2224,
+      "title": "Salix Finance: Fraud Risk Assessment Reviewer ",
+      "corpus_dir": "corpus/B-2224",
+      "files": {
+        "atrs-record.html": {
+          "bytes": 124383,
+          "sha256": "12b99f171eaedd59bed4c487ca952761ca1c6853f2bc78bfb3bfbff4b48ef6b9"
+        }
+      }
     },
     {
       "artifact_id": "C-027",
@@ -347,8 +363,7 @@
           "bytes": 62204,
           "sha256": "5e298639c4520f4e760ebdb2b8bd2f1878d203dd56e2a4db361a1e45c58cf752"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-070",
@@ -365,8 +380,7 @@
           "bytes": 45914,
           "sha256": "8f162bd7dda9ed2ca0a267d132fcb685248eced95acc1f17075cdd8d0055dffd"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-101",
@@ -383,8 +397,7 @@
           "bytes": 83072,
           "sha256": "4127f98d2a345ab3c294c3716e48e7678a423dfb1ab1cad4bc11e75eff7aa39d"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-022",
@@ -401,8 +414,7 @@
           "bytes": 27564,
           "sha256": "3f6ca92bb7ba3476e4e32101779c1fafea9efc6760d9b5a16d7c381c53be3a84"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-009",
@@ -423,8 +435,7 @@
           "bytes": 383409,
           "sha256": "4d68e4cedad3aec24fc2996ccb6bd3d4283d8720363358ae7e6074539047766e"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-395",
@@ -441,8 +452,7 @@
           "bytes": 25338,
           "sha256": "0887b96a7e1fefe562b046bfa9c761babc33f1640789153b8acc0546b8079916"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-400",
@@ -459,8 +469,7 @@
           "bytes": 39379,
           "sha256": "a4251b69a992fb458913916046df1bcf09088600d3eb89bc0e617ee085228302"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-445",
@@ -477,8 +486,7 @@
           "bytes": 42040,
           "sha256": "2d3871fec8ee94069083f80664b6175f72d4f52bbe7466f9a49b162ce918a80b"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-464",
@@ -491,8 +499,7 @@
           "bytes": 45531,
           "sha256": "480355da6691d9009b379eeb987c4c3e0eb4bcb7782b5a68908ea343aaf1b51e"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-628",
@@ -513,8 +520,7 @@
           "bytes": 637707,
           "sha256": "873e5678221077f883c002018cb93a644bb4cca7af3be208fc9b06d378a52a28"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-706",
@@ -531,8 +537,7 @@
           "bytes": 44352,
           "sha256": "8900c5f37e327d29bc165821cd8556284c6655e4e466505d8d4b64013c01430e"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "C-766",
@@ -549,8 +554,7 @@
           "bytes": 42666,
           "sha256": "6e9dc9c135bfd1cbc95b7545734acf93537df20c8eef047a0498aa87a926716c"
         }
-      },
-      "added_by_A17": false
+      }
     },
     {
       "artifact_id": "D-356",
@@ -567,87 +571,67 @@
           "bytes": 8423,
           "sha256": "21ee3bea16e2f2a97d11579cbecb37a798c9d2aba2cb060bab1fdb206551e804"
         }
-      },
-      "added_by_A17": false
+      }
     }
   ],
   "displaced_beyond_stop": [
     {
       "artifact_id": "A-10769",
       "stratum": "A",
-      "screening_position": 10769,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 10769
     },
     {
       "artifact_id": "A-12553",
       "stratum": "A",
-      "screening_position": 12553,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 12553
     },
     {
       "artifact_id": "A-13103",
       "stratum": "A",
-      "screening_position": 13103,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 13103
     },
     {
       "artifact_id": "A-13819",
       "stratum": "A",
-      "screening_position": 13819,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 13819
     },
     {
       "artifact_id": "C-778",
       "stratum": "C",
-      "screening_position": 778,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 778
     },
     {
       "artifact_id": "C-057",
       "stratum": "C",
-      "screening_position": 1507,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 1507
     },
     {
       "artifact_id": "C-308",
       "stratum": "C",
-      "screening_position": 3469,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 3469
     },
     {
       "artifact_id": "C-167",
       "stratum": "C",
-      "screening_position": 4872,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 4872
     },
     {
       "artifact_id": "C-372",
       "stratum": "C",
-      "screening_position": 4914,
-      "reason": "beyond the stratum stopping position (\u00a78 / A-12)"
+      "screening_position": 4914
     }
   ],
-  "A17_disposition": {
-    "scope": "closed, fixed in advance: the 15 staged MDPI artifacts; the 7778/10200 identity; a focused I4 adjudication of B-459 and B-1586",
-    "mdpi_15": {
-      "screened": 15,
-      "included": 9,
-      "excluded": 6
-    },
-    "identity_7778_10200": "A0 resolved once at canonical-work level and PASSES; 10200 recorded X3; A-7778 retained; N unchanged by this item",
-    "I4_adjudication": "B-459 and B-1586 both FAIL I4 on the literal artifact-wide rule; removed. EC-3 \u00a73 applies the detail gate unchanged and states thin records fail I4",
-    "consequence_not_a_decision": "Resolving the capture failures carried Stratum A to its quota of 12 at position 8393. The \u00a78 stopping rule then displaced the 4 later inclusions (A-10769, A-12553, A-13103, A-13819) exactly as A-12 did for Stratum C. Without this, A would have stood at 16, above its own target of 12 and cap of 14."
-  },
-  "open_question_for_the_author": "Stratum B stopped at position 2052 because it had met its quota of 8. Two of those 8 were removed under A-17, leaving 6 \u2014 at its floor but below its target, and its stopping condition is no longer satisfied. Its frame (8,025) was not exhausted. Resuming B is OUTSIDE A-17's fixed scope and has NOT been done. This is recorded as an open question, not an omission.",
+  "three_of_four_strata_met_quota": "A 12/12, B 8/8, C 12/12; D 1/8 on frame exhaustion",
   "known_limitations": [
-    "Achieved corpus is 31 against a planned floor of 30 \u2014 the floor is met.",
-    "22 Stratum A positions remain S6.5-CAPTURE-FAILURE and are UNKNOWN with respect to I1-I6 (Elsevier, IEEE, ACM, Springer, Wiley, EPJ, Zenodo). All 15 MDPI cases were resolved under A-17.",
-    "Because A now stops at 8393 rather than frame exhaustion, capture failures BEYOND 8393 can no longer affect corpus membership; those BELOW 8393 still could, and 13 of the 22 remaining lie below it.",
-    "The A-15/A-16 consistency audit was run against Freeze v1 and is NOT rerun against Freeze v2; it is retained exactly as run, being what detected the defects corrected here.",
-    "The auditors received the frozen instrument's criteria text, which predates EC-6 and EC-7; some disagreement is attributable to their lacking those refinements.",
-    "Stratum D contributes 1 against a floor of 6 (frame exhausted); Stratum B contributes 6 against a target of 8.",
-    "A-6889 and A-12553 are author/arXiv versions, not versions of record \u2014 and A-12553 is now displaced in any case.",
+    "Achieved corpus is 33 against a planned floor of 30 \u2014 the floor is met, and three of four strata reached quota.",
+    "Stratum D contributes 1 against a floor of 6: its frame of 361 was exhausted. Reported as a shortfall, never topped up, and it remains the study's sharpest measured finding.",
+    "21 Stratum A positions remain S6.5-CAPTURE-FAILURE and are UNKNOWN with respect to I1-I6. 10 lie BEFORE A's stop at 8393 and remain membership-relevant: if a browser session later retrieves one and it proves eligible, A's stop moves earlier and displaces current members. Every route class demonstrated to date has been applied to all 10 and refused.",
+    "The A-15/A-16 consistency audit was run against Freeze v1 and is NOT rerun; it is retained exactly as run, being what detected the defects corrected in A-17.",
+    "The audit instances judged against the frozen instrument's criteria text, which predates EC-6 and EC-7; position 887 is the identified disagreement attributable to that, and stays in the agreement figures.",
+    "Marginal inclusions flagged for the coding stage: A-2515, A-1804, A-6337, A-8393, A-10769 (A-17 intake), A-13819 (I1), B-2224 (I3(c), and a consistency pair with position 2270).",
+    "A-6889 is captured as an author/arXiv version rather than the version of record.",
     "EC-6 removed A-2563 and A-3085; both remain reversible on authoritative evidence of publisher continuity."
   ],
-  "no_further_reopening": "Absent another independently demonstrated validity defect, recorded with the same advance scoping."
+  "membership_is_final": "No further alteration absent another independently demonstrated validity defect, recorded with advance scoping.",
+  "next": "A-13 reconstruction draw (A=2, B=2, C=3, D=1 recomputed against this freeze) -> R1-R5 coding -> reconstruction -> 14-day washout recode -> analysis."
 }

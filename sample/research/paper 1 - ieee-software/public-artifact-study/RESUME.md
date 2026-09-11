@@ -32,52 +32,65 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State — **CORPUS FROZEN v2, 10 September 2026. Achieved N = 31. The floor of 30 is MET.**
+## 2. State — **CORPUS FROZEN v3 (FINAL), 11 September 2026. N = 33. Floor MET. Screening is over.**
 
-`records/CORPUS_FROZEN.json` · **A 12 / B 6 / C 12 / D 1** · Freeze v1 (N=28) preserved unmodified
-at `records/CORPUS_FROZEN_v1_pre-audit.json`.
+`records/CORPUS_FROZEN.json` · **A 12 / B 8 / C 12 / D 1** · **three of four strata reached quota.**
+Freeze v1 (N=28) preserved at `records/CORPUS_FROZEN_v1_pre-audit.json`.
 
-| Stratum | target | achieved | stopping position | note |
+| Stratum | target | achieved | stop | how it stopped |
 |---|--:|--:|--:|---|
-| A | 12 | **12** | **8393 — QUOTA MET** | frame had been screened to 14,683; 4 later inclusions displaced |
-| B | 8 | **6** | 2052 | quota met, then 2 members removed under A-17 — **see the open question below** |
+| A | 12 | **12** | 8393 | **quota met** (frame had been screened to 14,683; 4 later inclusions displaced per §8/A-12) |
+| B | 8 | **8** | 2224 | **quota met**, after resuming from 2053 under A-18 |
 | C | 12 | 12 | 766 | quota met |
-| D | 8 | 1 | 361 | frame exhausted — shortfall, reported |
+| D | 8 | **1** | 361 | **frame exhausted — shortfall, reported and never topped up** |
 
-### How N went 28 → 31, and why it is not floor-chasing
+**33 is the maximum the design could have produced** given Stratum D's exhausted frame (A-14 records
+the ceiling as 33). The floor of 30 is met on a corpus that reached quota in every stratum whose
+frame permitted it.
 
-The freeze was reopened **once**, under `records/amendment-A17.md`, whose trigger and scope were
-fixed **before** any outcome was inspected. The trigger was an **independently detected execution
-defect**: the blinded A-16 audit found that `S6.5-CAPTURE-FAILURE` was not outcome-neutral — **4 of
-4** sampled capture failures were eligible once retrieved — and a route the study had recorded as
-impossible (`mdpi-res.com`) recovered **15 of 15** MDPI capture failures. **The floor played no part
-in the decision**; the amendment says so explicitly, and the auditors who produced the trigger had
-no access to the corpus count.
+### How it got here — the full chronology to report
 
-| A-17 item | outcome |
-|---|---|
-| 15 staged MDPI artifacts screened in position order | **9 INCLUDE**, 6 EXCLUDE (92, 209, 887, 3761 at I3; 10118 at I2; 12305 at I3) |
-| position 7778 / 10200 identity | same work; A0 resolved **once** at canonical-work level and PASSES; 10200 → **X3**; A-7778 retained; **N unchanged** |
-| B-459 and B-1586, focused I4 adjudication | **both FAIL I4** on the literal artifact-wide rule and are **removed**; EC-3 §3 applies the detail gate unchanged and says thin records fail I4 |
+`pre-audit freeze (v1, N=28)` → `blinded consistency audit` → `audit-detected defects` →
+`A-17 corrective adjudication (v2, N=31)` → `A-18: B's stopping event invalidated, A's stop probed`
+→ **`final freeze (v3, N=33)`**
 
-### ⚠ A consequence that was not a decision — Stratum A hit its quota
+- **A-17** resolved 15 recovered MDPI artifacts (9 included), the 7778/10200 identity, and removed
+  B-459 and B-1586 at I4. Reopening was triggered by an **independently detected execution defect**,
+  not by the floor.
+- **A-18 Part 1** resumed Stratum B because A-17's removals meant B's stopping condition — eight
+  eligible artifacts — **had never been satisfied at 2052**. 172 further positions screened;
+  **B-2179** (One Login genuine presence assurance, the strongest I4 record in the stratum) and
+  **B-2224** (Salix fraud-risk Copilot, **marginal**) brought B to 8 at position 2224.
+- **A-18 Part 2** probed A's stop: only position 27 gained a new route, and it excluded at I1, so
+  **A's stop holds at 8393**.
 
-Resolving the capture failures carried Stratum A to **12 inclusions at position 8393**. Under §8 and
-the A-12 precedent, A therefore **stops at 8393**, and its four later inclusions — **A-10769,
-A-12553, A-13103, A-13819** — are **displaced out of the corpus**, retained in `corpus/` for
-provenance exactly as C-778, C-057, C-308, C-167 and C-372 were. Without this, A would have stood at
-**16, above its own target of 12 and its cap of 14.** The stopping rule is not discretionary.
+### ⚠ The A-13 allocation has CHANGED and must be recomputed at draw time
 
-**This also bounds what the 22 remaining capture failures can still do:** those beyond position 8393
-can no longer affect corpus membership; **13 of the 22 lie below it and still could.**
+A-13 allocates up to two per stratum, freed slots reallocated in descending eligible stratum size,
+ties by fixed stratum order. On **this** corpus (A 12, B 8, C 12, D 1): D supplies 1, freeing one
+slot; A and C tie at 12, and fixed stratum order puts **A** first. **Allocation = A 3, B 2, C 2,
+D 1.** The earlier figure of A 2 / B 2 / C 3 / D 1 was computed against A=7 and is **superseded** —
+A-13 requires computing it at draw time, which is exactly why.
 
-### ⚠ OPEN QUESTION FOR THE AUTHOR — Stratum B
+> ### ▶ NEXT ACTION — the empirical study
+>
+> 1. **A-13 reconstruction draw** — A 3 / B 2 / C 2 / D 1, seed 20260906, recomputed against
+>    Freeze v3.
+> 2. **R1–R5 coding** → reconstruction → 14-day washout recode → fragmentation/coverage analysis
+>    → JSS rewrite.
+>
+> **Membership is final** absent another independently demonstrated validity defect, recorded with
+> advance scoping. Everything to this point was corpus construction.
 
-B stopped at position 2052 **because it had met its quota of 8**. Two of those 8 were removed under
-A-17, leaving **6** — at its floor, below its target, and **its stopping condition is no longer
-satisfied**. Its frame (8,025) was never exhausted. **Resuming B is outside A-17's fixed scope and
-has NOT been done.** Recorded as an open question, not an omission. Resuming it would require a
-further amendment with its own advance scoping.
+### Carried limitations
+
+- **Stratum D contributes 1 against a floor of 6.** Its frame of 361 was exhausted. This is the
+  study's sharpest measured finding, not a gap to be repaired.
+- **21 Stratum A capture failures remain, 10 of them BEFORE A's stop at 8393** — still `UNKNOWN`
+  with respect to I1–I6, and still membership-relevant: a later browser retrieval that proves
+  eligible would move A's stop earlier and displace current members.
+- **Marginal inclusions to re-read at coding:** A-2515, A-1804, A-6337, A-8393, A-10769, A-13819
+  (I1), **B-2224** — which is also a consistency pair with position 2270.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 

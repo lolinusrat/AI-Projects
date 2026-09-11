@@ -23,14 +23,16 @@ Three things need a human, in this order:
 | stratum | frame | screened | stop | in corpus | target | outcome |
 |---|--:|--:|--:|--:|--:|---|
 | A | 14,683 | 14,683 | — | **16** | 12 | IN PROGRESS — resume at 451 |
-| B | 8,025 | 2,052 | 2052 | **6** | 8 | target met |
+| B | 8,025 | 2,224 | 2052 | **6** | 8 | target met |
 | C | 4,996 | 1,246 | 766 | **12** | 12 | target met |
 | D | 361 | 361 | 361 | **1** | 8 | SHORTFALL, frame exhausted |
 
 **Corpus: 35 of a target 40, floor 30.** A must contribute at least 0 more to clear the floor.
 
-**5 further inclusions were found beyond a stopping position and are NOT in the corpus** (A-12: the repaired randomisation governs; C-778 precedent):
+**7 further inclusions were found beyond a stopping position and are NOT in the corpus** (A-12: the repaired randomisation governs; C-778 precedent):
 
+- B-2179 · B/2179 · DSIT: GOV.UK One Login - Liveness & Likeness Checks
+- B-2224 · B/2224 · Salix Finance: Fraud Risk Assessment Reviewer 
 - C-778 · C/778 · https://docs.aws.amazon.com/architecture-diagrams/latest/real-time-player-casino
 - C-057 · C/1507 · https://docs.aws.amazon.com/solutions/identification-of-problematic-betting-and-
 - C-308 · C/3469 · https://cloud.google.com/architecture/use-generative-ai-utilization-management
@@ -313,8 +315,8 @@ Each was recorded **before** the decisions it governs. Affected counts given.
 
 ## 6. Exclusion arithmetic
 
-- **A** (14,667 excluded): I1 9,105, A0-PEER-REVIEW-UNVERIFIED 4,723, A0-NOT-PEER-REVIEWED 640, I3 114, I7 41, S6.5-CAPTURE-FAILURE 22, X3 15, I2 6, I6 1
-- **B** (2,046 excluded): I1 1,963, I2 63, I3 17, I4 2, I7 1
+- **A** (14,667 excluded): I1 9,106, A0-PEER-REVIEW-UNVERIFIED 4,723, A0-NOT-PEER-REVIEWED 640, I3 114, I7 41, S6.5-CAPTURE-FAILURE 21, X3 15, I2 6, I6 1
+- **B** (2,216 excluded): I1 2,130, I2 64, I3 18, I4 3, I7 1
 - **C** (1,222 excluded): I1 730, I2 391, I3 86, I7 13, I5 2
 - **D** (360 excluded): D-FRAME 208, I3 83, I1 39, I2 30
 

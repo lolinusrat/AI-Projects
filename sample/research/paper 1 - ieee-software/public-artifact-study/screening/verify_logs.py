@@ -2,7 +2,7 @@
 """Integrity check on all four screening logs. Run before every commit."""
 import json, os, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STOP = {"A": 8393, "B": 2052, "C": 766, "D": 361}   # A stops at its 12th in-order inclusion
+STOP = {"A": 8393, "B": 2224, "C": 766, "D": 361}   # B resumed under A-18 and met its quota of 8 at 2224   # A stops at its 12th in-order inclusion
 #   (pos 8393), reached once A-17 resolved the capture failures. Frame was screened to 14,683;
 #   inclusions beyond 8393 are displaced per §8 and the A-12 precedent.
 bad = False
