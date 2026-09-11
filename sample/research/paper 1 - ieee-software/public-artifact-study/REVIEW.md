@@ -22,12 +22,12 @@ Three things need a human, in this order:
 
 | stratum | frame | screened | stop | in corpus | target | outcome |
 |---|--:|--:|--:|--:|--:|---|
-| A | 14,683 | 14,683 | — | **7** | 12 | IN PROGRESS — resume at 451 |
-| B | 8,025 | 2,052 | 2052 | **8** | 8 | target met |
+| A | 14,683 | 14,683 | — | **16** | 12 | IN PROGRESS — resume at 451 |
+| B | 8,025 | 2,052 | 2052 | **6** | 8 | target met |
 | C | 4,996 | 1,246 | 766 | **12** | 12 | target met |
 | D | 361 | 361 | 361 | **1** | 8 | SHORTFALL, frame exhausted |
 
-**Corpus: 28 of a target 40, floor 30.** A must contribute at least 2 more to clear the floor.
+**Corpus: 35 of a target 40, floor 30.** A must contribute at least 0 more to clear the floor.
 
 **5 further inclusions were found beyond a stopping position and are NOT in the corpus** (A-12: the repaired randomisation governs; C-778 precedent):
 
@@ -41,7 +41,13 @@ Three things need a human, in this order:
 
 ## 2. The corpus — check each of these
 
-### Stratum A — 7 artifacts
+### Stratum A — 16 artifacts
+
+**A-32** · pos 32 · captured
+
+- Building a Self-Explanatory Social Robot on the Basis of an Explanation-Oriented Runtime Knowledge Model
+- `https://doi.org/10.3390/electronics14163178`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: §3 presents CORTEX, with Figure-level block decomposition of agents, ROS nodes, sensors and actuators around a shared Deep State Representation. I2 PASS: LLM (llama_node) plus behaviour-tree planning and self-adaptation over a semantic and high-level episodic memory. I3 PASS on limbs (a) and (b): the architecture drives a social robot operating around a resident — navigation, docking and actuator control — so the planner's output moves a physical machine in a care setting. I4 PASS: server agent, battery agent, navigation agent, docking, speech-to-text agent, ROS bridge, DSR, long-term memory, with their interactions. I5 PASS (2025). I6 PASS. I7 PASS (captured via mdpi-res.com).
 
 **A-033** · pos 33 · captured
 
@@ -55,11 +61,23 @@ Three things need a human, in this order:
 - `https://doi.org/10.51244/ijrsi.2026.1308000038`
 - A0 PASS under EC-5: ISSN 2321-2705, venue DOI 10.51244/IJRSI, and 'Received: 27 July 2026; Accepted: 01 August 2026; Published: 29 August 2026'. I1 PASS: the paper presents an end-to-end reference architecture for AI-enabled fleet maintenance, introduced at Figure 1 as 'a closed-loop cyber-physical maintenance system', with a layered decomposition and a phased implementation roadmap. I2 PASS: AI models for fault classification, remaining-useful-life estimation, maintenance prioritisation and parts planning, plus edge analytics for safety-critical anomaly detection and physics-informed digital twins. I3 PASS on limb (a) and limb (b): the decision-intelligence layer estimates fault probability, RUL, maintenance urgency and resource requirements, edge processing performs safety-critical alerting on a moving vehicle, and the closed loop returns inspection outcomes and confirmed repairs to recalibrate future maintenance decisions. The paper states its own thesis in these terms - 'successful AI-enabled maintenance is not a standalone prediction problem: it is an operational decision system connecting vehicle condition, uncertainty, safety, maintenance capacity, parts availability, and economic consequence'. I4 PASS: telematics gateways, edge processing, the fleet data platform, the digital twin, the decision-intelligence layer, workshop and parts systems, and human maintenance operations, with the interactions among them and an explicit feedback loop. I5, I6, I7 PASS. Captured as A-091.
 
+**A-1804** · pos 1804 · captured
+
+- LLM-Driven Modeling and Decision Support Methods for Cross-Domain Collaborative Mission Systems
+- `https://doi.org/10.3390/asi9040080`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: an LLM-driven cross-domain modelling framework presented through DoDAF CV-2/CV-4/OV-1/OV-4/OV-5b/OV-6b views plus a Petri-net model, 11 figures. I2 PASS: an LLM with retrieval-augmented generation generating the DoDAF artefacts and the effectiveness analysis. I3 PASS on limb (a) under EC-7 Rule 1's 'recommends': the system 'explicitly presents an Optimal Kill Chain Recommendation in the report', with a Reasoning Trace explaining the trade-offs, as 'the final decision-support recommendation' for mission planning. I4 PASS. I5 PASS (2026). I6 PASS. I7 PASS.
+
 **A-2515** · pos 2515 · captured
 
 - Neural ERP Mesh: Brain-Computer Interfaces for Cognitive ERP Navigation in High-Stakes Medical Environments
 - `https://doi.org/10.5281/zenodo.18317041`
 - A0 PASS (deposit corroborated under extended EC-5). I1 PASS: §3 'Architectural Framework for Neural-ERP Integration' - layered architecture, Fig 2, Table 2. I2 PASS: EEG and eye-tracking signals classified by ML; an intent-recognition layer translates classified neural patterns into ERP operations. I3 PASS on limb (c): a motor-imagery confirmation pattern 'causes backend queries on several ERP modules ... and automatically enters the selection decision into the surgical case documentation system' - the classifier's output determines the content of an auditable clinical record about a named patient's procedure; patient safety engages limb (a). I4 PASS: BCI hardware, intent-recognition layer, protocol layer, ERP middleware, ERP modules, feedback layer. I5 PASS (2025-12-13). I6 PASS. I7 PASS (captured via the publisher route).
+
+**A-6337** · pos 6337 · captured
+
+- Controlled Agentic AI Systems: A Governance-Driven Architecture for Auditable and Reproducible Decision Pipeli
+- `https://doi.org/10.3390/make8050125`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: Figure 1 is 'Architecture of the CAIS', showing the decision pipeline transforming observations into proposed actions via a policy model and the interaction between the main components; 8 figures. I2 PASS: an agentic policy model. I3 PASS on limbs (b) and (c) under EC-7 Rule 1's 'constrains': the governance layer sits between the policy model's proposed action and its execution, enforcing constraint-aware decision transformation on the admissible action set, and the artifact defines audit trace semantics so that each governed decision produces an auditable record. I4 PASS. I5 PASS (2026). I6 PASS. I7 PASS.
 
 **A-6889** · pos 6889 · captured
 
@@ -67,17 +85,53 @@ Three things need a human, in this order:
 - `https://doi.org/10.1109/access.2023.3292788`
 - A0 PASS. I1 PASS: the SFI2 network slicing reference architecture, presented as a reference architecture with named domains and managers. I2 PASS: an explicitly 'ML-native approach to improve performance on complex decision-making problems throughout the slicing life cycle'. I3 PASS on limb (b), with limb (a) also engaged: 'Slice supervision in the SFI2 architecture uses machine learning techniques to support on-the-fly slice reconfiguration and slice elasticity', executed through a named slice actuator; slices carry production services for verticals such as the Internet of Vehicles and industrial IoT, so reconfiguration changes production infrastructure state and bears on subscribers' access to a service. I4 PASS: slice supervision, slice actuator, monitoring interface managers (DOM-MON), application monitoring (APP-MON) and the orchestrator, with the notification and reconfiguration interactions among them specified. I5 PASS (2023). I6 PASS. I7 PASS (arXiv open access, captured).
 
+**A-7120** · pos 7120 · captured
+
+- ZSM Framework for Autonomous Security Service Level Agreement Life-Cycle Management in B5G Networks
+- `https://doi.org/10.3390/fi17020086`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: a ZSM-based framework instantiating the ETSI Zero-touch reference architecture across multiple 5G domains. I2 PASS: 'machine learning-trained security mechanisms'. I3 PASS on limb (b): the framework 'autonomously manages end-to-end security slices through intent-driven closed loops', 'autonomously enforce[s] and preserve[s] security service level agreements', and the ML mechanisms 'autonomously detect and mitigate novel beyond 5G attacks'. Enforcement and mitigation change production network state, and the network is the operated domain, not the system's own compute — so EC-7 Rule 3 does not apply. Same line as A-3085 and A-6889. I4 PASS. I5 PASS (2025). I6 PASS. I7 PASS.
+
 **A-7778** · pos 7778 · captured
 
 - AI-Assisted Workflow Orchestration in Regulated Healthcare Contact Centers: Architecture, Governance, and Huma
 - `https://doi.org/10.5281/zenodo.19499900`
 - A0 PASS. (deposit corroborated under extended EC-5 by non-deposit DOI 10.17762/ijisae.v14i1s.8130). I1 PASS: the artifact presents a reference architecture for AI-assisted workflow orchestration in regulated healthcare contact centers, built on saga-orchestrated, event-driven architecture. I2 PASS: AI classification models assessing denial probability, plus explainable-AI integration and continuous model governance. I3 PASS on limb (a): in the prior authorization workflow, 'AI classification models assess denial probability by analyzing therapy type, prescriber network status, payer history, and initial documentation completeness', and the risk-stratified thresholds govern 'appeal prioritization' for named patients whose access to medication is at stake. I4 PASS: saga orchestrator, AI classification layer, agent console, override/feedback capture, retraining pipeline and model governance, with the prediction-review-action-outcome loop specified. I5 PASS (2026). I6 PASS. I7 PASS (captured via the publisher route).
 
+**A-7858** · pos 7858 · captured
+
+- AI-Driven Threat Detection and Automated Incident Response for Enhancing Network Security
+- `https://doi.org/10.3390/network6020032`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: §3 'presents the proposed system architecture and methodology, detailing the integrated AI-driven threat detection and automated incident response framework', deployed on AWS EC2 and orchestrated with Kubernetes. I2 PASS: machine-learning-enhanced anomaly detection combined with signature-based verification. I3 PASS on limb (b): §3.4 'Response Optimisation' selects 'the response action that minimises the overall operational and security risk', evaluating the probabilistic impact of each security state rather than 'triggering predefined reactions for every alert', and the paper reports containment results and a mean response time reduced from ~45 minutes to under 30 seconds. The detector's output selects and drives a containment action on production infrastructure. I4 PASS. I5 PASS (published 25 May 2026, inside the window). I6 PASS. I7 PASS.
+
+**A-8171** · pos 8171 · captured
+
+- Development of an Autonomous and Interactive Robot Guide for Industrial Museum Environments Using IoT and AI T
+- `https://doi.org/10.3390/sci7040175`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: 'the complete mechanical, electronic, and software architecture' of an autonomous robot guide, §2.3 System Design. I2 PASS: artificial vision, indoor positioning and an on-device open-source large language model. I3 PASS on limb (a): mmWave sensors alongside LiDAR and RGB-D cameras enable 'reliable human detection and improved navigation safety', and the system 'demonstrated consistent autonomous navigation' in a real museum — the perception output governs how a physical machine moves among visitors. I4 PASS. I5 PASS (2025). I6 PASS. I7 PASS.
+
+**A-8393** · pos 8393 · captured
+
+- Healthcare AI Governance as a Closed-Loop: A Simulation Based Analysis of Human-Centered Experience Engineerin
+- `https://doi.org/10.3390/systems14070777`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: a four-layer HCEE governance architecture integrating Policy, Governance, Control and Experience. I2 PASS: adaptive learning mechanisms within the loop. I3 PASS on limb (b) under EC-7 Rule 1's 'constrains' and 'triggers': the architecture 'couples these signals to explicit trigger-control rules and adaptive learning within a four-layer closed loop', translating PXI/EXI experience signals 'into ongoing operational adjustment' of AI-enabled healthcare systems. I4 PASS. I5 PASS (2026). I6 PASS. I7 PASS.
+
+**A-10769** · pos 10769 · captured
+
+- Conceptualising RAG-Driven Agentic AI with Multi-Layer MCP for Seismic Structural Systems
+- `https://doi.org/10.3390/buildings16051018`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: 'a modular software architecture built on the Model Context Protocol (MCP)', 7 figures, with named specialised agents. I2 PASS: agentic AI with retrieval-augmented generation. I3 PASS on limbs (a) and (c): agents size structural elements 'under the strict governance of Retrieval-Augmented Generation (RAG) for code compliance', and Construction Quality Control and Structural Health Monitoring agents 'validate as-built geometry and service-life performance' — outputs that supply substantive content to seismic-design and compliance determinations bearing on building safety. I4 PASS. I5 PASS (2026). I6 PASS. I7 PASS.
+
 **A-12553** · pos 12553 · captured
 
 - ESG Reporting Lifecycle Management with Large Language Models and AI Agents.
 - `https://doi.org/10.1109/icsa-c68850.2026.00014`
 - A0 PASS. I1 PASS: the artifact proposes an agentic ESG reporting lifecycle and THREE architectural approaches for implementing it (LLM-only, single-agent with RAG, multi-agent), with Fig. 3 presenting the architectures and a stated set of components and quality attributes. I2 PASS: LLMs embedded 'as agentic components across all stages', with RAG as a core knowledge-base component. I3 PASS on limb (c) under EC-7 Rule 2: the four supported tasks are report validation and compliance checking, multi-report comparison, AUTOMATED REPORT GENERATION, and knowledge-base maintenance - the AI materially determines the content of an ESG report, an authoritative and contestable record retained and used in a regulatory compliance process, and it also determines whether a report is assessed as compliant. I4 PASS: task agents, RAG knowledge base, data parsers, ESG databases and sentiment analyzers, with their interactions specified across the three designs. I5 PASS (2026). I6 PASS. I7 PASS (arXiv open access, captured).
+
+**A-13103** · pos 13103 · captured
+
+- Priority-Driven Hierarchical Multi-Agent Systems with Fine-Tuned LLMs
+- `https://doi.org/10.3390/app16168250`
+- A0 PASS (MDPI venue, DOAJ-listed). I1 PASS: 'The proposed architecture employs a supervisor agent that decomposes high-level natural language instructions into prioritised subtasks', built on ROS 2 with Specialised Purpose Agents and Behaviour Trees. I2 PASS: fine-tuned LLMs performing chain-of-thought decomposition. I3 PASS on limbs (a) and (b): 'the SPA decides which BT to run and with which high-level parameters, while the BT ensures that the resulting behaviour respects the robot's sensing, navigation' constraints — a two-way link between language-level reasoning and low-level task execution by a socially assistive robot carrying out everyday tasks for older people in an Ambient Assisted Living setting. I4 PASS. I5 PASS (2026, published inside the window). I6 PASS. I7 PASS.
 
 **A-13819** · pos 13819 · captured
 
@@ -86,7 +140,7 @@ Three things need a human, in this order:
 - A0 PASS. I1 PASS (MARGINAL - see note): §II presents the O-RAN architecture, its intelligent controllers and the AI/ML functionalities and workflow within it. I2 PASS: AI/ML algorithms run as xApps on the near-RT RIC and rApps on the non-RT RIC; §III contributes an LSTM supervised-learning scenario. I3 PASS on limb (b): the represented control path is real - xApps perform 'near real-time control', actions 'performed at the RAN targeting at setting technical parameters (e.g. handover thresholds between cells), scheduling and prioritizing across users and services', and the artifact describes 'AI-optimized closed-loop automation' over the standardized southbound interfaces. That is AI output acting on the operated network, the same line as A-3085 and A-6889, not on the system's own compute. I4 PASS: near-RT RIC, non-RT RIC, xApps, rApps, O-CU/O-DU/O-RU and SMO with their interfaces. I5 PASS (2022). I6 PASS. I7 PASS (IEEE Access gold OA, captured).
 
 
-### Stratum B — 8 artifacts
+### Stratum B — 6 artifacts
 
 **B-107** · pos 107 · captured
 
@@ -94,23 +148,11 @@ Three things need a human, in this order:
 - `https://www.gov.uk/algorithmic-transparency-records/recruit-an-apprentice-ai-vacancy-quality-assurance-api`
 - I1 PASS under EC-3: the record describes the tool and its place in the vacancy review workflow, not a model in the abstract. I2 PASS: Generative AI (GPT-4o) with a pre-prepared prompt instruction and set temperature classifies a draft vacancy across 11 checks. I3 PASS on limb (a) and limb (c): §3.1 states the tool is 'embedded in the vacancy review workflow to automatically assess each vacancy before it reaches a human reviewer', assigns RED/AMBER/GREEN, routes all RED vacancies to full manual review, applies a risk-based sampling rate to GREEN and AMBER, and 'vacancies that pass the checks and are not selected in the sampling process proceed automatically'. The model's output therefore determines whether an employer's apprenticeship vacancy is published without human scrutiny, and two of the eleven checks are for discrimination breaching the Equality Act 2010, so the output bears on candidates' rights and is contestable. I4 PASS: draft vacancy, prompt instruction, GPT-4o with parameter settings, the eleven checks, the traffic-light risk classifier, the sampling rule, the manual review queue and reviewers, and automatic publication - named participants with their interactions. I5, I6, I7 PASS. Captured as B-107.
 
-**B-459** · pos 459 · captured
-
-- Bristol City Council: Not In Education, Employment or Training Model
-- `https://www.gov.uk/algorithmic-transparency-records/bristol-city-council-not-in-education-employment-or-training-model`
-- I1 PASS under EC-3: the record describes the model in its safeguarding workflow, not a model in the abstract. I2 PASS: a forecasting model trained on the Think Family Database cohort, producing a NEET risk score. I3 PASS on limb (a) and limb (c): the stated purpose is 'to identify young people who might be vulnerable to becoming NEET at the earliest opportunity so that interventions can be offered in a timely way', and §3.2 records that the model tells a decision maker whether it believes a named young person aged 4-16 to be at risk, how the risk was calculated, and how the score has moved. The output therefore contributes to whether an identified child is offered support - access to a service - and it is a retained risk score about a named individual, held across council and police data-sharing agreements, and so auditable and contestable. I4 PASS: the Think Family Database, the model, the named source-data providers (Bristol schools, academies and other education providers, Avon and Somerset Police), the safeguarding professional, the young person, and the onward services the professional contacts, with the data-sharing interactions among them. I5, I6, I7 PASS. MARGINAL and recorded as such: §3.1 states 'The NEET model is not used to make decisions' and §2.1 that it does not replace professional judgement. It is retained because I3 requires only that the AI output *contribute* to the outcome, which the record affirms it does, and because §11's standing rule resolves uncertainty toward retention. This should be re-decided together with C-1507 (problematic betting and …
-
 **B-1155** · pos 1155 · captured
 
 - DWP: Employment and Support Allowance Online Medical Matching
 - `https://www.gov.uk/algorithmic-transparency-records/dwp-employment-and-support-allowance-online-medical-matching`
 - I1 PASS: the record carries an explicit §4.1.1 'System architecture' section, alongside deployment, model-specification and data sections. I2 PASS: a sentence-transformer large language model, all-MiniLM-L6-v2, transformer architecture, producing a 384-dimensional embedding; it replaced the earlier fuzzy string matching precisely because spelling-based matching mis-mapped conditions such as Chronic Fatigue to Chronic Renal Failure. I3 PASS on limb (a) and limb (c): the model maps the free-text medical condition a claimant enters on the Employment and Support Allowance online form to DWP's maintained condition list, and §3.1 states that the decision at that point, with the agent overseeing, 'is whether the claimant is eligible to receive an award of ESA or not'. ESA is a disability benefit, so the output bears on a person's money, health and access to a service. The record itself treats this as automated decision-making, recording a DPIA, an Equality Impact Assessment, a bias risk that 'the processing could favour or penalise certain groups of people', and a transparency obligation that individuals may not know they have been subject to automated decision-making - the artifact's own framing of the outcome as reportable and contestable. I4 PASS: the ESA Online Digital Service free-text field, the API, the embedding model, the DWP condition list, the closest-match ranking, the returned condition code, the ESA agent review and the eligibility decision, with their interactions. I5, I6, I7 PASS. Captured as B-1155.
-
-**B-1586** · pos 1586 · captured
-
-- DWP: Universal Credit Advances Model
-- `https://www.gov.uk/algorithmic-transparency-records/dwp-universal-credit-advances-model`
-- I1 PASS under EC-3: the record situates the model inside the Universal Credit Advances workflow. I2 PASS: a supervised binary classification machine-learning model. I3 PASS on limb (a): the model risk-assesses requests for UC Advances ahead of payment, and §3.1 records that 'Advance requests identified as high risk by the model are referred to a DWP employee, who reviews all available and relevant information, to decide whether to approve or decline the request.' The model therefore determines which claimants' advance payments are held for verification - directly a person's money and access to a service - across 1.4 million advances worth £0.8bn in 2024/2025. The record's safeguards (always a human decision, the reviewing employee blinded to the risk rating, a control-group blend to mitigate human bias) constrain how the output is used but do not remove its contribution, which is what I3 requires. I4 PASS: the advances request pipeline, the classification model, the referral queue, the control-group blend, the blinded DWP reviewing employee, the approve/decline decision and the claimant, with their interactions. I5, I6, I7 PASS. Captured as B-1586.
 
 **B-1898** · pos 1898 · captured
 
@@ -271,8 +313,8 @@ Each was recorded **before** the decisions it governs. Affected counts given.
 
 ## 6. Exclusion arithmetic
 
-- **A** (14,676 excluded): I1 9,105, A0-PEER-REVIEW-UNVERIFIED 4,724, A0-NOT-PEER-REVIEWED 640, I3 109, I7 41, S6.5-CAPTURE-FAILURE 37, X3 14, I2 5, I6 1
-- **B** (2,044 excluded): I1 1,963, I2 63, I3 17, I7 1
+- **A** (14,667 excluded): I1 9,105, A0-PEER-REVIEW-UNVERIFIED 4,723, A0-NOT-PEER-REVIEWED 640, I3 114, I7 41, S6.5-CAPTURE-FAILURE 22, X3 15, I2 6, I6 1
+- **B** (2,046 excluded): I1 1,963, I2 63, I3 17, I4 2, I7 1
 - **C** (1,222 excluded): I1 730, I2 391, I3 86, I7 13, I5 2
 - **D** (360 excluded): D-FRAME 208, I3 83, I1 39, I2 30
 

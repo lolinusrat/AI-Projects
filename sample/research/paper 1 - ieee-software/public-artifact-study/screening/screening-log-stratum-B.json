@@ -4584,12 +4584,14 @@
   "pos": 459,
   "url": "https://www.gov.uk/algorithmic-transparency-records/bristol-city-council-not-in-education-employment-or-training-model",
   "title": "Bristol City Council: Not In Education, Employment or Training Model",
-  "decision": "INCLUDE",
-  "first_failing": null,
-  "basis": "artifact retrieved and read",
+  "decision": "EXCLUDE",
+  "first_failing": "I4",
+  "basis": "full ATRS record re-read field by field",
   "ec1_audit": "artifact-based",
-  "reason": "I1 PASS under EC-3: the record describes the model in its safeguarding workflow, not a model in the abstract. I2 PASS: a forecasting model trained on the Think Family Database cohort, producing a NEET risk score. I3 PASS on limb (a) and limb (c): the stated purpose is 'to identify young people who might be vulnerable to becoming NEET at the earliest opportunity so that interventions can be offered in a timely way', and \u00a73.2 records that the model tells a decision maker whether it believes a named young person aged 4-16 to be at risk, how the risk was calculated, and how the score has moved. The output therefore contributes to whether an identified child is offered support - access to a service - and it is a retained risk score about a named individual, held across council and police data-sharing agreements, and so auditable and contestable. I4 PASS: the Think Family Database, the model, the named source-data providers (Bristol schools, academies and other education providers, Avon and Somerset Police), the safeguarding professional, the young person, and the onward services the professional contacts, with the data-sharing interactions among them. I5, I6, I7 PASS. MARGINAL and recorded as such: \u00a73.1 states 'The NEET model is not used to make decisions' and \u00a72.1 that it does not replace professional judgement. It is retained because I3 requires only that the AI output *contribute* to the outcome, which the record affirms it does, and because \u00a711's standing rule resolves uncertainty toward retention. This should be re-decided together with C-1507 (problematic betting and gaming), which has the same shape: an ML risk score about a named person driving a protective intervention. Captured as B-459.",
-  "artifact_id": "B-459"
+  "reason": "REMOVED under Amendment A-17 after a focused I4 evidence adjudication. I1, I2 and I3 are unchanged and still pass \u2014 this is a later gate, and the EC-7 determination for this case stands. I4 FAILS: field '2.8 - System architecture' is EMPTY \u2014 the record moves straight from that heading to 'Tier 2 - Oversight'. The only component-level material anywhere in the record is hosting, storage and access-control text: the model 'is hosted on the Think Family Database (TFD)', information 'is stored on both secure council servers and within Microsoft cloud and held in the Azure data lake', and access to TFD information is limited to appropriate safeguarding roles. Those are statements about WHERE data lives and WHO may read it, not a component/flow description of the system and not the interactions among its parts. EC-3 \u00a73 is explicit that 'the detail gate I4 does the substantive work, and is applied unchanged', requiring an architecture diagram OR a structured component/flow description naming \u22654 distinct components or participants AND the interactions among them, and that 'thin records fail I4'. The original screening did not apply EC-3's own detail gate to this record.",
+  "a17_prior_outcome": "INCLUDE",
+  "a17_resolved": "2026-09-10",
+  "note": "DEFECT FOUND BY THE A-16 CONSISTENCY AUDIT. A blinded auditor, applying I4 strictly, excluded this record; the study had included it. Adjudicated under A-17 against the literal artifact-wide rule rather than removed automatically for having a blank or withheld architecture field \u2014 the rest of the record was read for a qualifying component/flow description, and does not contain one."
  },
  {
   "pos": 460,
@@ -15856,12 +15858,14 @@
   "pos": 1586,
   "url": "https://www.gov.uk/algorithmic-transparency-records/dwp-universal-credit-advances-model",
   "title": "DWP: Universal Credit Advances Model",
-  "decision": "INCLUDE",
-  "first_failing": null,
-  "basis": "artifact retrieved and read",
+  "decision": "EXCLUDE",
+  "first_failing": "I4",
+  "basis": "full ATRS record re-read field by field",
   "ec1_audit": "artifact-based",
-  "reason": "I1 PASS under EC-3: the record situates the model inside the Universal Credit Advances workflow. I2 PASS: a supervised binary classification machine-learning model. I3 PASS on limb (a): the model risk-assesses requests for UC Advances ahead of payment, and \u00a73.1 records that 'Advance requests identified as high risk by the model are referred to a DWP employee, who reviews all available and relevant information, to decide whether to approve or decline the request.' The model therefore determines which claimants' advance payments are held for verification - directly a person's money and access to a service - across 1.4 million advances worth \u00a30.8bn in 2024/2025. The record's safeguards (always a human decision, the reviewing employee blinded to the risk rating, a control-group blend to mitigate human bias) constrain how the output is used but do not remove its contribution, which is what I3 requires. I4 PASS: the advances request pipeline, the classification model, the referral queue, the control-group blend, the blinded DWP reviewing employee, the approve/decline decision and the claimant, with their interactions. I5, I6, I7 PASS. Captured as B-1586.",
-  "artifact_id": "B-1586"
+  "reason": "REMOVED under Amendment A-17 after a focused I4 evidence adjudication. I1, I2 and I3 are unchanged and still pass \u2014 this is a later gate, and the EC-7 determination for this case stands. I4 FAILS: field '4.1.1 - System architecture' reads 'Withheld under FOI Act - S31', as does '4.2.6 - Model architecture'. What remains is system-level input ('Real-time UC claim data.'), system-level output ('Probability of UC Advance being fraudulent.'), the referral mechanism and a DWP reviewer. That is a single model with an input, an output and a human reviewer \u2014 the single-box case I4's exclusion list names \u2014 not \u22654 distinct components with the interactions among them. EC-3 \u00a73 is explicit that 'the detail gate I4 does the substantive work, and is applied unchanged', requiring an architecture diagram OR a structured component/flow description naming \u22654 distinct components or participants AND the interactions among them, and that 'thin records fail I4'. The original screening did not apply EC-3's own detail gate to this record.",
+  "a17_prior_outcome": "INCLUDE",
+  "a17_resolved": "2026-09-10",
+  "note": "DEFECT FOUND BY THE A-16 CONSISTENCY AUDIT. A blinded auditor, applying I4 strictly, excluded this record; the study had included it. Adjudicated under A-17 against the literal artifact-wide rule rather than removed automatically for having a blank or withheld architecture field \u2014 the rest of the record was read for a qualifying component/flow description, and does not contain one."
  },
  {
   "pos": 1587,

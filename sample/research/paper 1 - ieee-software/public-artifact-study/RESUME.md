@@ -32,70 +32,52 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State — **CORPUS FROZEN 10 September 2026. Achieved N = 28 against a planned floor of 30.**
+## 2. State — **CORPUS FROZEN v2, 10 September 2026. Achieved N = 31. The floor of 30 is MET.**
 
-`records/CORPUS_FROZEN.json` · A 7 / B 8 / C 12 / D 1 · **shortfall of 2, reported and never topped up.**
+`records/CORPUS_FROZEN.json` · **A 12 / B 6 / C 12 / D 1** · Freeze v1 (N=28) preserved unmodified
+at `records/CORPUS_FROZEN_v1_pre-audit.json`.
 
-| Stratum | Frame | Screened | In corpus | Stop |
+| Stratum | target | achieved | stopping position | note |
 |---|--:|--:|--:|---|
-| A | 14,683 | **14,683** | **7** | frame exhausted — never reached its target of 12 |
-| B | 8,025 | 2,052 | 8 | quota met |
-| C | 4,996 | 766 | 12 | quota met |
-| D | 361 | 361 | 1 | frame exhausted — floor 6, shortfall |
+| A | 12 | **12** | **8393 — QUOTA MET** | frame had been screened to 14,683; 4 later inclusions displaced |
+| B | 8 | **6** | 2052 | quota met, then 2 members removed under A-17 — **see the open question below** |
+| C | 12 | 12 | 766 | quota met |
+| D | 8 | 1 | 361 | frame exhausted — shortfall, reported |
 
-**The shortfall is reported, not repaired.** `records/prospective-note-2026-09-09-corpus-floor-reporting.md`
-fixed this posture on 9 Sep, before anyone knew the result: the corpus is not supplemented, criteria
-are not relaxed, exclusions are not reconsidered to reach the floor, and claims are calibrated to
-the achieved corpus. **28 is the number the paper reports.**
+### How N went 28 → 31, and why it is not floor-chasing
 
-### What was executed after the frame was exhausted, in the author's fixed order
+The freeze was reopened **once**, under `records/amendment-A17.md`, whose trigger and scope were
+fixed **before** any outcome was inspected. The trigger was an **independently detected execution
+defect**: the blinded A-16 audit found that `S6.5-CAPTURE-FAILURE` was not outcome-neutral — **4 of
+4** sampled capture failures were eligible once retrieved — and a route the study had recorded as
+impossible (`mdpi-res.com`) recovered **15 of 15** MDPI capture failures. **The floor played no part
+in the decision**; the amendment says so explicitly, and the auditors who produced the trigger had
+no access to the corpus count.
 
-1. **Manual retrieval pass (automated portion).** 1 of 35 retrieved — position 597, from PubMed
-   Central, identity verified, staged, hashed, screened: **EXCLUDE at I3** under EC-7 Rule 1.
-   `records/RETRIEVAL-PASS-2026-09-10.md`.
-2. **EC-4 labelling review** across **all 15** `I7-ACCESS` cases together: 12 confirmed `I7`
-   (is_oa=false, no OA location), 3 relabelled `S6.5-CAPTURE-FAILURE` (positions 8, 27, 31).
-3. **EC-6 venue-continuity audit.** `records/EC6-AUDIT-2026-09-10.md`. Four inclusions cleared
-   (A-033, A-2515, A-091, A-7778); **two failed and left the corpus — A-2563 and A-3085**. Applied
-   venue-wide, relabelling 25 positions in all, not only the two inclusions.
-4. **EC-7 adjudication**, one table per cluster. `records/EC7-ADJUDICATION-2026-09-10.md`.
-   **Every prior decision upheld; no corpus change.**
-5. **A-13819 vs POS 6662 I1 adjudication.** Both upheld.
-6. **Corpus frozen.** `records/CORPUS_FROZEN.json`, `records/stratum-A-freeze.json`.
-7. **A-15 validation draw executed** — 82 of 18,342 decisions, seed 20260906, frozen script hash
-   unchanged before and after. `records/A15-VALIDATION-DRAW-2026-09-10.md`.
+| A-17 item | outcome |
+|---|---|
+| 15 staged MDPI artifacts screened in position order | **9 INCLUDE**, 6 EXCLUDE (92, 209, 887, 3761 at I3; 10118 at I2; 12305 at I3) |
+| position 7778 / 10200 identity | same work; A0 resolved **once** at canonical-work level and PASSES; 10200 → **X3**; A-7778 retained; **N unchanged** |
+| B-459 and B-1586, focused I4 adjudication | **both FAIL I4** on the literal artifact-wide rule and are **removed**; EC-3 §3 applies the detail gate unchanged and says thin records fail I4 |
 
-> ### ▶ NEXT ACTION — the corpus is frozen; the empirical study begins.
->
-> 1. **Screening-consistency audit (A-15 sample, A-16 implementation).** The human-rater
->    implementation is **withdrawn**; the frozen 82-item sample is retained and re-screened by
->    independent model instances with no access to the original decisions. **The key stays sealed
->    until all 82 are recorded.** Report it as a consistency audit — **never** as human validation,
->    validated screening, inter-rater reliability, or human–AI agreement (A-16 fixes the wording).
-> 2. **A-13 reconstruction draw** — up to two artifacts per stratum, freed slots reallocated by
->    descending eligible stratum size, seed 20260906. Compute the allocation at draw time against
->    the frozen corpus (A 7 / B 8 / C 12 / D 1), not against the old A=2,B=2,C=3,D=1 figure.
-> 3. **R1–R5 coding** → reconstruction → 14-day washout recode → fragmentation/coverage analysis
->    → JSS rewrite.
->
-> **Everything to date is corpus construction.** The analytical evidence starts at step 1. The
-> question the study actually answers is not that architecture artifacts are hard to find, but
-> whether independently authored architecture descriptions make **contributors, evidence,
-> authority, containment/control, accountability and reconstructability** explicit, or leave them
-> implicit and fragmented.
+### ⚠ A consequence that was not a decision — Stratum A hit its quota
 
-### Still outstanding, and honest about it
+Resolving the capture failures carried Stratum A to **12 inclusions at position 8393**. Under §8 and
+the A-12 precedent, A therefore **stops at 8393**, and its four later inclusions — **A-10769,
+A-12553, A-13103, A-13819** — are **displaced out of the corpus**, retained in `corpus/` for
+provenance exactly as C-778, C-057, C-308, C-167 and C-372 were. Without this, A would have stood at
+**16, above its own target of 12 and its cap of 14.** The stopping rule is not discretionary.
 
-- **37 `S6.5-CAPTURE-FAILURE` positions remain unretrieved** and are **UNKNOWN with respect to
-  I1–I6**. Queue: `records/CAPTURE-FAILURES-TO-RETRIEVE.md` (the older
-  `human-validation/CAPTURE-FAILURES-TO-RETRIEVE.md`, written for the then-12, is marked
-  superseded). Three route classes are exhausted from here — automated HTTP, server-side fetch, and
-  repository-specific routes including a full PMC sweep. **They need a browser and, for the closed
-  portion, institutional access.** If any are later retrieved they could only **add** to the corpus,
-  and the freeze would have to be reopened explicitly and recorded.
-- **A-6889 and A-12553 are author/arXiv copies, not versions of record.** Compare by hand.
-- **A-2563 and A-3085 are reversible** on authoritative evidence of publisher continuity; files kept
-  under `corpus-removed/`.
+**This also bounds what the 22 remaining capture failures can still do:** those beyond position 8393
+can no longer affect corpus membership; **13 of the 22 lie below it and still could.**
+
+### ⚠ OPEN QUESTION FOR THE AUTHOR — Stratum B
+
+B stopped at position 2052 **because it had met its quota of 8**. Two of those 8 were removed under
+A-17, leaving **6** — at its floor, below its target, and **its stopping condition is no longer
+satisfied**. Its frame (8,025) was never exhausted. **Resuming B is outside A-17's fixed scope and
+has NOT been done.** Recorded as an open question, not an omission. Resuming it would require a
+further amendment with its own advance scoping.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
