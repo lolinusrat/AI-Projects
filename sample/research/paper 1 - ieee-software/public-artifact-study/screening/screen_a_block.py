@@ -11,7 +11,14 @@ import json, os, re, sys, time, urllib.request, urllib.parse, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 SC = os.environ.get("A_SCRATCH", "/tmp")
 UA = {"User-Agent": "paper1-protocol/1.0"}
-DEPOSIT_DOI = re.compile(r'^10\.5281/|^10\.48550/|^10\.6084/|^10\.31219/|^10\.2139/|^10\.21203/|^10\.36227/')
+# Preprint-server prefixes added 10 Sep 2026: corroborate() had accepted a Preprints.org DOI
+# (10.20944) as corroboration of a peer-reviewed publication at position 11297. A preprint is not
+# a publication of record. Audited before patching: ZERO recorded A0 passes rest on a preprint
+# corroboration, and no recorded entry's own DOI carries these prefixes, so no earlier decision
+# changes. 10.12688 (F1000Research) is deliberately NOT included - it is peer reviewed.
+DEPOSIT_DOI = re.compile(r'^10\.5281/|^10\.48550/|^10\.6084/|^10\.31219/|^10\.2139/|^10\.21203/'
+                         r'|^10\.36227/|^10\.20944/|^10\.1101/|^10\.26434/|^10\.31234/|^10\.22541/'
+                         r'|^10\.32942/|^10\.31730/')
 DEPOSIT_VEN = re.compile(r'\barxiv\b|zenodo|preprint|ssrn|researchsquare|techrxiv|figshare|osf\b', re.I)
 
 SERES = re.compile(r'\b(survey|systematic (literature )?review|systematic mapping|a review|literature review|empirical stud|interview stud|case stud|mutation testing|fuzz|test (case )?generation|defect prediction|code smell|technical debt|refactoring|program repair|static analysis|pointer analysis|vulnerability (detection|report)|bug (triag|localization)|effort estimation|code search|code completion|code generation|developer|practitioner|questionnaire|editorial|proceedings|taxonom|position paper|roadmap|research agenda|challenges and opportunities|state[- ]of[- ]practice|grey literature|replication|teaching|curricul|students|benchmark)', re.I)
@@ -31,6 +38,14 @@ R = {
  "NA": "A0 PASS. I1 FAILS on title and venue, which are unambiguous under EC-1: a software-engineering research contribution at a curated SE venue, or a proceedings volume, editorial or obituary. No abstract is deposited by the publisher - the coverage gap already recorded as a §16 threat.",
  "RES": "A0 PASS. I1 FAILS: the artifact does not present an architecture description of an AI-enabled system. Assessed on title and abstract.",
 }
+
+# Titles shorter than the 40-character match window can satisfy `title[:40] in candidate`
+# against an unrelated work. This produced a FALSE A0 PASS at position 8812 ("Technical note",
+# matched against unrelated IODP Technical Notes). Corroborations below this length are FLAGGED
+# for hand verification; the automatic decision is deliberately left unchanged, so that blocks
+# screened before and after this patch remain comparable. See RESUME §10.
+SHORT_TITLE = 45
+SUSPECT = []
 
 def corroborate(doi, title):
     """Extended EC-5: a deposit's journal assertion must match a non-deposit DOI."""
@@ -81,6 +96,12 @@ def main():
                 a0, bas = "PASS", f"deposit CORROBORATED under extended EC-5: non-deposit DOI {j} matches this title"
                 # the corroborating DOI is also a RETRIEVAL ROUTE - persist it (RESUME §5.7, §10)
                 e["corroborating_doi"] = j
+                if len((o.get("title") or "")) < SHORT_TITLE:
+                    e["corroboration_suspect"] = (
+                        f"title is {len(o.get('title') or '')} characters, shorter than the "
+                        f"{SHORT_TITLE}-character guard: corroborate() may have matched an unrelated "
+                        "work. VERIFY BY HAND before relying on this A0 PASS.")
+                    SUSPECT.append((p, o.get("title"), j))
             else: a0, bas = "A0-PEER-REVIEW-UNVERIFIED", "repository deposit; no non-deposit DOI matching this title found in Crossref, so the asserted journal publication is not corroborated (extended EC-5: the requirement attaches to the record, not the pass route)"
             time.sleep(0.7)
         elif v.get("found_dblp"): a0, bas = "PASS", "DBLP-indexed venue"
@@ -119,6 +140,10 @@ def main():
     print(f"recorded {added}; residue needing hand-reading: {len(residue)}")
     dep_ok = [c for c in corro if c[1]]; dep_no = [c for c in corro if not c[1]]
     if corro: print(f"deposits corroborated: {len(dep_ok)} confirmed, {len(dep_no)} unverified {[c[0] for c in dep_no][:12]}")
+    if SUSPECT:
+        print(f"\n  !! {len(SUSPECT)} SHORT-TITLE CORROBORATION(S) - VERIFY BY HAND (see RESUME §10):")
+        for sp, st, sj in SUSPECT: print(f"     [{sp}] {st!r} -> {sj}")
+        print()
     for p, why, t in residue: print(f"  [{p}] {why:<12} {t[:82]}")
     json.dump([r[0] for r in residue], open(f"{SC}/residue_{a}_{b}.json", "w"))
 main()

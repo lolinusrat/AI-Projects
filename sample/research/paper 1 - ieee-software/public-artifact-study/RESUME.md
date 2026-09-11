@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 10 September 2026 (fourth session: A screened to 10,400 / 14,683 — 70.8%; A holds at 7 inclusions, block 8401-10400 yielded NONE; zero pendings; C 12/12, D 1/8, B 8/8).** Read this first. Everything is reconstructable from files on
+**Last updated: 10 September 2026 (fifth session: A screened to 12,400 / 14,683 — 84.5%; A holds at 7 inclusions, blocks 8401-10400 and 10401-12400 BOTH yielded none; zero pendings; C 12/12, D 1/8, B 8/8).** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -31,11 +31,11 @@ Working venue **JSS** (A-4); final venue decided after results.
 
 **Seed 20260906** everywhere. **Corpus target 40** (A 12 / B 8 / C 12 / D 8), floors 6, caps 14.
 
-## 2. State: corpus 28 of 40 (operational count) — **C 12/12, B 8/8, D 1/8; A 7/12 in progress at position 10401**
+## 2. State: corpus 28 of 40 (operational count) — **C 12/12, B 8/8, D 1/8; A 7/12 in progress at position 12401**
 
 | Stratum | Frame | Frame SHA-256 | Order SHA-256 | Screened | In-order INCLUDE | Next pos |
 |---|--:|---|---|--:|--:|--:|
-| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **10,400** | **7** | **10401 — IN PROGRESS** |
+| A | 14,683 | `d8e959f8e8d6cdba` | `015ef6988bfbe653` | **12,400** | **7** | **12401 — IN PROGRESS (final block)** |
 | B | 8,025 | `0eabbc4c95376d02` | `4ef0bf3ef8923538` | 2,052 | **8 — TARGET MET** | — **stopped at 2052** |
 | C | 4,996 | `b6a9f1204d84ec22` | `3a0bb1eadfe63243` | 766 | **12 — TARGET MET** | — **stopped at 766** |
 | D | 361 | `c400da065b6c8dfe` | `3b74973bf8257e1d` | **361 — FRAME EXHAUSTED** | **1 — SHORTFALL** | — |
@@ -68,26 +68,21 @@ per A-8). Verify all eight hashes on resume before doing anything.
 > dates) is read off a document the depositor produced and cannot by itself establish that the
 > named venue published the work.
 
-> ### ▶ NEXT ACTION — resume Stratum A at position 10401
+> ### ▶ NEXT ACTION — Stratum A FINAL BLOCK, positions 12401-14683
 >
-> State is clean and verified: `screening/verify_logs.py` exits 0, A is contiguous 1..10400,
-> **zero pending positions**.
+> State is clean and verified: `verify_logs.py` exits 0, A is contiguous 1..12400, zero pendings.
 >
 > ```
 > SC=<scratch>
-> A_SCRATCH=$SC python3 screening/fetch_a_block.py  10401 12400   # ~2 min
-> A_SCRATCH=$SC python3 screening/screen_a_block.py 10401 12400   # ~7 min
-> #   -> prints residue; hand-read those and append; then:
+> A_SCRATCH=$SC python3 screening/fetch_a_block.py  12401 14683
+> A_SCRATCH=$SC python3 screening/screen_a_block.py 12401 14683
+> #   -> hand-read the residue (~120-140 expected), then:
 > python3 screening/verify_logs.py    # must exit 0 before committing
 > python3 make_review.py
 > ```
-> Both blocks so far produced a residue of ~135 needing hand-reading, of which ~15 needed retrieval.
-> **The residue, not the block, is the work** — budget a couple of hours per block.
->
-> **Do NOT use a shell wait-loop whose own command line contains the string it greps for**
-> (`until ! pgrep -f "screen_a_block"`) — `pgrep` matches the waiter itself and it never exits.
->
-> Remaining after this block: 12401-14683, one final short block.
+> **When this block is done, Stratum A is CLOSED** and the author's fixed sequence begins:
+> resolve the capture failures uniformly -> close A -> EC-6 venue-continuity audit -> EC-7
+> adjudication in one table -> only then compute the achieved corpus size.
 
 **Execution-order rules in force (author's direction, 9 Sep 2026).**
 
@@ -113,10 +108,11 @@ per A-8). Verify all eight hashes on resume before doing anything.
    among the first 1,200 screened positions", not "one inclusion per 400". Any projection stays in
    this file.
 
-**Stratum A is IN PROGRESS — resume at position 10401.** 10,400 of 14,683 screened (70.8%), **7
-inclusions** (A-033, A-091, A-2515, A-2563, A-3085, A-6889, A-7778), all seven captured.
-**Block 8401-10400 produced ZERO inclusions** — which is exactly why §-execution-rule 4 forbids
-projecting the earlier burst.
+**Stratum A is IN PROGRESS — resume at position 12401, the FINAL block (12401-14683, 2,283
+positions).** 12,400 of 14,683 screened (84.5%), **7 inclusions** (A-033, A-091, A-2515, A-2563,
+A-3085, A-6889, A-7778), all seven captured. **Blocks 8401-10400 and 10401-12400 produced ZERO
+inclusions between them** — 4,000 consecutive positions, after 5 inclusions in the preceding 4,000.
+That is the clustering the no-projection rule anticipates; it is not evidence the frame is exhausted.
 
 **✅ THE FIVE PENDING POSITIONS ARE RESOLVED — 10 September 2026. Stratum A has no pendings.**
 Zenodo's HTTP 504 outage had become an HTTP 403 network block, so they were resolved *without*
@@ -127,8 +123,12 @@ EC-4's terminal capture-failure rule was therefore never reached. Outcome: **251
 Records: `records/PENDING-RESOLUTION-zenodo-five-2026-09-10.md` (route, A0, venue question) and
 `records/PENDING-FIVE-assessment-2026-09-10.md` (gate by gate).
 
-**⚠ 9 `S6.5-CAPTURE-FAILURE` positions across blocks 6401-10400 — hand-off list.** From block
-8401-10400: **8745** (Elsevier challenge + HAL Anubis proof-of-work on all three URL forms),
+**⚠ 16 `S6.5-CAPTURE-FAILURE` positions across blocks 6401-12400 — hand-off list:** 6917, 7120,
+7858, 8171, 8393, 8745, 9581, 9799, 10118, 10464, 10769, 11181, 11273, 11995, 12257, 12305.
+The most likely inclusions among them, on their abstracts, are **11995** ("A reference architecture
+for ethical-aware autonomous systems", JSS), **9581** (software-defined grid protection), **7858**
+(ML detection with automated incident response), **10464** (power T&D reference architecture) and
+**9799** (LLM-integrated robotics with safety validation). From block 8401-10400: **8745** (Elsevier challenge + HAL Anubis proof-of-work on all three URL forms),
 **9581** (epj-conferences 403 on PDF and abstract page), **9799** (Elsevier/ScienceDirect 403),
 **10118** (MDPI 403). Two of these four are plausible inclusions on their abstracts — 9581 is a
 software-defined grid-protection architecture and 9799 is LLM-driven robotics with safety
@@ -309,7 +309,7 @@ floor.
 - **B (2,052 screened to the stopping position, 2,044 excluded):** I1 1,963, I2 63, I3 17, I7 1
 - **C (766 screened to the stopping position, 754 excluded):** I1 420, I2 251, I3 68, I7 13, I5 2
 - **D (361 screened, frame exhausted, 360 excluded):** D-FRAME 208, I3 83, I1 39, I2 30
-- **A (10,400 screened, 10,393 excluded, 0 pending):** I1 6,457, A0-PEER-REVIEW-UNVERIFIED 3,308, A0-NOT-PEER-REVIEWED 487, I3 77, S6.5-CAPTURE-FAILURE 24, I7-ACCESS 15, I7 15, X3 7, I2 3
+- **A (12,400 screened, 12,393 excluded, 0 pending):** I1 7,713, A0-PEER-REVIEW-UNVERIFIED 3,952, A0-NOT-PEER-REVIEWED 557, I3 89, S6.5-CAPTURE-FAILURE 31, I7 22, I7-ACCESS 15, X3 10, I2 4
 
 **⚠ NEW FINDING, 10 Sep 2026 — the core software-architecture venues are largely closed.** Of the
 **15** Stratum A exclusions recorded `I7` (no public retrieval route exists at all, per EC-4),
@@ -448,15 +448,28 @@ Gates in order: **A0 (Stratum A only) → I1 → I2 → I3 → I4 → I5 → I6 
   banner is not evidence of a block. One of the ten re-retrievals (POS 400) was an INCLUDE that
   changed the corpus. Any remaining `I7-ACCESS` exclusion in Stratum A should be re-tested the
   same way before §5's acquisition amendment is drafted.
+- **`corroborate()` HAS NOW FAILED THREE DIFFERENT WAYS. Treat every deposit-route A0 PASS as
+  provisional until eyeballed.** (1) It discarded the corroborating DOI it computed — fixed 10 Sep,
+  the DOI is now persisted and is also a retrieval route. (2) Short or generic titles false-match —
+  guarded 10 Sep, see below. (3) **Its deposit blocklist omitted preprint servers**, so a
+  Preprints.org DOI (`10.20944`) was accepted as corroboration of peer review at position 11297.
+  Prefixes added: 10.20944, 10.1101, 10.26434, 10.31234, 10.22541, 10.32942, 10.31730.
+  **10.12688 (F1000Research) deliberately NOT added — it is peer reviewed.** Audited before
+  patching: zero recorded A0 passes rested on a preprint corroboration (141 corroborating DOIs
+  checked) and no recorded entry's own DOI carried a newly added prefix, so no earlier decision
+  changed.
 - **`corroborate()` FALSE-MATCHES ON SHORT OR GENERIC TITLES.** It tests
   `title[:40].lower() in candidate_title.lower()`, so a deposit titled "Technical note" matched
   unrelated IODP Technical Notes and was handed a spurious A0 PASS (position 8812, now recorded
   `A0-PEER-REVIEW-UNVERIFIED`). **Audited and bounded:** of the 105 A0 PASSes reached by the
   deposit-corroboration route, only two others have a title shorter than the 40-character window —
   positions 4712 ("PATHFINDER") and 5688 ("Namma Raitha") — and both already fall at I1, where the
-  A0 evidence is not load-bearing. **Re-check by hand any deposit whose title is under ~45
-  characters**, and treat a corroboration whose matched container-title is unrelated as no
-  corroboration at all.
+  A0 evidence is not load-bearing. **A guard now flags these automatically** (`SHORT_TITLE = 45`) and prints them at the end of a
+  block run; it deliberately does NOT change the automatic decision, so blocks screened before and
+  after the patch stay comparable. It caught its first case immediately: position 10583, titled
+  `'HANU'`, had matched an Ayurvedic clinical study on TMJ osteoarthritis because "hanu" occurs in
+  that title. Treat a corroboration whose matched container-title is unrelated as no corroboration
+  at all.
 - **A deposit's corroborating DOI is a RETRIEVAL ROUTE, not just an A0 evidence token.** This is
   how the five Zenodo pendings were cleared on 10 Sep 2026 after Zenodo blocked us outright. Where
   A0 passed by corroboration, try the publisher copy (`https://doi.org/<corroborating DOI>`, then
