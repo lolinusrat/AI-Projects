@@ -1,0 +1,1170 @@
+
+===== FILE: architecture-diagram.pdf =====
+Reviewed for technical accuracy March 26, 2024
+© 2024, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+Guidance for Improving Workforce Health and Safety on AWS
+The architecture for this Guidance is comprised of a suite of three modules, including data ingestion, data streaming and 
+processing, and data visualization. The architecture diagram shown here displays a conceptual overview for each module. For a
+more detailed analysis of these modules, refer to the subsequent slides. 
+Overview:
+This architecture diagram consists of three tegrated
+modules that address key stages of workforce safety 
+and compliance. This diagram provides a conceptual 
+overview of each module and its interdependencies.
+The edge location represents the on-premises or 
+operational site where data is collected from various 
+sources, such as Internet of Things (IoT) devices 
+(gas leak detectors), video streams (entrance 
+monitoring cameras), Programmable Logic 
+Controllers (PLCs), and on-site documents (health 
+and safety observations). This location also provides 
+edge computing capabilities, including machine 
+learning models for computer vision to detect health 
+and safety hazards from video feeds. Additionally, it 
+facilitates the management and control of on-site 
+robotic systems used for inspection and monitoring 
+tasks.
+The data stream module ingests real-time data from 
+industrial equipment, on-site video streams, and IoT 
+device shadows.
+The data lake establishes a centralized, secure data 
+repository for storing and curating all workforce 
+health and safety data. It acts as a scalable and 
+durable storage solution, enabling efficient data 
+preparation and analysis within days.
+The metrics and data visualization module presents 
+workforce health and safety metrics, including safety 
+violations and risk mapping, through dashboards 
+and 3D visualizations. It enables direct analysis of 
+data from the centralized data lake.
+The artificial intelligence and machine learning 
+(AI/ML) module utilizes computer vision models for 
+video analysis. It also develops risk prediction and 
+inference models from IoT and document data using 
+foundation models, uses large language models 
+(LLMs) to summarize content, and provides training 
+recommendations for improving workforce health 
+and safety.
+End users interact with this solution through a 
+conversational chatbot interface. They also receive 
+notifications and alerts across various devices.
+1
+2
+3
+4
+5
+6
+Users
+Data stream
+ Data lake
+Metrics,
+data visualization
+Generic 
+application
+Edge location
+AI/ML
+1 2 3
+4
+5
+6
+AWS Cloud
+
+Reviewed for technical accuracy March 26, 2024
+© 2024, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+Data ingestion
+The edge location enables on-site data 
+ingestion from IoT, video, PLCs, and 
+documents while providing edge computing for 
+computer vision and robotics.
+At the edge location, various telemetry data and 
+video streams are collected from on-site 
+sensors and cameras. This includes equipment 
+status data, entrance surveillance videos, video 
+feeds for personal protective equipment (PPE) 
+detection, vehicle collision detection, and data 
+for controlling robotic systems.
+Use AWS IoT Greengrass Core to establish 
+secure connectivity and facilitate data 
+exchange with IoT devices running on 
+FreeRTOS and other operating systems. It 
+uses the open-standard message queuing 
+telemetry transport (MQTT) protocol for 
+publishing and subscribing to telemetry data 
+streams from these devices.
+IoT Greengrass facilitates machine learning 
+inferences locally on devices using models that 
+are created, trained, and optimized in the cloud, 
+enabling health and safety risk prediction.
+With the Amazon Kinesis Video Streams 
+Edge Agent, you can locally record and store 
+video from the cameras. You can also stream 
+videos to the cloud on a customer-defined 
+schedule for long-term storage, playback, and 
+analytical processing.
+AWS IoT SiteWise Edge allows you to collect, 
+organize, process, and monitor equipment data 
+on-premises. Local applications that use data 
+from SiteWise Edge will continue to work even 
+during intermittent cloud connectivity. 
+Local documents, such as health and safety 
+records, are stored on edge servers and 
+streamed to the cloud for further processing 
+and analysis.
+1
+2
+3
+4
+5
+6
+Site
+AWS IoT Greengrass
+Server contents
+Environment, health, and safety data
+ Work logs
+AWS IoT SiteWise
+Edge
+Component 
+machine learning
+ Amazon Kinesis
+Video Streams 
+Edge agent
+IoT thing camera
+IoT thing car
+IoT thing generic
+Robotics
+Site assets
+1 2
+3 4 5
+6
+Guidance for Improving Workforce Health and Safety on AWS
+Data ingestion
+This architecture diagram displays an edge location component that represents the on-site operational environment. It enables 
+data ingestion from IoT devices, video streams, PLCs, and documents. It also provides edge computing for real-time computer 
+vision analysis and robotic system management.
+Reviewed for technical accuracy March 26, 2024
+© 2024, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+AWS Cloud
+Amazon Kinesis
+Data Firehose
+AWS IoT Core AWS IoT 
+SiteWise
+Amazon Kinesis
+Video Streams
+Amazon Kinesis
+Data Streams
+Amazon Textract
+1 2
+3
+4 5
+Data streaming
+AWS GlueAmazon S3
+Raw data
+AWS Lake 
+Formation
+Data Processing and 
+Governance
+Amazon S3
+Processed Data
+S3 Glacier Deep 
+Archive
+Data lake
+6
+7 8
+Amazon SageMaker Amazon Rekognition Amazon Bedrock
+Amazon OpenSearch 
+Service
+Amazon Kendra
+AI/ML
+9
+Amazon SageMaker
+Ground Truth
+10 11 12 13
+14
+Data Streaming 
+The data streaming & processing module 
+ingests and processes real-time data from 
+industrial equipment, video feeds, and IoT 
+devices at the edge location. It prepares 
+and streams this data to the centralized 
+data lake.
+Use AWS IoT Core to maintain device 
+shadows (digital twins) for all connected 
+IoT devices, enabling secure cloud 
+connectivity, device management, over-the-
+air (OTA) updates, and robust security for 
+the device fleet.
+Use AWS IoT SiteWise to unlock real-time 
+data from industrial equipment, delivering 
+an organized view of live and historical 
+health and safety insights.
+Use Amazon Kinesis Data Streams and 
+Amazon Kinesis Data Firehose to stream 
+health and safety data to capture, process, 
+and store data streams at any scale.
+Amazon Kinesis Video Streams securely 
+ingests video feeds from edge devices 
+using the Kinesis Video Stream Edge 
+Agent, enabling video analytics, machine 
+learning, and processing for health and 
+safety monitoring.
+Amazon Textract, a machine learning 
+service, is utilized to automatically extract 
+text, handwriting, layout elements, and data 
+from scanned on-site documents, such as 
+health and safety observation reports.
+1
+2
+3
+4
+5
+AI/ML
+Guidance for Improving Workforce Health and Safety on AWS
+Data streaming & processing
+This architecture diagram displays how data from the edge location is processed and ingested to a data lake. Steps 1-5 are 
+outlined here. For steps 6-14, refer to the next 2 slides.
+Content Search
+Reviewed for technical accuracy March 26, 2024
+© 2024, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+Amazon Kinesis
+Video Streams
+Data lake
+The data lake is a centralized, secure data 
+repository that stores and curates the 
+workforce health and safety data ingested 
+through the data streaming & processing 
+module. It enables efficient data preparation 
+and analysis of diverse data sources like 
+equipment telemetry, videos, IoT data, and 
+documents.
+A health and safety data lake is built in 
+Amazon Simple Storage Service (Amazon 
+S3) to store raw data. It also stores curated, 
+processed datasets, enabling efficient 
+storage and access for analysis and 
+reporting.
+AWS Glue and AWS Lake Formation are 
+utilized for data discovery, governance, and 
+management within the Amazon S3 data 
+lake. AWS Glue enables data transformation 
+and enrichment tasks, ensuring the data is 
+properly prepared for analysis and reporting 
+purposes.
+Curated and processed datasets are created 
+and stored in Amazon S3, enabling 
+centralized access to the refined health and 
+safety data for downstream analysis and 
+reporting tasks.
+Amazon S3 Glacier Deep Archive provides 
+secure, cost-effective long-term archival 
+storage for large volumes of infrequently 
+accessed raw health and safety data.
+6
+7
+8
+AWS Cloud
+Amazon Kinesis
+Data Firehose
+AWS IoT Core AWS IoT 
+SiteWise
+Amazon Kinesis
+Data Streams
+Amazon Textract
+1 2
+3
+4 5
+Data streaming
+AWS GlueAmazon S3
+Raw data
+AWS Lake 
+Formation
+Data Processing and 
+Governance
+Amazon S3
+Processed Data
+S3 Glacier Deep 
+Archive
+Data lake
+6
+7 8
+Amazon SageMaker Amazon Rekognition Amazon Bedrock
+Amazon OpenSearch 
+Service
+Amazon Kendra
+AI/ML
+9
+Amazon SageMaker
+Ground Truth
+10 11 12 13
+14
+AI/ML
+ Content Search
+9
+Guidance for Improving Workforce Health and Safety on AWS
+Data streaming & processing
+Steps 6-9
+Reviewed for technical accuracy March 26, 2024
+© 2024, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+1
+2
+3
+4
+5
+6
+7
+8
+9
+AI/ML 
+Computer vision, risk prediction models, and 
+natural language processing are used to 
+recommend on-site safety protocols and 
+provide scenario-based health and safety 
+training suggestions through a 
+conversational chatbot interface powered by 
+AI/ML.
+Amazon SageMaker Ground Truth enables 
+building accurate training datasets by 
+guiding you through structured workflows for 
+labeling images, audio, text, and other data 
+types.
+Amazon SageMaker is utilized to build, 
+train, and deploy risk prediction and 
+inference models based on IoT data and 
+document repositories. These models can 
+optionally be deployed at the edge on IoT 
+Greengrass Core devices for localized 
+inference and decision-making.
+Amazon Rekognition can detect the 
+presence and usage of PPE in images and 
+video feeds from the operational 
+environment. This enables monitoring and 
+enforcing proper PPE practices.
+LLMs on Amazon Bedrock summarize and 
+query health and safety content, enabling 
+natural language information retrieval.
+Amazon OpenSearch Service and Amazon 
+Kendra serve as the backend for Retrieval 
+Augmented Generation (RAG), enabling 
+efficient retrieval and integration of relevant 
+information from health and safety data 
+repositories. This enhances the responses 
+and outputs generated by the LLMs.
+10
+11
+12
+13
+14
+Guidance for Improving Workforce Health and Safety on AWS
+Data streaming & processing
+Steps 10-14
+AWS Cloud
+Amazon Kinesis
+Data Firehose
+AWS IoT Core AWS IoT 
+SiteWise
+Amazon Kinesis
+Data Streams
+Amazon Textract
+1 2
+3
+4 5
+Data streaming
+AWS GlueAmazon S3
+Raw data
+AWS Lake 
+Formation
+Data Processing and 
+Governance
+Amazon S3
+Processed Data
+S3 Glacier Deep 
+Archive
+Data lake
+6
+7 8
+Amazon SageMaker Amazon Rekognition Amazon Bedrock
+Amazon OpenSearch 
+Service
+Amazon Kendra
+AI/ML
+9
+Amazon SageMaker
+Ground Truth
+10 11 12 13
+14
+AI/ML
+ Content Search
+Reviewed for technical accuracy March 26, 2024
+© 2024, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+Data visualization 
+The data visualization module ingests data from 
+AWS IoT SiteWise and the data lake to provide 
+dashboards, 3D visualizations, and risk 
+mapping for monitoring workforce health and 
+safety metrics. It also enables direct data 
+exploration and analysis from the curated 
+datasets.
+Use Amazon Athena and Amazon 
+QuickSight for analytics. For one-time 
+requirements, publish the data catalog and use
+Athena for direct analysis using the data lake.
+Use AWS IoT TwinMaker to create digital 
+twins, which are virtual representations of the 
+physical operational environment. This enables 
+mapping risk levels and other health and safety 
+metrics to 3D asset models, providing an 
+immersive and intuitive visualization of potential 
+hazards and areas of concern.
+Use Amazon Managed Grafana to create a 
+dashboard for the visualization of the digital 
+twin.
+Notifications 
+The ‘generic application’ component of this 
+Guidance provides a conversational chatbot 
+interface for end-users to interact with the 
+solution. It delivers notifications and alerts 
+across devices and enables bi-directional 
+communication to send commands or data to 
+edge locations.
+Build a real-time health and safety dashboard 
+using microservices and AWS AppSync. 
+Deliver alerts to multiple channels 
+using Amazon Pinpoint.
+1
+2
+3
+AWS Cloud
+AWS IoT TwinMaker
+Amazon QuickSight
+ Amazon Athena
+Amazon Managed Grafana
+Analytics1
+2 3
+AWS AppSync
+Amazon Pinpoint
+Notifications4
+4
+Supervisors
+Workers
+Guidance for Improving Workforce Health & Safety on AWS
+Data visualization & notifications
+This architecture diagram shows how data is ingested and used for dashboards, 3D visualizations, and risk mapping.
+
+===== FILE: guidance-page.html =====
+
+
+
+
+
+  
+
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+
+     
+
+    
+  
+
+  
+
+    
+
+    
+
+    
+
+        
+
+            
+Guidance for Improving Workforce Health & Safety on AWS
+
+        
+
+        
+
+            
+
+                
+Overview
+
+                
+
+                                
+                    
+
+                                    This Guidance shows how to use AWS services to address workforce health and safety concerns in high-risk industrial environments. It enables virtual training of new and existing employees on standard operating procedures, reducing onboarding risks and associated hazards. It can also help prevent accidents through real-time monitoring, breach detection, and instant alerting. Computer vision and artificial intelligence models can be configured to ensure adherence to environmental, health, and safety protocols by identifying violations like improper protective gear usage or access to restricted areas. Interactive dashboards and 3D visualizations provide insights into risk patterns, historical trends, and compliance metrics. Additionally, natural language processing capabilities can summarize relevant information and recommend training based on the identified hazards.
+            
+                        
+
+                                    
+                    
+
+                             
+                
+
+            
+
+            
+
+                
+How it works
+
+                
+
+                    
+
+                        
+Overview
+
+                        
+
+                                              
+                            
+This architecture diagram consists of three integrated modules that address key stages of workforce safety and compliance. This diagram provides a conceptual overview of each module and its interdependencies.
+
+                                              
+Download the architecture diagram
+                  
+
+                  
+                     
+
+                     
+                        
+                           Step 1
+                           
+                            
+The edge location represents the on-premises or operational site where data is collected from various sources, such as Internet of Things (IoT) devices (gas leak detectors), video streams (entrance monitoring cameras), Programmable Logic Controllers (PLCs), and on-site documents (health and safety observations). This location also provides edge computing capabilities, including machine learning models for computer vision to detect health and safety hazards from video feeds. Additionally, it facilitates the management and control of on-site robotic systems used for inspection and monitoring tasks.
+
+                                                    
+                        
+                           Step 2
+                           
+                            
+The data stream module ingests real-time data from industrial equipment, on-site video streams, and IoT device shadows.
+
+                                                    
+                        
+                           Step 3
+                           
+                            
+The data lake establishes a centralized, secure data repository for storing and curating all workforce health and safety data. It acts as a scalable and durable storage solution, enabling efficient data preparation and analysis within days.
+
+                                                    
+                        
+                           Step 4
+                           
+                            
+The metrics and data visualization module presents workforce health and safety metrics, including safety violations and risk mapping, through dashboards and 3D visualizations. It enables direct analysis of data from the centralized data lake.
+
+                                                    
+                        
+                           Step 5
+                           
+                            
+The artificial intelligence and machine learning (AI/ML) module utilizes computer vision models for video analysis. It also develops risk prediction and inference models from IoT and document data using foundation models, uses large language models (LLMs) to summarize content, and provides training recommendations for improving workforce health and safety.
+
+                                                    
+                        
+                           Step 6
+                           
+                            
+End users interact with this solution through a conversational chatbot interface. They also receive notifications and alerts across various devices.
+
+                                                    
+                     
+                  
+               
+                        
+
+                    
+
+                    
+
+                        
+Data ingestion
+
+                        
+
+                                              
+                            
+This architecture diagram displays an edge location component that represents the on-site operational environment. It enables data ingestion from IoT devices, video streams, PLCs, and documents.
+
+                                              
+Download the architecture diagram
+                  
+
+                  
+                     
+
+                     
+                        
+                           Step 1
+                           
+                            
+At the edge location, various telemetry data and video streams are collected from on-site sensors and cameras. This includes equipment status data, entrance surveillance videos, video feeds for personal protective equipment (PPE) detection, vehicle collision detection, and data for controlling robotic systems.
+
+                                                    
+                        
+                           Step 2
+                           
+                            
+Use AWS IoT Greengrass Core to establish secure connectivity and facilitate data exchange with IoT devices running on FreeRTOS and other operating systems. It uses the open-standard message queuing telemetry transport (MQTT) protocol for publishing and subscribing to telemetry data streams from these devices.
+
+                                                    
+                        
+                           Step 3
+                           
+                            
+IoT Greengrass facilitates machine learning inferences locally on devices using models that are created, trained, and optimized in the cloud, enabling health and safety risk prediction.
+
+                                                    
+                        
+                           Step 4
+                           
+                            
+With the Amazon Kinesis Video Streams Edge Agent, you can locally record and store video from the cameras. You can also stream videos to the cloud on a customer-defined schedule for long-term storage, playback, and analytical processing.
+
+                                                    
+                        
+                           Step 5
+                           
+                            
+AWS IoT SiteWise Edge allows you to collect, organize, process, and monitor equipment data on-premises. Local applications that use data from SiteWise Edge will continue to work even during intermittent cloud connectivity.
+
+                                                    
+                        
+                           Step 6
+                           
+                            
+Local documents, such as health and safety records, are stored on edge servers and streamed to the cloud for further processing and analysis.
+
+                                                    
+                     
+                  
+               
+                        
+
+                    
+
+                    
+
+                        
+Data streaming & processing
+
+                        
+
+                                              
+                            
+This architecture diagram displays how data from the edge location is processed and ingested to a data lake.
+
+                                              
+Download the architecture diagram
+                  
+
+                  
+                     
+
+                     
+                        
+                           Step 1
+                           
+                            
+Use AWS IoT Core to maintain device shadows (digital twins) for all connected IoT devices, enabling secure cloud connectivity, device management, over-the-air (OTA) updates, and robust security for the device fleet.
+
+                                                    
+                        
+                           Step 2
+                           
+                            
+Use AWS IoT SiteWise to unlock real-time data from industrial equipment, delivering an organized view of live and historical health and safety insights.
+
+                                                    
+                        
+                           Step 3
+                           
+                            
+Use Amazon Kinesis Data Streams and Amazon Kinesis Data Firehose to stream health and safety data to capture, process, and store data streams at any scale.
+
+                                                    
+                        
+                           Step 4
+                           
+                            
+Amazon Kinesis Video Streams securely ingests video feeds from edge devices using the Kinesis Video Stream Edge Agent, enabling video analytics, machine learning, and processing for health and safety monitoring.
+
+                                                    
+                        
+                           Step 5
+                           
+                            
+Amazon Textract, a machine learning service, is utilized to automatically extract text, handwriting, layout elements, and data from scanned on-site documents, such as health and safety observation reports.
+
+                                                    
+                        
+                           Step 6
+                           
+                            
+A health and safety data lake is built in Amazon Simple Storage Service (Amazon S3) to store raw data. It also stores curated, processed datasets, enabling efficient storage and access for analysis and reporting.
+
+                                                    
+                        
+                           Step 7
+                           
+                            
+AWS Glue and AWS Lake Formation are utilized for data discovery, governance, and management within the Amazon S3 data lake. AWS Glue enables data transformation and enrichment tasks, ensuring the data is properly prepared for analysis and reporting purposes.
+
+                                                    
+                        
+                           Step 8
+                           
+                            
+Curated and processed datasets are created and stored in Amazon S3, enabling centralized access to the refined health and safety data for downstream analysis and reporting tasks.
+
+                                                    
+                        
+                           Step 9
+                           
+                            
+Amazon S3 Glacier Deep Archive provides secure, cost-effective long-term archival storage for large volumes of infrequently accessed raw health and safety data.
+
+                                                    
+                        
+                           Step 10
+                           
+                            
+Amazon SageMaker Ground Truth enables building accurate training datasets by guiding you through structured workflows for labeling images, audio, text, and other data types.
+
+                                                    
+                        
+                           Step 11
+                           
+                            
+Amazon SageMaker is utilized to build, train, and deploy risk prediction and inference models based on IoT data and document repositories. These models can optionally be deployed at the edge on IoT Greengrass Core devices for localized inference and decision-making.
+
+                                                    
+                        
+                           Step 12
+                           
+                            
+Amazon Rekognition can detect the presence and usage of PPE in images and video feeds from the operational environment. This enables monitoring and enforcing proper PPE practices.
+
+                                                    
+                        
+                           Step 13
+                           
+                            
+LLMs on Amazon Bedrock summarize and query health and safety content, enabling natural language information retrieval.
+
+                                                    
+                        
+                           Step 14
+                           
+                            
+Amazon OpenSearch Service and Amazon Kendra serve as the backend for Retrieval Augmented Generation (RAG), enabling efficient retrieval and integration of relevant information from health and safety data repositories. This enhances the responses and outputs generated by the LLMs.
+
+                                                    
+                     
+                  
+               
+                        
+
+                    
+
+                    
+
+                        
+Data visualization & notifications
+
+                        
+
+                                              
+                            
+This architecture diagram shows how data is ingested and used for dashboards, 3D visualizations, and risk mapping.
+
+                                              
+Download the architecture diagram
+                  
+
+                  
+                     
+
+                     
+                        
+                           Step 1
+                           
+                            
+Use Amazon Athena and Amazon QuickSight for analytics. For one-time requirements, publish the data catalog and use Athena for direct analysis using the data lake.
+
+                                                    
+                        
+                           Step 2
+                           
+                            
+Use AWS IoT TwinMaker to create digital twins, which are virtual representations of the physical operational environment. This enables mapping risk levels and other health and safety metrics to 3D asset models, providing an immersive and intuitive visualization of potential hazards and areas of concern.
+
+                                                    
+                        
+                           Step 3
+                           
+                            
+Use Amazon Managed Grafana to create a dashboard for the visualization of the digital twin.
+
+                                                    
+                        
+                           Step 4
+                           
+                            
+Build a real-time health and safety dashboard using microservices and AWS AppSync. Deliver alerts to multiple channels using Amazon Pinpoint.
+
+                                                    
+                     
+                  
+               
+                        
+
+                    
+
+                
+
+            
+
+            
+
+                
+Well-Architected Pillars
+
+                
+
+                                
+                    
+The architecture diagram above is an example of a Solution created with Well-Architected best practices in mind. To be fully Well-Architected, you should follow as many Well-Architected best practices as possible.
+
+                             
+                
+
+                
+
+                    
+
+                        
+Operational Excellence
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+AWS IoT Core enables seamless onboarding of devices through just-in-time provisioning, registration, and multi-account support. This service empowers efficient changes, impacts forecasting before implementation, and maintains operational excellence throughout the workforce health and safety lifecycle.
+
+                                                             
+                                        
+Devices can be associated with metadata using the device registry and the AWS IoT Device Shadow service.
+
+                                                             
+                                        
+Lastly, integration with Amazon CloudWatch allows for monitoring of incoming data streams and alerting on potential issues. By understanding service metrics, you can optimize event workflows and ensure scalability.
+
+                                                             
+                                        
+
+                                                                    
+Read the Operational Excellence whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Security
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+By using AWS Identity and Access Management (IAM) and AWS IoT Core policies, this Guidance prioritizes data protection, system security, and asset integrity, aligning with best practices and improving your overall security posture. These policies enable granular access control, limiting permissions to only the necessary level. Specifically, AWS IoT Core policies regulate which devices can send data to specific MQTT topics and how they can interact with the cloud. This approach prevents unauthorized access, mitigating potential security risks such as accruing unintended charges or devices being compromised to send malicious commands.
+
+                                                             
+                                        
+We recommend enabling encryption at rest for all data destinations in the cloud, a feature supported by both Amazon S3 and AWS IoT SiteWise, to further safeguard sensitive information.
+
+                                                             
+                                        
+
+                                                                    
+Read the Security whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Reliability
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Through multi-Availability Zone (multi-AZ) deployments, throttling limits, and managed services like Amazon Managed Grafana, this Guidance helps to ensure continuous operation and minimal downtime for critical workloads. Specifically, AWS IoT SiteWise and AWS IoT TwinMaker implement throttling limits for data ingress and egress, ensuring continued operation even during periods of high traffic or load.
+
+                                                             
+                                        
+Furthermore, the Amazon Managed Grafana console provides a reliable workspace for visualizing and analyzing metrics, logs, and traces without the need for hardware or infrastructure management. It automatically provisions, configures, and manages the workspace while handling automatic version upgrades and auto-scaling to meet dynamic usage demands. This auto-scaling capability is crucial for handling peak usage during site operations or shift changes in industrial environments.
+
+                                                             
+                                        
+
+                                                                    
+Read the Reliability whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Performance Efficiency
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+By utilizing the capabilities of AWS IoT SiteWise to manage throttling, as well as the automatic scaling of both AWS IoT SiteWise and Amazon S3, this Guidance can ingest, process, and store data efficiently, even during periods of high data influx. This automatic scaling eliminates the need for manual capacity planning and resource provisioning, enabling optimal performance while minimizing operational overhead.
+
+                                                             
+                                        
+
+                                                                    
+Read the Performance Efficiency whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Cost Optimization
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Cost savings for this Guidance are primarily realized through reduced on-site operational efforts, regulatory compliance costs, and human resource expenses. AWS IoT SiteWise and AWS IoT TwinMaker are cost-optimized, managed services that provide digital twin capabilities at a low price point. Their pay-as-you-go pricing model ensures you are only charged for the data ingested, stored, and queried.
+
+                                                             
+                                        
+AWS IoT SiteWise also offers optimized storage settings, enabling data to be moved from a hot tier to a cold tier in Amazon S3, further reducing storage costs.
+
+                                                             
+                                        
+
+                                                                    
+Read the Cost Optimization whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Sustainability
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+The services in this Guidance use the elastic and scalable infrastructure of AWS, which scales compute resources up and down based on usage demands. This prevents overprovisioning and minimizes excess compute capacity, reducing unintended carbon emissions. You can monitor your CO2 emissions using the Customer Carbon Footprint Tool. Additionally, the agility provided by technologies like digital twins (AWS IoT TwinMaker), event-based automation, and AI/ML-based insights empowers engineering teams to optimize on-site operations, increasing efficiency and minimizing emissions from industrial processes.
+
+                                                             
+                                        
+This Guidance also promotes efficient data storage by utilizing the Apache Parquet format in the AWS IoT SiteWise cold tier on Amazon S3, an open-source, column-oriented data file format designed for efficient data storage and retrieval, reducing storage overhead and associated emissions. Furthermore, by using data visualization and natural language processing generative AI through Amazon Bedrock, this Guidance can identify unknown areas of risk based on collected historical data, allowing you to assess the effectiveness of interventions and further optimize on-site operations for increased efficiency and reduced emissions.
+
+                                                             
+                                        
+
+                                                                    
+Read the Sustainability whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+            
+
+            
+
+                
+
+                                
+                    
+
+                                       
+Read usage guidelines
+
+            
+                    
+
+                             
+                
+
+            
+
+        
+
+    
+
+
+
+
+  
+
+
+

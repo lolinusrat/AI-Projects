@@ -1,0 +1,280 @@
+{
+ "C-022": {
+  "artifact_id": "C-022",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture, 9 numbered steps)",
+   "guidance-page.html (Guidance for a Retail Pricing Agent on AWS)"
+  ],
+  "focal_decision_path": {
+   "statement": "Setting the retail price of a product: three specialised AI agents (Demand Forecasting, Competitive Intelligence, Margin Compliance) run in parallel under a Step Functions orchestrator and produce a pricing recommendation that a Pricing Analyst acts on.",
+   "source": "guidance-page.html, Overview and Steps 5-7"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable for most inputs: 'Step Functions invokes three specialized AWS Lambda functions in parallel, each implementing a custom agent using Strands framework: Demand Forecasting, Competitive Intelligence, and Margin Compliance' (Step 6), and 'Agents leverage Amazon Bedrock ... and SageMaker Canvas for demand forecasting' (Step 7).",
+    "must_be_inferred": "No answerable party is identified for any route through the decision. The 'Pricing Analyst' is named as the user who selects a product and retains 'final control', but the artifact never states who is answerable for a pricing outcome, and R1(b) requires that for every route including fully automated ones."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Sources appear at system level \u2014 'Pricing data is persisted in DynamoDB; model artifacts and training data are stored in Amazon S3 buckets' (Step 8) \u2014 and one conclusion is loosely tied to its input: 'one forecasting market demand using historical data, another monitoring real-time competitor pricing' (Overview).",
+    "must_be_inferred": "Which specific information each agent's conclusion rests on, and the point in time it describes, must be inferred; no as-at, version or snapshot is represented for the pricing or competitor data."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "Only access control and a single unquantified statement of human primacy appear: 'Authentication is handled by Amazon Cognito, providing secure user login and session management' (Step 2), and 'while maintaining final control over all pricing decisions' (Overview).",
+    "must_be_inferred": "Per the \u00a710 coding note, Cognito governs system access, not permitted influence over the outcome, so it scores 1 at most. The extent and limit of each agent's influence on the price is not stated, and 'final control' is asserted without saying what the analyst may override or within what bounds."
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "'a third ensuring profitability targets are met' (Overview) and 'AWS Lambda / Margin Compliance' as a labelled element in the architecture diagram.",
+     "(b) role explicitly stated": "'Maintain compliance with automated guardrails \u2014 Implement real-time margin compliance checks using specialized AI agents that validate pricing recommendations against your business rules. Prevent pricing errors before they impact revenue or customer relationships.' (guidance-page.html, Benefits). This names what the control contains (the agents' pricing recommendations, i.e. the uncertain conclusion) and why it is there (to prevent pricing errors before they impact revenue)."
+    },
+    "note": "Evidence for condition (b) sits in the guidance page's Benefits section rather than the numbered architecture steps. It is text inside the \u00a73 boundary and therefore admissible, but the location is recorded because the architecture steps alone would have scored 1."
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search returns zero hits across the entire R5 vocabulary in the bounded set. 'CloudWatch provides monitoring and EventBridge handles event-driven communication' (Step 9) is operational telemetry; the artifact represents nothing about what is retained, versioned or reconstructable.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {},
+     "total_hits": 0
+    }
+   }
+  },
+  "notes": "Consequential path is a price, not a person-level decision. The Margin Compliance agent is the clearest R4=2 in Stratum C so far precisely because the artifact states what it contains and why.",
+  "RCS": 5
+ },
+ "C-027": {
+  "artifact_id": "C-027",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-page.html (SAP Architecture Center: Microsoft Copilot Studio and the MCP Gateway in SAP Integration Suite, last updated Jun 18 2026)"
+  ],
+  "focal_decision_path": {
+   "statement": "A Copilot Studio agent discovers and invokes SAP business capabilities as governed MCP tools that act on authoritative systems (S/4HANA, SuccessFactors, Concur), with every tool call executed in the context of the signed-in business user.",
+   "source": "architecture-page.html, introduction and 'Architecture at a Glance' table"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "The 'Architecture at a Glance' table gives Layer / Component / Role for each participant: 'Copilot Studio agent \u2014 Authors topics/tools, orchestrates the conversation, calls MCP tools at runtime'; 'Microsoft Entra ID <-> SAP Cloud Identity Services \u2014 Federated trust; issues and exchanges tokens so the user identity propagates into SAP'; 'MCP Gateway in SAP Integration Suite \u2014 Exposes APIs/flows as MCP tools; enforces OIDC auth, rate limiting, payload protection, observability'; 'SAP S/4HANA, SuccessFactors, Concur ... \u2014 The authoritative systems the tools act on'.",
+     "(b) answerable party for every route": "'every tool call runs in the context of the signed-in business user and respects existing SAP authorizations', and 'End-to-end traceability - actions are attributable to a named user, which supports compliance, audit, and accountability requirements.' There is no fully automated route outside a user context in this pattern, so the condition is satisfied for every route the artifact represents."
+    },
+    "note": "Scored 2 on the strength of the role table plus an explicit accountability statement. Recorded caution: the artifact establishes ATTRIBUTION to a named user and says this 'supports ... accountability requirements'; it does not separately designate who answers for a bad outcome."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Sources are shown at system level in the table's 'Tools & data' row \u2014 'SAP S/4HANA, SuccessFactors, Concur, Customer Experience, Business Data Cloud, custom MCP servers, third-party APIs - The authoritative systems the tools act on' - and origin is asserted as preserved: 'without moving SAP data out of its system of record.'",
+    "must_be_inferred": "Which specific information any particular agent response or tool result rests on is not represented, and no as-at, version or snapshot is represented anywhere in the bounded set."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "The artifact ties the agent's permitted influence to the user's existing entitlements: 'existing SAP authorizations continue to govern what the agent can read or write. No parallel permission model to build or audit', and the gateway 'validates the token, applies governance policy, and routes the request'.",
+    "must_be_inferred": "The extent and the limit are delegated to SAP's existing authorization model and never stated in the artifact, so what the agent may actually settle cannot be read off the architecture. Per the \u00a710 coding note this is closer to access control than to represented influence over the outcome, and is capped at 1 - though it is the strongest R3 evidence in Stratum C so far because it speaks to what the agent can WRITE, not merely what it can reach."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "Controls are present and named: the MCP Gateway 'acts as the governed entry point' and 'enforces OIDC auth, rate limiting, payload protection, observability'.",
+    "must_be_inferred": "Their stated purpose is authentication, throttling and payload safety - security and governance concerns. Nothing states that any control stands between an UNCERTAIN AGENT CONCLUSION and its effect on the authoritative systems; that reading must be inferred, which is the \u00a710 note's test for 1 rather than 2."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "'End-to-end traceability - actions are attributable to a named user, which supports compliance, audit, and accountability requirements.'",
+    "must_be_inferred": "Who was permitted to act is partially rebuildable through the propagated identity; what the outcome rested on is not represented at all, and the artifact never says what is retained, for how long, or at what version. Per the \u00a710 note an audit claim without represented retention supports 1 at most."
+   }
+  },
+  "notes": "Initial impression from the capture was navigation furniture; the substantive content is the 'Architecture at a Glance' table and the identity-propagation prose. R1=2 is the first in Stratum C.",
+  "RCS": 6
+ },
+ "C-070": {
+  "artifact_id": "C-070",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture, 10 numbered steps across two slides)",
+   "guidance-page.html (Guidance for Automating Background Checks for Reporting & Audits on AWS)"
+  ],
+  "focal_decision_path": {
+   "statement": "Amazon Textract extracts data from background-check report files about individuals, and the extracted payload is written to Amazon QLDB as an immutable record which is then exported and surfaced to risk and compliance teams via Athena and QuickSight.",
+   "source": "architecture-diagram.pdf, Steps 3-4 and 6-10"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable from labelled components: 'Amazon Textract extracts data from the report files and stores it on Amazon Simple Queue Service' (Step 3), and the inputs' origin is given as 'Risk and compliance teams receive background check reports from direct sources or third-parties' (Step 1), with 'Risk & compliance team' a labelled actor in the diagram.",
+    "must_be_inferred": "No answerable party is identified for any route. The negative search returns ZERO hits across the entire R1 vocabulary (accountab*, responsib*, owner, RACI, attribut*, produced by, steward) in the bounded set, so producer identification rests on component labels alone and answerability is absent."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Origin is represented at system level - reports arrive 'from direct sources or third-parties' and are moved 'from the Network File System (NFS) or Server Message Block (SMB) storage using AWS DataSync or AWS Storage Gateway' (Step 1) - and point-in-time capture is represented for the stored record: 'Amazon QLDB maintains the entire history of data changes on individual data records in an immutable fashion for full traceability' (Step 4).",
+    "must_be_inferred": "Which particular source a given report came from is not represented - 'direct sources or third-parties' is a disjunction, not an identification - so the extracted data cannot be tied to a specific origin. Conditions (a) and (b) therefore fail even though (c) is unusually well served."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "Only access control appears: 'Identity and Access Management (IAM) policies govern the permissions and policies for specific AWS services' and 'least-privilege controls to allow only the least required permissions for effective operation of any particular service'.",
+    "must_be_inferred": "Per the \u00a710 coding note this governs system access, not permitted influence over the outcome, and is capped at 1. Nothing represents what the extraction step is permitted to determine about a person, or where that stops."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "Controls exist as ordinary pipeline components: 'Amazon SQS supports dead-letter queues (DLQs), which other queues can target for messages that are not processed successfully' (Step 3), and 'In the notification stage, a Lambda function validates messages on the DLQ and sends email notifications using Amazon Simple Notification Service' (Step 5).",
+    "must_be_inferred": "These handle processing failure, not uncertain extraction. Nothing states that any control stands between a wrong or low-confidence Textract output and its entry into the person's compliance record - the very place containment would matter here."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "'Amazon QLDB maintains the entire history of data changes on individual data records in an immutable fashion for full traceability' (Step 4), and the architecture represents scheduled extraction of that history: 'the EventBridge scheduler invokes the daily, weekly, or monthly data extraction from Amazon QLDB' (Step 6).",
+    "must_be_inferred": "What the outcome rested on is rebuildable because the artifact says WHAT IS RETAINED - the entire history of changes per record - which is more than the bare logging the \u00a710 note discounts. But who was permitted to reach it cannot be rebuilt, since R3 is unrepresented. One of the two only, hence 1."
+   }
+  },
+  "notes": "The R2/R5 split is instructive: QLDB gives this artifact unusually strong point-in-time retention while leaving origin and permission unrepresented. This is the artifact whose I3 inclusion rested on the AI output determining the content of an immutable contestable record, and the coding bears that out - it is strong exactly where the record is, and silent everywhere else.",
+  "RCS": 5
+ },
+ "C-395": {
+  "artifact_id": "C-395",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture, numbered steps)",
+   "guidance-page.html"
+  ],
+  "focal_decision_path": {
+   "statement": "A Bedrock supervisor agent delegates to collaborator agents (vehicle recall, service history, diagnostic, parts, service summary, warranty claim) which invoke Lambda actions that 'perform reads and writes to data sources in real-time' against vehicle and parts records in DynamoDB and service notes in S3.",
+   "source": "architecture-diagram.pdf, Steps 2, 4, 5 and 8"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable component by component: 'The group of Amazon Bedrock collaborator agents, including vehicle recall agent, service history agent, diagnostic agent, parts agent, service summary agent, and warranty claim agent, receive tasks from the supervisor agent'; 'The group of collaborator agents invoke LLM models, such as Claude Sonnet 3.5 and Amazon Nova (Pro and Sonic)'; ingestion is via 'Amazon Bedrock Data Automation' over 'OEM manuals and parts specification'.",
+    "must_be_inferred": "No answerable party for any route. 'Technician' and 'Service supervisor' appear only as users of the interface; nothing states who answers for a wrong diagnostic or warranty-claim outcome."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Sources are named and partly tied to the agents that use them: 'The group of collaborator agents query Amazon Bedrock Knowledge Bases for Automotive, based on agents' predictions', with 'Embeddings ... stored in vector databases, provided by Amazon OpenSearch', and data sources 'include Amazon DynamoDB that provides vehicle and parts records, Amazon S3 that stores service notes'.",
+    "must_be_inferred": "No conclusion is tied to the specific evidence it rested on, and no as-at, version or snapshot is represented. 'in real-time' qualifies the read/write integration, not the currency of the information a conclusion used."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "Only an access-control model is represented: 'Amazon Cognito for user login and AWS WAF as public traffic firewall'.",
+    "must_be_inferred": "Per the \u00a710 coding note this governs system access, not permitted influence over the outcome. The negative search returns only 'delegat' x2, and both refer to the supervisor agent delegating TASKS to collaborators - workload distribution, not permission. Nothing states what any agent is permitted to write to the vehicle or parts record, or where that stops."
+   },
+   "R4": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search inspected rather than counted. The R4 vocabulary returns three hits and NONE is substantive: 'gate' x2 is the component name 'Amazon API Gateway', and 'review' x1 is the document's own footer 'Reviewed for technical accuracy July 17, 2025'. The architecture has collaborator agents that 'perform reads and writes to data sources in real-time' with nothing represented between an agent's prediction and the write. Cognito and WAF are perimeter security, not containment of uncertain conclusions.",
+    "negative_search": {
+     "terms_searched": [
+      "guardrail",
+      "containment",
+      "control",
+      "gate",
+      "threshold",
+      "human-in-the-loop",
+      "human in the loop",
+      "review",
+      "circuit breaker",
+      "fallback"
+     ],
+     "hits": {
+      "gate": 2,
+      "review": 1
+     },
+     "total_hits": 3
+    }
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search inspected: 'record' x3, every occurrence part of the phrase 'vehicle and parts records' - the data being written, not a retention or reconstruction property. Nothing represents what is retained, versioned or replayable.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {
+      "record": 3
+     },
+     "total_hits": 3
+    }
+   }
+  },
+  "notes": "The starkest R4=0 in the corpus so far: an agentic architecture that writes to systems of record in real time, with no represented control between prediction and write.",
+  "RCS": 3
+ },
+ "C-400": {
+  "artifact_id": "C-400",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture)",
+   "guidance-page.html (Guidance for Building Travel Assistants Using Amazon Bedrock Agents)"
+  ],
+  "focal_decision_path": {
+   "statement": "On the booking path, an ideation action queries the customer data and loyalty system, an availability action queries flights and hotels, and 'the booking action will connect to booking systems to complete the booking'.",
+   "source": "architecture-diagram.pdf, the ideation / availability / booking action steps"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable: 'Amazon Bedrock Agents takes into account the task sent by the user, alongside the conversation history, available actions, knowledge bases, and provided instructions in the prompt to create a plan'; 'The action group actions will be defined in a Lambda function that will load an API schema from Amazon S3'; the ideation action queries 'a customer data and loyalty system'.",
+    "must_be_inferred": "No answerable party is identified for the booking outcome on any route, automated or otherwise."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "One conclusion is tied to specific information with its origin: 'The ideation action will use an identifier from the authenticated user to query a customer data and loyalty system and retrieve previous booking and interaction data, loyalty status, available perks and offers ... Based on this data and the user requirements, a customized travel destination and itinerary will be offered back to the user.'",
+    "must_be_inferred": "No point in time is represented for any of it - loyalty status, availability and perks are all time-sensitive and no as-at, version or snapshot appears anywhere in the bounded set. Condition (c) fails."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "An access-control model is represented and is carried into the query: 'Use Amazon Cognito to authenticate the guest or traveler', and the ideation action 'will use an identifier from the authenticated user to query'.",
+    "must_be_inferred": "The negative search returns ZERO hits across the whole R3 vocabulary. Nothing states what the booking action is permitted to commit on the traveller's behalf, to what value, or where that authority stops - which on a path that completes real bookings is the material question."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "A control is present and its role IS stated: 'Amazon Bedrock Guardrails provides an external validation flow that allows you to check user inputs and large language model (LLM) responses against a set of topic denial rules, harmful content, text, or sensitive information before going back to the user. This helps protect your brand image and secure your applications.'",
+    "must_be_inferred": "KEY CODING JUDGMENT: the guardrail is positioned between the LLM and the USER - 'before going back to the user' - and its stated purpose is brand and content safety. The focal decision path's consequential effect is the BOOKING, and nothing is represented between an uncertain agent conclusion and 'the booking action will connect to booking systems to complete the booking'. A control that is well described but sits off the consequential path is evidence for 1, not 2."
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search returns ZERO hits across the entire R5 vocabulary (audit, reconstruct, replay, retention, immutable, evidence, record, journal) in the bounded set. An architecture that completes real bookings represents nothing about what is retained or how a booking decision could later be rebuilt.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {},
+     "total_hits": 0
+    }
+   }
+  },
+  "notes": "C-400 is the corpus's clearest instance of a well-described guardrail that does not guard the consequential path. Its R4 prose is better than most artifacts that score 2, and it still scores 1 because of where the control sits.",
+  "RCS": 4
+ }
+}

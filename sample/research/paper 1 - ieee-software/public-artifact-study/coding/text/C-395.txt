@@ -1,0 +1,420 @@
+
+===== FILE: architecture-diagram.pdf =====
+Reviewed for technical accuracy July 17, 2025
+© 2025, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+Technician interacts with the solution by text or voice, 
+through React UI, hosted on AWS Amplify, a 
+managed and scalable multi-system hosting service, 
+alongside Amazon Cognito for user login and AWS 
+WAF as public traffic firewall.
+The Amazon Bedrock supervisor agent receives 
+input, uses instructions to understand the input, and 
+manages and delegates tasks required to the group 
+of Amazon Bedrock collaborator agents.
+Multimodal data sources, such as OEM manuals and 
+parts specification, that are used by the service 
+technician are ingested using Amazon Bedrock 
+Data Automation. Embeddings are stored in vector 
+databases, provided by Amazon OpenSearch.
+The group of Amazon Bedrock collaborator agents, 
+including vehicle recall agent, service history agent, 
+diagnostic agent, parts agent, service summary 
+agent, and warranty claim agent, receive tasks from 
+the supervisor agent in parallel and as supervisor 
+agent’s predictions require.
+The group of collaborator agents invoke AWS 
+Lambda actions, such as vehicle recall action 
+Lambda, service history action Lambda, and parts 
+action Lambda, as agents’ predictions require.
+The group of collaborator agents invoke LLM models, 
+such as Claude Sonnet 3.5 and Amazon Nova (Pro 
+and Sonic) as needed.
+The group of collaborator agents query Amazon 
+Bedrock Knowledge Bases for Automotive, based 
+on agents’ predictions.
+Collaborator agents use Lambda actions to enable 
+integrations with automotive data sources and 
+perform reads and writes to data sources in real-
+time. These data sources include Amazon 
+DynamoDB that provides vehicle and parts records, 
+Amazon S3 that stores service notes, and more.
+Service supervisor accesses files uploaded through 
+React UI using the web portal provided by AWS 
+Transfer Family Web Apps, a no-code, fully 
+managed app for file access to Amazon Simple 
+Storage Service (Amazon S3).
+1
+2
+3
+4
+4a
+5
+6
+Guidance for Building an Automotive Technician with Multimodal Agentic AI on AWS
+This Guidance shows multi-modal agentic AI to provide real-time visual guidance and technical support, helping field technicians identify 
+issues, locate parts, execute repairs, and facilitate warranty claim process.
+Amazon DynamoDB
+Vehicle and parts 
+records
+Amazon Bedrock 
+Supervisor Agent
+Vehicle Recall
+Agent
+Service History
+Agent
+Diagnostic Agent Parts Agent
+Service Summary 
+Agent
+Warranty Claim
+Agent
+Vehicle Recall 
+Action Lambda
+Service History 
+Action Lambda
+Parts Action 
+Lambda
+1
+2
+Automotive Data
+Amazon S3 
+Service notes
+AWS Transfer Family 
+Web Apps
+6
+3
+Automotive Knowledge BaseOEM
+manuals
+Amazon Bedrock
+Data Automation
+Amazon OpenSearch 
+Service
+Claude
+Sonnet 3.5
+Amazon NovaParts 
+specification
+4 4a
+4c 4b
+5
+Web Interface
+Amazon Cognito
+AWS Amplify
+AWS WAF
+AWS Cloud
+Amazon Bedrock
+Technician
+Service
+supervisor
+AWS Lambda 
+Actions
+Amazon Bedrock
+4b
+4c
+
+
+===== FILE: guidance-page.html =====
+
+
+
+
+
+  
+
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+
+     
+
+    
+  
+
+  
+
+    
+
+    
+
+    
+
+        
+
+            
+Guidance for Building an Automotive Technician with Multimodal Agentic AI on AWS
+
+        
+
+        
+
+            
+
+                
+Overview
+
+                
+
+                                
+                    
+This Guidance demonstrates how a service technician assistant leverages advanced AI collaboration through AWS services to revolutionize vehicle and machine repairs. By integrating multiple AI agents, knowledge bases, and large language models (LLMs), the system provides real-time, expert-level diagnostic support while continuously learning from successful repairs. The assistant seamlessly orchestrates internal and external data sources, enabling technicians of all experience levels to access comprehensive information about warranties, claims, parts, and service history. This unified approach enhances repair accuracy, boosts technician confidence, and streamlines related administrative processes, creating a more efficient service operation.
+
+                             
+                
+
+            
+
+            
+
+                
+Benefits
+
+                
+
+                    
+
+                        
+Enhance service information access
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Unify technical documentation, service history, and parts data through an intelligent interface. Make informed repair decisions with comprehensive vehicle insights.
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Streamline technician onboarding
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Provide instant access to expert-level support and step-by-step repair strategies. Bridge the skills gap between entry-level and experienced technicians.
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Accelerate repair diagnostics
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Enable technicians to quickly diagnose complex vehicle issues through AI-powered visual and voice assistance. Reduce repair wait times while improving diagnostic accuracy.
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+            
+
+            
+
+                
+How it works
+
+                
+
+                                
+                    
+These technical details feature an architecture diagram to illustrate how to effectively use this solution. The architecture diagram shows the key components and their interactions, providing an overview of the architecture's structure and functionality step-by-step.
+
+                             
+                
+
+                
+
+                                
+                    
+
+                                       
+Download the architecture diagram
+                            
+
+
+                                           
+
+            
+                    
+
+                             
+                
+
+                            
+
+            
+               
+                  Step 1
+                  
+                
+Technician interacts with the solution by text or voice, through React UI, hosted on AWS Amplify, a managed and scalable multi-system hosting service, alongside Amazon Cognito for user login and AWS WAF as public traffic firewall.
+
+                               
+               
+                  Step 2
+                  
+                
+The Amazon Bedrock supervisor agent receives input, uses instructions to understand the input, and manages and delegates tasks required to the group of Amazon Bedrock collaborator agents.
+
+                               
+               
+                  Step 3
+                  
+                
+Multimodal data sources, such as OEM manuals and parts specification, that are used by the service technician are ingested using Amazon Bedrock Data Automation. Embeddings are stored in vector databases, provided by Amazon OpenSearch.
+
+                               
+               
+                  Step 4
+                  
+                
+The group of Amazon Bedrock collaborator agents, including vehicle recall agent, service history agent, diagnostic agent, parts agent, service summary agent, and warranty claim agent, receive tasks from the supervisor agent in parallel and as supervisor agent's predictions require.
+
+                               
+               
+                  Step 4a
+                  
+                
+The group of collaborator agents invoke AWS Lambda actions, such as vehicle recall action Lambda, service history action Lambda, and parts action Lambda, as agents' predictions require.
+
+                               
+               
+                  Step 4b
+                  
+                
+The group of collaborator agents invoke LLM models, such as Claude Sonnet 3.5 and Amazon Nova (Pro and Sonic) as needed.
+
+                               
+               
+                  Step 4c
+                  
+                
+The group of collaborator agents query Amazon Bedrock Knowledge Bases for Automotive, based on agents' predictions.
+
+                               
+               
+                  Step 5
+                  
+                
+Collaborator agents use Lambda actions to enable integrations with automotive data sources and perform reads and writes to data sources in realtime. These data sources include Amazon DynamoDB that provides vehicle and parts records, Amazon S3 that stores service notes, and more.
+
+                               
+               
+                  Step 6
+                  
+                
+Service supervisor accesses files uploaded through React UI using the web portal provided by AWS Transfer Family Web Apps, a no-code, fully managed app for file access to Amazon Simple Storage Service (Amazon S3).
+
+                               
+            
+         
+            
+
+            
+
+                
+
+                                
+                    
+
+                                       
+Read usage guidelines
+
+            
+                    
+
+                             
+                
+
+            
+
+        
+
+    
+
+
+
+
+  
+
+
+

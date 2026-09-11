@@ -1,0 +1,563 @@
+
+===== FILE: architecture-diagram.pdf =====
+Reviewed for technical accuracy September 10, 2024
+© 2024, Amazon Web Services, Inc. or its affiliates. All rights reserved. AWS Reference Architecture
+Guidance for Building Travel Assistants Using 
+Amazon Bedrock Agents
+This architecture diagram shows how organizations in the T&H industry can build an agentic, personalized, and secure concierge 
+to help drive direct sales. 
+Index FAQs and documents stored on Amazon 
+Simple Storage Service (Amazon S3) using
+Amazon Bedrock Knowledge Bases to build vector 
+knowledge stores for enterprise data.
+Use Amazon Cognito to authenticate the guest or 
+traveler. Initiate the conversation using the chat 
+interface from your existing web and mobile app. 
+Amazon API Gateway serves as the entry point for 
+client requests, routing to an AWS Lambda function 
+that invokes Amazon Bedrock Agents.
+Amazon Bedrock Guardrails provides an external 
+validation flow that allows you to check user inputs 
+and large language model (LLM) responses against a 
+set of topic denial rules, harmful content, text, or 
+sensitive information before going back to the user. 
+This helps protect your brand image and secure your 
+applications.
+Amazon Bedrock Agents takes into account the task 
+sent by the user, alongside the conversation history, 
+available actions, knowledge bases, and provided 
+instructions in the prompt to create a plan to retrieve 
+the necessary data to craft a response. The action 
+group actions will be defined in a Lambda function 
+that will load an API schema from Amazon S3.
+The ideation action will use an identifier from the 
+authenticated user to query a customer data and 
+loyalty system and retrieve previous booking and 
+interaction data, loyalty status, available perks and 
+offers, and more. Based on this data and the user 
+requirements, a customized travel destination and 
+itinerary will be offered back to the user.
+Once the user has decided on a destination and a 
+date, the availability action will query (such as 
+available flights and hotels) and present the options to 
+the user. When ready to book, the booking action will 
+connect to booking systems to complete the booking 
+and offer a summary back to the user.
+The existing bookings Q&A action retrieves the users 
+existing bookings, and based on the question from the 
+user, selects the appropriate metadata filters (such as 
+airline or hotel) to query the knowledge base, 
+confirming the response is based on the correct data.
+1
+2
+3
+4
+5
+6
+7
+AWS Cloud
+Amazon Bedrock
+Guardrails
+Existing Web and Mobile 
+App
+Amazon Cognito
+Query
+Response
+Amazon Bedrock
+Agents
+Amazon Bedrock
+Agent Definitions
+Action group
+Amazon S3
+API Schema
+AWS Lambda
+Ideation action
+Loyalty 
+system
+Customer data 
+platform
+Availability 
+systemsAWS Lambda
+Availability action
+Booking 
+systemsAWS Lambda
+Booking action
+AWS Lambda
+Existing bookings
+Q&A
+Amazon Bedrock
+Knowledge Base
+Amazon S3
+FAQ, documents, and 
+more
+Sync data
+1
+2
+3 4
+5
+6
+7
+AWS Lambda
+Chat Client
+Amazon API 
+Gateway
+Users Chat UI
+
+===== FILE: guidance-page.html =====
+
+
+
+
+
+  
+
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+
+     
+
+    
+  
+
+  
+
+    
+
+    
+
+    
+
+        
+
+            
+Guidance for Building Travel Assistants Using Amazon Bedrock Agents
+
+        
+
+        
+
+            
+
+                
+Overview
+
+                
+
+                                
+                    
+This Guidance demonstrates how organizations in the travel and hospitality (T&H) industry can build an intelligent virtual assistant that uses generative AI to streamline every aspect of travel planning. Through a personalized chat interface, the virtual concierge curates tailored travel itineraries, handles all bookings, and provides recommendations for flights, accommodations, activities, and local experiences based on individual preferences, budgets, and travel styles. Once bookings are made, the virtual concierge supports travelers with any questions or changes for a stress-free and flexible travel experience.<br/>
+
+                             
+                
+
+            
+
+            
+
+                
+How it works
+
+                
+
+                                
+                    
+These technical details feature an architecture diagram to illustrate how to effectively use this solution. The architecture diagram shows the key components and their interactions, providing an overview of the architecture's structure and functionality step-by-step.
+
+                             
+                
+
+                
+
+                                
+                    
+
+                                       
+Download the architecture diagram
+                            
+
+
+                                           
+
+            
+                    
+
+                             
+                
+
+                            
+
+            
+               
+                  Step 1
+                  
+                
+Index FAQs and documents stored on Amazon Simple Storage Service (Amazon S3) using Amazon Bedrock Knowledge Bases to build vector knowledge stores for enterprise data.
+
+                               
+               
+                  Step 2
+                  
+                
+Use Amazon Cognito to authenticate the guest or traveler. Initiate the conversation using the chat interface from your existing web and mobile app. Amazon API Gateway serves as the entry point for client requests, routing to an AWS Lambda function that invokes Amazon Bedrock Agents.
+
+                               
+               
+                  Step 3
+                  
+                
+Amazon Bedrock Guardrails provides an external validation flow that allows you to check user inputs and large language model (LLM) responses against a set of topic denial rules, harmful content, text, or sensitive information before going back to the user. This helps protect your brand image and secure your applications.
+
+                               
+               
+                  Step 4
+                  
+                
+Amazon Bedrock Agents takes into account the task sent by the user, alongside the conversation history, available actions, knowledge bases, and provided instructions in the prompt to create a plan to retrieve the necessary data to craft a response. The action group actions will be defined in a Lambda function that will load an API schema from Amazon S3.
+
+                               
+               
+                  Step 5
+                  
+                
+The ideation action will use an identifier from the authenticated user to query a customer data and loyalty system and retrieve previous booking and interaction data, loyalty status, available perks and offers, and more. Based on this data and the user requirements, a customized travel destination and itinerary will be offered back to the user.
+
+                               
+               
+                  Step 6
+                  
+                
+Once the user has decided on a destination and a date, the availability action will query (such as available flights and hotels) and present the options to the user. When ready to book, the booking action will connect to booking systems to complete the booking and offer a summary back to the user.
+
+                               
+               
+                  Step 7
+                  
+                
+
+                                         
+                    
+The existing bookings Q&A action retrieves the users existing bookings, and based on the question from the user, selects the appropriate metadata filters (such as airline or hotel) to query the knowledge base, confirming the response is based on the correct data.
+
+                                      
+                
+
+                               
+            
+         
+            
+
+            
+
+                
+Well-Architected Pillars
+
+                
+
+                                
+                    
+The architecture diagram above is an example of a Solution created with Well-Architected best practices in mind. To be fully Well-Architected, you should follow as many Well-Architected best practices as possible.
+
+                             
+                
+
+                
+
+                    
+
+                        
+Operational Excellence
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+AWS Cloud Development Kit (AWS CDK) allows you to define AWS resources using traditional programming languages. By defining all AWS resources with AWS CDK, you can replicate deployments and safely deploy changes and updates to workloads. Amazon CloudWatch proactively monitors applications and infrastructure, helping identify anomalies, troubleshoot issues, and ensure peak efficiency.
+
+                                                             
+                                        
+
+                                                                    
+Read the Operational Excellence whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Security
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Amazon Cognito securely manages user identities and access for web and mobile applications, minimizing custom identity management code while enhancing security through multi-factor authentication. Amazon Bedrock provides data privacy and security through encryption at rest and in transit, access controls, and support for regulatory standards. Amazon Bedrock Guardrails implement safeguards for generative AI applications, filtering undesirable content and protecting against data leaks.
+
+                                                             
+                                        
+
+                                                                    
+Read the Security whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Reliability
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Amazon Bedrock offers provisioned throughput, enabling application performance scaling to meet user base demands. This capability helps ensure reliable service delivery, handling fluctuations in demand.
+
+                                                             
+                                        
+
+                                                                    
+Read the Reliability whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Performance Efficiency
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Amazon Bedrock provides a wide range of foundation models, allowing selection of the most appropriate model for specific use cases and requirements. Additionally, Amazon Bedrock Knowledge Bases offers various vector database options, optimizing for factors like cost, operational overhead, and data location.
+
+                                                             
+                                        
+
+                                                                    
+Read the Performance Efficiency whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Cost Optimization
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+The S3 Intelligent-Tiering storage class automatically moves data to the most cost-effective access tier, reducing storage costs without impacting performance. This helps ensure that the raw knowledgebase files that you upload to your S3 bucket are correctly handled and moved to cheaper storage classes when they are no longer frequently accessed.
+
+                                                             
+                                        
+
+                                                                    
+Read the Cost Optimization whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Sustainability
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Lambda runs code without provisioning or managing servers, automatically scaling to meet demand, reusing execution environments, and optimizing resource utilization. This serverless approach contributes to a more sustainable architecture and minimizes energy consumption.
+
+                                                             
+                                        
+
+                                                                    
+Read the Sustainability whitepaper
+
+                     
+                                        
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+            
+
+            
+
+                
+
+                                
+                    
+
+                                       
+Read usage guidelines
+
+            
+                    
+
+                             
+                
+
+            
+
+        
+
+    
+
+
+
+
+  
+
+
+

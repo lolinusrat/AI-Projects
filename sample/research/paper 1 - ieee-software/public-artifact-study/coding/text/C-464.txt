@@ -1,0 +1,466 @@
+
+===== FILE: guidance-page.html =====
+
+
+
+
+
+  
+
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    
+
+    
+
+     
+
+    
+  
+
+  
+
+    
+
+    
+
+    
+
+        
+
+            
+Guidance for Building Physical AI Enabled Smart Machines on AWS
+
+        
+
+        
+
+            
+
+                
+Overview
+
+                
+
+                                
+                    
+This Guidance demonstrates how manufacturers of industrial equipment, autonomous machines, and robotic systems can embed Physical AI capabilities into their products with AWS services. The architecture progresses through four solution areas forming a continuous flywheel: Data (secure multimodal collection at the edge, bidirectional cloud communication, and centralized data lake curation), Model (automated Machine Learning workflows, cloud simulation, and reinforcement learning), Optimize (validation, model compression, and versioned packaging for deployment), and Edge (over-the-air deployment, real-time inference, and autonomous decision-making at the point of action). Fleet Orchestration encompasses the scale layer - provisioning, managing, and securing a global fleet of machines - while Agentic AI, powered by the Strand Agents framework, enables assisted maintenance, remote servicing, and intelligent automation across the fleet. The core principle is that machines sense their environment through multimodal perception, reason using cloud-trained models, and act autonomously at the edge, while operational data flows back to retrain and improve those models over time. AWS services - including AWS IoT Core, Amazon SageMaker, Amazon Bedrock AgentCore, Strand Agents, Amazon Kinesis Video Streams, AWS IoT Greengrass, and AWS IoT Device Management - form the backbone, enabling manufacturers to shift from fixed-capability hardware to self-optimizing, software-defined machines that become more capable with every deployment, creating compounding competitive advantage.
+
+                             
+                
+
+            
+
+            
+
+                
+Benefits
+
+                
+
+                    
+
+                        
+Embed Physical AI capabilities
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Deploy a phased architecture organized around four solution areas - Data, Model, Optimize, and Edge - that form a continuous improvement flywheel, making your machines smarter with every deployment.
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Scale edge operations
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Train models in the cloud using Amazon SageMaker, then deploy optimized versions over-the-air to thousands of autonomous machines through AWS IoT Greengrass for autonomous decision-making without continuous cloud connectivity.
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+                
+
+                    
+
+                        
+Orchestrate fleet intelligence
+
+                        
+
+                            
+
+                                
+
+                                    
+
+                                                             
+                                        
+Combine Agentic AI and Amazon Connect with machine data for assisted maintenance and remote servicing, while Fleet Orchestration provisions, secures, and manages autonomous machines at global scale using AWS IoT managed services.
+
+                                                          
+                                    
+
+                                
+
+                            
+
+                        
+
+                    
+
+                
+
+            
+
+            
+
+                
+How it works
+
+                
+
+                                
+                    
+This architecture diagram showcases a high-level overview of the Physical AI enabled Smart Machines guidance.
+
+                             
+                
+
+                
+
+                                
+                    
+
+                                       
+Download the architecture diagram
+                            
+
+
+                                           
+
+            
+                    
+
+                             
+                
+
+                            
+
+            
+               
+                  Step 1
+                  
+                
+
+                                         
+Edge Operations and Data Collection
+ - 
+                 AWS IoT Greengrass is an edge runtime that operates local software and provides secure multimodal data collection from cameras, force sensors, inertial measurement units (IMUs), and environmental monitors. Greengrass components preprocess data locally to optimize data ingestion. Prebuilt Greengrass components offer capabilities such as stream management and local MQTT brokers for machine-to-machine communication.
+              
+                
+
+                               
+               
+                  Step 2
+                  
+                
+
+                                         
+Edge to Cloud Communication
+ - 
+                 AWS IoT Core establishes bidirectional MQTT connectivity and message routing for near-real-time data. The AWS IoT Core Rules Engine routes messages based on content, priority, and data type to appropriate cloud destinations. AWS IoT Core Commands enable operators to send discrete control actions to devices. AWS IoT Device Shadows maintain a synchronized view of desired and reported machine state.
+              
+                
+
+                               
+               
+                  Step 3
+                  
+                
+
+                                         
+Real-World Stream Capture
+ - 
+                 Amazon Kinesis Video Streams captures camera feeds, operational footage, lidar, radar, and visual data for training collection, quality verification, and remote assistance. Equipment streams video when connectivity permits with configurable retention periods. Real-world operational data from deployed machines feeds the continuous improvement loop, enabling model calibration and refinement.
+              
+                
+
+                               
+               
+                  Step 4
+                  
+                
+
+                                         
+Industrial Data Management
+ - 
+                 AWS IoT SiteWise models equipment as hierarchical assets enabling fleet-wide analytics and contextualization. SiteWise ingests operational data, computes performance metrics, stores time-series data across three storage tiers, and provides flexible access through APIs and SQL-like interfaces. AWS IoT Device Management handles provisioning while AWS IoT Device Defender monitors security continuously.
+              
+                
+
+                               
+               
+                  Step 5
+                  
+                
+
+                                         
+Operational Data Lake
+ - 
+                 AWS Lake Formation provides centralized governance, security, and management for the device fleet data stored in the data lake. Amazon Simple Storage Service (Amazon S3) aggregates machine telemetry, industrial metrics, and operational databases and data from third-party systems into a unified fleet knowledge store.
+              
+                
+
+                               
+               
+                  Step 6
+                  
+                
+
+                                         
+Semantic Intelligence
+ - 
+                 Amazon OpenSearch Service provides vector database capabilities, enabling semantic search across fleet history, equipment documentation, and maintenance logs. Amazon Bedrock agents use OpenSearch as a knowledge base to reason contextually over accumulated operational knowledge.
+              
+                
+
+                               
+               
+                  Step 7
+                  
+                
+
+                                         
+Application and Integration Layer
+ - 
+                 Amazon API Gateway enables operational dashboards, frontend applications, and third-party system integration for human-in-the-loop workflows. Operators use the API for approvals, remediation actions, and configuration changes across distributed machine fleets.
+              
+                
+
+                               
+               
+                  Step 8
+                  
+                
+
+                                         
+Contact Center Intelligence
+ - 
+                 Amazon Connect Customer integrates with Amazon Bedrock to surface near-real-time diagnostics, maintenance history, and AI-generated recommendations. Support staff use this contextualized intelligence to proactively resolve fleet issues.
+              
+                
+
+                               
+               
+                  Step 9
+                  
+                
+
+                                         
+Cloud Simulation Environment
+ - 
+                 AWS Batch orchestrates headless simulations at scale across elastic GPU clusters, automatically provisioning EC2 instances with appropriate configurations. Simulation environments model equipment dynamics and environmental interactions. Synthetic data generation through generative AI creates diverse training scenarios, reducing real-world data collection requirements significantly. Developers access simulations through Amazon DCV sessions and terminal access.
+              
+                
+
+                               
+               
+                  Step 10
+                  
+                
+
+                                         
+Model Training and Optimization
+ - 
+                 Amazon SageMaker trains models on simulation and operational data using distributed training across GPU clusters. Hyperparameter tuning optimizes configurations while validation tests performance across scenario sets. Resource-constrained edge devices use hardware-optimized models for efficient inference.
+              
+                
+
+                               
+               
+                  Step 11
+                  
+                
+
+                                         
+Model Registration and Versioning
+ - 
+                 Amazon Elastic Container Registry (Amazon ECR) stores optimized models with version management enabling progressive deployment strategies and rollback capability. A model package consists of a model, dependencies, configuration, and metadata. Version control tracks model evolution while deployment history maintains audit trails. This repository enables consistent model distribution across thousands of deployed edge devices.
+              
+                
+
+                               
+               
+                  Step 12
+                  
+                
+
+                                         
+Edge Model Deployment
+ - 
+                 AWS IoT Greengrass cloud service handles OTA model updates with automatic version management. Field performance monitoring collects inference metrics streaming through AWS IoT Core for continuous improvement. Deployment strategies include canary releases, A/B testing, and automated rollback protection.
+              
+                
+
+                               
+               
+                  Step 13
+                  
+                
+
+                                         
+Fleet Management and Security
+ - 
+                 AWS IoT Device Management handles provisioning, fleet indexing for fleet-wide state queries, and bulk operations across large machine populations. AWS IoT Secure Tunneling provides remote access to devices behind firewalls for diagnostics and maintenance without inbound ports. AWS IoT Device Defender continuously audits device configurations and monitors runtime behavior to detect anomalies and enforce security policies across the fleet.
+              
+                
+
+                               
+               
+                  Step 14
+                  
+                
+
+                                         
+Edge Inference and Intelligence
+ - 
+                 Deployed models enable autonomous decision-making through multimodal perception fusing vision, force sensing, and motion data. Strands Agents framework orchestrates cascading multi-agent loops, optimizing inference and tool execution across the edge-to-cloud-to-edge for complex reasoning and task workflows. Amazon SageMaker trains the models, and AWS IoT Greengrass deploys them to the edge. Amazon Bedrock AgentCore provides agentic orchestration with foundation models in the cloud.
+              
+                
+
+                               
+               
+                  Step 15
+                  
+                
+
+                                         
+Edge Gateway and Local Fleet Operations
+ - 
+                 The edge gateway enables machine-to-machine messaging, local task coordination, and maintains fleet edge operations autonomously. AWS IoT Device Management provides the fleet identity, provisioning, and firmware lifecycle foundation to the edge gateway. AWS IoT Greengrass enables OEMs to manage machine software and edge coordination as deployable components by using AWS IoT Device Management foundations.
+              
+                
+
+                               
+               
+                  Step 16
+                  
+                
+
+                                         
+Performance Monitoring and Debugging
+ - 
+                 AWS IoT Core and downstream services publish performance metrics to Amazon CloudWatch.
+              
+                
+
+                               
+               
+                  Step 17
+                  
+                
+
+                                         
+Continuous Improvement Loop
+ - 
+                 Smart machines and connected systems continuously process data by using local models and stream it to the cloud. The streamed data triggers automated training jobs and model update loops. This enables smart machines to improve over time with new skills and capabilities.
+              
+                
+
+                               
+            
+         
+            
+
+            
+
+                
+
+                                
+                    
+
+                                       
+Read usage guidelines
+
+            
+                    
+
+                             
+                
+
+            
+
+        
+
+    
+
+
+
+
+  
+
+
+

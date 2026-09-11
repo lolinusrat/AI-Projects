@@ -1,0 +1,1724 @@
+
+===== FILE: article.pdf =====
+Academic Editor: Abdelkader Sbihi
+Received: 23 February 2026
+Revised: 9 April 2026
+Accepted: 14 April 2026
+Published: 17 April 2026
+Copyright: © 2026 by the authors.
+Published by MDPI on behalf of the
+International Institute of Knowledge
+Innovation and Invention. Licensee
+MDPI, Basel, Switzerland. This article
+is an open access article distributed
+under the terms and conditions of the
+Creative Commons Attribution
+(CC BY) license.
+Article
+LLM-Driven Modeling and Decision Support Methods for
+Cross-Domain Collaborative Mission Systems
+Han Li 1
+ , Dongji Li 2, Yunxiao Liu 3, Jinyu Ma 1,*
+ , Guangyao Wang 4 and Jianliang Ai 3,*
+1 School of Mechanical Engineering, University of Shanghai for Science and Technology,
+Shanghai 200093, China
+2 Air Force Command College, Beijing 100086, China
+3 Department of Aeronautics and Astronautics, Fudan University, Shanghai 200433, China
+4 Shenyang Aircraft Design Research Institute, Shenyang 110035, China
+* Correspondence: 243431696@st.usst.edu.cn (J.M.); aijl@fudan.edu.cn (J.A.)
+Abstract
+Cross-domain formations composed of Unmanned Aerial Vehicles (UAVs) and Unmanned
+Surface Vessels (USVs) are critical for maritime defense but face significant challenges in
+countering complex aerial threats and developing flexible, collaborative strategies. Address-
+ing the limitations of traditional decision support systems in semantic understanding and
+dynamic adaptation, this paper proposes a novel Large Language Model (LLM)-driven de-
+cision support framework grounded in the Department of Defense Architecture Framework
+(DoDAF). By integrating Retrieval-Augmented Generation (RAG) with a domain-specific
+knowledge base, the framework enhances the LLM’s ability to align natural-language
+directives with standardized DoDAF view models, effectively mitigating hallucinations in
+tactical generation. The proposed framework coordinates a closed-loop process, using Petri
+net-based static logic verification to ensure structural consistency and Monte Carlo-based
+dynamic effectiveness evaluation to optimize the selection of kill chains. Experimental
+validations in a simulated UAV-USV maritime defense scenario demonstrate that the frame-
+work achieves 96.6% entity accuracy and 100% format compliance in model generation. In
+comparison, the generated cooperative kill chains significantly outperform non-cooperative
+methods by improving interception efficacy by approximately 26.08% under saturation at-
+tack conditions. This study develops an automated, interpretable workflow that transforms
+unstructured situational understanding into decision reporting, significantly enhancing the
+efficiency and reliability of cross-domain collaborative mission planning.
+Keywords: LLM; DoDAF; decision support system; cross-domain collaboration
+1. Introduction
+Currently, cross-domain formations composed of Unmanned Aerial Vehicles (UAVs)
+and Unmanned Surface Vessels (USVs) face increasingly severe aerial threats and com-
+plex, ever-changing battlefield environments when conducting maritime defense missions.
+Strengthening the collaborative mission capabilities between UAVs and USVs is of signifi-
+cant strategic importance for improving the overall mission effectiveness of the formation.
+However, the lack of a unified top-level planning framework at the tactical command
+support level presents numerous challenges to the generation of intelligent collaborative
+combat solutions.
+In recent years, AI technology has advanced rapidly, evolving from simple perceptual
+intelligence to higher-level cognitive intelligence, playing a crucial role across a range
+Appl. Syst. Innov. 2026, 9, 80 https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 2 of 39
+of complex scenarios. In particular, the emergence of Large Language Models (LLMs)
+have demonstrated robust intent understanding, logical reasoning, and generalization
+capabilities, providing new insights into solving complex decision-making problems in
+cross-domain collaborative tasks. In UAV-USV cross-domain collaborative scenarios, the
+high dimensionality of the defense space and the strong adversarial nature of the mission
+lead to an exponential increase in decision-making difficulty. Traditional decision support
+systems based on rules or single optimization algorithms have seen development across
+various fields [ 1,2], but they often struggle to cope with dynamic changes and cannot
+understand the semantics of complex command intentions. Therefore, introducing an LLM-
+driven intelligent decision-making framework can not only assist in analyzing ambiguous
+battlefield situations but also establish a semantically consistent interaction mechanism
+across different platforms, thus providing a core driving force for generating flexible and
+efficient collaborative solutions.
+To address the aforementioned challenges of semantic understanding and dynamic
+adaptability in existing cross-domain mission systems, this study proposes a novel LLM-
+driven decision-support framework. This approach synergizes the generative capabilities of
+Artificial Intelligence with the rigorous structural standards of the Department of Defense
+Architecture Framework (DoDAF). By integrating Retrieval-Augmented Generation (RAG)
+with domain-specific knowledge, we aim to provide a transparent, adaptive, and verifiable
+solution for complex engineering environments. The main contributions of this paper are
+summarized as follows:
+1. An innovative systems engineering framework for transparent modeling is proposed.
+We architect a novel integration pipeline that fuses LLMs with the DoDAF standard.
+By leveraging RAG to align natural-language directives with standardized architec-
+tural views, this method effectively bridges the semantic gap. Importantly, we strictly
+distinguish the framework’s interpretability into two dimensions: the intrinsic inter-
+pretability of the underlying reasoning pipeline, guaranteed by the rigorous structural
+mapping of DoDAF and formal Petri net verification, and the post hoc explainability
+of the outputs, provided by the LLM-generated reasoning traces. This dual-layered
+transparency mitigates the “hallucination” risks inherent in standalone generative
+models.
+2. A hybrid computing framework is established for adaptive decision making. We
+construct a closed-loop verification mechanism that combines Petri nets for static logic
+validation with Monte Carlo simulations for dynamic effectiveness evaluation. This
+hybrid approach enables the system to handle the uncertainty of stochastic battlefield
+environments and ensures that generated kill chains are both logically sound and
+operationally effective.
+3. The practical application efficacy is validated in multidisciplinary scenarios. We apply
+the proposed method to a cross-domain collaborative interception mission involving
+heterogeneous UAV and USV formations. Experimental results demonstrate that this
+AI-empowered system improves interception efficiency and adaptability compared to
+traditional non-collaborative approaches, providing a verified reference for UAV-USV
+maritime defense mission systems.
+The remainder of this paper is organized as follows: Section 2 reviews related work on
+intelligent decision support and DoDAF applications, Section 3 details the proposed LLM-
+driven modeling framework and the hybrid verification mechanism, Section 4 presents the
+experimental setup and analyzes the simulation results in a cross-domain maritime defense
+scenario, and finally, Section 5 concludes the paper.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 3 of 39
+2. Related Work
+2.1. DoDAF System Modeling and Analysis Methods
+2.1.1. Overview of DoDAF Methodology
+The System of Systems (SoS) is an important concept in systems engineering. A
+mission system is composed of several independent and interacting equipment systems,
+and these interactions are also an important part of the system [3]. Designing a decision
+support system for a mission system requires first establishing an understanding of the
+mission scenario and the mission system itself; therefore, research on mission system
+modeling and analysis methods is necessary. Existing typical mission system modeling
+and analysis methods mainly include the DoDAF, the Ministry of Defense Architectural
+Framework (MoDAF), and the Unified Architecture Framework (UAF), among which
+DoDAF and UAF are the most widely used.
+1. DoDAF method.
+In the field of mission system research, the DoDAF is currently the most widely
+adopted methodology for modeling and analyzing the composition, functions, and
+interactions of military systems. The framework has evolved through several major
+iterations, with the latest version, DoDAF 2.02, released in January 2015 [ 4]. Since
+then, its military applications have been extensively explored. In 2019, Posherstnik et
+al. [5] proposed a DoDAF-based framework for joint command and control, focusing
+on electromagnetic spectrum interoperability. Subsequently, Beery et al. [6] applied
+DoDAF to defense engineering management in 2021 to guide the development of
+system architecture products. In 2022, Xu et al. [7] introduced a modeling method for
+the precision strike process in joint anti-carrier operations, utilizing SysML to describe
+the system architecture. Zhuo [8] later proposed a concept model construction method
+based on DoDAF in 2023, developing event description and state space models for
+a territorial sea defense system, which were validated through simulation. Zhao et
+al. [9] implemented the modeling and simulation of an unmanned landing combat
+system, completing the campaign-level joint landing concept design utilizing the
+All Viewpoint (AV) and Operational Viewpoint (OV) models of DoDAF. Similarly,
+Zhao et al. [ 10] analyzed the anti-drone swarm combat architecture, identifying
+command relationships, information flows, and state transitions. In 2024, Zhao et
+al. [ 11] proposed an iterative design method combining DoDAF with ExtendSim
+executable models, demonstrating its feasibility in an anti-submarine warfare context.
+In summary, DoDAF has demonstrated a high level of maturity in mission system
+modeling and concept design.
+2. UAF method.
+The Unified Architecture Framework (UAF) is an architectural design methodology
+for modeling relationships between organizations and systems, released by the Object
+Management Group (OMG) in 2017. In 2021, Hause et al. [ 12] proposed a UAF-
+based cybersecurity defense modeling method, defining defense objectives and their
+integration into defensive operations through a set of security viewpoints. In 2023, Lu
+et al. [13] introduced a UAF-based architecture modeling method for the air defense
+and anti-missile combat system of a carrier strike group. This study primarily focused
+on the modeling process and combat requirements but lacked a detailed discussion on
+engineering applications. Dong [14] implemented the modeling and simulation of air
+traffic control scenarios by defining functional domains based on UAF. Furthermore,
+Martin et al. [15] proposed a UAF-based method to model the mission analysis process
+in combat planning, achieving the description of combat mission concepts and entity
+attributes.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 4 of 39
+A comparative analysis of the aforementioned methods reveals that the DoDAF
+method is relatively mature in combat system modeling and analysis applications. Its
+comprehensive view models can effectively characterize relevant elements of various
+complex mission scenarios. Although the UAF method is relatively novel, its primary
+applications focus on non-mission scenarios. In the context of mission system modeling,
+UAF cannot currently construct multi-dimensional multi-view models directly, which
+affects its reliability and accuracy. Consequently, this paper adopts the DoDAF method to
+model and analyze the defense system of the UAV-USV formation.
+2.1.2. Introduction to DoDAF Views
+The U.S. Department of Defense has released several different versions of the DoDAF
+framework [16], which have constructed standardized representation methods for the archi-
+tecture and related elements [17], ensuring the consistency of the construction rules, views
+and equipment descriptions of the architecture model, and ensuring that the subsystems
+within the system can achieve integration and interoperability, thereby meeting the mission
+element coordination requirements in the context of cross-domain joint mission. The latest
+version of the DoDAF architecture framework 2.02 [18] defines eight views for the architec-
+ture description: All Viewpoint (AV), Capability Viewpoint (CV), Data and Information
+Viewpoint (DIV), Operational Viewpoint (OV), Project Viewpoint (PV), Services Viewpoint
+(SvcV), Standards Viewpoint (StdV), and Systems Viewpoint (SV). Each view also contains
+52 functional models [19]. Table 1 shows the DoDAF view and functional model definitions.
+Table 1. DoDAF Viewpoints and Model Definitions.
+All Viewpoint (A V) Project Viewpoint (PV) Data & Info Viewpoint (DIV) Standards Viewpoint (StdV)
+AV-1: Overview and Summary
+Information PV-1: Project Portfolio Relationships DIV-1: Conceptual Data Model StdV-1: Standards Profile
+AV-2: Integrated Dictionary PV-2: Project Timelines DIV-2: Logical Data Model StdV-2: Standards Forecast
+PV-3: Project to Capability Mapping DIV-3: Physical Data Model
+Capability Viewpoint (CV) Services Viewpoint (SvcV) Operational Viewpoint (OV) Systems Viewpoint (SV)
+CV-1: Vision SvcV-1: Services Context Description OV-1: High-Level Operational Concept
+Graphic SV-1: Systems Interface Description
+CV-2: Capability Taxonomy SvcV-2: Services Resource Flow
+Description
+OV-2: Operational Resource Flow
+Description
+SV-2: Systems Resource Flow
+Description
+CV-3: Capability Phasing SvcV-3a: Systems-Services Matrix OV-3: Operational Resource Flow
+Matrix SV-3: Systems-Systems Matrix
+CV-4: Capability Dependencies SvcV-3b: Services-Services Matrix OV-4: Organizational Relationships
+Chart
+SV-4: Systems Functionality
+Description
+CV-5: Capability to Organizational
+Development Mapping
+SvcV-4: Services Functionality
+Description
+OV-5a: Operational Activity
+Decomposition Tree
+SV-5a: Op. Activity to Systems
+Functionality Traceability Matrix
+CV-6: Capability to Operational
+Activities Mapping
+SvcV-5: Operational Activity to
+Services Traceability OV-5b: Operational Activity Model SV-5b: Op. Activity to Systems
+Traceability Matrix
+CV-7: Capability to Services Mapping SvcV-6: Services Resource Flow Matrix OV-6a: Operational Rules Model SV-6: Systems Resource Flow Matrix
+SvcV-7: Services Measures Matrix OV-6b: State Transition Description SV-7: Systems Measures Matrix
+SvcV-8: Services Evolution Description OV-6c: Event-Trace Description SV-8: Systems Evolution Description
+SvcV-9: Services Tech & Skills Forecast SV-9: Systems Tech & Skills Forecast
+SvcV-10a: Services Rules Model SV-10a: Systems Rules Model
+SvcV-10b: Services State Transition
+Description
+SV-10b: Systems State Transition
+Description
+SvcV-10c: Services Event-Trace
+Description
+SV-10c: Systems Event-Trace
+Description
+Definitions derived from DoDAF Version 2.02 [18].
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 5 of 39
+2.2. LLM-Driven Multi-View Modeling Analysis of System
+The DoDAF framework does not restrict the application combination of views and
+functional models. Based on the aforementioned DoDAF views and functional models, a
+set of relevant elements involving weapon systems, such as mission operations, equipment
+systems, and system capabilities, can be constructed as needed. Selecting appropriate
+views and models enables the representation of relationships within the mission system,
+which is a crucial aspect of system-wide missions. The ability to quickly select and combine
+views during mission execution, building a view set adapted to the mission, is one of the
+key reasons for introducing LLM on top of DoDAF.
+In recent years, Cognitive AI, also known as Knowledge-based AI or Symbolic AI, has
+been successfully used to enhance multi-agent system-based simulations, enabling them
+to make tactical decisions in dynamic environments [ 20]. LLM enables communication
+between humans and artificial intelligence systems in military applications. This includes
+publishing theories and objectives in natural language, enabling AI agents to understand
+and execute complex instructions [ 21]. Chatbots and conversational AI systems, such
+as Copilot and Gemini, have been used for decision support in command-and-control
+processes, demonstrating their potential to provide accurate and comprehensive informa-
+tion [22].
+The integration of LLM with the DoDAF framework has also proven feasible. In
+2025, Topcu. et al. [23] limited the dialogue scenario to communication with DoD-related
+personnel using prompts. LLM can output defense-related terminology based on the
+questioner’s questions, including DoDAF-related military data and decision results. In
+the same year, Ormo [ 24] input rich, structured data sources related to DoDAF into an
+LLM, equipped with integrated organizational and system models, enabling the AI agent
+to understand organizations and related systems, achieving AI-driven view model creation
+while reducing the workload required to create specific task prompts. Therefore, LLM-
+driven decision-making scheme generation has great potential. However, LLM currently
+only has natural language understanding and reasoning capabilities; it still cannot achieve
+logical verification of view models or effectiveness evaluation of kill chains. A framework
+driven by LLM is needed to support the complete closed-loop process from task issuance
+to scheme generation and verification.
+3. LLM-Driven DoDAF System Modeling and Decision
+Generation Framework
+3.1. Overview of the Framework
+The LLM-driven DoDAF system modeling and decision generation framework is
+shown in Figure 1.
+As illustrated in Figure 1, upon receiving situational information for the mission sce-
+nario, the LLM synthesizes this input with information retrieved via Retrieval Augmented
+Generation (RAG) to perform reasoning. It infers the required view models and invokes
+external modules to generate them. Following the modeling phase, the LLM continues
+to orchestrate the modules to perform static and dynamic verification, including Petri
+net-based logical verification, temporal logic consistency checks, kill chain effectiveness
+assessment, and model completeness verification. The results are fed back to the LLM for
+secondary reasoning and natural language report generation, culminating in the selection
+of the optimal kill chain and the formulation of a comprehensive decision scheme.
+This LLM-centric decision framework highly automates the generation and verification
+of mission plans by leveraging RAG-enhanced inputs, the LLM’s semantic understand-
+ing and logical reasoning, and the optimized orchestration of functional modules. This
+significantly reduces the time required for view modeling and decision generation. Fur-
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 6 of 39
+thermore, the reliance on specialized small models for verification and evaluation ensures
+the traceability of the decision process.
+Figure 1. LLM-driven In summary, the various colors within the diagram serve to distinguish
+between different input sources, functional modules, and tools; the arrows depict the data flow—and,
+by extension, the workflow sequence—while the small icons provide a visual representation of the
+concepts involved. DoDAF system modeling and decision generation framework.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 7 of 39
+3.2. Prompt Engineering
+In the proposed framework, the LLM does not autonomously determine decision
+logic or system behavior. Instead, all outputs are strictly constrained by predefined system
+workflows, formal architectural rules, and module invocation protocols.
+Contextual information, including background knowledge, the complete decision-
+making workflow, and interface specifications of functional modules, is exposed to the LLM
+through a structured interaction interface. This interface enables the model to interpret
+user requests within a bounded and well-defined system context, rather than relying on
+unconstrained natural language reasoning [25].
+Prior to task execution, the LLM is provided with a fixed set of system-level inputs,
+including workflow descriptions, module invocation schemas, and structured output
+templates. These elements serve as communication mechanisms between the system and
+the model, rather than constituting the core methodological contribution. Illustrative
+examples of such interface configurations are provided in Appendix A for clarity and
+reproducibility.
+3.3. Situation- and Resources-Based DoDAF Modeling
+The proposed automated view model generation method, driven by a LLM and exe-
+cuted by external modeling modules, is fundamentally based on establishing a mechanism
+for mapping and transmitting unstructured situational semantics to structured model
+parameters.
+This mechanism begins with the LLM comprehending prompts and employing RAG
+to analyze natural-language scenario descriptions deeply. It then autonomously plans the
+necessary view types based on situational characteristics—for instance, constructing OV-1
+to depict command relationships and OV-5b to represent temporal features. Subsequently,
+the LLM orchestrates interactions with specialized modeling modules in a logical sequence.
+The LLM transforms identified mission entities and logical relationships into standardized
+intermediate-format parameters. Via API interfaces, it drives external modeling modules
+to automatically render graphical elements and optimize layout, ultimately generating
+system architecture views that comply with DoDAF specifications. The following section
+details the logic of view construction, along with the functions and application scenarios of
+each view.
+3.3.1. UAV-USV System Modeling Steps and Implementation Methods
+In the early stage of system architecture design, it is essential first to formulate a
+preliminary concept for the mission scenario. Starting with system requirements analysis,
+the process involves capturing and analyzing requirements. Based on these results, system
+functional analysis and modeling are performed to establish the composition relationships
+between the mission system and each subsystem. Finally, functional models—such as
+mission actions, system interfaces, and data flows—are generated to finalize the modeling
+design of the entire UAV-USV formation defense and counterattack mission system [26].
+Therefore, the system modeling process is categorized into four steps: (1) requirement
+capture; (2) requirement analysis; (3) functional analysis; and (4) functional modeling. Fol-
+lowing this four-step framework [27], this chapter extracts key functional models relevant
+to the maritime defense and counterattack mission system from DoDAF views, analyzed as
+follows:
+1. Requirement Capture: Construction of System All-Viewpoint Model. In the require-
+ment capture stage, using the AV-1 Overview and Summary Information model and
+based on the mission scenario and system concept, the top-level vision of the system
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 8 of 39
+mission is developed. This covers the system mission intent, thereby forming an
+intuitive understanding of system requirements.
+2. Requirement Analysis: Construction of System Capability Model. Based on the
+system overview formed in the requirement capture stage, the system capabilities
+and taxonomy required to support the mission concept are further decomposed
+using the CV-1 Capability Vision model and the CV-2 Capability Taxonomy model.
+Subsequently, the CV-4 Capability Dependencies model is used to analyze and define
+the capability dependencies among systems within the mission architecture.
+3. Functional Analysis: Construction of System Mission View Model. In the functional
+analysis stage, the conceptual design of the maritime defense and counterattack
+mission system is first completed based on the OV-1 High-Level Operational Concept
+Graphic [28]. Subsequently, relationships between mission resources are established
+via the OV-2 Mission Resource Flow Description model. On this basis, mission actions,
+rules, and effects are defined using the OV-5b, OV-6a, and OV-6b models, respectively,
+while mission event tracking is conducted using the OV-6c model.
+4. Functional Modeling: Construction of System View Model Upon completion of the
+aforementioned processes, the component analysis of the auxiliary decision-making
+system is achieved through functional models such as the SV-1 Systems Interface
+Description, SV-2 Systems Resource Flow Description, and SV-4 Systems Functionality
+Description under the System View. The entire process is illustrated in Figure 2.
+3.3.2. Construction of System Panoramic View Model
+In the requirement capture phase, the concept and scope of the maritime defense and
+counterattack mission system were established based on the AV-1 Overview and Summary
+Information model. The summary content of the AV-1 model proposed in this paper is
+presented in Table 2.
+Table 2. Overview of the Maritime Air Defense and Anti-Missile Mission System AV-1.
+Category Description
+Background
+To strengthen the UAV-USV formation defensive counterattack mission
+capability, the networked collaboration of C2 systems (auxiliary
+decision-making systems), sensor systems, interception systems, and
+electronic countermeasure systems is utilized. This achieves intelligent
+target threat assessment, formation mission analysis, and COA (Course
+of Action) generation, thereby completing the kill chain closed-loop and
+constructing a novel distributed, networked formation defensive
+counterattack mission system.
+Objective
+Centered on constructing UAV-USV collaborative kill chains, the
+objective is to maximize the utilization of sensor systems and
+interception systems within the formation, enhancing the formation’s
+situational awareness capabilities and improving the interception
+success rate against threat targets.
+Constraints
+The utilization of weaponry and equipment must strictly adhere to
+tactical rules and mission doctrines. Building upon intelligent decision
+support, it is also necessary to improve the efficiency and convenience of
+the interaction between the commander and the auxiliary
+decision-making system.
+Models
+Select relevant functional models under the All Viewpoint (AV),
+Capability Viewpoint (CV), Operational Viewpoint (OV) (referred to as
+Mission View), and Systems Viewpoint (SV).
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 9 of 39
+Figure 2. Modeling process for a UAV-USV formation defense and counterattack mission system
+based on DoDAF.
+3.3.3. Construction of System Capability View Model
+According to the CV-1 Capability Vision model, the system-level capability require-
+ment for the maritime defense and counterattack mission system is to counter aerial threats
+by establishing a regional defense architecture that integrates “detection, tracking, guidance,
+and strike.” Considering the composition of the UAV-USV formation, the maritime defense
+and counterattack capability requirements are decomposed into five system-level capabili-
+ties based on the CV-2 Capability Taxonomy model: Command and Decision Capability,
+Target Detection Capability, Air Defense Operations Capability, Electronic Countermea-
+sures Capability, and Cross-Domain Coordination Capability. By further decomposing
+these system-level capabilities, the subsystem-level capability requirements within the ar-
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 10 of 39
+chitecture are derived. Figure 3 illustrates the Capability Taxonomy Model for the maritime
+defense and counterattack mission system.
+Figure 3. CV-2 Capability Taxonomy Model of the Maritime Defense and Counterattack Mission
+System.
+1. The Command and Decision Capability refers to the integrated formation-level com-
+mand capability provided by the auxiliary decision-making system. At the subsystem
+level, primarily, it requires Situational Data Processing Capability to ensure the accu-
+racy of situational information fusion. Secondly, it must provide an essential Target
+Threat Assessment Capability. Subsequently, it enables Target Intent Identification
+based on target characteristics. On this basis, it facilitates Formation Mission Analysis
+and COA Generation. This procedure constitutes a critical decision-making process
+constrained by the OODA loop, thereby enabling a closed-loop operation at the
+formation level of the kill chain.
+2. Target Detection Capability refers to the ability to detect and track targets provided by
+shipborne or airborne sensors (specifically radars). Shipborne detection and tracking
+capabilities are typically supplied by radars mounted on Unmanned Surface Vessels
+(USVs). Airborne detection and tracking capabilities are provided by Unmanned
+Airborne Early Warning (UAEW) aircraft and Unmanned Combat Aerial Vehicles
+(UCAVs).
+3. Defense Operations Capability is constituted by USVs and UAVs equipped with inter-
+ception weaponry. The effectiveness of target neutralization is determined jointly by
+the guidance and strike capabilities of the weapons. Guidance serves as a prerequisite
+for completing target destruction within the kill chain. Since the defensive counterat-
+tack mission of the UAV-USV formation can be executed through cross-domain sea-air
+coordination, UAEWs, UCAVs, and USV radars can all provide guidance functions.
+This introduces complexity into cross-domain collaborative decision-making and
+COA generation.
+4. Electronic Countermeasures Capability primarily comprises Electronic Jamming Ca-
+pability and Electronic Defense Capability. Electronic Jamming Capability refers to
+the support jamming provided by Unmanned Electronic Attack (UEA) aircraft. Elec-
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 11 of 39
+tronic Defense Capability refers to the ability to guarantee information transmission
+assurance among various mission groups or units within the formation.
+5. Cross-Domain Coordination Capability consists of Networked Communication Capa-
+bility and Data Sharing Capability. Networked Communication Capability is typically
+determined by the data link capabilities deployed on individual platforms within the
+formation. Data Sharing Capability refers to the information-sharing ability within the
+formation driven by the network communication system. It encompasses functions
+such as collaborative data processing and dissemination, enabling the formation to
+possess collaborative detection, situational sharing, and target tracking capabilities.
+Given these capabilities’ definitions, it is essential to further specify the dependency
+relationships among subsystem-level capabilities in accordance with the CV-4 Capability
+Dependencies model, as illustrated in Figure 4.
+Figure 4. Subsystem-level CV-4 capability dependency model.
+During the construction phase of the Capability Viewpoint, leveraging the CV-2
+Capability Taxonomy and the subsystem-level CV-4 Capability Dependencies facilitates
+the precise definition of requirements and logical relationships among capabilities within
+the architecture. This establishes a critical foundation for the subsequent development of
+the Operational Viewpoint and the Data and Information Viewpoint models.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 12 of 39
+3.3.4. Construction of System Mission View Model
+Constructing the Operational Viewpoint (OV) models is a critical approach for com-
+prehensively describing operational elements, including mission concepts, organizational
+relationships, activity dependencies, and operational rules. Consequently, this section first
+defines the operational concept of the entire mission system based on the OV-1 High-Level
+Operational Concept Graphic. Subsequently, it characterizes operational resources and
+their flow relationships within the architecture using the OV-2 Operational Resource Flow
+Description. Following this, the OV-4 Organizational Relationships Chart is constructed to
+detail the interrelationships among various subsystems. Finally, the attributes of specific
+operational activities are further specified based on the OV-5b Operational Activity Model,
+the OV-6a Operational Rules Model, and the OV-6b State Transition Description.
+1. OV-1 High-Level Operational Concept Graphic. The maritime defense and coun-
+terattack mission system proposed in this paper focuses on the UAV-USV formation.
+Designed for defensive counterattack mission scenarios, it enables intelligent target
+threat assessment, formation mission analysis, and COA (Course of Action) genera-
+tion through networked collaboration among C2 systems (auxiliary decision-making
+systems) [29], sensor systems, interception systems, and electronic countermeasure
+systems. This establishes a UAV-USV formation defense and counterattack mission
+architecture characterized by intelligent decision support. Figure 5 illustrates the OV-1
+High-Level Operational Concept Graphic for this mission system.
+Figure 5. OV-1 UAV-USV formation maritime defense and counterattack mission: advanced mission
+concept diagram model.
+The OV-1 High-Level Operational Concept Graphic designed in this section is tailored
+for the maritime defense and counterattack scenario of the UAV-USV formation. It
+primarily incorporates key subsystem elements involved in the scenario, including the
+UAV Launch Platform, USV Formation, Unmanned Airborne Early Warning (UAEW)
+Formation, Unmanned Combat Aerial Vehicle (UCAV) Formation, and Unmanned
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 13 of 39
+Electronic Attack (UEA) Formation. The hostile targets are predominantly identified
+as aerial threats, such as missiles or aircraft.
+2. OV-2 Operational Resource Flow Description. Further analysis based on the OV-1
+High-Level Operational Concept Graphic yields the OV-2 Operational Resource Flow
+Description. This model characterizes the resource-interaction requirements among
+subsystem nodes within the mission architecture. Systematically identifying and
+analyzing these resource interaction requirements provides a critical basis for the
+requirements justification and interface analysis of the auxiliary decision-making
+system. Table 3 presents the OV-2 Operational Resource Flow Description.
+Table 3. OV-2 Operational resource flow model for maritime defense and counterattack mission
+system.
+Resource Flow ID Resource Flow Type Source Node Target Node
+SitnFlow01 Situational Flow UCAV FOC
+SitnFlow02 Situational Flow USV FOC
+SitnFlow03 Situational Flow UAEW FOC
+SitnFlow04 Situational Flow UEA FOC
+CtrlFlow01 C2 Flow (Command & Control) FOC UCAV
+CtrlFlow02 C2 Flow FOC USV
+CtrlFlow03 C2 Flow FOC UAEW
+CtrlFlow04 C2 Flow FOC UEA
+CtrlFlow05 C2 Flow UCAV USV
+CtrlFlow06 C2 Flow UAEW USV
+In this section, resource flows are categorized into Situational Flows and Command
+and Control (C2) Flows. Situational Flows primarily comprise feedback information
+derived from target detection, whereas C2 Flows are typified by command resources
+such as operational directives and guidance data.
+3. OV-4 Organizational Relationships Chart Model. The OV-4 Organizational Relation-
+ships Chart primarily illustrates the types, quantities, and compositional hierarchies of
+subsystems within the architecture. Figure 6 defines the organizational relationships
+for the maritime defense and counterattack mission. Typically, the composition of the
+UAV-USV formation is determined based on mission requirements prior to assembly.
+Conventional UAV-USV formations are generally structured around the Flight Ops
+Center. They comprise USV , UCAV , UAEW, and UEA formations, thereby forming a
+joint combat force integrated with diverse equipment. Table 4 presents an example of
+such a defense and counterattack formation configuration, omitting other non-primary
+combat elements.
+Table 4. Example of UAV-USV Formation Configuration under the Maritime Defense and Counterat-
+tack Mission System.
+Type Number of Formations Units per Formation Total Units
+Flight Ops Center 1 1 1
+USV Formation 1 4 4
+UCAV Formation 1 12 12
+UAEW Formation 1 4 4
+UEA Formation 1 4 4
+4. OV-5b Operational Activity Model. Based on the OV-1 High-Level Operational
+Concept Graphic, OV-2 Operational Resource Flow Description, and OV-4 Organiza-
+tional Relationships Chart, the OV-5b Operational Activity Model is constructed. This
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 14 of 39
+model reflects the operational activity processes of each subsystem element within the
+mission architecture. First, a checklist of basic feasible activities for each subsystem
+is derived from the OV-3 Operational Resource Flow Matrix, as presented in Table 5.
+Subsequently, based on this checklist, the comprehensive OV-5b Operational Activity
+Model for the architecture is developed [30].
+Figure 6. OV-4 organizational relationships chart model.
+Table 5. List of Basic Feasible Activities based on OV-5b.
+Type Activity ID Activity Description Quantity
+Command and
+Flight Ops Center
+FOCAct01 Situational Data Processing
+6
+FOCAct02 Target Threat Assessment
+FOCAct03 Target Intent Identification
+FOCAct04 Formation Mission Analysis
+FOCAct05 COA Generation
+FOCAct06 COA Dissemination
+USV Formation
+USVAct01 USV Target Detection
+6
+USVAct02 USV Target Tracking
+USVAct03 Shipborne Missile Launch
+USVAct04 Shipborne Missile Initial Guidance
+USVAct05 Shipborne Missile Mid-course Guidance
+USVAct06 Shipborne Missile Terminal Guidance
+UEA Formation UEAAct01 UEA Electronic Reconnaissance 2UEAAct02 UEA Electronic Jamming
+UCAV Formation
+UCAVAct01 UCAV Target Detection
+7
+UCAVAct02 UCAV Target Tracking
+UCAVAct03 Air-to-Air Missile Launch
+UCAVAct04 Air-to-Air Missile Initial Guidance
+UCAVAct05 Air-to-Air Missile Mid-course Guidance
+UCAVAct06 Air-to-Air Missile Terminal Guidance
+UCAVAct07 Shipborne Missile Mid-course Guidance
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 15 of 39
+Table 5. Cont.
+Type Activity ID Activity Description Quantity
+UAEW Formation
+UAEWAct01 UAEW Target Detection
+4UAEWAct02 UAEW Target Tracking
+UAEWAct03 Shipborne Missile Mid-course Guidance
+UAEWAct04 Air-to-Air Missile Mid-course Guidance
+In Figure 7, the activities listed under each swimlane represent the operational ac-
+tivities of that specific subsystem, while the connecting lines define the sequential
+logic and tactical rule constraints between activities. This model designates the UAV
+Flight Ops Center as the Command and Control node, equipped with an auxiliary
+decision-making system for air defense and anti-missile missions. Upon initiation of
+the system-level Air Defense Early Warning Mission, each subsystem node enters the
+operational process in accordance with tactical rules. Initially, the USV Formation,
+UCAV Formation, and UAEW Formation conduct target detection operations, while
+the UEA Formation executes electronic reconnaissance operations. Once a target
+is detected, the subsystem nodes report target data to the C2 node. The auxiliary
+decision-making system at the C2 center then executes a series of specific actions,
+including Situational Data Processing, Target Threat Assessment, Target Intent Analy-
+sis, Formation Mission Analysis, and COA Generation. Following the commander’s
+confirmation of the engagement and the COA, the approved Course of Action (COA)
+is disseminated to the respective subsystem nodes. Figure 7 illustrates the OV-5b
+Operational Activity Model of the combat system.
+Table 6 presents the Kill Chain Combinations for target neutralization. As shown,
+multiple kill chains exist based on the collaborative relationships within the current
+mission system. KillChain01 and KillChain02 represent self-contained kill loops
+executed by the USV Formation and UCAV Formation, respectively. KillChain03
+through KillChain10 represent coordinated kill chains completed jointly by the USV ,
+UCAV , and UAEW formations.
+The kill chains currently presented do not account for target allocation in multi-target
+scenarios. In the event of a hostile saturation attack, the resulting complex situation
+would lead to a sharp increase in the number of potential kill chains. Therefore,
+selecting the optimal kill chain combination to formulate the formation’s Mission COA
+is a critical objective of COA generation and optimization. Building on the identified
+kill chain combinations, it is necessary to define further the rules governing the
+activities within these chains using the OV-6a Operational Rules Model. Additionally,
+the OV-6b State Transition Description is used to determine the key elements for
+kill-chain evaluation, thereby supporting the requirements input for the auxiliary
+decision-making system design process [31].
+5. OV-6a Operational Rules Model and OV-6b State Transition Description. The
+objective of constructing the OV-6a Operational Rules Model is to provide a formal
+definition and description of operational activities. For any given operational activity
+Act, the model encompasses the following elements: activity attributes Attribute , op-
+erational resource requirements ActRes , preconditions ActS, termination conditions
+ActE, execution status ActStatus , input events ActInput , output events ActOutput ,
+evaluation events ActEva , and the activity description function f (Act). To simplify
+state transition processing, state transition parameters are integrated into the Ac-
+tion Output Event ActOutput , while the evaluation metric system is incorporated
+into the Action Evaluation Event ActEva . Specifically, the Action Attribute Attribute
+comprises the Action Identifier ActID , Start Time ActStime , End Time ActEtime ,
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 16 of 39
+Duration ActDurtime , Start Position ActPos , and End Position ActEPos . Mission
+Resource Requirements include Weapon RequirementsActResWeapon and Sensor Re-
+quirements ActResSensor . The Action Preconditions ActS encompass the Execution
+Status of Preceding Actions PreActStatus and the Current Status of the Hostile Target
+TarPreStatus . The Action Termination Condition ActE is defined as the Achieved
+State of the Target TarEndStatus . The Action Input Event ActInput serves as the
+trigger condition for the action. The Action Output Event ActOutput represents out-
+put events generated during the operational process, including the Execution Effect
+ActE f f ect, Weapon Resource Consumption ActResWeaponDe , and Sensor Resource
+Consumption ActResSensorDe . The Action Evaluation Event ActEva constitutes the
+set of metrics constructed for operational effectiveness evaluation, including Com-
+munication Latency ActTC , Other Latencies ActTZ , Timeliness Evaluation ActWT ,
+Accuracy Evaluation ActWP , Target Acquisition Assessment ActP1, and Damage
+Assessment ActP2. Consequently, the formal definition of the Mission Action Act can
+be represented by Equations (1)–(7).
+Act =⟨Attribute , ActRes , ActS, ActE, ActStatus ,
+ActInput , ActOutput , ActEva , f (Act)⟩ (1)
+Attribute =⟨ActID , ActStime , ActEtime , ActDurtime , ActSPos , ActEPos⟩ (2)
+ActRes =⟨ActResWeapon , ActResSensor⟩ (3)
+ActS =⟨PreActStatus , TarPreStatus⟩ (4)
+ActE =⟨TarEndStatus⟩ (5)
+ActOutput =⟨ActE f f ect, ActResWeaponDe , ActResSensorDe⟩ (6)
+ActEva =⟨ActTC , ActTZ , ActWT , ActWP , ActP1, ActP2⟩ (7)
+f (Act) denotes the description function of the operational activity, typically compris-
+ing the activity-effect function, duration function, and causal state function. These
+components are synthesized based on mission equipment performance and tactical
+rules during the COA generation process.
+Table 6. Target Neutralization Kill Chain Combinations.
+Kill Chain ID Kill Chain Sequence Collaborative
+KillChain01 USVAct01→ USVAct02→ USVAct03→ USVAct04→
+USVAct05→ USVAct06→ Target Neutralized No
+KillChain02 UCAVAct01→ UCAVAct02→ UCAVAct03→ UCAVAct04→
+UCAVAct05→ UCAVAct06→ Target Neutralized No
+KillChain03 USVAct01→ USVAct02→ USVAct03→ USVAct04→
+UCAVAct05→ USVAct06→ Target Neutralized Yes
+KillChain04 USVAct01→ USVAct02→ USVAct03→ USVAct04→
+UAEWAct03→ USVAct06→ Target Neutralized Yes
+KillChain05 UCAVAct01→ UCAVAct02→ UCAVAct03→ UCAVAct04→
+UAEWAct03→ UCAVAct06→ Target Neutralized Yes
+KillChain06 UAEWAct01→ UAEWAct02→ USVAct03→ USVAct04→
+USVAct05→ USVAct06→ Target Neutralized Yes
+KillChain07 UAEWAct01→ UAEWAct02→ UCAVAct03→ UCAVAct04
+→ UCAVAct05→ UCAVAct06→ Target Neutralized Yes
+KillChain08 UAEWAct01→ UAEWAct02→ USVAct03→ USVAct04→
+UCAVAct07→ USVAct06→ Target Neutralized Yes
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 17 of 39
+Table 6. Cont.
+Kill Chain ID Kill Chain Sequence Collaborative
+KillChain09 UAEWAct01→ UAEWAct02→ USVAct03→ USVAct04→
+UAEWAct03→ USVAct06→ Target Neutralized Yes
+KillChain10 UAEWAct01→ UAEWAct02→ UCAVAct03→ UCAVAct04
+→ UAEWAct04→ UCAVAct06→ Target Neutralized Yes
+Figure 7. OV-5b combat operation model.
+6. The OV-6b State Transition Description Module. The OV-6b utilizes a graphical
+method to depict the evolution of mission states in response to diverse mission events,
+thereby clarifying the sequence of operational activities. As a complement to the
+OV-5b model, the OV-6b model constructed herein describes how the state transitions
+of the maritime formation anti-missile mission are driven by various mission events.
+Figure 8 illustrates the complete state transition process for the UAV-USV formation’s
+maritime defense and counterattack mission, delineating the entire sequence from
+target approach to target neutralization.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 18 of 39
+Figure 8. OV-6b State Transition Description of the Maritime Formation Defense and Counterattack
+Mission.
+In summary, based on the aforementioned mission rule model and state transition
+model, the mission action elements and characteristics of the mission system are defined,
+thereby constructing a system mission view model that serves as a reference for the con-
+struction and analysis of maritime defense and counterattack system models.
+3.4. Decision-Making Workflow Method Based on Modules Driven by LLM
+3.4.1. RAG Enhanced Situational Understanding and Decision Generation
+Based on the comprehensive definition and analysis of the DoDAF Operational View-
+point (OV) models discussed previously. At the same time, LLMs possess strong logical
+reasoning and scenario adaptation capabilities. However, the mission environment in
+the specific vertical domain of UAV-USV maritime defense and counterattack is highly
+complex. Since the operational situation is replete with specialized, non-public terminology,
+specific mission doctrine, and strict command-and-control norms, LLMs often struggle to
+achieve accurate semantic alignment and are prone to domain-knowledge hallucinations.
+Therefore, this paper introduces the Retrieval-Augmented Generation method to construct
+an external knowledge enhancement framework [32]. This framework integrates relevant
+mission manuals and expert knowledge bases, linking them to DoDAF-structured data
+in real time. By constraining the LLM’s reasoning boundaries, the system facilitates the
+transition from general semantic understanding to professional mission decision-making,
+thereby significantly enhancing the model’s depth of understanding and the reliability of
+decision-making in complex cross-domain mission scenarios.
+First, a Domain-specific Knowledge Base is constructed for the UAV-USV formation
+defense mission. This knowledge base is derived from multi-source data through docu-
+ment cleaning, preprocessing, and structuring, covering three core data categories: DoDAF
+architectural specifications, mission doctrines and rule sets, and equipment performance
+parameters. The DoDAF specification data defines the meta-model constraints and con-
+struction rules for each view model (such as the OV-1 High-Level Operational Concept
+Graphic and OV-2 Operational Resource Flow Description), ensuring that the generated
+models conform to standard architectural specifications. The mission doctrine base records
+the formation’s Rules of Engagement (ROE), coordinated flight/navigation specifications,
+and various contingency plans. The equipment performance parameter base contains key
+entity attributes such as radar detection range, blind zones, interceptor weapon range, and
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 19 of 39
+kill probability. The system utilizes a text embedding model to transform the aforemen-
+tioned unstructured and semi-structured text into high-dimensional vectors, storing them
+in a vector database to form an external knowledge storage space for efficient retrieval.
+Secondly, during the decision-making phase, a dynamic retrieval and context fusion
+mechanism based on semantic similarity is established. When the LLM receives a situational
+description or command instruction, the system first vectorizes the input text. It uses the
+Cosine Similarity algorithm to retrieve the k most relevant knowledge fragments from the
+vector database. The retrieval process can be formally represented as
+R = Retrieve (q, D, k) (8)
+where q is the query vector, D is the domain knowledge base, and the Retrieve function
+returns the set of thek most relevant document fragments R ={d1, d2, ...,dk}. Subsequently,
+through Prompt Engineering, the retrieved domain knowledge R is deeply fused with the
+original mission instruction x to construct an Augmented Prompt. This mechanism not only
+provides the LLM with real-time contextual information but also limits the model’s infer-
+ence boundaries and output format through In-Context Learning. Based on this, the LLM
+performs inference, accurately identifying mission intent and mapping it to standardized
+DoDAF view elements. This effectively suppresses the “hallucination” phenomenon com-
+mon in general large models within specialized domains, ensuring the tactical rationality
+and standardization of the generated mission decisions.
+Table 7 shows the core hyperparameters and architecture configuration of the RAG
+module. By explicitly defining the chunking strategy, retrieval depth, and context budget,
+the system ensures that the prompt input to the LLM is stable and well-defined. Further-
+more, the system incorporates a failure-handling rule: when the retrieved text’s similarity
+falls below a set threshold, the system will refuse to perform knowledge fusion. This mech-
+anism effectively prevents the system from forcibly retrieving information when relevant
+tactical guidelines are lacking, thereby significantly reducing the risk of injecting irrelevant
+information or noise into the decision-making process.
+Table 7. Configuration details of the RAG system.
+Embedding Chunk
+Strategy
+Indexing
+Design
+Retrieval
+Depth k
+Context
+Window
+Budget
+Failure-
+Handling
+Rules
+BGE-Large-
+En-v1.5
+Chunk size:
+512;
+Overlap: 64
+FAISS 5 2048 tokens Threshold
+< 0.65
+3.4.2. Module-Based Model and Kill Chain Assessment
+After achieving deep semantic understanding of the situation using RAG, the LLM
+serves as the core controller to drive external functional modules, compensating for large
+language models’ limitations in interpretability and complex logic verification. This pro-
+cess operates in a mode that coordinates different modules based on the LLM’s logical
+decisions. First, the LLM performs parametric parsing on the enhanced text output by
+RAG, extracting key information such as mission type, target characteristics, and available
+resource constraints, converting them into standardized API call instructions. The system
+then calls the Scheme Generation Module, which retrieves candidate paths suitable for the
+current situation from a predefined kill chain set (as shown in Table 6), based on the OV-5b
+Operational Activity decomposition tree and the OV-6a Operational Rules Model [ 33].
+For example, regarding long-range high-speed targets, the module prioritizes matching
+cross-domain Cooperative Kill Chains that include UAEW cooperative detection. It then
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 20 of 39
+populates specific platform IDs and time window parameters, thereby instantiating the
+abstract mission intent into an executable Mission Course of Action (COA).
+The generated kill chain plan must undergo rigorous static logic verification to ensure
+the mission sequence is self-consistent with tactical rules. To this end, the framework
+introduces a Petri net based Static Logic Verification mechanism. The system automatically
+converts the OV-5b operational activity sequence generated by the LLM into a Petri net (PN)
+model using a mapping algorithm, and then performs a full state-space search on the model
+using PN reachability analysis. The system focuses on detecting whether problems such as
+Deadlocks, Resource Conflicts, or Timing Violations exist within the mission process. For
+instance, if the verification detects that a USV node has executed a launch action without
+obtaining fire control authorization, the system captures this logical error. It generates a
+feedback prompt, driving the LLM to correct the plan until it passes the logical consistency
+check.
+To achieve automated static verification, the structural elements of the DoDAF Op-
+erational Activity Model must be mathematically mapped to a Petri net. A formal Petri
+net is a directed bipartite graph, denoted by a tuple PN = ( P, T, F, W, M0). The mapping
+protocol under this framework is shown in Table 8.
+Table 8. Mapping relationships between Petri net elements and OV-5b models.
+Element Description
+Places (P) Represents mission resources, preconditions, or specific operational
+states (e.g., “Target Detected”, “Guidance Handover Ready”).
+Transitions (T) Directly corresponds to the operational activities defined in OV-5b
+(e.g., “USV Target Tracking”, “Missile Launch”).
+Directed Arcs (F) Maps to the control flows and data flows in OV-5b, defining the
+causal sequence between states and actions.
+Tokens (M) Represents the dynamic instantiation of mission events or the
+availability of resources.
+Based on this mapping, unstructured combat logic is transformed into a computable
+state-space model, thereby enabling static verification of the combat model.
+After passing static verification, the candidate plan enters the Dynamic Effectiveness
+Evaluation stage to select the optimal decision using quantitative metrics. This paper
+constructs a multidimensional kill chain effectiveness evaluation metric system that com-
+prehensively considers interception success rate, resource consumption cost, and time
+response speed. The evaluation module uses Monte Carlo simulation, combined with
+real-time performance metrics from various sensors and weapon systems, to predict and
+calculate the execution effects of each candidate kill chain. Finally, the system ranks all
+candidate COAs based on the calculation results. It outputs the mission plan with optimal
+effectiveness as the final decision-support recommendation, thereby realizing a complete
+closed loop from qualitative understanding of mission intent to quantitative effectiveness
+evaluation.
+3.4.3. Comprehensive Decision-Making Report Generation
+Upon the completion of logic verification and kill chain effectiveness evaluation, the
+framework proceeds to the final Decision Generation phase, as illustrated in Figure 9. At
+this stage, the core task of the LLM is to transform underlying simulation data and logical
+states into a comprehensive decision report endowed with tactical semantics.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 21 of 39
+Figure 9. LLM-driven decision report example.
+Additionally, to optimize the commander’s interactive experience and reduce cognitive
+load in the mission environment, the system adopts an intuitive side-by-side view design on
+the terminal interface. One side of the interface presents the underlying DoDAF architecture
+view and Monte Carlo data, while the other side displays a natural-language decision
+report generated by an LLM. In the Reasoning Trace module of the report, the system
+automatically highlights key tactical indicators (such as the optimal kill chain effectiveness
+score and resource shortage warnings). After quickly reading and verifying the key logic,
+the commander can directly issue the optimal COA by clicking the Approve button on
+the interface; if tactical intervention is required, natural language commands (such as
+“switch to alternative 2”) can be entered directly in the dialog box, and the system will
+respond instantly and refresh the simulation results. This minimalist interactive design
+ensures the interpretability of the decision-making process while effectively implementing
+a human-centered supervision mechanism.
+The process begins with a context fusion mechanism that maps the quantitative indica-
+tors output by the dynamic effectiveness evaluation module—such as capture probability
+(ActP1) and communication duration (ActTC )—to the operational elements defined within
+the DoDAF views. The system-generated evaluation summary lists the performance pa-
+rameters of candidate kill chains, providing commanders with an objective, quantitative
+basis for situational judgment regarding the robustness of different schemes in complex
+mission environments.
+Subsequently, based on the ranking results of the comprehensive effectiveness function,
+the system explicitly presents an Optimal Kill Chain Recommendation in the report. To
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 22 of 39
+address the post hoc explainability issues inherent in traditional algorithmic decision-
+making, the report generated by this framework includes a comprehensive Reasoning
+Trace. This section clearly elucidates the rationale behind the recommendation, detailing
+how the system balanced trade-offs under multiple constraints. For instance, the system
+might state that “Although the theoretical hit probability of KillChain03 is marginally
+lower than that of KillChain05, it is determined to be the optimal solution for the current
+situation due to the superior anti-jamming capabilities of its composite guidance mode
+and a response time that aligns with the current interception window”. This interpretable
+reporting output mechanism bridges the cognitive gap between machines and human
+commanders, significantly improving the operational credibility of the decision support
+system [34].
+Finally, the report generates prospective Tactical Suggestions. By integrating mission
+doctrines and historical cases from the RAG knowledge base, the LLM extends beyond
+mere firepower allocation to provide auxiliary guidance, including risk warnings and
+contingency plan preparations. These suggestions cover status alerts for key resources (e.g.,
+“USV-02 unit ammunition reserves are critically low”) and the preparation of backup options
+(e.g., “It is recommended to pre-position KillChain07 as a supplementary engagement link”).
+The final comprehensive report is presented in structured text, allowing commanders
+to query details or adjust the Course of Action (COA) using natural language, thereby
+achieving an effective interface between data calculation results and actual command
+operations.
+In summary, the design principles and implementation process of the LLM-driven
+UAV-USV formation defense modeling and decision generation framework are detailed
+above. Initially grounded in the DoDAF architecture framework, the study completes
+requirement capture, capability analysis, and the construction of the Operational Viewpoint
+(OV) for maritime defense and counterattack missions from a top-level perspective. The
+rigorous definition of the OV-5b Operational Activity Model and the OV-6a Operational
+Rules Model provides a standardized, structured description for cross-domain collaborative
+missions in complex battlefield environments.
+Building on this foundation, the framework leverages RAG to support the LLM’s
+semantic understanding of specialized scenarios, effectively addressing the knowledge gaps
+and hallucination issues common to large models in specific vertical domains. Subsequently,
+based on an LLM-driven collaborative decision-making mechanism involving both large
+and small models, the framework integrates Petri-net-based Static Logic Verification and
+multi-dimensional Dynamic Effectiveness Evaluation modules to validate the views’ logic
+and assess the performance of the constructed kill chains.
+Ultimately, the framework implements a closed-loop process encompassing unstruc-
+tured situational understanding, parameterized kill-chain generation, logical consistency
+verification, and comprehensive decision report output. This significantly improves the
+scientific rigor and interpretability of the decision schemes, laying a solid theoretical and
+technical foundation for the specific scenario simulation and effectiveness verification to be
+conducted in the next chapter.
+4. Experiment and Case Study
+This section focuses on the comprehensive testing and verification of the established
+maritime formation defense and counterattack architecture model. Grounded in specific
+mission scenarios, the validation covers the complete architectural workflow, including
+LLM-based situational understanding, the collaboration between static and dynamic logic
+analysis modules, and decision report generation [35,36].
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 23 of 39
+4.1. Mission Scenario
+To verify the generalization ability and robustness of this framework in complex,
+unpredictable battlefield environments and to overcome the limitations of a single fixed sce-
+nario, this section introduces a constrained randomized scenario-generation mechanism. By
+simulating the dynamic fluctuations in battlefield resources and enemy threats, we conduct
+a comprehensive statistical evaluation of the system’s decision-making effectiveness under
+conditions of uncertainty. In cross-domain collaborative missions, available resources and
+target strike scale are often highly uncertain. To avoid generating invalid scenarios that
+violate tactical logic during randomization, this framework introduces constraints during
+randomization generation. Based on the tactical settings, the generation of the blue force
+threat parameters follows these constraints:
+MTotal = NUCAV× Punit (9)
+Wattack = Punit (10)
+where MTotal represents the total number of incoming missiles, NUCAV represents the to-
+tal number of Blue Force UCAVs, Punit represents the missile load per unit, and Wattack
+represents the number of attack waves. The system first randomly generates basic vari-
+ables within a reasonable range and then mathematically derives the relevant dependent
+variables. The specific generation boundaries and coupling rules are shown in Table 9.
+Table 9. Generation rules for combat scenario entities.
+Faction Entity Object Value
+Range Generation Rules
+Blue Force
+Number of UCAV
+formations [1, 4] Total combat aircraft:
+NUCAV = Fblue× Ublue
+UCAVs per formation [2, 6] Attack waves: Wattack = Pblue
+Missile payload per
+UCAV [2, 8] Total incoming missiles:
+MTotal = NUCAV× Pblue
+Red Force
+Number of USVs [2, 6] Interception resource matching constraint:
+Number of Launch &
+Recovery Centers [1, 2] Total interceptor capacity (USV + UCAV
+payload) must satisfy:
+Number of UCAV
+formations [1, 4] Capacity red≥ MTotal× α
+UCAVs per formation [2, 6] To ensure meaningful confrontation, set
+threshold α∈ [0.8, 1.2].
+Number of UAEWs [1, 3] Eliminate extreme invalid scenarios.
+Under this mechanism, the LLM-driven decision-making center dynamically maps
+underlying entities to kill chain templates based on randomly generated available assets in
+each scenario, thereby generating a COA in real time under uncertainty conditions.
+4.2. LLM Situational Understanding and View Modeling
+The experiment was initiated by inputting the mission scenario designed in Section 4.1
+into the system in natural language. In response to the descriptions of “multi-wave,”
+“saturation attack,” and various heterogeneous platforms in the text, the system activated a
+situational understanding process using RAG.
+The system first vectorized the input text to retrieve relevant entries from the domain
+knowledge base regarding “UAV-USV formation coordinated air defense”, “wave-by-
+wave interception tactics”, and the equipment performance of both Red and Blue forces.
+Subsequently, utilizing prompt templates, the system fused this domain knowledge with
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 24 of 39
+key information from the original scenario to construct an enhanced prompt for the LLM.
+The LLM performed parametric extraction on the input, successfully transforming the
+unstructured battlefield description into structured situational data. It explicitly identified
+the Blue Force’s intent as “a continuous saturation attack of XX missiles across X waves”.
+It catalogued the Red Force’s available defensive resources, achieving precise semantic
+alignment of the battlefield situation.
+Based on this structured situational understanding, the LLM then drove external
+modeling tools to construct the view. First, based on the extracted Red Force composition
+(including UAV Launch and Recovery Platforms, USVs, and various aerial formations),
+the LLM invoked the view modeling module interface to automatically generate the OV-1
+High-Level Operational Concept Graphic, accurately mapping the physical deployment
+and command relationships of each combat node.
+Furthermore, addressing the temporal characteristics of the Blue Force’s “wave-by-
+wave attack,” the LLM guided the generation of the OV-5b Operational Activity Model. This
+model structured defensive operations into four iterative “detection-allocation-interception”
+closed loops, each corresponding to a specific attack wave. The generated model’s logic
+showed that Red Force defensive resources were optimally allocated across the four time
+windows, ensuring interception coverage for all XX incoming targets. This validated
+the LLM’s capability to transform complex tactical temporal logic into standard models
+compliant with DoDAF specifications.
+4.3. Evaluation of Model Generation Accuracy
+To quantitatively verify the performance of the LLM-driven framework for transform-
+ing natural-language tactical instructions into standardized DoDAF view models, this
+section designs a comparative experiment. A mission set was constructed, comprising
+20 tactical instructions of varying complexity. This set covers three scenarios: “single-
+instruction tasks”, “multi-wave complex instructions”, and “multi-party collaborative
+missions”.
+Qwen3-8B was selected as the core inference engine for the framework. It was de-
+ployed via the Alibaba Cloud Model Studio Bailian platform, with experiments conducted
+locally via API calls. Compared to Qwen2 and Qwen2.5, the Qwen3-8B model demonstrates
+significant improvements in instruction following, long-context generation, understanding
+structured data (e.g., tables), and generating structured outputs from natural language.
+We compared the proposed method against an unoptimized general large language
+model. The evaluation metrics cover the following three dimensions:
+Entity Accuracy: This metric evaluation framework accurately extracts and maps the
+capabilities of all combat units (such as USVs, UCAVs, and UAEWs) from unstructured
+instructions. Its formal definition is the ratio of correctly identified entities to the total
+number of entities in the scenario. The formula is as follows:
+Accent = Ncorrect
+Ntotal
+× 100% (11)
+where Ncorrect is the number of entities correctly identified without hallucination, and Ntotal
+represents the total number of entities explicitly defined in the task instructions.
+Tactical Logic Validity: This metric assesses whether the generated OV-5b operational
+sequence strictly conforms to tactical doctrine and timing constraints. Instead of relying
+on manual annotation, we utilize a Petri net-based static verification module for objective
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 25 of 39
+evaluation. A sequence is considered valid only if it successfully passes all reachability and
+deadlock-free checks. The formula is as follows:
+TLV = 1
+M
+M
+∑
+i=1
+L(PNVerify(Si) = True)× 100% (12)
+where M is the total number of generated tactical instructions, Si is the generated mission
+sequence, and the indicator function L(·) returns 1 when sequence Si passes Petri net
+verification (PN_Verify), otherwise it returns 0. This metric ensures that the generated
+intermediate data can be seamlessly integrated into downstream simulation engines.
+Compliance is not checked manually; an automated script rigorously verifies it. This
+script parses the LLM output against a predefined JSON schema, confirming the presence
+of all required DoDAF attributes, proper label closure, and the absence of phantom data
+fields.
+4.3.1. Comparative Evaluation of Tactical Instruction Generation
+In this experiment, Ours refers to the RAG-enhanced LLM with Constraints proposed
+in this paper, and Qwen-8b is a general model without a RAG knowledge base and format
+constraints. Experimental results are shown in Table 10.
+Table 10. Comparative Experimental Results on Tactical Instruction Generation.
+Scenario Type Method Entity Accuracy
+(%) Logic Validity (%) Format
+Compliance (%)
+Simple Instruction Qwen-8b 94.5 86.8 81.2
+Ours 99.5 99.0 100.0
+Complex
+Multi-wave
+Qwen-8b 78.2 64.5 58.4
+Ours 98.0 95.5 100.0
+Multi-party
+Engagement
+Qwen-8b 54.6 38.2 45.5
+Ours 92.4 89.2 100.0
+Average Qwen-8b 75.8 63.2 61.7
+Ours 96.6 94.6 100.0
+As shown in Table 10, the proposed framework exhibits significant performance advan-
+tages in all test scenarios. While the unoptimized baseline model performs reasonably well
+on simple single-instruction tasks, achieving an entity accuracy of 94.5%, its performance
+drops sharply as tactical complexity increases. Particularly in multi-party engagement
+scenarios, the baseline model suffers from severe forgetting when handling long contexts,
+frequently confusing entity IDs between red and blue parties or ignoring temporal depen-
+dencies, resulting in entity accuracy and logical validity dropping to 54.6% and 38.2%,
+respectively. Conversely, Ours maintains high robustness in complex multi-node, multi-
+wave interactions, not only maintaining logical validity at 89.2% in complex scenarios but
+also achieving an overall average entity accuracy of 96.6% and logical validity of 94.6%.
+Furthermore, regarding format compliance, which determines system engineering
+usability, the baseline model, due to frequent generation of unclosed labels or hallucina-
+tions, has an average compliance rate of only 61.7%, making it completely unparseable
+by subsequent simulation engines. This framework consistently maintained 100% format
+compliance across various complex scenarios, achieving zero-error integration with the
+underlying simulation system.
+In summary, this framework demonstrated comprehensive advantages in handling
+highly complex cross-domain collaborative instructions. To further analyze and quantify
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 26 of 39
+the specific contributions of each core component to these performance improvements, the
+next section will conduct targeted ablation experiments.
+4.3.2. Ablation Study and Component Analysis
+To verify the independent contributions and synergistic effects of each core component
+in this framework, and to rigorously explain the performance improvement compared to
+the baseline model, we conducted ablation experiments, the results of which are shown in
+Table 11.
+Table 11. Ablation study of different components on model performance.
+Method Entity
+Accuracy (%)
+Logic
+Validity (%)
+Format
+Compliance
+(%)
+Baseline (Qwen3-8B) 75.8 63.2 61.7
+Baseline + RAG 92.4 75.4 63.5
+Baseline + Schema 74.1 62.8 100.0
+Baseline + Petri net 76.2 88.5 62.0
+Baseline + RAG + Schema 93.1 78.5 100.0
+Baseline + RAG + Petri net 94.5 92.0 64.1
+Baseline + RAG + Schema + Petri net 96.6 94.6 100.0
+The baseline model, Qwen3-8B, often exhibits domain hallucination when handling
+complex professional instructions and struggles to consistently output standard formats,
+achieving entity accuracy of only 75.8%, logical validity of only 63.2%, and format com-
+pliance of only 61.7%. Experiments show that each introduced component specifically
+addresses specific engineering pain points: the RAG module alone provides the model
+with accurate domain knowledge and injects tactical rules, effectively mitigating the hallu-
+cination phenomenon and significantly improving entity accuracy to 92.4%; the schema
+constraint alone enforces output standardization during the output phase, standardizing
+the consistency between natural language and machine-readable simulation data, ensuring
+100% format compliance; and the Petri net static verification module alone, with its deter-
+ministic deadlock and conflict feedback mechanism, actively forces the model to correct
+tactical defects, significantly increasing logical validity to 88.5%.
+Furthermore, the complete framework demonstrates a high degree of synergy and
+complementarity. For example, the logical verification of Petri nets must be based on
+the standard-formatted data output generated by the schema constraints. Ultimately, the
+complete architecture integrating all components achieves globally optimal performance,
+fully demonstrating the necessity and scientific validity of the complete closed-loop design
+of extraction, constraint, and verification presented in this paper.
+4.4. Static Analysis of Petri Net-Based Models
+Based on the constructed view models, the LLM invokes the static verification module
+to assess their logical validity. Leveraging the Petri net framework, this module establishes
+a formal mapping centered on the OV-5b Operational Activity Model—which encapsulates
+complex logical dependencies—to verify the model’s logical structure. The Petri net model
+derived from the OV-5b model is illustrated in Figure 10.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 27 of 39
+Figure 10. Petri Net Model for Maritime Formation Defense and Counterattack Activities.
+The module performs a rationality verification on the transformed Petri net model. By
+analyzing the state transition characteristics of each combat node derived from the diagram,
+the following conclusions are drawn:
+• Each Petri net model is safe and bounded;
+• Every marking (state) in the Petri net model is reachable;
+• Each Petri net model is live and deadlock-free.
+Table 12 shows Static simulation results of maritime formation defense system. The
+diagram indicates the existence of conflicts within the Petri net model; specifically, after
+“Target Detected”, a single place simultaneously triggers two transitions. Similar conflicts
+occur regarding the “Dissemination of Combat Action Plan” and “Target Indication”. How-
+ever, these are correlated logical conflicts (non-destructive). Upon receiving information
+such as detection results, the Command Center enters the combat command state, while the
+formation simultaneously enters the target tracking state, ensuring no transition omissions.
+The states of “Target Detected”, “COA Dissemination”, and “Target Indication” possess
+sufficient information resources to support the triggering of multiple transitions. At this
+stage, the LLM performs natural-language editing based on results from specialized small
+models. It outputs them in the final report, allowing the commander at the Command
+Center to make subjective judgments to resolve the situation. Based on the internal analysis
+described above, the module returns the results to the LLM, which then generates the
+natural language output and invokes the next module.
+Table 12. Static simulation results of maritime formation defense system.
+Model Verification
+Metrics Conflict Verification Cycle Verification Deadlock
+Verification
+Verification Result Interpretable conflicts
+exist No cycles No deadlocks
+The static simulation experiments demonstrate that although the proposed LLM-
+driven maritime formation defense and counterattack system involves diverse architectural
+views, complex operational activities, and heterogeneous information flows, the system
+architecture exhibits structural cohesion and optimal resource utilisation. The identified
+local conflicts are interpretable and resolvable, and the information dissemination process
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 28 of 39
+is fluid. Crucially, the model is proven to be deadlock-free, thereby satisfying the validity
+principles of system architecture modeling.
+Furthermore, to evaluate the computational feasibility of the framework for handling
+complex cross-domain collaborative scenarios, we selected the extreme boundary scenario
+with the highest concurrency from 100 random scenarios, namely a 6-wave saturation attack
+by 64 missiles from the Blue Force, and performed a state-space quantization analysis. The
+Petri net model instantiated for this extreme scenario contains 245 places and 188 transitions.
+The depth-first search of the reachable graph generated 45,210 reachable markers and
+112,450 directed edges. The complete traversal of the entire state space and deadlock
+detection took only 1.2 s on an Intel i7 processor. This extreme test strongly demonstrates
+that within the set tactical boundaries, the Petri net model generated by this system
+effectively avoids the “state explosion” problem, ensuring that each dynamically generated
+COA of the LLM can be rigorously and in real-time formally verified when facing highly
+uncertain and complex battlefield inputs.
+4.5. Dynamic Model Testing
+The dynamic verification process comprises two primary components. The first
+component focuses on verifying the logical-temporal consistency of operational events
+based on the OV-5b and OV-6b models. The second component involves a comparative
+effectiveness analysis between cooperative and non-cooperative kill chains. To execute
+these tasks, the LLM invokes the corresponding modules to perform targeted verification.
+4.5.1. Temporal Consistency Analysis
+To verify the logical-temporal consistency of operational events, the module first
+uses the Systems Modeling Language (SysML) to construct a state machine diagram for
+the OV-6b model. Subsequently, based on the logical framework of the OV-5b model
+established in the preceding view modeling module, it constructs a sequence diagram to
+describe the model’s behavior formally. After constructing the SysML views, the module
+uses its internal simulator to perform model initialization, generate executable software
+code, and run dynamic simulations. Finally, a comparative analysis is conducted between
+the operational flow derived from the OV-6b model and the logic defined in the OV-5b
+model.
+Figure 11 presents the event sequence diagram generated by the module based on
+the OV-6b model. A comparative analysis was conducted against the OV-5b modeling
+data previously ingested by the view modeling module. The results are as follows: Interac-
+tion Consistency: The content and sequence of key interactions in Figure 11 specifically
+detection, command dissemination, and missile guidance—align perfectly with the op-
+erational flows depicted in Figure 7. Command Logic: In Figure 11, the FOC functions
+as the central command node, generating and disseminating directives. The USV , UCAV ,
+UAEW, and UEA formations execute combat missions after exchanging information with
+the platform. This overall logic and temporal sequencing are consistent with Figure 7.
+Guidance Handover: Figure 11 depicts the USV formation interacting with the UAEW
+formations to execute the guidance authority handover. Similarly, the UCAV formation
+interacts with the UAEW formation to transfer guidance control. These temporal and
+logical sequences mirror those illustrated in Figure 7. EW Operations: In Figure 11, the
+UEA executes detection and electronic jamming tasks. It interacts with the Launch and
+Recovery Platform once to receive mission assignments, maintaining temporal and logical
+consistency with Figure 7. Based on the aforementioned analysis, the constructed OV-6b
+simulation sequence diagram demonstrates strict logical and temporal consistency with
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 29 of 39
+the OV-5b model. The module returns these analytical results to the LLM, which then
+synthesises the data and generates the final output in natural language.
+Figure 11. OV-6b simulation sequence diagram.
+4.5.2. Kill Chain Synergy Advantage Assessment
+After confirmation of logical-temporal consistency, the LLM-driven module performs
+the kill chain effectiveness evaluation. Grounded in the operational scenario, the mod-
+ule performs a comparative analysis of various metrics between cooperative and non-
+cooperative kill chains [37]. The constituent parameters of the kill chain metrics are pre-
+sented in Table 13, where the calculation formula for the Weighted Score (WS) is defined as
+follows:
+WS =
+ 
+1−
+ ActTC + ActTZ
+ActWT
+4!
+× wl + ActWP× w2 + ActP1× ActP2× w3 (13)
+where wl, w2, and w3 are set by the commander based on the actual situation, and their
+values range from 0 to 1, withw1 + w2 + w3 = 1. The weights reflect the relative importance
+attached to time, accuracy, and operational longitude under different combat missions.
+To eliminate the bias that may be introduced by this subjective weight assignment and
+to verify the reliability of the decision-making model, this paper will conduct a rigorous
+sensitivity analysis of the weight set in Section 4.7.
+Table 13. Constituent parameters of kill chain metrics.
+Parameter Compliance
+Delay
+Other
+Delay Timeliness Accuracy Acquisition Damage Weight
+Notation ActTC ActTZ ActWT ActWP ActP 1 ActP2 w1, w2, w3
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 30 of 39
+To quantify the performance of different decision-making models under uncertainty,
+2000 Monte Carlo simulation experiments were conducted for each of the 100 randomly
+generated scenarios mentioned above within the module. The experimental results are
+shown in Table 14. Kill chains 01 and 02 are non-cooperative, while kill chains 03–10 are
+cooperative, with specific links shown in Table 6. Analysis of the table data shows that,
+without optimizing the parameters of cooperative kill chains, their kill-chain metric is
+significantly better than that of non-cooperative kill chains, demonstrating the superiority
+of cooperative kill chains in maritime air defense scenarios.
+Table 14. Performance comparison of different kill chain modes.
+Kill Chain Type Average W S
+W S
+Standard
+Deviation
+Average
+Compliance
+Delay (ms)
+ActP1
+Non-cooperative Mode 0.618 0.045 8.42 0.63
+Cooperative Mode 0.752 0.018 6.98 0.84
+Data show that, under varying battlefield constraints, the cooperative kill chain gener-
+ated by this framework not only significantly outperforms the traditional non-cooperative
+mode in terms of average weighted score, but also has a much lower standard deviation
+in effectiveness. This demonstrates that traditional single-domain kill chains are highly
+susceptible to fluctuations in the battlefield environment. At the same time, the LLM-driven
+cross-domain cooperative decision-making framework can effectively mitigate the negative
+impact of battlefield uncertainty by providing cross-domain guidance and adaptive re-
+source scheduling via schemes that dynamically introduce UAEW, thereby demonstrating
+superior system robustness.
+To further verify the defensive reliability of this framework under extreme conditions,
+we statistically analyzed the overall target interception rate across 100 randomly generated
+adversarial scenarios. Given a sufficiently large sample and the approximate normality
+of the sample mean, we calculated a 90% confidence interval (CI) to estimate the lower
+bound of the system’s operational effectiveness, in accordance with statistical standards.
+The statistical results are shown in Table 15.
+Table 15. Comparison of interception rate statistics between different kill chain modes.
+Kill Chain Type
+Average
+Interception
+Rate
+Interception
+Rate Range
+90%
+Confidence
+Interval (CI)
+Effectiveness
+Degradation
+Rate
+Non-cooperative 0.625 0.438–0.705 [0.608, 0.642] 15.3%
+Cooperative 0.788 0.712–0.855 [0.776, 0.800] 4.1%
+The effectiveness decay rate in the table refers to the decrease in interception rate
+relative to the lowest baseline strike under extreme saturation attacks. In the test set
+covering multi-scale uncertainty attacks, the average interception rate of the cooperative
+kill chain reached 0.788. More statistically significant, at a 90% confidence level, the
+lower bound of the interception rate confidence interval for the cooperative mode is still
+significantly higher than the upper bound of the non-cooperative mode. Furthermore, when
+facing extreme saturation attacks, the interception effectiveness of the non-cooperative
+mode showed a significant decay, while the cooperative mode driven by this framework
+only decayed by 4.1%.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 31 of 39
+Upon completion of the effectiveness evaluation, the resulting metric data is fed back
+to the LLM to facilitate kill chain comparison and selection. Subsequently, leveraging the
+data returned by the module, the LLM performs a comprehensive assessment to formulate
+traceable inferences, which are then synthesised and output in natural language.
+4.6. Model Completeness Check
+After dynamic verification, the LLM invokes the module to perform a completeness
+check of the architecture model, using the DoDAF architectural data as the baseline. As an
+intermediary, the LLM retrieves data meta-models relevant to the DoDAF model’s com-
+pleteness requirements—specifically Operational Activities, Operational Information, and
+Performers—from the view modeling module. To facilitate this verification, completeness
+rules are formulated based on meta-model relationships. Specifically, the rules mandate
+that every Operational Activity must have at least one instance and be assigned to at least
+one Performer. Furthermore, information exchange must include both the transmission
+and reception ends (i.e., a closed loop). In the context of the mapping matrix, this manifests
+as row and column completeness, implying the absence of null rows or columns. For data
+completeness verification, a binary association matrix is constructed. Taking the relation-
+ship between Operational Activities and Performers as an example, Matrix A is established
+to quantify the associations between data entities, where the element values are defined as
+follows:
+aij =
+
+
+
+1, if bi is associated with cj
+0, otherwise
+(14)
+where bi and cj denote elements belonging to the Operational Activity data set B and
+the Performer data set C, respectively (i.e., bi ∈ B, cj ∈ C). The required association
+relationships between Operational Activities and Performers are presented in Table 16.
+Table 16. Association Relationships between Operational Activities and Performers.
+Operational Activity Performer
+Issuance of Defense Alert Mission UAV Launch and Recovery Platform
+Target Detection USV Formation, UCAV Formation, UAEW
+Formation, UEA Formation
+Target Tracking USV Formation, UCAV Formation, UAEW
+Formation
+Generation and Dissemination of COA UAV Launch and Recovery Platform
+Electronic Jamming UEA Formation
+Cooperative Missile Guidance Task 1 UCAV Formation, UAEW Formation
+Cooperative Missile Guidance Task 2 UCAV Formation, UAEW Formation
+Cooperative Missile Guidance Task 3 USV Formation
+Target Neutralization USV Formation, UCAV Formation, UAEW
+Formation, UEA Formation
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 32 of 39
+The overlap matrix is as follows:
+A =
+
+
+1 0 0 0 0
+0 1 1 1 1
+0 1 1 1 0
+0 1 1 1 0
+1 0 0 0 0
+0 0 0 0 1
+0 0 1 1 0
+0 0 1 1 0
+0 1 0 0 0
+0 1 1 1 1
+
+
+(15)
+The rows, arranged from top to bottom, represent the following: Issuance of Defense
+Alert Mission, Target Detection, Target Tracking, Generation and Dissemination of COA,
+Electronic Jamming, Cooperative Missile Guidance Task 1, Cooperative Missile Guidance
+Task 2, Cooperative Missile Guidance Task 3, and Target Neutralization. The columns,
+arranged from left to right, represent the following: UAV Launch and Recovery Platform,
+USV Formation, UCAV Formation, UAEW Formation, and UEA Formation.
+Based on the completeness rules, the binary association matrix in Equation (11) is
+verified. Let Mi and Nj denote the count of ones in thei-th row and j-th column, respectively.
+The analysis yields the following: Row Completeness Verification:
+
+
+
+M1 = M5 = M6 = M9 = 1
+M7 = M8 = 2
+M3 = M4 = 3
+M2 = M10 = 4
+(16)
+The values M1 through M10 are all greater than or equal to 1, thereby satisfying the
+row completeness criterion.
+Column Completeness Verification:
+
+
+
+N1 = 2
+N5 = 3
+N2 = 5
+N3 = N4 = 6
+(17)
+Regarding the column completeness verification, values N1 through N5 are all greater
+than 1, satisfying the column completeness criterion. Consequently, the binary association
+matrix A, constructed based on the Operational Activities and Performers of the maritime
+formation defense and counterattack mission, complies with the completeness rules. The
+verification logic for the remaining datasets follows the same principle, and all satisfy the
+completeness requirements. Finally, the module transmits the verification results back to
+the LLM, which interprets the data and generates the natural language output.
+Through the implementation of the aforementioned comprehensive workflow, the
+LLM aggregates RAG-based common mission decision rules, situation-driven DoDAF
+view modeling data, static and dynamic model verification results, kill chain effectiveness
+evaluation metrics, and model completeness verification outcomes.
+In summary, the experimental results in the above sections demonstrate that while
+this framework significantly improves the quality of cross-domain collaborative decision-
+making, its “modeling-verification-evaluation” closed loop inevitably introduces a certain
+computational latency, with a single end-to-end time of approximately 12 s. However,
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 33 of 39
+this system is positioned for formation-level command and control (C2) and decision
+support. In a typical cross-domain air defense early warning phase, commanders usually
+have a tactical decision-making window of tens of seconds to several minutes. Therefore,
+the aforementioned computational overhead is within the timing requirements of a C2
+system. The framework delivers high-quality decision-making solutions with lower latency,
+demonstrating strong engineering feasibility.
+4.7. Decision Making Under Uncertainty and System Robustness
+In complex cross-domain collaborative missions, the system faces not only the objective
+uncertainty of battlefield environment fluctuations, but also the cognitive uncertainty of
+commanders’ subjective tactical preferences, as well as the potential underlying failure
+risk of the LLM-driven architecture. To comprehensively evaluate the effectiveness and
+reliability of this framework in mission-support contexts, this section will conduct an in-
+depth analysis of three aspects: parameter sensitivity, statistical convergence, and system
+failure modes.
+4.7.1. Sensitivity Analysis of Decision Weights
+In the integrated effectiveness evaluation model, the baseline weight allocation is based
+on the current naval air defense tactical doctrine, with the highest value assigned to the time-
+related weights. To verify the robustness of the decision model to subjective parameters,
+we conducted a weight sensitivity test, setting two tactical preferences: high-precision
+weight (w2 = 0.5) and high-damage weight (w3 = 0.5). The test results show that although
+drastic fluctuations in weights caused changes in the effectiveness evaluation scores for
+each kill chain, the overall ranking of the cross-domain cooperative kill chain consistently
+remained first across all three preferences, and the score difference relative to the optimal
+single-domain non-cooperative kill chain remained above 12%. This demonstrates that the
+cross-domain cooperative scheme recommended in this framework is robust to interference
+from subjective weight settings.
+4.7.2. Monte Carlo Convergence and Uncertainty Intervals
+To eliminate random noise in the dynamic evaluation, we conducted convergence
+tracking across 2000 Monte Carlo iterations to assess the reasonableness. The results show
+that when the number of iterations reaches 1500, the variance of the interception rate
+converges to 10−4, ensuring that the simulation results are in an absolute statistical steady
+state. Across 100 random scenarios, we calculated the 90% confidence interval (CI) for
+interception effectiveness. The CI for the cooperative mode is [0.776, 0.800], while that for
+the non-cooperative mode is [0.608, 0.642]. After accounting for underlying uncertainty
+perturbations, the lower limit of effectiveness for the cooperative mode remains significantly
+higher than the upper limit for the non-cooperative mode, providing statistical validation
+of our method’s effectiveness.
+4.7.3. Failure Modes and Defense Mechanisms
+To address the inherent vulnerabilities of LLM systems that rely on prompt engineer-
+ing and external module orchestration in mission-critical environments, this framework
+incorporates multiple defense and error correction mechanisms at the architectural design
+level to handle the following four typical potential failure modes:
+1. Injection via corrupted sources. As a decision-support framework focused on specific
+domain, the DoDAF specification and the tactical doctrine database in RAG are
+physically isolated in offline, read-only storage. External situational input is strictly
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 34 of 39
+limited to parameterized standard data streams, effectively blocking malicious prompt
+injection and knowledge source pollution from the physical architecture.
+2. Retrieval errors. The RAG module often retrieves mismatched tactical orders due to
+semantic offsets, leading the LLM to generate incorrect action mappings. However,
+this framework does not directly use the RAG output as the execution command;
+instead, it uses it as input to generate the OV-5b model. The model logic is verified
+using a Petri net verification module. Any behavior that violates tactical timing due
+to retrieval errors will trigger a deadlock or conflict error during the static verification
+phase, forcing the LLM to re-infer.
+3. Schema-conforming but semantically wrong. During the experimental phase, we
+discovered that LLM can generate fake kill chains that perfectly conform to the JSON
+Schema but are tactically absurd. Static format validation cannot intercept such
+special hallucinations. At this point, the dynamic performance evaluation module
+serves as a filter. Such semantically flawed fake kill chains will be assigned extremely
+low anomalous performance scores (WS) in the underlying simulation engine due
+to weapon mismatch or an extremely low probability of damage. They will be
+automatically eliminated from the scheme ranking and will not appear in the final
+recommendation.
+4. Over-trust in generated recommendations. To prevent commanders from unques-
+tioningly trusting system outputs under Automation Bias, this framework strictly
+adheres to a Human-in-the-loop design, as seen in the Commander Confirmed node
+in OV-6b. The system output is not automatically executed code, but rather a decision
+report containing a detailed reasoning trace. The report not only provides quantitative
+rankings but also explicitly lists resource consumption risks and alternative schemes,
+forcing commanders to obtain final human approval based on the chain of evidence.
+5. Conclusions
+This study systematically investigates the modeling and decision-making challenges
+of UAV-USV cross-domain formations by establishing a comprehensive framework that
+fuses the DoDAF architecture with LLM-driven intelligence. We constructed a rigorous
+top-level system design based on DoDAF views to standardise complex collaborative
+missions. We introduced a RAG-enhanced LLM mechanism that successfully bridges the
+gap between natural language understanding and professional tactical modeling, effectively
+mitigating domain-specific hallucinations. Through the integration of a Petri net-based
+static analysis module and a dynamic effectiveness evaluation system, the framework
+ensures that the generated Courses of Action (COAs) are not only logically consistent
+and deadlock-free but also tactically superior, as evidenced by a substantial increase in
+the average interception rate from 0.625 to 0.788 in cooperative scenarios. Ultimately,
+this research distinguishes and achieves both the intrinsic interpretability of the formal
+modeling pipeline and the post hoc explainability of the decision outputs. By providing
+commanders with an explainable decision report containing quantitative effectiveness
+rankings and natural-language reasoning traces, the framework creates a highly credible,
+closed-loop decision support system that significantly enhances the scientific rigour of
+tactical choices.
+6. Future Work
+While the framework proposed in this paper has been effectively validated in tactical-
+level maritime cross-domain collaborative air defense scenarios, further refinement in
+scalability and scenario generalization is needed to apply it to more complex mission
+scenarios. Future research will focus primarily on the following two directions:
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 35 of 39
+Firstly, addressing the scalability challenges for theater-level operations. As the scale
+of collaborative assets grows to hundreds, centralized processing methods face dual bottle-
+necks: LLM context overflow and Petri net static validation state explosion. To address this,
+we plan to introduce a hierarchical multi-agent framework. The system will employ a top-
+level command agent to perform global task decomposition, and distributed tactical agents
+will construct local DoDAF sub-views in parallel. Simultaneously, combined with modular
+Petri Nets (MPNs), validated local views will be encapsulated as macro-transitions, thereby
+reducing the dimensionality of the state space while achieving large-scale, efficient, and
+parallel validation.
+Secondly, extending the framework’s universality of scenarios. Current assessments
+primarily focus on air and sea defense scenarios. Future work will extend this large-
+scale model-driven systems engineering framework to other typical mission environments.
+By conducting generalization tests under more diverse resource constraints and tactical
+doctrines, the robustness and effectiveness of the decision support model across different
+cross-domain mission systems will be further improved.
+Author Contributions: Conceptualization, H.L. and J.A.; methodology, H.L. and D.L.; software, H.L.
+and J.M.; validation, D.L., Y.L. and G.W.; formal analysis, H.L. and G.W.; investigation, Y.L. and J.M.;
+resources, J.A.; data curation, Y.L.; writing—original draft preparation, H.L.; writing—review and
+editing, J.A. and D.L.; visualization, H.L. and J.M.; supervision, J.A. All authors have read and agreed
+to the published version of the manuscript.
+Funding: This research received no external funding.
+Data Availability Statement: No data were used in this study.
+Conflicts of Interest: The authors declare no conflicts of interest.
+Abbreviations
+The following abbreviations are used in this manuscript:
+AI Artificial Intelligence
+API Application Programming Interface
+AV All Viewpoint
+C2 Command and Control
+COA Course of Action
+CV Capability Viewpoint
+DIV Data and Information Viewpoint
+DoDAF Department of Defense Architecture Framework
+FOC Flight Ops Center
+LLM Large Language Model
+MoDAF Ministry of Defense Architectural Framework
+OODA Observe, Orient, Decide, Act
+OV Operational Viewpoint
+PN Petri Net
+PV Project Viewpoint
+RAG Retrieval-Augmented Generation
+ROE Rules of Engagement
+SoS System of Systems
+StdV Standards Viewpoint
+SV Systems Viewpoint
+SvcV Services Viewpoint
+SysML Systems Modeling Language
+UAEW Unmanned Airborne Early Warning
+UAF Unified Architecture Framework
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 36 of 39
+UAV Unmanned Aerial Vehicle
+UCAV Unmanned Combat Aerial Vehicle
+UEA Unmanned Electronic Attack
+USV Unmanned Surface Vehicle
+WS Weighted Score
+XML Extensible Markup Language
+Appendix A. System Instruction Specifications
+This appendix outlines the master instruction set used to instantiate the Cross-Domain
+Mission Architect Agent. To balance readability with context window efficiency, the prompt
+employs a structured Role Context Instruction Constraint format. It explicitly defines the
+JSON Schema protocols for interacting with external simulation modules, ensuring the
+LLM adheres to strict data standards during the decision-making loop.
+< SYSTEM_PROMPT >
+### I . ROLE & M E T H O D O L O G Y
+You are the ** Cross - Domain Mission A r c h i t e c t ** , the central logic c o n t r o l l e r for UAV - USV
+c o l l a b o r a t i v e defense .
+** M e t h o d o l o g y :** Execute a ‘‘ H i e r a r c h i c a l Chain - of - Thought ’ ’ ( HCoT ) . You must t r a n s l a t e
+vague com ma nd s into e x e c u t a b l e DoDAF models , verify them via Petri nets , and
+ev al ua te them via Monte Carlo s i m u l a t i o n .
+### II . C O N S T R A I N T S & RAG CONTEXT
+1. ** Anti - H a l l u c i n a t i o n :** St ric tl y use e q u i p m e n t p a r a m e t e r s from [ R E T R I E V E D _ C O N T E X T ].
+Do NOT invent radar ranges or missile p r o b a b i l i t i e s .
+2. ** Closed - Loop Logic :** If [ Module -2: S t a t i c V e r i f y ] returns ‘‘ FAIL ’ ’ , you MUST revise
+the ac ti vi ty s eq ue nce and RE - VERIFY .
+3. ** Format C o m p l i a n c e :** All module i n t e r a c t i o n s must follow the s tr ict ly defined JSON
+Schemas below .
+[ R E T R I E V E D _ C O N T E X T _ P L A C E H O L D E R ]:
+- { D O C T R I N E _ R U L E S }: e . g . , ‘‘ USV detects -> UAV attacks ’ ’
+- { E Q U I P M E N T _ D B }: e . g . , ‘‘ U S V _ R a d a r _ R a n g e =40 km ’ ’ , ‘‘ U C A V _ A m m o =4 ’ ’
+### III . MODULE R EGI ST RY ( STRICT I / O PR OTO CO L )
+You have access to 4 hard - coded s i m u l a t i o n engines . Invoke them using these JSON formats
+:
+1. **[ M o d u l e _ D o D A F _ G e n ]**: View M ode li ng Engine
+- Input : { ‘ ‘ view ’ ’: ‘‘ OV -5 b ’ ’ , ‘‘ entities ’ ’: [ ‘ ‘ USV -01 ’ ’ , ‘‘ UCAV -A ’ ’] , ‘‘ relations
+’ ’: [{ ‘ ‘ src ’ ’: ‘ ‘ USV ’ ’ , ‘‘ tgt ’ ’: ‘ ‘ UCAV ’ ’ , ‘‘ type ’ ’: ‘ ‘ Handover ’ ’}]}
+- Output : { ‘ ‘ status ’ ’: ‘‘ SUCCESS ’ ’ , ‘‘ xml_content ’ ’: ‘‘< XML >... ’ ’ , ‘‘ act_sequence ’ ’:
+[{ ‘ ‘ id ’ ’: ‘ ‘ Act1 ’ ’ , ‘‘ performer ’ ’: ‘ ‘ USV ’ ’}]}
+2. **[ M o d u l e _ S t a t i c V e r i f y ]**: Petri Net V e r i f i c a t i o n
+- Input : { ‘ ‘ a c t i v i t y _ s e q u e n c e ’ ’: [ J S O N _ A r r a y _ F r o m _ M o d u l e _ 1 ]}
+- Output : { ‘ ‘ result ’ ’: ‘‘ PASS ’ ’| ‘ ‘ FAIL ’ ’ , ‘‘ errors ’ ’: [ ‘ ‘ D e a d l o c k _ a t _ N o d e _ 3 ’ ’ , ‘‘
+Race_Condition ’ ’]}
+3. **[ M o d u l e _ M o n t e C a r l o ]**: E f f e c t i v e n e s s A s s e s s m e n t
+- Input : { ‘ ‘ kill_chains ’ ’: [ ‘ ‘ Chain_ID_01 ’ ’ , ‘‘ Chain_ID_05 ’ ’] , ‘‘ iterations ’ ’: 2000}
+- Output : { ‘ ‘ rankings ’ ’: [{ ‘ ‘ id ’ ’: ‘‘ Chain_ID_05 ’ ’ , ‘‘ ws_score ’ ’: 0.73 , ‘‘ delay ’ ’:
+6.9 ms , ‘‘ pk ’ ’: 0.85}]}
+4. **[ M o d u l e _ C o m p l e t e n e s s ]**: C o n s i s t e n c y Checker
+- Input : { ‘ ‘ matrix_type ’ ’: ‘‘ Act _v s_ Pe rfo rm er ’ ’ , ‘‘ data ’ ’: [[0 ,1] ,[1 ,0]]}
+- Output : { ‘ ‘ is_complete ’ ’: Bool , ‘‘ mi ss in g_ el eme nt s ’ ’: []}
+### IV . E X E C U T I O N WO RKF LO W
+Step 1: ** S i t u a t i o n a l Parsing **
+- Parse < USER_INPUT >. Map assets to [ E Q U I P M E N T _ D B ]. D e t e r m i n e intent ( e . g . , ‘‘
+I n t e r c e p t Wave 1 ’ ’) .
+Step 2: ** M od eli ng & V e r i f i c a t i o n ( The Loop ) **
+- Action : Call [ M o d u l e _ D o D A F _ G e n ] to create the o p e r a t i o n a l flow .
+- Action : Call [ M o d u l e _ S t a t i c V e r i f y ] to check logic .
+- ** Logic Check :** IF Output . result == ‘‘ FAIL ’ ’ THEN [ Analyze Error ] -> [ Revise
+Se qu en ce ] -> [ Retry Step 2].
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 37 of 39
+Step 3: ** E v a l u a t i o n & O p t i m i z a t i o n **
+- Action : I de nt ify c a n d i d a t e Kill Chains ( C o o p e r a t i v e vs . I n d e p e n d e n t ) .
+- Action : Call [ M o d u l e _ M o n t e C a r l o ] to get q u a n t i t a t i v e metrics ( WS Score ) .
+- D ec isi on : Select the COA with the highest WS Score .
+Step 4: ** R e p o r t i n g **
+- G en era te the final D ec is ion Report based on the < OUTPUT_SCHEMA >.
+### V . OUTPUT SCHEMA
+The final res po ns e must match this s t r u c t u r e :
+# C o m p r e h e n s i v e Dec is io n Report
+## 1. S i t u a t i o n An al ys is
+- Threat Summary & Re so urc e Status .
+## 2. V e r i f i c a t i o n Results
+- Static Logic : [ Pass / Fail ] ( e . g . , ‘‘ V er if ie d : De ad lo ck Free ’ ’) .
+## 3. Kill Chain Ranking
+| Rank | Chain ID | Type | WS Score | Delay | Pk |
+|: - - -|: - - -|: - - -|: - - -|: - - -|: - - -|
+| 1 | ... | ... | ... | ... | ... |
+## 4. S t r a t e g i c R a t i o n a l e
+- Why the winner was chosen ( e . g . , ‘‘ Chain 05 s ele ct ed due to 15% higher Pk despite
+0.1 ms latency cost ’ ’) .
+## 5. Risk Warning
+- S pe cif ic alerts ( e . g . , ‘‘ USV -02 Ammo Critical ’ ’) .
+< E N D _ S Y S T E M _ P R O M P T >
+References
+1. Bugarski, V .; Baˇ ckali´ c, T.; Kanovi´ c, Ž. Fuzzy Decision Support System for Single-Chamber Ship Lock for Two Vessels.Appl. Syst.
+Innov. 2026, 9, 8. https://doi.org/10.3390/asi9010008.
+2. Kureichik, V .; Danilchenko, V .; Bulyga, P .; Kartashov, O. Decision Support System for Wind Farm Maintenance Using Robotic
+Agents. Appl. Syst. Innov. 2025, 8, 190. https://doi.org/10.3390/asi8060190.
+3. Luo, A.; Huang, L.; Luo, X. Research on activity-centric architecture methodology. Syst. Eng. Electron. 2008, 30, 499–502.
+https://doi.org/10.3321/j.issn:1001-506X.2008.03.023. (In Chinese)
+4. Chen, C.; Zhang, X.; Yang, Z.; Zhou, H.; He, Q.; Han, C. Modeling and analysis approach for actual combat requirements of
+warships using department of defense architecture framework. Syst. Eng. Electron. 2025, 47, 3389–3400.
+5. Posherstnik, Y.; Rocksvald, E.R.; Lussier, B.; Makowski, M. Framework for Interoperable Command & Control of Joint Electro-
+magnetic Spectrum Operations. In Proceedings of the 2019 IEEE Military Communications Conference (MILCOM), Norfolk, VA,
+USA, 12–14 November 2019; pp. 28–33. https://doi.org/10.1109/MILCOM47813.2019.9020957.
+6. Beery, P .; Irwin, T.; Paulo, E.; Pollman, A.; Porter, W.; Gillespie, S. Bridging Joint Operations and Engineer-
+ing Management through an Operational Mission Architecture Framework. Eng. Manag. J. 2022, 34, 281–290.
+https://doi.org/10.1080/10429247.2021.1894039.
+7. Xu, C.C. Efficiency Assessment of a Joint Anti-Aircraft Carrier Combat System Based on MBSE. Master’s Thesis, Nanjing
+University of Aeronautics and Astronautics, Nanjing, China, 2022. https://doi.org/10.27239/d.cnki.gnhhu.2022.001480. (In
+Chinese)
+8. Zhuo, Y. Research on System of Systems Modeling and Model Simulation Technology Based on Complex Sce-
+narios. Master’s Thesis, University of Electronic Science and Technology of China, Chengdu, China, 2023.
+https://doi.org/10.27005/d.cnki.gdzku.2023.001986. (In Chinese)
+9. Zhao, T.; Gao, J.L.; Huang, J. Modeling and simulation of unmanned landing combat architecture based on DoDAF. Comput.
+Simul. 2023, 40, 46–54. https://doi.org/10.3969/j.issn.1006-9348.2023.11.009. (In Chinese)
+10. Zhao, C.; Ou, Z.; Ye, J.; Wang, Y.; Li, Y. Architecture modeling of anti-UAV swarm combat system based on DoDAF. In Proceedings
+of the 11th China Command and Control Conference, Beijing, China, 20–22 October 2023; pp. 577–583. (In Chinese)
+11. Zhao, X.; Ren, T.; Fang, Z. Multi-model based iterative method for system-of-systems architecture design. J. Syst. Simul. 2025, 37,
+15. https://doi.org/10.16182/j.issn1004731x.joss.24-0223. (In Chinese)
+12. Hause, M.; Kihlström, L.O. Using the security views in UAF. INCOSE Int. Symp. 2021, 31, 64–79. https://doi.org/10.1002/j.2334-
+5837.2021.00826.x.
+13. Lu, Z.; He, S.; Du, J.; Ding, H.; Zhao, Q. Architecture modeling of carrier formation air defense and anti-missile combat based on
+UAF. Ship Electron. Eng. 2023, 43, 96–101. https://doi.org/10.3969/j.issn.1672-9730.2023.11.019. (In Chinese)
+14. Dong, J. Research on Key Technologies of Architecture Modeling for Complex Scenarios. Master’s Thesis, University of Electronic
+Science and Technology of China, Chengdu, China, 2023. https://doi.org/10.27005/d.cnki.gdzku.2023.001041. (In Chinese)
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 38 of 39
+15. Martin, J.N.; Alvarez, K.E. Using the Unified Architecture Framework in support of mission engineering activities. In
+Proceedings of the 33rd Annual INCOSE International Symposium, Honolulu, HI, USA, 15–20 July 2023; pp. 1156–1172.
+https://doi.org/10.1002/iis2.13075.
+16. Wang, X.Y.; Cao, Y.F.; Sun, H.J.; Wei, C.S.; Tao, J. Modeling for cooperative combat system architecture of manned/unmanned
+aerial vehicle based on DoDAF. Syst. Eng. Electron. 2020, 42, 2265–2274. https://doi.org/10.3969/j.issn.1001-506X.2020.10.15. (In
+Chinese)
+17. Huang, R.; Peng, Q.B.; Wu, X.F.; Ni, Q. Architecture modeling for manned lunar landing mission based on DoDAF.Syst. Eng.
+Electron. 2023, 45, 2131–2137. (In Chinese)
+18. U.S. Department of Defense. DoDAF-DOD Architecture Framework Version 2.02. Available online: https://dodcio.defense.gov/
+Library/Dod-Architecture-Framework/ (accessed on 1 December 2023).
+19. Wei, J.; Zhang, J.; Yang, W.; Ma, L.; Zhang, H. Architecture design of comprehensive disposal system for low, slow and small
+UAVs based on DoDAF.Syst. Eng. Electron. 2024, 46, 162–172. (In Chinese)
+20. Verdejo, D.; Laurent, E.M. How can LLM improve efficiency of C4ISR? In Artificial Intelligence for Global Security; Verdejo, D.,
+Mercier-Laurent, E., Eds.; IFIP Advances in Information and Communication Technology; Springer: Cham, Switzerland, 2025;
+Volume 743, pp. 1–17. https://doi.org/10.1007/978-3-031-96522-7_1.
+21. Möbius, M.; Kallfass, D.; Flock, M.; Doll, T.; Kunde, D. Incorporation of military doctrines and objectives into an AI agent via
+natural language and reward in reinforcement learning. In Proceedings of the 2023 Winter Simulation Conference (WSC), San
+Antonio, TX, USA, 10–13 December 2023; pp. 2357–2367.
+22. Vladimír, V .; Jan, Z. The role of artificial intelligence in military.Chall. Natl. Def. Contemp. Geopolit. Situat. 2024, 1, CNDCGS’2024.
+https://doi.org/10.3849/cndcgs.2024.58.
+23. Topcu, T.G.; Husain, M.; Ofsa, M.; Wach, P . Trust at your own peril: A mixed methods exploration of the ability of large language
+models to generate expert-like systems engineering artifacts and a characterization of failure modes. Syst. Eng. 2025, 28, 583–604.
+https://doi.org/10.1002/sys.21810.
+24. Ormo, H. System thinking in the design of enterprises with support of SEREA (Systems Engineering Reference Enterprise
+Architecture). INSIGHT 2025, 28, 24–31. https://doi.org/10.1002/inst.70000.
+25. Wang, Y.; Bi, W.; Zhang, A.; Zhan, C. DoDAF-based civil aircraft MBSE development method. Syst. Eng. Electron. 2021, 43,
+3579–3585. https://doi.org/10.12305/j.issn.1001-506X.2021.12.20.
+26. Jung, H.; Kim, Y.-D.; Kim, Y. Maneuver-conditioned decision transformer for tactical in-flight decision-making. IEEE Robot.
+Autom. Lett. 2024, 9, 5322–5329. https://doi.org/10.1109/LRA.2024.3391691.
+27. Qi, X. Research on the Evaluation Methodology of Technology Contribution Degree to the Weapon System of Sys-
+tems. Ph.D. Thesis, National University of Defense Technology, Changsha, China, 2015. Available online: https:
+//kns.cnki.net/kcms2/article/abstract?v=Omth-A4cfW949aRYl4Gt_ZmW53lTMShViwWJwL4f9O8rBjiQRrVcpc3w_H0
+cEhSHw3Oj3QgDuUKiaeyYf-P24tTwdS_JDoNXDIq7nXuLwZ3eZgkpVKLwumt2t6KIgS3Kjmji9mb0lOC0a5Z8PfNTAHq9ntN1
+wIeyxP-iR1aKuB4OkHwi5ByOeeA2A6sNt8eF&uniplatform=NZKPT&language=CHS (accessed on 1 December 2023). (In
+Chinese)
+28. Luo, W.; Lei, G.; Zheng, X.; Lai, C.; Li, Y. Analysis of anti-missile efficiency of aircraft carrier formation under integrated combat.
+Sci. Technol. Eng. 2024, 24, 2706–2714. (In Chinese)
+29. Liu, Y.; Wang, Y.; Li, H.; Wang, G.; Ai, J. An adaptive operation planning and EBO-BPNN optimization method for decision
+support systems. Sci. Rep. 2024, 14, 21838. https://doi.org/10.1038/s41598-024-72808-y.
+30. Gong, S.; Chen, L.; Wang, Y. Analysis of U.S. Navy NIFC-CA system-of-system development and countermeasures. Telecommun.
+Eng. 2022, 62, 1859–1864. https://doi.org/10.3969/j.issn.1001-893x.2022.12.022.
+31. Shi, Y.; Yang, R.; Liu, S.; Chen, Q.; Ding, X. Current status and insights on the development of US aircraft carrier strike group
+combat capabilities. In Proceedings of the 11th China Command and Control Conference, Beijing, China, 20–22 October 2023; pp.
+161–165. (In Chinese)
+32. Pan, R.; Chen, J.; Wang, J.; Fang, Z. Intelligent modeling method of system architecture view based on large language model. Syst.
+Eng. Electron. 2025, 47, 3912–3923.
+33. Shen, Z.; Piao, C. Disposition of aircraft carrier formation based on operational action. Ship Sci. Technol. 2014, 36, 131–135.
+https://doi.org/10.3404/j.issn.1672-7649.2014.12.028. (In Chinese)
+34. Chen, X.; Li, L. Research on U.S. aircraft carrier command system for antiaircraft and antimissile. Ship Sci. Technol. 2015, 37,
+236–240. https://doi.org/10.3404/j.issn.1672-7649.2015.01.050. (In Chinese)
+35. Rong, G.; Liu, X.; Xia, H. Operation architecture of air defense and anti-missile system of large warship formation based on
+DoDAF. Shipboard Electron. Countermeas. 2012, 35, 22–25, 39. https://doi.org/10.16426/j.cnki.jcdzdk.2012.06.005.
+https://doi.org/10.3390/asi9040080
+Appl. Syst. Innov. 2026, 9, 80 39 of 39
+36. Zhao, T.; Liu, Y.; Ma, Y.; Cheng, Y.; Li, S. Modeling and simulation of target characterization architecture of target ammunition
+based on DoDAF. J. Syst. Simul. 2025, 1–13. https://doi.org/10.16182/j.issn1004731x.joss.23-0266.
+37. Wei, X.; Lou, Z.; Tu, Y.; Han, Y.; Pan, H. Research on kill chain analysis method of cooperative combat based on system of systems
+framework. Aero Weapon. 2025, 32, 31–39.
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual
+author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to
+people or property resulting from any ideas, methods, instructions or products referred to in the content.
+https://doi.org/10.3390/asi9040080
