@@ -1,0 +1,76 @@
+{
+  "drawn_at": "2026-09-11T08:44:05Z",
+  "seed": 20260906,
+  "rule": "A-13 replacing \u00a711a.1 '2 per stratum'",
+  "freeze": {
+    "version": "v3 \u2014 FINAL analytical freeze",
+    "N": 33
+  },
+  "eligible_stratum_sizes": {
+    "A": 12,
+    "B": 8,
+    "C": 12,
+    "D": 1
+  },
+  "allocation": {
+    "A": 3,
+    "B": 2,
+    "C": 2,
+    "D": 1
+  },
+  "total_drawn": 8,
+  "allocation_derivation": [
+    "initial: up to 2 per stratum subject to availability -> A=2, B=2, C=2, D=1; freed slots = 1",
+    "round 1: freed slot -> A (eligible size 12); A=3, B=2, C=2, D=1"
+  ],
+  "drawn": {
+    "A": [
+      {
+        "artifact_id": "A-2515",
+        "screening_position": 2515,
+        "title": "Neural ERP Mesh: Brain-Computer Interfaces for Cognitive ERP Navigation in High-Stakes Medical Environments"
+      },
+      {
+        "artifact_id": "A-6337",
+        "screening_position": 6337,
+        "title": "Controlled Agentic AI Systems: A Governance-Driven Architecture for Auditable and Reproducible Decision Pipelines"
+      },
+      {
+        "artifact_id": "A-7120",
+        "screening_position": 7120,
+        "title": "ZSM Framework for Autonomous Security Service Level Agreement Life-Cycle Management in B5G Networks"
+      }
+    ],
+    "B": [
+      {
+        "artifact_id": "B-107",
+        "screening_position": 107,
+        "title": "DfE: Recruit an Apprentice AI Vacancy Quality Assurance API"
+      },
+      {
+        "artifact_id": "B-1155",
+        "screening_position": 1155,
+        "title": "DWP: Employment and Support Allowance Online Medical Matching"
+      }
+    ],
+    "C": [
+      {
+        "artifact_id": "C-464",
+        "screening_position": 464,
+        "title": "https://docs.aws.amazon.com/solutions/building-physical-ai-enabled-smart-machines-on-aws"
+      },
+      {
+        "artifact_id": "C-628",
+        "screening_position": 628,
+        "title": "https://architecture.learning.sap.com/docs/ref-arch/9ca181"
+      }
+    ],
+    "D": [
+      {
+        "artifact_id": "D-356",
+        "screening_position": 356,
+        "title": "https://github.com/Fincept-Corporation/FinceptTerminal"
+      }
+    ]
+  }
+}
