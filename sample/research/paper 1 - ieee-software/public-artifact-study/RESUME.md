@@ -23,6 +23,7 @@ Working venue **JSS** (A-4); final venue decided after results.
 | Execution clarification EC-5 (**what establishes the A0 peer-review route — governs Stratum A**) | `records/execution-clarification-EC5-A0-evidence.md` |
 | **EC-6 (A0 venue continuity — FROZEN 10 Sep 2026, before A closes)** | `records/execution-clarification-EC6-A0-venue-continuity.md` |
 | **EC-7 (the I3 consequential boundary — FROZEN 10 Sep 2026, before adjudication)** | `records/execution-clarification-EC7-I3-consequential-boundary.md` |
+| **A-16 (A-15's human-validation implementation withdrawn; frozen sample retained for a model-based consistency audit)** | `records/amendment-A16.md` |
 | **A-15 human screening validation** (design frozen; sample NOT yet drawn) | `records/amendment-A15.md`, `human-validation/draw_validation_sample.py` |
 | Human checking sheet (regenerable) | `REVIEW.md` ← `make_review.py` |
 | Execution record | `records/execution-record-2026-09-06.md` |
@@ -66,8 +67,11 @@ the achieved corpus. **28 is the number the paper reports.**
 
 > ### ▶ NEXT ACTION — the corpus is frozen; the empirical study begins.
 >
-> 1. **Human screening validation (A-15).** Judge `human-validation/HUMAN_SCREENING_CHECK.xlsx`
->    **without opening `validation_key.json`**, then compare.
+> 1. **Screening-consistency audit (A-15 sample, A-16 implementation).** The human-rater
+>    implementation is **withdrawn**; the frozen 82-item sample is retained and re-screened by
+>    independent model instances with no access to the original decisions. **The key stays sealed
+>    until all 82 are recorded.** Report it as a consistency audit — **never** as human validation,
+>    validated screening, inter-rater reliability, or human–AI agreement (A-16 fixes the wording).
 > 2. **A-13 reconstruction draw** — up to two artifacts per stratum, freed slots reallocated by
 >    descending eligible stratum size, seed 20260906. Compute the allocation at draw time against
 >    the frozen corpus (A 7 / B 8 / C 12 / D 1), not against the old A=2,B=2,C=3,D=1 figure.
