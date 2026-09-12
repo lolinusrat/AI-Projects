@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 10 September 2026 (sixth session: ⭐ STRATUM A SCREENING FRAME EXHAUSTED at 14,683 — 9 inclusions (provisional), zero pendings. All four frames are now exhausted or stopped. Final eligibility is UNRESOLVED pending capture-failure resolution and adjudication; corpus construction is nearly done and the empirical study has not started.)** Read this first. Everything is reconstructable from files on
+**Last updated: 11 September 2026 (eighth session: ⭐ R1–R5 CODING COMPLETE — 33 of 33. `A-033` 2 2 1 1 2 = 8, `A-091` 1 1 1 2 1 = 6, `A-1804` 2 1 1 2 1 = 7. The coding sheet's keys match `records/CORPUS_FROZEN.json` exactly. Scores are NOT yet frozen and the A-13 reconstruction sub-study has not started.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -72,41 +72,50 @@ slot; A and C tie at 12, and fixed stratum order puts **A** first. **Allocation 
 D 1.** The earlier figure of A 2 / B 2 / C 3 / D 1 was computed against A=7 and is **superseded** —
 A-13 requires computing it at draw time, which is exactly why.
 
-> ### ▶ NEXT ACTION — **finish R1–R5 coding: 30 of 33 done, 3 left**
+> ### ▶ NEXT ACTION — **freeze the 33 scores, then run the A-13 reconstruction sub-study (§11a.2)**
 >
-> **Remaining, in this order: `A-033`, `A-091`, `A-1804`.** Nothing else is outstanding before the
-> freeze. Text for all 33 is already extracted to `coding/text/<id>.txt`; the §13.3 negative search
-> is already run for all 33 in `coding/negative-search.json`. Just code the three.
+> **R1–R5 coding is COMPLETE: 33 of 33, finished 11 September 2026.** Nothing is outstanding in the
+> coding phase. `coding/CODING_SHEET.json` holds all 33 entries and its keys match
+> `records/CORPUS_FROZEN.json` exactly — no missing artifact, no extra.
 >
-> **How to code one** (the loop that produced the other 30):
+> **In order from here:**
+> 1. **Freeze the 33 scores** — write the freeze record the way the corpus freeze was written, so
+>    that no later step can silently move a score.
+> 2. **Draw the A-13 reconstruction sample and run §11a.2** — **allocation A 3, B 2, C 2, D 1**,
+>    recomputed for this corpus (see the warning above; the old A 2 / B 2 / C 3 / D 1 is dead).
+>    **Without changing any frozen score.**
+> 3. **14-day washout recode**, then fragmentation/coverage analysis, then the JSS rewrite.
+>
+> **How coding was done, for the recode and for the audit trail:**
 > ```
-> python3 coding/probe.py A-033 'regex1' 'regex2' ...     # regex context probe, 3 hits x 170 chars
+> python3 coding/probe.py <id> 'regex1' 'regex2' ...      # regex context probe, 3 hits x 170 chars
 > python3 coding/atrs_fields.py <id>                       # Stratum B only — numbered ATRS fields
 > ```
-> then append via a heredoc calling `coding/append.py:add(entry)`, which **enforces the evidence
-> standard itself**: a score of 2 is rejected without per-condition evidence, and a score of 0
-> auto-attaches that criterion's recorded negative search. See the `A-32` call in the git history
-> for the exact entry shape (`boundary`, `focal_decision_path`, `scores`, `notes`).
->
-> **Then, and only then:** freeze all 33 scores → reconstruct the eight A-13 artifacts per §11a.2
-> **without changing any frozen score** → 14-day washout recode → fragmentation/coverage analysis
-> → JSS rewrite.
+> then a heredoc calling `coding/append.py:add(entry)`, which **enforces the evidence standard
+> itself**: a score of 2 is rejected without per-condition evidence, and a score of 0 auto-attaches
+> that criterion's recorded negative search. Entry shape: `boundary`, `focal_decision_path`,
+> `scores`, `notes`.
 >
 > **Membership is final** absent another independently demonstrated validity defect, recorded with
-> advance scoping. Everything to this point was corpus construction.
+> advance scoping. Everything before this point was corpus construction.
 
-### ▶ Coding state — 30 of 33, `coding/CODING_SHEET.json`
+### ▶ Coding state — **COMPLETE, 33 of 33**, `coding/CODING_SHEET.json`
 
 Rubric is **frozen §10, R1–R5, 0/1/2**. A **2 requires every listed condition to hold with a
 verbatim quotation per condition**; a **0 requires the recorded §13.3 negative search**. Bar-setting
-precedents to hold steady against: **C-027** R1=2, **B-2007** R2=2, **C-022** R4=2, **A-7778** R5=2,
-**A-32** R2=2.
+precedents held steady against: **C-027** R1=2, **B-2007** R2=2, **C-022** R4=2, **A-7778** R5=2,
+**A-32** R2=2. **No artifact was flagged `AMBIGUOUS`** — in every contested case the §10 conditions
+decided, so the §12.1 tie-break was never reached and the sensitivity analysis it mandates has an
+empty input. State that in §15 rather than leaving it unexplained.
 
 | Artifact | R1 R2 R3 R4 R5 | RCS |
 |---|---|---|
 | A-7778 | 2 2 2 2 2 | **10** — the corpus's only full marks; also a flagged marginal inclusion |
+| A-033 | 2 2 1 1 2 | **8** — an artifact *about* agentic accountability; top of A on R1/R2/R5, still 1 on containment |
 | A-6337 | 1 1 2 2 2 | 8 |
+| A-1804 | 2 1 1 2 1 | **7** — best R4 in the corpus, beside an unattributed "fire control authorization" |
 | A-2515 | 1 1 1 2 1 | 6 |
+| A-091 | 1 1 1 2 1 | 6 |
 | A-32 | 1 2 0 1 1 | 5 — reconstruction designed in, yet still R5=1 because permission is absent |
 | A-6889 | 1 1 1 1 1 | 5 |
 | A-7120 | 1 1 2 1 0 | 5 |
@@ -126,25 +135,65 @@ precedents to hold steady against: **C-027** R1=2, **B-2007** R2=2, **C-022** R4
 | C-766 | 1 1 0 0 1 | 3 |
 | D-356 | 1 1 1 0 1 | 4 |
 
-**Patterns already visible — do NOT write these up until all 33 are frozen.**
+### Final descriptives — **per-criterion first, per §10; no aggregate leads the results**
 
+| | n | R1 | R2 | R3 | R4 | R5 | RCS mean |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| **Stratum A** | 12 | 1.25 | 1.25 | 1.00 | 1.50 | 1.00 | **6.00** |
+| **Stratum B** | 8 | 1.88 | 1.12 | 2.00 | 2.00 | 1.00 | **8.00** |
+| **Stratum C** | 12 | 1.08 | 1.00 | 0.83 | 0.83 | 0.58 | **4.33** |
+| **Stratum D** | 1 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | **4.00** |
+| **All** | 33 | 1.33 | 1.12 | 1.18 | 1.33 | 0.85 | **5.82** |
+
+Score distribution across all 33: **R1** 0/22/11 · **R2** 0/29/4 · **R3** 5/17/11 ·
+**R4** 5/12/16 · **R5** 8/22/3 (counts of 0 / 1 / 2).
+
+**Patterns — now safe to write up, all 33 are coded.** Still hold them until the scores are frozen.
+
+- **R2 is the corpus's flattest criterion and the finding is now unambiguous: 29 of 33 artifacts
+  score exactly 1, none scores 0, and only four reach 2** (A-7778, B-2007, A-32, A-033). Every
+  artifact ties *something* to *something*; almost none represents the point in time its evidence
+  describes. **R2 has the lowest variance of the five and no floor cases at all** — a different
+  shape of failure from R5, which fails outright eight times.
+- **R5 is the corpus's weakest criterion (mean 0.85) and the only one whose mean falls below 1.**
+  Eight artifacts cannot rebuild either half; only three reach 2. Reconstruction is where published
+  architectures are thinnest, across every stratum.
 - **Stratum B is uniformly high (mean 8.00, n=8) and uniformly capped at R5=1.** R3=2 and R4=2 for
   all eight; R1=2 for seven. The ATRS schema mandates the fields that carry R1/R3/R4 and mandates
-  nothing that carries R5 — the score is a property of the template, which is the point.
+  nothing that carries R5 — the score is a property of the template, which is the point. **B is the
+  only stratum with zero 0s on any criterion.**
 - **Stratum C is uniformly low (mean 4.33, n=12)**, per-criterion R1 1.08, R2 1.00, R3 0.83,
   R4 0.83, R5 0.58. **R2 = 1 for every single C artifact** — no vendor reference architecture ties a
   conclusion to its information with a point in time.
-- **R2 = 1 for 30 of 30 coded artifacts except three** (A-7778, B-2007, A-32 at 2). Evidence
-  identification is the corpus's flattest criterion.
+- **Stratum A is the widest-spread stratum: RCS 4 to 10, mean 6.00** — it contains both the corpus
+  maximum (A-7778) and three artifacts at 4. Peer review does not produce a floor; it produces
+  variance. Worth stating against the intuition that the peer-reviewed stratum would be uniformly
+  better than the vendor stratum.
 - **The C-400 / C-464 "stated role, wrong path" pattern**: a well-described control that does not sit
   between an uncertain conclusion and its effect scores 1, not 2. A-8171's emergency-stop circuit is
-  the counter-case — cruder, but **on** the path, so 2.
+  the counter-case — cruder, but **on** the path, so 2. **A-033 is the third instance and the
+  cleanest**: attestation, sanctions screening and fraud detection are all on the payment path and
+  all framed against *wrongful acts*, never against a mistaken conclusion, so R4=1 despite the
+  artifact naming agent interpretation error as a first-class failure mode.
 - **R2=2 with R3=0 (A-32) is the exact inverse of the Stratum B profile** (R3/R4=2, R5=1). Worth a
   paragraph in the results.
+- **The two highest-consequence paths in the corpus sit at opposite ends of containment.** D-356
+  diagrams an LLM tool call reaching a live financial transaction with **nothing** on the path
+  (R4=0); A-1804 routes a missile launch through a similarity floor, Petri net verification, a
+  Monte Carlo semantic filter and a commander approval node (R4=2, the best-evidenced in the
+  corpus). Consequence does not predict containment — **the artifact's own enumeration of its
+  failure modes does**. A-1804 and the Stratum B records that score R4=2 share exactly that: a
+  place in the document where the authors name what can go wrong and pair it with a control.
+- **A-1804's R4=2 beside R3=1 is the sharpest single observation the coding produced.** An
+  architecture that instruments the LLM four separate ways mentions "fire control authorization"
+  once, as an example of an error a Petri net can catch, and never says who holds it.
 
-**The three remaining are all Stratum A** and all should be treated identically to the other 30 —
-**do not consult the A-13 reconstruction sample while coding them** (author's direction: "Treat them
-identically to the other 25").
+**All three artifacts coded on 11 September 2026 (`A-033`, `A-091`, `A-1804`) are Stratum A** and
+were treated identically to the other 30 — **the A-13 reconstruction sample was not consulted while
+coding them** (author's direction: "Treat them identically to the other 25"). A-1804's flagged
+marginal I1 was re-read at coding as required and **holds**: §3 constructs a full DoDAF architecture
+description (AV-1, CV-2, CV-4, OV-1, OV-2, OV-4, OV-5b, OV-6a, OV-6b) plus a module architecture
+with a declared I/O protocol in Appendix A, so its long §2 survey does not make it a survey paper.
 
 ### Carried limitations
 
