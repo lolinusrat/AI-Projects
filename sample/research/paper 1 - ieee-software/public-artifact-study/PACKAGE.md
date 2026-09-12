@@ -76,37 +76,54 @@ Mechanically checked at generation, **all pass**:
 - **A-15 human screening validation** was withdrawn by **A-16**; the frozen sample is retained as
   history, not as a result.
 
-## ⚠ Deposit scope — decide before uploading
+## ✔ Deposit scope — **FROZEN by the author, 11 September 2026**
 
-The directory is **673 MB, 1,254 files, including 176 MB of captured PDFs**. Two problems, both of
-which bite at deposit time rather than now.
+> **Deposit the reproducibility evidence and derived research records; exclude third-party
+> source-artifact binaries and redundant raw retrieval payloads.**
 
-**1. Redistribution.** `corpus/`, `retrieval-staging/` and `corpus-removed/` hold the §6.5 captures —
-publisher PDFs. The corpus is mixed-licence: 8 MDPI and 3 IEEE-Access items are gold open access and
-redistributable; the AWS, SAP, Google and GOV.UK pages are vendor/government material under their own
-terms; and the remaining journal items are **not** author-redistributable. Depositing the payloads
-publicly would republish third-party copyrighted PDFs under the deposit's own licence.
+Built deterministically by **`build_deposit.py`**, so the decision is auditable rather than
+remembered, and the deposit is reproducible from the working tree:
 
-**2. §13.7 does not ask for them.** The clause requires "the corpus manifest **with snapshot URLs and
-access dates**" — not the captures. And the manifests already carry a **per-file sha256 for all 42
-corpus manifests**, which is exactly the mechanism that lets a reader re-retrieve each artifact and
-verify byte-identity **without** the package redistributing anything.
+```
+python3 build_deposit.py /path/to/deposit-stage
+```
 
-**Recommended deposit scope:** manifests, hashes, records, coding sheet, reconstruction, analysis and
-scripts — **excluding the binary captures**. That is §13.7-compliant, drops the package to roughly
-25 MB, and removes the copyright exposure entirely. The captures stay in the local working tree and
-in git for audit. If a reviewer asks to inspect a capture, it is supplied on request.
+Two exclusion principles, applied mechanically:
 
-State the exclusion in the deposit description, so it reads as a deliberate licensing decision rather
-than an incomplete package:
+- **E1 — no redistribution of third-party source artifacts, in ANY form.** The captured PDFs and
+  pages (`corpus/`, `corpus-removed/`, `retrieval-staging/`) **and** the extracted full text in
+  `coding/text/`, which is the same content in another format. What ships instead is each **corpus
+  manifest**, carrying retrieval URL, access date, byte count and SHA-256 for every captured file.
+  **Verbatim evidence quotations in the coding sheet and reconstruction views are scholarly
+  quotation, are required by §13.1, and stay.**
+- **E2 — no redundant raw retrieval payloads** where the assembled frozen frames plus the executable
+  scripts reproduce corpus construction. Raw API and sitemap responses stay in the working tree as
+  provenance, and would be deposited only if some selection decision could not be reconstructed
+  without them. **None currently is.**
 
-> Captured source documents are not redistributed. Each corpus manifest records the retrieval URL,
-> access date, byte count and SHA-256 of every captured file, so any reader can re-retrieve the
-> artifact and verify it is byte-identical to the one coded.
+**Result:** 225 files, **117 MB** — roughly **25 MB as a single archive**, which is the form Zenodo
+wants. Excluded: 1,027 files / 584 MB (896 raw payloads, 68 extracted-text files, 63 captured
+artifacts). What remains large is all the study's own derived record and is not redundant: the
+Stratum A sampling frames under both A-8 readings (needed for the A-8 sensitivity figure), the
+randomised orders, and the 10 MB Stratum A screening log.
 
-`searches/` is a further 474 MB of raw API response pages. No copyright issue (bibliographic
-metadata), but consider depositing it compressed, or as the assembled frames plus the scripts that
-rebuild them.
+### What the hashes do and do not support
+
+State this accurately in the deposit description — the overclaim is easy to make and easy to attack:
+
+> The manifests and hashes support **provenance, re-retrieval, and byte-level identity checking
+> where the source remains obtainable.** A hash does **not** guarantee that a future reader can
+> reproduce the corpus: URLs disappear and publishers revise documents. What it establishes is
+> whether an artifact obtained from its legitimate source is byte-identical to the one analysed here.
+
+### Suggested deposit description
+
+> Source artifacts are intentionally excluded from this deposit because redistribution rights vary
+> across the corpus. Each corpus manifest records the retrieval URL, access date, byte count and
+> SHA-256 of every captured file, so a researcher can obtain the artifact from its legitimate source
+> and verify byte-level identity with the document analysed here, where that source remains
+> obtainable. Raw API and sitemap retrieval payloads are likewise excluded: the assembled frozen
+> frames and the enumeration and randomisation scripts included here reproduce corpus construction.
 
 ## Deposit checklist
 
@@ -114,7 +131,9 @@ rebuild them.
       files; v3.7 verified byte-identical to the working original, `58253a1d0ddaf20a`).
 - [x] Strip `__pycache__/` directories — **done**, 0 remaining.
 - [x] Confirm no quarantined rater response file is present anywhere in the tree — **done, clean**.
-- [ ] **Decide deposit scope** (above) — recommended: exclude binary captures.
+- [x] **Deposit scope decided and frozen** — see above; built by `build_deposit.py`.
+- [ ] Run `build_deposit.py`, archive the output, upload to Zenodo.
+- [ ] Use the deposit description above, including the accurate hash claim.
 - [ ] Deposit (Zenodo or institutional repository), obtain DOI.
 - [ ] Cite the DOI in the manuscript, per §13.7.
 - [ ] Record the DOI back into `RESUME.md` and this file.

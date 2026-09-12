@@ -134,6 +134,18 @@ connection to the corpus result explicitly:
 > contradiction — it shows why an architecture viewpoint must represent more than the *location* of a
 > containment boundary.
 
+**Give it a named Discussion subsection** (author's direction): working title
+**"The Containment Paradox: Commonly Represented, Insufficiently Expressed."** The framing is that
+this **strengthens rather than rescues** the viewpoint:
+
+> The empirical study says **architects already care about containment**; the reconstruction study
+> says the **proposed architectural language needs a richer way to describe what those controls
+> actually do**.
+
+R4 is the strongest criterion at 48% fully explicit and highly uneven across strata, while
+reconstruction showed `ContainmentBoundary` captures **position** but not the **semantics** of the
+control — what it contains, when it acts, how it acts, how well.
+
 **State the bidirectional instrument limitation explicitly; do not bury it:**
 
 > **Rubric conformance does not establish viewpoint fidelity, and viewpoint conformance does not
