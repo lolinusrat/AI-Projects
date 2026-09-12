@@ -694,5 +694,392 @@
   },
   "notes": "The richest diagram in Stratum C by element count (57 labels) and among the thinnest in prose. Three of its five scores rest on labelled diagram elements with no accompanying text, which is exactly the fragmentation pattern RQ3 asks about.",
   "RCS": 5
+ },
+ "B-107": {
+  "artifact_id": "B-107",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: DfE Recruit an Apprentice AI Vacancy Quality Assurance API, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "A GPT-4o tool classifies each draft apprenticeship vacancy RED, AMBER or GREEN, and that classification determines whether the vacancy is routed for full manual review, sampled for review, or cleared to publish to Find an Apprenticeship without human review.",
+   "source": "ATRS fields 3.1 Integration into broader operational process, 3.2 Human review, 4.1.3 System-level output"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "Field 4.1.2 enumerates the inputs - 'The full text of the vacancy (job title, description, requirements, and other fields) | Metadata: Vacancy ID. | Existing QA rules and guidelines (service specification)'. Field 4.4.1 names the producer: 'Recruit an Apprenticeship outer API triggered on user submission'. Field 4.3.6 names the enrichment producer: 'we also provide a lookup of the course code from the course selected by the user to the Learning Aim Reference Service (LARS)'. Field 4.2.1/4.2.6 name the model: GPT-4o, 'not applying any additional fine-tuning beyond prompting the model/altering the temperature'.",
+     "(b) answerable party for every route": "Field 1.3 Senior responsible owner: 'Deputy Director of the Department for Education Apprenticeship Service', with 1.1 'Department for Education Apprenticeship Service' and 1.2 naming the two owning teams. Field 1.4.3 assigns each third party a stated role - 'ATOS | Role: AI model construction ... AI model testing, Software Development'; 'TALENT: Technical Architecture support'; 'Two DFE teams: Oversight, management, stakeholder engagement.' The SRO is answerable for the tool as a whole, which includes the fully automated cleared-to-publish route."
+    }
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Conditions (a) and (b) hold. The conclusion identifies the specific information it rests on - field 4.1.3 outputs 'Detected Issues: A detailed list of identified issues, including: Spelling and grammar errors | Textual or factual inconsistencies | Potential discrimination risks' - and origin is represented in 4.4.1 and 4.3.7: 'Data is collected by an outer API that is linked to the user submission within Recruit an Apprenticeship (RAA)'.",
+    "must_be_inferred": "Condition (c) fails. No as-at, version or snapshot is represented for the information a classification used. The 'Existing QA rules and guidelines (service specification)' are an input whose version is never stated, so which rule set a given RED classification applied cannot be established."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "The tool: 'the tool applies the risk prioritisation traffic light system to classify vacancies as RED (high risk), AMBER (moderate risk), or GREEN (low risk)' and 'For GREEN and AMBER vacancies, the tool also determines whether the vacancy should be sampled for human review based on agreed sampling rates' (3.1). The reviewers: 'They either: Approve the vacancy and submit it to the Find an Apprenticeship (FAA) system, or Return the vacancy into the process if further changes or corrections are required' (3.2). The owner: field 1.3.",
+     "(b) extent and limit stated": "'while RED vacancies are always routed directly to manual review' (3.1) states the limit of the tool's autonomy - it cannot clear a RED - and 3.2 states the reviewers' extent as approve-or-return.",
+     "(c) explicit permission where something settles the outcome outright": "'Sampling recommendation (selected for review or cleared to publish)' (3.1) makes explicit that the tool's own output clears an unsampled GREEN vacancy to publish without human review."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Three, each named: the RED routing rule, the risk-based sampling rule, and two failure fallbacks - 'the draft vacancy will be referred to Arvato for review' (5.2) and 'we will default the vacancy to human review' (4.3.5).",
+     "(b) role explicitly stated": "'All RED vacancies, as flagged by the tool using the risk prioritisation traffic light system, are automatically routed for full manual review' (3.2); and for pipeline failure, 'Risk: There is a risk that the model pipeline could fail due to technical issues, which may impact the quality and consistency of the tool's output. Impact: Low. If the pipeline fails, the system will return a NULL result, and in such cases, the draft vacancy will be referred to Arvato for review' (5.2). The artifact states what each control contains - a high-risk or absent classification - and why it is there."
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Retention of the outcome is represented: 'The outputs of the tool are being stored within a SQL Database within the Department for Education IT estate. Access will be made to authorised users only. The data will be stored in line with Department for Education policy for the Recruit an Apprentice tool' (4.4.4). Who was permitted is rebuildable from fields 1.3, 3.1 and 3.2.",
+    "must_be_inferred": "Both halves are only partial as they stood AT THE TIME. The model is named as GPT-4o but 4.2.6 records that alternates are under investigation ('GPT4.1, o4-mini') with no per-decision version capture, and the QA rule set in force for a given classification is not versioned. The architecture represents that outputs are stored, not that the state behind them can be reconstructed to the moment."
+   }
+  },
+  "notes": "RCS 8 - higher than every Stratum C artifact, whose maximum is 6. The difference is not subject matter but the ATRS schema: mandatory fields for senior responsible owner, third-party roles, human review and risks force representation that vendor reference architectures leave implicit.",
+  "RCS": 8
+ },
+ "B-1155": {
+  "artifact_id": "B-1155",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: DWP Employment and Support Allowance Online Medical Matching, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "A transformer model embeds the medical condition a claimant typed on their digital ESA claim and matches it to the closest condition in the DWP Incapacity Reference Guide; 'the closest match is used to register the claim on the ESA Benefit System by an automated registration solution', after which an agent reviews the case and the ESA award decision is made.",
+   "source": "ATRS fields 3.2 Provided information, 4.1.1 System architecture"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "Field 4.1.1: 'The solution receives an API (Application Programming Interface) call with the text condition. With that text the solution calculates the embedding vector and matches the closest conditions on the list provided by business, the highest matching condition code is then returned through the API.' The two inputs are the claimant's own text - 'the medical condition entered by the customer on the digital claim' (3.2) - and the reference list, 'the medical conditions listed in the DWP's Incapacity Reference Guide (IRG)' (3.2). Model named in 4.2.6: 'Transformer.'",
+     "(b) answerable party for every route": "Field 1.3 Senior responsible owner: 'Deputy Director - Cross Boundary Team, Strategic Delivery Unit', with the operational answerable party stated in 5.2: 'all agents review the solution output against the application and will correct where incorrectly classified and must approve the suggested output.'"
+    }
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Conditions (a) and (b) hold: the matched condition code is tied to the specific information it rests on - the claimant's typed condition text and the IRG list - and both origins are named ('entered by the customer on the digital claim'; 'the list provided by business').",
+    "must_be_inferred": "Condition (c) fails. The Incapacity Reference Guide is a living reference list and no version, as-at or snapshot is represented, so which IRG a given match was made against cannot be established after the fact."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "The tool's influence is stated and bounded - 'Although this solution does not make a decision, it reduces the agent time spent reading the documentation' (3.1). The agent's is stated - 'the agent performs a case review and a decision is made on the claim and whether ESA should be awarded' (3.2). Ownership sits with field 1.3.",
+     "(b) extent and limit stated": "'The decision being made at the point by the system - with the agent overseeing - is whether the claimant is eligible to receive an award of ESA or not' (3.1), and the agent 'must approve the suggested output' (5.2). The tool's extent is the condition match; its limit is that it does not make the eligibility decision.",
+     "(c) explicit permission where something settles the outcome outright": "'The closest match is used to register the claim on the ESA Benefit System by an automated registration solution' (3.2) - the match alone settles the registration, and the artifact states that plainly rather than leaving it to inference."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Mandatory agent review and approval of every output, plus correction: 'all agents review the solution output against the application and will correct where incorrectly classified and must approve the suggested output' (5.2).",
+     "(b) role explicitly stated": "The same field names the uncertain conclusion the control exists to contain: 'RISK: There is a risk that this solution may incorrectly match the customer-provided medical descriptions with the DWP-approved medical terms. MITIGATION: This is mitigated as all agents review ...'. It also states the residual: 'there is still the potential for both solution and human error to occur and result in an incorrect classification.'"
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Who was permitted to reach the outcome is rebuildable from fields 1.3, 3.1, 3.2 and 5.2, and the artifact indicates the classification is persisted - 'This reduces the risk of an incorrect classification being recorded' (5.2) - against a claim registered on the ESA Benefit System.",
+    "must_be_inferred": "What the outcome rested on cannot be rebuilt as it stood at the time: neither the claimant's original text, nor the embedding, nor the IRG version in force is represented as retained or versioned. One half only, and that partially."
+   }
+  },
+  "notes": "A second Stratum B record at RCS 8. Notable that its R4=2 rests on the ATRS 'Risks and mitigations' field pairing a named uncertainty with a named control - a pairing the vendor stratum never makes, because its schema has no such field.",
+  "RCS": 8
+ },
+ "B-1898": {
+  "artifact_id": "B-1898",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: DWP Urgent Journal Messages, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "A logistic-regression model over regex-matched phrases predicts whether a Universal Credit journal message indicates risk of harm; 'if the weight is over the chosen threshold, the urgent flag is applied', and agents see flagged messages highlighted in red in their caseload dashboard and answer them first.",
+   "source": "ATRS fields 4.1.1 System architecture, 3.1 Process integration, 3.2 Provided information"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "Field 4.1.1: 'Regular expression searches are used to identify phrases and words in journal messages received from claimants. These are multiplied with weights to predict the probability of the message being urgent.' Model named in 4.2.6 as 'Logistic regression'. The artifact goes further and attributes each flag to its producer: 'the urgent flag is applied to the journal message, marked as being applied by the model. An agent flag can also be applied for retraining purposes.'",
+     "(b) answerable party for every route": "Field 1.3 Senior responsible owner: 'Working Age Services - Service Owner', and field 3.4 states the operational answerable party unconditionally: 'An agent is always the one to determine the next steps.'"
+    },
+    "note": "The per-flag producer marking - model-applied versus agent-applied - is the strongest single piece of R1 evidence in the corpus so far."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Conditions (a) and (b) hold: the prediction is tied to the specific information it rests on ('phrases and words in journal messages') and the origin is named ('received from claimants').",
+    "must_be_inferred": "Condition (c) fails. Field 4.1.1 records that 'New weights and regular ex[pressions]' are introduced over time, but no version or as-at is captured against a given flag, so the weight set that produced a particular urgency prediction cannot be established."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "The model applies the flag (4.1.1); agents act on it - 'Universal credit agents use this to help prioritise their journal messages' (3.1); ownership at 1.3.",
+     "(b) extent and limit stated": "'The tool being used for prioritisation rather than decision making' (5.2) and 'An agent is always the one to determine the next steps' (3.4) state the limit; 'All other journal messages are still' handled normally states the residual path.",
+     "(c) explicit permission where something settles the outcome outright": "'If the weight is over the chosen threshold, the urgent flag is applied to the journal message' (4.1.1) - the model alone settles whether a claimant's message is surfaced as urgent, and the artifact states the mechanism and the threshold condition explicitly."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Field 5.2 names three: feedback collection, user training, and a fallback - 'Any missed messages will be replied to using business as usual processes' - plus the structural limit that the tool is 'used for prioritisation rather than decision making'.",
+     "(b) role explicitly stated": "The same field pairs each control with the uncertainty it contains: 'The risk of incorrectly flagging journal messages is partially mitigated by: ...' and 'The risk that non-standard spelling could produce inaccurate predictions is partially mitigated by: The tool being used for prioritisation rather than decision making'. The artifact states what can go wrong, what stands in the way, and - in saying 'partially' - how far that goes."
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Who reached the outcome is rebuildable per message because the flag carries its producer: 'marked as being applied by the model. An agent flag can also be applied for retraining purposes' (4.1.1). Model behaviour over time is tracked - 'The recall and precision of the model is monitored in a dashboard' (4.1.3).",
+    "must_be_inferred": "What the outcome rested on cannot be rebuilt as it stood at the time: the weights and regular expressions change and are not versioned against individual flags. Per the \u00a710 note, dashboard monitoring is not a retention guarantee."
+   }
+  },
+  "notes": "Third Stratum B record at RCS 8. Scale is material to the finding: 'around 2 million journal messages every month' (3.3).",
+  "RCS": 8
+ },
+ "B-1915": {
+  "artifact_id": "B-1915",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: UK Health Security Agency TB Country of Birth support tool, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "An LLM (the Janus API on UKHSA's HPC) classifies free-text place-of-birth entries from GP registration records that regex cannot match into countries of birth; agreed outputs are 'assumed to be correct, and fed into the remainder of the decision process', and the matched list is returned to the TB team for integration.",
+   "source": "ATRS fields 4.1.1 System architecture, 3.1 Process integration, 3.4 Human decisions and review"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "Field 4.1.1: 'The Janus system is a large language model (LLM) application programming interface (API) which sends encrypted text over UKHSA's network to UKHSA's High Performance Computer. This text is then decrypted and processed on the UKHSA's High Performance Computer by the LLM ... the LLM is prompted with few-shot prompting'. The competing producer is named too: 'more than 95% of records can be matched by simple methods like REGEX' (3.1). Inputs are 'GP registration records' (3.3).",
+     "(b) answerable party for every route": "Field 1.3 Senior responsible owner: 'Deputy Director Advanced Analytics and Chief Economist', with operational responsibility located in 3.3 - 'The tool is used by the Advanced Analytics team on behalf of the TB Unit' - and the receiving team in 3.2: 'a list of matched countries of birth is returned to the TB team. They then check any disagreements or unknowns'."
+    }
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Conditions (a) and (b) hold: each classification rests on a named input (the free-text place-of-birth field of a GP registration record) whose origin is stated, and the artifact even cites its own published evaluation - 'a lower bound on the accuracy based on the micro-F1 estimated in evaluation (Harris et al, 2024: https://arxiv.org/abs/2405.14766)'.",
+    "must_be_inferred": "Condition (c) fails. Processing is quarterly and batch-based, but no as-at, version or snapshot is captured against an individual record's classification - neither the LLM version nor the prompt in force."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "Three participants with stated roles: the LLM and REGEX as classifiers (3.1, 4.1.1), a human sampling reviewer (3.4), and the TB team who 'check any disagreements or unknowns and integrate their manually curated data back into their other data' (3.2).",
+     "(b) extent and limit stated": "Field 3.4 states exactly how far the automated agreement is permitted to carry: 'For the records where LLMs and REGEX are internally consistent and neither LLM says unknown, a human reviews a sample of 100 records to check if accuracy in this batch is at least 90% ... These countries are assumed to be correct, and fed into the remainder of the decision process.'",
+     "(c) explicit permission where something settles the outcome outright": "The same passage is explicit that agreement plus a passing sample settles those records without individual human review."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "The cross-method agreement requirement, the 100-record sampling check with a 90% accuracy floor (3.4), and 'a comprehensive validation set used to assess the LLMs used in the tool' (5.2).",
+     "(b) role explicitly stated": "Field 5.2 names the uncertainty each control contains: 'The main risk is that the tool will output incorrect countries for a given input. This could occur due to: Poor model performance | Model drift (where a previously working model stops performing) | Data drift (where data changes from the data the model was validated on). In order to mitigate poor performance we have a comprehensive validation set ...'"
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Who was permitted is rebuildable from 1.3, 3.2 and 3.4, and the output is persisted in an identifiable form: 'This is supplied as a CSV file of ID number and country of birth' (3.2).",
+    "must_be_inferred": "What a classification rested on cannot be rebuilt as it stood: the artifact represents neither retention of the original free-text input against the output, nor the LLM version or prompt in force for a given quarter."
+   }
+  },
+  "notes": "Fourth Stratum B record at RCS 8. Its R3=2 is the most precisely bounded in the corpus: the artifact states the exact condition - cross-method agreement plus a sampled accuracy floor - under which machine output is permitted to stand unreviewed.",
+  "RCS": 8
+ },
+ "B-2007": {
+  "artifact_id": "B-2007",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: DESNZ Warm Home Discount energy cost modelling, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "A log-linear regression estimates household energy costs for 27 million properties in England and Wales; a 'high cost threshold' is applied, and households on a qualifying means-tested benefit living in a property estimated above that threshold are eligible for the Warm Home Discount.",
+   "source": "ATRS fields 2.1 Detailed description, 3.1 Process integration, 4.2.6 Model architecture"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "Field 4.1.1: 'The model takes inputs from data stored on SQL containing various features of properties in England & Wales. Properties are mainly identified and joined by Unique Property References Numbers (UPRNs). A log-linear regression model is built in R using energy costs from the English Housing Survey (EHS) dataset, with a very small proportion of data gaps filled using geographical nearest neighbours'. The three predictors are named in 4.2.6: 'property type, age and floor area'.",
+     "(b) answerable party for every route": "Field 1.3 Senior responsible owner: 'Deputy Director Warm Homes & Fuel Poverty', with an explicit sign-off in 3.4: 'The modelling is signed off each year by senior analysts at DESNZ.'"
+    }
+   },
+   "R2": {
+    "score": 2,
+    "evidence": {
+     "(a) conclusions identify the specific information": "Field 4.2.6: 'The central model is a log-linear regression, used to calculate continuous energy cost scores based on three banded property characteristics: property type, age and floor area.'",
+     "(b) origin represented": "Field 4.1.1 names the source explicitly - 'energy costs from the English Housing Survey (EHS) dataset' joined on UPRNs - and field 3.2 goes further, carrying provenance through to the household: 'a variable that flags if the energy cost was derived using imputed data so that the household can be informed their ineligibility was based on incomplete data'.",
+     "(c) point in time represented": "Field 3.3: 'Eligibility is based on a household's circumstances at a given point in time (the \"qualifying date\") usually in the August preceding the winter. On the qualifying date the citizen must have been in receipt of a qualifying benefit and (for Core Group 2) living in a property that has been estimat[ed]' above the threshold."
+    },
+    "note": "THE FIRST R2=2 IN THE CORPUS. The imputed-data flag is the decisive element: it is the only case so far where an architecture represents not just where evidence came from but that a particular conclusion rests on incomplete evidence, and carries that fact to the affected person."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "DESNZ produces and signs off the estimates (3.4); DWP performs the match - 'the estimated energy costs for the 27 million households in England & Wales are provided to Department for Work and Pensions (DWP) who match the energy costs (using property address) with the benefits data they hold' (3.1); ownership at 1.3.",
+     "(b) extent and limit stated": "The model's extent is the cost estimate; the cut-off is not the model's to set - 'The continuous energy cost scores are ranked, with a \"high cost threshold\" later applied as a cut-off point above which properties are eligible for WHD. This threshold is calculated based on the available budget for the giv[en year]' (4.2.6).",
+     "(c) explicit permission where something settles the outcome outright": "Field 3.1 states plainly that the matched combination settles eligibility: 'Households that are found to be in receipt of a qualifying means tested benefit and are living in a property with \"high\" estimated energy costs are eli[gible]'."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Annual analyst review and sign-off, distributional checks, handover reconciliation, and the imputed-data flag (3.4, 3.2).",
+     "(b) role explicitly stated": "'The energy cost estimates are produced by a team in DESNZ who review the outputs each year and undertake various checks for accuracy e.g. compare to the previous year and sense check the distribution of the results. The modelling is signed off each year by senior analysts at DESNZ. When the dataset is handed over to DWP, checks are performed to make sure all the records were received' (3.4). The imputed-data flag's purpose is stated in 3.2 - so the household 'can be informed their ineligibility was based on incomplete data'."
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Point-in-time is represented for the citizen's circumstances (the 'qualifying date', 3.3), the model is re-run and signed off annually (3.4), and the risk basis is published - field 5.2 cites the 'Warm Home Discount reform final impact assessment ... section 9.1 (p.40)'.",
+    "must_be_inferred": "What a particular household's estimate rested on cannot be rebuilt as it stood: the artifact represents no retention or versioning of the fitted model, the EHS vintage, or the per-property feature values used in a given year. The qualifying date fixes the circumstances the ELIGIBILITY describes, not the state that produced the ESTIMATE."
+   }
+  },
+  "notes": "RCS 9, the highest in the corpus so far, and the only R2=2. 27 million households, annual, with eligibility settled by an automated match.",
+  "RCS": 9
+ },
+ "B-2052": {
+  "artifact_id": "B-2052",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: Camden Council RentSense, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "RentSense predicts which tenants in arrears are unlikely to pay and 'provides a list of recommended cases for contact in terms of propensity for those residents to pay their outstanding rent', which housing officers work through.",
+   "source": "ATRS fields 3.2 Provided information, 3.4 Human decisions and review"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "An answerable party is identified for every route - field 1.3 Senior responsible owner: 'Head of Leaseholder Services and Housing Income' - and field 3.4 locates operational responsibility with 'the human interventions of housing officers'.",
+    "must_be_inferred": "Condition (a) fails. The record carries no system-level input field enumerating what the model consumes, and field 4.2.6 Model architecture withholds the producer entirely: 'Proprietary information from the supplier which we are not able to share.' Inputs are recoverable only by inference from the rule names quoted in 3.2 ('Housing Benefit Has Reduced' implies benefits data), which is not traceability to a named producing component."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Each recommendation carries a stated reason, which ties the conclusion to the information it rests on: 'Rules are applied to clearly explain why a tenant has been recommended for contact e.g. \"In Arrears And Balance Is Increasing\", \"Arrangement Broken\" or \"Housing Benefit Has Reduced\". This will help housing officers to meaningfully interpret outputs from RentSense' (3.2).",
+    "must_be_inferred": "Origin is not represented - the record never names the systems the arrears or benefits data come from - and no as-at or snapshot is given, though 'Balance Is Increasing' is inherently a claim about a period. Conditions (b) and (c) fail."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "RentSense recommends; housing officers decide - 'The RentSense recommendations are just a decision-support tool to help them in understanding a tenant's likely scenario, and other important contextual information should not be discounted' (3.4); ownership at 1.3.",
+     "(b) extent and limit stated": "Field 3.4 states the limit unconditionally: 'It is important to stress, there will be no automated decision-making and that it is the human interventions of housing officers which is key.'",
+     "(c) explicit permission where something settles the outcome outright": "Field 5.2 states that nothing does, and names the residual risk of it happening anyway: 'There will always be a human involved in the decision making; interventions will never be based solely on the AI, although this possibility is addressed as a risk.'"
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Mandatory human involvement in every intervention, and the rule-based explanations that accompany each recommendation (3.4, 3.2, 5.2).",
+     "(b) role explicitly stated": "'There will always be a human involved in the decision making; interventions will never be based solely on the AI, although this possibility is addressed as a risk' (5.2), and the explanation rules exist so officers can 'meaningfully interpret outputs from RentSense' (3.2) rather than act on a bare propensity score."
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Who was permitted to reach the outcome is rebuildable from fields 1.3, 3.4 and 5.2, and each recommendation's stated rule is part of the output.",
+    "must_be_inferred": "What the outcome rested on cannot be rebuilt as it stood at the time. The model is proprietary and undisclosed (4.2.6), and field 4.1.3 records that the rules themselves change without versioning: 'any rules to determine if a tenant is recommended for contact that needs to be re-configured will be done on an ad-hoc basis'. An ad-hoc, unversioned rule set makes a past recommendation unreconstructable in principle."
+   }
+  },
+  "notes": "The only corpus artifact whose model architecture is explicitly withheld as proprietary, and it still reaches RCS 7 because the ATRS schema forces representation of permission and containment regardless. R1 fails on (a) for the same reason - the supplier's model is not a named producing component.",
+  "RCS": 7
+ },
+ "B-2179": {
+  "artifact_id": "B-2179",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: DSIT GOV.UK One Login liveness and genuine presence assurance, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "Convolutional neural networks perform liveness and likeness checks on a citizen's captured image and identity document; the outcome contributes to 'the overarching decision to verify an identity and issue a citizen with a reusable identity', and so to whether they gain access to the government service that triggered the journey.",
+   "source": "ATRS fields 2.2 Scope, 3.1 Process integration, 3.4 Human decisions and review"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "Field 4.1.1 decomposes the producers by layer: 'User device layer ... a. image capture module b. real-time feedback module c. local preprocessing'; 'Backend server layer - the core processing environment ... a. image processing and preprocessing b. document analysis and classification c. text and data extraction and parsing d. template matching and document authenticity checks e. biometric verification (where the genuine presence assurance capability is used) f. anomaly and fraud detection'; 'Database and storage layer - including document storage and audit logs'. Model named in 4.2.6: 'Convolutional neural networks'.",
+     "(b) answerable party for every route": "Field 1.3 Senior responsible owner: 'Director, Digital Identity'. Field 3.4 covers both routes - the automated default and the manual review available when 'the document scan or face match isn't successful'."
+    }
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Conditions (a) and (b) hold, and the artifact carries the basis of a negative outcome to the person affected: 'they receive both the outcome (positive or negative) and, in the case of a negative result, an accompanying reason code. Where available, automatically extracted data may also be included to support the d[ecision]' (3.2). Origin is the user's own device capture (4.1.1).",
+    "must_be_inferred": "Condition (c) fails. No as-at, version or snapshot is represented for a given verification - neither the CNN version nor the document template set in force. Field 4.1.3's quarterly review of false positive and negative rates is monitoring, not point-in-time capture."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "The algorithm performs the check (3.1); a human reviewer can intervene on failure (3.4); the triggering government service holds the right to initiate - 'identity proving must be triggered by a government service, and cannot be trigge[red directly]' (2.2); ownership at 1.3.",
+     "(b) extent and limit stated": "Field 3.1 bounds the tool's contribution: 'This algorithmic tool forms part of a wider assessment ... The genuine presence assurance capability provides a key component of the overarching decision', and 3.4 states the fallback extent: 'a manual review process is available. A human reviewer c[an]' intervene.",
+     "(c) explicit permission where something settles the outcome outright": "'The default decision-making process is fully automated, especially for liveness and likeness checks using the GOV.UK ID Check app or security questions' (3.4). The artifact states the automated route settles the check by default rather than leaving it to inference."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Manual review on automated failure, and alternative verification routes (3.4, 5.2).",
+     "(b) role explicitly stated": "'However, for individual services such as driving licence checks conducted via the ID Check app, if the automated check fails (for example the document scan or face match isn't successful), a manual review process is available' (3.4); and 5.2 pairs a named exclusion risk with its control - 'Risk: Not all users have access to the technology or environment required to complete a successful biometric check, such as a compatible smartphone, good lighting, or the ability to hold still for a video capture. Mitigation: We offer alternative routes to verify identity, including answering security questions or visiting a Post Office.'"
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "The architecture represents what is retained rather than merely that logging exists: field 4.1.1's third layer is 'Database and storage layer - including document storage and audit logs', and who was permitted is rebuildable from 1.3, 2.2 and 3.4.",
+    "must_be_inferred": "What a verification rested on cannot be rebuilt AS IT STOOD: no version of the CNN, the template set, or the thresholds is captured against an individual decision, and the quarterly review (4.1.3) tracks aggregate rates rather than per-decision state."
+   }
+  },
+  "notes": "The strongest I4 record in Stratum B and the only artifact in the corpus with an explicit three-layer component decomposition in a mandated architecture field. Still 1 on both R2 and R5 for want of point-in-time capture.",
+  "RCS": 8
+ },
+ "B-2224": {
+  "artifact_id": "B-2224",
+  "stratum": "B",
+  "coded": "2026-09-11",
+  "boundary": [
+   "atrs-record.html (GOV.UK ATRS record: Salix Finance fraud risk assessment Copilot agent, Tier 1 and Tier 2 in full)"
+  ],
+  "focal_decision_path": {
+   "statement": "A GPT-based Copilot agent reviews a grant recipient's fraud risk assessment against a standardised checklist and 'produces a binary assessment (satisfied / not satisfied) and two short bullet points containing rationale and evidence' per criterion, which becomes the structured review output that quality checkers verify.",
+   "source": "ATRS fields 3.1 Integration into broader operational process, 4.1.3 System-level output"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "Field 4.4.1 names the input and its producer: 'The grant recipient provides its fraud risk assessment in the form of a Microsoft Excel document - this is input into the tool by the user.' Field 4.1.1 names the processing components - 'built on Microsoft's Copilot architecture, which integrates large language models (LLMs) ... It operates within the Microsoft 365 ecosystem' with 'Instruction-driven review logic' - and 4.2.2 names the model: 'the latest version of GPT available within the user's licence'.",
+     "(b) answerable party for every route": "Field 1.3 Senior responsible owner: 'Director of housing', with the operational answerable party in 3.2: 'Human quality control is performed on every output generated by the fraud risk review Copilot agent.'"
+    }
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Condition (a) is met unusually well - the output cites its own basis: 'For every item, the agent generates both a binary outcome (satisfied / not satisfied) and two short bullet points, one explaining the rationale and one citing supporting evidence from the docu[ment]' (3.1). Condition (b) is met by 4.4.1's named origin.",
+    "must_be_inferred": "Condition (c) fails. No version of the checklist, the agent's built-in instructions, or the GPT model is captured against a given assessment - and 4.2.2 records that the model floats, using 'the latest version of GPT available within the user's licence', so the model behind a past review is not recoverable even in principle."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "The agent produces assessments (3.1); quality checkers hold the decision - 'Quality checkers review the rationale and evidence for each checklist item and can override the tool's assessment where necessary' (3.2); ownership at 1.3.",
+     "(b) extent and limit stated": "'The fraud risk review Copilot agent doesn't automate decisions. Instead, it provides a structured review output for each fraud risk assessment' (3.1), and 'This ensures that final decisions still reflect human judgement' (3.2).",
+     "(c) explicit permission where something settles the outcome outright": "Nothing does, and the artifact says so: every output passes human quality control (3.2), with the risk of that failing named explicitly in 5.2."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Human quality check of every output, with override (3.2), plus generic AI training so users are aware of the failure mode - 'All users will have received generic AI training so are aware of hallucination risks associated with AI usage' (3.4).",
+     "(b) role explicitly stated": "Field 5.2 names the uncertainty and the control in the same sentence, twice: 'The risk of Artificial Intelligence (AI) hallucination of outputs is mitigated by human quality check of all outputs. The risk of machine-generated outputs being recorded as final outputs is mitigated by human quality check of all outputs.' The second is the sharpest statement of containment in the corpus - it names the precise harm, machine output entering the record as final."
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "What the outcome rested on is partially rebuildable because the evidence citation travels with each assessment (3.1, 4.1.3), and who was permitted is rebuildable from 1.3 and 3.2.",
+    "must_be_inferred": "Neither can be rebuilt as it stood at the time. The artifact represents no retention of the review outputs, and the floating GPT version (4.2.2) makes the producing model unrecoverable for any past assessment."
+   }
+  },
+  "notes": "This is the marginal inclusion from the A-18 Stratum B resume, and the coding supports the inclusion reasoning: its R4=2 rests on the record naming the exact risk that 'machine-generated outputs' might be 'recorded as final outputs'. Its R5 weakness - a deliberately floating model version - is a finding in its own right.",
+  "RCS": 8
  }
 }
