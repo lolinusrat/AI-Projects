@@ -1,0 +1,396 @@
+{
+ "record": "CODING FROZEN — §18 step 9",
+ "frozen": "2026-09-11",
+ "protocol_in_force": "public-artifact-study-protocol-v3.7.md",
+ "rubric": "§10 R1–R5, 0/1/2, frozen 6 September 2026 and unmodified since",
+ "seed": 20260906,
+ "corpus_freeze_this_codes": "records/CORPUS_FROZEN.json (v3 FINAL, N=33, 11 Sep 2026)",
+ "coding_sheet": "coding/CODING_SHEET.json",
+ "N": 33,
+ "what_this_freeze_means": [
+  "§18 step 9: scores are not revised after this point, INCLUDING by step 10 (reconstruction).",
+  "§11a.2: if reconstruction suggests a §10 score was wrong, the frozen score STANDS and the discrepancy is recorded and reported. This is the sub-study's independence guarantee.",
+  "A score may be changed only under §19 — a dated amendment recording an independently demonstrated defect, scoped in advance of looking at what the change would do to the result."
+ ],
+ "integrity": {
+  "coding_sheet_sha256": "70f1a94b4985b2e6eb4a11306580d7ed0d51fc4e4c58b5124fb8d99b5af264b8",
+  "coding_sheet_bytes": 176917,
+  "score_digest_sha256": "419f6d803c53a2ff630a423a8146d95a9204b1f0b683550aff382f07af3695ae",
+  "score_digest_construction": "sha256 over '<artifact_id> <R1R2R3R4R5> <RCS>' lines, artifact ids sorted ascending, newline-joined, UTF-8",
+  "frozen_scores": {
+   "A-033": {
+    "stratum": "A",
+    "scores": "22112",
+    "RCS": 8
+   },
+   "A-091": {
+    "stratum": "A",
+    "scores": "11121",
+    "RCS": 6
+   },
+   "A-1804": {
+    "stratum": "A",
+    "scores": "21121",
+    "RCS": 7
+   },
+   "A-2515": {
+    "stratum": "A",
+    "scores": "11121",
+    "RCS": 6
+   },
+   "A-32": {
+    "stratum": "A",
+    "scores": "12011",
+    "RCS": 5
+   },
+   "A-6337": {
+    "stratum": "A",
+    "scores": "11222",
+    "RCS": 8
+   },
+   "A-6889": {
+    "stratum": "A",
+    "scores": "11111",
+    "RCS": 5
+   },
+   "A-7120": {
+    "stratum": "A",
+    "scores": "11210",
+    "RCS": 5
+   },
+   "A-7778": {
+    "stratum": "A",
+    "scores": "22222",
+    "RCS": 10
+   },
+   "A-7858": {
+    "stratum": "A",
+    "scores": "11011",
+    "RCS": 4
+   },
+   "A-8171": {
+    "stratum": "A",
+    "scores": "11020",
+    "RCS": 4
+   },
+   "A-8393": {
+    "stratum": "A",
+    "scores": "11110",
+    "RCS": 4
+   },
+   "B-107": {
+    "stratum": "B",
+    "scores": "21221",
+    "RCS": 8
+   },
+   "B-1155": {
+    "stratum": "B",
+    "scores": "21221",
+    "RCS": 8
+   },
+   "B-1898": {
+    "stratum": "B",
+    "scores": "21221",
+    "RCS": 8
+   },
+   "B-1915": {
+    "stratum": "B",
+    "scores": "21221",
+    "RCS": 8
+   },
+   "B-2007": {
+    "stratum": "B",
+    "scores": "22221",
+    "RCS": 9
+   },
+   "B-2052": {
+    "stratum": "B",
+    "scores": "11221",
+    "RCS": 7
+   },
+   "B-2179": {
+    "stratum": "B",
+    "scores": "21221",
+    "RCS": 8
+   },
+   "B-2224": {
+    "stratum": "B",
+    "scores": "21221",
+    "RCS": 8
+   },
+   "C-009": {
+    "stratum": "C",
+    "scores": "11101",
+    "RCS": 4
+   },
+   "C-022": {
+    "stratum": "C",
+    "scores": "11120",
+    "RCS": 5
+   },
+   "C-027": {
+    "stratum": "C",
+    "scores": "21111",
+    "RCS": 6
+   },
+   "C-070": {
+    "stratum": "C",
+    "scores": "11111",
+    "RCS": 5
+   },
+   "C-101": {
+    "stratum": "C",
+    "scores": "11100",
+    "RCS": 3
+   },
+   "C-395": {
+    "stratum": "C",
+    "scores": "11100",
+    "RCS": 3
+   },
+   "C-400": {
+    "stratum": "C",
+    "scores": "11110",
+    "RCS": 4
+   },
+   "C-445": {
+    "stratum": "C",
+    "scores": "11020",
+    "RCS": 4
+   },
+   "C-464": {
+    "stratum": "C",
+    "scores": "11111",
+    "RCS": 5
+   },
+   "C-628": {
+    "stratum": "C",
+    "scores": "11111",
+    "RCS": 5
+   },
+   "C-706": {
+    "stratum": "C",
+    "scores": "11111",
+    "RCS": 5
+   },
+   "C-766": {
+    "stratum": "C",
+    "scores": "11001",
+    "RCS": 3
+   },
+   "D-356": {
+    "stratum": "D",
+    "scores": "11101",
+    "RCS": 4
+   }
+  }
+ },
+ "key_match_against_corpus_freeze": {
+  "missing": [],
+  "extra": [],
+  "verified": "CODING_SHEET.json keys == CORPUS_FROZEN.json member ids, 33 == 33"
+ },
+ "descriptives": {
+  "note": "§10 requires per-criterion profiles to be reported BEFORE any total, and no aggregate to lead the results. RCS means are recorded here for completeness, not for use as the headline.",
+  "strata": {
+   "A": {
+    "n": 12,
+    "per_criterion_mean": {
+     "R1": 1.25,
+     "R2": 1.25,
+     "R3": 1.0,
+     "R4": 1.5,
+     "R5": 1.0
+    },
+    "RCS_mean": 6.0,
+    "RCS_min": 4,
+    "RCS_max": 10,
+    "artifact_ids": [
+     "A-033",
+     "A-091",
+     "A-1804",
+     "A-2515",
+     "A-32",
+     "A-6337",
+     "A-6889",
+     "A-7120",
+     "A-7778",
+     "A-7858",
+     "A-8171",
+     "A-8393"
+    ]
+   },
+   "B": {
+    "n": 8,
+    "per_criterion_mean": {
+     "R1": 1.875,
+     "R2": 1.125,
+     "R3": 2.0,
+     "R4": 2.0,
+     "R5": 1.0
+    },
+    "RCS_mean": 8.0,
+    "RCS_min": 7,
+    "RCS_max": 9,
+    "artifact_ids": [
+     "B-107",
+     "B-1155",
+     "B-1898",
+     "B-1915",
+     "B-2007",
+     "B-2052",
+     "B-2179",
+     "B-2224"
+    ]
+   },
+   "C": {
+    "n": 12,
+    "per_criterion_mean": {
+     "R1": 1.0833,
+     "R2": 1.0,
+     "R3": 0.8333,
+     "R4": 0.8333,
+     "R5": 0.5833
+    },
+    "RCS_mean": 4.3333,
+    "RCS_min": 3,
+    "RCS_max": 6,
+    "artifact_ids": [
+     "C-009",
+     "C-022",
+     "C-027",
+     "C-070",
+     "C-101",
+     "C-395",
+     "C-400",
+     "C-445",
+     "C-464",
+     "C-628",
+     "C-706",
+     "C-766"
+    ]
+   },
+   "D": {
+    "n": 1,
+    "per_criterion_mean": {
+     "R1": 1.0,
+     "R2": 1.0,
+     "R3": 1.0,
+     "R4": 0.0,
+     "R5": 1.0
+    },
+    "RCS_mean": 4.0,
+    "RCS_min": 4,
+    "RCS_max": 4,
+    "artifact_ids": [
+     "D-356"
+    ]
+   }
+  },
+  "all": {
+   "n": 33,
+   "per_criterion_mean": {
+    "R1": 1.3333,
+    "R2": 1.1212,
+    "R3": 1.1818,
+    "R4": 1.3333,
+    "R5": 0.8485
+   },
+   "RCS_mean": 5.8182
+  },
+  "score_distribution_all_33": {
+   "R1": {
+    "0": 0,
+    "1": 22,
+    "2": 11
+   },
+   "R2": {
+    "0": 0,
+    "1": 29,
+    "2": 4
+   },
+   "R3": {
+    "0": 5,
+    "1": 17,
+    "2": 11
+   },
+   "R4": {
+    "0": 5,
+    "1": 12,
+    "2": 16
+   },
+   "R5": {
+    "0": 8,
+    "1": 22,
+    "2": 3
+   }
+  }
+ },
+ "ambiguity": {
+  "artifacts_flagged_AMBIGUOUS": 0,
+  "consequence": "§12.1's sensitivity analysis — recomputing all results with every ambiguous score reduced by one — has an EMPTY input and is therefore identical to the primary analysis. §15 must state this explicitly rather than omit the analysis, and must state the reason: in every contested case the §10 conditions decided, so the tie-break was never reached.",
+  "contested_cases_resolved_by_the_conditions_rather_than_the_tie_break": [
+   "A-033 R4: two readings (attestation/sanctions gates as containment vs. as authorisation and compliance controls). Condition (b) — that containing an uncertain conclusion is stated to be the control's role — failed literally, so the condition decided: 1, following the C-027 precedent.",
+   "A-1804 R3: condition (b) requires extent and limit stated for each participant whose input influences the outcome; no extent or limit is stated for the commander, who settles it, and the holder of 'fire control authorization' is never identified. The condition decided: 1.",
+   "A-1804 R5: 0 vs 1 turned on whether a schema-mandated decision report with no represented retention rebuilds anything after the event. 'Both only partially' fits the stated 1 exactly, so the rubric decided: 1."
+  ]
+ },
+ "controls_discharged": {
+  "§13.1 per-judgment evidence trail": "Every one of the 165 judgments carries locus, source section, and either verbatim evidence (score 2, per condition), evidence plus a what-must-be-inferred statement (score 1), or the recorded negative search (score 0).",
+  "§13.3 negative search before any 0": "Enforced mechanically by coding/append.py, which attaches that criterion's recorded search from coding/negative-search.json to every 0. 18 zeros, 18 attached searches.",
+  "§13.4 quoted evidence for every 2": "Enforced mechanically by coding/append.py, which refuses an entry scoring 2 without per-condition evidence.",
+  "§12.1 ambiguity tie-break": "Available and never reached — see 'ambiguity' above.",
+  "§13.2 intra-rater washout recode": "NOT APPLICABLE. Removed by Amendment A-7 (6 Sep 2026) and struck from §18. No intra-rater or inter-rater reliability claim is made anywhere in this study. Any RESUME or working note listing a '14-day washout recode' as a remaining step is stale and contradicts A-7.",
+  "§13.5 randomised coding order": "NOT DISCHARGED — see execution_defects below."
+ },
+ "execution_defects": [
+  {
+   "id": "CODING-ORDER-2026-09-11",
+   "against": "§13.5 and §18 step 8 — 'Code per §10–§12, in randomised order'; §13.5: 'Coding order is randomised across strata under the §6 seed, so that coder drift over the corpus is not confounded with stratum. Order is recorded.'",
+   "what_happened": "Coding was executed in four contiguous stratum blocks — C (12), then B (8), then D (1), then A (12) — rather than in a single order randomised across strata. No randomised coding order was generated or saved before coding, and the requirement was not consulted at execution time.",
+   "detected": "2026-09-11, at the coding freeze, while checking the §18 step-9 preconditions. Detected from the protocol, not from the result.",
+   "order_as_executed": [
+    "C-022",
+    "C-027",
+    "C-070",
+    "C-395",
+    "C-400",
+    "C-101",
+    "C-445",
+    "C-706",
+    "C-766",
+    "C-464",
+    "C-009",
+    "C-628",
+    "B-107",
+    "B-1155",
+    "B-1898",
+    "B-1915",
+    "B-2007",
+    "B-2052",
+    "B-2179",
+    "B-2224",
+    "D-356",
+    "A-2515",
+    "A-7120",
+    "A-7778",
+    "A-7858",
+    "A-8393",
+    "A-6337",
+    "A-6889",
+    "A-8171",
+    "A-32",
+    "A-033",
+    "A-091",
+    "A-1804"
+   ],
+   "within_stratum_order": "Non-alphabetical and non-positional within each block, consistent with a randomised within-stratum order, but no seed record exists to demonstrate it and none is claimed.",
+   "why_it_matters": "Stratum is perfectly confounded with coding position. The study's headline result is a stratum-level difference in representation (B 8.00, A 6.00, C 4.33, D 4.00), and the strata were coded in the order C, B, D, A. Any monotone drift in the coder's application of the rubric over the corpus is therefore indistinguishable from the stratum effect on the between-stratum comparison. This is a threat to the study's principal claim and is reported as one.",
+   "direction_is_not_assumed": "The confound is not assumed to run in the author's favour, and the observed order does not follow the score order (C coded first scores lowest, B coded second scores highest, A coded last scores in between), which is not the pattern simple upward drift would produce. That is an observation, not a defence.",
+   "not_repairable_by_recoding": "A recode now would be contaminated by memory of the first coding, which is precisely the ground on which A-7 removed the washout check. Reinstating it by shortening the interval is forbidden by A-7. The defect is therefore permanent and is reported rather than repaired.",
+   "proposed_diagnostic_deferred_to_§14": "Within each stratum the coding position is not confounded with stratum, so the relationship between within-stratum coding position and per-criterion score bears on drift directly. Fitting that at §14 is analysis of frozen scores, not a recode, and is permitted. It is NOT a repair and must not be reported as one; a null result would be weak evidence given n=12 per stratum at most.",
+   "reporting_obligation": "§16, as a threat to validity, stated in its own right rather than folded into the single-coder limitation."
+  }
+ ],
+ "next_step": "§18 step 10 — reconstruct the §11a.1 sample per §11a.2. The draw is already executed and fixed: reconstruction/RECONSTRUCTION_SAMPLE.json, drawn 2026-09-11T08:44:05Z against Freeze v3, allocation A 3 / B 2 / C 2 / D 1 under A-13. Scores are frozen and reconstruction may not revise them."
+}

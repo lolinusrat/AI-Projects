@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 11 September 2026 (eighth session: ⭐ R1–R5 CODING COMPLETE — 33 of 33. `A-033` 2 2 1 1 2 = 8, `A-091` 1 1 1 2 1 = 6, `A-1804` 2 1 1 2 1 = 7. The coding sheet's keys match `records/CORPUS_FROZEN.json` exactly. Scores are NOT yet frozen and the A-13 reconstruction sub-study has not started.)** Read this first. Everything is reconstructable from files on
+**Last updated: 11 September 2026 (eighth session: ⭐ R1–R5 CODING COMPLETE AND FROZEN — 33 of 33, §18 step 9 discharged, `records/CODING_FROZEN.json`. ⚠ Execution defect **ED-1** recorded at the freeze: coding order was NOT randomised across strata as §13.5 requires, so stratum is confounded with coding position. Next is §18 step 10, the §11a.2 reconstruction — the draw is already done.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -26,6 +26,9 @@ Working venue **JSS** (A-4); final venue decided after results.
 | **A-16 (A-15's human-validation implementation withdrawn; frozen sample retained for a model-based consistency audit)** | `records/amendment-A16.md` |
 | **A-15 human screening validation** (design frozen; sample NOT yet drawn) | `records/amendment-A15.md`, `human-validation/draw_validation_sample.py` |
 | Human checking sheet (regenerable) | `REVIEW.md` ← `make_review.py` |
+| **CODING FROZEN (§18 step 9) — 11 Sep 2026** | `records/CODING_FROZEN.json` — the 33 frozen scores, integrity digests, descriptives, and the controls discharged |
+| **Execution defect ED-1 (coding order not randomised across strata)** | `records/execution-defect-ED1-coding-order-2026-09-11.md` |
+| **A-13 reconstruction draw — EXECUTED 11 Sep 2026, the eight are fixed** | `reconstruction/RECONSTRUCTION_SAMPLE.json` |
 | Execution record | `records/execution-record-2026-09-06.md` |
 | A-12 position mapping | `records/A12-position-mapping.json` (old→new positions) |
 | EC-1 audit | `records/EC1-audit-stratum-C.json` |
@@ -64,42 +67,79 @@ frame permitted it.
 - **A-18 Part 2** probed A's stop: only position 27 gained a new route, and it excluded at I1, so
   **A's stop holds at 8393**.
 
-### ⚠ The A-13 allocation has CHANGED and must be recomputed at draw time
+### ✔ The A-13 allocation was recomputed at draw time — SPENT, draw executed
 
 A-13 allocates up to two per stratum, freed slots reallocated in descending eligible stratum size,
 ties by fixed stratum order. On **this** corpus (A 12, B 8, C 12, D 1): D supplies 1, freeing one
 slot; A and C tie at 12, and fixed stratum order puts **A** first. **Allocation = A 3, B 2, C 2,
 D 1.** The earlier figure of A 2 / B 2 / C 3 / D 1 was computed against A=7 and is **superseded** —
-A-13 requires computing it at draw time, which is exactly why.
+A-13 requires computing it at draw time, which is exactly why. **This was executed on 11 Sep 2026**
+(`reconstruction/RECONSTRUCTION_SAMPLE.json`, commit `bae943d9`) and the draw's own derivation
+records the same allocation. Nothing further to recompute; do not re-draw.
 
-> ### ▶ NEXT ACTION — **freeze the 33 scores, then run the A-13 reconstruction sub-study (§11a.2)**
+> ### ▶ NEXT ACTION — **§18 step 10: reconstruct the eight per §11a.2**
 >
-> **R1–R5 coding is COMPLETE: 33 of 33, finished 11 September 2026.** Nothing is outstanding in the
-> coding phase. `coding/CODING_SHEET.json` holds all 33 entries and its keys match
-> `records/CORPUS_FROZEN.json` exactly — no missing artifact, no extra.
+> **Coding is complete AND FROZEN.** 33 of 33, frozen 11 September 2026, `records/CODING_FROZEN.json`
+> (sheet sha256 `70f1a94b…`, score digest `419f6d80…`). §18 step 9 is discharged.
 >
-> **In order from here:**
-> 1. **Freeze the 33 scores** — write the freeze record the way the corpus freeze was written, so
->    that no later step can silently move a score.
-> 2. **Draw the A-13 reconstruction sample and run §11a.2** — **allocation A 3, B 2, C 2, D 1**,
->    recomputed for this corpus (see the warning above; the old A 2 / B 2 / C 3 / D 1 is dead).
->    **Without changing any frozen score.**
-> 3. **14-day washout recode**, then fragmentation/coverage analysis, then the JSS rewrite.
+> **⚠ The A-13 draw is ALREADY DONE — do not re-draw it.** `reconstruction/RECONSTRUCTION_SAMPLE.json`,
+> drawn `2026-09-11T08:44:05Z` against Freeze v3 under seed 20260906, commit `bae943d9` — **before**
+> coding began at `4409778b`, so §18 step 7 holds. The eight are fixed:
 >
-> **How coding was done, for the recode and for the audit trail:**
-> ```
-> python3 coding/probe.py <id> 'regex1' 'regex2' ...      # regex context probe, 3 hits x 170 chars
-> python3 coding/atrs_fields.py <id>                       # Stratum B only — numbered ATRS fields
-> ```
-> then a heredoc calling `coding/append.py:add(entry)`, which **enforces the evidence standard
-> itself**: a score of 2 is rejected without per-condition evidence, and a score of 0 auto-attaches
-> that criterion's recorded negative search. Entry shape: `boundary`, `focal_decision_path`,
-> `scores`, `notes`.
+> | Stratum | Reconstruction artifacts |
+> |---|---|
+> | A (3) | `A-2515`, `A-6337`, `A-7120` |
+> | B (2) | `B-107`, `B-1155` |
+> | C (2) | `C-464`, `C-628` |
+> | D (1) | `D-356` |
 >
-> **Membership is final** absent another independently demonstrated validity defect, recorded with
-> advance scoping. Everything before this point was corpus construction.
+> **Run §11a.2 on those eight**, working only from the documents inside each artifact's §3 boundary,
+> against its recorded focal decision path, recording all seven required items (source architecture
+> facts → mapping → the reconstructed view → facts the metamodel cannot represent → information the
+> viewpoint requires that the source does not supply → any extension needed → ambiguities).
+>
+> **§11a.2 is absolute: coding is not revised by reconstruction.** If a reconstruction suggests a §10
+> score was wrong, **the frozen score stands** and the discrepancy is recorded and reported. §11a.3's
+> interpretation rule is frozen — never conflate "information absent from the source" (a finding
+> about the architecture, corroborating RQ2) with "present but unrepresentable" (a viewpoint
+> expressiveness failure, reported against the author's interest).
+>
+> **Then:** §14 analysis under §15 → decide the final venue → publish the §13.7 package → and
+> **only then** restructure the manuscript per §17.
+>
+> **❗ There is NO washout recode.** Amendment A-7 (6 Sep 2026) removed §13.2 and struck the step from
+> §18. **No intra-rater or inter-rater reliability claim is made anywhere in this study.** Earlier
+> versions of this file listed a "14-day washout recode" as a remaining step — that was stale and
+> contradicted A-7; it is deleted. Reinstatement needs a fresh dated amendment and a genuine ≥14-day
+> gap, and may not be had by shortening the interval.
+>
+> **Membership and scores are both final** absent an independently demonstrated validity defect,
+> recorded with advance scoping under §19.
 
-### ▶ Coding state — **COMPLETE, 33 of 33**, `coding/CODING_SHEET.json`
+### ⚠ Execution defect ED-1 — coding order (`records/execution-defect-ED1-coding-order-2026-09-11.md`)
+
+**Recorded at the freeze, detected from the protocol rather than from the result.** §13.5 and §18
+step 8 require coding order **randomised across strata**, so that coder drift is not confounded with
+stratum. Coding was instead executed in four contiguous stratum blocks — **C (12) → B (8) → D (1) →
+A (12)** — and no randomised order was generated or saved.
+
+**Stratum is therefore perfectly confounded with coding position**, and the study's headline result
+is a stratum-level difference. Any monotone drift in how the rubric was applied across the corpus is
+indistinguishable from the stratum effect in the between-stratum comparison.
+
+- **Not repairable.** A recode now would be memory-contaminated — the exact ground on which A-7
+  removed the washout check. The defect is permanent and is **reported, not repaired**.
+- **§16 must report it in its own right**, not folded into the single-coder limitation; §15 must not
+  present the between-stratum comparison without it.
+- **Diagnostic available at §14, and it is not a repair:** within a stratum, coding position is not
+  confounded with stratum, so within-stratum position against per-criterion score bears on drift
+  directly. Specify it before running it, report it whichever way it falls, and state that a null is
+  weak evidence at n≤12 per stratum.
+- **Not claimed as a defence:** the score order does not follow the coding order (C first scores
+  lowest, B second scores highest, A last scores in between), which is not simple drift's shape.
+  That is an observation only and discharges nothing.
+
+### ▶ Coding state — **COMPLETE AND FROZEN, 33 of 33**, `coding/CODING_SHEET.json`
 
 Rubric is **frozen §10, R1–R5, 0/1/2**. A **2 requires every listed condition to hold with a
 verbatim quotation per condition**; a **0 requires the recorded §13.3 negative search**. Bar-setting
