@@ -220,10 +220,33 @@ corpus R5 result must not be presented as evidence about the viewpoint's R5.
 
 ## 10. Cross-domain application (C2/C3/C4)
 
-Per §14.10 this is reported **as illustrative application, separately from and after both empirical
-strands**, and per §11a.5 it is **demoted from primary RQ1 evidence**. The material lives in the
-manuscript, not in this study directory; the account and modification-log summary must be assembled
-there. **Not produced by this analysis** — flagged as outstanding for the manuscript rewrite.
+**Produced — `CROSS-DOMAIN-APPLICATION.md`.** Reported as illustrative application, separately from
+and after both empirical strands (§14.10), and demoted from primary RQ1 evidence (§11a.5). Only the
+modification logs are used; the author scores in those files are not empirical evidence (§0).
+
+All six elements and all nine relations were used in each of C2, C3 and C4, and **none required a
+new element or relation**. Consolidating their modification logs with the eight reconstructions
+gives **ten distinct gaps across eleven cases**:
+
+- **§8's pre-specified disconfirming condition for RQ1 — "two or more evaluation cases require new
+  elements or relations" — is NOT met**, now across eleven cases rather than three. The metamodel's
+  *shape* held; every gap is a candidate property or enumeration value.
+- **The generality limitation is nonetheless substantially stronger than C2/C3/C4 alone suggested.**
+  §15.5 requires proportionate reporting: 3 gaps in 3 constructed cases becomes 10 distinct gaps in
+  11 cases, with 12 occurrences in the 8 reconstructions alone. **Five gaps surfaced only in
+  independently authored architectures and never in the author's own cases** — which is §11a
+  justifying its own existence.
+- **`ContainmentBoundary` is the metamodel's weakest element**: four of the ten distinct gaps and
+  eight occurrences fall on it, found independently by a constructed case and seven real
+  architectures. It carries **position and nothing else** — not what the control is for, when it
+  acts, how it acts, or how well. This belongs in the Discussion, not in Threats.
+- **Conformance and fidelity come apart in both directions.** C3 §1.4 showed the rubric cannot see
+  expressiveness gaps (RCS 10 on a view that misrepresents a patient's refusal); the reconstruction
+  shows the metamodel cannot record what the rubric can see (R4's role clause), and the two disagree
+  in *both* directions on real artifacts. Both belong in Threats.
+
+An eight-item consolidated v2 change set is recorded for decision. **V2-2 (`ContainmentBoundary`
+purpose) is new since C4 and is the highest-value change in the set.** v1 remains frozen.
 
 ---
 
