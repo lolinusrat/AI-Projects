@@ -97,8 +97,12 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 > A-3 removed**. Either would have been a false statement about the method.
 >
 > **Remaining before submission, in order:**
-> 1. **Citations** — the 21 references carry over unverified; verify against the novelty-stress-test
->    record, convert IEEE style → JSS style, add the deposit DOI as a cited artifact.
+>    ~~1. Citations~~ — **DONE 12 Sep 2026**, `../CITATION-AUDIT-2026-09-12.md`. All 14 DOI/arXiv
+>    references verified live against Crossref and arXiv: **zero fabricated, zero wrong years,
+>    volumes or page ranges**. Three new neighbours found and cited (N8 agent-harness corpus study,
+>    N9 five-plane runtime governance, N10 CEDAR-42001); reference list now 24. Boundary strengthened
+>    with an explicit design-time/runtime sentence. **Still outstanding: confirm the ACM CSUR article
+>    number for [13]; convert to JSS/Elsevier bibliography style; cite the deposit DOI.**
 > 2. **Figures** — Figure 1 carries over. Consider a locus-matrix figure (RQ3's headline) and a
 >    reconstruction-conformance figure. Tables 1–10 are in place.
 > 3. **Hostile-reviewer pass** — ask specifically: which sentence overclaims novelty? Could the R4

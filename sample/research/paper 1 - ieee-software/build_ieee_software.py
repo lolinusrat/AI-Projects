@@ -85,6 +85,13 @@ REFS = [
     "2026.",
     "Software, Systems and Enterprise—Architecture Description, "
     "ISO/IEC/IEEE 42010:2022, 2022.",
+    'K. Tallam, "A Five-Plane Reference Architecture for Runtime Governance of '
+    'Production AI Agents," arXiv:2606.12320, 2026.',
+    'P. P. Surve, A. Shabtai, and Y. Elovici, "CEDAR-42001: From ISO/IEC 42001 '
+    'Conformity to Architecture-Aware, Audit-Visible Assurance Posture for AI '
+    'Cyber-Physical Systems," arXiv:2606.21276, 2026.',
+    'H. Wei, "Architectural Design Decisions in AI Agent Harnesses," '
+    "arXiv:2604.18071, 2026.",
 ]
 
 

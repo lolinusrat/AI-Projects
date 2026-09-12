@@ -235,10 +235,14 @@ and access protocols [15]. Governance frameworks model human and machine actors 
 positions along continua rather than discrete categories, and treat decision authority and
 accountability configuration as separate dimensions [16] — a separation this paper builds on rather
 than claims. Runtime frameworks monitor authorization continuously and apply graduated containment as
-agent behaviour drifts from its goal [17]. Between them these establish authority, accountability and
-containment as concerns requiring deliberate treatment: as an access-control problem, a governance
-problem, and an operational one respectively. What none provides is a design-time description in
-which those relationships can be reviewed before the system runs.
+agent behaviour drifts from its goal [17], and recent reference architectures decompose runtime
+governance into enforcement planes with composite principals whose authority attenuates through
+delegation chains [22]. Adjacent assurance work maps audit findings against a layered
+decomposition to produce an architecture-aware assurance posture [23]. Between them these establish
+authority, accountability and containment as concerns requiring deliberate treatment: as an
+access-control problem, a governance problem, an operational one, and an assurance one respectively.
+What none provides is a design-time description in which those relationships can be reviewed before
+the system runs.
 
 **Human–AI decision architectures** come closest of all. HADA wraps both language-model agents and
 legacy algorithms in role-specific stakeholder agents, propagates and versions alignment objectives
@@ -257,6 +261,16 @@ determined rather than accidental [19]. The other argues that the epistemic stat
 validity of decisions require explicit representation, including mechanisms that surface evidence
 which has expired [20].
 
+**Empirical studies of AI system architecture** have begun to characterise design decisions at
+corpus scale. The closest is a protocol-guided, source-grounded study of 70 agent-system projects,
+which identifies recurring design dimensions including safety mechanisms and orchestration, and
+reports that intermediate isolation is common while high-assurance audit is rare [24]. Its unit of
+analysis is the project, read through source code and technical materials, rather than the published
+architecture description read against a rubric, and it does not measure attribution, authority,
+epistemic status or evidence provenance. It is nonetheless the nearest methodological neighbour to
+the corpus study reported here, and Section 6.1 returns to it because one of its findings converges
+with ours from an entirely different direction.
+
 ## 2.1 The boundary of this contribution
 
 Prior work establishes that authority, accountability, provenance, epistemic validity, runtime
@@ -267,6 +281,15 @@ heterogeneous human, AI, and deterministic participants collectively shape a con
 the epistemic status of each contribution, the evidence on which it depends, the authority under
 which it may influence the result, and the containment boundaries through which reasoning reaches
 consequential system state.
+
+One distinction separates this proposal from the largest group of neighbours and is worth stating
+once, plainly, rather than leaving it to be inferred. **Authenticated delegation, runtime governance
+frameworks, five-plane enforcement architectures and stakeholder-agent architectures are all
+mechanisms that prescribe a structure to build and, in most cases, enforce it while the system runs
+[15], [17], [18], [22]. This paper proposes neither a mechanism nor a structure to build. It proposes
+a description convention** — what an architecture description must represent about distributed
+reasoning, for a system decomposed however its designers chose, reviewable before the system runs and
+independent of whatever enforces it afterwards.
 
 We call the architectural representation of these relationships a **reasoning viewpoint**, in the
 established sense of a viewpoint as the conventions governing how a particular concern is framed in a
@@ -602,7 +625,7 @@ published architecture description. The failure is specifically the *answerable-
 answers for the outcome — which Section 5.6 quantifies independently.
 
 One further pattern deserves its own statement because it is the most directly actionable result in
-the paper. **Stratum B carries most of the 2s**: of 11 artifacts scoring R3 = 2, eight are ATRS
+the paper, and to our knowledge this is the first rubric-based coding of the ATRS record corpus. **Stratum B carries most of the 2s**: of 11 artifacts scoring R3 = 2, eight are ATRS
 records; of 16 scoring R4 = 2, eight are. The ATRS schema mandates fields that carry attribution,
 permitted influence, and risk-and-mitigation pairing, and it mandates nothing that carries
 point-in-time capture. The result is a stratum that scores 2 on R1, R3 and R4 almost uniformly and is
