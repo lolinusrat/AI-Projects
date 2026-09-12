@@ -1,0 +1,431 @@
+{
+ "artifact_id": "B-1155",
+ "stratum": "B",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": [
+  "atrs-record.html (GOV.UK ATRS record: DWP Employment and Support Allowance Online Medical Matching, Tier 1 and Tier 2 in full)"
+ ],
+ "focal_decision_path": "A transformer model embeds the medical condition a claimant typed on their digital ESA claim and matches it to the closest condition in the DWP Incapacity Reference Guide; 'the closest match is used to register the claim on the ESA Benefit System by an automated registration solution', after which an agent reviews the case and the ESA award decision is made. (ATRS 3.2, 4.1.1)",
+ "frozen_scores": {
+  "R1": 2,
+  "R2": 1,
+  "R3": 2,
+  "R4": 2,
+  "R5": 1,
+  "RCS": 8
+ },
+ "source_architecture_facts": [
+  {
+   "id": "F1",
+   "fact": "4.1.1: 'The solution receives an API (Application Programming Interface) call with the text condition. With that text the solution calculates the embedding vector and matches the closest conditions on the list provided by business, the highest matching condition code is then returned through the API.'"
+  },
+  {
+   "id": "F2",
+   "fact": "3.2: inputs are 'the medical condition entered by the customer on the digital claim' and 'the medical conditions listed in the DWP's Incapacity Reference Guide (IRG)'. 4.2.6 names the model: 'Transformer.'"
+  },
+  {
+   "id": "F3",
+   "fact": "3.2: 'the closest match is used to register the claim on the ESA Benefit System by an automated registration solution', after which 'the agent performs a case review and a decision is made on the claim and whether ESA should be awarded'."
+  },
+  {
+   "id": "F4",
+   "fact": "3.1: 'Although this solution does not make a decision, it reduces the agent time spent reading the documentation'; 'The decision being made at the point by the system - with the agent overseeing - is whether the claimant is eligible to receive an award of ESA or not'."
+  },
+  {
+   "id": "F5",
+   "fact": "5.2 risks and mitigations: 'RISK: There is a risk that this solution may incorrectly match the customer-provided medical descriptions with the DWP-approved medical terms. MITIGATION: This is mitigated as all agents review the solution output against the application and will correct where incorrectly classified and must approve the suggested output.' Residual stated: 'there is still the potential for both solution and human error to occur and result in an incorrect classification.' Also: 'This reduces the risk of an incorrect classification being recorded.'"
+  },
+  {
+   "id": "F6",
+   "fact": "1.3 Senior responsible owner: 'Deputy Director - Cross Boundary Team, Strategic Delivery Unit'."
+  }
+ ],
+ "view": {
+  "participant": [
+   {
+    "id": "P-owner",
+    "label": "Senior responsible owner — Deputy Director, Cross Boundary Team, Strategic Delivery Unit",
+    "kind": "human",
+    "accountability": "delegated-decision",
+    "identity": "ATRS field 1.3",
+    "source": "F6"
+   },
+   {
+    "id": "P-claimant",
+    "label": "Claimant completing the digital ESA claim",
+    "kind": "human",
+    "accountability": "none",
+    "identity": "'the customer' of ATRS 3.2",
+    "source": "F2"
+   },
+   {
+    "id": "P-model",
+    "label": "Online Medical Matching solution (Transformer embedding + nearest match)",
+    "kind": "model",
+    "accountability": "none",
+    "identity": "the matching solution of 4.1.1 / 4.2.6",
+    "source": "F1,F2"
+   },
+   {
+    "id": "P-agent",
+    "label": "DWP agent performing case review",
+    "kind": "human",
+    "accountability": "operational",
+    "identity": "'all agents' of ATRS 5.2 / 3.2",
+    "source": "F3,F5"
+   },
+   {
+    "id": "P-reg",
+    "label": "Automated registration solution",
+    "kind": "deterministic-service",
+    "accountability": "none",
+    "identity": "the automated registration solution of 3.2",
+    "source": "F3"
+   }
+  ],
+  "contribution": [
+   {
+    "id": "C-typed",
+    "label": "The medical condition as the claimant typed it",
+    "epistemicStatus": "assertion",
+    "validAt": "⊥ABSENT",
+    "revisability": "final-within-decision",
+    "source": "F2"
+   },
+   {
+    "id": "C-irg",
+    "label": "The DWP-approved medical term list (Incapacity Reference Guide)",
+    "epistemicStatus": "constraint",
+    "validAt": "⊥ABSENT",
+    "revisability": "immutable",
+    "source": "F2",
+    "note": "the decisive gap: the IRG is a living reference list and no version is represented, so the term set a given match was made against cannot be established after the fact."
+   },
+   {
+    "id": "C-match",
+    "label": "Highest-matching IRG condition code",
+    "epistemicStatus": "estimate",
+    "confidence": "⊥ABSENT",
+    "validAt": "⊥ABSENT",
+    "revisability": "revisable",
+    "source": "F1",
+    "note": "the solution computes an embedding and takes the CLOSEST match, so a similarity score exists by construction and is never represented."
+   },
+   {
+    "id": "C-agent-review",
+    "label": "Agent's review, correction and approval of the suggested output",
+    "epistemicStatus": "judgment",
+    "validAt": "⊥ABSENT",
+    "revisability": "revisable",
+    "source": "F5"
+   },
+   {
+    "id": "C-award",
+    "label": "Whether the claimant is eligible for an award of ESA",
+    "epistemicStatus": "judgment",
+    "validAt": "⊥ABSENT",
+    "revisability": "final-within-decision",
+    "source": "F3,F4"
+   }
+  ],
+  "evidence": [
+   {
+    "id": "E-claim",
+    "label": "The digital ESA claim as submitted",
+    "provenance": "'entered by the customer on the digital claim' (3.2)",
+    "asAt": "⊥ABSENT",
+    "source": "F2"
+   },
+   {
+    "id": "E-irg",
+    "label": "Incapacity Reference Guide condition list",
+    "provenance": "'the list provided by business' (4.1.1); 'the DWP's Incapacity Reference Guide (IRG)' (3.2)",
+    "asAt": "⊥ABSENT",
+    "source": "F2"
+   }
+  ],
+  "authority": [
+   {
+    "id": "A-model",
+    "label": "The matching solution's authority over the registration",
+    "level": "delegated",
+    "limit": "'Although this solution does not make a decision' — its influence extends to the condition code used for registration and stops short of the eligibility decision",
+    "grantedBy": "⊥ABSENT",
+    "source": "F3,F4"
+   },
+   {
+    "id": "A-agent",
+    "label": "The agent's authority over the classification and the award",
+    "level": "determinative",
+    "limit": "the agent reviews against the application, corrects an incorrect classification, and 'must approve the suggested output'; the award decision is the agent's with the system's support",
+    "grantedBy": "⊥ABSENT",
+    "source": "F4,F5"
+   }
+  ],
+  "containment_boundary": [
+   {
+    "id": "CB-agent",
+    "label": "Mandatory agent review, correction and approval of every output",
+    "kind": "human-approval",
+    "determinism": "accountable-human",
+    "bypassable": "false",
+    "source": "F5",
+    "note": "bypassable=false is carried by 'all agents review' and 'must approve'."
+   }
+  ],
+  "outcome": [
+   {
+    "id": "O-esa",
+    "label": "ESA claim registered and the award decision made",
+    "consequence": "the claim is registered against a medical condition code on the ESA Benefit System, and an ESA award decision follows — a decision about a person's entitlement to social security",
+    "committedTo": "ESA Benefit System (3.2)",
+    "accountableParticipant": "P-owner",
+    "source": "F3,F6"
+   }
+  ],
+  "relations": [
+   {
+    "rel": "produces",
+    "from": "P-claimant",
+    "to": "C-typed"
+   },
+   {
+    "rel": "produces",
+    "from": "P-owner",
+    "to": "C-irg"
+   },
+   {
+    "rel": "produces",
+    "from": "P-model",
+    "to": "C-match"
+   },
+   {
+    "rel": "produces",
+    "from": "P-agent",
+    "to": "C-agent-review"
+   },
+   {
+    "rel": "produces",
+    "from": "P-agent",
+    "to": "C-award"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-match",
+    "to": "E-claim"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-match",
+    "to": "E-irg"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-agent-review",
+    "to": "E-claim"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-award",
+    "to": "E-claim"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-typed",
+    "to": "C-match"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-match",
+    "to": "C-agent-review"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-match",
+    "to": "O-esa"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-agent-review",
+    "to": "C-award"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-award",
+    "to": "O-esa"
+   },
+   {
+    "rel": "constrains",
+    "from": "C-irg",
+    "to": "C-match"
+   },
+   {
+    "rel": "holdsAuthority",
+    "from": "P-model",
+    "to": "A-model"
+   },
+   {
+    "rel": "holdsAuthority",
+    "from": "P-agent",
+    "to": "A-agent"
+   },
+   {
+    "rel": "governs",
+    "from": "A-model",
+    "to": "O-esa"
+   },
+   {
+    "rel": "governs",
+    "from": "A-agent",
+    "to": "O-esa"
+   },
+   {
+    "rel": "governs",
+    "from": "A-agent",
+    "to": "C-match",
+    "note": "licenses the mayOverride edge: A-agent's stated limit is that the agent 'will correct where incorrectly classified and must approve the suggested output' (5.2), so the authority's scope does cover the match itself."
+   },
+   {
+    "rel": "mayOverride",
+    "from": "P-agent",
+    "to": "C-match"
+   },
+   {
+    "rel": "passesThrough",
+    "from": "C-match",
+    "to": "CB-agent"
+   },
+   {
+    "rel": "passesThrough",
+    "from": "C-agent-review",
+    "to": "CB-agent"
+   },
+   {
+    "rel": "passesThrough",
+    "from": "C-award",
+    "to": "CB-agent"
+   }
+  ]
+ },
+ "reconstructed_view_note": "The only view in the sub-study so far to use mayOverride, and the only one where the metamodel's constrains/mayOverride distinction does real work: the IRG CONSTRAINS the match by bounding the permitted set of codes, while the agent OVERRIDES a specific match by correcting it. The spec anticipates exactly this confusion ('Policy constrains; the officer overrides') and this artifact instantiates both halves cleanly. Five participants, five contributions, two evidence items, two authorities, one boundary, one outcome. Conforms on R1, R3 and R4; fails only on time, as B-107 did. Note the consequence class: this is the sub-study's only outcome that decides a person's entitlement to social security.",
+ "mapping": [
+  {
+   "fact": "F1",
+   "carried_by": "P-model; C-match (estimate); reliesOn E-claim, E-irg",
+   "complete": true,
+   "note": "the EMBEDDING VECTOR itself has no home — it is neither Contribution nor Evidence but an intermediate representation. Recorded under Q13."
+  },
+  {
+   "fact": "F2",
+   "carried_by": "P-claimant, C-typed; E-claim.provenance, E-irg.provenance; C-irg (constraint)",
+   "complete": true
+  },
+  {
+   "fact": "F3",
+   "carried_by": "P-reg; C-match contributesTo O-esa; O-esa.committedTo; C-award",
+   "complete": true
+  },
+  {
+   "fact": "F4",
+   "carried_by": "A-model.limit ('does not make a decision'); A-agent.limit",
+   "complete": true
+  },
+  {
+   "fact": "F5",
+   "carried_by": "PARTIALLY — CB-agent carries the control and bypassable=false; the RISK it answers, and the STATED RESIDUAL ('there is still the potential for both solution and human error'), are not carried. See D1-recurrence and D5.",
+   "complete": false
+  },
+  {
+   "fact": "F6",
+   "carried_by": "P-owner; O-esa.accountableParticipant",
+   "complete": true
+  }
+ ],
+ "conformance_expected": "R1 CONFORMS. R2 fails on asAt at both evidence items. R3 CONFORMS. R4 CONFORMS. R5 fails on the evidential path; the authority path is identified.",
+ "facts_not_representable": [
+  {
+   "id": "D1-recurrence-2",
+   "severity": "material",
+   "fact_in_source": "ATRS 5.2 pairs the named risk — 'this solution may incorrectly match the customer-provided medical descriptions with the DWP-approved medical terms' — with the named mitigation, mandatory agent review and approval.",
+   "why_not_representable": "D1, fourth occurrence. ContainmentBoundary cannot record the risk it answers.",
+   "reported_as": "VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2).",
+   "against_author_interest": true
+  },
+  {
+   "id": "D5",
+   "severity": "material, and new",
+   "fact_in_source": "The artifact states the RESIDUAL risk that survives the control: 'there is still the potential for both solution and human error to occur and result in an incorrect classification.' The control is represented as reducing rather than eliminating the failure — 'This reduces the risk of an incorrect classification being recorded.'",
+   "why_not_representable": "ContainmentBoundary.bypassable is a BOOLEAN about whether a path can avoid the control. It has no way to express that a control is crossed and the error survives it. The metamodel's containment semantics are binary — contained or not — and this artifact says, in a mandated field, that containment here is partial and that the human reviewer is themselves a failure source. A view cannot distinguish a boundary that eliminates a failure mode from one that merely reduces it.",
+   "distortion_if_forced": "bypassable=false asserts that everything crosses the control, which is true and which the view therefore reports as full containment — overstating what the artifact claims for itself.",
+   "reported_as": "VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2), and the first one that causes the view to be MORE confident than its source.",
+   "against_author_interest": true,
+   "significance": "D1 says the viewpoint cannot record what a boundary is for; D5 says it cannot record how well the boundary works, including that the accountable human inside it is a named error source. Together they mean the viewpoint's containment element carries structure and no efficacy — and R4 conformance should not be read as a safety claim. This must be stated in the paper."
+  }
+ ],
+ "information_viewpoint_requires_source_lacks": [
+  {
+   "id": "G1",
+   "requires": "Contribution.validAt on C-irg, REQUIRED for a constraint",
+   "source_supplies": "Nothing. The IRG is a living list with no version or as-at.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding.",
+   "corroborates_frozen_coding": "the recorded R2 condition-(c) failure."
+  },
+  {
+   "id": "G2",
+   "requires": "Evidence.asAt on E-claim and E-irg",
+   "source_supplies": "Nothing.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding."
+  },
+  {
+   "id": "G3",
+   "requires": "Contribution.confidence, REQUIRED on the estimate C-match",
+   "source_supplies": "Nothing — and here the absence is pointed, because a nearest-neighbour match over embeddings computes a similarity by construction. The number exists in the implementation and is absent from the architecture description, so nothing represents how close 'closest' was.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding, and the clearest instance in the sub-study of a quantity that must exist and is not represented."
+  },
+  {
+   "id": "G4",
+   "requires": "Authority.grantedBy on both authorities",
+   "source_supplies": "Nothing. FOURTH artifact with grantedBy ⊥ABSENT.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding."
+  },
+  {
+   "id": "G5",
+   "requires": "Retention of what the outcome rested on",
+   "source_supplies": "An indication that the classification is recorded ('This reduces the risk of an incorrect classification being recorded') and nothing about retaining the claimant's original text, the embedding, or the IRG version.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding.",
+   "corroborates_frozen_coding": "R5=1."
+  }
+ ],
+ "extensions_needed": [],
+ "ambiguities": [
+  {
+   "id": "Q12",
+   "question": "Does the match settle the outcome outright, given that an agent must approve?",
+   "readings": [
+    "Yes in part — 'the closest match is used to register the claim on the ESA Benefit System by an automated registration solution', so registration happens on the match alone, before review.",
+    "No — the agent must approve the suggested output and makes the award decision, so nothing is settled without a human."
+   ],
+   "resolved": "Both, at different points: the match determines the REGISTRATION (automated, immediate) and the agent determines the AWARD. Modelled as C-match contributesTo O-esa directly AND through C-agent-review.",
+   "consequence_for_the_viewpoint": "The single Outcome element cannot separate the registration from the award — two state changes at different times under different authorities, collapsed into one node. Modelling them as two Outcomes was the alternative; rejected because §3's focal decision path is singular. Worth recording that the viewpoint's Outcome is coarse where a path commits state more than once."
+  },
+  {
+   "id": "Q13",
+   "question": "Where does the embedding vector go?",
+   "readings": [
+    "It is Evidence — an intermediate representation the match relies on.",
+    "It is a Contribution — a claim produced by the model.",
+    "Nowhere — it is implementation detail beneath the architecture's level."
+   ],
+   "resolved": "Nowhere. The spec's anti-scope says the viewpoint 'does not specify how reasoning is implemented', and an embedding is implementation. Recorded because the same question arose for A-6337's θ (E1) with a different answer — there the parameter identifier was needed for REPLAY, which is a viewpoint concern; here the vector is not.",
+   "consequence_for_the_viewpoint": "None adverse. The anti-scope draws the line correctly in this case, and the contrast with E1 sharpens where the line actually falls."
+  }
+ ],
+ "expressiveness": {
+  "distortions": [
+   "D1-recurrence-2",
+   "D5"
+  ],
+  "extensions": []
+ }
+}

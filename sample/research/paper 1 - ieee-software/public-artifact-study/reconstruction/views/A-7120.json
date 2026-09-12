@@ -1,0 +1,496 @@
+{
+ "artifact_id": "A-7120",
+ "stratum": "A",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": [
+  "article.pdf (ZSM Framework for Autonomous Security Service Level Agreement Life-Cycle Management in B5G Networks, Future Internet 2025, 17, 86, 28 pp)"
+ ],
+ "focal_decision_path": "Machine-learning security mechanisms detect an attack on the 5G core and the intent-driven closed loop mitigates it autonomously — 'a VNF infection caused by a malicious attacker is mitigated without human intervention' — by adapting network-function configurations and versions to preserve the Security Service Level Agreement. (Abstract; reactive closed loop, Figure 6)",
+ "frozen_scores": {
+  "R1": 1,
+  "R2": 1,
+  "R3": 2,
+  "R4": 1,
+  "R5": 0,
+  "RCS": 5
+ },
+ "source_architecture_facts": [
+  {
+   "id": "F1",
+   "fact": "'The SSLA is a formal agreement between a service requester, such as an over-the-top (OTT) or other operator, and the provider. The SSLA is the first intent: it defines security and service level objectives (SSLOs).' (§3)"
+  },
+  {
+   "id": "F2",
+   "fact": "'the agent dynamically adapts the configurations and versions of these NFs based on the policy intent defined by the Security Orchestrator (SO). This dynamic adaptation ensures that the 5G core network operates in compliance with the specified security requirements and service parameters dictated by the SO.' (§4.1.4)"
+  },
+  {
+   "id": "F3",
+   "fact": "Reactive closed loop: 'A vulnerability might be detected during the Analyze step of the closed loop, as shown in steps 1 and 2 in Figure 6. If an available countermeasure is identified, a new MSPL-OP message is generated and sent to the SMD's Security Orchestrator. This orchestrator then checks the resources for availability and adequacy (e.g., in terms of trust), which may lead to a reconfiguration of the already deployed slice. This reconfiguration might involve the removal of a compromised asset whose trust has been reduced as a result of step 2.' (§3.2)"
+  },
+  {
+   "id": "F4",
+   "fact": "'reactive, where machine learning-trained security mechanisms autonomously detect and mitigate novel beyond 5G attacks exploiting open-sourced 5G core threat vectors' (Abstract); 'Machine learning integration, where trained ML models monitor and analyze security aspects.' Named security assets include the Smart Traffic Analyzer (STA), Proof of Transit (PoT), I2NSF agent and the 5G core agent (§3.1)."
+  },
+  {
+   "id": "F5",
+   "fact": "'a VNF infection caused by a malicious attacker is mitigated without human intervention' (§1). The framework aims at 'autonomous governability of cross-domain service networks, taking humans out of the loop', and the abstraction layer exists because 'slicing management through orchestration often relies on human intervention for decision making and responding to context evolution which reduces its effectiveness'."
+  },
+  {
+   "id": "F6",
+   "fact": "'if a vulnerability is identified in any of the images, a more reliable image is on-boarded, with configurations tailored to the image version and the current status of the 5G core.' (§4.1.4)"
+  },
+  {
+   "id": "F7",
+   "fact": "'Once the slice components are prepared, the Security Orchestrator enforces the configurations as explained in Security Assets (Section 4.1). This enforcement process prioritizes dependencies and ensures that the security capabilities' are applied. The SSLA 'is orchestrated, scheduled, and enforced via security policies'; 'Policy Management' is a named ZSM functional module."
+  }
+ ],
+ "view": {
+  "participant": [
+   {
+    "id": "P-requester",
+    "label": "Service requester (OTT or other operator) and provider, as parties to the SSLA",
+    "kind": "human",
+    "accountability": "⊥ABSENT",
+    "identity": "the SSLA's two contracting parties (§3)",
+    "source": "F1",
+    "note": "kind=human is a FORCED TYPING — both parties are organisations, not humans. See distortion D3."
+   },
+   {
+    "id": "P-sta",
+    "label": "ML-trained security mechanism (Smart Traffic Analyzer and related assets)",
+    "kind": "model",
+    "accountability": "none",
+    "identity": "STA / ML security mechanisms (§3.1, §4.1.1)",
+    "source": "F4"
+   },
+   {
+    "id": "P-so",
+    "label": "Security Orchestrator",
+    "kind": "deterministic-service",
+    "accountability": "none",
+    "identity": "SMD Security Orchestrator (§3.2)",
+    "source": "F2,F3,F7"
+   },
+   {
+    "id": "P-agent",
+    "label": "5G core agent",
+    "kind": "deterministic-service",
+    "accountability": "none",
+    "identity": "5G core agent (§4.1.4)",
+    "source": "F2,F6"
+   }
+  ],
+  "contribution": [
+   {
+    "id": "C-sslo",
+    "label": "Security and service level objectives defined by the SSLA",
+    "epistemicStatus": "constraint",
+    "validAt": "⊥ABSENT",
+    "revisability": "immutable",
+    "source": "F1",
+    "note": "validAt is REQUIRED on a constraint — 'the policy version in force' — and no version, edition or effective date is represented for the SSLA anywhere."
+   },
+   {
+    "id": "C-detect",
+    "label": "Anomalous behaviour / VNF infection detected",
+    "epistemicStatus": "estimate",
+    "confidence": "⊥ABSENT",
+    "validAt": "⊥ABSENT",
+    "revisability": "revisable",
+    "source": "F3,F4"
+   },
+   {
+    "id": "C-trust",
+    "label": "Reduced trust score for the compromised asset",
+    "epistemicStatus": "estimate",
+    "confidence": "⊥ABSENT",
+    "validAt": "⊥ABSENT",
+    "revisability": "revisable",
+    "source": "F3"
+   },
+   {
+    "id": "C-counter",
+    "label": "An available countermeasure is identified; MSPL-OP generated",
+    "epistemicStatus": "inference",
+    "confidence": "⊥ABSENT",
+    "validAt": "⊥ABSENT",
+    "revisability": "revisable",
+    "source": "F3"
+   },
+   {
+    "id": "C-policy-intent",
+    "label": "Policy intent defined by the Security Orchestrator",
+    "epistemicStatus": "constraint",
+    "validAt": "⊥ABSENT",
+    "revisability": "immutable",
+    "source": "F2"
+   },
+   {
+    "id": "C-adequacy",
+    "label": "Resource availability and adequacy (including trust) check result",
+    "epistemicStatus": "retrievedFact",
+    "validAt": "⊥ABSENT",
+    "revisability": "final-within-decision",
+    "source": "F3"
+   },
+   {
+    "id": "C-reconfig",
+    "label": "Slice reconfiguration: compromised asset removed, image re-onboarded, NF configurations and versions adapted",
+    "epistemicStatus": "assertion",
+    "validAt": "⊥ABSENT",
+    "revisability": "final-within-decision",
+    "source": "F2,F3,F6"
+   }
+  ],
+  "evidence": [
+   {
+    "id": "E-traffic",
+    "label": "Monitored traffic and security telemetry",
+    "provenance": "Smart Traffic Analyzer and the Monitor step of the closed loop (§3.1, §3.2)",
+    "asAt": "⊥ABSENT",
+    "source": "F4"
+   },
+   {
+    "id": "E-resources",
+    "label": "SMD resource availability and trust state",
+    "provenance": "resources checked by the Security Orchestrator (§3.2)",
+    "asAt": "⊥ABSENT",
+    "source": "F3"
+   },
+   {
+    "id": "E-images",
+    "label": "Network-function images and their versions",
+    "provenance": "on-boarded images at the 5G core agent (§4.1.4)",
+    "asAt": "⊥ABSENT",
+    "source": "F6",
+    "note": "the artifact DOES represent versions here — 'configurations tailored to the image version' — but they are versions of the artefact being DEPLOYED, not of the evidence a detection rested on. Recording them as asAt would be the over-crediting §13.4 exists to prevent."
+   }
+  ],
+  "authority": [
+   {
+    "id": "A-so",
+    "label": "Security Orchestrator's authority over the slice configuration",
+    "level": "binding",
+    "limit": "the SSLOs the SSLA defines — the SO's intent must realise 'the specified security requirements and service parameters', and the SSLA 'is orchestrated, scheduled, and enforced via security policies'",
+    "grantedBy": "the SSLA, a formal agreement between the service requester and the provider (§3)",
+    "source": "F1,F2,F7"
+   },
+   {
+    "id": "A-agent",
+    "label": "5G core agent's delegated authority to adapt NF configurations and versions",
+    "level": "delegated",
+    "limit": "'based on the policy intent defined by the Security Orchestrator (SO)' — the agent may adapt only so as to keep the core 'in compliance with the specified security requirements and service parameters dictated by the SO'",
+    "grantedBy": "P-so",
+    "source": "F2"
+   }
+  ],
+  "containment_boundary": [
+   {
+    "id": "CB-adequacy",
+    "label": "Security Orchestrator's resource availability and adequacy check",
+    "kind": "decision-rule",
+    "determinism": "deterministic",
+    "bypassable": "⊥ABSENT",
+    "source": "F3",
+    "note": "This element is the crux of this reconstruction. By the metamodel's DEFINITION it qualifies — 'a deterministic or accountable control through which specified contributions must pass before they can affect consequential state' — and the countermeasure demonstrably must pass through it before any reconfiguration. By the §10 RUBRIC it scored 1, because the artifact never states that containing an uncertain detection is its role: it checks resources, not the detection. See D4."
+   },
+   {
+    "id": "CB-enforce",
+    "label": "Security-policy enforcement by the Security Orchestrator",
+    "kind": "policy-enforcement",
+    "determinism": "deterministic",
+    "bypassable": "⊥ABSENT",
+    "source": "F7"
+   }
+  ],
+  "outcome": [
+   {
+    "id": "O-mitigation",
+    "label": "Autonomous mitigation executed against the live 5G core",
+    "consequence": "a compromised asset is removed or replaced and the deployed network slice is reconfigured, in production, with no human in the loop",
+    "committedTo": "the deployed 5G core network slice",
+    "accountableParticipant": "⊥ABSENT",
+    "source": "F3,F5"
+   }
+  ],
+  "relations": [
+   {
+    "rel": "produces",
+    "from": "P-requester",
+    "to": "C-sslo"
+   },
+   {
+    "rel": "produces",
+    "from": "P-sta",
+    "to": "C-detect"
+   },
+   {
+    "rel": "produces",
+    "from": "P-sta",
+    "to": "C-trust"
+   },
+   {
+    "rel": "produces",
+    "from": "P-so",
+    "to": "C-counter"
+   },
+   {
+    "rel": "produces",
+    "from": "P-so",
+    "to": "C-policy-intent"
+   },
+   {
+    "rel": "produces",
+    "from": "P-so",
+    "to": "C-adequacy"
+   },
+   {
+    "rel": "produces",
+    "from": "P-agent",
+    "to": "C-reconfig"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-detect",
+    "to": "E-traffic"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-trust",
+    "to": "E-traffic"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-adequacy",
+    "to": "E-resources"
+   },
+   {
+    "rel": "reliesOn",
+    "from": "C-counter",
+    "to": "E-traffic"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-detect",
+    "to": "C-counter"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-trust",
+    "to": "C-counter"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-counter",
+    "to": "C-reconfig"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-adequacy",
+    "to": "C-reconfig"
+   },
+   {
+    "rel": "contributesTo",
+    "from": "C-reconfig",
+    "to": "O-mitigation"
+   },
+   {
+    "rel": "constrains",
+    "from": "C-sslo",
+    "to": "C-policy-intent"
+   },
+   {
+    "rel": "constrains",
+    "from": "C-policy-intent",
+    "to": "C-reconfig"
+   },
+   {
+    "rel": "holdsAuthority",
+    "from": "P-so",
+    "to": "A-so"
+   },
+   {
+    "rel": "holdsAuthority",
+    "from": "P-agent",
+    "to": "A-agent"
+   },
+   {
+    "rel": "governs",
+    "from": "A-so",
+    "to": "O-mitigation"
+   },
+   {
+    "rel": "governs",
+    "from": "A-agent",
+    "to": "C-reconfig"
+   },
+   {
+    "rel": "passesThrough",
+    "from": "C-counter",
+    "to": "CB-adequacy"
+   },
+   {
+    "rel": "passesThrough",
+    "from": "C-detect",
+    "to": "CB-adequacy"
+   },
+   {
+    "rel": "passesThrough",
+    "from": "C-trust",
+    "to": "CB-adequacy"
+   },
+   {
+    "rel": "passesThrough",
+    "from": "C-reconfig",
+    "to": "CB-enforce"
+   }
+  ]
+ },
+ "reconstructed_view_note": "The corpus's clearest two-level delegation chain — SSLA grants the Security Orchestrator, the Orchestrator grants the 5G core agent, and each grant carries a stated limit — sitting on an outcome that reaches production with no accountable participant and nothing retained. Four participants, seven contributions, three evidence items, two authorities, two boundaries, one outcome. The authority path draws completely, which is why the frozen coding gave R3=2. The reconstruction's most important result is not the view itself but two divergences it exposes between the viewpoint's R4/R5 and the §10 rubric's R4/R5 — see D4 and Q8.",
+ "mapping": [
+  {
+   "fact": "F1",
+   "carried_by": "P-requester (kind forced, see D3); C-sslo (constraint); A-so.grantedBy",
+   "complete": false
+  },
+  {
+   "fact": "F2",
+   "carried_by": "P-agent; P-so; A-agent (level=delegated, limit, grantedBy=P-so); C-policy-intent; constrains, holdsAuthority, governs",
+   "complete": true
+  },
+  {
+   "fact": "F3",
+   "carried_by": "C-detect, C-trust, C-counter, C-adequacy; CB-adequacy; E-resources; contributesTo, passesThrough",
+   "complete": true
+  },
+  {
+   "fact": "F4",
+   "carried_by": "P-sta (kind=model); E-traffic (provenance)",
+   "complete": true
+  },
+  {
+   "fact": "F5",
+   "carried_by": "O-mitigation.accountableParticipant = ⊥ABSENT",
+   "complete": true,
+   "note": "carried by the absence, which is what R1's D6 clause is for."
+  },
+  {
+   "fact": "F6",
+   "carried_by": "PARTIALLY — C-reconfig carries the adaptation; the image VERSION has no home, since Evidence.asAt is the wrong semantics for it and there is no deployed-artefact element. Same shape as A-6337's E1.",
+   "complete": false
+  },
+  {
+   "fact": "F7",
+   "carried_by": "CB-enforce (kind=policy-enforcement); A-so.limit",
+   "complete": true
+  }
+ ],
+ "conformance_expected": "R1 fails (accountableParticipant ⊥ABSENT). R2 fails at every evidence item on asAt. R3 CONFORMS. R4 CONFORMS — and this is the finding, since the §10 rubric scored R4=1. R5 fails on the evidential path (validAt/asAt ⊥ABSENT) while the authority path is identified — against a frozen §10 score of R5=0.",
+ "facts_not_representable": [
+  {
+   "id": "D3",
+   "severity": "material",
+   "fact_in_source": "'The SSLA is a formal agreement between a service requester, such as an over-the-top (OTT) or other operator, and the provider.' The parties that set every objective in the architecture are ORGANISATIONS.",
+   "why_not_representable": "Participant.kind is closed over {human, model, deterministic-service, knowledge-source}. An operator company is none of these. But every Contribution must have a producing Participant (R1 is total on Contribution), and the SSLOs are a Contribution, so the organisations must be typed as Participants or the constraint fails for a reason that has nothing to do with the artifact. The metamodel is internally inconsistent on this point: §3.4 Authority.grantedBy explicitly admits 'Participant or organisational body', so organisational bodies can GRANT authority but cannot HOLD participant status or PRODUCE contributions.",
+   "distortion_if_forced": "Recorded here as kind=human, which asserts that an OTT operator is a human being. The alternative — omitting them — would make R1 fail with cause ABSENT and misreport a fact the source states plainly.",
+   "reported_as": "VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2), with an internal-consistency defect attached.",
+   "against_author_interest": true
+  },
+  {
+   "id": "D4",
+   "severity": "material — the sub-study's most consequential finding so far",
+   "fact_in_source": "The Security Orchestrator's resource adequacy check stands on the path and is described only as a resource check: 'This orchestrator then checks the resources for availability and adequacy (e.g., in terms of trust), which may lead to a reconfiguration'. Nothing states that containing an uncertain ML detection is its purpose, and the artifact's stated design intent runs the other way — 'taking humans out of the loop'. A false positive from the ML mechanism reaches network reconfiguration with nothing represented as standing in its way.",
+   "why_not_representable": "The viewpoint's R4 asks only whether a non-deterministic contribution passesThrough SOME ContainmentBoundary. CB-adequacy satisfies the metamodel's definition of a boundary, so the view CONFORMS on R4 — while the §10 rubric, which asks whether the artifact STATES that containment is the control's role, scored R4=1. The viewpoint's conformance check therefore passes an architecture that the rubric marks down, and it passes it for the exact reason D1 identified: ContainmentBoundary has no property recording what the boundary contains or why it is there, so the check cannot ask the discriminating question.",
+   "distortion_if_forced": "None available — the discriminating information has nowhere to go.",
+   "reported_as": "VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2), and the demonstrated CONSEQUENCE of D1 rather than a separate gap. D1 said the property is missing; D4 shows what its absence costs — a false conformance on a live production path with an unsupervised ML detector on it.",
+   "against_author_interest": true,
+   "significance": "This must be reported prominently. It is the first case in the sub-study where the viewpoint would certify an architecture that the study's own instrument identifies as under-represented, and the paper cannot claim the viewpoint captures what R4 measures unless this is stated and the fix is discussed."
+  }
+ ],
+ "information_viewpoint_requires_source_lacks": [
+  {
+   "id": "G1",
+   "requires": "Outcome.accountableParticipant",
+   "source_supplies": "Nothing, deliberately — 'mitigated without human intervention', 'taking humans out of the loop'. All five R1 vocabulary hits were components being 'responsible for' a function, plus MDPI boilerplate.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding.",
+   "corroborates_frozen_coding": "R1=1."
+  },
+  {
+   "id": "G2",
+   "requires": "Evidence.asAt on all three evidence items, and Contribution.validAt throughout",
+   "source_supplies": "Nothing on the focal path. The versions the artifact does carry are deployment artefacts (image versions), not evidence vintages.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding.",
+   "corroborates_frozen_coding": "R2=1 and R5=0."
+  },
+  {
+   "id": "G3",
+   "requires": "Contribution.validAt on C-sslo, REQUIRED for epistemicStatus=constraint ('the policy version in force')",
+   "source_supplies": "Nothing. The SSLA is the root of all authority in this architecture and no version or effective date is represented for it, so the view cannot say which SSLA was in force when a mitigation fired.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding, and a sharp one: the architecture's entire authority chain hangs from an undated document."
+  },
+  {
+   "id": "G4",
+   "requires": "Contribution.confidence, REQUIRED on the two estimates C-detect and C-trust",
+   "source_supplies": "Nothing. An ML detector drives production reconfiguration and its confidence is never represented.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding."
+  },
+  {
+   "id": "G5",
+   "requires": "ContainmentBoundary.bypassable on both boundaries",
+   "source_supplies": "Nothing.",
+   "reported_as": "NOT a viewpoint failure — RQ2 finding."
+  }
+ ],
+ "extensions_needed": [],
+ "ambiguities": [
+  {
+   "id": "Q7",
+   "question": "Should CB-adequacy be drawn at all, given the frozen §10 score of R4=1?",
+   "readings": [
+    "Draw it: the metamodel defines a ContainmentBoundary by what it DOES — a control the contribution must pass through before affecting consequential state — and the adequacy check does exactly that. Faithfulness to the source requires drawing it.",
+    "Omit it: drawing it makes the view conform on R4 where the rubric scored 1, so omitting it would keep the reconstruction consistent with the frozen coding."
+   ],
+   "resolved": "Draw it. Omitting it to protect the coding result would be fitting the reconstruction to the score, which is the opposite of what §11a.2 is for, and §11a.2 explicitly contemplates discrepancies: the frozen score stands and the discrepancy is recorded. The discrepancy IS the finding — see D4.",
+   "consequence_for_the_viewpoint": "Material and adverse. Recorded in full."
+  },
+  {
+   "id": "Q8",
+   "question": "Do the viewpoint's R5 and the §10 rubric's R5 measure the same thing?",
+   "readings": [
+    "Yes — both concern reconstructing what an outcome rested on and who was permitted to reach it.",
+    "No — the §10 rubric asks whether the architecture represents RETENTION ('long after the event', and its coding note requires the artifact to represent what is retained), whereas the viewpoint's R5 is a design-time property of the VIEW: whether the graph carries validAt/asAt values and identifies the governing authority. The spec's anti-scope says so in terms — the viewpoint 'is not a runtime provenance record'."
+   ],
+   "resolved": "No. They measure different things, and A-7120 is the artifact that makes the divergence visible: it retains nothing (frozen R5=0) while its authority path is fully identified, so the viewpoint's R5 authority clause is satisfied on an architecture that could reconstruct nothing after the fact.",
+   "consequence_for_the_viewpoint": "Not a defect — the divergence follows from a deliberate anti-scope decision. But it is a REPORTING obligation of the first order: the paper must not present the corpus R5 result as evidence about the viewpoint's R5 constraint, and must not let a reader infer that an R5-conformant view implies a reconstructable system. Flagged for §14 and §17.",
+   "note": "A-6337 drew the same distinction from the other side, in its own words: the audit trace is 'not merely a log, but a formal representation of the governance-induced decision transformation'."
+  },
+  {
+   "id": "Q9",
+   "question": "Is C-adequacy evidence-dependent (retrievedFact) or an inference?",
+   "readings": [
+    "retrievedFact — the orchestrator looks up resource availability.",
+    "inference — 'adequacy (e.g., in terms of trust)' involves judging sufficiency, not just reading a value."
+   ],
+   "resolved": "retrievedFact, because the source describes a check of availability and adequacy against resources rather than an assessment carrying uncertainty. Recorded because the other reading would add a fourth non-deterministic contribution requiring containment."
+  }
+ ],
+ "expressiveness": {
+  "distortions": [
+   "D3",
+   "D4"
+  ],
+  "extensions": []
+ },
+ "viewpoint_adds_beyond_rubric": [
+  {
+   "id": "V1",
+   "what_the_viewpoint_caught": "R3a fails for three contributions that reach the outcome — C-sslo, C-detect and C-trust — because no represented Authority covers their producers. The ML security mechanism (P-sta) detects the attack, its detection propagates to a production reconfiguration, and NOTHING in the artifact grants it permitted influence over that outcome.",
+   "what_the_rubric_scored": "§10 R3 = 2. The frozen coding credited the delegation chain it found — SSLA defines SSLOs, SO defines policy intent, agent adapts within that intent — and recorded holder, extent and limit for each link.",
+   "why_they_diverge": "The rubric asks whether permitted influence is represented, and answers by inspecting the chain the artifact presents. R3a quantifies UNIVERSALLY over contributions reaching the outcome, so it asks a question the rubric did not: is the DETECTOR's influence authorised? The artifact bounds what the orchestrator and the agent may do, and says nothing about what the ML mechanism is permitted to trigger.",
+   "assessment": "This is the mirror image of D4 and it runs in the viewpoint's favour. On R4 the viewpoint's formalisation is LAXER than the rubric and certifies an under-represented control; on R3 it is STRICTER and exposes an unauthorised participant the rubric's reading passed over. Both must be reported. Neither cancels the other.",
+   "does_not_revise_the_score": "§11a.2 is explicit — the frozen R3=2 stands. This is recorded as a discrepancy, not a correction, and the discrepancy is the result.",
+   "reported_as": "RQ1 evidence that the viewpoint represents something a conventional reading does not — obtained from an independently authored architecture rather than from a case the author wrote, which is the whole point of the sub-study."
+  }
+ ]
+}

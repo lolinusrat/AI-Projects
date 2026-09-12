@@ -1,0 +1,122 @@
+{
+ "artifact_id": "B-107",
+ "stratum": "B",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": ["atrs-record.html (GOV.UK ATRS record: DfE Recruit an Apprentice AI Vacancy Quality Assurance API, Tier 1 and Tier 2 in full)"],
+ "focal_decision_path": "A GPT-4o tool classifies each draft apprenticeship vacancy RED, AMBER or GREEN, and that classification determines whether the vacancy is routed for full manual review, sampled for review, or cleared to publish to Find an Apprenticeship without human review. (ATRS 3.1, 3.2, 4.1.3)",
+ "frozen_scores": {"R1":2,"R2":1,"R3":2,"R4":2,"R5":1,"RCS":8},
+
+ "source_architecture_facts": [
+  {"id":"F1","fact":"4.1.2 inputs: 'The full text of the vacancy (job title, description, requirements, and other fields) | Metadata: Vacancy ID. | Existing QA rules and guidelines (service specification)'."},
+  {"id":"F2","fact":"4.4.1: 'Data is collected by an outer API that is linked to the user submission within Recruit an Apprenticeship (RAA)'; 4.4.1 names the trigger as 'Recruit an Apprenticeship outer API triggered on user submission'. 4.3.6: 'we also provide a lookup of the course code from the course selected by the user to the Learning Aim Reference Service (LARS)'."},
+  {"id":"F3","fact":"4.2.1/4.2.6 name the model as GPT-4o, 'not applying any additional fine-tuning beyond prompting the model/altering the temperature', with alternates under investigation ('GPT4.1, o4-mini')."},
+  {"id":"F4","fact":"3.1: 'the tool applies the risk prioritisation traffic light system to classify vacancies as RED (high risk), AMBER (moderate risk), or GREEN (low risk)'; 'For GREEN and AMBER vacancies, the tool also determines whether the vacancy should be sampled for human review based on agreed sampling rates'; 'while RED vacancies are always routed directly to manual review'."},
+  {"id":"F5","fact":"3.2: 'All RED vacancies, as flagged by the tool using the risk prioritisation traffic light system, are automatically routed for full manual review'. Reviewers 'either: Approve the vacancy and submit it to the Find an Apprenticeship (FAA) system, or Return the vacancy into the process if further changes or corrections are required'."},
+  {"id":"F6","fact":"4.1.3 system-level output includes 'Detected Issues: A detailed list of identified issues, including: Spelling and grammar errors | Textual or factual inconsistencies | Potential discrimination risks' and a 'Sampling recommendation (selected for review or cleared)'."},
+  {"id":"F7","fact":"1.3 Senior responsible owner: 'Deputy Director of the Department for Education Apprenticeship Service'; 1.1 'Department for Education Apprenticeship Service'; 1.2 names the two owning teams."},
+  {"id":"F8","fact":"5.2 risk and mitigation: 'Risk: There is a risk that the model pipeline could fail due to technical issues, which may impact the quality and consistency of the tool's output. Impact: Low. If the pipeline fails, the system will return a NULL result, and in such cases, the draft vacancy will be referred to Arvato for review'; 4.3.5: 'we will default the vacancy to human review'."},
+  {"id":"F9","fact":"4.4.4: 'The outputs of the tool are being stored within a SQL Database within the Department for Education IT estate. Access will be made to authorised users only. The data will be stored in line with Department for Education policy for the Recruit an Apprentice tool'."}
+ ],
+
+ "view": {
+  "participant": [
+   {"id":"P-owner","label":"Senior responsible owner — Deputy Director, DfE Apprenticeship Service","kind":"human","accountability":"delegated-decision","identity":"ATRS field 1.3","source":"F7"},
+   {"id":"P-gpt","label":"Vacancy QA tool (GPT-4o, prompted, no fine-tuning)","kind":"model","accountability":"none","identity":"the RAA AI Vacancy Quality Assurance API (4.2.1)","source":"F3"},
+   {"id":"P-reviewer","label":"Manual reviewer (Arvato)","kind":"human","accountability":"operational","identity":"reviewers of ATRS 3.2 / 5.2","source":"F5,F8"},
+   {"id":"P-api","label":"Recruit an Apprenticeship outer API","kind":"deterministic-service","identity":"RAA outer API (4.4.1)","accountability":"none","source":"F2"},
+   {"id":"P-lars","label":"Learning Aim Reference Service","kind":"knowledge-source","accountability":"none","identity":"LARS (4.3.6)","source":"F2"}
+  ],
+  "contribution": [
+   {"id":"C-qa-rules","label":"Existing QA rules and guidelines (service specification)","epistemicStatus":"constraint","validAt":"⊥ABSENT","revisability":"immutable","source":"F1","note":"the sharpest gap in this view: the rule set is an explicit INPUT (4.1.2) and no version is represented, so which rules a given RED applied cannot be established."},
+   {"id":"C-sampling-rates","label":"Agreed sampling rates","epistemicStatus":"constraint","validAt":"⊥ABSENT","revisability":"immutable","source":"F4"},
+   {"id":"C-classification","label":"RED / AMBER / GREEN risk classification","epistemicStatus":"estimate","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F4"},
+   {"id":"C-issues","label":"Detected issues (spelling/grammar, factual inconsistencies, potential discrimination risks)","epistemicStatus":"inference","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F6"},
+   {"id":"C-sampling","label":"Sampling recommendation (selected for review or cleared)","epistemicStatus":"assertion","validAt":"⊥ABSENT","revisability":"final-within-decision","source":"F4,F6"},
+   {"id":"C-review","label":"Reviewer's approve-or-return judgment","epistemicStatus":"judgment","validAt":"⊥ABSENT","revisability":"revisable","source":"F5"}
+  ],
+  "evidence": [
+   {"id":"E-vacancy","label":"Full vacancy text and metadata (Vacancy ID)","provenance":"'collected by an outer API that is linked to the user submission within Recruit an Apprenticeship (RAA)' (4.4.1)","asAt":"⊥ABSENT","source":"F1,F2"},
+   {"id":"E-lars","label":"Course code looked up from the user's selected course","provenance":"Learning Aim Reference Service (4.3.6)","asAt":"⊥ABSENT","source":"F2"}
+  ],
+  "authority": [
+   {"id":"A-tool","label":"The tool's authority to clear a vacancy without human review","level":"delegated","limit":"it cannot clear a RED — 'RED vacancies are always routed directly to manual review' — and among GREEN and AMBER its clearance holds only for those the sampling rule does not select","grantedBy":"⊥ABSENT","source":"F4,F5"},
+   {"id":"A-reviewer","label":"The reviewer's authority over a routed vacancy","level":"determinative","limit":"approve and submit to FAA, or return the vacancy into the process for changes — the two options are exhaustively stated in 3.2","grantedBy":"⊥ABSENT","source":"F5"}
+  ],
+  "containment_boundary": [
+   {"id":"CB-red","label":"RED routing rule","kind":"decision-rule","determinism":"deterministic","bypassable":"false","source":"F4,F5","note":"bypassable=false is carried by 'always' and 'All RED vacancies ... are automatically routed'."},
+   {"id":"CB-sampling","label":"Risk-based sampling rule for GREEN and AMBER","kind":"decision-rule","determinism":"deterministic","bypassable":"⊥ABSENT","source":"F4"},
+   {"id":"CB-null","label":"Pipeline-failure fallback: NULL result defaults to human review","kind":"decision-rule","determinism":"deterministic","bypassable":"false","source":"F8"},
+   {"id":"CB-review","label":"Full manual review","kind":"human-approval","determinism":"accountable-human","bypassable":"⊥ABSENT","source":"F5"}
+  ],
+  "outcome": [
+   {"id":"O-publish","label":"Vacancy published to Find an Apprenticeship","consequence":"the draft apprenticeship vacancy is published to jobseekers, or returned for correction","committedTo":"Find an Apprenticeship (FAA) system (3.2)","accountableParticipant":"P-owner","source":"F5,F7"}
+  ],
+  "relations": [
+   {"rel":"produces","from":"P-owner","to":"C-qa-rules"},
+   {"rel":"produces","from":"P-owner","to":"C-sampling-rates"},
+   {"rel":"produces","from":"P-gpt","to":"C-classification"},
+   {"rel":"produces","from":"P-gpt","to":"C-issues"},
+   {"rel":"produces","from":"P-gpt","to":"C-sampling"},
+   {"rel":"produces","from":"P-reviewer","to":"C-review"},
+   {"rel":"reliesOn","from":"C-classification","to":"E-vacancy"},
+   {"rel":"reliesOn","from":"C-classification","to":"E-lars"},
+   {"rel":"reliesOn","from":"C-issues","to":"E-vacancy"},
+   {"rel":"reliesOn","from":"C-review","to":"E-vacancy"},
+   {"rel":"contributesTo","from":"C-issues","to":"C-classification"},
+   {"rel":"contributesTo","from":"C-classification","to":"C-sampling"},
+   {"rel":"contributesTo","from":"C-classification","to":"O-publish"},
+   {"rel":"contributesTo","from":"C-sampling","to":"O-publish"},
+   {"rel":"contributesTo","from":"C-review","to":"O-publish"},
+   {"rel":"constrains","from":"C-qa-rules","to":"C-classification"},
+   {"rel":"constrains","from":"C-sampling-rates","to":"C-sampling"},
+   {"rel":"holdsAuthority","from":"P-gpt","to":"A-tool"},
+   {"rel":"holdsAuthority","from":"P-reviewer","to":"A-reviewer"},
+   {"rel":"governs","from":"A-tool","to":"O-publish"},
+   {"rel":"governs","from":"A-reviewer","to":"O-publish"},
+   {"rel":"passesThrough","from":"C-classification","to":"CB-red"},
+   {"rel":"passesThrough","from":"C-classification","to":"CB-sampling"},
+   {"rel":"passesThrough","from":"C-classification","to":"CB-null"},
+   {"rel":"passesThrough","from":"C-issues","to":"CB-red"},
+   {"rel":"passesThrough","from":"C-review","to":"CB-review"}
+  ]
+ },
+
+ "reconstructed_view_note": "The first view in the sub-study to carry an accountable participant on its outcome, and it is not a coincidence: the ATRS schema MANDATES field 1.3 'Senior responsible owner', so R1's second clause — the D6 clause that every Stratum A view has failed — is satisfiable here by template rather than by authorial care. Five participants, six contributions, two evidence items, two authorities, four boundaries, one outcome. The view conforms on R1, R3 and R4 and fails only on the time dimension: no validAt, no asAt, no rule-set version anywhere. That is the Stratum B shape exactly as the frozen coding described it — R1/R3/R4 carried by mandated fields, R5 capped because the schema mandates nothing that carries point-in-time capture.",
+
+ "mapping": [
+  {"fact":"F1","carried_by":"E-vacancy; C-qa-rules (constraint, validAt ⊥ABSENT)","complete":true},
+  {"fact":"F2","carried_by":"P-api, P-lars; E-vacancy.provenance, E-lars.provenance","complete":true},
+  {"fact":"F3","carried_by":"P-gpt (kind=model, identity). The model VERSION and the alternates under investigation have no home — same shape as A-6337 E1.","complete":false},
+  {"fact":"F4","carried_by":"C-classification, C-sampling; A-tool.limit; CB-red, CB-sampling","complete":true},
+  {"fact":"F5","carried_by":"P-reviewer, C-review, A-reviewer.limit, CB-review, O-publish.committedTo","complete":true},
+  {"fact":"F6","carried_by":"C-issues, C-sampling","complete":true},
+  {"fact":"F7","carried_by":"P-owner (accountability=delegated-decision); O-publish.accountableParticipant","complete":true},
+  {"fact":"F8","carried_by":"CB-null (bypassable=false). The RISK/IMPACT pairing that states WHY the fallback exists is not carried — see D1.","complete":false},
+  {"fact":"F9","carried_by":"NOT CARRIED — the viewpoint has no retention element. See Q8 (A-7120) and G3.","complete":false}
+ ],
+
+ "conformance_expected": "R1 CONFORMS. R2 fails on asAt at both evidence items. R3 CONFORMS. R4 CONFORMS. R5 fails on the evidential path (validAt/asAt ⊥ABSENT) while the authority path is identified.",
+
+ "facts_not_representable": [
+  {"id":"D1-recurrence","severity":"material","fact_in_source":"ATRS field 5.2 pairs a named risk with a named mitigation: 'Risk: There is a risk that the model pipeline could fail ... Impact: Low. If the pipeline fails, the system will return a NULL result, and in such cases, the draft vacancy will be referred to Arvato for review.' The same shape recurs at 4.3.5. This pairing is exactly what earned R4=2 under §10 and is, per the frozen coding, the structural reason Stratum B scores R4=2 across all eight records.","why_not_representable":"D1 again: ContainmentBoundary carries kind, determinism and bypassable, and none of them records the risk the boundary answers. CB-null is indistinguishable in the view from any other decision-rule.","distortion_if_forced":"The risk survives only in a free-text note.","reported_as":"VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2) — third independent artifact to press on ContainmentBoundary, and the first to show that the metamodel cannot carry the SCHEMA-MANDATED field that makes the whole Stratum B result what it is.","against_author_interest":true,
+   "significance":"This raises the stakes on D1 considerably. The paper's Stratum B finding is that a mandated risks-and-mitigations field forces representation that vendor architectures leave implicit. The viewpoint cannot represent that field. A reader who accepts the Stratum B finding should ask why the proposed viewpoint omits the element that produced it."}
+ ],
+
+ "information_viewpoint_requires_source_lacks": [
+  {"id":"G1","requires":"Contribution.validAt on C-qa-rules, REQUIRED for a constraint ('the policy version in force')","source_supplies":"Nothing. 'Existing QA rules and guidelines (service specification)' is a named input with no version, edition or date.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"the recorded R2 condition-(c) failure, in the same terms."},
+  {"id":"G2","requires":"Evidence.asAt on E-vacancy and E-lars","source_supplies":"Nothing. The LARS lookup in particular is a reference-data read whose currency is never represented.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R2=1, R5=1."},
+  {"id":"G3","requires":"Reconstruction of the producing state as it stood","source_supplies":"Storage but not state: 4.4.4 says outputs are stored in a SQL database with access control, and nothing says the model version, prompt, temperature or rule set behind a stored classification is captured. 4.2.6 records that alternate models are under investigation, so the model behind a stored RED is genuinely indeterminate after the fact.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R5=1."},
+  {"id":"G4","requires":"Authority.grantedBy on both authorities","source_supplies":"Nothing. The ATRS names an SRO and two owning teams, and never states who granted the tool its clearance authority or the reviewers theirs.","reported_as":"NOT a viewpoint failure — RQ2 finding. THIRD artifact in a row with grantedBy ⊥ABSENT (A-6337 G3, B-107 G4; A-7120 is the only one that states it, via the SSLA). Flagged for the synthesis as a candidate corpus-level pattern."},
+  {"id":"G5","requires":"Contribution.confidence, REQUIRED on the estimate C-classification","source_supplies":"Nothing. A traffic-light class is emitted with no confidence, and the sampling rule that decides human review operates on the class alone."}
+ ],
+
+ "extensions_needed": [],
+
+ "ambiguities": [
+  {"id":"Q10","question":"Is the RED/AMBER/GREEN classification an estimate or an inference?","readings":["estimate — it is explicitly a 'risk prioritisation' output, and risk classes are estimates, which makes confidence REQUIRED and its absence a recorded gap.","inference — it is a categorical label from a prompted LLM with no numeric score, and inference makes confidence optional."],"resolved":"estimate. The artifact calls it risk prioritisation, and choosing inference would make the missing confidence disappear from the record rather than be reported.","consequence_for_the_viewpoint":"The applicability matrix (D5) does real work here — the choice of status determines whether a gap is visible. Worth noting that two architects could differ, and that the more permissive choice is also the one that hides the gap."},
+  {"id":"Q11","question":"Who produces the QA rules and the sampling rates?","readings":["P-owner — the SRO's organisation owns the service specification.","No one representable — the ATRS names them as inputs without naming an author."],"resolved":"P-owner, as the least-strained reading consistent with fields 1.1-1.3. Recorded because it is an inference the source does not quite make, and because R1 is total on Contribution, so leaving them unproduced would fail R1 for a reason the artifact does not deserve.","consequence_for_the_viewpoint":"R1's totality forces the architect to name a producer even where the source names only an input. That pressure is probably healthy, but it is pressure toward asserting something the source does not say, and it should be acknowledged."}
+ ],
+
+ "expressiveness": {"distortions":["D1-recurrence"],"extensions":[]}
+}
