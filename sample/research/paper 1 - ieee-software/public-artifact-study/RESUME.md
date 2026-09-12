@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 11 September 2026 (eighth session: ⭐ §14 ANALYSIS COMPLETE — `ANALYSIS.md`. ⚠ Two results demand attention: the §11.2 coherence classification is DEGENERATE (33/33 Integrated, structurally forced) and R4 is the corpus's STRONGEST criterion at 48%, which narrows the motivating claim. ⚠ New execution defect ED-2: §11 was never executed at coding; executed now, after the freeze. Earlier this session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
+**Last updated: 11 September 2026 (eighth session: ⭐ ALL TEN §14 ITEMS PRODUCED · VENUE CONFIRMED (JSS) · §13.7 PACKAGE ASSEMBLED — only the DOI deposit and the §17 rewrite remain. ⭐ §14 ANALYSIS COMPLETE — `ANALYSIS.md`. ⚠ Two results demand attention: the §11.2 coherence classification is DEGENERATE (33/33 Integrated, structurally forced) and R4 is the corpus's STRONGEST criterion at 48%, which narrows the motivating claim. ⚠ New execution defect ED-2: §11 was never executed at coding; executed now, after the freeze. Earlier this session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -30,6 +30,9 @@ Working venue **JSS** (A-4); final venue decided after results.
 | **Execution defect ED-1 (coding order not randomised across strata)** | `records/execution-defect-ED1-coding-order-2026-09-11.md` |
 | **A-13 reconstruction draw — EXECUTED 11 Sep 2026, the eight are fixed** | `reconstruction/RECONSTRUCTION_SAMPLE.json` |
 | **§14 ANALYSIS (§18 step 11) — 11 Sep 2026** | `ANALYSIS.md` |
+| **§14 item 10 — cross-domain application + consolidated modification log** | `CROSS-DOMAIN-APPLICATION.md` |
+| **VENUE DECISION — JSS confirmed** | `records/VENUE-DECISION-2026-09-11.md` |
+| **§13.7 PACKAGE manifest + deposit checklist** | `PACKAGE.md`, `coding/CODING_SHEET_PUBLISHED.csv` |
 | **§11 locus matrix + coherence (executed late, ED-2)** | `records/LOCUS_AND_COHERENCE.json`, `records/execution-defect-ED2-section-11-not-executed-2026-09-11.md` |
 | **RECONSTRUCTION COMPLETE (§18 step 10) — 11 Sep 2026** | `reconstruction/RECONSTRUCTION_RECORD.md`, `reconstruction/views/*.json`, `reconstruction/RECONSTRUCTION_SUMMARY.json` |
 | Execution record | `records/execution-record-2026-09-06.md` |
@@ -80,32 +83,50 @@ A-13 requires computing it at draw time, which is exactly why. **This was execut
 (`reconstruction/RECONSTRUCTION_SAMPLE.json`, commit `bae943d9`) and the draw's own derivation
 records the same allocation. Nothing further to recompute; do not re-draw.
 
-> ### ▶ NEXT ACTION — **decide the final venue, then §13.7 package; §17 rewrite LAST**
+> ### ▶ NEXT ACTION — **deposit the §13.7 package for a DOI, then §17 rewrite (LAST)**
 >
-> **§18 steps 9, 10 and 11 are all discharged.** Coding frozen; reconstruction complete; **§14
-> analysis complete in `ANALYSIS.md`**, with §11 executed late under ED-2
-> (`records/LOCUS_AND_COHERENCE.json`).
+> **§18 steps 9–12 are discharged.** Coding frozen · reconstruction complete · §14 analysis complete
+> (all ten items) · **venue confirmed: JSS** (`records/VENUE-DECISION-2026-09-11.md`) · §13.7 package
+> assembled and verified (`PACKAGE.md`).
 >
-> **Read `ANALYSIS.md` §"What this analysis supports, and what it does not" before writing a word of
-> the manuscript.** Two findings change the argument:
+> **1. Deposit (the only mechanical step left).** `PACKAGE.md` has the checklist. Pre-flight already
+> run: **no quarantined rater file anywhere in the tree**, 2 `__pycache__` dirs to strip. Still to do:
+> copy protocol v3.7 **and superseded v1–v3.6** into the package root (§13.7 names the protocol as
+> package content), deposit, get the DOI, record it back into `RESUME.md` and `PACKAGE.md`.
 >
-> 1. **R4 is the corpus's STRONGEST criterion — 48% fully explicit.** It is NOT true on this
->    evidence that containment is rarely represented. The defensible claim is about its
->    **unevenness** (8/8 Stratum B, 6/12 A, 2/12 C, 0/1 D), not its absence. §15.3 forbids
->    reinterpreting this as support; the claim gets narrowed.
-> 2. **The coherence classification is degenerate — 33/33 Integrated — and could not have returned
->    anything else.** §3's depth-1 boundary excludes, by construction, exactly the traversal §11.2
->    rule 2 tests for. Report the distribution, the degeneracy and the cause. **RQ3 is carried by
->    the locus matrix**, which is not degenerate: mean 1.94 loci per criterion-instance, 72%
->    spanning ≥2, every artifact ≥2, and several concern×locus cells empty by pattern.
+> **2. Then §17 — and only then (§18 step 13).** Restructure out of IEEE Software magazine geometry
+> into Introduction / Related Work / Reasoning Viewpoint / Study Design / Results / Discussion /
+> Threats / Conclusion.
 >
-> **Still outstanding before the manuscript:**
-> - **§14 item 10** — the C2/C3/C4 cross-domain account and modification-log summary. Lives in the
->   manuscript, not here; **not produced by this analysis**.
-> - **§16** must report **ED-1** (coding order) and **ED-2** (§11 executed late) in their own right.
-> - **Venue decision** (§18 step 11), then the **§13.7 package**, then — **only then** — §17.
+> **Carry into the rewrite — these are obligations, not options:**
+> - **Per-criterion profiles lead; no aggregate leads** (§10).
+> - **R4 is the corpus's STRONGEST criterion (48%).** The containment claim is NARROWED to
+>   unevenness, not absence. R1 never scores 0, so that claim narrows to answerability for the
+>   OUTCOME. §15.3 forbids reinterpreting either as support.
+> - **The coherence measure is degenerate (33/33 Integrated) and could not have been otherwise.**
+>   Report it with its cause. **RQ3 is carried by the locus matrix.**
+> - **§16 must report ED-1 and ED-2 in their own right**, not folded into the single-coder limitation.
+> - **The sensitivity analysis has an empty input** — say so and say why.
+> - **Never present R4 conformance as a containment/safety claim**; **never present the corpus R5
+>   result as evidence about the viewpoint's R5** (they measure different things).
+> - **`ContainmentBoundary` is the metamodel's weakest element** — 4 of 10 distinct gaps, 8
+>   occurrences, found independently by a constructed case and seven real architectures. **Discussion,
+>   not Threats.**
+> - **Conformance and fidelity come apart in BOTH directions** (C3 §1.4 and the reconstruction).
+>   Both belong in Threats.
+> - **No reliability figure anywhere** (A-7 removed §13.2).
 >
-> **❗ There is NO washout recode** (A-7 removed §13.2). No reliability claim is made anywhere.
+> **Membership, scores, venue and package are settled** absent an independently demonstrated defect
+> recorded with advance scoping under §19.
+
+### ✔ Venue — **JSS confirmed 11 Sep 2026** (`records/VENUE-DECISION-2026-09-11.md`)
+
+A-4 set JSS before the §6 searches and the results give no reason to move. No page limit, so the
+disclosures this study owes — ED-1, ED-2, the degenerate coherence measure, the narrowed containment
+claim, the both-directions conformance/fidelity finding — have room; a page-limited venue would
+squeeze exactly them. Moving venue after seeing results would also look like venue-shopping, which
+pre-registering the venue was meant to foreclose. **Accepted cost: JSS review is slow**, against a
+stated objective of publishing fast. Reversible, but deliberately.
 
 ### ⚠ Execution defect ED-2 — §11 was never executed at coding (`records/execution-defect-ED2-section-11-not-executed-2026-09-11.md`)
 
