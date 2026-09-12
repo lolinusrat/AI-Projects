@@ -140,7 +140,19 @@ Verified before archiving: **0 missing files, 0 hash or size mismatches** agains
 and `corpus-removed/` contain manifests only (**42 corpus manifests**); all **10 protocol versions**
 present; no macOS AppleDouble or `.DS_Store` junk.
 
-Rebuild at any time from the working tree — the build is deterministic:
+### ⛔ FROZEN — do not rebuild this archive
+
+**Author's direction, 12 September 2026: do not modify or rebuild the archive.** The verification
+above is the record, and the SHA-256 is now the authoritative identifier of the deposited artifact.
+
+This matters more than it looks: **a rebuild would change the hash even with byte-identical
+content**, because gzip stores a timestamp and tar stores per-file mtimes. Re-running the build to
+"check" it would silently invalidate every reference to
+`63ca88aa29d199d7760ecbfaece590c3cc55f6a76bad3fb71bacc3bc7e2bc2be`, including the one that will
+appear in the manuscript's reproducibility statement.
+
+The command below is recorded so a third party can verify the deposit's **contents** are
+reproducible from the working tree. It is **not** an instruction to regenerate the deposited file.
 
 ```
 python3 build_deposit.py /tmp/deposit-stage
@@ -155,7 +167,21 @@ COPYFILE_DISABLE=1 tar -czf deposit.tar.gz -C /tmp deposit-stage
 - [x] Confirm no quarantined rater response file is present anywhere in the tree — **done, clean**.
 - [x] **Deposit scope decided and frozen** — see above; built by `build_deposit.py`.
 - [x] Run `build_deposit.py` and archive the output — **done**, details above.
-- [ ] Upload the archive to Zenodo (**requires the author — no browser/credentials available here**).
+- [ ] **Upload the archive to Zenodo — author's task.** No browser or Zenodo credential is available
+      to the Claude Code session; it has filesystem access only.
+- [ ] Return the **DOI** (and the final Zenodo record title, if changed) — then it gets recorded in
+      `PACKAGE.md` and `RESUME.md` and used consistently in the manuscript and reproducibility
+      statement.
+
+## DOI
+
+**Not yet minted.** Record here on return:
+
+| | |
+|---|---|
+| DOI | _pending_ |
+| Zenodo record title | _pending_ |
+| Deposited archive | `paper1-public-artifact-study-deposit-20260912.tar.gz`, sha256 `63ca88aa…7eae403` → see above for the full hash |
 - [ ] Use the deposit description above, including the accurate hash claim.
 - [ ] Deposit (Zenodo or institutional repository), obtain DOI.
 - [ ] Cite the DOI in the manuscript, per §13.7.

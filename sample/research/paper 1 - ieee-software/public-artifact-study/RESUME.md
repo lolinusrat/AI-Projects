@@ -92,6 +92,9 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 > **Path:** deposit package → obtain DOI → freeze and cite the deposited package → **§17 rewrite** →
 > submission checks → JSS submission.
 >
+> **⛔ The archive is FROZEN — do not rebuild it.** A rebuild changes the hash even with identical
+> content (gzip timestamp, tar mtimes), which would invalidate the sha256 the manuscript will cite.
+>
 > **Deposit archive is BUILT and verified:**
 > `paper1-public-artifact-study-deposit-20260912.tar.gz`, **19.4 MB**, sha256
 > `63ca88aa29d199d7760ecbfaece590c3cc55f6a76bad3fb71bacc3bc7e2bc2be`, 226 files, root
@@ -124,9 +127,15 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 **RQ1 must be framed as: _structural expressiveness held; descriptive richness did not._** The
 structural vocabulary generalised; several **element specifications require enrichment**.
 
-> **Use this formulation, and not a looser one:** "No evaluated case required extension of the
-> metamodel's element or relation vocabulary, so the pre-specified structural disconfirmation
-> condition was not met." **Then immediately report the ten gaps.**
+>  **Use this sentence (author's wording, preserved verbatim for the rewrite):**
+>
+> > **No evaluated case required a new metamodel element or relation; therefore, the pre-specified
+> > structural disconfirmation condition was not met. However, ten distinct representational gaps
+> > across eleven cases show that structural coverage does not imply representational completeness.**
+>
+> That is the posture for JSS: **neither "validated" nor a failed metamodel — structural generality
+> accompanied by empirically exposed limitations**, with the Containment Paradox as the clearest
+> design implication.
 >
 > ❌ **Never write that the metamodel is "validated" or "complete."** Ten distinct gaps across eleven
 > cases — five found only through independently authored architectures — rule that out. Turning "no
