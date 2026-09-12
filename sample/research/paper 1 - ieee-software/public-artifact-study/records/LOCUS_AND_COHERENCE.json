@@ -1,0 +1,1159 @@
+{
+ "record": "§11 locus matrix and coherence classification — executed 11 September 2026",
+ "executed_late": "YES — see records/execution-defect-ED2-section-11-not-executed-2026-09-11.md. §11 was skipped during §18 step 8 and is executed here, after the coding freeze, to unblock §18 step 11.",
+ "constraints_observed": [
+  "No score was changed. records/CODING_FROZEN.json stands (sheet sha256 70f1a94b..., score digest 419f6d80...).",
+  "Loci were assigned from the FROZEN evidence text only, which already names the document/section for every judgment, so every assignment is auditable against material fixed before the assignment was made.",
+  "Completeness verified mechanically: all 147 criterion-instances scoring 1 or 2 carry loci; none of the 18 zeros carries one."
+ ],
+ "residual_cost_stated": "§11 executed after the scores are known is not equivalent to §11 executed during coding. §16 must report ED-2 alongside ED-1.",
+ "loci_legend": {
+  "L1": "Architecture view",
+  "L2": "Data / interface specification",
+  "L3": "Security / policy",
+  "L4": "Governance / risk",
+  "L5": "Business / process",
+  "L6": "Audit / operations"
+ },
+ "per_artifact_loci": {
+  "A-2515": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R4": [
+    "L1",
+    "L5"
+   ],
+   "R5": [
+    "L4",
+    "L6"
+   ]
+  },
+  "A-7120": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ]
+  },
+  "A-7778": {
+   "R1": [
+    "L1",
+    "L4",
+    "L5",
+    "L6"
+   ],
+   "R2": [
+    "L1",
+    "L2",
+    "L6"
+   ],
+   "R3": [
+    "L4",
+    "L5"
+   ],
+   "R4": [
+    "L1",
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L2",
+    "L4",
+    "L6"
+   ]
+  },
+  "A-7858": {
+   "R1": [
+    "L1",
+    "L6"
+   ],
+   "R2": [
+    "L2",
+    "L6"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ],
+   "R5": [
+    "L6"
+   ]
+  },
+  "A-8393": {
+   "R1": [
+    "L1",
+    "L4"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L1",
+    "L4"
+   ],
+   "R4": [
+    "L1",
+    "L4"
+   ]
+  },
+  "A-6337": {
+   "R1": [
+    "L1",
+    "L6"
+   ],
+   "R2": [
+    "L2",
+    "L6"
+   ],
+   "R3": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ],
+   "R5": [
+    "L2",
+    "L6"
+   ]
+  },
+  "A-6889": {
+   "R1": [
+    "L1",
+    "L6"
+   ],
+   "R2": [
+    "L2",
+    "L6"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ],
+   "R5": [
+    "L2",
+    "L6"
+   ]
+  },
+  "A-8171": {
+   "R1": [
+    "L1",
+    "L2"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ]
+  },
+  "A-32": {
+   "R1": [
+    "L1",
+    "L2"
+   ],
+   "R2": [
+    "L1",
+    "L2",
+    "L6"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ],
+   "R5": [
+    "L2",
+    "L6"
+   ]
+  },
+  "A-033": {
+   "R1": [
+    "L1",
+    "L4",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2",
+    "L4",
+    "L6"
+   ],
+   "R3": [
+    "L1",
+    "L3"
+   ],
+   "R4": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "R5": [
+    "L2",
+    "L4",
+    "L6"
+   ]
+  },
+  "A-091": {
+   "R1": [
+    "L1",
+    "L2"
+   ],
+   "R2": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R3": [
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "R4": [
+    "L1",
+    "L3",
+    "L5"
+   ],
+   "R5": [
+    "L2",
+    "L4",
+    "L6"
+   ]
+  },
+  "A-1804": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L1",
+    "L3",
+    "L5"
+   ],
+   "R4": [
+    "L1",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L1",
+    "L2"
+   ]
+  },
+  "B-107": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3",
+    "L5"
+   ],
+   "R4": [
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L5",
+    "L6"
+   ]
+  },
+  "B-1155": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L5"
+   ],
+   "R4": [
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L5",
+    "L6"
+   ]
+  },
+  "B-1898": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L5"
+   ],
+   "R4": [
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L5",
+    "L6"
+   ]
+  },
+  "B-1915": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L2",
+    "L4"
+   ],
+   "R3": [
+    "L5"
+   ],
+   "R4": [
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L2",
+    "L5"
+   ]
+  },
+  "B-2007": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L5"
+   ],
+   "R4": [
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L2",
+    "L4",
+    "L5"
+   ]
+  },
+  "B-2052": {
+   "R1": [
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L5"
+   ],
+   "R4": [
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L5"
+   ]
+  },
+  "B-2179": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R3": [
+    "L3",
+    "L5"
+   ],
+   "R4": [
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L1",
+    "L5",
+    "L6"
+   ]
+  },
+  "B-2224": {
+   "R1": [
+    "L1",
+    "L2",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L5"
+   ],
+   "R4": [
+    "L4",
+    "L5"
+   ],
+   "R5": [
+    "L2",
+    "L5"
+   ]
+  },
+  "C-022": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3",
+    "L5"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ]
+  },
+  "C-027": {
+   "R1": [
+    "L1",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R4": [
+    "L3"
+   ],
+   "R5": [
+    "L6"
+   ]
+  },
+  "C-070": {
+   "R1": [
+    "L1",
+    "L5"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R4": [
+    "L1"
+   ],
+   "R5": [
+    "L2",
+    "L6"
+   ]
+  },
+  "C-395": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ]
+  },
+  "C-400": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R4": [
+    "L3"
+   ]
+  },
+  "C-101": {
+   "R1": [
+    "L1",
+    "L2"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ]
+  },
+  "C-445": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R4": [
+    "L1",
+    "L5"
+   ]
+  },
+  "C-706": {
+   "R1": [
+    "L1",
+    "L3"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R4": [
+    "L1",
+    "L3"
+   ],
+   "R5": [
+    "L2",
+    "L6"
+   ]
+  },
+  "C-766": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R5": [
+    "L2"
+   ]
+  },
+  "C-464": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3",
+    "L4"
+   ],
+   "R4": [
+    "L5"
+   ],
+   "R5": [
+    "L2"
+   ]
+  },
+  "C-009": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R5": [
+    "L2"
+   ]
+  },
+  "C-628": {
+   "R1": [
+    "L1"
+   ],
+   "R2": [
+    "L1",
+    "L4"
+   ],
+   "R3": [
+    "L1"
+   ],
+   "R4": [
+    "L1"
+   ],
+   "R5": [
+    "L6"
+   ]
+  },
+  "D-356": {
+   "R1": [
+    "L1",
+    "L2"
+   ],
+   "R2": [
+    "L1",
+    "L2"
+   ],
+   "R3": [
+    "L3"
+   ],
+   "R5": [
+    "L6"
+   ]
+  }
+ },
+ "locus_matrix": {
+  "R1": {
+   "n": 33,
+   "counts": {
+    "L1": 32,
+    "L5": 13,
+    "L2": 13,
+    "L3": 1,
+    "L4": 3,
+    "L6": 4
+   }
+  },
+  "R2": {
+   "n": 33,
+   "counts": {
+    "L1": 29,
+    "L2": 32,
+    "L4": 3,
+    "L5": 2,
+    "L6": 6
+   }
+  },
+  "R3": {
+   "n": 28,
+   "counts": {
+    "L3": 19,
+    "L5": 13,
+    "L4": 6,
+    "L1": 5
+   }
+  },
+  "R4": {
+   "n": 28,
+   "counts": {
+    "L1": 17,
+    "L3": 14,
+    "L5": 14,
+    "L4": 12
+   }
+  },
+  "R5": {
+   "n": 25,
+   "counts": {
+    "L6": 17,
+    "L2": 15,
+    "L5": 8,
+    "L4": 5,
+    "L1": 2
+   }
+  }
+ },
+ "coherence": {
+  "C-022": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L5"
+   ]
+  },
+  "C-027": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L5",
+    "L6"
+   ]
+  },
+  "C-070": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L5",
+    "L6"
+   ]
+  },
+  "C-395": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "C-400": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "C-101": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "C-445": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L2",
+    "L5"
+   ]
+  },
+  "C-706": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L6"
+   ]
+  },
+  "C-766": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 2,
+   "loci": [
+    "L1",
+    "L2"
+   ]
+  },
+  "C-464": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ]
+  },
+  "C-009": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "C-628": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L4",
+    "L6"
+   ]
+  },
+  "B-107": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 6,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "B-1155": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "B-1898": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "B-1915": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L4",
+    "L5"
+   ]
+  },
+  "B-2007": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L4",
+    "L5"
+   ]
+  },
+  "B-2052": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L4",
+    "L5"
+   ]
+  },
+  "B-2179": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 6,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "B-2224": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L4",
+    "L5"
+   ]
+  },
+  "D-356": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "a set explicitly presented as one architecture description; no traversal to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L6"
+   ]
+  },
+  "A-2515": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 6,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "A-7120": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ]
+  },
+  "A-7778": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "A-7858": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L6"
+   ]
+  },
+  "A-8393": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L2",
+    "L4"
+   ]
+  },
+  "A-6337": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L6"
+   ]
+  },
+  "A-6889": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L6"
+   ]
+  },
+  "A-8171": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 3,
+   "loci": [
+    "L1",
+    "L2",
+    "L3"
+   ]
+  },
+  "A-32": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 4,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L6"
+   ]
+  },
+  "A-033": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 6,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "A-091": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 6,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "A-1804": {
+   "class": "Integrated",
+   "rule": 2,
+   "why": "single document; all criteria scoring >=1 recoverable without traversing to a differently-purposed artifact",
+   "distinct_loci": 5,
+   "loci": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ]
+  }
+ },
+ "coherence_result": {
+  "distribution": {
+   "Integrated": 33,
+   "Linked": 0,
+   "Fragmented": 0,
+   "Absent/insufficient": 0
+  },
+  "degenerate": true,
+  "why_degenerate": "§11.2's rules are applied in order and rule 2 is a TRAVERSAL test — 'all criteria scoring >= 1 are recoverable from one coherent architecture representation: a single document or a set explicitly presented as one architecture description, WITHOUT THE READER TRAVERSING TO A DIFFERENTLY-PURPOSED ARTIFACT'. Rules 3 and 4, which key on locus count, are only reached if rule 2 fails. But §3's boundary rule admits the primary document plus depth-1 links that are part of the SAME architecture description, and explicitly EXCLUDES differently-purposed material ('Do not include: depth-2 links; general product documentation not presented as the architecture; marketing pages; API reference material'). So the boundary rule removes, by construction, exactly the traversal that rule 2 tests for. No artifact in this corpus could have been classified Linked or Fragmented, whatever its content.",
+  "this_is_a_structural_interaction_between_two_frozen_rules": "§3's depth-1 boundary and §11.2's rule 2. Neither is wrong on its own; together they make the coherence measure unable to vary on this corpus.",
+  "consequence_under_§15.3": "§15.3 states that high integration NARROWS or DISCONFIRMS the motivating claim and is never reinterpreted as support. Taken at face value, 33/33 Integrated would do exactly that. But the measure did not fail to detect fragmentation — it was incapable of detecting it, so it is uninformative rather than disconfirming. The paper must report the distribution, report that it is degenerate, and report WHY, rather than either (a) presenting 33/33 Integrated as a finding about architectures or (b) quietly dropping §14 item 4.",
+  "what_carries_RQ3_instead": "§14 item 5, the locus matrix — which the protocol already calls 'the quantitative form of the paper's central claim that these concerns live in different places'. It is not degenerate and it is reported in full."
+ },
+ "locus_dispersion_result": {
+  "criterion_instances": 147,
+  "locus_assignments": 285,
+  "mean_loci_per_criterion_instance": 1.94,
+  "criterion_instances_spanning_2_or_more_loci": "106 of 147 (72%)",
+  "artifacts_by_distinct_loci": {
+   "2": 1,
+   "3": 8,
+   "4": 10,
+   "5": 9,
+   "6": 5
+  },
+  "every_artifact_spans_at_least_2_loci": true,
+  "artifacts_spanning_4_or_more_loci": 24,
+  "per_criterion_signature": {
+   "R1": "L1 32/33 — attribution lives in the architecture view, almost universally",
+   "R2": "L2 32/33 and L1 29/33 — evidence identification lives in the data/interface specification and the architecture view; ZERO in security/policy",
+   "R3": "L3 19/28, L5 13/28 — authority lives in security/policy and business/process; ZERO in the data/interface specification",
+   "R4": "L1 17, L5 14, L3 14, L4 12 of 28 — containment is the most dispersed criterion, spread across four loci with no dominant home",
+   "R5": "L6 17/25, L2 15/25 — reconstruction lives in audit/operations and the data specification; ZERO in security/policy"
+  },
+  "reading": "The five concerns have DIFFERENT locus signatures, and two pairs are disjoint: R2 never appears in security/policy while R3 never appears in the data specification; R5 never appears in security/policy while R3 never appears in audit/operations. A reader assembling an account of how a consequential AI decision is governed must visit different kinds of material for each concern, and no single locus carries more than two of the five."
+ }
+}

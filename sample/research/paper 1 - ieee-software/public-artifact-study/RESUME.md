@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 11 September 2026 (eighth session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
+**Last updated: 11 September 2026 (eighth session: ⭐ §14 ANALYSIS COMPLETE — `ANALYSIS.md`. ⚠ Two results demand attention: the §11.2 coherence classification is DEGENERATE (33/33 Integrated, structurally forced) and R4 is the corpus's STRONGEST criterion at 48%, which narrows the motivating claim. ⚠ New execution defect ED-2: §11 was never executed at coding; executed now, after the freeze. Earlier this session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -29,6 +29,8 @@ Working venue **JSS** (A-4); final venue decided after results.
 | **CODING FROZEN (§18 step 9) — 11 Sep 2026** | `records/CODING_FROZEN.json` — the 33 frozen scores, integrity digests, descriptives, and the controls discharged |
 | **Execution defect ED-1 (coding order not randomised across strata)** | `records/execution-defect-ED1-coding-order-2026-09-11.md` |
 | **A-13 reconstruction draw — EXECUTED 11 Sep 2026, the eight are fixed** | `reconstruction/RECONSTRUCTION_SAMPLE.json` |
+| **§14 ANALYSIS (§18 step 11) — 11 Sep 2026** | `ANALYSIS.md` |
+| **§11 locus matrix + coherence (executed late, ED-2)** | `records/LOCUS_AND_COHERENCE.json`, `records/execution-defect-ED2-section-11-not-executed-2026-09-11.md` |
 | **RECONSTRUCTION COMPLETE (§18 step 10) — 11 Sep 2026** | `reconstruction/RECONSTRUCTION_RECORD.md`, `reconstruction/views/*.json`, `reconstruction/RECONSTRUCTION_SUMMARY.json` |
 | Execution record | `records/execution-record-2026-09-06.md` |
 | A-12 position mapping | `records/A12-position-mapping.json` (old→new positions) |
@@ -78,69 +80,47 @@ A-13 requires computing it at draw time, which is exactly why. **This was execut
 (`reconstruction/RECONSTRUCTION_SAMPLE.json`, commit `bae943d9`) and the draw's own derivation
 records the same allocation. Nothing further to recompute; do not re-draw.
 
-> ### ▶ NEXT ACTION — **§18 step 11: analyse per §14 under §15, then decide the venue**
+> ### ▶ NEXT ACTION — **decide the final venue, then §13.7 package; §17 rewrite LAST**
 >
-> **Steps 9 and 10 are both discharged.** Coding frozen (`records/CODING_FROZEN.json`); the
-> reconstruction sub-study complete (`reconstruction/RECONSTRUCTION_RECORD.md`, eight views in
-> `reconstruction/views/`, machine summary in `RECONSTRUCTION_SUMMARY.json`).
+> **§18 steps 9, 10 and 11 are all discharged.** Coding frozen; reconstruction complete; **§14
+> analysis complete in `ANALYSIS.md`**, with §11 executed late under ED-2
+> (`records/LOCUS_AND_COHERENCE.json`).
 >
-> **Carry these into §14/§15 — they are obligations, not options:**
-> 1. **Per-criterion profiles lead; no aggregate leads the results** (§10). The final table is in
->    "Final descriptives" below.
-> 2. **§12.1's sensitivity analysis has an EMPTY input** — zero AMBIGUOUS artifacts. Say so and say why.
-> 3. **ED-1 must be reported in §16 in its own right**, and §15 must not present the between-stratum
->    comparison without it. The within-stratum drift diagnostic is available and is NOT a repair.
-> 4. **Never present R4 conformance as a containment or safety claim** (reconstruction D4, D5, D6).
-> 5. **Never present the corpus R5 result as evidence about the viewpoint's R5** — they measure
->    different things (reconstruction Q8). The rubric asks about retention; the viewpoint's R5 is a
->    design-time graph property, by its own anti-scope.
-> 6. **Report all ten expressiveness failures and both extensions.** §11a.3 committed to this in
->    advance and it is the sub-study's only route to disconfirming RQ1.
+> **Read `ANALYSIS.md` §"What this analysis supports, and what it does not" before writing a word of
+> the manuscript.** Two findings change the argument:
 >
-> **Then:** decide the final venue → publish the §13.7 package → and **only then** restructure the
-> manuscript per §17.
+> 1. **R4 is the corpus's STRONGEST criterion — 48% fully explicit.** It is NOT true on this
+>    evidence that containment is rarely represented. The defensible claim is about its
+>    **unevenness** (8/8 Stratum B, 6/12 A, 2/12 C, 0/1 D), not its absence. §15.3 forbids
+>    reinterpreting this as support; the claim gets narrowed.
+> 2. **The coherence classification is degenerate — 33/33 Integrated — and could not have returned
+>    anything else.** §3's depth-1 boundary excludes, by construction, exactly the traversal §11.2
+>    rule 2 tests for. Report the distribution, the degeneracy and the cause. **RQ3 is carried by
+>    the locus matrix**, which is not degenerate: mean 1.94 loci per criterion-instance, 72%
+>    spanning ≥2, every artifact ≥2, and several concern×locus cells empty by pattern.
 >
-> **❗ There is NO washout recode.** Amendment A-7 removed §13.2 and struck the step from §18. No
-> intra-rater or inter-rater reliability claim is made anywhere in this study.
+> **Still outstanding before the manuscript:**
+> - **§14 item 10** — the C2/C3/C4 cross-domain account and modification-log summary. Lives in the
+>   manuscript, not here; **not produced by this analysis**.
+> - **§16** must report **ED-1** (coding order) and **ED-2** (§11 executed late) in their own right.
+> - **Venue decision** (§18 step 11), then the **§13.7 package**, then — **only then** — §17.
 >
-> **Membership and scores are both final** absent an independently demonstrated validity defect,
-> recorded with advance scoping under §19.
+> **❗ There is NO washout recode** (A-7 removed §13.2). No reliability claim is made anywhere.
 
-### ▶ Reconstruction sub-study — **COMPLETE**, `reconstruction/RECONSTRUCTION_RECORD.md`
+### ⚠ Execution defect ED-2 — §11 was never executed at coding (`records/execution-defect-ED2-section-11-not-executed-2026-09-11.md`)
 
-Eight artifacts, drawn before coding, reconstructed after the coding freeze. **No frozen score was
-revised**; discrepancies are recorded, as §11a.2 requires, and they proved the most informative part.
+§18 step 8 says "Code per **§10–§12**". Only §10 was executed. The **locus matrix (§11.1)** and the
+**coherence classification (§11.2)** were skipped entirely and the omission survived the coding
+freeze, because the freeze checked the scores it was freezing rather than all of what step 8 owed.
+§14 items 4 and 5 — the RQ3 headline and "the quantitative form of the paper's central claim" —
+were therefore unproducible, and **step 11 was blocked**.
 
-| Artifact | Frozen R1–R5 | Viewpoint conformance (R1 R2 R3 R4 R5) |
-|---|---|---|
-| A-2515 | 1 1 1 2 1 | ✗ ✗ ✗ **✓** ✗ |
-| A-6337 | 1 1 2 2 2 | ✗ ✗ **✓ ✓ ✓** |
-| A-7120 | 1 1 2 1 0 | ✗ ✗ ✗ **✓** ✗ |
-| B-107 | 2 1 2 2 1 | **✓** ✗ ✗ **✓** ✗ |
-| B-1155 | 2 1 2 2 1 | **✓** ✗ ✗ **✓** ✗ |
-| C-464 | 1 1 1 1 1 | ✗ ✗ ✗ ✗ ✗ |
-| C-628 | 1 1 1 1 1 | ✗ ✗ ✗ **✓** ✗ |
-| D-356 | 1 1 1 0 1 | ✗ ✗ ✗ ✗ ✗ |
-
-- **R2 conforms nowhere.** Not one of eight architectures supplies provenance *and* an as-at.
-- **R1 conforms twice, both ATRS** — field 1.3 Senior responsible owner is mandated, so R1's D6
-  clause is satisfiable by template. Six of eight consequential outcomes have no accountable
-  participant at all.
-- **Four of eight views contain ZERO Authority elements.** `Authority.grantedBy` is absent in six of
-  the eight authority elements that exist.
-
-**The main result is adverse and must be reported: the viewpoint's R4 is position-sensitive and
-content-blind.** C-464 and C-628 were both scored R4=1 by the same rubric and the viewpoint splits
-them in opposite directions — C-464 fails because its control is off-path, C-628 **conforms on a box
-labelled "Autonomy Guardrails" with all three properties unknown**. `ContainmentBoundary` has no
-property for what a boundary contains or why, which is exactly the §10 R4=1/R4=2 distinction, and
-four independent artifacts pressed on that element. In B-107 and B-1155 the unrepresentable material
-is the **schema-mandated ATRS risks-and-mitigations field that produces the study's own Stratum B
-finding**.
-
-**One finding runs the other way (V1, A-7120):** R3a quantifies universally, so it asks whether the
-**ML detector's** influence is authorised — nothing grants it any, and the rubric's R3=2 never asked.
-That is RQ1 evidence from an independently authored architecture. Neither finding cancels the other.
+Executed now from the **frozen evidence text only**; no score changed; completeness verified
+mechanically (all 147 criterion-instances scoring ≥1 carry loci, none of the 18 zeros does).
+**Residual cost, stated:** §11 done after the scores are known is not equivalent to §11 done during
+coding, and coherence classification under rules 2–4 involved judgment exercised with the result in
+view. §16 reports it beside ED-1. **Common cause with ED-1:** step 8 was executed as "apply the
+rubric" rather than "execute §10–§12 under §13".
 
 ### ⚠ Execution defect ED-1 — coding order (`records/execution-defect-ED1-coding-order-2026-09-11.md`)
 
