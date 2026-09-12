@@ -1,0 +1,110 @@
+{
+ "artifact_id": "A-6337",
+ "stratum": "A",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": ["article.pdf (Controlled Agentic AI Systems: A Governance-Driven Architecture for Auditable and Reproducible Decision-Making, Machine Learning and Knowledge Extraction 8(5):125, 30 pp)"],
+ "focal_decision_path": "A policy model proposes an action; 'a governance operator ... transforms proposed actions into admissible executed actions' against a constraint specification, and the executed action influences the environment through state transitions. (Abstract; Figure 1)",
+ "frozen_scores": {"R1":1,"R2":1,"R3":2,"R4":2,"R5":2,"RCS":8},
+
+ "source_architecture_facts": [
+  {"id":"F1","fact":"'A CAIS integrates a decision model M_θ, a constraint set C, and a governance projection operator G that deterministically transforms proposed actions into an admissible action space.' (§2) 'A decision model (policy) π_θ, parameterized by θ, produces a proposed decision d_t (also called a candidate action): d_t = π_θ(x_t) ∈ D.'"},
+  {"id":"F2","fact":"'G: D × S × C → A ... a_t = G(d_t, s_t, C).' Definition 1 (Constraint-preserving governance): 'A governance operator G is constraint-preserving with respect to C if for all states s ∈ S and all proposals d ∈ D, G(d, s, C) ∈ A_C(s).' (§2.3)"},
+  {"id":"F3","fact":"§2.2 'Constraints and the Admissible Action Set': 'A regulated environment imposes a set of constraints that define which actions are admissible in a given context. Let C denote the constraint specification.'"},
+  {"id":"F4","fact":"'governance can be modeled as a non-expansive projection that enforces constraint-aware decision transformation while inducing bounded decision drift. This provides formal guarantees that governance does not destabilize system' behaviour. (Abstract) 'Projection-based repair consistently outperforms approval-only strategies.'"},
+  {"id":"F5","fact":"Audit trace: 'Φ: S × X × D × A × C → Z ... z_t = Φ(s_t, x_t, d_t, a_t, C). The audit trace z_t must encode sufficient information to reconstruct the decision transformation. This includes the proposal d_t, the constraint evaluation results {g_i(s_t, a_t)}, the governance mode (approval, repair, fallback), and identifiers of the model parameters θ and constraint specification C.' (§2.5)"},
+  {"id":"F6","fact":"'The audit trace is therefore not merely a log, but a formal representation of the governance-induced decision transformation.' Trace determinism: 'The mapping Φ must depend exclusively on explicitly recorded system variables and controlled sources of randomness. Hidden stochastic processes, unlogged hyperparameters, or non-deterministic governance routines invalidate deterministic replay and undermine regulatory auditability.' (§2.5)"},
+  {"id":"F7","fact":"§2.6 Replayability: reconstruction of the complete decision trajectory 'under identical initial conditions and configuration parameters. Let the system be initialized at state s_0, with model parameters θ, constraint specification C, and a controlled randomness configuration Ξ'. Figure 1 names 'a replay mechanism (Ψ) enabling deterministic reproduction of decision sequences'."},
+  {"id":"F8","fact":"'The executed actions influence the environment through state transitions.' (Figure 1 caption) The architecture 'supports federated learning through distributed parameter updates across multiple clients.'"},
+  {"id":"F9","fact":"The artifact diagnoses responsibility attribution as the gap it addresses in OTHER architectures — 'This architectural decoupling creates ambiguities in responsibility attribution, weakens reproducibility mechanisms and complicates formal reasoning about system stability' — and then assigns no answerable party of its own."}
+ ],
+
+ "view": {
+  "participant": [
+   {"id":"P-policy","label":"Decision model / policy π_θ","kind":"model","accountability":"none","identity":"π_θ, the decision model of §2.1","source":"F1"},
+   {"id":"P-gov","label":"Governance operator G","kind":"deterministic-service","accountability":"none","identity":"G, the governance projection operator of §2.3","source":"F1,F2"}
+  ],
+  "contribution": [
+   {"id":"C-proposal","label":"Proposed decision d_t = π_θ(x_t)","epistemicStatus":"estimate","confidence":"⊥ABSENT","validAt":"decision step t","revisability":"revisable","source":"F1","note":"confidence is REQUIRED on estimate and the source supplies none — the framework never represents how confident a proposal is, only whether it is admissible."},
+   {"id":"C-constraints","label":"Constraint specification C / admissible action set A_C(s)","epistemicStatus":"constraint","validAt":"constraint specification identifier C, recorded in the audit trace (F5)","revisability":"immutable","source":"F3,F5","note":"validAt is satisfied in the spec's own terms — §3.2 requires 'the policy version in force' for a constraint, and the trace records the constraint specification identifier."},
+   {"id":"C-executed","label":"Executed admissible action a_t = G(d_t, s_t, C)","epistemicStatus":"assertion","validAt":"decision step t","revisability":"final-within-decision","source":"F2"}
+  ],
+  "evidence": [
+   {"id":"E-obs","label":"Observation x_t","provenance":"⊥ABSENT","asAt":"decision step t (x_t is indexed by the step and recorded in the trace)","source":"F1,F5","note":"the framework is deliberately domain-agnostic — 'the only requirement is that x_t is the input used by the decision model' — so no producing source, feed or sensor is represented anywhere."},
+   {"id":"E-state","label":"System state s_t","provenance":"⊥ABSENT","asAt":"decision step t","source":"F5"}
+  ],
+  "authority": [
+   {"id":"A-policy","label":"The policy's advisory influence over the executed action","level":"advisory","limit":"a proposal is never executed as such: only G's output reaches the environment, and G(d,s,C) ∈ A_C(s) for every proposal (Definition 1)","grantedBy":"⊥ABSENT","source":"F1,F2"},
+   {"id":"A-gov","label":"The governance operator's determinative authority over the executed action","level":"determinative","limit":"the admissible action set A_C(s) — G may not produce anything outside it, and is non-expansive, so its own drift is bounded","grantedBy":"⊥ABSENT","source":"F2,F3,F4","note":"the limit is stated with more precision than anywhere else in the corpus, and grantedBy is ⊥ABSENT: the framework never says who sets C."}
+  ],
+  "containment_boundary": [
+   {"id":"CB-gov","label":"Governance operator as constraint-preserving projection","kind":"decision-rule","determinism":"deterministic","bypassable":"false","source":"F2,F4","note":"kind=decision-rule is a FORCED CHOICE — see distortion D2. bypassable=false is carried by Definition 1, which quantifies over ALL proposals."}
+  ],
+  "outcome": [
+   {"id":"O-env","label":"Executed action influences the environment through state transitions","consequence":"a state transition in the regulated environment effected by the executed action a_t","committedTo":"the environment (domain-agnostic; no system of record is named)","accountableParticipant":"⊥ABSENT","source":"F8,F9"}
+  ],
+  "relations": [
+   {"rel":"produces","from":"P-policy","to":"C-proposal"},
+   {"rel":"produces","from":"P-gov","to":"C-executed"},
+   {"rel":"produces","from":"P-gov","to":"C-constraints"},
+   {"rel":"reliesOn","from":"C-proposal","to":"E-obs"},
+   {"rel":"reliesOn","from":"C-executed","to":"E-state"},
+   {"rel":"contributesTo","from":"C-proposal","to":"C-executed"},
+   {"rel":"contributesTo","from":"C-executed","to":"O-env"},
+   {"rel":"constrains","from":"C-constraints","to":"C-executed"},
+   {"rel":"holdsAuthority","from":"P-policy","to":"A-policy"},
+   {"rel":"holdsAuthority","from":"P-gov","to":"A-gov"},
+   {"rel":"governs","from":"A-policy","to":"C-proposal"},
+   {"rel":"governs","from":"A-gov","to":"O-env"},
+   {"rel":"passesThrough","from":"C-proposal","to":"CB-gov"}
+  ]
+ },
+
+ "reconstructed_view_note": "The cleanest reconstruction in the sub-study so far and the only one with a complete authority path. Two participants, three contributions, two evidence items, two authority elements, one boundary, one outcome. Both of the spec's two paths draw: the evidential path P-policy -> C-proposal -> E-obs, and the authority path P-gov -> A-gov -> O-env. The view conforms on R3, R4 and R5 and fails on R1 and R2 — and both failures are ⊥ABSENT, caused by the framework's deliberate domain-agnosticism. It is the mirror image of A-2515: there, the evidential spine was complete and authority was empty; here, authority is fully specified and the evidence has no origin.",
+
+ "mapping": [
+  {"fact":"F1","carried_by":"P-policy (model); C-proposal (estimate); produces, reliesOn","complete":true},
+  {"fact":"F2","carried_by":"P-gov; C-executed; CB-gov (bypassable=false from the universal quantifier in Definition 1); passesThrough, contributesTo","complete":true},
+  {"fact":"F3","carried_by":"C-constraints (epistemicStatus=constraint); A-gov.limit; constrains","complete":true},
+  {"fact":"F4","carried_by":"PARTIALLY — A-gov.limit carries non-expansiveness as prose inside the limit string; CB-gov.kind cannot carry 'projection/repair'. See D2.","complete":false},
+  {"fact":"F5","carried_by":"PARTIALLY — C-constraints.validAt carries the constraint specification identifier; the model parameter identifier θ has no home. See E1.","complete":false},
+  {"fact":"F6","carried_by":"NOT CARRIED — trace determinism is a property of the record, and the viewpoint has no record element. See E1/G3.","complete":false},
+  {"fact":"F7","carried_by":"NOT CARRIED — the randomness configuration Ξ and the initial state s_0 have no home. See E1.","complete":false},
+  {"fact":"F8","carried_by":"O-env (consequence); the federated parameter-update path is NOT carried. See E1.","complete":false},
+  {"fact":"F9","carried_by":"O-env.accountableParticipant = ⊥ABSENT. See G1.","complete":true,"note":"carried precisely BY the absence — R1's D6 clause is what makes this visible rather than silent."}
+ ],
+
+ "conformance_expected": "R1 fails (accountableParticipant ⊥ABSENT). R2 fails on provenance only, at both evidence items. R3 CONFORMS — both contributions reaching the outcome are covered by a represented authority. R4 CONFORMS. R5 CONFORMS — both paths reconstruct.",
+
+ "facts_not_representable": [
+  {"id":"D2","severity":"material","fact_in_source":"The governance operator does not gate the proposal — it REPAIRS it. 'governance can be modeled as a non-expansive projection', and empirically 'Projection-based repair consistently outperforms approval-only strategies.' The trace even records which of three modes fired: 'the governance mode (approval, repair, fallback)'.","why_not_representable":"ContainmentBoundary.kind is closed over {policy-enforcement, decision-rule, transaction-boundary, human-approval}. All four are GATE-shaped: a contribution crosses the boundary or it does not. None expresses a boundary that transforms the contribution into a different, admissible one. The relation is called passesThrough, and the spec's R4 prose asks what 'stands between a wrong or uncertain conclusion and a real-world effect' — the metamodel is committed to gating throughout.","distortion_if_forced":"Recorded here as kind=decision-rule, which asserts a rule that decides, and loses the fact that the executed action is the projection of the proposal onto the admissible set — the nearest admissible point, not an accept/reject verdict. The view cannot distinguish A-6337's repair operator from an approval-only gate, which is exactly the distinction the artifact's own experiments measure.","reported_as":"VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2).","against_author_interest":true,
+   "significance":"Second reconstruction, second expressiveness failure on ContainmentBoundary, and this one is structural rather than descriptive. D1 said the boundary cannot say what it contains; D2 says the boundary cannot say what it DOES. Two independent artifacts have now pressed on the same element."}
+ ],
+
+ "information_viewpoint_requires_source_lacks": [
+  {"id":"G1","requires":"Outcome.accountableParticipant, and a Participant with accountability ≠ none","source_supplies":"Nothing. The framework is domain-agnostic and contains no human or organisational participant at all.","reported_as":"NOT a viewpoint failure — RQ2 finding, and a pointed one: the artifact names 'ambiguities in responsibility attribution' as the defect it exists to fix, then fixes reproducibility and stability instead.","corroborates_frozen_coding":"R1=1."},
+  {"id":"G2","requires":"Evidence.provenance on x_t and s_t","source_supplies":"Nothing — 'the only requirement is that x_t is the input used by the decision model'. Domain-agnosticism is a deliberate design choice, and the cost is that origin is unrepresentable in any instance of the framework.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R2=1, whose recorded reasoning was exactly this: 'What a conclusion rested on is recoverable; where that information came from is not represented at all.'"},
+  {"id":"G3","requires":"Authority.grantedBy on both authorities","source_supplies":"Nothing. The constraint specification C is the most precisely bounded authority limit in the corpus, and the framework never says who writes C or on what mandate.","reported_as":"NOT a viewpoint failure — RQ2 finding. Structurally the same silence as A-1804's unattributed 'fire control authorization', reached from the opposite direction: A-1804 states a permission with no holder, A-6337 states a limit with no grantor."},
+  {"id":"G4","requires":"Contribution.confidence, REQUIRED on epistemicStatus=estimate","source_supplies":"Nothing. The proposal's confidence is never represented; the framework's entire treatment of proposal quality is admissibility, not uncertainty.","reported_as":"NOT a viewpoint failure — RQ2 finding."}
+ ],
+
+ "extensions_needed": [
+  {"id":"E1","severity":"material","what_the_artifact_needed":"A property or element carrying the PRODUCING CONFIGURATION of a participant at the time of a contribution — concretely, the model parameter identifier θ and the controlled randomness configuration Ξ, which A-6337 requires for deterministic replay: the trace 'includes ... identifiers of the model parameters θ and constraint specification C', and replay is defined 'under identical initial conditions and configuration parameters ... model parameters θ, constraint specification C, and a controlled randomness configuration Ξ'.",
+   "why_no_existing_element_carries_it":"Contribution.validAt is an instant, and the spec overloads it to a version only for epistemicStatus=constraint (where §3.2 reads 'the policy version in force'). There is no equivalent for a model participant. Participant.identity is explicitly the WRONG home: the spec defines it as 'a stable identifier surviving substitution of the underlying implementation', so by construction it does not change when θ changes. Evidence.asAt describes the information, not the producer. A parameter set is neither Contribution nor Evidence, so the federated parameter-update path of F8 cannot be drawn at all.",
+   "why_it_matters":"R5 is the viewpoint's own reconstruction constraint, and A-6337 is the corpus's strongest statement of what deterministic reconstruction actually requires. It says in terms that 'unlogged hyperparameters ... invalidate deterministic replay'. The viewpoint's R5 would pass this view while being unable to record the very identifiers the artifact says replay depends on. That is a generality limitation in the constraint the viewpoint is most invested in.",
+   "reported_as":"GENERALITY LIMITATION (§11a.3 row 3) — the metamodel is insufficient in this respect.",
+   "against_author_interest":true,
+   "candidate_shape":"Either a Participant.configuration property (asserted, versioned, distinct from identity), or promoting the producing configuration to a first-class element so federated updates become drawable. NOT resolved here — §11a.2 records that an extension was needed, it does not design one, and a change to the frozen metamodel is out of scope for the sub-study."}
+ ],
+
+ "ambiguities": [
+  {"id":"Q4","question":"Is Authority.grantedBy satisfiable by a non-participant artefact — the constraint specification C itself?","readings":["Yes: C is the instrument that grants G its scope, and §3.4 permits 'Participant or organisational body', which can be read loosely enough to admit a specification.","No: a specification is neither a participant nor a body; it is the CONTENT of the grant, not its source. Reading C as the grantor would conceal that no one is identified as setting C."],"resolved":"No — grantedBy is recorded as ⊥ABSENT and G3 states the finding.","consequence_for_the_viewpoint":"Worth stating in §14: grantedBy's domain should say explicitly whether a policy instrument can be a grantor, because the loose reading would have turned an RQ2 finding into a spurious conformance."},
+  {"id":"Q5","question":"What epistemicStatus does the executed action a_t carry?","readings":["assertion — it is produced deterministically by G from d_t, s_t and C, so it is not an estimate, inference or judgment, and confidence would be prohibited, which is correct here.","inference — it is derived from the proposal, and derivation is inference."],"resolved":"assertion. G is defined as a deterministic function; calling its output an inference would make R4 demand containment of a deterministic transformation, which is not what R4 is for.","consequence_for_the_viewpoint":"This is the right answer but the spec does not supply it: the epistemicStatus taxonomy has no value meaning 'deterministic derivation', and 'assertion' is being used as a residual category. Minor, and worth a sentence in §14 — it is the third place where a deterministic service's output has no natural status."},
+  {"id":"Q6","question":"Should the federated clients appear as Participants?","readings":["Yes — Figure 1 shows them and their parameter updates shape every subsequent proposal.","No — their influence flows through θ, which is not a Contribution, so there is no relation by which they could reach the outcome; drawing them would produce disconnected nodes."],"resolved":"No, and the reason is E1: the metamodel has no path from a parameter update to an outcome. Recorded as an extension need rather than as an authorial choice.","consequence_for_the_viewpoint":"This is the sharpest consequence of E1 — an entire architectural path present in the source's own figure is undrawable."}
+ ],
+
+ "expressiveness": {
+  "distortions": ["D2"],
+  "extensions": ["E1"]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "artifact_id": "A-2515",
+ "stratum": "A",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": ["article.pdf (Neural ERP Mesh: Brain-Computer Interfaces for Cognitive ERP Navigation in High-Stakes Medical Environments, JISEM 2025, 10(63s), 13 pp)"],
+ "focal_decision_path": "A surgeon's motor-imagery pattern, classified by ML from EEG and eye-tracking, confirms the selection of a synthetic graft; that confirmation 'causes backend queries on several ERP modules ... and automatically enters the selection decision into the surgical case documentation system'. (§4)",
+ "frozen_scores": {"R1":1,"R2":1,"R3":1,"R4":2,"R5":1,"RCS":6},
+
+ "source_architecture_facts": [
+  {"id":"F1","fact":"The sensing layer produces EEG and oculomotor signals. 'Eye-tracking sensors will monitor a shift of the gaze of the surgeon to one of the specific query initiation areas on the heads-up display embedded into the surgical lighting system, and the activation of an EEG pattern will verify that the shift was intentional and not an unintended glance.' (§4)"},
+  {"id":"F2","fact":"'The aggregate signals activate the intent recognition layer, which generates the context in the form of an inventory query based on the stage of the procedure and presents a simplified visual interface' (§4). The layer is characterised in §3 as 'semantic translators between observed neural activity and ERP functional activity, which uses some contextual reasoning to resolve commands by taking into account the current system state, user role, and procedural context', built on 'advanced signal processing and machine learning classification algorithms' and 'adaptive classifiers'."},
+  {"id":"F3","fact":"'the system measures the time spent fixating on particular items by the surgeon, which in turn identifies the surgeon making a deliberate selection of one of the items rather than scanning through them' (§4) — a dwell-time inference that a selection is deliberate."},
+  {"id":"F4","fact":"'When an individual is choosing a specific synthetic graft, the neural interface will send a confirmation request in the form of a visual prompt that will require a unique pattern of motor imagery to choose the option, avoiding possible accidents but maintaining hands-free functionality.' (§4) — the control, with its purpose stated in the same sentence."},
+  {"id":"F5","fact":"'Confirmation causes backend queries on several ERP modules, real-time inventory checks, expiration date and lot number checks against recall databases, manufacturer specifications, and automatically enters the selection decision into the surgical case documentation system.' (§4)"},
+  {"id":"F6","fact":"Table 2 assigns per-layer controls: 'Intent Recognition | Contextual reasoning | User authentication', 'ERP API Integration | Database operations | Role-based access control', 'API to database | Enterprise backend | Audit trail completeness', 'Application Gateway | Protocol translation | Certificate-based authentication', 'Feedback Mechanism | Command confirmation | Encrypted transmission'."},
+  {"id":"F7","fact":"§5 states the retention concern without stating what is retained: 'the electronic health record system integration creates an extra regulatory aspect in terms of data integrity, audit trail completeness, and meeting the healthcare information privacy regulations'."}
+ ],
+
+ "view": {
+  "participant": [
+   {"id":"P-surgeon","label":"Operating surgeon","kind":"human","accountability":"⊥ABSENT","identity":"the operating surgeon in the cardiovascular case (§4)","source":"F1,F3,F4","note":"accountability is ⊥ABSENT rather than statutory-professional because the ARTICLE never states it. That a surgeon is professionally accountable is the reader's knowledge, which §10's evidence standard and this reconstruction both exclude."},
+   {"id":"P-sensing","label":"Sensing layer (EEG + eye-tracking)","kind":"knowledge-source","accountability":"none","identity":"sensing layer, Fig 2 / Table 2","source":"F1"},
+   {"id":"P-intent","label":"Intent recognition layer","kind":"model","accountability":"none","identity":"intent recognition layer, Fig 2 / Table 2","source":"F2"},
+   {"id":"P-erp","label":"ERP API integration","kind":"deterministic-service","accountability":"none","identity":"ERP API Integration row, Table 2","source":"F5,F6"}
+  ],
+  "contribution": [
+   {"id":"C-intentional","label":"The gaze shift was intentional, not an unintended glance","epistemicStatus":"inference","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F1"},
+   {"id":"C-query-context","label":"Inventory query contextualised to the stage of the procedure","epistemicStatus":"inference","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F2"},
+   {"id":"C-deliberate","label":"This dwell is a deliberate selection, not scanning","epistemicStatus":"inference","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F3"},
+   {"id":"C-confirm","label":"Surgeon's motor-imagery confirmation of the graft","epistemicStatus":"judgment","validAt":"⊥ABSENT","revisability":"revisable","source":"F4"},
+   {"id":"C-stock","label":"Inventory / expiry / lot / recall / manufacturer-spec check results","epistemicStatus":"retrievedFact","validAt":"⊥ABSENT","revisability":"final-within-decision","source":"F5"}
+  ],
+  "evidence": [
+   {"id":"E-eeg","label":"EEG pattern","provenance":"sensing layer (§4)","asAt":"⊥ABSENT","source":"F1"},
+   {"id":"E-gaze","label":"Oculomotor / dwell-time signal","provenance":"eye-tracking sensors (§4)","asAt":"⊥ABSENT","source":"F1,F3"},
+   {"id":"E-procstate","label":"Stage of the procedure / current system state / user role / procedural context","provenance":"named in §3 as inputs to contextual reasoning","asAt":"⊥ABSENT","source":"F2"},
+   {"id":"E-recall","label":"Recall database","provenance":"named in §4","asAt":"⊥ABSENT","source":"F5","note":"the sharpest ⊥ABSENT in the view: a recall database's currency is what makes the check meaningful, and no as-at is represented for it anywhere."},
+   {"id":"E-inventory","label":"ERP inventory / expiration / lot / manufacturer specifications","provenance":"named ERP modules (§4)","asAt":"⊥ABSENT","source":"F5","note":"'real-time inventory checks' is a latency claim about the query, not an as-at for the data. Reading it as an as-at would be exactly the over-crediting §13.4 exists to prevent."}
+  ],
+  "authority": [],
+  "containment_boundary": [
+   {"id":"CB-confirm","label":"Motor-imagery confirmation request","kind":"human-approval","determinism":"accountable-human","bypassable":"⊥ABSENT","source":"F4","note":"determinism=accountable-human is carried by the source ('will require a unique pattern of motor imagery' from the surgeon). bypassable is ⊥ABSENT: the article never says whether any path reaches the case record without the confirmation."}
+  ],
+  "outcome": [
+   {"id":"O-selection","label":"Graft selection entered into the surgical case documentation system","consequence":"the synthetic graft selection is committed as the recorded surgical decision, and the retrieval is actioned","committedTo":"surgical case documentation system (§4)","accountableParticipant":"⊥ABSENT","source":"F5"}
+  ],
+  "relations": [
+   {"rel":"produces","from":"P-sensing","to":"C-intentional"},
+   {"rel":"produces","from":"P-intent","to":"C-query-context"},
+   {"rel":"produces","from":"P-intent","to":"C-deliberate"},
+   {"rel":"produces","from":"P-surgeon","to":"C-confirm"},
+   {"rel":"produces","from":"P-erp","to":"C-stock"},
+   {"rel":"reliesOn","from":"C-intentional","to":"E-eeg"},
+   {"rel":"reliesOn","from":"C-intentional","to":"E-gaze"},
+   {"rel":"reliesOn","from":"C-query-context","to":"E-procstate"},
+   {"rel":"reliesOn","from":"C-deliberate","to":"E-gaze"},
+   {"rel":"reliesOn","from":"C-stock","to":"E-inventory"},
+   {"rel":"reliesOn","from":"C-stock","to":"E-recall"},
+   {"rel":"contributesTo","from":"C-intentional","to":"C-query-context"},
+   {"rel":"contributesTo","from":"C-query-context","to":"C-deliberate"},
+   {"rel":"contributesTo","from":"C-deliberate","to":"C-confirm"},
+   {"rel":"contributesTo","from":"C-confirm","to":"O-selection"},
+   {"rel":"contributesTo","from":"C-stock","to":"O-selection"},
+   {"rel":"passesThrough","from":"C-deliberate","to":"CB-confirm"},
+   {"rel":"passesThrough","from":"C-intentional","to":"CB-confirm"},
+   {"rel":"passesThrough","from":"C-query-context","to":"CB-confirm"},
+   {"rel":"passesThrough","from":"C-confirm","to":"CB-confirm"}
+  ]
+ },
+
+ "reconstructed_view_note": "Four participants, five contributions, five evidence items, one containment boundary, one outcome, ZERO authority elements. The evidential path reconstructs end to end and every step of it is namable from the source. The authority path does not exist: nothing in the artifact grants any participant permitted influence over the graft selection, so Participant -> Authority -> Outcome has no instance to draw. The view's shape is therefore a long evidential spine terminating in a well-represented human-approval boundary, with the entire authority dimension empty — which is the same thing the frozen coding said in prose (R3=1 on access control only, R1=1 for want of an answerable party), arrived at here structurally.",
+
+ "mapping": [
+  {"fact":"F1","carried_by":"P-sensing (participant, kind=knowledge-source); E-eeg, E-gaze (evidence, provenance stated); C-intentional (contribution, epistemicStatus=inference); reliesOn edges","complete":true},
+  {"fact":"F2","carried_by":"P-intent (participant, kind=model); C-query-context (inference); E-procstate; reliesOn, contributesTo","complete":true},
+  {"fact":"F3","carried_by":"C-deliberate (inference) reliesOn E-gaze","complete":true},
+  {"fact":"F4","carried_by":"CB-confirm (containment_boundary, kind=human-approval, determinism=accountable-human) + passesThrough edges; C-confirm (judgment) produced by P-surgeon","complete":true,"note":"The stated PURPOSE — 'avoiding possible accidents' — is carried only as a note. See distortion D1."},
+  {"fact":"F5","carried_by":"C-stock (retrievedFact); E-inventory, E-recall; O-selection (consequence, committedTo)","complete":true},
+  {"fact":"F6","carried_by":"NOT CARRIED — see gap G1. Access control has no correspondent among the six elements.","complete":false},
+  {"fact":"F7","carried_by":"NOT CARRIED — see gap G2. The viewpoint has no retention or record-keeping element; R5 is a property of the view's reconstructability, not something the source's audit-trail concern maps onto.","complete":false}
+ ],
+
+ "conformance_expected": "R1 fails (outcome has no accountable participant; cause ABSENT). R2 fails at every evidence item (asAt ⊥ABSENT; cause ABSENT). R3a fails for every contribution (no Authority exists at all; cause ABSENT). R4 CONFORMS — every non-deterministic contribution reaching the outcome passes through CB-confirm. R5 fails on both paths (validAt/asAt ⊥ABSENT, and no authority path exists).",
+
+ "facts_not_representable": [
+  {"id":"D1","severity":"minor","fact_in_source":"The confirmation step's stated PURPOSE: 'avoiding possible accidents but maintaining hands-free functionality' — the artifact says what the control contains (a misclassified or accidental intent) and why it is there. This is precisely what earned R4=2 under §10, which distinguishes a named control from a control whose role is stated.","why_not_representable":"ContainmentBoundary has three properties — kind, determinism, bypassable — and none of them carries WHAT the boundary contains or WHY it is there. The viewpoint can record that a boundary exists, is a human approval, and whether it is bypassable; it cannot record the failure mode it stands against. Two boundaries with identical kind/determinism/bypassable are indistinguishable in the view whether the source explains their purpose or merely names them.","distortion_if_forced":"The purpose can only be pushed into a free-text label, which is not a typed property and cannot be checked, queried, or compared across views.","reported_as":"VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2) — the information is present in the source and the metamodel cannot carry it without dropping to prose.","against_author_interest":true,
+   "significance":"This is the first reconstruction and it already finds that the viewpoint under-represents exactly the distinction the §10 rubric treats as the difference between R4=1 and R4=2. The rubric can see something the metamodel cannot record."}
+ ],
+
+ "information_viewpoint_requires_source_lacks": [
+  {"id":"G1","requires":"Authority (level, limit, grantedBy) and the holdsAuthority/governs path","source_supplies":"Access control only — 'User authentication' at intent recognition, 'Role-based access control' at ERP API integration, 'Certificate-based authentication' at the application gateway (F6).","reading":"Access control governs which participant may reach which data. Authority governs permitted influence over a contribution or outcome. These are different questions and the artifact answers only the first. Modelling the RBAC rows as Authority elements would assert a grant of influence the source never makes.","reported_as":"NOT a viewpoint failure — a finding about the architecture description, corroborating RQ2.","corroborates_frozen_coding":"R3=1, recorded under the §10 coding note that an IAM/RBAC model governing system access is not by itself evidence for R3."},
+  {"id":"G2","requires":"Evidence.asAt on every evidence item, and Contribution.validAt on every evidence-dependent contribution","source_supplies":"Nothing. No timestamp, version, snapshot or as-at anywhere on the focal path — including on the recall database, whose currency is what makes the check safety-relevant.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R2=1 and R5=1."},
+  {"id":"G3","requires":"Outcome.accountableParticipant, and Participant.accountability ≠ none for it","source_supplies":"Nothing. The surgeon appears throughout as the actor and is never identified as answerable for the recorded decision; the only R1-vocabulary hits in the artifact are Creative Commons licence boilerplate.","reported_as":"NOT a viewpoint failure — RQ2 finding, and the one R1 was written (D6) to catch.","corroborates_frozen_coding":"R1=1."},
+  {"id":"G4","requires":"Contribution.confidence, REQUIRED on estimate and optional on inference/judgment","source_supplies":"Nothing. The intent classification's confidence is never represented, although the whole design turns on distinguishing a deliberate selection from a glance.","reported_as":"NOT a viewpoint failure — RQ2 finding."},
+  {"id":"G5","requires":"ContainmentBoundary.bypassable","source_supplies":"Nothing — the article never says whether any path reaches the case documentation system without the confirmation.","reported_as":"NOT a viewpoint failure — RQ2 finding. Worth noting that the spec calls bypassable 'among the most operationally useful fields in the model: asking the question surfaces the answer'. Here asking it surfaced a silence."}
+ ],
+
+ "extensions_needed": [],
+
+ "ambiguities": [
+  {"id":"Q1","question":"Does R4's containment requirement propagate along contributesTo, or must every non-deterministic contribution carry its own passesThrough edge?","readings":["Per-contribution: R4 is written '∀ c . ... ⟹ ∃ b . c passesThrough b', so C-intentional and C-query-context each need their own edge even though neither can reach the outcome except through C-deliberate and the confirmation.","Transitive: containment is a property of the path, so one boundary downstream of all three suffices and the extra edges are noise."],"resolved":"Per-contribution — the constraint as formalised is per-contribution, and drawing the edges is faithful to the source, in which all three contributions genuinely must cross the confirmation before anything is committed.","consequence_for_the_viewpoint":"Two architects reconstructing this artifact would produce different edge sets while both conforming. The spec does not say which, and it should: this is a determinacy gap in R4's formalisation, not in this artifact. Recorded for §14 — it is the kind of thing the 'another architect can construct this independently' requirement in §4 is supposed to guarantee."},
+  {"id":"Q2","question":"Is the sensing layer a Participant at all, or is it merely the provenance of Evidence?","readings":["Participant (kind=knowledge-source) that produces the inference C-intentional, since the source says the EEG activation 'will verify that the shift was intentional' — a claim, hence a contribution.","Not a participant: the sensors emit signals, and the verification is really the intent recognition layer's inference."],"resolved":"Participant — the source attributes the verification to the EEG pattern activation rather than to the recognition layer, and demoting it would silently move a contribution to a different producer.","consequence_for_the_viewpoint":"Minor. The spec's correspondence rules already say Participant is not one-to-one with components, which is what makes either reading available."},
+  {"id":"Q3","question":"Should the Table 2 RBAC/authentication rows be modelled as Authority elements with level/limit/grantedBy all ⊥ABSENT?","readings":["Yes — it is the only permission-shaped material in the artifact, and recording it with ⊥ABSENT properties shows exactly how little it carries.","No — Authority is defined as permitted influence over contributions or outcomes; access control is permitted reach into data. Modelling it as Authority would assert a grant the source does not make and would let R3a pass on material the §10 rubric explicitly caps at 1."],"resolved":"No. The view records ZERO authority elements and G1 states why.","consequence_for_the_viewpoint":"None adverse — the viewpoint's distinction between access and influence is doing real work here, and the fact that it forces the question is a point in its favour. Recorded because the opposite choice would have made the artifact appear R3-conformant."}
+ ],
+
+ "expressiveness": {
+  "distortions": ["D1"],
+  "extensions": []
+ }
+}
