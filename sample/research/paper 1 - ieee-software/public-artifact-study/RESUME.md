@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 11 September 2026 (eighth session: ⭐ ALL TEN §14 ITEMS PRODUCED · VENUE CONFIRMED (JSS) · §13.7 PACKAGE ASSEMBLED — only the DOI deposit and the §17 rewrite remain. ⭐ §14 ANALYSIS COMPLETE — `ANALYSIS.md`. ⚠ Two results demand attention: the §11.2 coherence classification is DEGENERATE (33/33 Integrated, structurally forced) and R4 is the corpus's STRONGEST criterion at 48%, which narrows the motivating claim. ⚠ New execution defect ED-2: §11 was never executed at coding; executed now, after the freeze. Earlier this session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
+**Last updated: 11 September 2026 (eighth session: ⭐ STEPS 11 AND 12 CLOSED — no further analysis before the rewrite. Protocol, corpus, coding, reconstruction, analysis and venue are all SETTLED and not to be reopened. Only the deposit and §17 remain. ⭐ ALL TEN §14 ITEMS PRODUCED · VENUE CONFIRMED (JSS) · §13.7 PACKAGE ASSEMBLED — only the DOI deposit and the §17 rewrite remain. ⭐ §14 ANALYSIS COMPLETE — `ANALYSIS.md`. ⚠ Two results demand attention: the §11.2 coherence classification is DEGENERATE (33/33 Integrated, structurally forced) and R4 is the corpus's STRONGEST criterion at 48%, which narrows the motivating claim. ⚠ New execution defect ED-2: §11 was never executed at coding; executed now, after the freeze. Earlier this session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -83,50 +83,83 @@ A-13 requires computing it at draw time, which is exactly why. **This was execut
 (`reconstruction/RECONSTRUCTION_SAMPLE.json`, commit `bae943d9`) and the draw's own derivation
 records the same allocation. Nothing further to recompute; do not re-draw.
 
-> ### ▶ NEXT ACTION — **deposit the §13.7 package for a DOI, then §17 rewrite (LAST)**
+> ### ▶ NEXT ACTION — **deposit → DOI → §17 rewrite. Nothing else.**
 >
-> **§18 steps 9–12 are discharged.** Coding frozen · reconstruction complete · §14 analysis complete
-> (all ten items) · **venue confirmed: JSS** (`records/VENUE-DECISION-2026-09-11.md`) · §13.7 package
-> assembled and verified (`PACKAGE.md`).
+> **Steps 11 and 12 are CLOSED (author's direction, 11 Sep 2026).** Do **not** reopen the protocol,
+> the corpus, the coding, the reconstruction, the analysis or the venue. No further analysis before
+> the manuscript rewrite. No further experiments.
 >
-> **1. Deposit (the only mechanical step left).** `PACKAGE.md` has the checklist. Pre-flight already
-> run: **no quarantined rater file anywhere in the tree**, 2 `__pycache__` dirs to strip. Still to do:
-> copy protocol v3.7 **and superseded v1–v3.6** into the package root (§13.7 names the protocol as
-> package content), deposit, get the DOI, record it back into `RESUME.md` and `PACKAGE.md`.
+> **Path:** deposit package → obtain DOI → freeze and cite the deposited package → **§17 rewrite** →
+> submission checks → JSS submission.
 >
-> **2. Then §17 — and only then (§18 step 13).** Restructure out of IEEE Software magazine geometry
-> into Introduction / Related Work / Reasoning Viewpoint / Study Design / Results / Discussion /
-> Threats / Conclusion.
->
-> **Carry into the rewrite — these are obligations, not options:**
-> - **Per-criterion profiles lead; no aggregate leads** (§10).
-> - **R4 is the corpus's STRONGEST criterion (48%).** The containment claim is NARROWED to
->   unevenness, not absence. R1 never scores 0, so that claim narrows to answerability for the
->   OUTCOME. §15.3 forbids reinterpreting either as support.
-> - **The coherence measure is degenerate (33/33 Integrated) and could not have been otherwise.**
->   Report it with its cause. **RQ3 is carried by the locus matrix.**
-> - **§16 must report ED-1 and ED-2 in their own right**, not folded into the single-coder limitation.
-> - **The sensitivity analysis has an empty input** — say so and say why.
-> - **Never present R4 conformance as a containment/safety claim**; **never present the corpus R5
->   result as evidence about the viewpoint's R5** (they measure different things).
-> - **`ContainmentBoundary` is the metamodel's weakest element** — 4 of 10 distinct gaps, 8
->   occurrences, found independently by a constructed case and seven real architectures. **Discussion,
->   not Threats.**
-> - **Conformance and fidelity come apart in BOTH directions** (C3 §1.4 and the reconstruction).
->   Both belong in Threats.
-> - **No reliability figure anywhere** (A-7 removed §13.2).
->
-> **Membership, scores, venue and package are settled** absent an independently demonstrated defect
-> recorded with advance scoping under §19.
+> **Deposit:** local preparation is DONE — `protocol/` holds all ten protocol versions (v3.7 verified
+> byte-identical), `__pycache__` stripped, no quarantined rater file anywhere. **One decision is
+> outstanding and it is not mechanical: the deposit scope.** See `PACKAGE.md` — the tree is 673 MB
+> including 176 MB of third-party PDFs, §13.7 asks only for the manifests (which already carry a
+> per-file sha256 for all 42), and depositing the captures would republish copyrighted material.
+> Recommended: deposit manifests + hashes, exclude the binary captures, and say so in the deposit
+> description.
 
-### ✔ Venue — **JSS confirmed 11 Sep 2026** (`records/VENUE-DECISION-2026-09-11.md`)
+### ▶▶ §17 WRITING BRIEF — author's direction, 11 Sep 2026. Follow this, not earlier phrasings.
+
+**The rewrite is RESULTS-LED, not proposal-led.** Build the paper around four claims:
+
+1. **The concerns are systematically distributed across architectural loci.** (Locus matrix — mean
+   1.94 loci per criterion-instance, 72% spanning ≥2, every artifact ≥2, cells empty by pattern.)
+2. **Temporal evidence and reconstructable justification are particularly weak.** (R2: 29/33 at
+   exactly 1, only 4 at 2. R5: the only criterion whose mean falls below 1.)
+3. **Mandated schemas demonstrate that explicit representation can be DESIGNED INTO architecture
+   descriptions.** (Stratum B: R1/R3/R4 near-uniformly 2 by template, R5 capped at 1 for all eight
+   because the schema mandates nothing that carries point-in-time capture.)
+4. **The Reasoning Viewpoint is structurally general but its first version has empirically exposed
+   property-level limitations — especially `ContainmentBoundary`.**
+
+**RQ1 must be framed as: _structural expressiveness held; descriptive richness did not._** The
+structural vocabulary generalised; several **element specifications require enrichment**.
+
+> **Use this formulation, and not a looser one:** "No evaluated case required extension of the
+> metamodel's element or relation vocabulary, so the pre-specified structural disconfirmation
+> condition was not met." **Then immediately report the ten gaps.**
+>
+> ❌ **Never write that the metamodel is "validated" or "complete."** Ten distinct gaps across eleven
+> cases — five found only through independently authored architectures — rule that out. Turning "no
+> new element/relation" into "validated" is the single easiest way to lose this paper in review.
+
+**`ContainmentBoundary` goes in Discussion / design implications, NOT merely Threats.** Four distinct
+gaps and eight occurrences concentrated on one element is actionable design evidence. Make the
+connection to the corpus result explicitly:
+
+> **Containment was the strongest represented concern in the corpus (R4 = 2 for 48%), yet the
+> proposed viewpoint's containment construct is its weakest representational element.** This is not a
+> contradiction — it shows why an architecture viewpoint must represent more than the *location* of a
+> containment boundary.
+
+**State the bidirectional instrument limitation explicitly; do not bury it:**
+
+> **Rubric conformance does not establish viewpoint fidelity, and viewpoint conformance does not
+> establish that all empirically observable reasoning properties are representable.**
+
+Neither instrument can validate the other — which is unusually useful methodological evidence and
+should be presented as a contribution, not an apology.
+
+**Also carry into the rewrite (unchanged):** per-criterion profiles lead, no aggregate leads (§10) ·
+**R4 is the corpus's strongest criterion at 48%, so the containment claim is NARROWED to unevenness,
+not absence** · R1 never scores 0, so that claim narrows to answerability for the OUTCOME · the
+coherence measure is **degenerate (33/33) and could not have been otherwise** — report it with its
+cause, and let the locus matrix carry RQ3 · **§16 reports ED-1 and ED-2 in their own right** · the
+sensitivity analysis has an **empty input** — say so and say why · never present R4 conformance as a
+containment/safety claim · never present the corpus R5 result as evidence about the viewpoint's R5 ·
+**no reliability figure anywhere** (A-7 removed §13.2).
+
+### ✔ Venue — **JSS LOCKED 11 Sep 2026** (`records/VENUE-DECISION-2026-09-11.md`)
 
 A-4 set JSS before the §6 searches and the results give no reason to move. No page limit, so the
 disclosures this study owes — ED-1, ED-2, the degenerate coherence measure, the narrowed containment
 claim, the both-directions conformance/fidelity finding — have room; a page-limited venue would
 squeeze exactly them. Moving venue after seeing results would also look like venue-shopping, which
 pre-registering the venue was meant to foreclose. **Accepted cost: JSS review is slow**, against a
-stated objective of publishing fast. Reversible, but deliberately.
+stated objective of publishing fast. **LOCKED — do not revisit unless an EXTERNAL constraint changes:
+a deadline, a publication requirement, or an unacceptable review-time trade-off.**
 
 ### ⚠ Execution defect ED-2 — §11 was never executed at coding (`records/execution-defect-ED2-section-11-not-executed-2026-09-11.md`)
 
