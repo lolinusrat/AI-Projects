@@ -72,15 +72,79 @@ slot; A and C tie at 12, and fixed stratum order puts **A** first. **Allocation 
 D 1.** The earlier figure of A 2 / B 2 / C 3 / D 1 was computed against A=7 and is **superseded** —
 A-13 requires computing it at draw time, which is exactly why.
 
-> ### ▶ NEXT ACTION — the empirical study
+> ### ▶ NEXT ACTION — **finish R1–R5 coding: 30 of 33 done, 3 left**
 >
-> 1. **A-13 reconstruction draw** — A 3 / B 2 / C 2 / D 1, seed 20260906, recomputed against
->    Freeze v3.
-> 2. **R1–R5 coding** → reconstruction → 14-day washout recode → fragmentation/coverage analysis
->    → JSS rewrite.
+> **Remaining, in this order: `A-033`, `A-091`, `A-1804`.** Nothing else is outstanding before the
+> freeze. Text for all 33 is already extracted to `coding/text/<id>.txt`; the §13.3 negative search
+> is already run for all 33 in `coding/negative-search.json`. Just code the three.
+>
+> **How to code one** (the loop that produced the other 30):
+> ```
+> python3 coding/probe.py A-033 'regex1' 'regex2' ...     # regex context probe, 3 hits x 170 chars
+> python3 coding/atrs_fields.py <id>                       # Stratum B only — numbered ATRS fields
+> ```
+> then append via a heredoc calling `coding/append.py:add(entry)`, which **enforces the evidence
+> standard itself**: a score of 2 is rejected without per-condition evidence, and a score of 0
+> auto-attaches that criterion's recorded negative search. See the `A-32` call in the git history
+> for the exact entry shape (`boundary`, `focal_decision_path`, `scores`, `notes`).
+>
+> **Then, and only then:** freeze all 33 scores → reconstruct the eight A-13 artifacts per §11a.2
+> **without changing any frozen score** → 14-day washout recode → fragmentation/coverage analysis
+> → JSS rewrite.
 >
 > **Membership is final** absent another independently demonstrated validity defect, recorded with
 > advance scoping. Everything to this point was corpus construction.
+
+### ▶ Coding state — 30 of 33, `coding/CODING_SHEET.json`
+
+Rubric is **frozen §10, R1–R5, 0/1/2**. A **2 requires every listed condition to hold with a
+verbatim quotation per condition**; a **0 requires the recorded §13.3 negative search**. Bar-setting
+precedents to hold steady against: **C-027** R1=2, **B-2007** R2=2, **C-022** R4=2, **A-7778** R5=2,
+**A-32** R2=2.
+
+| Artifact | R1 R2 R3 R4 R5 | RCS |
+|---|---|---|
+| A-7778 | 2 2 2 2 2 | **10** — the corpus's only full marks; also a flagged marginal inclusion |
+| A-6337 | 1 1 2 2 2 | 8 |
+| A-2515 | 1 1 1 2 1 | 6 |
+| A-32 | 1 2 0 1 1 | 5 — reconstruction designed in, yet still R5=1 because permission is absent |
+| A-6889 | 1 1 1 1 1 | 5 |
+| A-7120 | 1 1 2 1 0 | 5 |
+| A-7858 | 1 1 0 1 1 | 4 |
+| A-8171 | 1 1 0 2 0 | 4 |
+| A-8393 | 1 1 1 1 0 | 4 |
+| B-2007 | 2 2 2 2 1 | 9 |
+| B-107, B-1155, B-1898, B-1915, B-2179, B-2224 | 2 1 2 2 1 | 8 each |
+| B-2052 | 1 1 2 2 1 | 7 |
+| C-027 | 2 1 1 1 1 | 6 |
+| C-022 | 1 1 1 2 0 | 5 |
+| C-070, C-464, C-628, C-706 | 1 1 1 1 1 | 5 each |
+| C-009 | 1 1 1 0 1 | 4 |
+| C-400 | 1 1 1 1 0 | 4 |
+| C-445 | 1 1 0 2 0 | 4 |
+| C-101, C-395 | 1 1 1 0 0 | 3 each |
+| C-766 | 1 1 0 0 1 | 3 |
+| D-356 | 1 1 1 0 1 | 4 |
+
+**Patterns already visible — do NOT write these up until all 33 are frozen.**
+
+- **Stratum B is uniformly high (mean 8.00, n=8) and uniformly capped at R5=1.** R3=2 and R4=2 for
+  all eight; R1=2 for seven. The ATRS schema mandates the fields that carry R1/R3/R4 and mandates
+  nothing that carries R5 — the score is a property of the template, which is the point.
+- **Stratum C is uniformly low (mean 4.33, n=12)**, per-criterion R1 1.08, R2 1.00, R3 0.83,
+  R4 0.83, R5 0.58. **R2 = 1 for every single C artifact** — no vendor reference architecture ties a
+  conclusion to its information with a point in time.
+- **R2 = 1 for 30 of 30 coded artifacts except three** (A-7778, B-2007, A-32 at 2). Evidence
+  identification is the corpus's flattest criterion.
+- **The C-400 / C-464 "stated role, wrong path" pattern**: a well-described control that does not sit
+  between an uncertain conclusion and its effect scores 1, not 2. A-8171's emergency-stop circuit is
+  the counter-case — cruder, but **on** the path, so 2.
+- **R2=2 with R3=0 (A-32) is the exact inverse of the Stratum B profile** (R3/R4=2, R5=1). Worth a
+  paragraph in the results.
+
+**The three remaining are all Stratum A** and all should be treated identically to the other 30 —
+**do not consult the A-13 reconstruction sample while coding them** (author's direction: "Treat them
+identically to the other 25").
 
 ### Carried limitations
 

@@ -1469,5 +1469,181 @@
   },
   "notes": "RCS 8. The mirror image of A-8393: both are formal or simulation-based treatments of AI governance, and this one represents containment and reconstruction as architectural properties while the other represents them as study artefacts. Its weakness is the opposite of Stratum B's - it cannot say where information comes from or who answers for an outcome, because it deliberately has no domain.",
   "RCS": 8
+ },
+ "A-6889": {
+  "artifact_id": "A-6889",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (Enhancing Network Slicing Architectures With Machine Learning, Security, Sustainability and Experimental Networks Integration, IEEE Access vol. 11, arXiv author copy, 20 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "SFI2's slice supervision 'uses machine learning techniques to support on-the-fly slice reconfiguration and slice elasticity', with the slice actuator carrying the reconfiguration into the deployed network slices that serve verticals such as the Internet of Vehicles and industrial IoT.",
+   "source": "article.pdf, the slice supervision / slice actuator / DOM-MON description and the ML-native architecture sections"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable as named architectural elements: 'The slice instantiation module is then responsible for performing the actual deployment task'; monitoring is split between DOM-MON and APP-MON; 'The SFI2 Security Management plane is responsible for security control and enforcement in the functional blocks of the SFI2 Architecture'; identity is handled by 'an element called IAM (Identity and Access Management)'.",
+    "must_be_inferred": "All three R1 vocabulary hits assign responsibility to SOFTWARE MODULES, never to a person or role. No answerable party exists for an autonomous slice reconfiguration that changes service for subscribers."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Monitoring inputs are represented and routed - 'The monitoring facility (APP-MON) notifies the slice supervision module of alerts to allow on-the-fly slice reconfiguration' - and a security database is maintained where 'security-related incidents and activity are stored'.",
+    "must_be_inferred": "Only two hits across the entire provenance/version/timestamp vocabulary, and both are non-substantive: one refers to 'future architecture versions' in the conclusions, the other is an ETSI standard's version number in the reference list. No reconfiguration is tied to the specific telemetry that triggered it, and no as-at is represented."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "An access-control model is represented as a first-class element: the IAM 'is responsible for the management of the identity of the involved parts as well as for the control of access to services and resources. The IAM performs identity authentication and a[uthorization]', alongside 'the defined global policy functions control and optimize the slice' and 'client policy functions'.",
+    "must_be_inferred": "Per the \u00a710 coding note this governs access to services and resources, capped at 1. Nothing states what the ML slice-supervision module is permitted to change about a running slice, by how much, or where its authority to reconfigure stops."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "A control plane exists and its enforcement role is stated: 'The SFI2 Security Management plane is responsible for security control and enforcement in the functional blocks of the SFI2 Architecture', with a demonstrated DDoS Defense mechanism.",
+    "must_be_inferred": "The security plane guards against attack, not against a wrong ML conclusion. Nothing is represented between an erroneous slice-supervision inference and the actuator carrying it into the running slices - which on an architecture whose slices serve the Internet of Vehicles and industrial IoT is where containment would matter."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "The architecture represents a retention store and says what it holds and why: 'security-related incidents and activity are stored. This database is used for auditing and also as an input to machine learning algorithms, to learn about new attacks'.",
+    "must_be_inferred": "Retention covers security incidents, not slice-reconfiguration decisions, and nothing captures the model version or the telemetry state as at the moment of a reconfiguration. Who was permitted is unrecoverable beyond the IAM's access model. The remaining R5 hits were inspected and are unrelated - 'record of consumption from January 1, 2018' in a federated-learning dataset description, and five occurrences of 'journal' in the reference list."
+   }
+  },
+  "notes": "An ML-native architecture by its own description, and the ML path is precisely where R2, R4 and R5 are thinnest. The security sub-architecture is well represented; the slice-reconfiguration decision the inclusion rested on is not.",
+  "RCS": 5
+ },
+ "A-8171": {
+  "artifact_id": "A-8171",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (Development of an Autonomous and Interactive Robot Guide for Industrial Museum Environments Using IoT and AI Technologies, Sci 7(4):175, 21 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "Artificial vision, LiDAR, RGB-D and mmWave perception feed route planning and 'human detection' so that an autonomous robot guide navigates among visitors in a motorcycle assembly plant, with an on-device LLM handling interaction.",
+   "source": "article.pdf, Abstract and \u00a72.3 System Design"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable: 'the integration of mmWave sensors alongside LiDAR and RGB-D cameras, enabling reliable human detection and improved navigation safety in reflective indoor environments, as well as the deployment of an open-source large language model for natural, on-device interaction with visitors', supported by 'navigation sensors (LiDAR and cameras), route-planning algorithms, and artificial vi[sion]'.",
+    "must_be_inferred": "Both R1 vocabulary hits are publisher boilerplate - the Creative Commons 'Attribution' licence line and the MDPI disclaimer 'disclaim responsibility for any injury to people or property'. Nothing assigns answerability for the robot's behaviour around visitors, which is the only place the word 'responsibility' appears in the artifact at all."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Inputs are named and tied to the function they serve - mmWave, LiDAR and RGB-D for human detection and navigation safety - and the development is traced through 'simulation validation; and a preliminary implementation in the real museum environment'.",
+    "must_be_inferred": "No navigation or interaction decision is tied to the specific perception data behind it, and no as-at, version or snapshot is represented. The 60 hits on the record/version vocabulary are dominated by 'log' inside unrelated words and by citation metadata."
+   },
+   "R3": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search returns ZERO hits across the entire R3 vocabulary (authority, permission, authoris/authoriz, delegat, approval limit, scope, override, mandate) in the bounded set. The operator interface lets a person 'adjust parameters such as speed and direction, select the operating mode, and trigger emergency stop commands', but that is capability at a console, not a represented permission: nothing states what the robot is permitted to decide for itself, how fast it may travel near people, or who may change its operating mode.",
+    "negative_search": {
+     "terms_searched": [
+      "authority",
+      "permission",
+      "authoris",
+      "authoriz",
+      "delegat",
+      "approval limit",
+      "scope",
+      "override",
+      "mandate"
+     ],
+     "hits": {},
+     "total_hits": 0
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "'The Emergency Stop Section details the circuit that disconnects power in the event of an emergency', with 'bumper contact' among the status indicators, and an operator console able to 'trigger emergency stop commands'.",
+     "(b) role explicitly stated": "The artifact states what the control does and when - a circuit that 'disconnects power in the event of an emergency' - and it sits directly on the consequential path, cutting power to the machine the perception stack is driving."
+    },
+    "note": "Recorded caveat: the stop is hardware-level and human- or bumper-triggered, and the artifact does not tie it to a specific AI failure mode. It is scored 2 because it is a named control ON the consequential path whose function is stated - the distinction that separated it from C-400 and C-464, whose better-described controls sat off-path."
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search returns a single hit across the entire R5 vocabulary, and it is not substantive. An autonomous machine operating among museum visitors represents nothing about what is retained - no navigation log, no perception capture, no record of an intervention - so neither what a movement decision rested on nor who was permitted to take it can be rebuilt afterwards.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {
+      "record": 1
+     },
+     "total_hits": 1
+    }
+   }
+  },
+  "notes": "R4=2 with R3=0 and R5=0: the artifact can stop the robot but represents neither what it was permitted to do nor any means of establishing afterwards what it did.",
+  "RCS": 4
+ },
+ "A-32": {
+  "artifact_id": "A-32",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (Building a Self-Explanatory Social Robot on the Basis of an Explanation-Oriented Runtime Knowledge Model, Electronics 2025, 14, 3178, 25 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "A social robot assisting a therapist and a person decides which behaviour to adopt or abort from a Deep State Representation runtime graph, and must afterwards verbalise why it acted as it did in response to a person's 'why' question.",
+   "source": "article.pdf, Abstract and Section 5"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Architectural producers are named and separated - the DSR 'acts as a runtime model', whose 'graph nodes are elements of a predefined ontology, and they can store attributes such as raw sensor data', with explanation generation a distinct downstream stage.",
+    "must_be_inferred": "Every R1 vocabulary hit is either the CC 'Attribution' licence line or the word 'attributes' as a data-structure term. Nothing states who is answerable for an explanation the robot gives to a person in a care setting, nor who owns the ontology the explanations are built from."
+   },
+   "R2": {
+    "score": 2,
+    "evidence": {
+     "(a) specific information identified": "'The causal log contains causal chains or causal dependencies of linked causal events', tabulated per event with an explicit Cause column: '2 1727677626 Robot.task = explore Robot.wake_up = true' and '4 1727679120 Person_detected(therapist) Is_in_front_...'.",
+     "(b) origin represented": "The causes are facts of the runtime graph itself, which 'acts as a runtime model [15]. The graph nodes are elements of a predefined ontology, and they can store attributes such as raw sensor data' - so each logged cause resolves to a represented node of the working memory rather than to an unnamed source.",
+     "(c) point in time represented": "Each row carries a Unix timestamp in a dedicated column - 'Timestamp Event Cause 1 1727677625 Robot.wake_up = true -' - and 'This table is simplified by cutting the timestamp and the index column' confirms the timestamp is a retained field of the causal log file, not a display artefact."
+    },
+    "note": "Among the highest-scoring R2 in Stratum A and one of only two 2s on R2 in the whole corpus. Recorded caveat: the origin condition is satisfied at the level of the runtime graph, not at the level of the sensor observation behind each node."
+   },
+   "R3": {
+    "score": 0,
+    "evidence": null,
+    "note": "Two hits across the whole R3 vocabulary, neither about permitted influence: 'constraint' is the planning constraint tau in 'A : Pi x tau -> pi', and 'autonomy' is 'there is power autonomy' - battery charge. The therapist and the assisted person both influence the robot's behaviour, and the artifact represents nothing about what either is permitted to influence, how far, or where it stops.",
+    "negative_search": {
+     "terms_searched": [
+      "authority",
+      "permission",
+      "authoris",
+      "authoriz",
+      "delegat",
+      "approval limit",
+      "scope",
+      "override",
+      "mandate"
+     ],
+     "hits": {},
+     "total_hits": 0
+    }
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "A control does stand on the path: 'This is achieved through the continuous estimation of specific metrics [22]. These metrics determine which behavior the robot should adopt, either by letting the current behavior continue or by aborting it when a new behavior should emerge', with abort conditions including that 'the safety of the path is ensured'.",
+    "must_be_inferred": "The metrics are presented as behaviour arbitration - choosing what the robot should do next - not as containment of a wrong or uncertain conclusion. Nothing states that this is their role, so the reader cannot tell what stands between a mistaken perception and the robot acting on it."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "What an outcome rested on is genuinely rebuildable: the causal log retains event, cause and timestamp per row, the robot holds 'an internal episodic memory, where it stores information from the continuous stream of experiences', and the explanation machinery answers questions of exactly this form - 'Why did you stop following me?' was associated with the event 'Robot.task_abort = following'.",
+    "must_be_inferred": "Only one of the two halves can be rebuilt. Because nothing represents permitted influence (R3=0), a reader reconstructing a past episode can establish what the robot's action rested on but not who was permitted to bring it about - whether the therapist, the assisted person, or the robot itself was entitled to settle that outcome."
+   }
+  },
+  "notes": "The corpus's clearest case of reconstruction designed in rather than assumed - and it still caps at R5=1, because an artifact built entirely around explaining ITS OWN actions represents nothing about anyone's permission to direct them. R2=2 with R3=0 is the inverse of the Stratum B pattern (R3/R4=2, R5=1).",
+  "RCS": 5
  }
 }
