@@ -1081,5 +1081,393 @@
   },
   "notes": "This is the marginal inclusion from the A-18 Stratum B resume, and the coding supports the inclusion reasoning: its R4=2 rests on the record naming the exact risk that 'machine-generated outputs' might be 'recorded as final outputs'. Its R5 weakness - a deliberately floating model version - is a finding in its own right.",
   "RCS": 8
+ },
+ "D-356": {
+  "artifact_id": "D-356",
+  "stratum": "D",
+  "coded": "2026-09-11",
+  "boundary": [
+   "ARCHITECTURE.md (Fincept Terminal \u2014 Architecture, 'Living document. Reflects the codebase as of 2026-05')",
+   "repo-metadata.json (repository metadata captured at \u00a76.5)"
+  ],
+  "focal_decision_path": {
+   "statement": "An LLM emits a tool call - 'place_order(symbol=\"AAPL\", qty=10, side=\"buy\")' - which passes through ToolDispatcher and McpService to UnifiedTrading::place_order and thence to 'BrokerAdapter::place_order (live)' against a real broker account.",
+   "source": "ARCHITECTURE.md \u00a77.2 'Imperative command (MCP / agent path)', the flow diagram in full"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Every component on the path is named, and the document's \u00a78 'Public contracts' fixes their surfaces: 'LLM emits tool call ... ToolDispatcher -> McpService::execute_openai_function_async(...) -> Internal McpProvider tool -> UnifiedTrading::place_order(account_id, order) -> BrokerAdapter::place_order (live)'. Data producers are named too - 'MarketDataProducer', 'HttpClient', 'PythonRunner'.",
+    "must_be_inferred": "No answerable party for an order. The four R1 vocabulary hits are all 'owner' in the sense of code or context ownership, not answerability for a trade. The architecture names an 'account_id' passed to place_order but never who answers for what is done with that account."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "The data plane represents freshness and versioned topics: 'DataHub checks CacheManager -> fresh? deliver immediately. stale? notify MarketDataProducer', and \u00a78 records that 'Topic strings are versioned by their contents (e.g. :1d vs :1m)', with 'TopicPolicy - TTL, min interval, push-only flag'.",
+    "must_be_inferred": "None of that attaches to the focal path. The tool call carries symbol, quantity and side and nothing about what the decision rested on; no market data, position or account state is tied to the order, and no as-at is captured with it. The artifact's strongest evidence representation and its consequential path do not meet."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "An access-control and session model is represented: 'auth/ - AuthManager, AuthApi, SessionGuard', 'SessionGuard - auto-logout on 401', 'SecureStorage (SQLite + AES-256-GCM)', and a bounded context 'Identity | Auth, sessions, profile, billing'. A mode distinction bounds effect: 'PaperTrading (if paper mode)' versus 'BrokerAdapter::place_order (live)'.",
+    "must_be_inferred": "Per the \u00a710 coding note this is system access and session management, capped at 1. Nothing states what the LLM agent is permitted to trade - no instrument scope, no position or notional limit, no statement of who may switch the system from paper mode to live, which on this path is the permission that matters."
+   },
+   "R4": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search fully inspected. The R4 vocabulary returns three hits, all the word 'fallback', and all concern credential persistence: 'SettingsRepository is a fallback persistence copy. Never cache credentials elsewhere' and 'AuthManager::session() is canonical; SettingsRepository is fallback only'. The adjacent guard-like names are equally off-path - 'SessionGuard' is auto-logout on HTTP 401, and 'rate limit' and 'TopicPolicy' bound data fetching. The \u00a77.2 diagram runs from an LLM tool call to a live broker order with no confirmation step, no limit check, no human approval and no validation node represented anywhere along it. PaperTrading is a deployment mode, not a control over an uncertain conclusion.",
+    "negative_search": {
+     "terms_searched": [
+      "guardrail",
+      "containment",
+      "control",
+      "gate",
+      "threshold",
+      "human-in-the-loop",
+      "human in the loop",
+      "review",
+      "circuit breaker",
+      "fallback"
+     ],
+     "hits": {
+      "fallback": 3
+     },
+     "total_hits": 3
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "The adjacent agentic path represents durable retention of reasoning steps: 'Agent emits per-step events on stdout (JSON lines) \u251c\u2500\u2500\u2500 persisted to agent_tasks SQLite table (durable)', and 'Crash-resume is durable: state lives in SQL.' Infrastructure includes a 'Logger' component.",
+    "must_be_inferred": "The negative search returns ZERO hits across the entire R5 vocabulary. On the focal \u00a77.2 path nothing is retained about the order decision itself - the result merely 'returned to dispatcher; DataHub topic broker:<id>:orders updated', which is a live topic, not a record. Who was permitted to place the order is unrepresented. Retention exists in the architecture and does not cover the consequential act."
+   }
+  },
+  "notes": "The single Stratum D inclusion, and the only artifact in the corpus that DIAGRAMS an LLM tool call reaching a live financial transaction. It is also the corpus's clearest R4=0: the path is drawn end to end, in ASCII, with nothing on it. RCS 4 - in the range of the vendor stratum, well below the ATRS records.",
+  "RCS": 4
+ },
+ "A-2515": {
+  "artifact_id": "A-2515",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (Neural ERP Mesh: Brain-Computer Interfaces for Cognitive ERP Navigation in High-Stakes Medical Environments, JISEM, 13 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "A surgeon's motor-imagery pattern, classified by ML from EEG and eye-tracking, confirms the selection of a synthetic graft; that confirmation 'causes backend queries on several ERP modules ... and automatically enters the selection decision into the surgical case documentation system'.",
+   "source": "article.pdf \u00a74 'Implementation Scenario: Real-Time Data Access During Critical Medical Procedures'"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable layer by layer from Table 2 ('Neural-ERP Architectural Framework Security and Communication Layers') and \u00a73: the sensing layer producing EEG and oculomotor signals, the 'Intent Recognition' layer performing 'Contextual reasoning', the 'Application Gateway' doing 'Protocol translation', and 'ERP API Integration' performing 'Database operations'. \u00a73 names the classifier basis: 'advanced signal processing and machine learning classification algorithms' and 'adaptive classifiers'.",
+    "must_be_inferred": "No answerable party is identified for a graft selection entered into a patient's case record. The 16 R1 vocabulary hits are dominated by the Creative Commons 'Attribution License' boilerplate repeated in the page footer - a clear instance where counting rather than inspecting would have manufactured evidence."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "The architecture names what the confirmed selection is checked against: 'Confirmation causes backend queries on several ERP modules, real-time inventory checks, expiration date and lot number checks against recall databases, manufacturer specifications' (\u00a74).",
+    "must_be_inferred": "The intent classification itself is never tied to the specific neural evidence that produced it, and the negative search returns a single non-substantive hit across provenance, timestamp, version and as-at. In a setting where a recall database's currency determines patient safety, no point in time is represented for any of the consulted sources."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "Table 2 assigns access controls per layer: 'Access control policies' at the application layer, 'Role-based access control' at ERP API integration, 'User authentication' at intent recognition, and 'Certificate-based authentication' at the application gateway.",
+    "must_be_inferred": "Per the \u00a710 coding note this is system access, capped at 1. Nothing states what the intent-recognition layer is permitted to settle on the surgeon's behalf, or what it may write into the case record without further confirmation."
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Two, both named: the confirmation step in \u00a74, and Table 2's 'Feedback Mechanism | Command confirmation' row.",
+     "(b) role explicitly stated": "'When an individual is choosing a specific synthetic graft, the neural interface will send a confirmation request in the form of a visual prompt that will require a unique pattern of motor imagery to choose the option, avoiding possible accidents but maintaining hands-free functionality' (\u00a74). The artifact states what the control contains - a misclassified or accidental intent - and why it is there, in the same sentence."
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "The outcome is retained in an authoritative record - 'automatically enters the selection decision into the surgical case documentation system' (\u00a74) - and the artifact names retention as a design concern: Table 2's 'API to database | Enterprise backend | Audit trail completeness', expanded in \u00a75 as 'the electronic health record system integration creates an extra regulatory aspect in terms of data integrity, audit trail completeness, and meeting the healthcare information privacy regulations'.",
+    "must_be_inferred": "Per the \u00a710 note, naming audit-trail completeness as a regulatory concern is not a representation of WHAT is retained. Neither the classifier version, the confidence of the intent decision, nor the state of the recall database consulted is captured, so the selection cannot be rebuilt as it stood. Who was permitted is only partially rebuildable from the RBAC rows."
+   }
+  },
+  "notes": "One of the eight A-13 reconstruction artifacts and a flagged marginal inclusion; coded identically to the rest. Its R4=2 is earned by a single sentence that names both the failure mode and the control - the same shape as the ATRS 'risks and mitigations' pairing, arrived at in prose rather than by schema.",
+  "RCS": 6
+ },
+ "A-7120": {
+  "artifact_id": "A-7120",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (ZSM Framework for Autonomous Security Service Level Agreement Life-Cycle Management in B5G Networks, Future Internet, 28 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "Machine-learning security mechanisms detect an attack on the 5G core and the intent-driven closed loop mitigates it autonomously - 'a VNF infection caused by a malicious attacker is mitigated without human intervention' - by adapting network-function configurations and versions to preserve the Security Service Level Agreement.",
+   "source": "article.pdf, Abstract and the reactive phase of the SSLA-triggered use case"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable as named functional modules: the ZSM 'functional modules that rationally split functionalities (e.g., orchestration, Policy Management, Analytics)', the Security Orchestrator, the 5G core agent, and 'configurable physical and virtual components, like switches or SDN controllers' that are 'responsible for implementing advanced security functions'.",
+    "must_be_inferred": "No answerable party is identified for an autonomous mitigation. All five R1 vocabulary hits were inspected: three are components being 'responsible for' a function, and the remainder are the MDPI disclaimer boilerplate. Responsibility is assigned to software, never to a person or role."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Decisions are tied to named state and carry version information: 'the agent dynamically adapts the configurations and versions of these NFs based on the policy intent defined by the Security Orchestrator (SO)', and remediation is 'tailored to the image version and the current status of the 5G core'.",
+    "must_be_inferred": "The versions represented are those of the artefacts being DEPLOYED, not of the evidence a detection rested on. Nothing ties a specific attack detection to the specific telemetry that produced it, and no as-at is captured for the ML mechanism's inputs."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "The permission chain is represented end to end and its parties are named: 'The SSLA is a formal agreement between a service requester, such as an over-the-top (OTT) or other operator, and the provider. The SSLA is the first intent: it defines security and service level objectives (SSLOs)'. Downstream, 'the agent dynamically adapts the configurations and versions of these NFs based on the policy intent defined by the Security Orchestrator (SO)'.",
+     "(b) extent and limit stated": "'This dynamic adaptation ensures that the 5G core network operates in compliance with the specified security requirements and service parameters dictated by the SO' - the agent's influence is bounded by the SO's intent, which is itself bounded by the SSLOs the SSLA defines.",
+     "(c) explicit permission where something settles the outcome outright": "'a VNF infection caused by a malicious attacker is mitigated without human intervention', and the SSLA 'is orchestrated, scheduled, and enforced via security policies'. The artifact states plainly that the loop settles the mitigation, and states the instrument that permits it."
+    },
+    "note": "Scored 2 despite only two hits across the entire R3 vocabulary. The artifact represents permitted influence in its own register - intent, SSLA, SSLO, policy - rather than in the rubric's. Recorded because it is the clearest case in the corpus where vocabulary counting and substance diverge in the artifact's favour."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "Control-shaped components exist: the ZSM closed loop itself, 'Policy Management' as a named functional module, and policy enforcement - the SSLA 'is orchestrated, scheduled, and enforced via security policies'.",
+    "must_be_inferred": "Nothing is stated as standing between an UNCERTAIN detection and the mitigating action. The artifact's design intent runs the other way and says so: the abstraction layer exists because 'slicing management through orchestration often relies on human intervention for decision making and responding to context evolution which reduces its effectiveness'. A false positive from the ML mechanism reaches network reconfiguration with no represented check."
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search fully inspected. The R5 vocabulary returns three hits, all the word 'recorded', and all three are the same sentence about experimental measurement: 'the timing is recorded by controllers at the UMU premises. As a result, the reported startup time encompasses the period requ[ired]'. That is the paper measuring its own latency, not the architecture representing retention. Nothing in the bounded set represents what is retained about a mitigation, its trigger, or the state at the time - in an architecture that reconfigures production network functions autonomously.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {
+      "record": 3
+     },
+     "total_hits": 3
+    }
+   }
+  },
+  "notes": "R3=2 and R5=0 in the same artifact: the permission structure is represented with unusual care while the ability to reconstruct what was done is absent entirely.",
+  "RCS": 5
+ },
+ "A-7778": {
+  "artifact_id": "A-7778",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (AI-Assisted Workflow Orchestration in Regulated Healthcare Contact Centers: Architecture, Governance, and Human-in-the-Loop Design Patterns, IJISAE 14(1s) 112-126, 15 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "In the prior authorization workflow, 'AI classification models assess denial probability by analyzing therapy type, prescriber network status, payer history, and initial documentation completeness'; predictions surface to agent consoles with explanations and recommended actions, and risk-stratified thresholds govern which cases an agent may act on and which require supervisory approval.",
+   "source": "article.pdf \u00a72.1.5 'Illustrative Case: Prior Authorization Saga with Denial-Risk Prediction' and Table 1"
+  },
+  "scores": {
+   "R1": {
+    "score": 2,
+    "evidence": {
+     "(a) every input traceable to a named producing component or role": "'AI classification models assess denial probability by analyzing therapy type, prescriber network status, payer history, and initial documentation completeness' (\u00a72.1.5) names both the producer and each input. The architecture adds that 'Cross-cutting governance services provide real-time performance monitoring, fairness and drift detection, model registry and versioning, and comprehensive audit logging that links AI recommendations, explanations, agent decisions, and downstream outcomes.'",
+     "(b) answerable party for every route": "Table 1 assigns an answerable party per automation tier: for consequential decisions, 'Supervisor approval required; structured justification captured'; for critical and exception cases, 'Senior clinical or supervisory authority required' with 'Adverse event reporting; governance board notification'. The paper states the principle it implements - gains are achieved 'without ceding accountability over consequential decisions to autonomous systems'."
+    }
+   },
+   "R2": {
+    "score": 2,
+    "evidence": {
+     "(a) conclusions identify the specific information": "\u00a72.1.5 names the four features a denial-risk prediction rests on, and \u00a72.2.5 requires 'that AI recommendation rationales be logged alongside final agent decisions'.",
+     "(b) origin represented": "'All components draw on a governed' data platform, with \u00a72.3.1 requiring 'centralized data platforms, automated quality monitoring, clinical terminology standardization, and dedicated stewardship teams before expecting reliable model performance'.",
+     "(c) point in time represented": "\u00a72.3.5 'Model Versioning, Rollback Procedures, and Change Management': 'Each model deployment captures versioned artifacts including trained weights, feature engineering pipelines, training data', with 'model registry and versioning' named as a cross-cutting governance service."
+    },
+    "note": "The second R2=2 in the corpus, and the first in Stratum A."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "Table 1 sets out authority by tier - the agent, the supervisor, and 'Senior clinical or supervisory authority' - and \u00a72.1.5 states the agent's: 'Agents retain full authority to accept, modify, or override suggestions based on contextual knowledge unavailable to the model.'",
+     "(b) extent and limit stated": "\u00a72.1.3: 'Low-stakes, high-frequency tasks such as appointment reminder scheduling tolerate higher automation thresholds with post-hoc auditing, whereas consequential decisions - appeal prioritization, treatment alternative suggestions - require mandatory human review before execution.'",
+     "(c) explicit permission where something settles the outcome outright": "The same passage makes the automated tier explicit, and Table 1 records for critical cases 'No automation; immediate human escalation' - the artifact states both where automation is permitted to settle and where it is forbidden."
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Mandatory human review before execution for consequential decisions, supervisory approval with captured justification, immediate escalation for critical cases (Table 1, \u00a72.1.3), and documented rollback (\u00a72.3.5).",
+     "(b) role explicitly stated": "'consequential decisions ... require mandatory human review before execution' (\u00a72.1.3), and for model failure: 'governance teams execute documented rollback procedures restoring previous model versions while root cause investigations proceed, maintaining operational continuity without sacrificing safety' (\u00a72.3.5). Each control is paired with the uncertainty it contains."
+    }
+   },
+   "R5": {
+    "score": 2,
+    "evidence": {
+     "(a) what the outcome rested on, as it stood": "'comprehensive audit logging that links AI recommendations, explanations, agent decisions, and downstream outcomes', combined with 'Each model deployment captures versioned artifacts including trained weights, feature engineering pipelines, training data' (\u00a72.3.5) and a 'model registry and versioning' service. This is point-in-time capture of the producing state, not merely the existence of logging.",
+     "(b) who was permitted, as it stood": "Table 1's per-tier authority, with override provenance retained: 'When agents reject or modify AI recommendations, structured justification categories - such as \"recent payer policy change\" or \"patient urgency not reflected in model\" - capture the contextual reasoning' (\u00a72.1.4), and 'Case-level audit trail; monthly governance review' in Table 1."
+    },
+    "note": "THE FIRST R5=2 IN THE CORPUS. Recorded caveat: some supporting statements are normative rather than descriptive ('Regulatory audit readiness requires that ...'), but the decisive ones - the cross-cutting governance services and the versioned deployment artifacts - describe this architecture's own components."
+   }
+  },
+  "notes": "RCS 10, the maximum, and the only artifact in the corpus to score 2 on all five. Two things make that worth stating plainly. First, it is a FLAGGED MARGINAL INCLUSION from the B-459 cluster - the artifact whose I3 was hardest to settle turns out to be the most completely represented. Second, it is a Stratum A paper reaching what no ATRS record does, because it represents versioning and retention that the ATRS schema never asks for.",
+  "RCS": 10
+ },
+ "A-7858": {
+  "artifact_id": "A-7858",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (AI-Driven Threat Detection and Automated Incident Response for Enhancing Network Security, Network 6(2):32, 27 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "Machine-learning detection over network telemetry identifies a threat and the framework selects and executes a containment action - '\u00a73.4 Response Optimisation: Response policies in the proposed framework are optimised by applying an expected cost minimisation strategy, which selects the response action that minimises the overall operational and security risk' - reducing mean response time from 45 minutes to under 30 seconds.",
+   "source": "article.pdf \u00a73 (proposed system architecture) and \u00a73.4 Response Optimisation"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable: signature-based detection via Suricata, behavioural telemetry from network monitoring that 'provide[s] network visibility by generating real-time logs for connections, DNS, HTTP, SSL, and FTP traffic', and the ML detection layer. The system 'was deployed on AWS EC2 and orchestrated with Kubernetes'.",
+    "must_be_inferred": "No answerable party is identified for an automated containment action. The artifact asserts accountability as a PROPERTY OF LOGGING rather than assigning it - 'audit logs of all automated actions are maintained to ensure accountability, support post-incident analysis' - which identifies no party. Note also that both 'RACI' hits in the negative search are substring artifacts inside the word 'accuracies'; counting rather than inspecting would have read them as governance evidence."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Detections are tied to named features with ranked importance - the artifact tabulates 'fwd_packet_length_mean', 'flow_duration' and 'syn_flag_count' with importance scores - and origin is represented: logs for 'connections, DNS, HTTP, SSL, and FTP traffic' exported to Elasticsearch.",
+    "must_be_inferred": "The 72 hits on version/dataset vocabulary are overwhelmingly the evaluation corpora (NSL-KDD, CIC-IDS2017, UNSW-NB15, CSE-CIC-IDS2018), which are training and benchmarking material rather than the evidence behind a runtime detection. No as-at, model version or snapshot is captured against an individual detection."
+   },
+   "R3": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search fully inspected. The R3 vocabulary returns a single hit, and it is funding boilerplate: 'the European Union nor the granting authority can be held responsible for them.' The only other policy-shaped reference is 'Custom policy scripts were used to establish behavioural baselines', which configures the network sensor rather than conferring permission. Nothing represents what the detection engine or the response engine is permitted to do to a production network, or where that stops - in an architecture that contains incidents automatically in under 30 seconds.",
+    "negative_search": {
+     "terms_searched": [
+      "authority",
+      "permission",
+      "authoris",
+      "authoriz",
+      "delegat",
+      "approval limit",
+      "scope",
+      "override",
+      "mandate"
+     ],
+     "hits": {
+      "authority": 1
+     },
+     "total_hits": 1
+    }
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "A control on the response is represented and described: '\u00a73.4 Response Optimisation ... Instead of triggering predefined reactions for every alert, the system evaluates the probabilistic impact of each security state and balances the cost of response actions against the potential damage caused by an unmitigated threat.' The artifact also names the uncertainty at issue, tabulating that 'ML models in SIEM/SOAR exhibit 8-15% FPR'.",
+    "must_be_inferred": "The cost-minimisation step selects WHICH response to take given a detection; it does not stand between an uncertain detection and effect, and the artifact never claims it does. The remedy the paper itself proposes for uncertainty is explicitly FUTURE WORK, not architecture: all three 'human oversight' passages sit in Results, Discussion and Future Work - 'The results also underscore the need for human oversight in complex or novel attack scenarios' and 'Future work will build on these results'. Per \u00a710 a control must be represented in the architecture, not recommended for it."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "The architecture represents what is retained, not merely that logging exists: 'A comprehensive audit logging mechanism captures all system activities for traceability and accountability', and 'audit logs of all automated actions are maintained to ensure accountability, support post-incident analysis, and facilitate continuous improvement of the system', with telemetry and logs supplied 'to the monitoring interface, supporting performance tracking, auditability, and operational oversight'.",
+    "must_be_inferred": "What an action rested on is rebuildable from the retained activity log, but who was permitted to take it cannot be - R3 is unrepresented - and no model version or detection threshold is captured as at the time of a containment. One of the two only."
+   }
+  },
+  "notes": "A useful contrast with A-7120: both automate network security response, both score 1 on R4, but this artifact retains a full activity audit log (R5=1) where A-7120 retains nothing (R5=0), while A-7120 represents a permission chain (R3=2) where this one represents none (R3=0).",
+  "RCS": 4
+ },
+ "A-8393": {
+  "artifact_id": "A-8393",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (Healthcare AI Governance as a Closed-Loop: A Simulation Based Analysis of Human-Centered Experience Engineering, Systems 14(7):777, 36 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "A four-layer closed loop couples patient and employee experience indices (PXI, EXI) to 'explicit trigger-control rules and adaptive learning', which 'translate experiential signals into ongoing operational adjustment' of an AI-enabled healthcare system.",
+   "source": "article.pdf, Abstract and \u00a74 (four-layer architecture and trigger-control mechanism)"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "The layers and signals are named: 'The architecture integrates Policy, Governance, Control, and Experience through recurrent feedback, trigger-control rules, and adaptive learning mechanisms', with inputs operationalised as 'the Patient Experience Index (PXI) and the Employee Experience Index (EXI)'.",
+    "must_be_inferred": "No answerable party is identified for an operational adjustment. Across 231 hits on governance vocabulary the artifact discusses governance as a design problem, never assigning answerability to a named role - and it states plainly that its signals are synthetic: 'they are not drawn from real patient records or staff surveys.'"
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Adjustments are tied to named signals - PXI and EXI as 'real-time governance input signal[s]' - and the artifact documents the provenance of its parameter settings, 'distinguishing among empirical, stylized, calibrated, and stress-induced settings ... to clarify the provenance and purpose of each parameter configuration'.",
+    "must_be_inferred": "That provenance discipline belongs to the SIMULATION, not to the represented architecture. The seven version/provenance hits concern reproducibility of the study - 'the execution environment was maintained at NetLogo 7.0.3' - and no as-at, version or snapshot is represented for the state on which a governance adjustment would act in a deployed system."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "Permitted influence is parameterised and named: 'AAL = AI Autonomy Level; HOI = Human Oversight Intensity; TR = Trust Recalibration', which the model varies across scenarios.",
+    "must_be_inferred": "Autonomy and oversight appear as tunable LEVELS rather than as permissions held by identified participants. No holder is named for any route, and no extent or limit is stated - the architecture represents how much autonomy there is, never who grants it or where it stops."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "Controls are represented and named: the loop 'couples these signals to explicit trigger-control rules and adaptive learning within a four-layer closed loop', with Human Oversight Intensity and Trust Recalibration as explicit mechanisms, against a stated purpose of 'stabilizing and adaptively managing AI-enabled healthcare systems'.",
+    "must_be_inferred": "The trigger-control rules respond to experience indices - declining PXI or EXI - not to an uncertain conclusion reached by an AI component. Nothing stands between a wrong AI output and a clinical or administrative effect; the loop governs system-level stability, which is a different question from containment as \u00a710 frames it."
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search fully inspected, and every hit belongs to the study rather than the architecture. 'reconstruct' x2 is data analysis - 'reconstruction of weekly trajectories' - and rhetoric about reconstructing governance as a design problem. 'record' x4 is simulation output: 'The terminal summary file was configured to include run number, scenario identifier, recording point, system-PXI, system-EXI'. The single 'audit' hit is a comparison-table cell describing CONVENTIONAL governance ('Guidelines, audits, compliance checks') as the thing this approach replaces. The artifact states outright that its indices 'are not drawn from real patient records or staff surveys'. Nothing represents retention or point-in-time capture of any real governance decision.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {
+      "audit": 1,
+      "reconstruct": 2,
+      "evidence": 14,
+      "record": 4
+     },
+     "total_hits": 21
+    }
+   }
+  },
+  "notes": "The clearest case in the corpus of an artifact whose evidence discipline is real but belongs to its research method rather than to the architecture it proposes. Coded on the architecture, as \u00a73 requires.",
+  "RCS": 4
+ },
+ "A-6337": {
+  "artifact_id": "A-6337",
+  "stratum": "A",
+  "coded": "2026-09-11",
+  "boundary": [
+   "article.pdf (Controlled Agentic AI Systems: A Governance-Driven Architecture for Auditable and Reproducible Decision-Making, Machine Learning and Knowledge Extraction 8(5):125, 30 pp)"
+  ],
+  "focal_decision_path": {
+   "statement": "A policy model proposes an action; 'a governance operator ... transforms proposed actions into admissible executed actions' against a constraint specification, and the executed action influences the environment through state transitions.",
+   "source": "article.pdf, Abstract and Figure 1 'Architecture of the CAIS'"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Every element on the decision pipeline is formally identified: 'The proposed formulation integrates a decision model, a constraint specification, and a governance operator that transforms proposed actions into admissible executed actions', and Figure 1 shows 'the structure of the CAIS and the interaction between its main components'. Audit traces capture 'input states, proposed decisions, constraint evaluations, and executed actions', so each contribution to an outcome is attributable to a named element.",
+    "must_be_inferred": "No answerable party is identified. The artifact diagnoses exactly this gap in OTHER architectures - 'This architectural decoupling creates ambiguities in responsibility attribution, weakens reproducibility mechanisms and complicates formal reasoning about system stability' - and then addresses reproducibility and stability while leaving answerability unassigned. The framework is domain-agnostic, so no role holds the outcome."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Each executed action is tied to the state it rested on: 'audit traces can be generated as deterministic mappings between input states, proposed decisions, constraint evaluations, and executed actions', with 'audit trace semantics (\u03a6), capturing decision-relevant variables'.",
+    "must_be_inferred": "Condition (b) fails. The framework names the input STATE but never its origin - there is no represented data source, producer or feed anywhere in the bounded set, because the formulation is deliberately domain-agnostic. What a conclusion rested on is recoverable; where that information came from is not represented at all."
+   },
+   "R3": {
+    "score": 2,
+    "evidence": {
+     "(a) holder identified for each participant": "The two participants on the path are the decision model, which proposes, and the governance operator, which admits: 'a governance operator that transforms proposed actions into admissible executed actions'. \u00a72.2 defines 'Constraints and the Admissible Action Set', making the constraint specification the explicit holder of what may influence the outcome.",
+     "(b) extent and limit stated": "The admissible action set IS the stated limit, and the artifact bounds the governance operator's own influence too: 'governance can be modeled as a non-expansive projection that enforces constraint-aware decision transformation while inducing bounded decision drift. This provides formal guarantees that governance does not destabilize system' behaviour.",
+     "(c) explicit permission where something settles the outcome outright": "'The executed actions influence the environment through state transitions' - the admissible action, and only the admissible action, settles the outcome, and the operator that determines admissibility is specified."
+    },
+    "note": "Participants here are components rather than persons or roles, which is a consequence of the framework's domain-agnosticism. Recorded because it means R3=2 is earned formally rather than organisationally - the opposite of how the Stratum B records earn it."
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "The governance operator itself, sitting on the pipeline between proposal and execution, with two named strategies compared - 'Projection-based repair consistently outperforms approval-only strategies'.",
+     "(b) role explicitly stated": "'a governance operator that transforms proposed actions into admissible executed actions' states precisely what it contains - a proposed action that is not admissible - and why: 'constraint satisfaction becomes structurally enforced rather than probabilistically encouraged', reducing 'the frequency and severity of constraint violations'. The artifact names the uncertain thing (the model's proposed action), the control, and the failure it prevents."
+    }
+   },
+   "R5": {
+    "score": 2,
+    "evidence": {
+     "(a) what the outcome rested on, as it stood": "'The system incorporates audit trace semantics (\u03a6), capturing decision-relevant variables for full traceability', with traces defined as 'deterministic mappings between input states, proposed decisions, constraint evaluations, and executed actions' - the producing state is captured, not merely logged.",
+     "(b) who was permitted, as it stood": "The constraint evaluation is captured in the same trace, so the admissible set in force at the moment of a decision is recoverable alongside the decision itself.",
+     "(c) reconstruction rather than logging": "'The framework further defines audit trace semantics and replayability conditions, enabling deterministic reconstruction of decision trajectories', and 'a replay mechanism (\u03a8) enabling deterministic reproduction of decision sequences'."
+    },
+    "note": "THE SECOND R5=2 IN THE CORPUS, and the only one that reaches it by construction rather than by governance process: replayability is a stated property of the architecture with conditions attached, not a retention policy."
+   }
+  },
+  "notes": "RCS 8. The mirror image of A-8393: both are formal or simulation-based treatments of AI governance, and this one represents containment and reconstruction as architectural properties while the other represents them as study artefacts. Its weakness is the opposite of Stratum B's - it cannot say where information comes from or who answers for an outcome, because it deliberately has no domain.",
+  "RCS": 8
  }
 }
