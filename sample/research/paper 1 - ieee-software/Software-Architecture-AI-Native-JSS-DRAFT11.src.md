@@ -22,7 +22,7 @@ which the outcome depends — what kind of claim each participant contributed, o
 whose authority, and through which control — is not consistently represented as an architectural
 concern.
 
-We propose a **reasoning viewpoint**: six elements, nine relations, and five conformance constraints
+We propose a **reasoning viewpoint**: six elements, nine relations, and five conformance constraints (C1–C5)
 for describing, at design time, how heterogeneous human and computational participants jointly shape
 a consequential outcome. We then report two studies against a protocol frozen and dated before any
 search was run.
@@ -152,7 +152,7 @@ This paper makes four contributions:
    representational gaps found, of which five appeared only in other people's architectures and not
    in cases we constructed ourselves (Sections 5.6 and 6).
 
-**RQ1 (applicability).** Can the viewpoint's elements, relations, and constraints represent
+**RQ1 (applicability).** Can the viewpoint's elements, relations, and conformance constraints C1–C5 represent
 distributed reasoning across heterogeneous AI-enabled systems without domain-specific extension?
 
 **RQ2 (explicitness).** To what extent do published AI-system architecture descriptions explicitly
@@ -295,8 +295,11 @@ We call the architectural representation of these relationships a **reasoning vi
 established sense of a viewpoint as the conventions governing how a particular concern is framed in a
 view of a system [21]. Its proposed contribution is not a new provenance or governance mechanism, but
 a design-time view of how heterogeneous human and computational participants collectively reason
-toward an outcome — and, as Sections 5.6 and 6 report, an evaluation that exposes where the first
-version of that view is insufficient.
+toward an outcome. The framing earns its place empirically as well as conceptually: **the locus
+result in Section 5.4 — five accountability concerns occupying systematically disjoint kinds of
+architectural material — is not obtainable without treating the five as one concern set**, which is
+why no provenance or governance study reports it. Sections 5.6 and 6 then report an evaluation that
+exposes where the first version of the view is insufficient.
 
 # 3. The Reasoning Viewpoint
 
@@ -362,18 +365,20 @@ a reviewer needs.
 
 ## 3.2 Conformance constraints
 
-A view conforms to the viewpoint if it satisfies five constraints:
+A view conforms to the viewpoint if it satisfies five constraints. **They are numbered C1–C5 to keep
+them distinct from the coding criteria R1–R5 of Section 4.3, which are a separate instrument
+measuring a different thing; Section 6.4 is about what happens when the two disagree.**
 
-- **R1, attribution.** Every contribution influencing an outcome is attributable to a producing
+- **C1, attribution.** Every contribution influencing an outcome is attributable to a producing
   participant, and every consequential outcome identifies an accountable participant.
-- **R2, evidence identification.** Every evidence-dependent contribution identifies the evidence it
+- **C2, evidence identification.** Every evidence-dependent contribution identifies the evidence it
   relies on, with provenance and an as-at time.
-- **R3, influence within authority.** Every contribution influencing an outcome does so within
+- **C3, influence within authority.** Every contribution influencing an outcome does so within
   explicitly represented authority, and any determinative influence is supported by authority whose
   scope permits it.
-- **R4, containment.** Every inference, estimate, or judgment able to affect consequential state has
+- **C4, containment.** Every inference, estimate, or judgment able to affect consequential state has
   an explicitly represented containment boundary governing that effect.
-- **R5, reconstructable justification.** For any consequential outcome, both the evidential path and
+- **C5, reconstructable justification.** For any consequential outcome, both the evidential path and
   the authority path can be reconstructed as they existed at the time of the decision.
 
 The constraints matter more than the vocabulary. They turn the viewpoint into something a design
@@ -426,7 +431,7 @@ may omit what internal artifacts record. The study therefore establishes represe
 and dispersion in published architecture artifacts. **It does not establish the prevalence of these
 practices within organisations, nor their causal effect on engineering outcomes.**
 
-Separately, that a conforming reasoning view satisfies R1–R5 is an analytic consequence of the
+Separately, that a conforming reasoning view satisfies C1–C5 is an analytic consequence of the
 definitions, not a finding, and is not reported as one.
 
 ## 4.2 Corpus and sampling
@@ -625,7 +630,8 @@ published architecture description. The failure is specifically the *answerable-
 answers for the outcome — which Section 5.6 quantifies independently.
 
 One further pattern deserves its own statement because it is the most directly actionable result in
-the paper, and to our knowledge this is the first rubric-based coding of the ATRS record corpus. **Stratum B carries most of the 2s**: of 11 artifacts scoring R3 = 2, eight are ATRS
+the paper. To our knowledge, and on the basis of the searches reported in Section 2, this is the
+first rubric-based empirical coding of the ATRS record corpus. **Stratum B carries most of the 2s**: of 11 artifacts scoring R3 = 2, eight are ATRS
 records; of 16 scoring R4 = 2, eight are. The ATRS schema mandates fields that carry attribution,
 permitted influence, and risk-and-mitigation pairing, and it mandates nothing that carries
 point-in-time capture. The result is a stratum that scores 2 on R1, R3 and R4 almost uniformly and is
@@ -666,6 +672,13 @@ measure did not fail to detect dispersion, it was **incapable** of detecting it.
 integrated as a finding about architectures would be an error; silently dropping the measure would be
 a different one. **RQ3 is therefore carried by the locus matrix**, which is not degenerate.
 
+The general lesson is worth stating for others pre-registering document-corpus studies: **two
+individually reasonable frozen rules can interact so that one nullifies the other**, and neither is
+detectably wrong when read alone. A boundary rule that defines the unit of analysis and a coherence
+rule that tests for traversal beyond it are each defensible; together they are not. Pre-registration
+fixes the rules but does not test them against one another, and nothing in our protocol review caught
+it.
+
 ## 5.4 Locus matrix — RQ3
 
 **TABLE 8.** Where evidence for each concern was found. Counts of artifacts in which a locus supplied
@@ -702,7 +715,8 @@ the coherence measure could not detect it.
 ## 5.5 Exemplars of explicit representation
 
 A study that reports only absence is less useful and reads as advocacy. What good representation
-looks like, per concern:
+looks like, per concern — each quotation verbatim from the captured artifact and auditable against
+the per-judgment evidence trail in the deposit:
 
 - **R1 — a healthcare contact-centre orchestration architecture.** Assigns an answerable party per
   automation tier: for consequential decisions, *"Supervisor approval required; structured
@@ -733,7 +747,7 @@ is a generality limitation.
 **TABLE 9.** Viewpoint conformance for the eight reconstructed artifacts, against their frozen corpus
 scores. ✓ = conforms; ✗ = fails, in every case because a required property was absent from the source.
 
-| Artifact | Stratum | Frozen R1–R5 | R1 | R2 | R3 | R4 | R5 |
+| Artifact | Stratum | Frozen R1–R5 (rubric) | C1 | C2 | C3 | C4 | C5 |
 |:---|:---|:---|:---:|:---:|:---:|:---:|:---:|
 | Surgical BCI–ERP mesh | A | 1 1 1 2 1 | ✗ | ✗ | ✗ | **✓** | ✗ |
 | Controlled agentic AI systems | A | 1 1 2 2 2 | ✗ | ✗ | **✓** | **✓** | **✓** |
@@ -744,10 +758,10 @@ scores. ✓ = conforms; ✗ = fails, in every case because a required property w
 | SAP embodied-AI safety inspection | C | 1 1 1 1 1 | ✗ | ✗ | ✗ | **✓** | ✗ |
 | Open-source trading terminal | D | 1 1 1 0 1 | ✗ | ✗ | ✗ | ✗ | ✗ |
 
-**R2 conforms nowhere.** Not one of eight independently authored architectures supplies both
+**C2 conforms nowhere.** Not one of eight independently authored architectures supplies both
 provenance and an as-at time for the evidence its conclusions rest on.
 
-**R1 conforms twice, and both are ATRS records** — because the schema mandates a senior responsible
+**C1 conforms twice, and both are ATRS records** — because the schema mandates a senior responsible
 owner, so the accountability clause is satisfiable by template. **Six of eight consequential
 outcomes have no accountable participant at all**: a graft selection entered in a surgical record, a
 live 5G core reconfiguration, an autonomous physical action by industrial equipment, a workplace
@@ -829,9 +843,9 @@ The consequence is concrete and adverse. Two artifacts scored R4 = 1 by the same
 opposite directions by the viewpoint: one fails because its only human control sits in the cloud
 operations plane while the decision is at the edge, and the other **conforms** on the strength of a
 box labelled *Autonomy Guardrails* with all three of its required properties unknown, because nothing
-in the bounded document explains it. **The viewpoint's containment constraint is position-sensitive
+in the bounded document explains it. **The viewpoint's containment constraint C4 is position-sensitive
 and content-blind.** It reliably answers whether a control sits on the consequential path; it cannot
-answer whether the control is for anything. **R4 conformance is therefore not a containment claim and
+answer whether the control is for anything. **C4 conformance is therefore not a containment claim and
 must not be read as a safety claim.**
 
 This strengthens rather than rescues the proposal. The empirical study says architects already care
@@ -870,10 +884,16 @@ suggested.** Three gaps in three cases became ten distinct gaps in eleven, and f
 only in architectures we did not write. A viewpoint author's own cases are a weak test of generality,
 and we report that as a lesson about method as much as about this metamodel.
 
+These gaps are reported against a metamodel we deliberately did not revise. **Freezing the first
+version through its own evaluation is a methodological requirement rather than an oversight**:
+revising elements in response to the very cases testing them would destroy the evaluation's
+independence, in the same way that revising a score in response to a reconstruction would. The change
+set is specified and deliberately unapplied.
+
 Third, the one gap found independently four times — that a contribution cannot record the version of
 the participant that produced it — is confirmed by a published architecture that states in terms that
 *"unlogged hyperparameters… invalidate deterministic replay."* The viewpoint's own reconstruction
-constraint would pass that view while being unable to record the identifiers its authors say
+constraint C5 would pass that view while being unable to record the identifiers its authors say
 reconstruction depends on.
 
 ## 6.4 Conformance and fidelity come apart in both directions
@@ -881,15 +901,15 @@ reconstruction depends on.
 Neither of our two instruments can validate the other, and the failure runs both ways.
 
 **The rubric cannot see expressiveness gaps.** In one constructed case a reasoning view satisfies all
-five constraints while misrepresenting a patient's treatment refusal as a judgment, because no
-constraint asks whether the epistemic status assigned to a contribution is the *right* one.
+five constraints C1–C5 while misrepresenting a patient's treatment refusal as a judgment, because no
+constraint in C1–C5 asks whether the epistemic status assigned to a contribution is the *right* one.
 Conformance is not fidelity.
 
 **The metamodel cannot record what the rubric can see.** The rubric's distinction between a named
 control and a control whose role is stated is exactly what `ContainmentBoundary` has no property for.
 
-And on real artifacts the two disagree in both directions — the viewpoint conforms where the rubric
-scored 1, and fails where the rubric scored 1. Stated generally: **rubric conformance does not
+And on real artifacts the two disagree in both directions — the viewpoint's C4 conforms where the rubric's R4
+scored 1, and fails where R4 scored 1. Stated generally: **rubric conformance does not
 establish viewpoint fidelity, and viewpoint conformance does not establish that all empirically
 observable reasoning properties are representable.** We present this as a methodological contribution
 rather than an apology. Evaluating a proposed representation with an instrument derived from it is
@@ -918,6 +938,17 @@ results, and why a conforming reasoning view's own score is never reported as a 
 measures representational explicitness, not system quality. Section 6.4 reports the limits of both
 instruments explicitly.
 
+The sharper form of this objection is that a rubric derived from a proposed viewpoint must
+manufacture a gap, since any sufficiently novel viewpoint would find that architectures not written
+to it fail to satisfy it. The data do not behave that way. **R4 — the rubric's most demanding
+criterion, requiring both the control and an explicit statement of its role — is fully explicit in
+48% of the corpus; R1 never scores 0 in 33 artifacts; and one entire stratum scores 2 on R1, R3 and
+R4 almost uniformly.** An instrument incapable of discriminating does not produce 48%, 0% and
+near-ceiling performance in the same study. Independently of that, **the locus matrix does not depend
+on the rubric's normative force at all**: it records where evidence was found, not whether it
+sufficed, so a reader who rejects R1–R5 as a standard must still account for 285 locus assignments
+with concern-by-locus cells empty by pattern.
+
 **Internal — single coder.** A single coder, who is also the author of the rubric and of the
 viewpoint, cannot be blinded to the hypothesis. The frozen protocol, the published per-judgment
 evidence, the negative search required before any 0, and the quoted evidence required for any 2
@@ -935,6 +966,17 @@ first, which is the same ground on which the washout check was removed — and i
 repaired. We note, as an observation and not a defence, that the score order does not follow the
 coding order: the stratum coded first scores lowest, the stratum coded second scores highest, and the
 stratum coded last scores in between, which is not simple drift's shape.
+
+We also ran the one diagnostic the confound permits. **Within** a stratum, coding position is not
+confounded with stratum, so the relationship between within-stratum coding position and score bears
+on drift directly; this is analysis of already-frozen scores, not recoding. Across the 15
+stratum-by-criterion cells, 11 have defined variance, of which **6 correlations are positive and 5
+negative, the largest |ρ| is 0.47, and the three stratum-level RCS correlations have inconsistent
+signs and small magnitudes (A +0.14, B −0.11, C −0.18)**. Four cells are undefined because the scores
+do not vary at all — stratum B's R3, R4 and R5 are constant — which is the schema effect rather than
+drift. **We found no consistent drift signal. With at most 12 artifacts per stratum this is weak
+evidence, and we report it as weak**: it does not dissolve the confound, and it is not offered as a
+repair.
 
 **Execution defect: locus and coherence recorded late (ED-2).** The locus matrix and coherence
 classification were not produced during coding as the protocol requires, and were produced afterwards

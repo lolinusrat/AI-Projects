@@ -105,7 +105,15 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 >    number for [13]; convert to JSS/Elsevier bibliography style; cite the deposit DOI.**
 > 2. **Figures** — Figure 1 carries over. Consider a locus-matrix figure (RQ3's headline) and a
 >    reconstruction-conformance figure. Tables 1–10 are in place.
-> 3. **Hostile-reviewer pass** — ask specifically: which sentence overclaims novelty? Could the R4
+> ~~3. Hostile-reviewer pass~~ — **DONE 12 Sep 2026**, `../HOSTILE-REVIEW-2026-09-12.md`. No FATAL
+>    objection survives as fatal. The two dangerous ones were **H1 circularity** (answered from the
+>    score distribution itself: an instrument that manufactures gaps does not yield R4=48%, R1 never 0,
+>    and a near-ceiling stratum) and **H2 the ED-1 confound** (the within-stratum drift diagnostic
+>    ED-1 specified was finally run: no consistent signal, reported as weak evidence at n≤12).
+>    Six fixes applied, incl. renaming the viewpoint's conformance constraints to **C1–C5** so they
+>    stop colliding with the rubric's R1–R5. Residual irreparable risk: **H7 self-evaluation**.
+>
+> ~~3b.~~ (superseded) **Hostile-reviewer pass** — ask specifically: which sentence overclaims novelty? Could the R4
 >    finding be dismissed as ordinary over-representation? Is the Containment Paradox a real finding
 >    or an artefact of our own rubric? Does ED-1 sink the between-stratum comparison?
 > 4. **JSS submission formatting** — `build_ieee_software.py` targets IEEE Software magazine
