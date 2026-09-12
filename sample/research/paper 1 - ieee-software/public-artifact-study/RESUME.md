@@ -92,6 +92,13 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 > **Path:** deposit package → obtain DOI → freeze and cite the deposited package → **§17 rewrite** →
 > submission checks → JSS submission.
 >
+> **Deposit archive is BUILT and verified:**
+> `paper1-public-artifact-study-deposit-20260912.tar.gz`, **19.4 MB**, sha256
+> `63ca88aa29d199d7760ecbfaece590c3cc55f6a76bad3fb71bacc3bc7e2bc2be`, 226 files, root
+> `public-artifact-study/`. Sits beside the study directory. **The only remaining step is the Zenodo
+> upload, which needs the author** — there is no browser or Zenodo credential available here. After
+> the DOI is minted, record it in `PACKAGE.md` and here, then start §17.
+>
 > **Deposit:** local preparation is DONE — `protocol/` holds all ten protocol versions (v3.7 verified
 > byte-identical), `__pycache__` stripped, no quarantined rater file anywhere. **One decision is
 > outstanding and it is not mechanical: the deposit scope.** See `PACKAGE.md` — the tree is 673 MB

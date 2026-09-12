@@ -125,6 +125,28 @@ State this accurately in the deposit description — the overclaim is easy to ma
 > obtainable. Raw API and sitemap retrieval payloads are likewise excluded: the assembled frozen
 > frames and the enumeration and randomisation scripts included here reproduce corpus construction.
 
+## ✔ Deposit archive — BUILT 12 September 2026
+
+| | |
+|---|---|
+| File | `../paper1-public-artifact-study-deposit-20260912.tar.gz` |
+| Size | **19,418,558 bytes (19.4 MB)** |
+| SHA-256 | `63ca88aa29d199d7760ecbfaece590c3cc55f6a76bad3fb71bacc3bc7e2bc2be` |
+| Root folder | `public-artifact-study/` |
+| Files | **226** — the 225 in `DEPOSIT_MANIFEST.json`, plus the manifest itself |
+
+Verified before archiving: **0 missing files, 0 hash or size mismatches** against
+`DEPOSIT_MANIFEST.json`; **0 PDFs, 0 docx, no `coding/text/`, no `retrieval-staging/`**; `corpus/`
+and `corpus-removed/` contain manifests only (**42 corpus manifests**); all **10 protocol versions**
+present; no macOS AppleDouble or `.DS_Store` junk.
+
+Rebuild at any time from the working tree — the build is deterministic:
+
+```
+python3 build_deposit.py /tmp/deposit-stage
+COPYFILE_DISABLE=1 tar -czf deposit.tar.gz -C /tmp deposit-stage
+```
+
 ## Deposit checklist
 
 - [x] Copy protocol v3.7 **and** superseded v1–v3.6 into the package — **done**, `protocol/` (10
@@ -132,7 +154,8 @@ State this accurately in the deposit description — the overclaim is easy to ma
 - [x] Strip `__pycache__/` directories — **done**, 0 remaining.
 - [x] Confirm no quarantined rater response file is present anywhere in the tree — **done, clean**.
 - [x] **Deposit scope decided and frozen** — see above; built by `build_deposit.py`.
-- [ ] Run `build_deposit.py`, archive the output, upload to Zenodo.
+- [x] Run `build_deposit.py` and archive the output — **done**, details above.
+- [ ] Upload the archive to Zenodo (**requires the author — no browser/credentials available here**).
 - [ ] Use the deposit description above, including the accurate hash claim.
 - [ ] Deposit (Zenodo or institutional repository), obtain DOI.
 - [ ] Cite the DOI in the manuscript, per §13.7.
