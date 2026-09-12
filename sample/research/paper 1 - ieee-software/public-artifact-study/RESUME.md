@@ -95,6 +95,9 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 > **⛔ The archive is FROZEN — do not rebuild it.** A rebuild changes the hash even with identical
 > content (gzip timestamp, tar mtimes), which would invalidate the sha256 the manuscript will cite.
 >
+> **§17 is NOT blocked on the DOI** (author, 12 Sep 2026). Rewrite now with a `[DOI]` placeholder in
+> the reproducibility statement; substitute when Zenodo mints it.
+>
 > **Deposit archive is BUILT and verified:**
 > `paper1-public-artifact-study-deposit-20260912.tar.gz`, **19.4 MB**, sha256
 > `63ca88aa29d199d7760ecbfaece590c3cc55f6a76bad3fb71bacc3bc7e2bc2be`, 226 files, root
@@ -169,6 +172,18 @@ control — what it contains, when it acts, how it acts, how well.
 
 Neither instrument can validate the other — which is unusually useful methodological evidence and
 should be presented as a contribution, not an apology.
+
+**§13.7 reproducibility statement — author's wording, use verbatim with the `[DOI]` placeholder.**
+The archive is frozen and uploaded separately; the DOI is a mechanical substitution later and is
+**not** to be written into `DEPOSIT_MANIFEST.json`.
+
+> **Reproducibility package.** The study protocol and its superseded versions, corpus construction
+> and screening records, corpus manifests, analysis scripts, frozen coding evidence, reconstruction
+> records, and derived analysis materials are archived at Zenodo: **[DOI]**. Third-party source
+> artifacts, extracted full text, and redundant raw retrieval payloads are not redistributed because
+> source materials are subject to differing licences and terms of use. Corpus manifests instead
+> record source URLs, access information, and cryptographic hashes supporting provenance,
+> re-retrieval, and byte-level identity checking where the original source remains obtainable.
 
 **Also carry into the rewrite (unchanged):** per-criterion profiles lead, no aggregate leads (§10) ·
 **R4 is the corpus's strongest criterion at 48%, so the containment claim is NARROWED to unevenness,
