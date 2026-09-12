@@ -103,6 +103,12 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 >    N9 five-plane runtime governance, N10 CEDAR-42001); reference list now 24. Boundary strengthened
 >    with an explicit design-time/runtime sentence. **Still outstanding: confirm the ACM CSUR article
 >    number for [13]; convert to JSS/Elsevier bibliography style; cite the deposit DOI.**
+> ~~2b. Worked view + practitioner framing~~ — **DONE 12 Sep 2026.** §3.3 worked Reasoning View
+>    (**Figure 4**, from the frozen spec §7 lending instance, laid out as the metamodel's two
+>    converging paths), §3.4 "When to use a reasoning view" incl. when NOT to, and §6.6 correspondence
+>    table — framed as **correspondence, NOT derivation**, since the metamodel was specified before
+>    the corpus search. `make_figure4.py`.
+>
 > ~~2. Figures~~ — **DONE 12 Sep 2026.** `make_figures.py` builds Fig 2 (explicitness by stratum)
 >    and Fig 3 (locus heatmap) as **.pdf + .svg vector plus 600 dpi .png**, grayscale-readable, with
 >    build-time assertions against `CODING_FROZEN.json` and `LOCUS_AND_COHERENCE.json` so a figure

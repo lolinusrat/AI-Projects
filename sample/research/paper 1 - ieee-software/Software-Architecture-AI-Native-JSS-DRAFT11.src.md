@@ -341,6 +341,9 @@ unless they materially affect the reasoning or the consequential decision path.
 | escalatesTo | Participant or Contribution → Participant | Transfers responsibility on a stated trigger |
 | passesThrough | Contribution or Outcome → Containment boundary | Must cross this control before consequential effect |
 
+Figure 4 in Section 3.3 shows all six elements and the relations among them instantiated on one
+decision.
+
 ## 3.1 Two distinctions that do most of the work
 
 The first separates **epistemic status from authority**. A credit-risk model produces an estimate
@@ -387,7 +390,63 @@ reasoning view: a conventional architecture can be asked the same five questions
 in how much of each it can answer is measurable rather than rhetorical. That measurability is what
 makes the corpus study of Section 4 possible.
 
-## 3.3 Reasoning failures
+## 3.3 A worked view
+
+Figure 4 gives a complete conforming view for the lending decision used throughout this paper. It is
+the smallest artifact that answers the question a reader is entitled to ask of any proposed
+viewpoint: *what would an architect actually draw differently?*
+
+The layout follows the metamodel's own structure. A reasoning view has **two paths converging on one
+outcome** — an evidential path, in which a participant produces a contribution that relies on
+evidence, and an authority path, in which a participant holds an authority that governs the outcome.
+C5 requires both to be reconstructable as they stood. Conventional component-and-workflow views draw
+the first and have no place to put the second, which is why the lower band of Figure 4 is the part
+with no counterpart in existing practice.
+
+Three things in the figure are not expressible in a component diagram. **Epistemic status is carried
+per contribution, not per participant**: the credit-risk model emits an `estimate` with required
+confidence while the policy engine emits a `constraint` whose `validAt` is a policy version, and the
+same participant could emit either on different paths. **Authority is a scoped grant with a stated
+limit, not a label**: A3 records that the officer's delegated authority covers referred cases only
+and may not override A1, which is the conditional part a reviewer needs and a label loses.
+**Accountability is separate from authority**: the decision service holds determinative authority to
+commit while carrying no accountability for whether the outcome was right, and the outcome names an
+accountable participant on both branches — including the fully automated one.
+
+Constructing this view also produced a finding against the paper's own example. The constraint check
+initially failed C1 on the non-referred branch, where no human is involved and the earlier informal
+description named nobody answerable. The view records an accountable participant there as an
+illustrative design assignment rather than a claim about how lending accountability generally works.
+A metamodel that catches an omission in its author's own worked example is behaving as intended.
+
+**FIGURE 4.** A conforming Reasoning View for the lending decision, transcribed from the frozen
+worked instance. Upper band: the evidential path — participants produce contributions carrying an
+epistemic status, which rely on evidence carrying provenance and an as-at time. Lower band: the
+authority path — scoped grants, each with a level, a stated limit and a grantor, governing the
+outcome. Contributions reach consequential state only through represented containment boundaries.
+The outcome names the system of record it commits to and an accountable participant on every branch,
+including the automated one. Element and relation names are those of Tables 2 and 3.
+
+![](media/figure4_lending_view.png)
+
+## 3.4 When to use a reasoning view
+
+The viewpoint is concern-specific and deliberately narrow. It earns its cost when a system has the
+following shape, and not otherwise.
+
+**Use a reasoning view when** a model, agent or human contribution can affect consequential state;
+**or** several participants hold different epistemic roles, so that an estimate, a retrieved fact and
+a binding constraint are combined; **or** authority, override or escalation boundaries matter to the
+outcome; **or** evidence can go stale between the moment it is retrieved and the moment it is acted
+on; **or** the decision may have to be reconstructed, contested or explained after the fact.
+
+**Do not use one** for ordinary deterministic workflows in which these relationships are immaterial.
+A view that records a single service producing a single assertion under no contested authority adds
+notation and no information. The viewpoint also does not replace deployment, performance,
+scalability or security views, and says nothing about how reasoning is implemented, orchestrated or
+executed.
+
+## 3.5 Reasoning failures
 
 Execution failures are well served by established patterns: a timeout, an unavailable service, a
 rolled-back transaction. Reasoning failures have a different character: a conclusion reached on
@@ -958,6 +1017,25 @@ produces eight records that cannot reconstruct what an outcome rested on as it s
 The lesson generalises beyond this particular schema: **what an architecture description template
 asks for is what an architecture description will contain.** For the concerns studied here, the
 cheapest available intervention is not a new notation but an additional mandated field.
+
+## 6.6 Correspondence between the empirical profile and the viewpoint's elements
+
+The viewpoint was specified in full **before** the corpus search was executed, and its elements were
+not derived from these results. What follows is therefore a statement of **correspondence, not
+derivation** — an observation that the concerns the corpus represents least well are the concerns the
+metamodel makes explicit, offered as an argument for the viewpoint's relevance rather than its
+provenance.
+
+| Observed in the corpus | Element or relation that makes it explicit |
+|:---|:---|
+| Producers are nearly always identifiable, but six of eight reconstructed outcomes name nobody answerable | `Participant.accountability`; `Outcome.accountableParticipant` |
+| Conclusions are tied to information, but the vintage of that information is almost never represented (R2 = 1 in 29 of 33) | `Evidence.asAt`, `Evidence.provenance`; `Contribution.validAt` |
+| Permitted influence appears as access control rather than influence over an outcome | `Authority` with `level`, `limit`, `grantedBy`; `holdsAuthority` / `governs` |
+| Controls are dispersed across four loci with no dominant home | `ContainmentBoundary`; `passesThrough` |
+| Reconstruction is the weakest concern; retention is rarely represented | C5, requiring both paths as at decision time |
+
+The correspondence is imperfect in one direction, and Section 6.2 reports where: containment is the
+concern architectures represent best and the one the metamodel represents worst.
 
 # 7. Threats to Validity
 
