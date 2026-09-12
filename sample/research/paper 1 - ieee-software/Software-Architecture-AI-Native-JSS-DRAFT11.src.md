@@ -40,7 +40,7 @@ authority, and containment are represented near-uniformly, and point-in-time cap
 demonstrating that explicit representation can be designed into architecture descriptions and that
 what a schema omits stays omitted. Across the corpus the five concerns occupy systematically
 different loci, with a mean of 1.94 loci per criterion instance and several concern-by-locus cells
-empty by pattern rather than by chance.
+containing zero observations in a structured pattern.
 
 A **reconstruction sub-study** applied the viewpoint to eight of those artifacts, drawn before coding
 began. No evaluated case required a new metamodel element or relation; therefore, the pre-specified
@@ -715,7 +715,7 @@ with no occurrences. The five concerns occupy systematically different material:
 architecture view, evidence identification in the data and interface specification, permitted
 influence in security and policy, reconstructable justification in audit and operations, and
 containment dispersed across four loci with no dominant home. **No single locus carries more than two
-of the five concerns**, and several cells are empty by pattern rather than by chance: evidence
+of the five concerns**, and several cells are systematically empty in the observed corpus: evidence
 identification never appears in security and policy, permitted influence never in the data
 specification or in audit and operations.
 
@@ -726,8 +726,8 @@ criterion instance**, with **106 of 147 (72%) spanning two or more**. **Every ar
 two loci, and 24 of 33 span four or more.**
 
 The distribution is not diffuse; it is **systematic**. Each concern has a distinct signature, and
-several cells are empty by pattern rather than by chance. Attribution lives in the architecture view
-(32 of 33). Evidence identification lives in the data and interface specification and the
+several cells are systematically empty in the observed corpus. Attribution lives in the architecture
+view (32 of 33). Evidence identification lives in the data and interface specification and the
 architecture view, and appears in security and policy material **zero** times. Permitted influence
 lives in security and policy and in business process, and appears in the data specification **zero**
 times and in audit and operations **zero** times. Reconstructable justification lives in audit and
@@ -825,9 +825,10 @@ not stress the metamodel the way other people's architectures did.
 **Supported.** Evidence identification is almost never fully represented: 29 of 33 artifacts at 1,
 only 4 at 2, and R2 = 1 for every vendor architecture in the corpus. Reconstructable justification is
 the weakest concern measured, and the only one whose mean falls below 1. The five concerns occupy
-systematically different kinds of architectural material, with several concern-by-locus cells empty
-by pattern. And where a mandated schema exists, representation of attribution, permitted influence
-and containment rises sharply while point-in-time capture does not.
+systematically different kinds of architectural material, with several concern-by-locus cells
+containing zero observations in a structured pattern. And where a mandated schema exists,
+representation of attribution, permitted influence and containment rises sharply while point-in-time
+capture does not.
 
 **Narrowed.** Containment is *not* rarely represented — it is the corpus's strongest concern at 48%
 fully explicit, and the defensible claim concerns its unevenness across strata rather than its
@@ -976,7 +977,7 @@ R4 almost uniformly.** An instrument incapable of discriminating does not produc
 near-ceiling performance in the same study. Independently of that, **the locus matrix does not depend
 on the rubric's normative force at all**: it records where evidence was found, not whether it
 sufficed, so a reader who rejects R1–R5 as a standard must still account for 285 locus assignments
-with concern-by-locus cells empty by pattern.
+whose concern-by-locus zeros fall in a structured pattern.
 
 **Internal — single coder.** A single coder, who is also the author of the rubric and of the
 viewpoint, cannot be blinded to the hypothesis. The frozen protocol, the published per-judgment
@@ -998,7 +999,10 @@ stratum coded last scores in between, which is not simple drift's shape.
 
 We also ran the one diagnostic the confound permits. **Within** a stratum, coding position is not
 confounded with stratum, so the relationship between within-stratum coding position and score bears
-on drift directly; this is analysis of already-frozen scores, not recoding. Across the 15
+on drift directly; this is analysis of already-frozen scores, not recoding. The rank correlations
+below are reported as **descriptive summaries of the observed ordering, with no significance test,
+no p-value and no null model** — consistent with the analysis plan's exclusion of inferential
+statistics. Across the 15
 stratum-by-criterion cells, 11 have defined variance, of which **6 correlations are positive and 5
 negative, the largest |ρ| is 0.47, and the three stratum-level RCS correlations have inconsistent
 signs and small magnitudes (A +0.14, B −0.11, C −0.18)**. Four cells are undefined because the scores
