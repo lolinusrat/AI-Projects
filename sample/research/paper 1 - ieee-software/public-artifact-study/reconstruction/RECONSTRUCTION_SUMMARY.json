@@ -1,0 +1,318 @@
+{
+ "record": "§11a.2 reconstruction sub-study — completed",
+ "date": "2026-09-11",
+ "draw": "reconstruction/RECONSTRUCTION_SAMPLE.json (drawn 2026-09-11T08:44:05Z, before coding)",
+ "coding_freeze_respected": "records/CODING_FROZEN.json — no frozen score was revised; discrepancies recorded per §11a.2",
+ "n": 8,
+ "artifacts": [
+  {
+   "id": "A-2515",
+   "stratum": "A",
+   "frozen": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 1,
+    "R4": 2,
+    "R5": 1,
+    "RCS": 6
+   },
+   "conf": {
+    "R1": 1,
+    "R2": 7,
+    "R3": 5,
+    "R4": "CONFORMS",
+    "R5": 13
+   },
+   "elements": 16,
+   "relations": 20,
+   "authorities": 0,
+   "boundaries": 1,
+   "distortions": [
+    "D1"
+   ],
+   "extensions": [],
+   "gaps": 5,
+   "ambiguities": 3,
+   "seven_items_present": true
+  },
+  {
+   "id": "A-6337",
+   "stratum": "A",
+   "frozen": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 2,
+    "R4": 2,
+    "R5": 2,
+    "RCS": 8
+   },
+   "conf": {
+    "R1": 1,
+    "R2": 1,
+    "R3": "CONFORMS",
+    "R4": "CONFORMS",
+    "R5": "CONFORMS"
+   },
+   "elements": 11,
+   "relations": 13,
+   "authorities": 2,
+   "boundaries": 1,
+   "distortions": [
+    "D2"
+   ],
+   "extensions": [
+    "E1"
+   ],
+   "gaps": 4,
+   "ambiguities": 3,
+   "seven_items_present": true
+  },
+  {
+   "id": "A-7120",
+   "stratum": "A",
+   "frozen": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 2,
+    "R4": 1,
+    "R5": 0,
+    "RCS": 5
+   },
+   "conf": {
+    "R1": 1,
+    "R2": 4,
+    "R3": 3,
+    "R4": "CONFORMS",
+    "R5": 11
+   },
+   "elements": 19,
+   "relations": 26,
+   "authorities": 2,
+   "boundaries": 2,
+   "distortions": [
+    "D3",
+    "D4"
+   ],
+   "extensions": [],
+   "gaps": 5,
+   "ambiguities": 3,
+   "seven_items_present": true
+  },
+  {
+   "id": "B-107",
+   "stratum": "B",
+   "frozen": {
+    "R1": 2,
+    "R2": 1,
+    "R3": 2,
+    "R4": 2,
+    "R5": 1,
+    "RCS": 8
+   },
+   "conf": {
+    "R1": "CONFORMS",
+    "R2": 4,
+    "R3": 2,
+    "R4": "CONFORMS",
+    "R5": 10
+   },
+   "elements": 20,
+   "relations": 26,
+   "authorities": 2,
+   "boundaries": 4,
+   "distortions": [
+    "D1-recurrence"
+   ],
+   "extensions": [],
+   "gaps": 5,
+   "ambiguities": 2,
+   "seven_items_present": true
+  },
+  {
+   "id": "B-1155",
+   "stratum": "B",
+   "frozen": {
+    "R1": 2,
+    "R2": 1,
+    "R3": 2,
+    "R4": 2,
+    "R5": 1,
+    "RCS": 8
+   },
+   "conf": {
+    "R1": "CONFORMS",
+    "R2": 4,
+    "R3": 2,
+    "R4": "CONFORMS",
+    "R5": 9
+   },
+   "elements": 16,
+   "relations": 24,
+   "authorities": 2,
+   "boundaries": 1,
+   "distortions": [
+    "D1-recurrence-2",
+    "D5"
+   ],
+   "extensions": [],
+   "gaps": 5,
+   "ambiguities": 2,
+   "seven_items_present": true
+  },
+  {
+   "id": "C-464",
+   "stratum": "C",
+   "frozen": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 1,
+    "R4": 1,
+    "R5": 1,
+    "RCS": 5
+   },
+   "conf": {
+    "R1": 1,
+    "R2": 4,
+    "R3": 3,
+    "R4": 3,
+    "R5": 6
+   },
+   "elements": 12,
+   "relations": 11,
+   "authorities": 0,
+   "boundaries": 1,
+   "distortions": [],
+   "extensions": [],
+   "gaps": 4,
+   "ambiguities": 1,
+   "seven_items_present": true
+  },
+  {
+   "id": "C-628",
+   "stratum": "C",
+   "frozen": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 1,
+    "R4": 1,
+    "R5": 1,
+    "RCS": 5
+   },
+   "conf": {
+    "R1": 1,
+    "R2": 5,
+    "R3": 3,
+    "R4": "CONFORMS",
+    "R5": 7
+   },
+   "elements": 12,
+   "relations": 11,
+   "authorities": 0,
+   "boundaries": 2,
+   "distortions": [
+    "D6"
+   ],
+   "extensions": [],
+   "gaps": 5,
+   "ambiguities": 2,
+   "seven_items_present": true
+  },
+  {
+   "id": "D-356",
+   "stratum": "D",
+   "frozen": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 1,
+    "R4": 0,
+    "R5": 1,
+    "RCS": 4
+   },
+   "conf": {
+    "R1": 1,
+    "R2": 1,
+    "R3": 2,
+    "R4": 1,
+    "R5": 3
+   },
+   "elements": 9,
+   "relations": 4,
+   "authorities": 0,
+   "boundaries": 0,
+   "distortions": [
+    "D7",
+    "D8"
+   ],
+   "extensions": [
+    "E2"
+   ],
+   "gaps": 5,
+   "ambiguities": 2,
+   "seven_items_present": true
+  }
+ ],
+ "expressiveness_failures": [
+  {
+   "artifact": "A-2515",
+   "id": "D1",
+   "severity": "minor"
+  },
+  {
+   "artifact": "A-6337",
+   "id": "D2",
+   "severity": "material"
+  },
+  {
+   "artifact": "A-7120",
+   "id": "D3",
+   "severity": "material"
+  },
+  {
+   "artifact": "A-7120",
+   "id": "D4",
+   "severity": "material — the sub-study's most consequential finding so far"
+  },
+  {
+   "artifact": "B-107",
+   "id": "D1-recurrence",
+   "severity": "material"
+  },
+  {
+   "artifact": "B-1155",
+   "id": "D1-recurrence-2",
+   "severity": "material"
+  },
+  {
+   "artifact": "B-1155",
+   "id": "D5",
+   "severity": "material, and new"
+  },
+  {
+   "artifact": "C-628",
+   "id": "D6",
+   "severity": "material — the starkest instance of the D1/D4 family"
+  },
+  {
+   "artifact": "D-356",
+   "id": "D7",
+   "severity": "minor"
+  },
+  {
+   "artifact": "D-356",
+   "id": "D8",
+   "severity": "material"
+  }
+ ],
+ "extensions_required": [
+  {
+   "artifact": "A-6337",
+   "id": "E1",
+   "severity": "material"
+  },
+  {
+   "artifact": "D-356",
+   "id": "E2",
+   "severity": "material"
+  }
+ ]
+}

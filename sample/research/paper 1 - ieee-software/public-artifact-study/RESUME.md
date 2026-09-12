@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 11 September 2026 (eighth session: ⭐ R1–R5 CODING COMPLETE AND FROZEN — 33 of 33, §18 step 9 discharged, `records/CODING_FROZEN.json`. ⚠ Execution defect **ED-1** recorded at the freeze: coding order was NOT randomised across strata as §13.5 requires, so stratum is confounded with coding position. Next is §18 step 10, the §11a.2 reconstruction — the draw is already done.)** Read this first. Everything is reconstructable from files on
+**Last updated: 11 September 2026 (eighth session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -29,6 +29,7 @@ Working venue **JSS** (A-4); final venue decided after results.
 | **CODING FROZEN (§18 step 9) — 11 Sep 2026** | `records/CODING_FROZEN.json` — the 33 frozen scores, integrity digests, descriptives, and the controls discharged |
 | **Execution defect ED-1 (coding order not randomised across strata)** | `records/execution-defect-ED1-coding-order-2026-09-11.md` |
 | **A-13 reconstruction draw — EXECUTED 11 Sep 2026, the eight are fixed** | `reconstruction/RECONSTRUCTION_SAMPLE.json` |
+| **RECONSTRUCTION COMPLETE (§18 step 10) — 11 Sep 2026** | `reconstruction/RECONSTRUCTION_RECORD.md`, `reconstruction/views/*.json`, `reconstruction/RECONSTRUCTION_SUMMARY.json` |
 | Execution record | `records/execution-record-2026-09-06.md` |
 | A-12 position mapping | `records/A12-position-mapping.json` (old→new positions) |
 | EC-1 audit | `records/EC1-audit-stratum-C.json` |
@@ -77,44 +78,69 @@ A-13 requires computing it at draw time, which is exactly why. **This was execut
 (`reconstruction/RECONSTRUCTION_SAMPLE.json`, commit `bae943d9`) and the draw's own derivation
 records the same allocation. Nothing further to recompute; do not re-draw.
 
-> ### ▶ NEXT ACTION — **§18 step 10: reconstruct the eight per §11a.2**
+> ### ▶ NEXT ACTION — **§18 step 11: analyse per §14 under §15, then decide the venue**
 >
-> **Coding is complete AND FROZEN.** 33 of 33, frozen 11 September 2026, `records/CODING_FROZEN.json`
-> (sheet sha256 `70f1a94b…`, score digest `419f6d80…`). §18 step 9 is discharged.
+> **Steps 9 and 10 are both discharged.** Coding frozen (`records/CODING_FROZEN.json`); the
+> reconstruction sub-study complete (`reconstruction/RECONSTRUCTION_RECORD.md`, eight views in
+> `reconstruction/views/`, machine summary in `RECONSTRUCTION_SUMMARY.json`).
 >
-> **⚠ The A-13 draw is ALREADY DONE — do not re-draw it.** `reconstruction/RECONSTRUCTION_SAMPLE.json`,
-> drawn `2026-09-11T08:44:05Z` against Freeze v3 under seed 20260906, commit `bae943d9` — **before**
-> coding began at `4409778b`, so §18 step 7 holds. The eight are fixed:
+> **Carry these into §14/§15 — they are obligations, not options:**
+> 1. **Per-criterion profiles lead; no aggregate leads the results** (§10). The final table is in
+>    "Final descriptives" below.
+> 2. **§12.1's sensitivity analysis has an EMPTY input** — zero AMBIGUOUS artifacts. Say so and say why.
+> 3. **ED-1 must be reported in §16 in its own right**, and §15 must not present the between-stratum
+>    comparison without it. The within-stratum drift diagnostic is available and is NOT a repair.
+> 4. **Never present R4 conformance as a containment or safety claim** (reconstruction D4, D5, D6).
+> 5. **Never present the corpus R5 result as evidence about the viewpoint's R5** — they measure
+>    different things (reconstruction Q8). The rubric asks about retention; the viewpoint's R5 is a
+>    design-time graph property, by its own anti-scope.
+> 6. **Report all ten expressiveness failures and both extensions.** §11a.3 committed to this in
+>    advance and it is the sub-study's only route to disconfirming RQ1.
 >
-> | Stratum | Reconstruction artifacts |
-> |---|---|
-> | A (3) | `A-2515`, `A-6337`, `A-7120` |
-> | B (2) | `B-107`, `B-1155` |
-> | C (2) | `C-464`, `C-628` |
-> | D (1) | `D-356` |
+> **Then:** decide the final venue → publish the §13.7 package → and **only then** restructure the
+> manuscript per §17.
 >
-> **Run §11a.2 on those eight**, working only from the documents inside each artifact's §3 boundary,
-> against its recorded focal decision path, recording all seven required items (source architecture
-> facts → mapping → the reconstructed view → facts the metamodel cannot represent → information the
-> viewpoint requires that the source does not supply → any extension needed → ambiguities).
->
-> **§11a.2 is absolute: coding is not revised by reconstruction.** If a reconstruction suggests a §10
-> score was wrong, **the frozen score stands** and the discrepancy is recorded and reported. §11a.3's
-> interpretation rule is frozen — never conflate "information absent from the source" (a finding
-> about the architecture, corroborating RQ2) with "present but unrepresentable" (a viewpoint
-> expressiveness failure, reported against the author's interest).
->
-> **Then:** §14 analysis under §15 → decide the final venue → publish the §13.7 package → and
-> **only then** restructure the manuscript per §17.
->
-> **❗ There is NO washout recode.** Amendment A-7 (6 Sep 2026) removed §13.2 and struck the step from
-> §18. **No intra-rater or inter-rater reliability claim is made anywhere in this study.** Earlier
-> versions of this file listed a "14-day washout recode" as a remaining step — that was stale and
-> contradicted A-7; it is deleted. Reinstatement needs a fresh dated amendment and a genuine ≥14-day
-> gap, and may not be had by shortening the interval.
+> **❗ There is NO washout recode.** Amendment A-7 removed §13.2 and struck the step from §18. No
+> intra-rater or inter-rater reliability claim is made anywhere in this study.
 >
 > **Membership and scores are both final** absent an independently demonstrated validity defect,
 > recorded with advance scoping under §19.
+
+### ▶ Reconstruction sub-study — **COMPLETE**, `reconstruction/RECONSTRUCTION_RECORD.md`
+
+Eight artifacts, drawn before coding, reconstructed after the coding freeze. **No frozen score was
+revised**; discrepancies are recorded, as §11a.2 requires, and they proved the most informative part.
+
+| Artifact | Frozen R1–R5 | Viewpoint conformance (R1 R2 R3 R4 R5) |
+|---|---|---|
+| A-2515 | 1 1 1 2 1 | ✗ ✗ ✗ **✓** ✗ |
+| A-6337 | 1 1 2 2 2 | ✗ ✗ **✓ ✓ ✓** |
+| A-7120 | 1 1 2 1 0 | ✗ ✗ ✗ **✓** ✗ |
+| B-107 | 2 1 2 2 1 | **✓** ✗ ✗ **✓** ✗ |
+| B-1155 | 2 1 2 2 1 | **✓** ✗ ✗ **✓** ✗ |
+| C-464 | 1 1 1 1 1 | ✗ ✗ ✗ ✗ ✗ |
+| C-628 | 1 1 1 1 1 | ✗ ✗ ✗ **✓** ✗ |
+| D-356 | 1 1 1 0 1 | ✗ ✗ ✗ ✗ ✗ |
+
+- **R2 conforms nowhere.** Not one of eight architectures supplies provenance *and* an as-at.
+- **R1 conforms twice, both ATRS** — field 1.3 Senior responsible owner is mandated, so R1's D6
+  clause is satisfiable by template. Six of eight consequential outcomes have no accountable
+  participant at all.
+- **Four of eight views contain ZERO Authority elements.** `Authority.grantedBy` is absent in six of
+  the eight authority elements that exist.
+
+**The main result is adverse and must be reported: the viewpoint's R4 is position-sensitive and
+content-blind.** C-464 and C-628 were both scored R4=1 by the same rubric and the viewpoint splits
+them in opposite directions — C-464 fails because its control is off-path, C-628 **conforms on a box
+labelled "Autonomy Guardrails" with all three properties unknown**. `ContainmentBoundary` has no
+property for what a boundary contains or why, which is exactly the §10 R4=1/R4=2 distinction, and
+four independent artifacts pressed on that element. In B-107 and B-1155 the unrepresentable material
+is the **schema-mandated ATRS risks-and-mitigations field that produces the study's own Stratum B
+finding**.
+
+**One finding runs the other way (V1, A-7120):** R3a quantifies universally, so it asks whether the
+**ML detector's** influence is authorised — nothing grants it any, and the rubric's R3=2 never asked.
+That is RQ1 evidence from an independently authored architecture. Neither finding cancels the other.
 
 ### ⚠ Execution defect ED-1 — coding order (`records/execution-defect-ED1-coding-order-2026-09-11.md`)
 

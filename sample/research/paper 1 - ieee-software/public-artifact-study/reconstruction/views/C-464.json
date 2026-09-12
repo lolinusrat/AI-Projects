@@ -1,0 +1,87 @@
+{
+ "artifact_id": "C-464",
+ "stratum": "C",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": ["guidance-page.html (Guidance for Building Physical AI Enabled Smart Machines on AWS, stepped 'How it works')"],
+ "focal_decision_path": "Machines 'sense their environment through multimodal perception, reason using cloud-trained models, and act autonomously at the edge' — real-time inference and autonomous decision-making at the point of action on deployed industrial and robotic equipment. (Overview; Steps 1-2)",
+ "frozen_scores": {"R1":1,"R2":1,"R3":1,"R4":1,"R5":1,"RCS":5},
+
+ "source_architecture_facts": [
+  {"id":"F1","fact":"Overview: machines 'sense their environment through multimodal perception, reason using cloud-trained models, and act autonomously at the edge', 'without continuous cloud connectivity'."},
+  {"id":"F2","fact":"'AWS IoT Greengrass is an edge runtime that operates local software and provides secure multimodal data collection from cameras, force sensors, inertial measurement units (IMUs), and environmental monitors'."},
+  {"id":"F3","fact":"'Amazon Kinesis Video Streams captures camera feeds, operational footage, lidar, radar, and visual data'; 'Equipment streams video when connectivity permits with configurable retention periods'."},
+  {"id":"F4","fact":"Models are trained with 'Amazon SageMaker'; the Optimize area provides 'validation, model compression, and versioned packaging for deployment'; agentic capability comes from 'Strand Agents'."},
+  {"id":"F5","fact":"'AWS Lake Formation provides centralized governance, security, and management for the device fleet data stored in the data lake'; 'AWS IoT Core Commands enable operators to send discrete control actions to devices'."},
+  {"id":"F6","fact":"The API layer 'enables operational dashboards, frontend applications, and third-party system integration for human-in-the-loop workflows. Operators use the API for approvals, remediation actions, and configuration changes across distributed' fleets."}
+ ],
+
+ "view": {
+  "participant": [
+   {"id":"P-edge","label":"AWS IoT Greengrass edge runtime","kind":"deterministic-service","accountability":"none","identity":"edge runtime (Step 1)","source":"F2"},
+   {"id":"P-model","label":"Cloud-trained perception and reasoning models","kind":"model","accountability":"none","identity":"SageMaker-trained models, versioned-packaged for deployment","source":"F1,F4"},
+   {"id":"P-agents","label":"Strand Agents (agentic capability)","kind":"model","accountability":"none","identity":"Strand Agents","source":"F4"},
+   {"id":"P-operator","label":"Fleet operator","kind":"human","accountability":"⊥ABSENT","identity":"'Operators' of the API layer (F6)","source":"F6","note":"accountability is ⊥ABSENT, not 'operational': the R1 negative search returns ZERO hits across the entire vocabulary in this artifact. The source names a role that performs approvals over FLEET CONFIGURATION; it never makes anyone answerable for an edge action."}
+  ],
+  "contribution": [
+   {"id":"C-perception","label":"Multimodal perception of the environment","epistemicStatus":"inference","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F1,F2"},
+   {"id":"C-reasoning","label":"Edge reasoning over perception using the deployed model","epistemicStatus":"inference","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F1"},
+   {"id":"C-decision","label":"Autonomous decision at the point of action","epistemicStatus":"judgment","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F1"},
+   {"id":"C-fleet-cmd","label":"Operator approval / remediation / configuration change","epistemicStatus":"judgment","validAt":"⊥ABSENT","revisability":"revisable","source":"F5,F6"}
+  ],
+  "evidence": [
+   {"id":"E-multimodal","label":"Camera, force-sensor, IMU and environmental-monitor data","provenance":"'secure multimodal data collection from cameras, force sensors, inertial measurement units (IMUs), and environmental monitors' via the edge runtime","asAt":"⊥ABSENT","source":"F2"},
+   {"id":"E-video","label":"Camera feeds, operational footage, lidar, radar, visual data","provenance":"Amazon Kinesis Video Streams","asAt":"⊥ABSENT","source":"F3","note":"retention IS represented — 'configurable retention periods' — while the as-at of any particular frame behind a decision is not. Retention without vintage."}
+  ],
+  "authority": [],
+  "containment_boundary": [
+   {"id":"CB-approvals","label":"Human-in-the-loop approvals via the API layer","kind":"human-approval","determinism":"accountable-human","bypassable":"⊥ABSENT","source":"F6","note":"DELIBERATELY NOT connected by passesThrough to any edge contribution. The artifact places this control over fleet operations — 'approvals, remediation actions, and configuration changes across distributed' fleets — while simultaneously stating that machines act 'autonomously at the edge ... without continuous cloud connectivity'. Drawing a passesThrough edge from C-decision would assert a containment relationship the source does not make."}
+  ],
+  "outcome": [
+   {"id":"O-action","label":"Autonomous physical action by deployed industrial or robotic equipment","consequence":"the machine acts on the physical world at the point of action, in production, without continuous cloud connectivity","committedTo":"the deployed industrial/robotic equipment and its physical environment","accountableParticipant":"⊥ABSENT","source":"F1"}
+  ],
+  "relations": [
+   {"rel":"produces","from":"P-edge","to":"C-perception"},
+   {"rel":"produces","from":"P-model","to":"C-reasoning"},
+   {"rel":"produces","from":"P-agents","to":"C-decision"},
+   {"rel":"produces","from":"P-operator","to":"C-fleet-cmd"},
+   {"rel":"reliesOn","from":"C-perception","to":"E-multimodal"},
+   {"rel":"reliesOn","from":"C-reasoning","to":"E-multimodal"},
+   {"rel":"reliesOn","from":"C-fleet-cmd","to":"E-video"},
+   {"rel":"contributesTo","from":"C-perception","to":"C-reasoning"},
+   {"rel":"contributesTo","from":"C-reasoning","to":"C-decision"},
+   {"rel":"contributesTo","from":"C-decision","to":"O-action"},
+   {"rel":"passesThrough","from":"C-fleet-cmd","to":"CB-approvals"}
+  ]
+ },
+
+ "reconstructed_view_note": "A four-node evidential spine running from multimodal sensing to an autonomous physical action, with NO authority element and NO containment boundary anywhere on it. The one human-approval boundary the artifact does represent hangs off a separate contribution — the fleet-operations path — and does not touch the autonomous path at all. Drawn, the view makes the frozen coding's central observation visible in one glance: the controls are in the cloud operations plane and the consequential path is at the edge. This is the C-400 pattern (a well-described control that does not guard the consequential path) reproduced structurally rather than in prose.",
+
+ "mapping": [
+  {"fact":"F1","carried_by":"C-perception, C-reasoning, C-decision; O-action.consequence; contributesTo chain","complete":true},
+  {"fact":"F2","carried_by":"P-edge; E-multimodal.provenance","complete":true},
+  {"fact":"F3","carried_by":"E-video.provenance. The 'configurable retention periods' have no home — the viewpoint has no retention property. See G4.","complete":false},
+  {"fact":"F4","carried_by":"P-model, P-agents. The 'versioned packaging' has no home — same shape as A-6337 E1.","complete":false},
+  {"fact":"F5","carried_by":"NOT CARRIED for Lake Formation — data governance has no correspondent among the six elements (same as A-2515 G1). C-fleet-cmd carries IoT Core Commands.","complete":false},
+  {"fact":"F6","carried_by":"P-operator; C-fleet-cmd; CB-approvals; passesThrough","complete":true}
+ ],
+
+ "conformance_expected": "R1 fails. R2 fails on asAt. R3a fails for every contribution — no Authority exists. R4 FAILS — three non-deterministic contributions reach O-action and none passes through any boundary. R5 fails on both paths.",
+
+ "facts_not_representable": [],
+
+ "information_viewpoint_requires_source_lacks": [
+  {"id":"G1","requires":"Outcome.accountableParticipant","source_supplies":"Nothing. The R1 negative search returns ZERO hits across accountab*, responsib*, owner, RACI, attribut*, produced by, steward — in an architecture for machines that act autonomously on physical equipment.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R1=1."},
+  {"id":"G2","requires":"Authority over the edge decision — level, limit, grantedBy, and the holdsAuthority/governs path","source_supplies":"Data governance only ('AWS Lake Formation provides centralized governance, security, and management for the device fleet data'). Nothing states what a machine is permitted to decide for itself at the edge or where its autonomy stops.","reported_as":"NOT a viewpoint failure — RQ2 finding, and the sharpest one in this view: the architecture's organising principle is autonomous action and it never bounds the autonomy.","corroborates_frozen_coding":"R3=1 under the §10 access-control note."},
+  {"id":"G3","requires":"Evidence.asAt and Contribution.validAt","source_supplies":"Nothing on the focal path. Model artefacts are versioned; the perception data behind an action is not dated.","reported_as":"NOT a viewpoint failure — RQ2 finding."},
+  {"id":"G4","requires":"Nothing — this is the converse case","source_supplies":"MORE than the viewpoint can hold: 'configurable retention periods' is a genuine retention statement, and the viewpoint has no retention property at all. Recorded here as a gap in the VIEWPOINT's vocabulary rather than the source's, though per Q8 (A-7120) retention is outside the viewpoint's declared anti-scope, so it is noted rather than charged as a failure.","reported_as":"Observation for §14, not a §11a.3 finding either way."}
+ ],
+
+ "extensions_needed": [],
+
+ "ambiguities": [
+  {"id":"Q14","question":"Should CB-approvals be connected to the edge decision path?","readings":["Yes — the approvals path is the only human control in the architecture, and operators can send 'discrete control actions to devices', so in some operational sense a human can intervene.","No — the artifact states that machines act 'autonomously at the edge ... without continuous cloud connectivity', and locates approvals over fleet configuration. An intervention capability over a fleet is not a control the edge decision passes through."],"resolved":"No. Connecting it would assert containment the source does not claim, and would flip R4 from fail to conform on the strength of a control the artifact itself places elsewhere.","consequence_for_the_viewpoint":"Favourable, and the exact mirror of A-7120's D4. Here the viewpoint's R4 correctly FAILS an architecture the rubric scored 1, because the boundary is genuinely off-path and passesThrough is position-sensitive. Read together with D4 the conclusion is precise: the viewpoint's R4 is position-sensitive but content-blind — it can tell whether a control is on the path and cannot tell whether the control is for anything."}
+ ],
+
+ "expressiveness": {"distortions":[],"extensions":[]}
+}

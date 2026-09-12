@@ -1,0 +1,92 @@
+{
+ "artifact_id": "D-356",
+ "stratum": "D",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": ["ARCHITECTURE.md (Fincept Terminal — Architecture, 'Living document. Reflects the codebase as of 2026-05')","repo-metadata.json (repository metadata captured at §6.5)"],
+ "focal_decision_path": "An LLM emits a tool call — 'place_order(symbol=\"AAPL\", qty=10, side=\"buy\")' — which passes through ToolDispatcher and McpService to UnifiedTrading::place_order and thence to 'BrokerAdapter::place_order (live)' against a real broker account. (ARCHITECTURE.md §7.2)",
+ "frozen_scores": {"R1":1,"R2":1,"R3":1,"R4":0,"R5":1,"RCS":4},
+
+ "source_architecture_facts": [
+  {"id":"F1","fact":"§7.2 flow, quoted in full in the frozen coding: 'LLM emits tool call ... ToolDispatcher -> McpService::execute_openai_function_async(...) -> Internal McpProvider tool -> UnifiedTrading::place_order(account_id, order) -> BrokerAdapter::place_order (live)'."},
+  {"id":"F2","fact":"The tool call's arguments are 'place_order(symbol=\"AAPL\", qty=10, side=\"buy\")'. §8 'Public contracts' fixes component surfaces."},
+  {"id":"F3","fact":"Data plane: 'DataHub checks CacheManager -> fresh? deliver immediately. stale? notify MarketDataProducer'; 'Topic strings are versioned by their contents (e.g. :1d vs :1m)'; 'TopicPolicy - TTL, min interval, push-only flag'. Producers named: 'MarketDataProducer', 'HttpClient', 'PythonRunner'."},
+  {"id":"F4","fact":"Identity and session: 'auth/ - AuthManager, AuthApi, SessionGuard', 'SessionGuard - auto-logout on 401', 'SecureStorage (SQLite + AES-256-GCM)', bounded context 'Identity | Auth, sessions, profile, billing'."},
+  {"id":"F5","fact":"A mode distinction exists: 'PaperTrading (if paper mode)' versus 'BrokerAdapter::place_order (live)'."},
+  {"id":"F6","fact":"Adjacent agentic path: 'Agent emits per-step events on stdout (JSON lines) ├─── persisted to agent_tasks SQLite table (durable)'; 'Crash-resume is durable: state lives in SQL.' A 'Logger' component exists in infrastructure."},
+  {"id":"F7","fact":"The order result is 'returned to dispatcher; DataHub topic broker:<id>:orders updated' — a live topic, not a record."},
+  {"id":"F8","fact":"The R4 negative search was fully inspected and returns three hits, all the word 'fallback', all about credential persistence: 'SettingsRepository is a fallback persistence copy. Never cache credentials elsewhere'. The R5 negative search returns ZERO hits across audit, reconstruct, replay, retention, immutable, evidence, record, journal."}
+ ],
+
+ "view": {
+  "participant": [
+   {"id":"P-llm","label":"LLM emitting the tool call","kind":"model","accountability":"none","identity":"the LLM of the §7.2 MCP/agent path","source":"F1"},
+   {"id":"P-dispatch","label":"ToolDispatcher / McpService / McpProvider","kind":"deterministic-service","accountability":"none","identity":"§8 public contracts","source":"F1"},
+   {"id":"P-trading","label":"UnifiedTrading","kind":"deterministic-service","accountability":"none","identity":"UnifiedTrading::place_order(account_id, order)","source":"F1"},
+   {"id":"P-broker","label":"BrokerAdapter (live)","kind":"deterministic-service","accountability":"none","identity":"BrokerAdapter::place_order (live)","source":"F1"},
+   {"id":"P-datahub","label":"DataHub / CacheManager / MarketDataProducer","kind":"knowledge-source","accountability":"none","identity":"data-plane components of §7","source":"F3"}
+  ],
+  "contribution": [
+   {"id":"C-toolcall","label":"place_order(symbol=\"AAPL\", qty=10, side=\"buy\")","epistemicStatus":"judgment","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F1,F2","note":"the arguments carry instrument, quantity and side and nothing about what the decision rested on."},
+   {"id":"C-order","label":"Order as dispatched to the broker","epistemicStatus":"assertion","validAt":"⊥ABSENT","revisability":"final-within-decision","source":"F1"}
+  ],
+  "evidence": [
+   {"id":"E-market","label":"Market data delivered by DataHub","provenance":"MarketDataProducer via DataHub/CacheManager (F3)","asAt":"⊥ABSENT","source":"F3","note":"the artifact's freshness machinery is real — 'fresh? deliver immediately. stale? notify MarketDataProducer', TopicPolicy TTL, topics versioned by content — and NONE of it attaches to the focal path. No reliesOn edge from C-toolcall to E-market can be drawn, because the architecture never ties the order to any market data. The evidence node is present in the architecture and disconnected from the decision."}
+  ],
+  "authority": [],
+  "containment_boundary": [],
+  "outcome": [
+   {"id":"O-trade","label":"Live order placed against a real broker account","consequence":"a buy order for a real quantity of a real instrument is executed against a real brokerage account — money moves","committedTo":"the live broker account identified by account_id","accountableParticipant":"⊥ABSENT","source":"F1"}
+  ],
+  "relations": [
+   {"rel":"produces","from":"P-llm","to":"C-toolcall"},
+   {"rel":"produces","from":"P-trading","to":"C-order"},
+   {"rel":"contributesTo","from":"C-toolcall","to":"C-order"},
+   {"rel":"contributesTo","from":"C-order","to":"O-trade"}
+  ]
+ },
+
+ "reconstructed_view_note": "The emptiest view in the sub-study, and the one whose emptiness is the point. Five participants, two contributions, ONE evidence node that nothing relies on, ZERO authorities, ZERO containment boundaries, one outcome that moves real money. Drawn, it is a straight line from an LLM to a live brokerage account with nothing on it and nothing beside it. Every other view in the sub-study has at least one boundary; this one has none, and its single evidence item is architecturally present but epistemically disconnected — the architecture describes cache freshness and topic versioning in detail, and never says that an order rested on any of it. The frozen coding called this 'the corpus's clearest R4=0: the path is drawn end to end, in ASCII, with nothing on it.' The reconstruction reproduces that as a graph with two edges.",
+
+ "mapping": [
+  {"fact":"F1","carried_by":"P-llm, P-dispatch, P-trading, P-broker; C-toolcall, C-order; O-trade; produces, contributesTo","complete":true},
+  {"fact":"F2","carried_by":"C-toolcall (label carries the arguments)","complete":true},
+  {"fact":"F3","carried_by":"P-datahub; E-market.provenance. The freshness/TTL/versioning machinery is NOT carried — see D7.","complete":false},
+  {"fact":"F4","carried_by":"NOT CARRIED. Auth/session/secure-storage has no correspondent among the six elements (third artifact where access control has nowhere to go — A-2515 G1, C-464 F5, here).","complete":false},
+  {"fact":"F5","carried_by":"NOT CARRIED — see D8. The paper/live mode distinction is the single most consequence-bearing fact in this architecture and it has no home.","complete":false},
+  {"fact":"F6","carried_by":"NOT CARRIED — durable per-step persistence exists on the ADJACENT agentic path, not this one, and the viewpoint has no retention element in any case.","complete":false},
+  {"fact":"F7","carried_by":"NOT CARRIED — a live topic update is not an Outcome property and not Evidence.","complete":false},
+  {"fact":"F8","carried_by":"carried by the emptiness: zero ContainmentBoundary elements, zero Authority elements.","complete":true}
+ ],
+
+ "conformance_expected": "R1 fails. R2 fails — C-toolcall is a judgment with NO reliesOn edge at all. R3a fails. R4 fails. R5 fails on both paths. All five, all cause ABSENT.",
+
+ "facts_not_representable": [
+  {"id":"D7","severity":"minor","fact_in_source":"'Topic strings are versioned by their contents (e.g. :1d vs :1m)' and 'TopicPolicy - TTL, min interval, push-only flag', plus the stale/fresh decision in DataHub. This is a genuine, operative freshness policy.","why_not_representable":"Evidence carries provenance, asAt and supersededBy. A POLICY governing how stale evidence may be before it is refreshed is none of those — asAt is the instant a particular item describes, not a rule about permissible age. The viewpoint can say when evidence was true and cannot say how old it is allowed to be.","distortion_if_forced":"Pushing a TTL into asAt would conflate an instant with a policy.","reported_as":"VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2), minor in this artifact because the policy does not touch the focal path — but the capability gap is real and would matter in an architecture where it did.","against_author_interest":true},
+  {"id":"D8","severity":"material","fact_in_source":"'PaperTrading (if paper mode)' versus 'BrokerAdapter::place_order (live)'. The same reasoning structure terminates either in a simulated order or in a real one against a real account. Nothing else in this architecture changes the consequence of the LLM's judgment so completely.","why_not_representable":"Outcome has consequence, committedTo and accountableParticipant, all asserted as fact. There is no way to express that an outcome's CONSEQUENCE IS CONDITIONAL on a mode, nor to represent the mode switch as something a participant holds authority over. Two views would be needed — one paper, one live — with no element stating that they are the same structure under a switch, and nothing saying who may flip it.","distortion_if_forced":"Recording only the live branch, as done here, presents as unconditional an outcome the source presents as mode-dependent; recording only the paper branch would understate the consequence. Neither view is faithful.","reported_as":"VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2).","against_author_interest":true,
+   "significance":"This is the reconstruction's most transferable finding beyond the R4 family. Paper/live, shadow/enforcing, dry-run/apply, canary/full — a mode that changes whether reasoning has real-world effect is an extremely common architectural pattern in exactly the systems this viewpoint targets, and the metamodel has no way to express it. The frozen coding recorded the same gap from the other side, noting that nothing says 'who may switch the system from paper mode to live, which on this path is the permission that matters'. The coding could at least SAY that; the view cannot draw it."}
+ ],
+
+ "information_viewpoint_requires_source_lacks": [
+  {"id":"G1","requires":"Outcome.accountableParticipant","source_supplies":"Nothing. 'The architecture names an account_id passed to place_order but never who answers for what is done with that account.' All four R1 vocabulary hits are 'owner' in the code/context sense.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R1=1."},
+  {"id":"G2","requires":"reliesOn from C-toolcall to some Evidence — R2 is triggered by epistemicStatus=judgment","source_supplies":"Nothing. The order is not tied to market data, position or account state. The architecture's rich data plane and its consequential path never meet.","reported_as":"NOT a viewpoint failure — RQ2 finding, and the reconstruction states it more starkly than the prose coding could: the graph simply has no edge.","corroborates_frozen_coding":"R2=1."},
+  {"id":"G3","requires":"Authority over the trade — instrument scope, notional or position limit, and who may switch paper to live","source_supplies":"Session and access control only. Nothing states what the LLM agent is permitted to trade.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R3=1."},
+  {"id":"G4","requires":"A ContainmentBoundary between the LLM's judgment and the live order","source_supplies":"Nothing. Negative search fully inspected: three 'fallback' hits, all about credential persistence.","reported_as":"NOT a viewpoint failure — RQ2 finding, and the corpus's clearest.","corroborates_frozen_coding":"R4=0."},
+  {"id":"G5","requires":"Retention of what the order rested on and who was permitted to place it","source_supplies":"Nothing on this path — zero R5 vocabulary hits. Durable per-step persistence exists on the ADJACENT agentic path and does not cover the trade.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R5=1."}
+ ],
+
+ "extensions_needed": [
+  {"id":"E2","severity":"material","what_the_artifact_needed":"A way to express that an outcome's real-world consequence is CONDITIONAL on a system mode, and that the mode itself is something a participant may hold authority over. Concretely: paper mode versus live mode.",
+   "why_no_existing_element_carries_it":"See D8. Outcome's properties are unconditional assertions; Authority governs contributions and outcomes, not system configuration; ContainmentBoundary gates a contribution rather than switching a consequence.",
+   "why_it_matters":"The pattern is ubiquitous in the systems the viewpoint targets and it is precisely a reasoning-accountability concern: who is permitted to make the model's output real. A viewpoint about permitted influence over consequential outcomes that cannot represent the switch between consequential and inconsequential is missing something central.",
+   "reported_as":"GENERALITY LIMITATION (§11a.3 row 3).","against_author_interest":true,
+   "candidate_shape":"Not designed here — §11a.2 records that an extension was needed, and the metamodel is frozen."}
+ ],
+
+ "ambiguities": [
+  {"id":"Q17","question":"Which mode should the view record?","readings":["Live — the §7.2 path as quoted terminates at 'BrokerAdapter::place_order (live)', and §3's selection rule takes the path with the greatest external effect on money.","Paper — the safer reading, and arguably the default configuration."],"resolved":"Live, on the §3 selection rule. Recorded because the choice is forced by the metamodel's inability to hold both (D8), not by the source, which presents them as alternatives."},
+  {"id":"Q18","question":"Is the tool call a judgment or an estimate?","readings":["judgment — an LLM deciding to buy is a judgment, and confidence is then optional.","estimate — a trading decision embeds an implicit forecast, which would make confidence REQUIRED and its absence a recorded gap."],"resolved":"judgment, following the artifact's own framing of the path as an 'Imperative command (MCP / agent path)'. Recorded because the alternative would have surfaced the missing confidence as a structural gap rather than a note — the same sensitivity flagged at Q10."}
+ ],
+
+ "expressiveness": {"distortions":["D7","D8"],"extensions":["E2"]}
+}

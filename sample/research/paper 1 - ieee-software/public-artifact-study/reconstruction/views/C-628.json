@@ -1,0 +1,92 @@
+{
+ "artifact_id": "C-628",
+ "stratum": "C",
+ "reconstructed": "2026-09-11",
+ "procedure": "§11a.2, against reasoning-viewpoint-spec.md (metamodel frozen, §9a)",
+ "boundary": ["architecture-page.html (SAP Architecture Center: Safety Inspection, Embodied AI Agents & Robotics, last updated May 12 2026)","solution-diagram.svg and solution-diagram.drawio (the page's own downloadable solution diagram)"],
+ "focal_decision_path": "Embodied AI agents on cognitive robots (quadrupeds, humanoids) carry out health and safety inspection missions derived from compliance regulations and safety checklists, and 'observations during the safety inspection and inspection results' are stored into SAP S/4HANA for EHS workplace safety.",
+ "frozen_scores": {"R1":1,"R2":1,"R3":1,"R4":1,"R5":1,"RCS":5},
+
+ "source_architecture_facts": [
+  {"id":"F1","fact":"Labelled diagram elements: 'Embodied AI Agents', 'Digital AI Agents', 'Physical AI Models', 'Foundation Models', 'Cognitive Robots' with 'Quadrupeds' and 'Humanoids', 'Robot Orchestration Platforms (Fleet Management)'."},
+  {"id":"F2","fact":"'Health and safety related \"missions\" and \"tasks\" for robots are derived from compliance regulations, safety checklists, and other such processes'."},
+  {"id":"F3","fact":"'The relevant SAP application for health and safety is SAP S/4HANA for EHS workplace safety (EHS)'; 'Observations during the safety inspection and inspection results can also be stored accordingly, for human reference and for further use by other digital agents.'"},
+  {"id":"F4","fact":"The solution diagram carries labelled elements 'Autonomy Guardrails', 'Task Enrichment' and 'Sandbox'. NO prose anywhere in the bounded set explains any of them."},
+  {"id":"F5","fact":"The SAP applications 'also contain valuable context, guardrails, and other capabilities that can be applied during the inspection'."},
+  {"id":"F6","fact":"The page names 'Contributors' (Ajit Kumar Panda, Adelya Fatykhova and others). These are the authors OF THE DOCUMENT, not parties answerable for an inspection outcome. The R1 and R3 negative searches each return ZERO hits across their full vocabulary in the bounded set."}
+ ],
+
+ "view": {
+  "participant": [
+   {"id":"P-embodied","label":"Embodied AI Agents","kind":"model","accountability":"none","identity":"diagram element 'Embodied AI Agents'","source":"F1"},
+   {"id":"P-foundation","label":"Foundation Models / Physical AI Models","kind":"model","accountability":"none","identity":"diagram elements 'Foundation Models', 'Physical AI Models'","source":"F1"},
+   {"id":"P-robot","label":"Cognitive Robots (quadrupeds, humanoids)","kind":"deterministic-service","accountability":"none","identity":"diagram element 'Cognitive Robots'","source":"F1"},
+   {"id":"P-fleet","label":"Robot Orchestration Platforms (Fleet Management)","kind":"deterministic-service","accountability":"none","identity":"diagram element","source":"F1"}
+  ],
+  "contribution": [
+   {"id":"C-mission","label":"Inspection missions and tasks derived from compliance regulations and safety checklists","epistemicStatus":"constraint","validAt":"⊥ABSENT","revisability":"immutable","source":"F2"},
+   {"id":"C-observation","label":"Observation made during the safety inspection","epistemicStatus":"inference","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F3"},
+   {"id":"C-finding","label":"Inspection result","epistemicStatus":"judgment","confidence":"⊥ABSENT","validAt":"⊥ABSENT","revisability":"revisable","source":"F3"}
+  ],
+  "evidence": [
+   {"id":"E-regs","label":"Compliance regulations and safety checklists","provenance":"named in prose as the source of missions and tasks (F2)","asAt":"⊥ABSENT","source":"F2"},
+   {"id":"E-sensed","label":"What the robot senses at the inspection site","provenance":"⊥ABSENT","asAt":"⊥ABSENT","source":"F3","note":"the artifact refers to 'observations during the safety inspection' without representing any sensing modality, feed or source anywhere in 57 diagram labels or the prose."}
+  ],
+  "authority": [],
+  "containment_boundary": [
+   {"id":"CB-guardrails","label":"Autonomy Guardrails","kind":"⊥ABSENT","determinism":"⊥ABSENT","bypassable":"⊥ABSENT","source":"F4","note":"THE CRITICAL ELEMENT OF THIS RECONSTRUCTION. It is admitted under §12.3 — a labelled diagram element counts as representation — and every one of its three required properties is ⊥ABSENT, because the bounded set contains no text about it whatsoever. See D6."},
+   {"id":"CB-sandbox","label":"Sandbox","kind":"⊥ABSENT","determinism":"⊥ABSENT","bypassable":"⊥ABSENT","source":"F4"}
+  ],
+  "outcome": [
+   {"id":"O-ehs","label":"Inspection observations and results stored into SAP S/4HANA for EHS workplace safety","consequence":"a workplace health-and-safety inspection record is committed to the enterprise EHS system, 'for human reference and for further use by other digital agents'","committedTo":"SAP S/4HANA for EHS workplace safety","accountableParticipant":"⊥ABSENT","source":"F3,F6"}
+  ],
+  "relations": [
+   {"rel":"produces","from":"P-fleet","to":"C-mission"},
+   {"rel":"produces","from":"P-embodied","to":"C-observation"},
+   {"rel":"produces","from":"P-embodied","to":"C-finding"},
+   {"rel":"reliesOn","from":"C-observation","to":"E-sensed"},
+   {"rel":"reliesOn","from":"C-finding","to":"E-sensed"},
+   {"rel":"reliesOn","from":"C-finding","to":"E-regs"},
+   {"rel":"contributesTo","from":"C-observation","to":"C-finding"},
+   {"rel":"contributesTo","from":"C-finding","to":"O-ehs"},
+   {"rel":"constrains","from":"C-mission","to":"C-finding"},
+   {"rel":"passesThrough","from":"C-observation","to":"CB-guardrails"},
+   {"rel":"passesThrough","from":"C-finding","to":"CB-guardrails"}
+  ]
+ },
+
+ "reconstructed_view_note": "The thinnest view in the sub-study and the most instructive about the instrument. Four participants, three contributions, two evidence items, zero authorities, two containment boundaries whose every property is unknown, one outcome. The view CONFORMS on R4 — and it conforms purely because a box labelled 'Autonomy Guardrails' exists in a diagram with no text anywhere explaining what it is, what it does, or what it stands between. This is the §12.3 diagram-only rule meeting the viewpoint's R4, and the result is a conformance verdict resting on a label.",
+
+ "mapping": [
+  {"fact":"F1","carried_by":"P-embodied, P-foundation, P-robot, P-fleet","complete":true},
+  {"fact":"F2","carried_by":"C-mission (constraint); E-regs.provenance; constrains","complete":true},
+  {"fact":"F3","carried_by":"C-observation, C-finding; O-ehs.consequence, O-ehs.committedTo. The stated RETENTION purpose — 'for human reference and for further use by other digital agents' — has no home.","complete":false},
+  {"fact":"F4","carried_by":"CB-guardrails, CB-sandbox — as names with no properties. 'Task Enrichment' is not carried: it is neither a control nor a claim and has no correspondent.","complete":false},
+  {"fact":"F5","carried_by":"NOT CARRIED. 'context, guardrails, and other capabilities that can be applied during the inspection' is too unspecific to attach to any element.","complete":false},
+  {"fact":"F6","carried_by":"O-ehs.accountableParticipant = ⊥ABSENT. Correctly NOT carried by any Participant — the document's contributors are not participants in the reasoning, and the viewpoint gives no way to mistake them for one, which is a small point in its favour.","complete":true}
+ ],
+
+ "conformance_expected": "R1 fails. R2 fails on provenance and asAt. R3a fails for every contribution. R4 CONFORMS — on two boxes with no known properties. R5 fails on both paths.",
+
+ "facts_not_representable": [
+  {"id":"D6","severity":"material — the starkest instance of the D1/D4 family","fact_in_source":"'Autonomy Guardrails' is a labelled element in the solution diagram and nothing else. There is no sentence about it in the page, the SVG, or the drawio file.","why_not_representable":"Nothing about it is representable because nothing about it is stated — that part is an ABSENT finding. What makes this a VIEWPOINT finding is the consequence: the metamodel admits the element on the strength of its label (correctly, per §12.3), R4 asks only whether a non-deterministic contribution passesThrough SOME ContainmentBoundary, and the view therefore CONFORMS on R4 with all three of the boundary's required properties unknown. The viewpoint cannot distinguish a guardrail from a rectangle with the word 'guardrail' in it.","distortion_if_forced":"None — the distortion is in the verdict, not in the encoding.","reported_as":"VIEWPOINT EXPRESSIVENESS FAILURE (§11a.3 row 2), third and most severe manifestation of D1's missing property.","against_author_interest":true,
+   "significance":"Taken with D4 (A-7120) and Q14 (C-464) this settles the shape of the R4 problem precisely. C-464 and C-628 were scored R4=1 by the SAME rubric, and the viewpoint splits them in OPPOSITE directions — C-464 fails because its control is genuinely off-path, C-628 conforms because its control is on-path and empty. The viewpoint's R4 is POSITION-SENSITIVE and CONTENT-BLIND. It can tell you whether a control sits on the consequential path; it cannot tell you whether the control is for anything. R4 conformance is therefore not a containment claim, and the paper must not present it as one."}
+ ],
+
+ "information_viewpoint_requires_source_lacks": [
+  {"id":"G1","requires":"Outcome.accountableParticipant","source_supplies":"Nothing — zero R1 vocabulary hits in the bounded set.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R1=1."},
+  {"id":"G2","requires":"Authority — level, limit, grantedBy","source_supplies":"Nothing — zero R3 vocabulary hits. 'Autonomy Guardrails' is the only permission-shaped material and it is a name.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R3=1."},
+  {"id":"G3","requires":"Evidence.provenance on E-sensed","source_supplies":"Nothing. An inspection architecture represents no sensing source for the observations it inspects with.","reported_as":"NOT a viewpoint failure — RQ2 finding."},
+  {"id":"G4","requires":"Evidence.asAt, Contribution.validAt, including the checklist version in force","source_supplies":"Nothing substantive. The R2 negative search counted 85 hits, almost all 'version' attributes in the drawio/SVG markup — a case where counting rather than inspecting would have manufactured evidence.","reported_as":"NOT a viewpoint failure — RQ2 finding.","corroborates_frozen_coding":"R2=1, R5=1."},
+  {"id":"G5","requires":"ContainmentBoundary.kind, determinism, bypassable","source_supplies":"Nothing at all for either boundary.","reported_as":"NOT a viewpoint failure — RQ2 finding, and the input to D6."}
+ ],
+
+ "extensions_needed": [],
+
+ "ambiguities": [
+  {"id":"Q15","question":"Is 'Autonomy Guardrails' a ContainmentBoundary or an Authority?","readings":["ContainmentBoundary — 'guardrail' is control vocabulary and the §10 coding treated it as the R4 element.","Authority — 'autonomy' is permission vocabulary, and a bound on how far an agent may act autonomously is a scope limit, which is Authority's job. The frozen coding cited the same box for R3 as well."],"resolved":"ContainmentBoundary, following the frozen coding's R4 reading. But the source cannot settle it: the box is a label, and the two readings put it in different elements with different conformance consequences — as an Authority it would have made R3a conform instead of R4.","consequence_for_the_viewpoint":"Serious, and larger than this artifact. A single unexplained label can be placed in either of two elements, and the choice determines which conformance constraint passes. The spec's claim in §4 that 'another architect can construct this independently' does not hold for diagram-only evidence. Recorded for §14 as a determinacy limit on reconstructing from labelled diagrams — which §12.3 explicitly permits as evidence."},
+  {"id":"Q16","question":"Does 'Task Enrichment' belong in the view?","readings":["Yes, as a Contribution — enrichment produces something.","No — it is a processing step, and the viewpoint records claims and controls, not pipeline stages."],"resolved":"No. Recorded because the correspondence rules (§6) map Contribution to 'a message, event, or interface return', and an enrichment stage with no stated output does not yield one."}
+ ],
+
+ "expressiveness": {"distortions":["D6"],"extensions":[]}
+}
