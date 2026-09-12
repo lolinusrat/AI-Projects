@@ -103,7 +103,16 @@ records the same allocation. Nothing further to recompute; do not re-draw.
 >    N9 five-plane runtime governance, N10 CEDAR-42001); reference list now 24. Boundary strengthened
 >    with an explicit design-time/runtime sentence. **Still outstanding: confirm the ACM CSUR article
 >    number for [13]; convert to JSS/Elsevier bibliography style; cite the deposit DOI.**
-> 2. **Figures** — Figure 1 carries over. Consider a locus-matrix figure (RQ3's headline) and a
+> ~~2. Figures~~ — **DONE 12 Sep 2026.** `make_figures.py` builds Fig 2 (explicitness by stratum)
+>    and Fig 3 (locus heatmap) as **.pdf + .svg vector plus 600 dpi .png**, grayscale-readable, with
+>    build-time assertions against `CODING_FROZEN.json` and `LOCUS_AND_COHERENCE.json` so a figure
+>    can never silently disagree with the frozen record. Counts, never percentages — denominators
+>    differ by criterion. Stratum D faded, marked "not comparable" (n=1). Captions stand alone.
+>    **⚠ Source references the .png for docx embedding; swap to .pdf for JSS submission.**
+>    **⚠ Tables 6 and 8 are now fully redundant with Figs 2 and 3** — every count appears in both.
+>    Recommend retiring them in the polish pass and renumbering; deferred as a presentation call.
+>
+> ~~2b.~~ (superseded) **Figures** — Figure 1 carries over. Consider a locus-matrix figure (RQ3's headline) and a
 >    reconstruction-conformance figure. Tables 1–10 are in place.
 > ~~3. Hostile-reviewer pass~~ — **DONE 12 Sep 2026**, `../HOSTILE-REVIEW-2026-09-12.md`. No FATAL
 >    objection survives as fatal. The two dangerous ones were **H1 circularity** (answered from the

@@ -585,7 +585,7 @@ stratum or by unsystematic search.
 
 ## 5.2 Explicitness of the five concerns — RQ2 and RQ4
 
-Per-criterion profiles are reported before any total.
+Per-criterion profiles are reported before any total. Figure 2 shows the same counts by stratum.
 
 **TABLE 5.** Explicitness across the corpus. Counts of artifacts at each score (n = 33).
 
@@ -640,6 +640,18 @@ of authorial care — which is precisely why it is informative: it demonstrates 
 representation can be designed into architecture descriptions, and that what a schema omits stays
 omitted.
 
+**FIGURE 2.** Explicitness of the five concerns by stratum, as counts of artifacts scoring 0, 1 or 2
+(n = 33). Three results are visible directly. **R2 Evidence is pinned at 1 almost everywhere** — no
+artifact scores 0 and only four across the corpus score 2, and every vendor reference architecture
+scores exactly 1. **R4 Containment is the most explicit concern**, not the least, reaching 2 in
+roughly half the corpus. And **stratum B, whose records follow a mandated reporting schema, scores 2
+on R1, R3 and R4 near-uniformly while being capped at 1 on R5 for all eight records** — the schema
+mandates the fields carrying attribution, permitted influence and risk-and-mitigation, and mandates
+nothing carrying point-in-time capture. Stratum D is shown faded because n = 1; its bars are not
+comparable with the other strata and no stratum-level claim is made from it.
+
+![](media/figure2_explicitness.png)
+
 **TABLE 7.** Reasoning Coherence Score distribution (sum of the five criteria).
 
 | RCS | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
@@ -681,6 +693,8 @@ it.
 
 ## 5.4 Locus matrix — RQ3
 
+Figure 3 renders the same matrix as a heatmap.
+
 **TABLE 8.** Where evidence for each concern was found. Counts of artifacts in which a locus supplied
 evidence for that criterion; an artifact may contribute to several loci.
 
@@ -691,6 +705,21 @@ evidence for that criterion; an artifact may contribute to several loci.
 | R3 | 5 | **0** | **19** | 6 | 13 | **0** | 28 |
 | R4 | 17 | **0** | 14 | 12 | 14 | **0** | 28 |
 | R5 | 2 | 15 | **0** | 5 | 8 | **17** | 25 |
+
+**FIGURE 3.** Where the supporting evidence for each concern was found. Cells are counts of artifacts
+in which that locus supplied evidence for that criterion; an artifact may contribute to several loci,
+so rows do not sum to n. **Counts are shown rather than percentages because the denominators differ
+by criterion** — R1 and R2 have 33 artifacts scoring at least 1, R3 and R4 have 28, R5 has 25 — and a
+normalised shading would make cross-row intensity look more comparable than it is. Dashes mark cells
+with no occurrences. The five concerns occupy systematically different material: attribution in the
+architecture view, evidence identification in the data and interface specification, permitted
+influence in security and policy, reconstructable justification in audit and operations, and
+containment dispersed across four loci with no dominant home. **No single locus carries more than two
+of the five concerns**, and several cells are empty by pattern rather than by chance: evidence
+identification never appears in security and policy, permitted influence never in the data
+specification or in audit and operations.
+
+![](media/figure3_locus.png)
 
 147 criterion instances scored 1 or 2, carrying 285 locus assignments — a mean of **1.94 loci per
 criterion instance**, with **106 of 147 (72%) spanning two or more**. **Every artifact spans at least
