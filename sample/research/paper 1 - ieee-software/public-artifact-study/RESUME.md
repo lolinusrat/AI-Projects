@@ -1,6 +1,6 @@
 # RESUME HERE — Paper 1 public-artifact study
 
-**Last updated: 11 September 2026 (eighth session: ⭐ STEPS 11 AND 12 CLOSED — no further analysis before the rewrite. Protocol, corpus, coding, reconstruction, analysis and venue are all SETTLED and not to be reopened. Only the deposit and §17 remain. ⭐ ALL TEN §14 ITEMS PRODUCED · VENUE CONFIRMED (JSS) · §13.7 PACKAGE ASSEMBLED — only the DOI deposit and the §17 rewrite remain. ⭐ §14 ANALYSIS COMPLETE — `ANALYSIS.md`. ⚠ Two results demand attention: the §11.2 coherence classification is DEGENERATE (33/33 Integrated, structurally forced) and R4 is the corpus's STRONGEST criterion at 48%, which narrows the motivating claim. ⚠ New execution defect ED-2: §11 was never executed at coding; executed now, after the freeze. Earlier this session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
+**Last updated: 12 September 2026 (ninth session: ⭐ §17 DRAFT11 WRITTEN — `Software-Architecture-AI-Native-JSS-DRAFT11.src.md`, 10,522 words, full JSS structure, all 11 non-negotiables verified. Seven STALE passages from DRAFT10 that contradicted the amended protocol are fixed. Outstanding: citations, figures, JSS docx template, DOI substitution. Eighth session: ⭐ STEPS 11 AND 12 CLOSED — no further analysis before the rewrite. Protocol, corpus, coding, reconstruction, analysis and venue are all SETTLED and not to be reopened. Only the deposit and §17 remain. ⭐ ALL TEN §14 ITEMS PRODUCED · VENUE CONFIRMED (JSS) · §13.7 PACKAGE ASSEMBLED — only the DOI deposit and the §17 rewrite remain. ⭐ §14 ANALYSIS COMPLETE — `ANALYSIS.md`. ⚠ Two results demand attention: the §11.2 coherence classification is DEGENERATE (33/33 Integrated, structurally forced) and R4 is the corpus's STRONGEST criterion at 48%, which narrows the motivating claim. ⚠ New execution defect ED-2: §11 was never executed at coding; executed now, after the freeze. Earlier this session: ⭐ CODING FROZEN (§18 step 9) AND THE §11a.2 RECONSTRUCTION SUB-STUDY IS COMPLETE (§18 step 10) — all 8 reconstructed, `reconstruction/RECONSTRUCTION_RECORD.md`. Ten viewpoint expressiveness failures and two generality limitations found and reported, per §11a.3's advance commitment. ⚠ Execution defect **ED-1** stands: coding order was not randomised across strata. Next is §18 step 11, analysis per §14 under §15.)** Read this first. Everything is reconstructable from files on
 disk; nothing depends on a chat session.
 
 **Objective (set by the author):** get Paper 1 submission-ready fast. Prof. Gill asked for one or
@@ -83,7 +83,34 @@ A-13 requires computing it at draw time, which is exactly why. **This was execut
 (`reconstruction/RECONSTRUCTION_SAMPLE.json`, commit `bae943d9`) and the draw's own derivation
 records the same allocation. Nothing further to recompute; do not re-draw.
 
-> ### ▶ NEXT ACTION — **deposit → DOI → §17 rewrite. Nothing else.**
+> ### ▶ NEXT ACTION — **DRAFT11 exists. Remaining: citations → figures → hostile review → JSS formatting**
+>
+> **§17 first full pass is DONE:** `Software-Architecture-AI-Native-JSS-DRAFT11.src.md` (10,522 words).
+> Structure per §17: Introduction · Related Work · Reasoning Viewpoint · Study Design · Results ·
+> Discussion · Threats · Conclusion, plus Reproducibility / Ethics / Acknowledgment / References.
+> All 11 non-negotiables from the brief below verified present. Plan and stale-passage inventory:
+> `../SECTION17-REWRITE-PLAN.md`.
+>
+> **⚠ DRAFT10 contained SEVEN passages that contradicted the amended protocol** — it predates A-3,
+> A-7 and A-13. All fixed in DRAFT11; see the plan for the inventory. The two most dangerous were a
+> claimed **intra-rater stability check that A-7 removed**, and the **old dichotomous pass-marks that
+> A-3 removed**. Either would have been a false statement about the method.
+>
+> **Remaining before submission, in order:**
+> 1. **Citations** — the 21 references carry over unverified; verify against the novelty-stress-test
+>    record, convert IEEE style → JSS style, add the deposit DOI as a cited artifact.
+> 2. **Figures** — Figure 1 carries over. Consider a locus-matrix figure (RQ3's headline) and a
+>    reconstruction-conformance figure. Tables 1–10 are in place.
+> 3. **Hostile-reviewer pass** — ask specifically: which sentence overclaims novelty? Could the R4
+>    finding be dismissed as ordinary over-representation? Is the Containment Paradox a real finding
+>    or an artefact of our own rubric? Does ED-1 sink the between-stratum comparison?
+> 4. **JSS submission formatting** — `build_ieee_software.py` targets IEEE Software magazine
+>    geometry and needs a JSS template before DRAFT11 produces a .docx.
+> 5. **`[DOI]` substitution** once Zenodo mints it.
+>
+> **Do NOT reopen** the protocol, corpus, coding, reconstruction, analysis or venue.
+
+> ### (superseded) NEXT ACTION — deposit → DOI → §17 rewrite
 >
 > **Steps 11 and 12 are CLOSED (author's direction, 11 Sep 2026).** Do **not** reopen the protocol,
 > the corpus, the coding, the reconstruction, the analysis or the venue. No further analysis before

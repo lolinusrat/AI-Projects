@@ -10,14 +10,18 @@ Usage:  python3 build_ieee_software.py
 """
 import re
 import shutil
+import sys
 import subprocess
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / "Software-Architecture-for-AI-Native-Enterprise-Systems-IEEE-Software.src.md"
+# Optional CLI override:  python3 build_ieee_software.py <src.md> [out.docx]
+# Defaults keep the original IEEE Software edition building unchanged.
+SRC = ROOT / (sys.argv[1] if len(sys.argv) > 1
+              else "Software-Architecture-for-AI-Native-Enterprise-Systems-IEEE-Software.src.md")
 BUILD = ROOT / ".build_ieee.md"
-OUT = ROOT / "Software-Architecture-for-AI-Native-Enterprise-Systems-IEEE-Software.docx"
+OUT = ROOT / (sys.argv[2] if len(sys.argv) > 2 else SRC.name.replace(".src.md", ".docx"))
 
 # IEEE magazine style, numbered by order of first citation.
 # IEEE Software allows a maximum of 15 references; references and the author
