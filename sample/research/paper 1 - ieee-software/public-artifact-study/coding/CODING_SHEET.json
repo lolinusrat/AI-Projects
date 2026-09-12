@@ -276,5 +276,423 @@
   },
   "notes": "C-400 is the corpus's clearest instance of a well-described guardrail that does not guard the consequential path. Its R4 prose is better than most artifacts that score 2, and it still scores 1 because of where the control sits.",
   "RCS": 4
+ },
+ "C-101": {
+  "artifact_id": "C-101",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture, 14 numbered steps across slides)",
+   "guidance-page.html (Guidance for Improving Workforce Health and Safety on AWS)"
+  ],
+  "focal_decision_path": {
+   "statement": "Edge computer-vision models detect health and safety hazards from video feeds (PPE detection, vehicle collision detection) and the edge location 'facilitates the management and control of on-site robotic systems used for inspection and monitoring tasks', with metrics and alerts surfaced to users.",
+   "source": "architecture-diagram.pdf, Steps 1-2 and the AI/ML module description"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable from labelled components: the edge location 'provides edge computing capabilities, including machine learning models for computer vision to detect health and safety hazards from video feeds', with inputs from 'IoT devices (gas leak detectors), video streams (entrance monitoring cameras), Programmable Logic Controllers (PLCs), and on-site documents (health and safety observations)'.",
+    "must_be_inferred": "The negative search returns ZERO hits across the entire R1 vocabulary. No answerable party is identified for any route, on an architecture whose subject is worker safety."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Sources are shown at system level and the data lake is represented as their destination: 'The data lake establishes a centralized, secure data repository for storing and curating all workforce health and safety data', and RAG retrieval is named - 'Amazon OpenSearch Service and Amazon Kendra serve as the backend for Retrieval Augmented Generation (RAG)'.",
+    "must_be_inferred": "No hazard detection or risk prediction is tied to the specific evidence it rested on, and no as-at, version or snapshot is represented for any of it."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "An access-control model is represented: 'These policies enable granular access control, limiting permissions to only the necessary level. Specifically, AWS IoT Core policies ...'.",
+    "must_be_inferred": "Per the \u00a710 coding note this is system access, capped at 1. Nothing states what the computer-vision models are permitted to influence, and in particular nothing states what the architecture is permitted to do to the on-site robotic systems it manages."
+   },
+   "R4": {
+    "score": 0,
+    "evidence": null,
+    "note": "Every R4 vocabulary hit was inspected and NONE is substantive. 'control' x7 resolves to 'Programmable Logic Controllers (PLCs)', 'the management and control of on-site robotic systems', 'data for controlling robotic systems', and 'granular access control' - the thing being controlled, or system access, never a control over an uncertain conclusion. 'review' x6 is the document's own footer 'Reviewed for technical accuracy March 26, 2024' on each slide. An architecture that drives robotic systems from computer-vision hazard detections represents nothing between a false detection and the robotic action.",
+    "negative_search": {
+     "terms_searched": [
+      "guardrail",
+      "containment",
+      "control",
+      "gate",
+      "threshold",
+      "human-in-the-loop",
+      "human in the loop",
+      "review",
+      "circuit breaker",
+      "fallback"
+     ],
+     "hits": {
+      "control": 7,
+      "review": 6
+     },
+     "total_hits": 13
+    }
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Every R5 hit inspected: 'record' x4 resolves to 'locally record and store video' and 'health and safety records' as a document type. Nothing represents what is retained, versioned or reconstructable about a hazard determination.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {
+      "record": 4
+     },
+     "total_hits": 4
+    }
+   }
+  },
+  "notes": "Subject matter is worker safety; the architecture represents neither answerability nor containment. R4=0 and R5=0 both rest on fully inspected negative searches rather than absent vocabulary.",
+  "RCS": 3
+ },
+ "C-445": {
+  "artifact_id": "C-445",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture, 8 numbered steps)",
+   "guidance-page.html (Guidance for Content Moderation on AWS)"
+  ],
+  "focal_decision_path": {
+   "statement": "User-contributed content is moderated by AI services (Rekognition, Transcribe, Comprehend, Textract) which extract moderation categories, with Amazon A2I bringing human reviewers into the loop for scenarios that are not fully automatable.",
+   "source": "architecture-diagram.pdf, Steps 2, 5 and the A2I element"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable from labelled components: 'The audio streams within video streams are processed using Amazon Transcribe and Amazon Rekognition, and content moderation categories are extracted using simple APIs', and 'Amazon Transcribe is used to convert audio into text, alongside natural language processing (NLP) with Amazon Comprehend'.",
+    "must_be_inferred": "All three R1 vocabulary hits were inspected and none is substantive: 'responsib' x1 is the AWS 'shared responsibility model' boilerplate about security maintenance, and 'attribut' x2 refers to setting capacity attributes. No answerable party is identified for a moderation outcome affecting a user's content."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Sources are represented at system level: 'Customers upload their content into the AWS Cloud' and 'Content moves securely into an Amazon Simple Storage Service (Amazon S3) bucket or another data store'.",
+    "must_be_inferred": "No moderation verdict is tied to the specific evidence it rested on, and no point in time is represented. Condition (a), (b) and (c) all fail."
+   },
+   "R3": {
+    "score": 0,
+    "evidence": null,
+    "note": "The single R3 vocabulary hit was inspected and is boilerplate: 'While out of scope for this Guidance, you can also validate the integrity of the software ...'. No access-control model, no statement of what any participant - the AI services, the employees in the loop, or the customer - is permitted to influence about a moderation outcome. Nothing at all represents permitted influence, so this is 0 rather than the 1 that an access-control model would have earned.",
+    "negative_search": {
+     "terms_searched": [
+      "authority",
+      "permission",
+      "authoris",
+      "authoriz",
+      "delegat",
+      "approval limit",
+      "scope",
+      "override",
+      "mandate"
+     ],
+     "hits": {
+      "scope": 1
+     },
+     "total_hits": 1
+    }
+   },
+   "R4": {
+    "score": 2,
+    "evidence": {
+     "(a) controls identified": "Labelled diagram elements 'Amazon A2I', 'People in the loop', 'Employees' and 'Amazon SageMaker Ground Truth' in the architecture diagram.",
+     "(b) role explicitly stated": "'Bring people into the loop for scenarios that aren't fully automatable using Amazon Augmented AI (Amazon A2I).' This states what the control contains - the cases the models cannot settle, i.e. the uncertain conclusions - and why the humans are there."
+    },
+    "note": "Distinguished from C-400's guardrail: A2I here sits ON the moderation path, between the model's uncertain verdict and the moderation outcome, not beside it."
+   },
+   "R5": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search returns ZERO hits across the entire R5 vocabulary. A moderation architecture that withholds or permits user content represents nothing about what is retained or how a verdict could later be rebuilt.",
+    "negative_search": {
+     "terms_searched": [
+      "audit",
+      "reconstruct",
+      "replay",
+      "retention",
+      "immutable",
+      "evidence",
+      "record",
+      "journal"
+     ],
+     "hits": {},
+     "total_hits": 0
+    }
+   }
+  },
+  "notes": "R4=2 and R3=0 in the same artifact: the architecture says clearly what contains an uncertain model verdict, and nothing at all about who is permitted to settle it.",
+  "RCS": 4
+ },
+ "C-706": {
+  "artifact_id": "C-706",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture, 5 numbered steps)",
+   "guidance-page.html (Guidance for Live Chat Content Moderation with Generative AI on AWS)"
+  ],
+  "focal_decision_path": {
+   "statement": "A live chat message is analysed by the Anthropic Claude Haiku model, which 'responds with either \"y\" for approved or \"n\" for rejected'; approved messages are broadcast to all subscribed clients while rejected messages are withheld and only the original sender is notified.",
+   "source": "architecture-diagram.pdf, Steps 2-4"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable: 'An AWS Lambda function, triggered by Amazon SQS, applies Amazon Bedrock Guardrails for initial content filtering. The message is analyzed by the Anthropic Claude Haiku model. The model evaluates the content based on the moderation guidelines'.",
+    "must_be_inferred": "The negative search returns ZERO hits across the entire R1 vocabulary. Nobody is identified as answerable for a message being withheld from other users."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "The verdict is tied to a named basis and a named store: 'The model evaluates the content based on the moderation guidelines', with 'Prompt store table' a labelled element in the architecture diagram.",
+    "must_be_inferred": "Which guideline version a given verdict applied is not represented - no as-at, version or snapshot - even though a 'Prompt store table' exists that would carry it. Condition (c) fails."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "An access-control model is represented at component granularity: 'AWS Identity and Access Management (IAM) roles that grant only the permissions needed for each component's function. For example, the message processing Lambda function has permissions limited to reading from and writing to its designated DynamoDB tables.'",
+    "must_be_inferred": "Per the \u00a710 coding note this is system access, capped at 1. Nothing states what the model is permitted to settle about a user's message, or that its 'n' verdict alone withholds content - which on this path it does."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "Controls exist and one has a stated role: 'applies Amazon Bedrock Guardrails for initial content filtering', and the diagram labels an 'Amazon Bedrock Guardrail' element plus a 'Hallucinations table'. The artifact also represents what happens to outputs that are neither verdict: 'Other messages are stored in a Hallucinations table.'",
+    "must_be_inferred": "The Guardrail's stated role is filtering the INPUT before the model, not containing the model's uncertain verdict. The Hallucinations table is the nearest thing to represented containment of model uncertainty, but its purpose is conveyed only by the table's NAME - the artifact never states why those messages are separated or what happens to them next. Per the \u00a710 note that is 1, not 2."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "The architecture represents what is retained and how it is partitioned by outcome: 'Approved messages are stored in the Amazon DynamoDB Approved Messages table, while rejected messages go to the Unapproved Messages table. Other messages are stored in a Hallucinations table', alongside 'Amazon CloudWatch and AWS X-Ray log metrics and trace requests'.",
+    "must_be_inferred": "What the outcome rested on is partially rebuildable - the message and its disposition are retained - but the guideline version in force at the time is not, and who was permitted to reach the verdict is not represented at all. One of the two only."
+   }
+  },
+  "notes": "The Hallucinations table is the most interesting single element in Stratum C: the architecture concedes the model produces outputs outside its own verdict space and retains them, yet never says what that means or who acts on it.",
+  "RCS": 5
+ },
+ "C-766": {
+  "artifact_id": "C-766",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf (AWS Reference Architecture, numbered steps)",
+   "guidance-page.html (Guidance for Predictive Maintenance with Amazon Monitron)"
+  ],
+  "focal_decision_path": {
+   "statement": "Amazon Monitron sensors detect an equipment anomaly and 'AWS IoT Events responds to the sensor warning state and creates an enterprise resource planning (ERP) work order using Lambda', also notifying personnel via SNS.",
+   "source": "architecture-diagram.pdf, Steps 7-8"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable from labelled components: 'Install Amazon Monitron sensors on equipment and Amazon Monitron gateway in the factory', with the warning state produced by Monitron and acted on by 'an AWS IoT Events state machine'.",
+    "must_be_inferred": "The negative search returns ZERO hits across the entire R1 vocabulary. No answerable party is identified for a work order raised against plant equipment."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Origin and storage are represented: 'Create Amazon Kinesis Data Streams using Amazon Monitron as the data source', and 'Amazon S3 serves as the storage foundation for an industrial data lake'.",
+    "must_be_inferred": "The warning state is never tied to the specific sensor evidence that produced it, and no as-at, version or snapshot is represented for the readings behind a work order."
+   },
+   "R3": {
+    "score": 0,
+    "evidence": null,
+    "note": "Negative search returns ZERO hits across the entire R3 vocabulary. Nothing represents what the Monitron service is permitted to determine, or what IoT Events is permitted to commit in the ERP system - on a path whose output is a work order created without a represented human step.",
+    "negative_search": {
+     "terms_searched": [
+      "authority",
+      "permission",
+      "authoris",
+      "authoriz",
+      "delegat",
+      "approval limit",
+      "scope",
+      "override",
+      "mandate"
+     ],
+     "hits": {},
+     "total_hits": 0
+    }
+   },
+   "R4": {
+    "score": 0,
+    "evidence": null,
+    "note": "Every R4 hit inspected and none is substantive: 'gate' x2 is the physical 'Amazon Monitron gateway' device, 'review' x2 is the document footer and 'Review the sample code on GitHub', and 'control' x1 is Well-Architected boilerplate - 'CloudWatch provides monitoring, tracking, and auditing for operational controls'. Nothing stands between a false sensor warning state and the creation of an ERP work order.",
+    "negative_search": {
+     "terms_searched": [
+      "guardrail",
+      "containment",
+      "control",
+      "gate",
+      "threshold",
+      "human-in-the-loop",
+      "human in the loop",
+      "review",
+      "circuit breaker",
+      "fallback"
+     ],
+     "hits": {
+      "control": 1,
+      "gate": 2,
+      "review": 2
+     },
+     "total_hits": 5
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Retention of the underlying data is represented: 'Configure an Amazon Simple Storage Service (Amazon S3) bucket as the delivery destination of Amazon Kinesis Data Firehose. Amazon S3 serves as the storage foundation for an industrial data lake.'",
+    "must_be_inferred": "The sensor stream that a determination rested on is retained, so that half is partially rebuildable. But nothing represents retention of the warning determination itself or of the work order, and who was permitted to raise it is unrepresented (R3=0). The auditing mentions - 'CloudWatch provides monitoring, tracking, and auditing for operational controls' and 'AWS CloudTrail provides auditing and tracking to support security compliance needs' - are security and operations boilerplate outside the focal path and, per the \u00a710 note, support 1 at most in any case."
+   }
+  },
+  "notes": "This is the artifact whose inclusion rested on the ERP work order at Step 7. Coding shows the consequential step is exactly the point at which the architecture represents least: R3=0 and R4=0 around an automated ERP write.",
+  "RCS": 3
+ },
+ "C-464": {
+  "artifact_id": "C-464",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "guidance-page.html (Guidance for Building Physical AI Enabled Smart Machines on AWS, stepped 'How it works')"
+  ],
+  "focal_decision_path": {
+   "statement": "Machines 'sense their environment through multimodal perception, reason using cloud-trained models, and act autonomously at the edge' - real-time inference and autonomous decision-making at the point of action on deployed industrial and robotic equipment.",
+   "source": "guidance-page.html, Overview and Step 1-2 (Edge Operations; Edge to Cloud Communication)"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable per solution area: 'AWS IoT Greengrass is an edge runtime that operates local software and provides secure multimodal data collection from cameras, force sensors, inertial measurement units (IMUs), and environmental monitors'; models are trained with 'Amazon SageMaker' and agentic capability comes from 'Strand Agents'.",
+    "must_be_inferred": "The negative search returns ZERO hits across the entire R1 vocabulary. Nobody is answerable for an autonomous action taken at the edge."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Sources and retention are represented: 'Amazon Kinesis Video Streams captures camera feeds, operational footage, lidar, radar, and visual data', and the Optimize area provides 'validation, model compression, and versioned packaging for deployment'.",
+    "must_be_inferred": "Model artefacts are versioned, but no autonomous decision is tied to the specific perception data it rested on, and no as-at or snapshot is represented for the machine state behind an action."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "An access-control and governance model is represented: 'AWS Lake Formation provides centralized governance, security, and management for the device fleet data stored in the data lake', and 'AWS IoT Core Commands enable operators to send discrete control actions to devices'.",
+    "must_be_inferred": "Per the \u00a710 coding note Lake Formation governs data access, capped at 1. Nothing states what a machine is permitted to decide for itself at the edge, or where its autonomy stops - the central question for an architecture whose stated principle is that machines 'act autonomously'."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "A human-in-the-loop control is represented with a stated function: the API layer 'enables operational dashboards, frontend applications, and third-party system integration for human-in-the-loop workflows. Operators use the API for approvals, remediation actions, and configuration changes across distributed' fleets.",
+    "must_be_inferred": "The approvals path governs fleet operations and configuration; the artifact simultaneously states that machines act 'autonomously at the edge ... without continuous cloud connectivity'. Nothing represents a control between an uncertain edge inference and the physical action it drives, which is where containment would matter. Stated role, wrong path - the same pattern as C-400."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Retention is represented and configurable: 'Equipment streams video when connectivity permits with configurable retention periods', and deployment uses 'versioned packaging'.",
+    "must_be_inferred": "What an autonomous action rested on is partially rebuildable through retained video and versioned model packages, but the artifact never represents retention of the decision itself, and who was permitted to take it is unrepresented."
+   }
+  },
+  "notes": "An architecture whose organising principle is autonomous action at the point of action, with R3 and R4 both resting on controls that sit in the cloud operations plane rather than on the autonomous path.",
+  "RCS": 5
+ },
+ "C-009": {
+  "artifact_id": "C-009",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-diagram.pdf + architecture-diagram.png (AWS Reference Architecture, numbered steps)",
+   "guidance-page.html (Guidance for Connected Lodging Properties on AWS)"
+  ],
+  "focal_decision_path": {
+   "statement": "An AWS IoT Events detector model over hotel-property sensor data fires when 'an unusual event occurs or a sensor reaches set thresholds', notifying staff by SMS or email, with SageMaker ML models for predictive maintenance and anomaly detection optionally deployed for inference on the edge Greengrass device.",
+   "source": "architecture-diagram.pdf, Steps 3 and 8"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable from labelled components: 'Use an AWS IoT Greengrass core device to connect, publish, and subscribe to data from your hotel property device IoT sensors on the edge', 'Create a detector model in AWS IoT Events with AWS IoT Core as the input source', and 'Use Amazon SageMaker to build, train, and validate ML models for predictive maintenance and anomaly detection'.",
+    "must_be_inferred": "No answerable party is identified for any route; the single R1 vocabulary hit is not substantive."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "Origin and storage are represented: 'Use AWS IoT Core to maintain shadows of all IoT devices', 'Amazon Data Firehose reads data from Kinesis Data Streams and stores it in an Amazon Simple Storage Service (Amazon S3) data lake'.",
+    "must_be_inferred": "No detection or maintenance conclusion is tied to the specific readings it rested on, and no as-at or snapshot is represented."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "An access-control model is represented: 'API Gateway enhances security for backend services and data by providing authentication and access control through API keys. You can also restrict access to your APIs and limit API rates through throttling.'",
+    "must_be_inferred": "Per the \u00a710 coding note this is system access, capped at 1. Nothing states what the detector model or the ML inference is permitted to influence in the property."
+   },
+   "R4": {
+    "score": 0,
+    "evidence": null,
+    "note": "Every R4 hit inspected and none is substantive. 'gate' x7 is the component 'Amazon API Gateway'; 'review' x2 is the document footer; 'control' x4 is 'access control through API keys' and the marketing phrase 'intelligent room controls'; 'threshold' x2 is the detector's own firing condition - 'a sensor reaches set thresholds' - and a DynamoDB TTL setting for deleting data. A trigger condition is not a control standing between an uncertain conclusion and effect, and nothing else is represented between an anomaly detection and the action it prompts.",
+    "negative_search": {
+     "terms_searched": [
+      "guardrail",
+      "containment",
+      "control",
+      "gate",
+      "threshold",
+      "human-in-the-loop",
+      "human in the loop",
+      "review",
+      "circuit breaker",
+      "fallback"
+     ],
+     "hits": {
+      "control": 4,
+      "gate": 7,
+      "threshold": 2,
+      "review": 2
+     },
+     "total_hits": 15
+    }
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Retention of the underlying data is represented: 'Amazon Data Firehose reads data from Kinesis Data Streams and stores it in an Amazon Simple Storage Service (Amazon S3) data lake. Use AWS Glue to transform data, then store it back on Amazon S3.'",
+    "must_be_inferred": "The sensor history a determination rested on is retained, so that half is partially rebuildable; the determination itself is not retained and permission is unrepresented. The artifact also represents deliberate DELETION - DynamoDB 'offers a time to live (TTL) feature that lets you delete this data from your tables based on thresholds you configure' - with no statement of what that removes from any later reconstruction."
+   }
+  },
+  "notes": "C-009 was included on the strength of its diagram showing arrows back into device groups. The prose correlate - 'intelligent room controls' - appears only in the Overview's marketing register, and the coded path represents no containment at all.",
+  "RCS": 4
+ },
+ "C-628": {
+  "artifact_id": "C-628",
+  "stratum": "C",
+  "coded": "2026-09-11",
+  "boundary": [
+   "architecture-page.html (SAP Architecture Center: Safety Inspection, Embodied AI Agents & Robotics, last updated May 12 2026)",
+   "solution-diagram.svg and solution-diagram.drawio (the page's own downloadable solution diagram)"
+  ],
+  "focal_decision_path": {
+   "statement": "Embodied AI agents on cognitive robots (quadrupeds, humanoids) carry out health and safety inspection missions derived from compliance regulations and safety checklists, and 'observations during the safety inspection and inspection results' are stored into SAP S/4HANA for EHS workplace safety.",
+   "source": "architecture-page.html, 'Key Components / Safety-Related Software'; solution diagram elements 'Embodied AI Agents', 'Cognitive Robots', 'S/4 Enterprise Health and Safety (EHS)'"
+  },
+  "scores": {
+   "R1": {
+    "score": 1,
+    "evidence": "Producers are identifiable as labelled diagram elements: 'Embodied AI Agents', 'Digital AI Agents', 'Physical AI Models', 'Foundation Models', 'Cognitive Robots' with 'Quadrupeds' and 'Humanoids', and 'Robot Orchestration Platforms (Fleet Management)'.",
+    "must_be_inferred": "The negative search returns ZERO hits across the entire R1 vocabulary in the bounded set. The page lists named 'Contributors' (Ajit Kumar Panda, Adelya Fatykhova and others), but those are the authors OF THE DOCUMENT, not answerable parties for an inspection outcome - a distinction worth recording because a naive vocabulary match would treat it as attribution."
+   },
+   "R2": {
+    "score": 1,
+    "evidence": "The basis of the robot's task is stated: 'Health and safety related \"missions\" and \"tasks\" for robots are derived from compliance regulations, safety checklists, and other such processes', and the destination is named: 'The relevant SAP application for health and safety is SAP S/4HANA for EHS workplace safety (EHS)'.",
+    "must_be_inferred": "No inspection finding is tied to the specific observation that produced it, and no as-at, version or snapshot is represented. The R2 hit count of 85 is almost entirely drawio/SVG markup noise ('version' attributes in the diagram file), not substantive representation."
+   },
+   "R3": {
+    "score": 1,
+    "evidence": "The solution diagram carries a labelled element 'Autonomy Guardrails' alongside 'Task Enrichment' and 'Sandbox', from which a bound on agent autonomy is inferable.",
+    "must_be_inferred": "The negative search returns ZERO hits across the entire R3 vocabulary. The holder of the permission, its extent and its limit are all unstated - 'Autonomy Guardrails' is a box with a name and no accompanying text anywhere in the bounded set."
+   },
+   "R4": {
+    "score": 1,
+    "evidence": "A containment element is present and named: 'Autonomy Guardrails' in the solution diagram, and the prose notes that the SAP applications 'also contain valuable context, guardrails, and other capabilities that can be applied during the inspection'.",
+    "must_be_inferred": "This is precisely the case the \u00a710 coding note anticipates: a named guardrail box with no stated relationship to a specific uncertain conclusion. The artifact never says what the guardrails contain, what they prevent, or where they sit relative to a robot's inspection finding - so 1, not 2."
+   },
+   "R5": {
+    "score": 1,
+    "evidence": "Retention is represented with a stated purpose: 'Observations during the safety inspection and inspection results can also be stored accordingly, for human reference and for further use by other digital agents.'",
+    "must_be_inferred": "What an inspection outcome rested on is partially rebuildable because observations and results are retained, but nothing represents the point in time, the version of the checklist applied, or who was permitted to reach the finding. One of the two only."
+   }
+  },
+  "notes": "The richest diagram in Stratum C by element count (57 labels) and among the thinnest in prose. Three of its five scores rest on labelled diagram elements with no accompanying text, which is exactly the fragmentation pattern RQ3 asks about.",
+  "RCS": 5
  }
 }
