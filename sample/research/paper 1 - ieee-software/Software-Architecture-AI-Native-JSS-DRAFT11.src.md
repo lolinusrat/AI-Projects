@@ -14,43 +14,37 @@ draft: "DRAFT11 — JSS research-article structure, 12 September 2026"
 
 # Abstract
 
-Enterprise systems increasingly reason toward outcomes rather than merely executing predefined
-workflows. A language model interprets a request, a knowledge layer supplies evidence, risk models
-estimate, a policy engine constrains, and an accountable human decides. Conventional architectural
-views describe that arrangement as components, interfaces, and a workflow, yet the reasoning on
-which the outcome depends — what kind of claim each participant contributed, on what evidence, under
-whose authority, and through which control — is not consistently represented as an architectural
-concern.
+Enterprise systems increasingly reason toward outcomes rather than executing predefined workflows. A
+language model interprets a request, a knowledge layer supplies evidence, risk models estimate, a
+policy engine constrains, and an accountable human decides. Conventional architectural views describe
+that arrangement as components, interfaces and a workflow, yet the reasoning on which the outcome
+depends — what kind of claim each participant contributed, on what evidence, under whose authority,
+and through which control — is not consistently represented as an architectural concern.
 
-We propose a **reasoning viewpoint**: six elements, nine relations, and five conformance constraints (C1–C5)
+We propose a **reasoning viewpoint** — six elements, nine relations and five conformance constraints
 for describing, at design time, how heterogeneous human and computational participants jointly shape
-a consequential outcome. We then report two studies against a protocol frozen and dated before any
-search was run.
+a consequential outcome — and report two studies against a protocol frozen before any search was
+run.
 
-A **corpus study** coded 33 published AI-system architecture descriptions, drawn by seeded random
-sampling from four declared strata, against five criteria, with every judgment published with its
-verbatim evidence. Evidence identification is the flattest concern measured: 29 of 33 artifacts
-score exactly 1 and only 4 reach 2 — architectures tie conclusions to information but almost never
-represent the point in time that information describes. Reconstructable justification is the weakest,
-and the only criterion whose mean falls below 1. Containment, by contrast, is the *strongest*
-criterion at 48% fully explicit, so the familiar claim that such controls are rarely represented is
-not supported; what the data support is that their representation is highly uneven across strata.
-Where a mandated schema exists — the UK Algorithmic Transparency Recording Standard — attribution,
-authority, and containment are represented near-uniformly, and point-in-time capture is not,
-demonstrating that explicit representation can be designed into architecture descriptions and that
-what a schema omits stays omitted. Across the corpus the five concerns occupy systematically
-different loci, with a mean of 1.94 loci per criterion instance and several concern-by-locus cells
-containing zero observations in a structured pattern.
+A **corpus study** coded 33 published AI-system architecture descriptions from four declared strata,
+publishing every judgment with its verbatim evidence. Evidence identification is the flattest
+concern — 29 of 33 score exactly 1, tying conclusions to information while almost never representing
+the point in time that information describes — and reconstructable justification is weakest.
+Containment, by contrast, is the *strongest* concern at 48% fully explicit, narrowing rather than
+confirming the familiar claim that such controls go unrepresented. The five concerns occupy
+systematically different kinds of architectural material, with no single locus carrying more than two
+of them.
 
-A **reconstruction sub-study** applied the viewpoint to eight of those artifacts, drawn before coding
-began. No evaluated case required a new metamodel element or relation; therefore, the pre-specified
-structural disconfirmation condition was not met. However, ten distinct representational gaps across
-eleven cases show that structural coverage does not imply representational completeness. Four of
-those gaps fall on a single element, `ContainmentBoundary`, which records where a control sits but
-not what it contains, when it acts, how it acts, or how well.
+A **reconstruction sub-study** applied the viewpoint to eight of those artifacts, drawn before coding.
+No evaluated case required a new element or relation; ten representational gaps across eleven cases
+nonetheless show that structural coverage does not imply representational completeness.
 
-We report both studies' execution defects explicitly, including a coding order that confounds
-stratum with coding position and a coherence measure that proved degenerate for structural reasons.
+The contribution is therefore threefold. The dispersion result gives an empirical case for treating
+distributed reasoning as **one** architectural concern rather than several. The viewpoint provides a
+design-time description convention for it — not a governance mechanism, agent runtime or prescribed
+reference architecture. And the schema stratum shows that representation is **designable**: where a
+reporting standard mandates a concern, that concern becomes reviewable, and where it mandates nothing,
+the concern stays absent.
 
 **Keywords:** software architecture; AI-native systems; architecture viewpoints; distributed
 reasoning; accountability; trustworthy AI; empirical software engineering.
@@ -71,31 +65,29 @@ interfaces, workflow, transaction boundaries, and audit mechanisms. Such a diagr
 while leaving the reasoning on which the outcome depends distributed across other artifacts rather
 than represented as one architectural concern.
 
-The component-and-workflow view alone does not necessarily record that the credit model contributed
-an estimate under uncertainty rather than a fact. Nor does it necessarily show that policy
-constraints bound the permitted outcome while model recommendations remain advisory, that the officer
-is accountable for the judgment while the models' outputs are not, that the evidence a conclusion
-rested on was superseded three weeks later, or what a downstream participant may rely on when the
-language model reports low confidence in its own interpretation.
+The component-and-workflow view alone need not record that the credit model contributed an estimate
+under uncertainty rather than a fact; that policy constraints bound the permitted outcome while model
+recommendations remain advisory; that the officer is accountable for the judgment while the models'
+outputs are not; that the evidence a conclusion rested on was superseded three weeks later; or what a
+downstream participant may rely on when the language model reports low confidence in its own
+interpretation.
 
-These are not merely implementation details. They determine whether the decision can be explained to
-the regulator, whether the credit model can be replaced without changing who is accountable for what,
-whether the escalation path is sound, and how the system behaves when two participants disagree.
-Much of this information may exist in prompt templates, orchestration logic, model documentation,
-runbooks, and operational knowledge without being represented explicitly in the architecture.
+These are not implementation details. They determine whether the decision can be explained to the
+regulator, whether the credit model can be replaced without changing who is accountable for what,
+whether the escalation path is sound, and how the system behaves when two participants disagree. Much
+of it lives in prompt templates, orchestration logic, model documentation and runbooks without being
+represented in the architecture.
 
-Regulatory and risk-management frameworks increasingly require consequential AI-supported decisions
-to be governed, traceable, and subject to appropriate human oversight. The EU AI Act provides one
-explicit example: AI used to assess the creditworthiness of natural persons is classified as high
-risk [1]. Meeting these concerns depends on the architecture of the overall system, not merely on any
-single model inside it.
+Regulatory frameworks increasingly require consequential AI-supported decisions to be governed,
+traceable and subject to human oversight — the EU AI Act classifies AI used to assess the
+creditworthiness of natural persons as high risk [1] — and meeting those obligations depends on the
+architecture of the whole system, not any single model inside it.
 
 Lending is a convenient example, not a special case. The same shape appears in claims adjudication,
-clinical decision support, fraud investigation, network fault triage, and benefits assessment: a
-chain of heterogeneous participants, a consequential outcome, an accountable human somewhere in the
-middle, and an obligation to explain later. What these have in common is not the presence of AI. It
-is that AI has stopped being an analytical tool that informs a decision somewhere upstream and has
-become an operational participant inside the decision itself.
+clinical decision support, fraud investigation, network fault triage and benefits assessment: a chain
+of heterogeneous participants, a consequential outcome, an accountable human somewhere in the middle,
+and an obligation to explain later. What they share is not the presence of AI but that AI has stopped
+informing a decision from upstream and become an operational participant inside it.
 
 **FIGURE 1.** The lending chain. Each stage is fully expressible in current architectural practice;
 the questions beneath the stages expose reasoning concerns that may remain implicit.
@@ -170,62 +162,55 @@ Existing architectural and engineering approaches already address important part
 Each answers a different question well, and each leaves a different part of distributed reasoning
 implicit.
 
-**Service-oriented architecture** makes the service contract a first-class design concern [2]: the
-credit model is one service and the policy engine another. But a contract expresses syntax, protocol,
-and service level. It can promise a score within 200 milliseconds at a stated availability. A
-conventional service contract does not inherently express whether the score is an estimate rather
+**Service-oriented architecture** makes the service contract a first-class design concern [2]. But a
+contract expresses syntax, protocol and service level: it can promise a score within 200 milliseconds
+at a stated availability, and does not inherently express whether that score is an estimate rather
 than a fact, whether it is advisory and may be overridden, or whether it should not be relied on
-below a confidence threshold. Consumers often encode those assumptions in implementation code, where
-they are less visible to architectural review.
+below a confidence threshold. Consumers encode those assumptions in implementation code, where they
+are less visible to architectural review.
 
-**Event-driven architecture** captures the lending chain naturally as a sequence of events [3], and
-an append-only log provides a useful substrate for provenance. The limitation is semantic. An event
-records that something happened; the event abstraction does not inherently distinguish an assertion
-from an inference, or a binding constraint from an advisory opinion. Ordering and causality are well
-served; justification and authority are not.
+**Event-driven architecture** captures the lending chain as a sequence of events [3], and an
+append-only log is a useful substrate for provenance. The limitation is semantic: an event records
+that something happened, and the abstraction does not distinguish an assertion from an inference, or
+a binding constraint from an advisory opinion. Ordering and causality are well served; justification
+and authority are not.
 
-**Microservices** make independent deployability and bounded ownership first-class, answering a
-question that matters enormously in enterprises: who can change what, and when [4]. From that
-perspective, swapping one credit model for another can appear to be a routine substitution behind a
-stable interface. The swap may still change the explainability of the outcome, the balance of
-authority between model and officer, and what the bank can tell a regulator. Service boundaries
-establish ownership and change boundaries; they do not make authority over conclusions explicit.
+**Microservices** make independent deployability and bounded ownership first-class, answering who can
+change what and when [4]. From that perspective, swapping one credit model for another looks like a
+routine substitution behind a stable interface — while still changing the explainability of the
+outcome, the balance of authority between model and officer, and what the bank can tell a regulator.
+Service boundaries establish ownership; they do not make authority over conclusions explicit.
 
-**Multi-agent systems** make autonomy, commitment, and interaction protocols first-class [5],
-bringing them closer to the reasoning concerns considered here. The difficulty is fit rather than
-adequacy. These abstractions typically model participants as agents interacting through shared
-protocols and, in many formulations, possessing intentional state. Our chain is more heterogeneous: a
-policy engine enforces binding constraints without possessing intentional state; a statistical model
-contributes an estimate without acting as an intentional agent; and a credit officer carries human
-accountability and delegated decision authority. Those differences are not naturally represented by a
-uniform agent abstraction.
+**Multi-agent systems** make autonomy, commitment and interaction protocols first-class [5]. The
+difficulty is fit rather than adequacy: these abstractions model participants as agents interacting
+through shared protocols and, in many formulations, possessing intentional state. Our chain is more
+heterogeneous — a policy engine enforces binding constraints without intentional state, a statistical
+model contributes an estimate without acting as an agent, and a credit officer carries human
+accountability and delegated authority. A uniform agent abstraction does not represent those
+differences naturally.
 
-**AI engineering and MLOps** make the model lifecycle first-class — data, training, validation,
-deployment, monitoring, retraining, and versioning — and provide practices for managing individual
-models [6]. But their unit of concern is the model and its supporting system, not the heterogeneous
-participants whose contributions jointly shape an outcome. Model cards document an individual model
-[7]; they do not document the authority relationships among the participants surrounding it.
+**AI engineering and MLOps** make the model lifecycle first-class and provide practices for managing
+individual models [6]. But their unit of concern is the model and its supporting system, not the
+heterogeneous participants whose contributions jointly shape an outcome. Model cards document an
+individual model [7]; they do not document the authority relationships among the participants
+surrounding it.
 
 **Decision provenance and system-level accountability** come closer. Decision provenance records how
-information and decisions flow through socio-technical systems, so that outcomes can be traced and
-attributed [8]. Reviewability structures the record of an automated decision across its whole
-lifecycle, drawing on how administrative law reviews the decisions of human officials [9].
-Documentation practice has moved beyond the individual model to the service and the intended use case
-[10], and work on human oversight establishes what an overseer actually requires: the authority to
-intervene, sufficient access to the situation, and the information to judge it [11]. These approaches
-establish that provenance, oversight, and accountability are system-level concerns rather than
-model-level ones. They are organized around producing an account of a decision for later review. The
-architectural question that remains is different: how to represent, at design time, the epistemic
-status of heterogeneous contributions together with the authority relationships that determine what
-each participant is permitted to influence.
+information and decisions flow through socio-technical systems so outcomes can be traced and
+attributed [8]; reviewability structures the record of an automated decision across its lifecycle,
+drawing on administrative law [9]; documentation practice has moved beyond the individual model to
+the service and intended use case [10]; and work on human oversight establishes what an overseer
+requires — authority to intervene, access to the situation, and information to judge it [11].
+Together these establish provenance, oversight and accountability as system-level concerns, organised
+around producing an account of a decision **for later review**. The architectural question that
+remains is different: how to represent, **at design time**, the epistemic status of heterogeneous
+contributions together with the authority relationships governing what each may influence.
 
-**Responsible-AI patterns, reference architectures, and agent frameworks** make the composition of
-models, retrieval, tools, and actions explicit, and increasingly treat responsible-AI qualities as
-design concerns through pattern catalogues and reference architectures for foundation-model-based
-systems [12]–[14]. This is close to the concern considered here, and supplies much of what a designer
-needs: guardrails between a model and its environment, patterns for human involvement, and a layered
-decomposition to build against. What it provides is a prescribed structure to build. What it does not
-provide is a way to describe, for a system already decomposed however its designers chose, which
+**Responsible-AI patterns and reference architectures** make the composition of models, retrieval,
+tools and actions explicit, and treat responsible-AI qualities as design concerns [12]–[14]. They
+supply much of what a designer needs — guardrails, patterns for human involvement, a layered
+decomposition to build against. What they provide is a prescribed structure to build; what they do
+not provide is a way to describe, for a system already decomposed however its designers chose, which
 participant contributed what kind of claim, on whose authority, and through which boundary.
 
 **Agent authorization, governance, and runtime control** address these relationships more directly,
@@ -244,15 +229,13 @@ access-control problem, a governance problem, an operational one, and an assuran
 What none provides is a design-time description in which those relationships can be reviewed before
 the system runs.
 
-**Human–AI decision architectures** come closest of all. HADA wraps both language-model agents and
-legacy algorithms in role-specific stakeholder agents, propagates and versions alignment objectives
-and value constraints across them, and demonstrates end-to-end decision lineage — in a credit-scoring
-proof of concept, the same domain as the example used throughout this paper [18]. Its contribution is
-a stakeholder-agent reference architecture and an alignment mechanism: it prescribes a structure to
-build. The viewpoint proposed here abstracts over the decomposition instead, describing the reasoning
-relationships of a system built to whatever architecture its designers chose, and adds the
-contribution semantics, scoped authority limits, and containment boundaries that a lineage record
-does not itself supply.
+**Human–AI decision architectures** come closest. HADA wraps language-model agents and legacy
+algorithms in role-specific stakeholder agents, versions alignment objectives across them, and
+demonstrates end-to-end decision lineage — in a credit-scoring proof of concept, the same domain as
+our running example [18]. Its contribution is a stakeholder-agent reference architecture: it
+prescribes a structure to build. The viewpoint proposed here abstracts over the decomposition
+instead, and adds the contribution semantics, scoped authority limits and containment boundaries a
+lineage record does not supply.
 
 Two recent results reinforce why contribution semantics belong in the architecture rather than in the
 implementation. One formalises how propositions carrying weak or absent warrant become admissible
@@ -310,11 +293,10 @@ contained before it changes consequential state. Its stakeholders are architects
 functions, auditors and regulators, accountable operators, and the owners of the models and services
 involved.
 
-The viewpoint prescribes no component decomposition, orchestration technology, or governance process,
-and it is explicitly **not** a runtime provenance record. It describes a design-time reasoning
-structure that those can then be built to serve. It is concern-specific rather than comprehensive:
-deployment, performance, scalability, security, and other concerns remain in complementary views
-unless they materially affect the reasoning or the consequential decision path.
+It prescribes no component decomposition, orchestration technology or governance process, and is
+explicitly **not** a runtime provenance record: it describes a design-time reasoning structure those
+can then be built to serve. It is concern-specific rather than comprehensive — deployment,
+performance, scalability and security remain in complementary views.
 
 **TABLE 2.** Elements of the reasoning viewpoint.
 
@@ -573,24 +555,21 @@ make each judgment auditable and the direction of any bias visible:
 - ambiguity between two defensible readings resolved to the **higher** score, against the author's
   interest, flagged, and re-run in a sensitivity analysis lowering every flagged score by one.
 
-An earlier version of the protocol specified re-coding a quarter of the corpus after a fourteen-day
-washout, reported as intra-rater stability. **Amendment A-7 removed that check rather than shortening
-it**, on the grounds that a substantially shortened washout leaves the second coding exposed to
-memory of the first and yields a reliability figure that invites precisely the criticism it exists to
-answer. A weak stability number claims a defence the design does not have. The study is weaker for
-the removal, and we state that rather than list a control we do not perform.
+An earlier protocol version specified re-coding a quarter of the corpus after a fourteen-day washout.
+**It was removed rather than shortened**, because a compressed washout leaves the second coding
+exposed to memory of the first and yields a stability figure that claims a defence the design does
+not have. The study is weaker for the removal. The full amendment history is in the reproducibility
+package.
 
-**Pre-specified outcomes.** An earlier version declared dichotomous thresholds — a median at or below
-four, R3 and R5 low in at least seventy per cent, at least sixty per cent fragmented. **Amendment A-3
-removed them.** Those cut-points had no external justification, and converting distributions into a
-supported/not-supported verdict imports exactly the inferential machinery the analysis plan forbids.
-What is pre-specified instead is the *reporting discipline*: results reported as distributions and
-not dichotomised; **claims calibrated to observed prevalence**, so that "rarely explicit" is written
-only where the distribution shows it; **high explicitness or high integration narrows or disconfirms
-the motivating claim and is never reinterpreted as support**; and the direction of every reporting
-choice fixed in advance — profiles before totals, sensitivity analysis published alongside primary
-figures, exemplars of good representation required rather than optional, stratum breakdowns beside
-every pooled figure. Every artifact reaching the coding stage is reported, whichever way it scores.
+**Pre-specified outcomes.** Dichotomous thresholds declared in an earlier version were removed before
+searching: cut-points with no external justification convert distributions into a verdict and import
+the inferential machinery the analysis plan excludes. What is pre-specified instead is the *reporting
+discipline* — results reported as distributions; **claims calibrated to observed prevalence**, so
+that "rarely explicit" is written only where the distribution shows it; **high explicitness narrows
+or disconfirms the motivating claim and is never reinterpreted as support**; and the direction of
+every reporting choice fixed in advance, including profiles before totals and stratum breakdowns
+beside every pooled figure. Every artifact reaching the coding stage is reported, whichever way it
+scores.
 
 ## 4.6 Reconstruction sub-study
 
@@ -621,8 +600,8 @@ cause.
 
 # 5. Results
 
-Descriptive only. **No inferential statistics are reported.** With 33 non-probability-sampled
-artifacts, significance testing would be a worse error than none.
+Results are descriptive. Given the non-probability sampling design and the corpus size, we report
+distributions and descriptive summaries rather than population-level inferential tests.
 
 ## 5.1 Corpus composition
 
@@ -644,7 +623,8 @@ stratum or by unsystematic search.
 
 ## 5.2 Explicitness of the five concerns — RQ2 and RQ4
 
-Per-criterion profiles are reported before any total. Figure 2 shows the same counts by stratum.
+Per-criterion profiles are reported before any total. Figure 2 gives the same data broken down by
+stratum.
 
 **TABLE 5.** Explicitness across the corpus. Counts of artifacts at each score (n = 33).
 
@@ -656,37 +636,26 @@ Per-criterion profiles are reported before any total. Figure 2 shows the same co
 | R4 Containment | 5 (15%) | 12 (36%) | **16 (48%)** |
 | R5 Reconstructable justification | **8 (24%)** | 22 (67%) | 3 (9%) |
 
-**TABLE 6.** Explicitness by stratum, as counts at 0 / 1 / 2.
-
-| Stratum | R1 | R2 | R3 | R4 | R5 |
-|:---|:---|:---|:---|:---|:---|
-| A (n=12) | 0/9/3 | 0/9/3 | 3/6/3 | 0/6/6 | 3/6/3 |
-| B (n=8) | 0/1/**7** | 0/7/1 | 0/0/**8** | 0/0/**8** | 0/**8**/0 |
-| C (n=12) | 0/11/1 | 0/**12**/0 | 2/10/0 | 4/6/2 | 5/7/0 |
-| D (n=1) | 0/1/0 | 0/1/0 | 0/1/0 | **1**/0/0 | 0/1/0 |
-
 Four readings, each calibrated to what the distribution shows.
 
-**Evidence identification is the flattest concern measured, and the finding is unambiguous.** 29 of
-33 artifacts score exactly 1, none scores 0, and only four reach 2. Every architecture ties
-*something* to *something*; almost none represents the point in time its evidence describes. R2 = 1
-for **every single vendor reference architecture** in the corpus. The failure is specific and
-consistent: conclusions are connected to their information, and the vintage of that information is
-not represented.
+**Evidence identification is the flattest concern measured.** 29 of 33 artifacts score exactly 1,
+none scores 0, and only four reach 2 — and R2 = 1 for **every vendor reference architecture** in the
+corpus. Every architecture ties *something* to *something*; almost none represents the point in time
+its evidence describes. The failure is specific and consistent: conclusions are connected to their
+information, and the vintage of that information is not.
 
-**Reconstructable justification is the weakest concern**, and the only one whose mean falls below 1.
+**Reconstructable justification is the weakest**, and the only concern whose mean falls below 1.
 Eight artifacts can rebuild neither what an outcome rested on nor who was permitted to reach it; only
 three can rebuild both as they stood.
 
-**Containment is the strongest concern, and this narrows our own motivating claim.** R4 is fully
-explicit in 48% of the corpus. It is not true, on this evidence, that controls between uncertain
-conclusions and consequential effect are rarely represented. What the data support is that their
-representation is highly **uneven**: 8 of 8 in stratum B, 6 of 12 in A, 2 of 12 in C, 0 of 1 in D.
-We report this as a narrowing rather than reinterpreting it as support.
+**Containment is the strongest, which narrows our own motivating claim.** R4 is fully explicit in 48%
+of the corpus, so it is not true on this evidence that controls between uncertain conclusions and
+consequential effect are rarely represented. What the data support is **unevenness**: 8 of 8 in
+stratum B, 6 of 12 in A, 2 of 12 in C, 0 of 1 in D. We report that as a narrowing rather than
+reinterpreting it as support.
 
-**Attribution never scores 0.** Producers of information are essentially always identifiable from a
-published architecture description. The failure is specifically the *answerable-party* clause — who
-answers for the outcome — which Section 5.6 quantifies independently.
+**Attribution never scores 0**: producers are essentially always identifiable. The failure is
+specifically the *answerable-party* clause, which Section 5.6 quantifies independently.
 
 One further pattern deserves its own statement because it is the most directly actionable result in
 the paper. To our knowledge, and on the basis of the searches reported in Section 2, this is the
@@ -711,7 +680,7 @@ comparable with the other strata and no stratum-level claim is made from it.
 
 ![](media/figure2_explicitness.png)
 
-**TABLE 7.** Reasoning Coherence Score distribution (sum of the five criteria).
+**TABLE 6.** Reasoning Coherence Score distribution (sum of the five criteria).
 
 | RCS | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -752,19 +721,6 @@ it.
 
 ## 5.4 Locus matrix — RQ3
 
-Figure 3 renders the same matrix as a heatmap.
-
-**TABLE 8.** Where evidence for each concern was found. Counts of artifacts in which a locus supplied
-evidence for that criterion; an artifact may contribute to several loci.
-
-| Criterion | L1 Arch. view | L2 Data/interface | L3 Security/policy | L4 Governance/risk | L5 Business/process | L6 Audit/ops | n (≥1) |
-|:---|---:|---:|---:|---:|---:|---:|---:|
-| R1 | **32** | 13 | 1 | 3 | 13 | 4 | 33 |
-| R2 | 29 | **32** | **0** | 3 | 2 | 6 | 33 |
-| R3 | 5 | **0** | **19** | 6 | 13 | **0** | 28 |
-| R4 | 17 | **0** | 14 | 12 | 14 | **0** | 28 |
-| R5 | 2 | 15 | **0** | 5 | 8 | **17** | 25 |
-
 **FIGURE 3.** Where the supporting evidence for each concern was found. Cells are counts of artifacts
 in which that locus supplied evidence for that criterion; an artifact may contribute to several loci,
 so rows do not sum to n. **Counts are shown rather than percentages because the denominators differ
@@ -800,6 +756,13 @@ and policy for who was permitted, and audit and operations for whether it can be
 quantitative form of the claim that these concerns live in different places, and it holds even though
 the coherence measure could not detect it.
 
+**This dispersion is the empirical motivation for treating distributed reasoning as a single
+architectural concern: the reasoning viewpoint does not introduce concerns absent from current
+practice, but brings relationships already represented in different places into one reviewable
+view.**
+
+**This, not the coherence classification, is the evidence for RQ3.**
+
 ## 5.5 Exemplars of explicit representation
 
 A study that reports only absence is less useful and reads as advocacy. What good representation
@@ -832,7 +795,7 @@ that the source does not supply is a finding about the architecture description;
 in the source that cannot be represented is a viewpoint expressiveness failure; a required extension
 is a generality limitation.
 
-**TABLE 9.** Viewpoint conformance for the eight reconstructed artifacts, against their frozen corpus
+**TABLE 7.** Viewpoint conformance for the eight reconstructed artifacts, against their frozen corpus
 scores. ✓ = conforms; ✗ = fails, in every case because a required property was absent from the source.
 
 | Artifact | Stratum | Frozen R1–R5 (rubric) | C1 | C2 | C3 | C4 | C5 |
@@ -872,28 +835,24 @@ modification logs retained. All six elements and all nine relations were used in
 required a new element or relation.
 
 These are reported **as illustrative application only, and after the empirical strands**, because
-cases written by the viewpoint's author cannot carry RQ1. Their value here is comparative: three
-constructed cases surfaced three gaps, while eight independently authored architectures surfaced
-twelve gap occurrences, **five of which never appeared in our own cases at all**. Our own cases did
-not stress the metamodel the way other people's architectures did.
+cases written by the viewpoint's author cannot carry RQ1. Three constructed cases surfaced three
+gaps; Section 6.3 sets that against what the eight independently authored architectures surfaced.
 
 # 6. Discussion
 
 ## 6.1 What the evidence supports, and what it narrows
 
-**Supported.** Evidence identification is almost never fully represented: 29 of 33 artifacts at 1,
-only 4 at 2, and R2 = 1 for every vendor architecture in the corpus. Reconstructable justification is
-the weakest concern measured, and the only one whose mean falls below 1. The five concerns occupy
-systematically different kinds of architectural material, with several concern-by-locus cells
-containing zero observations in a structured pattern. And where a mandated schema exists,
-representation of attribution, permitted influence and containment rises sharply while point-in-time
-capture does not.
+**Supported.** Evidence identification is almost never fully represented; reconstructable
+justification is weakest, and is corroborated independently by a study of 70 agent-system projects
+reporting that high-assurance audit is rare [24]; the five concerns occupy systematically different
+kinds of architectural material; and a mandated schema raises attribution, permitted influence and
+containment while leaving point-in-time capture untouched.
 
-**Narrowed.** Containment is *not* rarely represented — it is the corpus's strongest concern at 48%
-fully explicit, and the defensible claim concerns its unevenness across strata rather than its
-absence. Attribution of producers is not absent either; the claim narrows to answerability for the
-outcome, which the reconstruction shows missing in six of eight. And the coherence classification
-supports nothing in either direction, being degenerate for structural reasons.
+**Narrowed.** Containment is *not* rarely represented — it is the strongest concern at 48% fully
+explicit, and the defensible claim concerns its unevenness across strata. Attribution of producers is
+not absent either; the claim narrows to answerability for the **outcome**, missing in six of eight
+reconstructions. The coherence classification supports nothing either way, being degenerate for
+structural reasons.
 
 **Not claimed.** No significance, no effect size, no reliability figure, no inference from this
 sample to any population, and no quality ranking between strata.
@@ -902,15 +861,14 @@ sample to any population, and no quality ranking between strata.
 
 The two studies produce a result that looks at first like a contradiction and is not.
 
-**Empirically, containment is the concern architects represent best.** R4 is the strongest criterion
-in the corpus at 48% fully explicit, and in the stratum with a mandated schema it is explicit in
-every single record. Architects evidently do care about what stands between an uncertain conclusion
-and a consequential effect, and when a template asks them to write it down, they write it down.
+**Empirically, containment is the concern architects represent best** — the strongest criterion at
+48%, and explicit in every record of the stratum with a mandated schema. Architects do care what
+stands between an uncertain conclusion and a consequential effect, and when a template asks them to
+write it down, they write it down.
 
 **In the reconstruction, `ContainmentBoundary` is the viewpoint's weakest element.** Four of the ten
-distinct representational gaps and eight of the twelve gap occurrences fall on that one element,
-identified independently by one constructed case and seven real architectures, each pressing a
-different way:
+distinct gaps and eight of the twelve occurrences fall on that one element, identified independently
+by one constructed case and seven real architectures, each pressing differently:
 
 - it cannot record **what** the boundary contains or **why** it is there — five occurrences,
   including both ATRS records, where the unrepresentable material is precisely the schema-mandated
@@ -943,7 +901,7 @@ describe what those controls actually do.
 
 ## 6.3 The ten gaps, and what they imply for the metamodel
 
-**TABLE 10.** Representational gaps across eleven cases — three constructed, eight independently
+**TABLE 8.** Representational gaps across eleven cases — three constructed, eight independently
 authored.
 
 | Gap | Occurrences | Found in |
@@ -962,16 +920,15 @@ authored.
 Three observations follow.
 
 First, **every gap is a candidate property addition or enumeration value, not a structural change.**
-The metamodel's shape — six elements, nine relations — held against three constructed domains and
-eight independently authored architectures spanning surgical robotics, agentic payments, military
-decision support, 5G security automation, government benefits administration, vendor reference
-architectures and an open-source trading terminal. That is the strongest claim the evidence licenses,
-and it is deliberately narrow.
+The metamodel's shape held against three constructed domains and eight independently authored
+architectures spanning surgical robotics, agentic payments, military decision support, 5G security
+automation, government benefits administration, vendor reference architectures and an open-source
+trading terminal. That is the strongest claim the evidence licenses, and it is deliberately narrow.
 
-Second, **the generality limitation is substantially stronger than our own constructed cases
-suggested.** Three gaps in three cases became ten distinct gaps in eleven, and five of them appeared
-only in architectures we did not write. A viewpoint author's own cases are a weak test of generality,
-and we report that as a lesson about method as much as about this metamodel.
+Second, **the generality limitation is stronger than our own constructed cases suggested.** Three
+gaps in three cases became ten in eleven, and five appeared only in architectures we did not write. A
+viewpoint author's own cases are a weak test of generality — a lesson about method as much as about
+this metamodel.
 
 These gaps are reported against a metamodel we deliberately did not revise. **Freezing the first
 version through its own evaluation is a methodological requirement rather than an oversight**:
@@ -1004,19 +961,33 @@ observable reasoning properties are representable.** We present this as a method
 rather than an apology. Evaluating a proposed representation with an instrument derived from it is
 common in architecture research, and this is a worked example of how far that can and cannot go.
 
-## 6.5 Implications for practice
+## 6.5 Representation is designable
 
-For architects, the actionable finding is not that these concerns are absent — several are present
-more often than we expected — but that they are **dispersed by kind of material**, and that a
-template changes what gets written down. The ATRS stratum is the existence proof: a schema that
-mandates a senior responsible owner, a statement of permitted influence and a risks-and-mitigations
-pairing produces architecture descriptions in which those things are explicit, near-uniformly, across
-eight independent authoring organisations. A schema that mandates nothing about point-in-time capture
-produces eight records that cannot reconstruct what an outcome rested on as it stood.
+The stratum B result is the most directly actionable finding in this paper, and it is stronger than
+it first appears.
 
-The lesson generalises beyond this particular schema: **what an architecture description template
-asks for is what an architecture description will contain.** For the concerns studied here, the
-cheapest available intervention is not a new notation but an additional mandated field.
+Eight architecture descriptions, written by eight independent public-sector organisations about eight
+unrelated systems, score 2 on attribution, permitted influence and containment **near-uniformly** —
+and are capped at 1 on reconstructable justification, for all eight, without exception. The
+difference between those two outcomes is not diligence, domain or system criticality. It is that the
+reporting standard those organisations write to mandates fields carrying a senior responsible owner,
+a statement of what the tool may decide, and a risks-and-mitigations pairing — and mandates nothing
+carrying point-in-time capture.
+
+> **Representation is designable: where an architecture-description schema requires a concern, that
+> concern becomes reviewable; where it requires nothing, the concern stays absent — uniformly, and
+> regardless of how consequential the system is.**
+
+That proposition has a practical consequence which does not depend on adopting anything proposed
+here. For the concerns studied in this paper, **the cheapest available intervention is not a new
+notation but an additional mandated field.** An organisation that adds a required as-at statement to
+its architecture-description template will change what its architects write down, in the same way and
+for the same reason that the existing mandated fields already do.
+
+It also sets a bound on what a viewpoint alone can achieve. A viewpoint specifies what *should* be
+represented; a schema determines what *gets* represented. The stratum B records are evidence that the
+second does the heavier lifting, and that a proposal of the first kind is most useful when it informs
+a template someone is obliged to complete.
 
 ## 6.6 Correspondence between the empirical profile and the viewpoint's elements
 
@@ -1046,23 +1017,20 @@ results, and why a conforming reasoning view's own score is never reported as a 
 measures representational explicitness, not system quality. Section 6.4 reports the limits of both
 instruments explicitly.
 
-The sharper form of this objection is that a rubric derived from a proposed viewpoint must
-manufacture a gap, since any sufficiently novel viewpoint would find that architectures not written
-to it fail to satisfy it. The data do not behave that way. **R4 — the rubric's most demanding
-criterion, requiring both the control and an explicit statement of its role — is fully explicit in
-48% of the corpus; R1 never scores 0 in 33 artifacts; and one entire stratum scores 2 on R1, R3 and
-R4 almost uniformly.** An instrument incapable of discriminating does not produce 48%, 0% and
-near-ceiling performance in the same study. Independently of that, **the locus matrix does not depend
-on the rubric's normative force at all**: it records where evidence was found, not whether it
-sufficed, so a reader who rejects R1–R5 as a standard must still account for 285 locus assignments
-whose concern-by-locus zeros fall in a structured pattern.
+The sharper form of the objection is that a rubric derived from a proposed viewpoint must manufacture
+a gap, since any sufficiently novel viewpoint would find architectures not written to it failing to
+satisfy it. The data do not behave that way: **the rubric's most demanding criterion is the one
+architectures satisfy most often, no artifact scores 0 on attribution, and one entire stratum scores
+2 on three of five criteria almost uniformly.** An instrument incapable of discriminating does not
+produce that spread. Independently, **the locus matrix does not depend on the rubric's normative
+force at all** — it records where evidence was found, not whether it sufficed — so a reader who
+rejects R1–R5 as a standard must still account for its structured pattern of zeros.
 
-**Internal — single coder.** A single coder, who is also the author of the rubric and of the
-viewpoint, cannot be blinded to the hypothesis. The frozen protocol, the published per-judgment
-evidence, the negative search required before any 0, and the quoted evidence required for any 2
-reduce the risk and make its direction visible. They do not eliminate it. **No reliability figure is
-offered, and none should be inferred.** The intra-rater check specified in an earlier protocol version
-was removed rather than shortened, for reasons stated in Section 4.5; the study is weaker for it.
+**Internal — single coder.** A single coder, who also authored the rubric and the viewpoint, cannot
+be blinded to the hypothesis. The frozen protocol, published per-judgment evidence, the negative
+search required before any 0 and the quoted evidence required for any 2 make the risk auditable and
+its direction visible; they do not eliminate it. **No reliability figure is offered, and none should
+be inferred** (Section 4.5).
 
 **Execution defect: coding order (ED-1).** The protocol requires coding order randomised across
 strata, so that coder drift is not confounded with stratum. Coding was instead executed in four
@@ -1089,13 +1057,11 @@ drift. **We found no consistent drift signal. With at most 12 artifacts per stra
 evidence, and we report it as weak**: it does not dissolve the confound, and it is not offered as a
 repair.
 
-**Execution defect: locus and coherence recorded late (ED-2).** The locus matrix and coherence
-classification were not produced during coding as the protocol requires, and were produced afterwards
-from the frozen evidence text. No score was changed, and completeness was verified mechanically.
-But the coder knew every score at the time of assignment, and the coherence rules involve judgment
-exercised with the result in view. Both defects share a cause worth stating: the coding step was
-executed as "apply the rubric" rather than as "execute the full coding section under the bias
-controls."
+**Execution defect: locus and coherence recorded late (ED-2).** Both were produced after coding
+rather than during it, from the frozen evidence text. No score changed and completeness was verified
+mechanically, but the coder knew every score at the time of assignment. Both defects share a cause:
+the coding step was executed as "apply the rubric" rather than "execute the full coding section under
+the bias controls."
 
 **Degenerate coherence measure.** As Section 5.3 reports, the coherence classification could not vary
 on this corpus, because the boundary rule removes by construction the traversal the classification
@@ -1108,28 +1074,25 @@ input and is identical to the primary analysis. The reason is recorded rather th
 every contested case the rubric's stated conditions decided, so the tie-break was never reached. We
 report this rather than omitting the analysis.
 
-**Sampling.** Non-probability sampling from declared frames with quotas. The strata are convenience
-frames rather than populations, and the frames for the institutional and open-source strata reflect
-the author's enumeration of sources, declared before searching. Findings describe this corpus, not
-published architecture descriptions in general. Stratum D contributes a single artifact, so no
-stratum-level statement about open-source documentation is made.
+**Sampling.** Non-probability sampling from declared frames with quotas; the strata are convenience
+frames rather than populations. Findings describe this corpus, not published architecture
+descriptions in general. Stratum D contributes one artifact, so no stratum-level statement is made
+about open-source documentation.
 
-**Frame duplication.** The peer-reviewed frame retains duplicate records by an amendment decided
-before randomisation, on the argument that merging away a genuinely distinct work is irreversible
-while a duplicate is recoverable at screening. An audit found 776 duplicate groups across the frame.
-The consequence must be stated: an artifact duplicated *k* times had *k* chances to be drawn, so
-sampling probability was not uniform.
+**Frame duplication.** The peer-reviewed frame retains duplicates by an amendment decided before
+randomisation, on the argument that merging away a genuinely distinct work is irreversible while a
+duplicate is recoverable at screening. An audit found 776 duplicate groups. The consequence: an
+artifact duplicated *k* times had *k* chances to be drawn, so sampling probability was not uniform.
 
 **Boundary.** The depth-one rule determines coherence outcomes and shapes locus assignment; a
 different boundary would produce different classifications. The rule is stated, justified, and
 applied uniformly, but the sensitivity of the results to it is a limitation the design cannot remove.
 
 **Unresolved retrieval.** Thirty-four positions in the peer-reviewed stratum could not be captured
-after exhausting automated routes, and remain unresolved with respect to the substantive inclusion
-criteria. They are reported as unresolved execution cases rather than converted into exclusions,
-because the evidence needed to apply those criteria was never obtained. Ten of them fall before the
-stratum's stopping position, so a later successful retrieval could in principle displace a current
-member.
+after automated routes were exhausted, and remain unresolved against the substantive inclusion
+criteria rather than being converted into exclusions, because the evidence to apply those criteria
+was never obtained. Ten fall before the stratum's stopping position, so a later retrieval could in
+principle displace a current member.
 
 **Publication bias in the artifacts.** Published architecture descriptions are written to communicate
 a design to an external audience and may omit concerns that internal artifacts represent. This is the
@@ -1143,33 +1106,32 @@ cases, so the exclusion of any such source from the corpus rests on declaration 
 
 # 8. Conclusion
 
-Significant shifts in software architecture have often been accompanied by new abstractions: the
-module, the object, the service, the microservice, the event. Such abstractions become architecturally
-important when practitioners need them to describe, govern, or evolve their systems.
+Significant shifts in software architecture have been accompanied by new abstractions — the module,
+the object, the service, the event — which become architecturally important when practitioners need
+them to describe, govern or evolve their systems.
 
 This paper proposed distributed reasoning as a distinct architectural concern, introduced a reasoning
-viewpoint for representing it, and then tested both the claim and the proposal against evidence.
+viewpoint for representing it, and tested both the claim and the proposal against evidence.
 
-The claim survives in a narrowed form. Published AI-system architecture descriptions do not ignore
-these concerns — attribution is always at least partly present, and containment is explicit in nearly
-half the corpus. What they do not do is represent the **vintage** of the evidence a conclusion rested
-on, or the ability to reconstruct an outcome as it stood; and what they do, they do in
+The claim survives in a narrowed form. Published architecture descriptions do not ignore these
+concerns: attribution is always at least partly present and containment is explicit in nearly half
+the corpus. What they do not represent is the **vintage** of the evidence a conclusion rested on, or
+the ability to reconstruct an outcome as it stood — and what they do represent, they represent in
 **systematically different kinds of material**, with no single locus carrying more than two of the
-five concerns. Where a mandated schema exists, the picture changes sharply and in exactly the places
+five concerns. Where a mandated schema exists the picture changes sharply, and in exactly the places
 the schema specifies.
 
 The proposal survives in a narrowed form too. No evaluated case required a new metamodel element or
 relation; therefore, the pre-specified structural disconfirmation condition was not met. However, ten
-distinct representational gaps across eleven cases show that structural coverage does not imply
-representational completeness — most sharply for the containment element, which our own corpus study
-shows is the concern architects represent best, and our own reconstruction shows is the concern the
-viewpoint represents worst.
+representational gaps across eleven cases show that structural coverage does not imply
+representational completeness — most sharply for containment, which our corpus study shows is the
+concern architects represent best and our reconstruction shows the viewpoint represents worst.
 
-What this study deliberately does not examine is whether architects who maintain such a view describe,
-review, and change their systems better than architects who do not. That requires human-participant
-evaluation and remains future work. These systems are already being built and deployed, and their
-reasoning is increasingly distributed. The choice is whether we describe it deliberately, or continue
-to answer the question by default.
+What this study does not examine is whether architects who maintain such a view describe, review and
+change their systems better than those who do not; that requires human-participant evaluation and
+remains future work. These systems are already being built, and their reasoning is increasingly
+distributed. The choice is whether we describe it deliberately or continue to answer the question by
+default.
 
 # Reproducibility
 
