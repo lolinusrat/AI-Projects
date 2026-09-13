@@ -134,13 +134,13 @@ A capability domain is a coherent set of platform responsibilities that can be s
 
 Each domain is specified in Table 1 by purpose, responsibilities, dependencies and the requirements it discharges; *interface* here means the consumption boundary a domain exposes and its compatibility obligation, not an implementation API. The architectural distinctions that shape the decomposition are as follows.
 
-**Developer Experience** makes every other domain consumable through a stable programming model. Where the SDK is harder to use than the underlying provider API, teams bypass the platform and its governance with it.
+**Developer Experience** makes shared AI platform capabilities consumable through stable programming models. Where the SDK is harder to use than the underlying provider API, teams bypass the platform and its governance with it.
 
 **AI Runtime** coordinates execution across model, knowledge and agent services and is the common coordination point for request-path policy enforcement, while remaining independent of any individual model provider or orchestration framework.
 
 **Model Services** abstracts governed model access. Model substitution is intended to occur behind a stable provider-neutral interface, with realization-specific change confined within this domain, which is where R1 is discharged.
 
-**Knowledge Services** provides governed retrieval as a shared capability. Permissions are applied at query time rather than filtering results afterwards, and citations must be sufficient to reconstruct the evidence for an answer.
+**Knowledge Services** provides governed retrieval as a shared capability. Permissions are applied at query time rather than filtering results afterwards, and source attribution or citation, where applicable, must be sufficient to reconstruct the evidence supporting an answer.
 
 **Agent Services** bounds autonomy by declared tool permissions and execution limits.
 

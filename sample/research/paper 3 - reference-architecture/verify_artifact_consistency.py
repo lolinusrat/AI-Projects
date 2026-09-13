@@ -616,6 +616,14 @@ _r7 = paper[paper.index("**R7 —"):]
 _r7 = _r7[:_r7.index("**R8 —")]
 check("cost" not in _r7.lower(),
       "R7 does not list cost among evaluation measures; R10 owns cost")
+
+# Section V must not promise more than Table 1's dependencies or R2 support
+check("every other domain consumable" not in paper,
+      "Developer Experience claims no reach beyond its declared dependencies")
+_r2 = paper[paper.index("**R2 —"):]; _r2 = _r2[:_r2.index("**R3 —")]
+check("where applicable" in _r2 and "where applicable" in
+      paper[paper.index("**Knowledge Services** provides"):][:400],
+      "Section V qualifies attribution the way R2 does")
 check("omitted for confidentiality" in paper,
       "Section III discloses that organization-specific detail is withheld")
 check("design provenance rather than independent empirical validation" in paper,
