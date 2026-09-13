@@ -607,6 +607,8 @@ check("contemporaneous log" in trace and "no claim is made" in trace,
 # ---------------- industrial provenance is design provenance, never validation
 check("in an industrial setting" in paper,
       "Section III names the industrial setting of the practice grounding")
+check("principal enterprise AI workload types" not in paper,
+      "scenarios are named rather than claimed representative of the workload space")
 check("omitted for confidentiality" in paper,
       "Section III discloses that organization-specific detail is withheld")
 check("design provenance rather than independent empirical validation" in paper,

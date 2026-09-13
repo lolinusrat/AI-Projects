@@ -66,7 +66,7 @@ The literature therefore supplies the method for building reference architecture
 
 # 3 Research Method
 
-The work follows a design science research method, which is appropriate because the objective is to construct and evaluate an artifact — here a reference architecture — rather than to test a hypothesis about an existing phenomenon. [@hevner;@peffers] The method proceeds through six activities, shown in Fig. 1.
+The work follows a design science research method, which is appropriate because the primary objective is to construct and evaluate an artifact — here a reference architecture — rather than to explain or predict an existing phenomenon. [@hevner;@peffers] The method proceeds through six activities, shown in Fig. 1.
 
 ::: {custom-style="Figure"}
 ![](media/figure0_method.png){width=3.20in height=1.03in}
@@ -84,7 +84,7 @@ The work follows a design science research method, which is appropriate because 
 
 **Reference architecture derivation.** The reference architecture arranges the capability domains into layers according to their dependency relationships, and records the architectural decisions that shape the arrangement.
 
-**Demonstration.** The architecture is exercised against three representative enterprise scenarios spanning the principal enterprise AI workload types (Section 9) rather than a single proprietary implementation, so that the demonstration can be reproduced independently, following the guidance that reference architectures should be demonstrated across the class of systems they target. [@angelov;@galster]
+**Demonstration.** The architecture is exercised against three representative enterprise scenarios spanning retrieval-centered, agentic and developer-facing workloads (Section 9) rather than a single proprietary implementation, so that the demonstration can be reproduced independently, following the guidance that reference architectures should be demonstrated across the class of systems they target. [@angelov;@galster]
 
 **Evaluation.** The architecture is evaluated against eight criteria (Section 10) using scenario-based analysis in the tradition of architecture evaluation methods, [@kazman-atam] supplemented by a capability-coverage comparison of four commercial platforms assessed from published vendor documentation, by a documentary triangulation against six external sources, three of which also informed the requirement derivation (Section 10.2), and by a technology-substitution experiment executed against a reference instantiation under a failure criterion fixed before the substitution (Section 10.3). Per-cell evidence is retained in the research artifact, which is submitted with the paper and organized as a replication package: each claim is mapped to the file holding its evidence and to the steps that reproduce it. Threats to validity are discussed in Section 11.
 
@@ -247,7 +247,7 @@ The AI platform team owns the capability domains as products with published inte
 
 # 9 Reference Scenarios
 
-The architecture is demonstrated against three scenarios chosen to span the principal enterprise AI workload types: retrieval-centered, agentic with human accountability, and developer-facing. Representative scenarios are used so that the demonstration can be inspected and reproduced. Table 3 summarizes capability coverage.
+The architecture is demonstrated against three scenarios chosen to span heterogeneous enterprise AI workloads: retrieval-centered, agentic with human accountability, and developer-facing. Representative scenarios are used so that the demonstration can be inspected and reproduced. Table 3 summarizes capability coverage.
 
 ## 9.1 Scenario 1 — Enterprise Knowledge Assistant
 
