@@ -11,7 +11,7 @@ Independent Researcher, Dallas, USA
 :::
 
 ::: {custom-style="PaperEmail"}
-https://orcid.org/0009-0007-2942-8261
+ORCID: 0009-0007-2942-8261
 :::
 
 ::: {custom-style="Abstract"}
