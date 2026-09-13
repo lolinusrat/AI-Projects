@@ -11,7 +11,7 @@ Independent Researcher, Dallas, USA
 :::
 
 ::: {custom-style="PaperEmail"}
-lolinusrat@gmail.com
+https://orcid.org/0009-0007-2942-8261
 :::
 
 ::: {custom-style="Abstract"}
