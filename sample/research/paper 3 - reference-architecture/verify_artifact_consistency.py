@@ -603,6 +603,17 @@ check("Status: reconstructed rationale" in trace,
       "derivation record discloses that it is a reconstruction, not a contemporaneous log")
 check("contemporaneous log" in trace and "no claim is made" in trace,
       "derivation record refuses a chronology claim")
+
+# ---------------- industrial provenance is design provenance, never validation
+check("in an industrial setting" in paper,
+      "Section III names the industrial setting of the practice grounding")
+check("omitted for confidentiality" in paper,
+      "Section III discloses that organization-specific detail is withheld")
+check("design provenance rather than independent empirical validation" in paper,
+      "Section XI-B bounds the industrial work as provenance, not validation")
+for overclaim in ("validated in industry", "deployed in production at",
+                  "industrial validation of the architecture"):
+    check(overclaim not in paper, f"industrial provenance not overclaimed: '{overclaim}'")
 derived = sorted({int(m) for m in re.findall(r"R(\d{1,2})",
                  trace[trace.index("### 1 Normalization"):trace.index("## Capability-boundary")])})
 check(set(range(1, 13)) <= set(derived), "all twelve requirements appear in the derivation decisions",
