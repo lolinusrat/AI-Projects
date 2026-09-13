@@ -207,7 +207,7 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 *Rationale:* central coordination enables consistent policy decisions across AI execution, while individual controls may be enforced by the capability or infrastructure location with the required context and authority.
 *Consequence:* the runtime must remain technology-neutral so that policy coordination is not coupled to a particular framework's lifecycle.
 
-**D3 — Assurance capabilities span rather than sit beneath execution.** *Rationale:* governance, security and evaluation are cross-cutting concerns whose placement as a layer beneath execution would suggest they are invoked after it. *Consequence:* the architecture must specify where in the request path each control is applied, which Section 7 addresses.
+**D3 — Assurance capabilities span rather than sit beneath execution.** *Rationale:* governance, security and evaluation are cross-cutting concerns whose placement as a separate layer beneath execution could obscure that they participate in and constrain execution itself. *Consequence:* the architecture must specify where in the request path each control is applied, which Section 7 addresses.
 
 **D4 — The platform is versioned independently of its consumers.** *Rationale:* an enterprise platform serving many applications should not require coordinated consumer change for routine platform evolution. *Consequence:* capability interfaces become contracts with compatibility obligations, and platform management becomes a first-class domain rather than an operational afterthought.
 
@@ -219,7 +219,7 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 **Fig. 3.** Capability-based reference architecture. Developer Experience supports build-time platform consumption; enterprise applications execute through the AI Runtime and the execution capabilities it coordinates.
 :::
 
-The layering places infrastructure at the base as an implementation concern. This is deliberate: which compute, storage, index and identity technologies realize the platform is precisely the class of decision the architecture is designed to leave open.
+The layering places infrastructure at the base as an implementation concern. This is deliberate: which compute, storage, indexing and identity technologies realize the platform is precisely the class of decision the architecture is designed to leave open.
 
 # 7 Capability Interactions
 
