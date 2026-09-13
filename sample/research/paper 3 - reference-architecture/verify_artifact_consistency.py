@@ -331,6 +331,8 @@ for claim in ("independently validates", "independent validation of the boundari
 # ------------------------------------------------- the frozen contribution claim
 # Frozen 11 Sep 2026 in novelty-check-2026-09.md. The manuscript must state it, in
 # the narrow form, and must not drift back to a broader one.
+check("operationalizing boundary containment as a falsifiable architectural property" in paper,
+      "C3 names the tested property as boundary containment, not the boundary itself")
 check("operationalization of a capability boundary as a falsifiable architectural property" in paper,
       "manuscript states the frozen contribution claim")
 check("cross-boundary interface change is measured as the outcome" in paper,
