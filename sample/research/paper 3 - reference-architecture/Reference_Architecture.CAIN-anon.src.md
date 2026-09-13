@@ -73,7 +73,7 @@ The work follows a design science research method, which is appropriate because 
 :::
 
 ::: {custom-style="Caption"}
-**Fig. 1.** Design science research process followed in this work. Each activity consumes the output of the previous one; evaluation feeds back into capability-model and architecture refinement.
+**Fig. 1.** Design science research process followed in this work. Each activity consumes the output of the previous one; evaluation feeds back into refinement of the capability model and reference architecture.
 :::
 
 **Problem identification.** The problem was characterized from two complementary sources: the software engineering literature on AI-enabled systems (Section 2) and the researcher's prior professional experience designing and implementing enterprise AI platform capabilities in an industrial setting, spanning capability modeling, model and retrieval integration, agentic execution, evaluation, governance, security and platform evolution. Organization-specific details and operational data are omitted for confidentiality; Section 11.2 bounds what this grounding establishes.
