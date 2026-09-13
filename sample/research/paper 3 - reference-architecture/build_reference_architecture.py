@@ -36,12 +36,9 @@ VARIANTS = {
     "cain-anon": (ROOT / "Reference_Architecture.CAIN-anon.src.md",
                   ROOT / "CAIN2027-Anonymous" / "manuscript"
                        / "CAIN2027-Anonymous-Manuscript.docx", "ieee"),
-    # Public preprint. Named, cites the Liu et al. near-neighbour, and describes
-    # the artifact as a replication package rather than a submitted supplement.
-    # Its bibliography therefore carries one entry the CAIN builds do not, which
-    # is why the extra reference is appended for this variant only: adding it to
-    # the shared list would renumber the frozen CAIN references and the artifact
-    # citations keyed to them.
+    # Public preprint. Named, and describes the artifact as a replication
+    # package rather than a submitted supplement. The Liu et al. comparison is
+    # now shared with the CAIN builds, so the bibliographies match.
     "arxiv": (ROOT / "Reference_Architecture.arXiv.src.md",
               ROOT / "arXiv" / f"{STEM}-arXiv.docx", "ieee"),
 }
@@ -119,10 +116,8 @@ BIB = [
      'Lewis, P., et al.: Retrieval-augmented generation for knowledge-intensive NLP tasks. In: Advances in Neural Information Processing Systems, vol. 33, pp. 9459–9474 (2020)'),
     ("liu-agent-patterns",
      'Liu, Y., et al.: Agent design pattern catalogue: a collection of architectural patterns for foundation model based agents. J. Syst. Softw. 220, 112278 (2025)'),
-    *([("liu-contract",
-        'Liu, Y., Liu, P., Liu, Y., Guan, Y., Hou, Z., Song, J.: A contract-centered '
-        'architecture for scalable and manageable agentic runtimes. arXiv:2608.27086 (2026)')]
-      if VARIANT == "arxiv" else []),
+    ("liu-contract",
+     'Liu, Y., Liu, P., Liu, Y., Guan, Y., Hou, Z., Song, J.: A contract-centered architecture for scalable and manageable agentic runtimes. arXiv:2608.27086 (2026)'),
     ("lu-taxonomy",
      'Lu, Q., Zhu, L., Xu, X., Liu, Y., Xing, Z., Whittle, J.: A taxonomy of foundation model based systems through the lens of software architecture. In: Proceedings of the IEEE/ACM 3rd International Conference on AI Engineering — Software Engineering for AI (CAIN), pp. 1–6. ACM, Lisbon (2024)'),
     ("lu-fm-systems-ra",
