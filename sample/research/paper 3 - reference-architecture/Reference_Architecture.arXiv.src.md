@@ -7,7 +7,7 @@ Nusrat Loli
 :::
 
 ::: {custom-style="PaperAffiliation"}
-Independent Researcher, Sydney, Australia
+Independent Researcher, Dallas, USA
 :::
 
 ::: {custom-style="PaperEmail"}

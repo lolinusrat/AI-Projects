@@ -15,7 +15,7 @@ anonymous for double-anonymous review and is frozen at the git tag
 |:---|:---|
 | Title | A Capability-Based Reference Architecture for Enterprise AI Platforms |
 | Author | Nusrat Loli |
-| Affiliation | Independent Researcher, Sydney, Australia |
+| Affiliation | Independent Researcher, Dallas, USA |
 | ORCID | 0009-0007-2942-8261 |
 | Primary category | `cs.SE` — Software Engineering |
 | Secondary category | `cs.AI` — Artificial Intelligence |
