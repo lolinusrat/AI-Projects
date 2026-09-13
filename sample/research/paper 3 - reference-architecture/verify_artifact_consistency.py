@@ -609,6 +609,13 @@ check("in an industrial setting" in paper,
       "Section III names the industrial setting of the practice grounding")
 check("principal enterprise AI workload types" not in paper,
       "scenarios are named rather than claimed representative of the workload space")
+
+# R7's measures must not claim cost: Table 1 gives cost to Model Services and
+# Operations (R10) and omits it from Evaluation's responsibilities.
+_r7 = paper[paper.index("**R7 —"):]
+_r7 = _r7[:_r7.index("**R8 —")]
+check("cost" not in _r7.lower(),
+      "R7 does not list cost among evaluation measures; R10 owns cost")
 check("omitted for confidentiality" in paper,
       "Section III discloses that organization-specific detail is withheld")
 check("design provenance rather than independent empirical validation" in paper,

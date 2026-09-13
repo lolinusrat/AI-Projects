@@ -116,7 +116,7 @@ Twelve requirements consolidate what enterprise AI platforms must provide, each 
 
 **R6 — Security across AI-specific attack surfaces.** The platform must address direct and indirect prompt injection, sensitive-data exposure and leakage, model abuse, and tool misuse, in addition to conventional application security. [@nist-genai-profile;@nist-adversarial-ml]
 
-**R7 — Continuous evaluation.** The platform must provide evaluation as a reusable service spanning offline and online assessment, with measures such as correctness, groundedness, safety, cost and business outcomes, rather than relying solely on application-specific scripts. [@amershi-se4ml;@nist-genai-profile]
+**R7 — Continuous evaluation.** The platform must provide evaluation as a reusable service spanning offline and online assessment, with measures such as correctness, groundedness, safety and business outcomes, rather than relying solely on application-specific scripts. [@amershi-se4ml;@nist-genai-profile]
 
 **R8 — AI-specific observability.** The platform must capture AI-specific execution context — including model selection, model usage and consumption metrics such as token usage where applicable, tool execution, policy decisions, evaluation signals and, where appropriate and permitted, prompts and retrieved evidence — in addition to conventional telemetry. [@nist-genai-profile;@otel-genai]
 
