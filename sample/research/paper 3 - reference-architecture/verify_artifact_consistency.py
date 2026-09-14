@@ -620,6 +620,8 @@ check("cost" not in _r7.lower(),
 # Section V must not promise more than Table 1's dependencies or R2 support
 check("every other domain consumable" not in paper,
       "Developer Experience claims no reach beyond its declared dependencies")
+check("Every step emits telemetry" not in paper,
+      "telemetry claim matches the edges Fig. 4 actually draws")
 _r2 = paper[paper.index("**R2 —"):]; _r2 = _r2[:_r2.index("**R3 —")]
 check("where applicable" in _r2 and "where applicable" in
       paper[paper.index("**Knowledge Services** provides"):][:400],
