@@ -82,9 +82,9 @@ The work follows a design science research method, which is appropriate because 
 
 **Capability model construction.** Capabilities were identified by grouping requirements according to the architectural concern they address, then consolidated into domains at a granularity coarse enough to remain stable and fine enough to assign ownership, using the boundary criteria stated in Section 5.
 
-**Reference architecture derivation.** The reference architecture arranges the capability domains into layers according to their dependency relationships, and records the architectural decisions that shape the arrangement.
+**Reference architecture derivation.** The domains are arranged into layers by dependency, and the architectural decisions shaping that arrangement are recorded (Section 6).
 
-**Demonstration.** The architecture is exercised against three representative enterprise scenarios spanning retrieval-centered, agentic and developer-facing workloads (Section 9) rather than a single proprietary implementation, so that the demonstration can be reproduced independently, following the guidance that reference architectures should be demonstrated across the class of systems they target. [@angelov;@galster]
+**Demonstration.** The architecture is exercised against three representative enterprise scenarios (Section 9) rather than a single proprietary implementation, so that the demonstration can be reproduced independently, following the guidance that reference architectures should be demonstrated across the class of systems they target. [@angelov;@galster]
 
 **Evaluation.** The architecture is evaluated against eight criteria (Section 10) using scenario-based analysis in the tradition of architecture evaluation methods, [@kazman-atam] supplemented by a capability-coverage comparison of four commercial platforms assessed from published vendor documentation, by a documentary triangulation against six external sources, three of which also informed the requirement derivation (Section 10.2), and by a technology-substitution experiment executed against a reference instantiation under a failure criterion fixed before the substitution (Section 10.3). Per-cell evidence is retained in the research artifact, which is submitted with the paper and organized as a replication package: each claim is mapped to the file holding its evidence and to the steps that reproduce it. Threats to validity are discussed in Section 11.
 
@@ -207,7 +207,7 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 **Fig. 3.** Capability-based reference architecture. Developer Experience supports build-time platform consumption; enterprise applications execute through the AI Runtime and the execution capabilities it coordinates.
 :::
 
-The layering places infrastructure at the base as an implementation concern. This is deliberate: which compute, storage, indexing and identity technologies realize the platform is precisely the class of decision the architecture is designed to leave open.
+The layering places infrastructure at the base as an implementation concern. This is deliberate: which compute, storage, indexing and identity technologies realize the platform is precisely the class of decision the architecture is designed to leave open. Control-plane responsibilities are distributed across Governance, Security, Platform Management and Operations rather than modeled as a separate capability, while the AI Runtime remains the coordination point for request-path enforcement.
 
 # 7 Capability Interactions
 
@@ -247,13 +247,13 @@ The AI platform team stewards the shared capability domains as platform products
 
 # 9 Reference Scenarios
 
-The architecture is demonstrated against three scenarios chosen to span heterogeneous enterprise AI workloads: retrieval-centered, agentic with human accountability, and developer-facing. Representative scenarios are used so that the demonstration can be inspected and reproduced. Table 3 summarizes capability coverage.
+The architecture is demonstrated against three scenarios chosen to span heterogeneous enterprise AI workloads: retrieval-centered, agentic with human accountability, and developer-facing. Table 3 summarizes capability coverage.
 
 ## 9.1 Scenario 1 — Enterprise Knowledge Assistant
 
 An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
 
-The runtime assembles context and calls Knowledge Services, which executes hybrid vector and graph retrieval with the employee's permissions applied at query time and citations returned with results; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
+Knowledge Services executes hybrid vector and graph retrieval with the employee's permissions applied at query time and citations returned with results; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
 
 The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to enforce.
 
