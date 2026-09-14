@@ -631,6 +631,8 @@ check("Governance records the sources consulted" not in paper,
       "provenance capture is attributed to Operations, not Governance")
 check("audit record is assembled from Operations" not in paper,
       "E5 does not make Operations the owner of the audit record")
+check("assessments corroborate the capability set" not in paper,
+      "Section XI-A does not claim the substitution corroborates all ten domains")
 check("No boundary failure occurred" not in paper,
       "the boundary finding is bounded by what the published evidence supports")
 check("by declaration rather than by omission" in paper,
