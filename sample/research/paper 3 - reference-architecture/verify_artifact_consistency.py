@@ -629,6 +629,12 @@ check("platform team owns the capability domains" not in paper
       "the operating model stewards domains rather than owning them organizationally")
 check("Governance records the sources consulted" not in paper,
       "provenance capture is attributed to Operations, not Governance")
+check("audit record is assembled from Operations" not in paper,
+      "E5 does not make Operations the owner of the audit record")
+check("No boundary failure occurred" not in paper,
+      "the boundary finding is bounded by what the published evidence supports")
+check("by declaration rather than by omission" in paper,
+      "the zero-cost entry is described as recorded absence of vendor charge")
 _r2 = paper[paper.index("**R2 —"):]; _r2 = _r2[:_r2.index("**R3 —")]
 check("where applicable" in _r2 and "where applicable" in
       paper[paper.index("**Knowledge Services** provides"):][:400],
