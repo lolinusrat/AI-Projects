@@ -629,6 +629,11 @@ check("platform team owns the capability domains" not in paper
       "the operating model stewards domains rather than owning them organizationally")
 check("Governance records the sources consulted" not in paper,
       "provenance capture is attributed to Operations, not Governance")
+check("rather than as separate capability domains" in paper,
+      "quality attributes are framed as realization properties, not further capabilities")
+for _oc in ("architecture is scalable", "ensure scalability", "ensures scalability",
+            "demonstrates scalability", "scalability is established"):
+    check(_oc not in paper, f"scalability not overclaimed: '{_oc}'")
 check("audit record is assembled from Operations" not in paper,
       "E5 does not make Operations the owner of the audit record")
 check("assessments corroborate the capability set" not in paper,
