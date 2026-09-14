@@ -252,10 +252,10 @@ An architecture of shared capabilities implies an organizational model, since ca
 :::
 
 ::: {custom-style="Caption"}
-**Fig. 5.** Federated enterprise operating model. The AI platform team owns capabilities as products; product teams own business outcomes; governance accountability remains independent of the delivery decision being assured.
+**Fig. 5.** Federated enterprise operating model. The AI platform team stewards shared capabilities as platform products; product teams own business outcomes; governance accountability remains independent of the delivery decision being assured.
 :::
 
-The AI platform team owns the capability domains as products with published interfaces and compatibility obligations; product teams own business applications, domain prompts and outcome measures; each domain has a named owner accountable for its interface, roadmap and operational health; and governance accountability remains independent of the delivery decision being assured, so that the function assuring compliance is not the function delivering against a deadline.
+The AI platform team stewards the shared capability domains as platform products with published interfaces and compatibility obligations; product teams own business applications, domain prompts and outcome measures; each domain has a named owner accountable for its interface, roadmap and operational health; and governance accountability remains independent of the delivery decision being assured, so that the function assuring compliance is not the function delivering against a deadline.
 
 # 9 Reference Scenarios
 

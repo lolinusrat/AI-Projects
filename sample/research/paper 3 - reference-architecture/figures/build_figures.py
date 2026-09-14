@@ -279,7 +279,7 @@ def fig_interactions():
 def fig_operating_model():
     fig, ax = canvas(6.0, 2.95)
     box(ax, 20.0, 78.0, 60.0, 16.0, "Enterprise AI Platform Team",
-        sub="owns capability domains as products, with published interfaces",
+        sub="stewards capability domains as products, with published interfaces",
         fill=BLUE_FILL, edge=BLUE, fs=7.2, bold=True, sub_fs=5.4)
     arrow(ax, (50, 78.0), (50, 68.3))
     box(ax, 8.0, 52.0, 84.0, 16.0, "Shared Platform Capabilities",

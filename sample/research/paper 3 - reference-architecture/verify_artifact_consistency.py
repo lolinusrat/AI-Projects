@@ -622,6 +622,9 @@ check("every other domain consumable" not in paper,
       "Developer Experience claims no reach beyond its declared dependencies")
 check("Every step emits telemetry" not in paper,
       "telemetry claim matches the edges Fig. 4 actually draws")
+check("platform team owns the capability domains" not in paper
+      and "platform team owns capabilities" not in paper,
+      "the operating model stewards domains rather than owning them organizationally")
 _r2 = paper[paper.index("**R2 —"):]; _r2 = _r2[:_r2.index("**R3 —")]
 check("where applicable" in _r2 and "where applicable" in
       paper[paper.index("**Knowledge Services** provides"):][:400],
