@@ -262,7 +262,8 @@ for term in ("triangulation",):
 for unfair in ("must therefore be adopted on trust", "adopted on trust",
                "must be adopted on trust"):
     check(unfair not in paper, f"closest comparator not disparaged: '{unfair}'")
-check("harder to scrutinize independently" in paper,
+check("in the derivation, specification and evaluation surrounding the decomposition" in paper
+      and "the derivation from requirements to capability boundaries remains distinctive" in paper,
       "the comparator distinction rests on the derivation trail, not on trust")
 
 # ------------------------- Section 3 must name every evaluation strand Section 10 runs
