@@ -333,8 +333,10 @@ for claim in ("independently validates", "independent validation of the boundari
 # the narrow form, and must not drift back to a broader one.
 check("operationalizing boundary containment as a falsifiable architectural property" in paper,
       "C3 names the tested property as boundary containment, not the boundary itself")
-check("operationalization of a capability boundary as a falsifiable architectural property" in paper,
+check("operationalization of boundary containment as a falsifiable architectural property" in paper,
       "manuscript states the frozen contribution claim")
+check("operationalization of a capability boundary" not in paper,
+      "no section still names the boundary itself as the falsified property")
 check("cross-boundary interface change is measured as the outcome" in paper,
       "the claim names the measured construct, not the act of instantiating")
 
@@ -625,6 +627,8 @@ check("Every step emits telemetry" not in paper,
 check("platform team owns the capability domains" not in paper
       and "platform team owns capabilities" not in paper,
       "the operating model stewards domains rather than owning them organizationally")
+check("Governance records the sources consulted" not in paper,
+      "provenance capture is attributed to Operations, not Governance")
 _r2 = paper[paper.index("**R2 —"):]; _r2 = _r2[:_r2.index("**R3 —")]
 check("where applicable" in _r2 and "where applicable" in
       paper[paper.index("**Knowledge Services** provides"):][:400],

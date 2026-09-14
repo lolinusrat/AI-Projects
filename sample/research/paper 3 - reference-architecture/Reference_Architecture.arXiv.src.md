@@ -252,7 +252,7 @@ An architecture of shared capabilities implies an organizational model, since ca
 :::
 
 ::: {custom-style="Caption"}
-**Fig. 5.** Federated enterprise operating model. The AI platform team stewards shared capabilities as platform products; product teams own business outcomes; governance accountability remains independent of the delivery decision being assured.
+**Fig. 5.** Federated enterprise operating model. Governance accountability is held independently of delivery decisions.
 :::
 
 The AI platform team stewards the shared capability domains as platform products with published interfaces and compatibility obligations; product teams own business applications, domain prompts and outcome measures; each domain has a named owner accountable for its interface, roadmap and operational health; and governance accountability remains independent of the delivery decision being assured, so that the function assuring compliance is not the function delivering against a deadline.
@@ -265,7 +265,7 @@ The architecture is demonstrated against three scenarios chosen to span heteroge
 
 An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
 
-The runtime assembles context and calls Knowledge Services, which executes hybrid vector and graph retrieval with the employee's permissions applied at query time and citations returned with results; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance records the sources consulted; Evaluation assesses groundedness continuously in production.
+The runtime assembles context and calls Knowledge Services, which executes hybrid vector and graph retrieval with the employee's permissions applied at query time and citations returned with results; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
 
 The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to enforce.
 
@@ -275,7 +275,7 @@ A supplier invoice exception requires investigation across several systems, a pr
 
 Agent Services plans the investigation and invokes tools from a registry with declared permissions; the runtime enforces execution limits and interposes an approval step, since the action is classified as high-risk. [@eu-ai-act] The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
 
-Human approval belongs in the runtime: an approval step implemented per application cannot be governed uniformly or evidenced consistently.
+Where policy requires human approval, its workflow coordination belongs in the runtime: an approval step implemented independently by each application cannot be governed uniformly or evidenced consistently.
 
 ## 9.3 Scenario 3 — AI-Assisted Software Engineering
 
@@ -327,7 +327,7 @@ The architecture is evaluated against eight criteria derived from the requiremen
 Table 4 compares four commercial enterprise AI platforms against the ten capability domains using publicly available vendor documentation, with a documentation snapshot date of 15 August 2026. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Coverage is rated substantial (●), partial (◐) or limited (○) against the responsibilities of each domain in Table 1, under a rubric fixed before assessment and applied per cell before cross-platform comparison; the artifact records source, access date and rationale for all 40.
 
 ::: {custom-style="Caption"}
-**Table 4.** Capability coverage of four commercial enterprise AI platforms, assessed from published vendor documentation against the rubric in Section 10.1. ● substantial, ◐ partial, ○ limited. The exact products and services assessed for each platform are listed in the research artifact. The assessment is a snapshot and concerns architectural coverage, not product quality.
+**Table 4.** Capability coverage of four commercial enterprise AI platforms, assessed from published vendor documentation against the rubric in Section 10.1. ● substantial, ◐ partial, ○ limited.
 :::
 
 | Capability domain | Amazon Bedrock | Microsoft Foundry | Google Vertex AI | IBM watsonx |
@@ -390,7 +390,7 @@ The three assessments corroborate the capability set from different directions: 
 
 Five limitations should be stated plainly.
 
-**Practice grounding, not independent evaluation.** The architecture is informed by industrial implementation work undertaken by the author, but confidentiality constraints prevent disclosure of organization-specific details and operational data, and that work is therefore treated as design provenance rather than independent empirical validation. The Section 10.3 implementations were likewise the author's own. This study reports no controlled industrial evaluation with independently collected outcome measures: the evaluation establishes internal consistency, capability coverage and one bounded containment result, not effectiveness in practice.
+**Practice grounding, not independent evaluation.** The architecture is informed by industrial implementation work undertaken by the author, but confidentiality constraints prevent disclosure of organization-specific details and operational data, and that work is therefore treated as design provenance rather than independent empirical validation. This study reports no controlled industrial evaluation with independently collected outcome measures: the evaluation establishes internal consistency, capability coverage and one bounded containment result, not effectiveness in practice.
 
 **Practice-informed, single-author derivation.** That grounding introduces interpretive bias. The division of cost between model services and operations, and the retention of Platform Management despite product responsibilities that do not substitute cleanly, are judgment calls rather than derived necessities. Whether the boundaries generalize across organizations would require independent expert review, which is not part of this evaluation.
 
@@ -402,7 +402,7 @@ Five limitations should be stated plainly.
 
 ## 11.3 Comparison with Existing Approaches
 
-The closest comparator, the Enterprise AI Operating Framework, also organizes a platform into technology-independent capabilities with stated responsibilities, boundaries, ownership and guardrails. [@eaiof] The difference is not the capability model but what surrounds it: domains derived from twelve requirements against three stated criteria, specified relationships among them, and exposure to falsification conditions, two evidence-backed assessments and a substitution experiment. A capability model without an explicit derivation and evaluation trail is harder to scrutinize independently; stated criteria and published evidence let the decomposition be checked, contested and re-derived against an organization's own requirements. Concurrent work formulates an architectural property of an enterprise agentic runtime as a falsifiable hypothesis and specifies the measurement obligations that would discharge it, but reports no implementation, experiment or measured result. [@liu-contract] The distinction this work draws is therefore not the framing but its discharge: a boundary's containment of realization-specific change is tested by an executed heterogeneous substitution. Stated at its narrowest, the contribution is neither technology-neutral decomposition nor provider abstraction, both established, but the operationalization of a capability boundary as a falsifiable architectural property, in which a materially heterogeneous realization is substituted under a failure criterion and interface inventory fixed before execution, and cross-boundary interface change is measured as the outcome.
+The closest comparator, the Enterprise AI Operating Framework, also organizes a platform into technology-independent capabilities with stated responsibilities, boundaries, ownership and guardrails. [@eaiof] The difference is not the capability model but what surrounds it: domains derived from twelve requirements against three stated criteria, specified relationships among them, and exposure to falsification conditions, two evidence-backed assessments and a substitution experiment. A capability model without an explicit derivation and evaluation trail is harder to scrutinize independently. Concurrent work formulates an architectural property of an enterprise agentic runtime as a falsifiable hypothesis and specifies the measurement obligations that would discharge it, but reports no implementation, experiment or measured result. [@liu-contract] The distinction this work draws is therefore not the framing but its discharge: a boundary's containment of realization-specific change is tested by an executed heterogeneous substitution. Stated at its narrowest, the contribution is neither technology-neutral decomposition nor provider abstraction, both established, but the operationalization of boundary containment as a falsifiable architectural property, in which a materially heterogeneous realization is substituted under a failure criterion and interface inventory fixed before execution, and cross-boundary interface change is measured as the outcome.
 
 # 12 Conclusion
 
