@@ -396,7 +396,7 @@ The closest comparator, the Enterprise AI Operating Framework, also organizes a 
 
 This paper presented a technology-neutral reference architecture for shared enterprise AI platforms, deriving ten capability domains from twelve requirements and explicit boundary criteria, and making request-path assurance, feedback relationships and ownership explicit. Technologies are implementation choices; capability responsibilities, interfaces and ownership provide the more stable basis for architectural commitments. Future work should evaluate the boundaries with independent practitioners, extend substitution testing to further capability domains and independently developed instantiations, and compare outcomes across enterprise deployments.
 
-**Acknowledgment.** OpenAI ChatGPT and Anthropic Claude assisted with drafting, revising and consistency review; the researcher reviewed and verified all output and is responsible for the research design, evidence and claims.
+**Acknowledgment.** AI tools (OpenAI ChatGPT and Anthropic Claude) were used for language editing and consistency checks; all research design, data, and claims remain fully verified by the researcher.
 
 # References
 
