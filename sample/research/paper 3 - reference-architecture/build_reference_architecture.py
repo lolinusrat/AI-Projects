@@ -155,7 +155,7 @@ BIB = [
     ("skelton-pais",
      'Skelton, M., Pais, M.: Team Topologies: Organizing Business and Technology Teams for Fast Flow. IT Revolution Press, Portland (2019)'),
     ("nist-adversarial-ml",
-     'Vassilev, A., et al.: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations. NIST AI 100-2 E2025, Gaithersburg (2025)'),
+     'Vassilev, A., Oprea, A., Fordyce, A., Anderson, H., Davies, X., Hamin, M.: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations. NIST AI 100-2e2025, Gaithersburg (2025)'),
     ("wooldridge",
      'Wooldridge, M.: An Introduction to MultiAgent Systems, 2nd edn. Wiley, Chichester (2009)'),
     ("yao-react",
