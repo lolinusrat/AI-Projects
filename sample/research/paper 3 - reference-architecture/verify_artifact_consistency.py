@@ -290,10 +290,10 @@ check("with evidence overlap disclosed in Section 10.2" in paper,
 # S3 once carried Knowledge Services as principal and Agent Services as supporting
 # while Section 9.3 exercised neither. A mark has to be traceable to the prose.
 t2 = [l for l in paper.splitlines()
-      if l.startswith("| ") and l.count("|") == 5 and any(c in l for c in "\u25cf\u25cb\u2013")]
+      if l.startswith("| ") and l.count("|") == 5 and any(c in l for c in "\u25cf\u25d0\u2013")]
 check(len(t2) == 10, "Table 3 rates all ten capability domains", f"{len(t2)} rows")
 cells = {r.split("|")[1].strip(): [c.strip() for c in r.split("|")[2:5]] for r in t2}
-check(all(set(v) <= {"\u25cf", "\u25cb", "\u2013"} for v in cells.values()),
+check(all(set(v) <= {"\u25cf", "\u25d0", "\u2013"} for v in cells.values()),
       "Table 3 uses only the three legend symbols")
 check(not [d for d, v in cells.items() if all(c == "\u2013" for c in v)],
       "every domain is exercised by at least one scenario, as E1 states",

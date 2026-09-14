@@ -56,7 +56,7 @@ Reference-architecture research provides methods for analyzing, documenting and 
 
 ## 2.2 Enterprise AI Platforms
 
-The major cloud providers offer enterprise AI platform products — Microsoft Azure AI Foundry, Google Vertex AI, Amazon Bedrock and IBM watsonx among them — each bundling model access, retrieval, agent orchestration, evaluation and governance to varying degrees. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Two properties limit their value as reference architectures. Their capability boundaries reflect each provider's product and service surface rather than a provider-independent enterprise decomposition; related responsibilities may therefore be split across services or combined within a product surface. And they are only partly technology-neutral by construction: individual capabilities may span providers, but these vendor architectures do not by themselves provide the provider-independent frame sought here.
+The major cloud providers offer enterprise AI platform products — Microsoft Foundry, Google Vertex AI, Amazon Bedrock and IBM watsonx among them — each bundling model access, retrieval, agent orchestration, evaluation and governance to varying degrees. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Two properties limit their value as reference architectures. Their capability boundaries reflect each provider's product and service surface rather than a provider-independent enterprise decomposition; related responsibilities may therefore be split across services or combined within a product surface. And they are only partly technology-neutral by construction: individual capabilities may span providers, but these vendor architectures do not by themselves provide the provider-independent frame sought here.
 
 A further body of practitioner work moves beyond individual vendor services toward capability-oriented enterprise AI models. IBM's Generative AI Capability Model organizes enterprise generative AI capabilities into hierarchical groups, [@ibm-genai-capability] and the Enterprise AI Operating Framework defines technology-independent reference models, a reference architecture, reusable platform capabilities and governance, operating-model and lifecycle concerns, which Section 11.3 compares directly. [@eaiof] These efforts establish that technology independence, capability-based organization, explicit responsibilities and cross-cutting governance are not themselves novel.
 
@@ -284,35 +284,35 @@ An engineering organization adopts AI assistance for code review, where suggesti
 Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes such as defect escape rates [@forsgren] and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone.
 
 ::: {custom-style="Caption"}
-**Table 3.** Capability coverage across the three reference scenarios. ● principal, ○ supporting, – not exercised.
+**Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting, – not exercised.
 :::
 
 | Capability domain | S1 Knowledge assistant | S2 Agentic workflow | S3 AI-assisted engineering |
 |:--------------------|:----:|:----:|:----:|
-| Developer Experience | ○ | ○ | ● |
+| Developer Experience | ◐ | ◐ | ● |
 | AI Runtime | ● | ● | ● |
-| Model Services | ○ | ○ | ● |
-| Knowledge Services | ● | ○ | – |
+| Model Services | ◐ | ◐ | ● |
+| Knowledge Services | ● | ◐ | – |
 | Agent Services | – | ● | – |
-| Governance | ● | ● | ○ |
+| Governance | ● | ● | ◐ |
 | Security | ● | ● | ● |
 | Evaluation | ● | ● | ● |
-| Operations | ○ | ○ | ○ |
-| Platform Management | ○ | ○ | ○ |
+| Operations | ◐ | ◐ | ◐ |
+| Platform Management | ◐ | ◐ | ◐ |
 
 # 10 Evaluation
 
-The architecture is evaluated against eight criteria derived from the requirements and from established architecture evaluation practice. [@kazman-atam;@bass] Seven criteria are assessed analytically and through the scenarios; E2 is additionally tested experimentally, by substituting a technology inside a reference instantiation (Section 10.3).
+The architecture is evaluated against eight criteria derived from the requirements and from established architecture evaluation practice. [@kazman-atam;@bass] All eight are assessed analytically, with scenario evidence where applicable; E2 is additionally tested experimentally, by substituting a technology inside a reference instantiation (Section 10.3).
 
 **E1 — Requirements coverage and internal consistency.** Every requirement in Section 4 maps to at least one capability domain, and every domain discharges at least one requirement (Table 1). This establishes traceability and internal consistency, not that the requirement set itself is complete. Across the three scenarios, all ten domains are represented as principal or supporting capabilities.
 
 **E2 — Technology independence.** No capability domain is defined by reference to a product, provider or framework: the architecture can be instantiated with commercial or self-hosted models, with vector or graph retrieval, and without being defined in terms of a particular orchestration framework. The test applied is substitution: materially different realizations of a domain should be substitutable without changing the interfaces of the domains that consume it. Section 10.3 reports that test executed rather than argued.
 
-**E3 — Extensibility.** New capabilities can be added within a domain without restructuring the architecture; Section 10.1 reports every documented first-party capability placed without redefining a domain. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
+**E3 — Extensibility.** New capabilities can be added within a domain without restructuring the architecture; Section 10.1 reports every first-party capability identified in the reviewed documentation placed without redefining a domain. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
 
 **E4 — Reusability.** The scenarios show three applications drawing on overlapping domains without application-specific duplication; reuse is prescribed by D1 rather than left to team discretion.
 
-**E5 — Governance support.** Governance is enforced on the execution path (D2, Section 7), and accountability is independent of the delivery decision being assured (Section 8), supporting the record-keeping, transparency and human oversight obligations regulated settings impose. [@eu-ai-act;@nist-airmf]
+**E5 — Governance support.** Governance controls are enforceable on the execution path (D2, Section 7), and accountability is independent of the delivery decision being assured (Section 8), supporting the record-keeping, transparency and human oversight obligations regulated settings impose. [@eu-ai-act;@nist-airmf]
 
 **E6 — Security support.** Security spans identity, authorization, secrets, data classification and AI-specific surfaces, applied uniformly through platform services rather than per application. [@nist-genai-profile;@nist-adversarial-ml]
 
@@ -324,7 +324,7 @@ The architecture is evaluated against eight criteria derived from the requiremen
 
 ## 10.1 Comparative Capability Coverage
 
-Table 4 compares four commercial enterprise AI platforms against the ten capability domains using publicly available vendor documentation, with a documentation snapshot date of 15 August 2026. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Coverage is rated substantial (●), partial (◐) or limited (○) against the responsibilities of each domain in Table 1, under a rubric fixed before assessment and applied per cell before cross-platform comparison; the artifact records source, access date and rationale for all 40.
+Table 4 compares four commercial enterprise AI platforms against the ten capability domains using publicly available vendor documentation, with a documentation snapshot date of 15 August 2026. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Coverage is rated substantial (●), partial (◐) or limited (○) against the responsibilities of each domain in Table 1; ratings reflect documented first-party coverage, not product quality or maturity. The rubric was fixed before assessment and applied per cell before cross-platform comparison; the artifact records source, access date and rationale for all 40.
 
 ::: {custom-style="Caption"}
 **Table 4.** Capability coverage of four commercial enterprise AI platforms, assessed from published vendor documentation against the rubric in Section 10.1. ● substantial, ◐ partial, ○ limited.
@@ -345,16 +345,16 @@ Table 4 compares four commercial enterprise AI platforms against the ten capabil
 
 First, capability absence is not what distinguishes these platforms. Thirty-one of the forty ratings are substantial and nine partial, and every platform documents at least partial coverage of all ten domains.
 
-Second, the platforms differ less in what they cover than in how they bound it. The same capability is packaged differently in each: agent reasoning is delegated to third-party frameworks by one vendor and supplied first-party by another; cost is treated as a routing input in one architecture and an observability concern in another. These differences concern how capabilities are packaged rather than whether they are documented, and they are invisible to a comparison that asks only whether a capability exists.
+Second, the platforms differ less in what they cover than in how they bound it. The same capability is packaged differently in each: agent reasoning is delegated to third-party frameworks by one vendor and supplied first-party by another. A qualitative reading, not a rated cell, shows cost treated as a routing input in one architecture and an observability concern in another. These differences concern how capabilities are packaged rather than whether they are documented, and they are invisible to a comparison that asks only whether a capability exists.
 
-Third, no examined platform supplies a complete provider-independent frame, so the comparison evidences descriptive applicability rather than optimality: independent architectures map onto the proposed domains, but that does not establish these boundaries are preferable to every alternative. Against the falsification conditions, no completeness failure occurred — every documented first-party capability was placed without redefining a domain. Nor did the comparison reveal a repeated boundary contradiction meeting the boundary-failure condition. The margin is narrower than the coverage suggests: cost placement is one architectural disagreement with the choice adopted here, which the architecture already treats as dual-owned; it is isolated rather than repeated.
+Third, no examined platform supplies a complete provider-independent frame, so the comparison evidences descriptive applicability rather than optimality: independent architectures map onto the proposed domains, but that does not establish these boundaries are preferable to every alternative. Against the falsification conditions, no completeness failure occurred — every first-party capability in the reviewed documentation was placed without redefining a domain. Nor did the comparison reveal a repeated boundary contradiction meeting the boundary-failure condition. The margin is narrower than the ratings suggest: that reading identifies cost placement as one architectural disagreement with the choice adopted here, which the architecture already treats as dual-owned; it is isolated rather than repeated.
 
 ## 10.2 Documentary Triangulation
 
-The first two checks use material this work selected. A third triangulates the propositions on which the architecture rests against sources outside it: six propositions, P1–P6 in Table 5, assessed against six sources in two families. The first constrains what a platform must do: the NIST AI Risk Management Framework with its Generative AI Profile, the EU AI Act, and ISO/IEC 42001. [@nist-airmf;@nist-genai-profile;@eu-ai-act;@iso42001] The second, how it should be structured: IBM's Generative AI Capability Model, the Enterprise AI Operating Framework, and Lu et al.'s reference architectures. [@ibm-genai-capability;@eaiof;@lu-taxonomy;@lu-fm-systems-ra;@lu-agent-ra] The six sources were purposively selected rather than sampled, so the ratings claim no literature coverage. The propositions were extracted after the architecture was built, so the check can corroborate them but cannot establish that an alternative decomposition would fail. This is triangulation rather than independent validation: the governance family also informed the requirements of Section 4 — R4–R8 and R12 cite these sources — so where they corroborate a proposition they partly restate an input to it. The structural family, cited by no requirement, therefore carries the weight of the check, and Section 10.1 remains the external evidence. The three-level rubric — corroborated, partial, not addressed — was fixed before assessment; it and the 36 ratings, with supporting text and locators, are in the artifact.
+The first two checks use material this work selected. A third triangulates the propositions on which the architecture rests against sources outside it: six propositions, P1–P6 in Table 5, assessed against six sources in two families. The first constrains what a platform must do: the NIST AI Risk Management Framework with its Generative AI Profile, the EU AI Act, and ISO/IEC 42001. [@nist-airmf;@nist-genai-profile;@eu-ai-act;@iso42001] The second, how it should be structured: IBM's Generative AI Capability Model, the Enterprise AI Operating Framework, and Lu et al.'s reference architectures. [@ibm-genai-capability;@eaiof;@lu-taxonomy;@lu-fm-systems-ra;@lu-agent-ra] The six sources were purposively selected rather than sampled, so the ratings claim no literature coverage. The propositions were extracted after the architecture was built, so the check can corroborate them but cannot establish that an alternative decomposition would fail. This is triangulation rather than independent validation: the governance family also informed the requirements of Section 4 — R4–R8 and R12 cite these sources — so where they corroborate a proposition they partly restate an input to it. The structural family is largely independent: two of its three sources are cited by no requirement, the Lu et al. taxonomy by R1. It carries most of the check's independent weight, and Section 10.1 remains the external evidence. The three-level rubric — corroborated, partial, not addressed — was fixed before assessment and applied to each source independently before cross-source comparison; it and the 36 ratings, with supporting text and locators, are in the artifact.
 
 ::: {custom-style="Caption"}
-**Table 5.** Documentary triangulation of six architectural propositions against six sources outside this work. The governance family also informed the requirements of Section 4; the structural family did not (Section 10.2). ● corroborated, ◐ partial, ○ not addressed. P1 capability-based organization; P2 technology independence; P3 explicit boundaries and interfaces; P4 execution-path assurance; P5 feedback relationships; P6 ownership and lifecycle.
+**Table 5.** Documentary triangulation of six architectural propositions against six sources outside this work. The governance family also informed the requirements of Section 4; the structural family largely did not (Section 10.2). ● corroborated, ◐ partial, ○ not addressed. P1 capability-based organization; P2 technology independence; P3 explicit boundaries and interfaces; P4 execution-path assurance; P5 feedback relationships; P6 ownership and lifecycle.
 :::
 
 | Source | P1 | P2 | P3 | P4 | P5 | P6 |
@@ -372,7 +372,7 @@ Two findings qualify the contribution. The capability characteristics stated by 
 
 ## 10.3 Technology Substitution Against a Reference Instantiation
 
-The architecture has been instantiated through a set of reference implementations spanning six of the ten capability domains — Developer Experience, AI Runtime, Model Services, Governance, Security and Evaluation — realizing the responsibilities and interfaces specified in Sections 5 and 6. A single guardrail component realizes both Governance and Security, so these six domains present five distinct interface surfaces, and the surface is the unit the experiment holds fixed. Model Services is realized as a gateway reaching seven commercial and self-hosted model providers through one provider-neutral service-provider interface. The instantiation makes the technology-independence condition testable rather than merely arguable: if a capability boundary fails to confine technology-specific change, replacing the realization behind that boundary should force an interface change in at least one consuming domain.
+The architecture has been instantiated through a set of reference implementations spanning six of the ten capability domains — Developer Experience, AI Runtime, Model Services, Governance, Security and Evaluation — realizing the responsibilities described in Sections 5 and 6. A single guardrail component realizes both Governance and Security, so these six domains present five distinct interface surfaces, and the surface is the unit the experiment holds fixed. Model Services is realized as a gateway reaching seven commercial and self-hosted model providers through one provider-neutral service-provider interface. The instantiation makes the technology-independence condition testable rather than merely arguable: if a capability boundary fails to confine technology-specific change, replacing the realization behind that boundary should force an interface change in at least one consuming domain.
 
 **Design.** The Model Services realization — hosted commercial models, reached over a vendor chat-completions protocol under API-key authentication — was replaced with a self-hosted realization using a different wire protocol, a different deployment topology and no credential, while the four neighboring interface surfaces were held fixed. The failure criterion, and what would be permitted as within-domain change, were fixed before the substitution was executed, together with a SHA-256 inventory of each neighboring surface and of Model Services' own outward contract, across 111 files. Both are retained in the artifact with their digests.
 
@@ -398,7 +398,7 @@ The closest comparator, the Enterprise AI Operating Framework, also organizes a 
 
 This paper derived ten capability domains for shared enterprise AI platforms from twelve requirements and explicit boundary criteria, making request-path assurance, feedback relationships and ownership explicit. Technologies are implementation choices; capability responsibilities, interfaces and ownership provide the more stable basis for architectural commitments. Evaluation combined commercial-platform comparison, documentary triangulation and a heterogeneous substitution test, which observed no cross-boundary interface change for the Model Services substitution. Future work should evaluate the boundaries with independent practitioners, extend substitution testing to further capability domains and independently developed instantiations, and compare outcomes across enterprise deployments.
 
-**Acknowledgment.** AI tools (OpenAI ChatGPT and Anthropic Claude) were used for language editing and consistency checks; all research design, data, and claims remain fully verified by the author.
+**Acknowledgment.** AI tools (OpenAI ChatGPT and Anthropic Claude) assisted with drafting and revising wording, critique and consistency checks; the author reviewed and verified all output and is responsible for the research design, evidence and claims.
 
 # References
 

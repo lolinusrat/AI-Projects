@@ -7,7 +7,7 @@ be reconstructed from the PDF at submission time.
 
 Do **not** upload anything from `../CAIN2027-Anonymous/`. That manuscript is
 anonymous for double-anonymous review and is frozen at the git tag
-`cain2027-manuscript-freeze-v1`.
+`cain2027-manuscript-freeze-v5`.
 
 ## Metadata
 
