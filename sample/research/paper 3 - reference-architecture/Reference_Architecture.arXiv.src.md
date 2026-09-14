@@ -166,8 +166,6 @@ Each domain is specified in Table 1 by purpose, responsibilities, dependencies a
 
 **Platform Management** sustains the platform as a product with its own lifecycle, discharging R11 and minimizing coordinated application change as the platform evolves.
 
-Together, these capabilities provide architectural support for explainability and defensibility through attribution, evaluation, provenance, auditability and human accountability.
-
 ::: {custom-style="Caption"}
 **Table 1.** Capability domains: purpose, principal responsibilities, key dependencies and the requirements each principally discharges. Model, Knowledge, Agent, Gov, Sec, Eval and Ops abbreviate the corresponding domains; Infra denotes enterprise infrastructure; all execution denotes AI Runtime, Model, Knowledge and Agent Services. Dependencies are principal architectural dependencies, not every runtime interaction.
 :::
