@@ -273,7 +273,7 @@ The architecturally interesting property is that permission-aware retrieval is a
 
 A supplier invoice exception requires investigation across several systems and enterprise knowledge sources, a proposed resolution, and human approval before any financial commitment.
 
-Agent Services plans the investigation and invokes tools with declared permissions; the runtime enforces execution limits and interposes an approval step where governance policy or risk classification requires human authorization. The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
+Agent Services plans the investigation and invokes tools with declared permissions, using Knowledge Services where enterprise knowledge must be retrieved; the runtime enforces execution limits and interposes an approval step where governance policy or risk classification requires human authorization. The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
 
 Where policy requires human approval, its workflow coordination belongs in the runtime: an approval step implemented independently by each application cannot be governed uniformly or evidenced consistently.
 
