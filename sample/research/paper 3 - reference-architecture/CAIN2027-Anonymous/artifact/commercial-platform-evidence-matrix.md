@@ -465,6 +465,75 @@ cells cite; the SaaS guardrails detail page could not be retrieved in either for
 And IBM's `think/` explainer and announcement pages were excluded throughout —
 they describe the threats rather than document a first-party control.
 
+### R4 — The nine author-read cells, content-verified
+
+The 22 September pass was extended to the nine cells whose original provenance
+was **author-read** — read in a browser at assessment time but not independently
+re-retrieved. All nine were re-retrieved and read at body level. **No rating
+changed.** With the three title-level cells above, all forty cells are now
+content-verified and the headline stands at 31 substantial, 9 partial, 0 limited.
+
+| Cell | Outcome |
+|:---|:---|
+| Bedrock / Developer Experience ● | confirmed — SDKs for C++, Go, Java, JavaScript, Kotlin, .NET, Python/Boto3 named, with API reference and code examples |
+| Bedrock / Model Services ● | confirmed — Active, Legacy and End-of-Life states, exposed in the `modelLifecycle` field of `GetFoundationModel` and `ListFoundationModels`; migration required before EOL and *"will not happen automatically"* |
+| Bedrock / Knowledge Services ● | confirmed — `RetrieveAndGenerate` *"Includes citations to specific source chunks from the data"*; `GenerateQuery` for structured stores; reranking |
+| Bedrock / Governance ◐ | confirmed both ways — content filters, denied topics, word filters, sensitive information filters, contextual grounding and Automated Reasoning checks are documented; risk classification, usage-policy management and compliance reporting are not |
+| Bedrock / Security ● | confirmed — Jailbreaks, Prompt Injection and Prompt Leakage each named and defined, with Block or Detect actions. See the two qualifications below |
+| Bedrock / Operations ● | confirmed — invocation logs to CloudWatch Logs and Amazon S3, carrying `input.inputTokenCount`, `output.outputTokenCount`, `identity.arn` and request metadata |
+| watsonx / AI Runtime ● | partly confirmed — see the correction below |
+| watsonx / Evaluation ◐ | confirmed — *"comprehensive evaluation framework to validate agent behavior, identify regressions"*, with no evaluation dimension named, which is what holds the cell at partial |
+| watsonx / Operations ◐ | confirmed — real-time performance, cost and audit claims, with no AI-specific traces, prompts, retrieved evidence, tool-execution records, policy decisions or token-level cost telemetry documented |
+
+#### Corrections and qualifications this pass produced
+
+**watsonx / AI Runtime — the rationale overstates its evidence.** Goal-driven
+agents and tool use are documented, and human-in-the-loop is documented in the
+Orchestrate ADK material (*"Human-in-the-loop interaction is needed for approvals
+or decision-making"*, with user-activity nodes that require user input). But
+*"capture context, resume and preserve audit traceability"*, as the original
+rationale puts it, is **not** documented: the ADK material describes no
+suspension-and-resumption mechanics, no state persistence across a human step,
+and no approval audit trail. Those words come from IBM's announcement and product
+pages, which are excluded as evidence here. The rating is held at ● on agents,
+tool use and human-in-the-loop; the audit-traceability element of the rationale is
+withdrawn.
+
+**Bedrock / Security — two qualifications now on the record.** Prompt Leakage
+detection is *"Standard tier only"*. More materially for R6, the prompt-attack
+filter has a documented scope limit: *"The prompt attack filter does not evaluate
+tool results. Content in `messages[].content[].toolResult` is not assessed for
+prompt attacks, and neither are the tool definitions in
+`toolConfig.tools[].toolSpec`."* That is precisely the indirect-prompt-injection
+and tool-misuse surface R6 names, so the ● rests on direct prompt attacks rather
+than the full surface.
+
+**Two watsonx cells are evidenced by product pages, not documentation.**
+Evaluation and Operations cite `ibm.com/products/...`, which is marketing
+material. Both cells are partial, and both rationales turn on what is *absent*,
+so the weaker source class does not inflate either rating — a marketing page that
+declines to name a metric is reasonable evidence that the metric is not
+documented. It is recorded because it is a different provenance weakness from the
+title-level problem and it affects two further cells.
+
+**Bedrock model-lifecycle documentation changed after the snapshot.** The page now
+states the policy for models launched *"on or after September 7, 2026"*, with
+earlier models covered by a separate legacy page. The three lifecycle states and
+their API exposure are unchanged, so the rating is unaffected, but this is a
+concrete instance of the volatility the manuscript's snapshot limitation
+describes, and a reason the 15 August assessment is retained rather than replaced.
+
+#### Evidence provenance after this pass
+
+| | Original snapshot | After re-verification |
+|:---|---:|---:|
+| Content-verified | 28 | **40** |
+| Author-read | 9 | 0 |
+| Title-level | 3 | 0 |
+
+The rubric, the ratings and the 15 August access dates are unchanged. Only the
+strength of the evidence behind them has changed.
+
 ## Falsification observations from this comparison
 
 Recorded in full in `falsification-assessment.md`; summarised here because both
