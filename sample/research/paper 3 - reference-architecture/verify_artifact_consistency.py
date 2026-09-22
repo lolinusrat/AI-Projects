@@ -458,6 +458,18 @@ check(figs == [1, 2, 3, 4, 5], "five figures captioned", f"{figs}")
 for n in figs:
     check(re.search(rf"Fig\. {n}\b(?!\.\*\*)", paper) is not None, f"Fig. {n} cited in text")
 
+# ------------------------------------- the arXiv form abstract matches the paper
+# SUBMISSION-NOTES carries a plain-text abstract to paste into the arXiv form. It
+# drifted once when the manuscript abstract was reworded, so it is checked here.
+_notes_p = ROOT / "arXiv" / "SUBMISSION-NOTES.md"
+if _notes_p.exists():
+    _notes = _notes_p.read_text(encoding="utf-8")
+    _asrc = (ROOT / "Reference_Architecture.arXiv.src.md").read_text(encoding="utf-8")
+    _pa = _asrc.split("***Abstract*\u2014** ", 1)[1].split("\n")[0].strip()
+    _na = _notes.split("## Abstract (plain text for the form)", 1)[1].split("\n\n")[1].strip()
+    check(_na == _pa, "arXiv submission notes carry the manuscript's abstract verbatim",
+          "SUBMISSION-NOTES abstract differs from Reference_Architecture.arXiv.src.md")
+
 # ------------------------------------------------------------- artifact hygiene
 readme = (ART / "README.md").read_text(encoding="utf-8")
 named = set(re.findall(r"`([a-z0-9.\-]+\.md)`", readme))
