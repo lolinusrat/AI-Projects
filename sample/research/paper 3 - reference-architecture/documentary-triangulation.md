@@ -205,6 +205,64 @@ they cannot be lost in the per-source detail.
 4. **Capability-based organisation is corroborated thinly.** Only S4 and S5
    reach ● on P1, and neither is peer-reviewed.
 
+## Evidence re-verification — S6, 22 September 2026
+
+**Original assessment snapshot: 31 August 2026.** The six ratings for S6, the
+rubric and the access date are unchanged by this pass and remain the assessment
+of record.
+
+S6 was originally recorded as *"verified — abstracts retrieved; full papers as
+cited in the manuscript"*. Because S6 carries weight for P3 in §6, and because the
+P3 quotation was taken from an abstract, all three papers were retrieved in full
+and re-read on 22 September 2026:
+
+- Lu et al., *A Taxonomy of Foundation Model based Systems through the Lens of
+  Software Architecture* — <https://arxiv.org/abs/2305.05352>
+- Lu et al., *A Reference Architecture for Designing Foundation Model based
+  Systems* — <https://arxiv.org/abs/2304.11090>
+- Lu et al., *Towards Responsible Generative AI: A Reference Architecture for
+  Designing Foundation Model based Agents* — <https://arxiv.org/abs/2311.13148>
+
+**No rating changed.** Provenance for S6 moves from abstract-level to full-text.
+
+| Prop | Rating | Full-text outcome |
+|:--|:--:|:---|
+| **P1** | ◐ | Confirmed. The unit is the individual system or agent: the taxonomy organises *"design options of individual foundation-model-based systems"*, and the agent architecture is evaluated at agent level. Neither addresses a shared multi-application platform. |
+| **P2** | ◐ | Confirmed, and the body is less technology-independent than the abstracts suggest: the taxonomy names LLMs, ChatGPT, GPT-4, LoRA, Pinecone and Milvus directly. The pattern-oriented architectures remain vendor-neutral, which is what holds the cell at partial rather than moving it down. |
+| **P3** | ● | **Confirmed and strengthened.** The moving-boundary and interface-evolution concern is not only in the abstract: it appears in the introduction of the FM-systems architecture and has a dedicated design decision, *"Responsibilities of external components"*, in §3.3. The rating no longer rests on abstract text. |
+| **P4** | ● | Confirmed. Guardrails are applied at preprocessing, intermediate process and postprocessing stages, with a continuous risk assessor, black box recorder and verifier; the architecture is evaluated by mapping to two real-world agents, MetaGPT and HuggingGPT. One qualification: these components are presented as *plugins* rather than mandatory execution-path elements. |
+| **P5** | ◐ | Confirmed. Reflection and monitoring patterns exist, but feedback is not named as a set of architectural relationships between components. |
+| **P6** | ○ | Rating held, **rationale corrected** — see below. |
+
+### Correction to P6's rationale
+
+The original rationale read *"Ownership, capability versioning and an operating
+model are not addressed."* The versioning clause is wrong. Both the agent
+architecture (§3.6) and the taxonomy document a **co-versioning registry**, and the
+agent architecture adds N-version programming; the taxonomy also carries an AIBOM
+for traceability.
+
+The rating is nonetheless held at ○, under the second clause of the rubric's ○
+definition rather than the first: the source is not silent, but its structure is
+organised on a basis that does not engage the proposition. P6 asks that
+capabilities be owned, versioned and managed through a lifecycle **independently of
+their consumers**. Co-versioning is the opposite arrangement — artifacts versioned
+*together* — and the taxonomy's versioning *"appears only as an audit mechanism
+tied to accountability"* rather than as independent lifecycle management.
+Ownership and an operating model are absent from both papers.
+
+The rationale should therefore read: *ownership and an operating model are not
+addressed, and versioning appears as co-versioning and audit traceability rather
+than as independent capability lifecycle.*
+
+### S3 remains the one source not retrieved in full
+
+ISO/IEC 42001:2023 is paywalled and was assessed from the published clause and
+Annex A structure. That cannot be resolved without purchasing the standard, and
+limitation 4 of §7 continues to record that its cells carry lower confidence than
+the sources retrieved in full. After this pass, five of six sources are
+full-text-verified and one is not.
+
 ## 6 Findings
 
 **F1 — The propositions the paper does not claim as novel are the
