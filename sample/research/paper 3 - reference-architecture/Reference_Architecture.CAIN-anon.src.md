@@ -154,7 +154,7 @@ Developer Experience exposes stable platform-consumption interfaces; AI Runtime 
 | Platform Management | Sustain the platform as a product | Tenancy, configuration, deployment, versioning, release, catalog, lifecycle evolution | Ops; Gov | R11 |
 
 ::: {custom-style="Caption"}
-**Table 2.** Alternative decompositions constructed from the same requirements and tested against the boundary criteria of Section 5. Verdicts and the evidence behind them are recorded in the artifact.
+**Table 2.** Alternative decompositions tested against the boundary criteria of Section 5; verdicts and evidence are recorded in the artifact.
 :::
 
 | Alternative decomposition | Substitutability | Ownership | Assessment | Outcome | Decisive reason |
