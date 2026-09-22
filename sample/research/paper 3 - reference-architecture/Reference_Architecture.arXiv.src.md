@@ -183,16 +183,6 @@ Each domain is specified in Table 1 by purpose, responsibilities, dependencies a
 | Operations | Observable, operable platform | Tracing, logging, AI-specific execution telemetry, policy and evaluation signals, provenance, cost and capacity | Infra; all execution | R8, R10 |
 | Platform Management | Sustain the platform as a product | Tenancy, configuration, deployment, versioning, release, catalog, lifecycle evolution | Ops; Gov | R11 |
 
-::: {custom-style="Caption"}
-**Table 2.** Alternative decompositions constructed from the same requirements and tested against the boundary criteria of Section 5. Verdicts and the evidence behind them are recorded in the artifact.
-:::
-
-| Alternative decomposition | Substitutability | Ownership | Assessment | Outcome | Decisive reason |
-|:--------|:--------|:--------|:--------|:-----|:---------|
-| Merge Governance, Security and Evaluation | Fails | Fails | Fails | Rejected | Sourced, owned and rated independently |
-| Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
-| Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
-| Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
 
 
 # 6 Capability-Based Reference Architecture
@@ -210,6 +200,17 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 **D3 — Assurance capabilities span rather than sit beneath execution.** *Rationale:* governance, security and evaluation are cross-cutting concerns whose placement as a separate layer beneath execution could obscure that they participate in and constrain execution itself. *Consequence:* the architecture must specify where in the request path each control is applied, which Section 7 addresses.
 
 **D4 — The platform is versioned independently of its consumers.** *Rationale:* an enterprise platform serving many applications should not require coordinated consumer change for routine platform evolution. *Consequence:* capability interfaces become contracts with compatibility obligations, and platform management becomes a first-class domain rather than an operational afterthought.
+
+::: {custom-style="Caption"}
+**Table 2.** Alternative decompositions constructed from the same requirements and tested against the boundary criteria of Section 5. Verdicts and the evidence behind them are recorded in the artifact.
+:::
+
+| Alternative decomposition | Substitutability | Ownership | Assessment | Outcome | Decisive reason |
+|:--------|:--------|:--------|:--------|:-----|:---------|
+| Merge Governance, Security and Evaluation | Fails | Fails | Fails | Rejected | Sourced, owned and rated independently |
+| Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
+| Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
+| Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
 
 ::: {custom-style="Figure"}
 ![](media/figure2_reference_architecture.png){width=3.4in height=2.04in}
