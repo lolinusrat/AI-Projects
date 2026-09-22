@@ -182,6 +182,17 @@ Each domain is specified in Table 1 by purpose, responsibilities, dependencies a
 | Evaluation | Make AI quality and outcomes measurable | Offline and online evaluation, correctness, groundedness, safety, outcomes | Ops; Knowledge | R7 |
 | Operations | Observable, operable platform | Tracing, logging, AI-specific execution telemetry, policy and evaluation signals, provenance, cost and capacity | Infra; all execution | R8, R10 |
 | Platform Management | Sustain the platform as a product | Tenancy, configuration, deployment, versioning, release, catalog, lifecycle evolution | Ops; Gov | R11 |
+::: {custom-style="Caption"}
+**Table 2.** Alternative decompositions constructed from the same requirements and tested against the boundary criteria of Section 5. Verdicts and the evidence behind them are recorded in the artifact.
+:::
+
+| Alternative decomposition | Substitutability | Ownership | Assessment | Outcome | Decisive reason |
+|:--------|:--------|:--------|:--------|:-----|:---------|
+| Merge Governance, Security and Evaluation | Fails | Fails | Fails | Rejected | Sourced, owned and rated independently |
+| Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
+| Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
+| Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
+
 
 
 
@@ -210,16 +221,6 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 **Fig. 3.** Capability-based reference architecture. Developer Experience supports build-time platform consumption; enterprise applications execute through the AI Runtime and the execution capabilities it coordinates.
 :::
 
-::: {custom-style="Caption"}
-**Table 2.** Alternative decompositions constructed from the same requirements and tested against the boundary criteria of Section 5. Verdicts and the evidence behind them are recorded in the artifact.
-:::
-
-| Alternative decomposition | Substitutability | Ownership | Assessment | Outcome | Decisive reason |
-|:--------|:--------|:--------|:--------|:-----|:---------|
-| Merge Governance, Security and Evaluation | Fails | Fails | Fails | Rejected | Sourced, owned and rated independently |
-| Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
-| Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
-| Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
 
 The layering places infrastructure at the base as an implementation concern. This is deliberate: which compute, storage, indexing and identity technologies realize the platform is precisely the class of decision the architecture is designed to leave open. Control-plane responsibilities are distributed across Governance, Security, Platform Management and Operations rather than modeled as a separate capability, while the AI Runtime remains the coordination point for request-path enforcement. Quality attributes such as scalability, availability and resilience are treated as properties of capability realizations and their interactions rather than as separate capability domains; their concrete mechanisms and targets are realization-specific, with Operations providing the telemetry and capacity signals needed to manage them.
 
@@ -263,6 +264,23 @@ The AI platform team stewards the shared capability domains as platform products
 
 The architecture is demonstrated against three scenarios chosen to span heterogeneous enterprise AI workloads: retrieval-centered, agentic with human accountability, and developer-facing. Table 3 summarizes capability coverage.
 
+::: {custom-style="Caption"}
+**Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting, – not exercised.
+:::
+
+| Capability domain | S1 Assistant | S2 Agentic | S3 Engineering |
+|:--------------------|:----:|:----:|:----:|
+| Developer Experience | ◐ | ◐ | ● |
+| AI Runtime | ● | ● | ● |
+| Model Services | ◐ | ◐ | ● |
+| Knowledge Services | ● | ◐ | – |
+| Agent Services | – | ● | – |
+| Governance | ● | ● | ◐ |
+| Security | ● | ● | ● |
+| Evaluation | ● | ● | ● |
+| Operations | ◐ | ◐ | ◐ |
+| Platform Management | ◐ | ◐ | ◐ |
+
 ## 9.1 Scenario 1 — Enterprise Knowledge Assistant
 
 An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
@@ -285,22 +303,6 @@ An engineering organization adopts AI assistance for code review, where suggesti
 
 Developer Experience exposes the code-review capability through the engineering workflow; AI Runtime coordinates the code-review interaction; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
 
-::: {custom-style="Caption"}
-**Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting, – not exercised.
-:::
-
-| Capability domain | S1 Assistant | S2 Agentic | S3 Engineering |
-|:--------------------|:----:|:----:|:----:|
-| Developer Experience | ◐ | ◐ | ● |
-| AI Runtime | ● | ● | ● |
-| Model Services | ◐ | ◐ | ● |
-| Knowledge Services | ● | ◐ | – |
-| Agent Services | – | ● | – |
-| Governance | ● | ● | ◐ |
-| Security | ● | ● | ● |
-| Evaluation | ● | ● | ● |
-| Operations | ◐ | ◐ | ◐ |
-| Platform Management | ◐ | ◐ | ◐ |
 
 # 10 Evaluation
 
