@@ -287,7 +287,7 @@ AI Runtime coordinates the code-review interaction; Model Services routes to mod
 **Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting, – not exercised.
 :::
 
-| Capability domain | S1 Knowledge assistant | S2 Agentic workflow | S3 AI-assisted engineering |
+| Capability domain | S1 Assistant | S2 Agentic | S3 Engineering |
 |:--------------------|:----:|:----:|:----:|
 | Developer Experience | ◐ | ◐ | ● |
 | AI Runtime | ● | ● | ● |
@@ -327,10 +327,10 @@ The architecture is evaluated against eight criteria derived from the requiremen
 Table 4 compares four commercial enterprise AI platforms against the ten capability domains using publicly available vendor documentation, with a documentation snapshot date of 15 August 2026. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Coverage is rated substantial (●), partial (◐) or limited (○) against the responsibilities of each domain in Table 1; ratings reflect documented first-party coverage, not product quality or maturity. The rubric was fixed before assessment and applied per cell before cross-platform comparison; the artifact records source, access date and rationale for all 40.
 
 ::: {custom-style="Caption"}
-**Table 4.** Capability coverage of four commercial enterprise AI platforms, assessed from published vendor documentation against the rubric in Section 10.1. ● substantial, ◐ partial, ○ limited.
+**Table 4.** Capability coverage of four commercial enterprise AI platforms — Amazon Bedrock, Microsoft Foundry, Google Vertex AI and IBM watsonx — assessed from published vendor documentation against the rubric in Section 10.1. ● substantial, ◐ partial, ○ limited.
 :::
 
-| Capability domain | Amazon Bedrock | Microsoft Foundry | Google Vertex AI | IBM watsonx |
+| Capability domain | Bedrock | Foundry | Vertex AI | watsonx |
 |:--------------------|:----:|:----:|:----:|:----:|
 | Developer Experience | ● | ● | ● | ● |
 | AI Runtime | ● | ● | ● | ● |

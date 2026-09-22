@@ -547,13 +547,35 @@ def keep_table_together(tbl):
     paragraph outside the final row carries keepNext so Word holds the rows
     together. Without this a long table strands a few rows on their own page.
     """
-    def add_cant_split(m):
-        r = m.group(0)
+    def add_cant_split(r):
         if "<w:trPr>" in r:
             return r.replace("<w:trPr>", "<w:trPr><w:cantSplit/>", 1)
         return re.sub(r"(<w:tr[^>]*>)", r"\1<w:trPr><w:cantSplit/></w:trPr>", r, count=1)
-    return re.sub(r"<w:tr[ >].*?</w:tr>", add_cant_split, tbl, flags=re.S)
 
+    def add_keep_next(r):
+        # keepNext binds a paragraph to the next one. Applied to every paragraph
+        # of every row but the last, it holds the whole table on one page;
+        # cantSplit alone only stops a single row straddling the break, which is
+        # why Table 5 used to leave its header behind on the previous page.
+        def one(m):
+            p = m.group(0)
+            if "<w:pPr>" in p:
+                return p.replace("<w:pPr>", "<w:pPr><w:keepNext/>", 1)
+            return re.sub(r"(<w:p[ >])", r"\1<w:pPr><w:keepNext/></w:pPr>", p, count=1)
+        return re.sub(r"<w:p[ >].*?</w:p>", one, r, flags=re.S)
+
+    rows = list(re.finditer(r"<w:tr[ >].*?</w:tr>", tbl, re.S))
+    for i, m in enumerate(reversed(rows)):
+        r = add_cant_split(m.group(0))
+        if i:  # every row but the last, walking backwards
+            r = add_keep_next(r)
+        tbl = tbl[:m.start()] + r + tbl[m.end():]
+    return tbl
+
+
+# A table caption sits above its table and can be left on the previous page.
+# Binding it with keepNext fixes that but pushes the CAIN body past its
+# ten-page limit, so it is not applied; see the freeze notes.
 
 def patch_tables(xml):
     """Booktabs rules, 9pt cell text, header row repeat."""
