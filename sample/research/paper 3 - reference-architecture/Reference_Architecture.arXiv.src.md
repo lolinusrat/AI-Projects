@@ -281,7 +281,7 @@ Where policy requires human approval, its workflow coordination belongs in the r
 
 An engineering organization adopts AI assistance for code review, where suggestions must respect internal standards, must not leak proprietary code to unapproved providers, and must be measurable in their effect on delivery.
 
-Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes such as defect escape rates [@forsgren] and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone.
+Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
 
 ::: {custom-style="Caption"}
 **Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting, – not exercised.
