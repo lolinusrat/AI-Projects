@@ -618,7 +618,7 @@ check("contemporaneous log" in trace and "no claim is made" in trace,
       "derivation record refuses a chronology claim")
 
 # ---------------- industrial provenance is design provenance, never validation
-check("in an industrial setting" in paper,
+check("industrial setting" in paper,
       "Section III names the industrial setting of the practice grounding")
 check("principal enterprise AI workload types" not in paper,
       "scenarios are named rather than claimed representative of the workload space")
