@@ -128,7 +128,7 @@ Twelve requirements consolidate what enterprise AI platforms must provide, each 
 
 **R12 — Auditability and traceability.** The platform must capture sufficient provenance to support reconstruction of AI-assisted execution, including which participants contributed, relevant evidence or context, applicable policy decisions, and human involvement where present, subject to applicable security, privacy and retention constraints. [@eu-ai-act;@nist-airmf;@nist-genai-profile]
 
-Requirements R1–R3 primarily concern execution; R4–R7 and R12 concern assurance; R8 and R10–R11 primarily concern sustainment; and R9 concerns platform consumption. These groupings indicate principal concerns rather than exclusive ownership — several requirements are discharged across multiple domains — and motivate the four concerns used to structure the capability model.
+Requirements R1–R3 primarily concern execution; R4–R7 and R12 concern assurance; R8 and R10–R11 primarily concern sustainment; and R9 concerns platform consumption. These are principal rather than exclusive concerns and motivate the capability model's four-part structure.
 
 # 5 Enterprise AI Platform Capability Model
 
@@ -146,25 +146,7 @@ A capability domain is a coherent set of platform responsibilities that can be s
 
 Each domain is specified in Table 1 by purpose, responsibilities, dependencies and the requirements it discharges; *interface* here means the consumption boundary a domain exposes and its compatibility obligation, not an implementation API. The architectural distinctions that shape the decomposition are as follows.
 
-**Developer Experience** makes shared AI platform capabilities consumable through stable programming models. Where the SDK is harder to use than the underlying provider API, teams bypass the platform and its governance with it.
-
-**AI Runtime** is the common coordination point for request-path policy enforcement, independent of any individual model provider or orchestration framework.
-
-**Model Services** confines realization-specific change behind a stable provider-neutral interface, which is where R1 is discharged.
-
-**Knowledge Services** provides governed retrieval, applying permissions at query time rather than filtering results afterwards, with source attribution or citation, where applicable, sufficient to reconstruct the evidence supporting an answer.
-
-**Agent Services** bounds autonomy by declared tool permissions and execution limits.
-
-**Governance** sits on the execution path independently of application logic, principally discharging R5 and R12, with Operations supplying the provenance auditability depends on.
-
-**Security** places controls in platform services rather than application code, deciding access per request rather than by network perimeter. [@nist-800-207]
-
-**Evaluation** is continuous rather than a release gate and spans the lifecycle rather than the model alone, discharging R7 and supplying the evidence Governance requires.
-
-**Operations** captures AI-specific telemetry conventional monitoring cannot: Model Services owns request-level accounting and cost-aware routing, Operations aggregates platform-level cost and capacity, discharging R8 and supplying the signals Evaluation and Governance depend on.
-
-**Platform Management** sustains the platform as a product with its own lifecycle, discharging R11 and minimizing coordinated application change.
+**The architectural distinctions shaping the decomposition are as follows.** Developer Experience exposes stable platform-consumption interfaces; AI Runtime coordinates execution and request-path controls; and Model Services confines provider-specific change behind a provider-neutral interface, where R1 is discharged. Knowledge Services applies permissions at query time, with source attribution or citation where applicable; Agent Services bounds autonomy through declared tool permissions and execution limits. Governance, principally discharging R5 and R12, and Security place assurance on the execution path, with access decided per request rather than inherited from a network perimeter; [@nist-800-207] Evaluation supplies lifecycle-wide quality evidence. Operations captures AI-specific telemetry and platform-level cost and capacity signals; Platform Management owns platform lifecycle and evolution.
 
 ::: {custom-style="Caption"}
 **Table 1.** Capability domains: purpose, principal responsibilities, key dependencies and the requirements each principally discharges. Model, Knowledge, Agent, Gov, Sec, Eval and Ops abbreviate the corresponding domains; Infra denotes enterprise infrastructure; all execution denotes AI Runtime, Model, Knowledge and Agent Services. Dependencies are principal architectural dependencies, not every runtime interaction.
@@ -193,7 +175,6 @@ Each domain is specified in Table 1 by purpose, responsibilities, dependencies a
 | Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
 | Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
 | Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
-
 
 # 6 Capability-Based Reference Architecture
 

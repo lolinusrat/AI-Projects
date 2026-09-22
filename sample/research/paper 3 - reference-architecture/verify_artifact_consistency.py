@@ -420,8 +420,13 @@ check("five distinct interface surfaces" in s103,
       "Section 10.3 reconciles six domains to five interface surfaces")
 check("All five interface surfaces" in s103 and "four neighboring surfaces" in s103,
       "Section 10.3 counts surfaces consistently in the result")
-check("Governance" in paper and "**Security**" in paper,
-      "Governance and Security are distinct domains in the capability model")
+# Section V states the domains either as bolded per-domain paragraphs (arXiv) or as
+# one distinctions paragraph (CAIN, under the page limit). Test the invariant where
+# it actually lives — Table 1 — rather than the bold marker of one of the two forms.
+_t1_domains = {r[0] for r in table_after(paper, "**Table 1.**")[1:]}
+check({"Governance", "Security"} <= _t1_domains,
+      "Governance and Security are distinct domains in the capability model",
+      f"{sorted(_t1_domains)}")
 
 # ------------------------------------------------------- claims kept within evidence
 for phrase in ("with any orchestration framework",
@@ -649,8 +654,10 @@ check("No boundary failure occurred" not in paper,
 check("by declaration rather than by omission" in paper,
       "the zero-cost entry is described as recorded absence of vendor charge")
 _r2 = paper[paper.index("**R2 —"):]; _r2 = _r2[:_r2.index("**R3 —")]
+_v_anchor = ("**Knowledge Services** provides" if "**Knowledge Services** provides" in paper
+             else "**The architectural distinctions shaping the decomposition")
 check("where applicable" in _r2 and "where applicable" in
-      paper[paper.index("**Knowledge Services** provides"):][:400],
+      paper[paper.index(_v_anchor):][:900],
       "Section V qualifies attribution the way R2 does")
 check("omitted for confidentiality" in paper,
       "Section III discloses that organization-specific detail is withheld")
