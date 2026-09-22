@@ -381,7 +381,7 @@ The closest comparator, the Enterprise AI Operating Framework, also organizes a 
 
 This paper derived ten capability domains for shared enterprise AI platforms from twelve requirements and explicit boundary criteria, making request-path assurance, feedback relationships and ownership explicit. Technologies are implementation choices; capability responsibilities, interfaces and ownership provide the more stable basis for architectural commitments. Evaluation combined commercial-platform comparison, documentary triangulation and a heterogeneous substitution test, which observed no cross-boundary interface change for the Model Services substitution. Future work should evaluate the boundaries with independent practitioners, extend substitution testing to further capability domains and independently developed instantiations, and evaluate enterprise deployments using reportable operational evidence.
 
-**Acknowledgment.** AI tools (OpenAI ChatGPT and Anthropic Claude) assisted with drafting and revising wording, critique and consistency checks; the author reviewed and verified all output and is responsible for the research design, evidence and claims.
+**Acknowledgment.** AI tools (OpenAI ChatGPT and Anthropic Claude) assisted with drafting and revising wording; the author reviewed and verified all output and is responsible for the research design, evidence and claims.
 
 # References
 
