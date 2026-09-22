@@ -370,6 +370,101 @@ than take the rating on trust.
 
 ---
 
+## Evidence re-verification — 22 September 2026
+
+**Original assessment snapshot: 15 August 2026.** The 40-cell register above, its
+ratings, rubric and access dates are unchanged by this pass and remain the
+assessment of record.
+
+Three IBM watsonx cells were originally recorded at **title level** because the
+`dataplatform.cloud.ibm.com` pages are a JavaScript single-page application that
+returns only the app shell to automated retrieval. Those pages still behave that
+way. The same content is, however, mirrored statically under `ibm.com/docs`, and
+the three cells were re-verified there on 22 September 2026.
+
+This pass strengthens evidence provenance. It did not change any rating, so the
+headline result stands at 31 substantial, 9 partial, 0 limited.
+
+| Cell | Original | Re-verified | Rating |
+|:---|:---|:---|:---|
+| IBM watsonx / Model Services | title-level | content-verified | ● unchanged |
+| IBM watsonx / Knowledge Services | title-level | content-verified | ◐ unchanged |
+| IBM watsonx / Security | title-level | content-verified, with the qualification in §R3 | ● unchanged |
+
+### R1 — Model Services (●)
+
+All four elements of the original rationale are now supported by body text.
+
+- IBM and third-party models: *"You can work with third-party and IBM foundation
+  models in IBM watsonx.ai."*
+  <https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models>
+- Token-based inference: per-1,000-token input and output rates are tabulated for
+  each model on the same page.
+- Custom-model deployment: documented separately at
+  <https://www.ibm.com/docs/en/watsonx/saas?topic=assets-deploying-custom-foundation-model>.
+  It is **not** on the originally cited page, which is why the first re-check
+  returned nothing for it.
+- Lifecycle with notice and migration expectation: *"older versions remain
+  available for you to use for at least 90 days after an updated model is
+  introduced"*; *"You are given at least 90 days notice before foundation models
+  from third-party providers are removed from watsonx.ai"*; *"You must choose an
+  alternative supported foundation model to use if any of the following saved
+  resources submit input to a foundation model that is withdrawn."*
+  <https://www.ibm.com/docs/en/watsonx/saas?topic=models-foundation-model-lifecycle>
+
+### R2 — Knowledge Services (◐)
+
+Both halves of the original rationale are confirmed, the negative half included,
+which is what holds this cell at ◐ rather than ●.
+
+- Present: vector indexes, RAG, knowledge bases, external vector stores (Milvus,
+  Elasticsearch, Chroma) and programmatic index creation.
+- Absent: graph retrieval, citation-returning retrieval, and index
+  freshness/refresh/versioning. None is documented.
+  <https://www.ibm.com/docs/en/watsonx/saas?topic=data-retrieval-augmented-generation>
+
+### R3 — Security (●), with a recorded qualification
+
+Conventional security is confirmed verbatim: *"at rest data (data that is stored)
+is encrypted with randomly generated keys that are managed by IBM"*; *"Encryption
+methods such as HTTPS, SSL, and TLS are used to protect data in motion"*; *"you
+can create and manage your own keys with the IBM Key Protect service"*; and IAM
+over storage access.
+<https://www.ibm.com/docs/en/watsonx-as-a-service?topic=security-data>
+
+Two findings this pass added to the record.
+
+**A plan restriction not previously noted.** *"Custom encryption keys can be used
+with the watsonx.ai Studio Professional plan only."* The rubric scores documented
+first-party capability coverage rather than availability on every commercial
+tier, so this is recorded in the evidence rather than treated as a downgrade.
+
+**AI-specific controls are documented, but not on the security pages.** The data
+security page addresses no AI-specific attack surface. The controls exist in the
+governance and model documentation, which is in scope: the vendor mapping assesses
+IBM as watsonx.ai, watsonx.governance and watsonx Orchestrate together.
+
+- PII, harm and HAP detectors, configurable over model input and output:
+  <https://www.ibm.com/docs/en/watsonx/w-and-w/2.2.0?topic=content-configuring-ai-guardrails-in-watsonxgovernance>
+- Jailbreaking named and defined as a detected risk — *"deliberate instances of
+  manipulating AI to generate harmful, undesired, or inappropriate content"* —
+  alongside social bias, violence, profanity, unethical behaviour and, for agentic
+  workflows, function-calling hallucination:
+  <https://www.ibm.com/docs/en/watsonx/w-and-w/2.1.0?topic=models-granite-guardian-30-8b-model-card>
+
+Against R6's four surfaces the coverage is uneven, and the rating is held at ●
+with that stated: sensitive-data exposure and model abuse are directly covered;
+**prompt injection is not named as a distinct control**, with jailbreaking the
+nearest documented equivalent; and tool misuse is only indirectly addressed,
+through function-calling hallucination as a detected risk rather than through
+enforced tool permissions.
+
+Two caveats on this sub-pass. The AI-specific evidence comes from the `w-and-w`
+software-edition documentation and a model card, not the SaaS pages the other IBM
+cells cite; the SaaS guardrails detail page could not be retrieved in either form.
+And IBM's `think/` explainer and announcement pages were excluded throughout —
+they describe the threats rather than document a first-party control.
+
 ## Falsification observations from this comparison
 
 Recorded in full in `falsification-assessment.md`; summarised here because both
