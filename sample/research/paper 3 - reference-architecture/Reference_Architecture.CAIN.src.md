@@ -246,15 +246,15 @@ The architecture is demonstrated against three scenarios chosen to span heteroge
 
 An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
 
-Knowledge Services executes hybrid vector and graph retrieval with permissions applied at query time and citations returned; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
+AI Runtime coordinates the request path; Knowledge Services executes hybrid vector and graph retrieval with permissions applied at query time and citations returned; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
 
 The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to enforce.
 
 ## 9.2 Scenario 2 — Enterprise Agentic Workflow with Human Approval
 
-A supplier invoice exception requires investigation across several systems, a proposed resolution, and human approval before any financial commitment.
+A supplier invoice exception requires investigation across several systems and enterprise knowledge sources, a proposed resolution, and human approval before any financial commitment.
 
-Agent Services plans the investigation and invokes tools with declared permissions; the runtime enforces execution limits and interposes an approval step, since the action is classified as high-risk. [@eu-ai-act] The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
+Agent Services plans the investigation and invokes tools with declared permissions; the runtime enforces execution limits and interposes an approval step where governance policy or risk classification requires human authorization. The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
 
 Where policy requires human approval, its workflow coordination belongs in the runtime: an approval step implemented independently by each application cannot be governed uniformly or evidenced consistently.
 
@@ -262,7 +262,7 @@ Where policy requires human approval, its workflow coordination belongs in the r
 
 An engineering organization adopts AI assistance for code review, where suggestions must respect internal standards, must not leak proprietary code to unapproved providers, and must be measurable in their effect on delivery.
 
-Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
+AI Runtime coordinates the code-review interaction; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
 
 ::: {custom-style="Caption"}
 **Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting, – not exercised.
