@@ -241,7 +241,7 @@ Three feedback paths complete the model, and they are the reason a purely layere
 
 **Evaluation to developer experience.** Evaluation results are of little use if they reach only a platform dashboard. Returned to developers as quality signals against their own applications, they close the loop between platform measurement and application improvement.
 
-**Operations to model services.** Cost and capacity are architectural inputs, not merely reporting outputs. Routing decisions informed by observed cost and latency are the mechanism through which R10 is discharged at runtime rather than in a monthly review.
+**Operations to model services.** Cost and capacity are architectural inputs, not merely reporting outputs. Routing decisions informed by observed cost and capacity are the mechanism through which R10 is discharged at runtime rather than in a monthly review.
 
 # 8 Enterprise Operating Model
 
