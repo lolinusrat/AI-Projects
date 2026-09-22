@@ -62,7 +62,7 @@ Platform engineering supplies the organizational and architectural model this pa
 
 ## 2.6 Gap
 
-The literature therefore supplies the method for building reference architectures, the organizational model for platforms, and the lifecycle for models. The gap is not the absence of enterprise AI capability models or technology-independent reference architectures, but how shared-platform capability boundaries should be drawn using explicit criteria, how execution-path assurance and feedback relationships should be represented across them, and whether the resulting decomposition is consistent with heterogeneous workloads and independently developed vendor platforms, while remaining stable under a change of realization technology.
+The literature therefore supplies the method for building reference architectures, the organizational model for platforms, and the lifecycle for models. The gap is not the absence of enterprise AI capability models or technology-independent reference architectures, but how shared-platform capability boundaries should be drawn using explicit criteria, how execution-path assurance and feedback relationships should be represented across them, and whether the resulting decomposition is consistent with heterogeneous workloads and independently developed vendor platforms, while remaining stable under a change of realization technology. Consequently, the examined approaches provide complementary parts of the problem rather than a single implementable account of the shared enterprise platform: its capability boundaries, dependencies, execution-path assurance, ownership and evolution under technology change.
 
 # 3 Research Method
 
