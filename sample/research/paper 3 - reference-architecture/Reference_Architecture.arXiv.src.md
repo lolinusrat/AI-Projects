@@ -201,6 +201,15 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 
 **D4 — The platform is versioned independently of its consumers.** *Rationale:* an enterprise platform serving many applications should not require coordinated consumer change for routine platform evolution. *Consequence:* capability interfaces become contracts with compatibility obligations, and platform management becomes a first-class domain rather than an operational afterthought.
 
+
+::: {custom-style="Figure"}
+![](media/figure2_reference_architecture.png){width=3.4in height=2.04in}
+:::
+
+::: {custom-style="Caption"}
+**Fig. 3.** Capability-based reference architecture. Developer Experience supports build-time platform consumption; enterprise applications execute through the AI Runtime and the execution capabilities it coordinates.
+:::
+
 ::: {custom-style="Caption"}
 **Table 2.** Alternative decompositions constructed from the same requirements and tested against the boundary criteria of Section 5. Verdicts and the evidence behind them are recorded in the artifact.
 :::
@@ -211,14 +220,6 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 | Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
 | Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
 | Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
-
-::: {custom-style="Figure"}
-![](media/figure2_reference_architecture.png){width=3.4in height=2.04in}
-:::
-
-::: {custom-style="Caption"}
-**Fig. 3.** Capability-based reference architecture. Developer Experience supports build-time platform consumption; enterprise applications execute through the AI Runtime and the execution capabilities it coordinates.
-:::
 
 The layering places infrastructure at the base as an implementation concern. This is deliberate: which compute, storage, indexing and identity technologies realize the platform is precisely the class of decision the architecture is designed to leave open. Control-plane responsibilities are distributed across Governance, Security, Platform Management and Operations rather than modeled as a separate capability, while the AI Runtime remains the coordination point for request-path enforcement. Quality attributes such as scalability, availability and resilience are treated as properties of capability realizations and their interactions rather than as separate capability domains; their concrete mechanisms and targets are realization-specific, with Operations providing the telemetry and capacity signals needed to manage them.
 
