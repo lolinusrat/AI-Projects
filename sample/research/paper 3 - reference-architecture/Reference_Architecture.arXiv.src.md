@@ -183,14 +183,6 @@ Each domain is specified in Table 1 by purpose, responsibilities, dependencies a
 | Operations | Observable, operable platform | Tracing, logging, AI-specific execution telemetry, policy and evaluation signals, provenance, cost and capacity | Infra; all execution | R8, R10 |
 | Platform Management | Sustain the platform as a product | Tenancy, configuration, deployment, versioning, release, catalog, lifecycle evolution | Ops; Gov | R11 |
 
-
-
-# 6 Capability-Based Reference Architecture
-
-The reference architecture arranges capability domains according to their dependency relationships (Fig. 3). Platform consumption, execution and sustainment form the principal structural layers, while assurance spans execution as a cross-cutting concern. The arrangement expresses dependency rather than a strict call sequence.
-
-Four architectural decisions shape the arrangement, stated here in the form of decision, rationale and consequence.
-
 ::: {custom-style="Caption"}
 **Table 2.** Alternative decompositions constructed from the same requirements and tested against the boundary criteria of Section 5. Verdicts and the evidence behind them are recorded in the artifact.
 :::
@@ -201,6 +193,13 @@ Four architectural decisions shape the arrangement, stated here in the form of d
 | Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
 | Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
 | Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
+
+
+# 6 Capability-Based Reference Architecture
+
+The reference architecture arranges capability domains according to their dependency relationships (Fig. 3). Platform consumption, execution and sustainment form the principal structural layers, while assurance spans execution as a cross-cutting concern. The arrangement expresses dependency rather than a strict call sequence.
+
+Four architectural decisions shape the arrangement, stated here in the form of decision, rationale and consequence.
 
 **D1 — Applications consume capabilities; they do not implement them.** *Rationale:* capabilities implemented independently within applications tend to be repeated across applications, with divergent quality and governance. *Consequence:* the developer experience domain becomes critical.
 
