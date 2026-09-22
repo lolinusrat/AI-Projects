@@ -17,6 +17,7 @@ how the work developed is required.
 | `technology-substitution-results.md` | C3 | What the substitution actually produced, reported as observed: the change footprint, the interface-inventory comparison, the neighbouring test results, the discrimination case, and the two deviations from the protocol. |
 | `technology-substitution-frozen.sha256.md` | C3 | SHA-256 digests of the protocol, the before-inventory and the inventory script, recorded 2026-09-05 before the substitution. The file states plainly that digests establish integrity rather than chronology, and identifies which of the three verify from this anonymized copy. |
 | `technology-substitution.before.sha256`, `technology-substitution.after.sha256` | C3 | The interface inventory of the five capability surfaces, 111 files, hashed before and after the substitution. Both files' records are byte-identical, which is the F3 result. |
+| `boundary-containment-negative-control-protocol.md`, `boundary-containment-negative-control-results.md` | C3 | The negative control for the containment measurement, frozen before execution and reported as observed: the planted cross-boundary dependency, the detection, and the revert. Digests in `boundary-containment-negative-control.frozen.sha256`, inventories in `negative-control.before.sha256` and `negative-control.after.sha256`. |
 | `freeze_interface_inventory.py` | C3 | The script that produced the inventories, shipped unmodified so that its frozen digest verifies. |
 
 ## Verifying the headline claims in twenty minutes
@@ -33,6 +34,7 @@ lives, and what you should find.
 | Falsification outcomes (§X, §X-A, §X-B, §X-C) | `falsification-assessment.md` §5 | F1, F2 and F3 all tested and none met; one recorded exception each for F2's two assessments | 3 min |
 | Technology substitution executed, not argued (§X-C) | `technology-substitution-frozen.sha256.md`, then `technology-substitution-results.md` | The frozen record identifies the **original, pre-anonymization** protocol; the anonymized review copy is redacted and deliberately does not reproduce that digest (see the note in that file). What verifies here: `freeze_interface_inventory.py` reproduces its digest exactly, and both interface inventories share one records-only digest. The results record the substitution as **OpenAI → Ollama** | 4 min |
 | **0 cross-boundary interface changes** (§X-C) | `technology-substitution-results.md` §1 and §6 | All five interface surfaces byte-identical across 111 files; 0 files modified in the four neighbouring domains; **1** file changed within Model Services, in configuration | 4 min |
+| Measurement discriminates a violation (§X-C) | `boundary-containment-negative-control-results.md` §1 and §4 | A planted realization-specific field changes **1** AI Runtime interface file and its surface aggregate; the other four surfaces byte-identical; the tree restored after revert | 3 min |
 | Boundary criteria do real but incomplete work (§5) | `alternative-decompositions.md` §5 | A and D rejected; B ambiguous; **C preferred on the criteria and not adopted** | 3 min |
 
 The sections that follow give the full procedure for *re-deriving* each result

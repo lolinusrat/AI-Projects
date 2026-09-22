@@ -469,11 +469,16 @@ EXPECTED = {"README.md", "requirements-traceability.md",
             "alternative-decompositions.md",
             "technology-substitution-protocol.md",
             "technology-substitution-results.md",
-            "technology-substitution-frozen.sha256.md"}
-check(present == EXPECTED, "artifact is exactly the nine expected markdown files",
+            "technology-substitution-frozen.sha256.md",
+            "boundary-containment-negative-control-protocol.md",
+            "boundary-containment-negative-control-results.md"}
+check(present == EXPECTED, "artifact is exactly the eleven expected markdown files",
       f"unexpected {sorted(present - EXPECTED)}; missing {sorted(EXPECTED - present)}")
 INVENTORIES = {"technology-substitution.before.sha256",
                "technology-substitution.after.sha256",
+               "negative-control.before.sha256",
+               "negative-control.after.sha256",
+               "boundary-containment-negative-control.frozen.sha256",
                "freeze_interface_inventory.py"}
 check(INVENTORIES <= {p.name for p in ART.iterdir()},
       "both inventories and the script that produced them ship with the artifact")
