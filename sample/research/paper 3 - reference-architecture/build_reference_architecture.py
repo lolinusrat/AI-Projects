@@ -573,9 +573,22 @@ def keep_table_together(tbl):
     return tbl
 
 
-# A table caption sits above its table and can be left on the previous page.
-# Binding it with keepNext fixes that but pushes the CAIN body past its
-# ten-page limit, so it is not applied; see the freeze notes.
+def keep_caption_with_table(xml):
+    """A table caption sits above its table, so it needs keepNext too.
+
+    Figure captions sit below their figure and must not get keepNext, so this
+    only touches a paragraph immediately followed by a table. Without it a
+    caption can be stranded at the foot of the previous page.
+    """
+    def one(m):
+        p = m.group(0)
+        if "<w:keepNext/>" in p:
+            return p
+        if "<w:pPr>" in p:
+            return p.replace("<w:pPr>", "<w:pPr><w:keepNext/>", 1)
+        return re.sub(r"(<w:p[ >])", r"\1<w:pPr><w:keepNext/></w:pPr>", p, count=1)
+    return re.sub(r"<w:p[ >](?:(?!</w:p>).)*?</w:p>(?=\s*<w:tbl>)", one, xml, flags=re.S)
+
 
 def patch_tables(xml):
     """Booktabs rules, 9pt cell text, header row repeat."""
@@ -612,7 +625,13 @@ def patch_tables(xml):
         out.append(tbl)
         pos = m.end()
     out.append(xml[pos:])
-    return "".join(out)
+    xml_out = "".join(out)
+    # CAIN has a hard ten-page body limit and binding captions costs it about
+    # five lines, so the variants differ here deliberately: arXiv, which has no
+    # limit, gets captions bound to their tables; CAIN keeps the space.
+    if not VARIANT.startswith("cain"):
+        xml_out = keep_caption_with_table(xml_out)
+    return xml_out
 
 
 # A4 with LNCS text block (12.2 cm wide). Reference elements come first in sectPr.
