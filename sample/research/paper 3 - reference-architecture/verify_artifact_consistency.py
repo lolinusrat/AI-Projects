@@ -654,10 +654,10 @@ check("No boundary failure occurred" not in paper,
 check("by declaration rather than by omission" in paper,
       "the zero-cost entry is described as recorded absence of vendor charge")
 _r2 = paper[paper.index("**R2 —"):]; _r2 = _r2[:_r2.index("**R3 —")]
-_v_anchor = ("**Knowledge Services** provides" if "**Knowledge Services** provides" in paper
-             else "**The architectural distinctions shaping the decomposition")
+# One anchor serves both Section V forms: the per-domain paragraphs (arXiv) and the
+# single distinctions paragraph (CAIN) both follow this lead-in sentence.
 check("where applicable" in _r2 and "where applicable" in
-      paper[paper.index(_v_anchor):][:900],
+      paper[paper.index("The architectural distinctions that shape the decomposition"):][:1300],
       "Section V qualifies attribution the way R2 does")
 check("omitted for confidentiality" in paper,
       "Section III discloses that organization-specific detail is withheld")
