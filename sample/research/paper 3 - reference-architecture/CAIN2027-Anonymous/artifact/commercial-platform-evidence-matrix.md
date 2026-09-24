@@ -6,9 +6,9 @@ ratings was derived, so the comparison is reproducible rather than an author
 impression.
 
 > **Status: FROZEN, re-rated 24 September 2026.** All four vendors collected and
-> calibrated. Table 4 now carries **37 substantial, 3 partial, 0 limited**, after
-> six cells were re-scored against the Table 1 responsibilities — see
-> **Re-rating — 24 September 2026** below. The originally published result was
+> calibrated. Table 4 now carries **36 substantial, 4 partial, 0 limited**, after
+> all forty cells were counted against the Table 1 responsibilities: six were
+> raised and one lowered — see **Re-rating — 24 September 2026** below. The originally published result was
 > 31 substantial and 9 partial. Any change here must be mirrored in Table 4 and
 > vice versa.
 
@@ -39,7 +39,10 @@ talks, analyst reports and third-party summaries are not.
 of the assessed platform's documented capability surface. Separately licensed
 adjacent governance, compliance or audit products — Microsoft Purview, Google
 Security Command Center, AWS Audit Manager — are excluded, consistently across
-vendors. Documented Preview features count, since the rubric scores documented
+vendors, as are separately billed products documented outside the assessed
+platform, such as Google API Gateway's model routing. A vendor's official
+technical documentation on its own documentation site is admissible (for
+example Google's `adk.dev` for the Agent Development Kit). Documented Preview features count, since the rubric scores documented
 capability rather than general availability.
 
 ## Scoring rubric
@@ -365,7 +368,7 @@ than take the rating on trust.
 | Microsoft Foundry | Platform Management | ● | Control Plane "centralizes management for your AI agent fleet, from build to production" across projects, with fleet management, observability, compliance enforcement and security | <https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview> | 2026-08-15 | verified |
 | Google Vertex AI | Developer Experience | ● | Gen AI SDK: "unified interface" across the Gemini Developer API and Agent Platform; code portable between them "without rewriting your code". Model Garden discover/test/customize/deploy. Colab, Colab Enterprise, Workbench notebooks; GitHub samples. | <https://cloud.google.com/vertex-ai/generative-ai/docs/sdks/overview> | 2026-08-15 | verified |
 | Google Vertex AI | AI Runtime | ● | Agent Runtime (managed, serverless); Sessions provide execution state; Agent Gateway; asynchronous and bidirectional streaming. | <https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview> | 2026-08-15 | verified |
-| Google Vertex AI | Model Services | ● | Model Garden: single library of Google and partner models, consistent deployment pattern, integrated tuning/evaluation/serving. Documented model lifecycle with retirement dates and migration paths. Per-region and per-model quotas with token metrics. | <https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models> <br> <https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions> | 2026-08-15 | verified |
+| Google Vertex AI | Model Services | ◐ | Against Table 1 (registry, provider abstraction, routing, quota, fallback, consumption accounting): **registry** — Model Garden "helps you discover, test, customize, and deploy models and assets from Google and Google partners"; **quota** — documented quotas and system limits for generative AI models, adjustable on request; **consumption accounting** — model observability metrics from which "you can also estimate costs for running each model". **Provider abstraction partial** — the OpenAI-compatible Chat Completions endpoint serves Gemini and several partner and open models, but Claude uses Anthropic's native format; the same endpoint is not the same interface. **Routing partial** — regional routing through the global endpoint only; the Model Optimizer page was withdrawn before the snapshot. **Fallback partial** — client retry on the same model; Provisioned Throughput overflow is a billing fallback, not a model fallback. API Gateway model routing (Preview, 3 Aug 2026) is a separately billed product documented outside the Agent Platform and is excluded under the inclusion rule. 3 of 6 firm — exactly half, so ◐. | <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/quotas> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/use-partner-models> | 2026-08-15; re-rated 2026-09-24 | verified |
 | Google Vertex AI | Knowledge Services | ● | Against Table 1 (ingestion, indexing, refresh, structured, vector and graph retrieval, metadata filtering, attribution and citation): **ingestion** — "Ingest data from different data sources. For example, local files, Cloud Storage, and Google Drive"; **indexing** — "RAG Engine creates an index called a corpus"; **refresh** — incremental re-import skips a file when "The file has already been imported. The file hasn't changed"; **vector** — RagManagedDb, Vector Search, Pinecone and others; **metadata filtering** — `filter.metadata_filter` "using Common Expression Language (CEL)" (Preview); **citation** — "A successful response returns the generated content with citations." Graph retrieval absent (Spanner GraphRAG is an Architecture Center pattern, not a feature); structured retrieval only through the separately branded Agent Search, not credited. 6 of 8 firm. The original "no citation support found" was a retrieval error. | <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/rag-api> | 2026-08-15; re-rated 2026-09-24 | verified |
 | Google Vertex AI | Agent Services | ● | Memory Bank (generation, revisions, profiles, IAM-scoped access), Sessions, Skill Registry, Agent Identity, Managed Agents API, sandbox environment, Agent2Agent, first-party ADK. | <https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview> | 2026-08-15 | verified |
 | Google Vertex AI | Governance | ◐ | Against Table 1: **policy** — Model Armor; **approval** — the `vertexai.allowedModels` organization policy restricts users to an approved model set (credited on the same basis as Foundry's approved-models policy). **Audit partial** — Data Access audit logs (disabled by default) and Model Armor interceptions in traces; no record of human involvement. **Compliance partial** — the compliance widget depends on Security Command Center Premium/Enterprise, a separately licensed product, excluded. Risk classification not evidenced (SCC "AI risks by severity" ranks security posture, not AI use cases). 2 of 5 firm. | <https://cloud.google.com/security-command-center/docs/model-armor-overview> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/control-model-access> | 2026-08-15; re-rated 2026-09-24 | verified |
@@ -381,7 +384,7 @@ than take the rating on trust.
 | IBM watsonx | Governance | ● | watsonx.governance: "end-to-end monitoring for machine learning and generative AI models… from request to production"; facts from models built with "IBM tools **or third-party providers**" in a single dashboard; OpenPages integration | <https://www.ibm.com/docs/en/watsonx/saas?topic=governing-ai> | 2026-08-15 | verified |
 | IBM watsonx | Security | ● | IAM and access groups, encryption at rest and in motion, customer-managed keys, tenant isolation. AI-specific attack-surface evidence less explicit than AWS or Google | <https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-overview.html?context=wx> | 2026-08-15 | title-level |
 | IBM watsonx | Evaluation | ● | Against Table 1 (offline and online evaluation, correctness, groundedness, safety, outcomes): **offline** — the ADK evaluation framework assesses agent behavior "by comparing simulated agent interactions, referred to as trajectories, against a predefined set of reference data"; **online** — "Agentic runtime monitoring provides a governance capability for agentic AI services that run in production environments" (GA 11 Dec 2025); **correctness** — Text Match, Tool Call Precision/Recall, answer similarity; **groundedness** — Faithfulness, Answer relevance, Context relevance; **safety** — Input/Output HAP, Input/Output PII, Prompt safety risk; **outcomes** — Journey Success (task-level, not business KPIs). 6 of 6. Originally ◐ on a product page that names no metric. | <https://developer.watson-orchestrate.ibm.com/evaluate/overview> <br> <https://developer.watson-orchestrate.ibm.com/evaluate/evaluate> <br> <https://www.ibm.com/docs/en/watsonx/saas?topic=models-evaluating-agents-agentic-applications> | 2026-08-15; re-rated 2026-09-24 | verified |
-| IBM watsonx | Operations | ● | Against Table 1 (tracing, logging, AI-specific execution telemetry, policy and evaluation signals, provenance, cost and capacity): **tracing** — runtime monitoring "continuously collects execution traces"; ADK traces "visualize the complete path a request takes through the agent"; **logging** — activity tracking events "to report on activities that change the state of a service", including `agent-release.create` and `tool.run`; **AI telemetry** — input and output token count, tool call accuracy, conversation duration; **cost** — Estimated cost. **Signals partial** — evaluation metrics, dashboards and alerts are documented, policy-enforcement spans are September 2026 and excluded; **provenance partial**. 4 of 6 firm. Originally ◐ on a product page. | <https://www.ibm.com/docs/en/watsonx/saas?topic=models-evaluating-agents-agentic-applications> <br> <https://developer.watson-orchestrate.ibm.com/traces/overview> <br> <https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=logs-list-events-activity-tracking> | 2026-08-15; re-rated 2026-09-24 | verified |
+| IBM watsonx | Operations | ● | Against Table 1 (tracing, logging, AI-specific execution telemetry, policy and evaluation signals, provenance, cost and capacity): **tracing** — runtime monitoring "continuously collects execution traces"; ADK traces "visualize the complete path a request takes through the agent" (ADK 2.5.0, 27 Feb 2026); **logging** — activity tracking events "to report on activities that change the state of a service", including `agent-release.create` and `tool.run`; **AI telemetry** — input and output token count, tool call accuracy, conversation duration; **policy and evaluation signals** — evaluation metrics and HAP/PII guardrail detections feed watsonx.governance dashboards and alerts (runtime monitoring GA 11 Dec 2025). **Cost and capacity partial** — throughput and latency are documented in model health monitoring, but the "Estimated cost" metric cannot be dated before the snapshot, and the FinOps cost dashboard is post-snapshot (late Aug 2026); **provenance partial**. 4 of 6 firm. Policy-enforcement spans in traces (Sep 2026) are excluded. Originally ◐ on a product page. | <https://www.ibm.com/docs/en/watsonx/saas?topic=models-evaluating-agents-agentic-applications> <br> <https://developer.watson-orchestrate.ibm.com/traces/overview> <br> <https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=logs-list-events-activity-tracking> | 2026-08-15; re-rated 2026-09-24 | verified |
 | IBM watsonx | Platform Management | ● | Orchestrate agent control plane: "a centralized operational layer to observe, govern and optimize AI agents across your enterprise, **no matter where they were built or where they run**"; governed catalog, enterprise-wide agent and tool discovery, environments, model lifecycle | <https://www.ibm.com/products/watsonx-orchestrate/agent-control-plane> | 2026-08-15 | verified |
 
 ---
@@ -591,9 +594,9 @@ Two causes, neither a finding about the vendors.
 | Microsoft Foundry / Governance | 3 / 5 | policy, compliance, approval (approved-models policy) | audit partial without Purview; risk classification absent | Control Plane overview ms.date 2026-05-06; approved-models policy page ms.date 2026-02-02 |
 | Amazon Bedrock / Platform Management | 6 / 7 | versioning, release, deployment, configuration, catalog, lifecycle evolution | tenancy partial | AgentCore Runtime versioning since the 2025 preview; Registry public preview April 2026 |
 | Google Vertex AI / Knowledge Services | 6 / 8 | ingestion, indexing, refresh, vector, metadata filtering, citation | graph absent; structured only via Agent Search, not credited | RAG API citation and incremental-import text present in a 12 Mar 2026 archive capture; metadata search in an 11 Apr 2026 capture* |
-| Google Vertex AI / Platform Management | 5 / 7 | deployment, configuration, versioning, catalog, lifecycle evolution | release partial (revision traffic splitting undated, not credited); tenancy partial | Model Registry aliases, Model Garden and the model-versions page predate 2026; Agent Registry GA 18 Jun 2026 |
+| Google Vertex AI / Platform Management | 6 / 7 | deployment, configuration, versioning, release, catalog, lifecycle evolution | tenancy partial. Release was first recorded as undated; the release notes date revision traffic splitting to public preview on 19 May 2026 | Model Registry aliases, Model Garden and the model-versions page predate 2026; Agent Registry GA 18 Jun 2026 |
 | IBM watsonx / Evaluation | 6 / 6 | offline, online, correctness, groundedness, safety, outcomes | outcomes is task-level (Journey Success), not business KPIs | agent runtime monitoring GA 11 Dec 2025 (IBM announcement, used for dating) |
-| IBM watsonx / Operations | 4 / 6 | tracing, logging, AI-specific telemetry, cost | signals partial (policy-enforcement spans are Sep 2026, excluded); provenance partial | runtime monitoring GA 11 Dec 2025; ADK traces from ADK 2.5.0, before 2.14.0 of 14 Apr 2026 |
+| IBM watsonx / Operations | 4 / 6 | tracing, logging, AI-specific telemetry, policy and evaluation signals | cost and capacity partial (Estimated cost undated; FinOps dashboard post-snapshot); provenance partial | runtime monitoring GA 11 Dec 2025; ADK traces from ADK 2.5.0, 27 Feb 2026 (an earlier version of this row misdated ADK 2.14.0) |
 
 \* The archive captures were reported by the verification pass; they could not
 be re-fetched on 24 September because the Wayback Machine rate-limited the
@@ -612,14 +615,45 @@ stated ground: Foundry documents compliance posture monitoring and remediation
 natively in the Control Plane, while AWS and Google document compliance only
 through separately licensed products.
 
-### Verification of the other 31 cells
+### Cell lowered (● → ◐)
 
-Every ● cell in the domains touched above was re-checked against Table 1 in the
-same pass, and all held. The counts:
+| Cell | Firm / listed | Firm | Partial or absent |
+|:---|:---:|:---|:---|
+| Google Vertex AI / Model Services | 3 / 6 | registry, quota, consumption accounting | provider abstraction partial (Claude outside the common interface); routing partial (regional only); fallback partial (same-model retry). API Gateway model routing excluded under the inclusion rule |
 
-- Foundry: Platform Management 7/7, Knowledge Services 6/8, Evaluation 6/6.
-- Bedrock: Agent Services 5/5, Knowledge Services 8/8.
-- watsonx: Governance 5/5, Platform Management 7/7.
+The original ● rested on Model Garden, model lifecycle and quotas, which cover
+registry, quota and consumption accounting only. Provider abstraction, routing
+and fallback are the responsibilities through which Model Services discharges
+R1, so the lower rating is substantive rather than clerical.
+
+### Verification of the other ● cells
+
+All forty cells have now been counted against Table 1 under the counting rules
+above. The first pass counted the cells in question and some neighbours; a
+second pass on 24 September 2026, one agent per vendor, counted the rest.
+Every ● other than Vertex AI Model Services held:
+
+| Platform | Counts (firm / listed) |
+|:---|:---|
+| Bedrock | Developer Experience 5/5, AI Runtime 6/6, Model Services 5/6 (fallback partial), Security 6/7, Agent Services 5/5, Knowledge Services 8/8, Evaluation 6/6, Operations 5/6 |
+| Foundry | Developer Experience 5/5, AI Runtime 6/6, Model Services 6/6, Security 7/7, Agent Services 3/5 (thinnest), Knowledge Services 6/8, Evaluation 6/6, Operations 5/6, Platform Management 7/7 |
+| Vertex AI | Developer Experience 5/5, AI Runtime 6/6, Security 6/7, Agent Services 5/5, Evaluation 6/6 |
+| watsonx | Developer Experience 5/5, AI Runtime 6/6, Model Services 5/6 (quota partial), Security 6/7, Agent Services 5/5, Governance 5/5, Platform Management 7/7 |
+
+Corrections this pass made to earlier notes:
+- **Vertex AI Runtime:** human approval *is* documented (ADK 2.0 human-input
+  nodes, GA 19 May 2026, on `adk.dev`). Retry and fallback are not AI Runtime
+  responsibilities in Table 1.
+- **Vertex AI Agent Services:** the matrix note that "planning is first-party
+  via ADK" is supported by `adk.dev` rather than the cloud-domain pages. From
+  cloud-domain pages alone the count is 3/5, still ●.
+- **Bedrock:** fallback is not documented as model or provider failover. The
+  prompt router's "fallback model" is a quality anchor, and AWS leaves Regional
+  failover to the customer. The manuscript should not claim fallback for AWS,
+  and does not.
+- **Bedrock Operations:** CloudWatch and CloudTrail are treated as the
+  platform's own telemetry base, not as excluded adjacent products. AgentCore
+  Observability is documented as "powered by Amazon CloudWatch".
 
 The watsonx Platform Management rationale no longer depends on the marketing
 page it cited. Environments, draft-to-live deployment, agent versions, the

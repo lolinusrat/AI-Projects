@@ -30,8 +30,8 @@ widening a domain definition, or where it had no home at all.
 
 **Result: no failure.** All forty cells were rated without redefining a domain,
 and no platform documented a responsibility that could not be placed. Every
-platform reached at least partial coverage in all ten domains; thirty-seven of
-the forty ratings are substantial and three partial, after the 24 September 2026
+platform reached at least partial coverage in all ten domains; thirty-six of
+the forty ratings are substantial and four partial, after the 24 September 2026
 re-rating recorded in `commercial-platform-evidence-matrix.md` (originally
 thirty-one and nine).
 
