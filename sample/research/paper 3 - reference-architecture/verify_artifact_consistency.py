@@ -95,7 +95,7 @@ rationales = re.findall(r"^\| (?:Amazon Bedrock|Microsoft Foundry|Google Vertex 
                         r"[^|]+\|[^|]+\|([^|]+)\|", matrix, re.M)
 check(len(rationales) == 40 and all(len(r.strip()) > 20 for r in rationales),
       "all 40 register rows carry an evidence rationale")
-check(all(re.match(r"\s*\d{4}-\d{2}-\d{2}\s*$", d) for _, d, _ in rows_full),
+check(all(re.match(r"\s*\d{4}-\d{2}-\d{2}(; re-rated \d{4}-\d{2}-\d{2})?\s*$", d) for _, d, _ in rows_full),
       "all 40 register rows carry an access date")
 check(all(p.strip() in {"verified", "researcher-read", "author-read", "title-level"}
           for _, _, p in rows_full), "all 40 register rows carry a known provenance value")
@@ -305,6 +305,22 @@ for dom, word in (("Knowledge Services", "retrieval"), ("Agent Services", "agent
     if s3.get(dom) != "\u2013":
         check(word in sec93.lower(),
               f"Table 3 marks {dom} in S3, so Section 9.3 must exercise it")
+
+# Every principal mark must be named in its own scenario's narrative. Security was
+# once principal in S1 and S2 while neither section mentioned it.
+ALIAS = {"AI Runtime": ("ai runtime", "the runtime")}
+def _scenario(n):
+    seg = paper[paper.index(f"## 9.{n}"):]
+    ends = [seg.find(m, 5) for m in ("\n## ", "\n# ", "**Table 3.**")]
+    seg = seg[:min(e for e in ends if e > 0)]
+    return "\n".join(l for l in seg.splitlines() if not l.startswith("|")).lower()
+unnamed = []
+for n in (1, 2, 3):
+    text = _scenario(n)
+    for dom, v in cells.items():
+        if v[n - 1] == "\u25cf" and not any(a in text for a in ALIAS.get(dom, (dom.lower(),))):
+            unnamed.append(f"S{n}/{dom}")
+check(not unnamed, "every principal mark in Table 3 is named in its scenario", f"{unnamed}")
 
 # ------------------------------- Fig. 4 arrow semantics vs the request-path prose
 # Fig. 4's dashed edges are control decisions and feedback: Security and Governance

@@ -5,10 +5,12 @@ for Enterprise AI Platforms*. It records how each of the 40 capability-coverage
 ratings was derived, so the comparison is reproducible rather than an author
 impression.
 
-> **Status: FROZEN.** All four vendors collected, cross-vendor calibration
-> complete, and the ratings below are those published in **Table 4** of the
-> manuscript (31 substantial, 9 partial, 0 limited). Any change here must be
-> mirrored in Table 4 and vice versa.
+> **Status: FROZEN, re-rated 24 September 2026.** All four vendors collected and
+> calibrated. Table 4 now carries **37 substantial, 3 partial, 0 limited**, after
+> six cells were re-scored against the Table 1 responsibilities — see
+> **Re-rating — 24 September 2026** below. The originally published result was
+> 31 substantial and 9 partial. Any change here must be mirrored in Table 4 and
+> vice versa.
 
 ## Snapshot date
 
@@ -26,12 +28,19 @@ The rubric scores **documented** coverage, not actual capability. Where a
 vendor's documentation cannot be located or retrieved, the rating falls, by
 design. This is the intended behavior — the comparison is of what an enterprise
 architect can establish from published material — but it means a low rating is
-evidence about documentation as much as about the product. Two cells in this
-matrix are affected (Google Operations, and three IBM cells at title-level
-verification), and both are disclosed below.
+evidence about documentation as much as about the product. Retrieval problems
+affected Google Operations and three IBM cells at the original snapshot; all
+were later resolved, as recorded below.
 
 Only **official vendor documentation** is admissible. Blog posts, conference
 talks, analyst reports and third-party summaries are not.
+
+**Inclusion rule.** Related first-party services count only where they form part
+of the assessed platform's documented capability surface. Separately licensed
+adjacent governance, compliance or audit products — Microsoft Purview, Google
+Security Command Center, AWS Audit Manager — are excluded, consistently across
+vendors. Documented Preview features count, since the rubric scores documented
+capability rather than general availability.
 
 ## Scoring rubric
 
@@ -49,8 +58,9 @@ quality, maturity or market position.
 
 ### Rubric asymmetry — stated in the paper (§XI-B)
 
-The domains do not enumerate equal numbers of responsibilities. Governance
-lists six and Platform Management nine, so both are strict; Security and Model
+The domains do not enumerate equal numbers of responsibilities. In Table 1
+Governance lists five and Platform Management seven, and Knowledge Services
+eight, so all three are strict; Security and Model
 Services are comparatively permissive. A pattern of `◐` in the wide domains is
 therefore partly an artifact of how the domain definitions were written, not
 purely a finding about vendors. §XI-B now discloses this, noting that
@@ -98,7 +108,7 @@ exercise (then numbered Table 3); their derivation was not recorded.
 
 ## A — Amazon Web Services (Bedrock, AgentCore)
 
-Row as published in Table 4: **● ● ● ● ● ◐ ● ● ● ◐**
+Row as published in Table 4: **● ● ● ● ● ◐ ● ● ● ●** (Platform Management re-rated ◐→● on 24 Sep 2026; the table below is the original assessment)
 Changes from baseline: **Agent Services ◐→●, Evaluation ◐→●, Platform Management ○→◐**
 
 | Domain | Prior | Proposed | Evidence | Verification |
@@ -131,17 +141,22 @@ LlamaIndex, Google ADK".
 rationale must record the delegation, because a reviewer checking for
 "planning" will not find it.
 
-**This is evidence for the paper's thesis, not against it.** AWS supplies the
-durable substrate — runtime, memory, registry, identity — while the volatile
-reasoning layer is provided by substitutable frameworks. That is
-technology-neutrality visible in the vendor's own architecture, and it belongs
-in §X-A or §XI-C rather than being left as a table cell.
+> **Superseded, 24 September 2026.** The eight-responsibility list above is not
+> Table 1's, which lists five: planning, tool invocation, agent memory,
+> reflection and multi-agent collaboration. And the delegation claim is wrong
+> for the snapshot. AgentCore Harness is "A managed agent loop" that
+> "handles orchestration, tool execution, memory management, and response
+> generation" (GA June 2026), and episodic memory documents reflections that
+> "analyz[e] past episodes to surface insights, patterns, and higher level
+> conclusions" (December 2025). Bedrock Agent Services is 5 of 5 and stays ●.
+> AWS supplies agent reasoning first-party *and* hosts third-party frameworks
+> on the same runtime; the paragraph below is kept as the original reading.
 
 ---
 
 ## C — Google Cloud (Vertex AI / Gemini Enterprise Agent Platform)
 
-Row as published in Table 4: **● ● ● ◐ ● ◐ ● ● ● ◐**
+Row as published in Table 4: **● ● ● ● ● ◐ ● ● ● ●** (Knowledge Services and Platform Management re-rated ◐→● on 24 Sep 2026; the table below is the original assessment)
 Changes from baseline: **AI Runtime ◐→●, Agent Services ◐→●, Evaluation ○→●,
 Platform Management ○→◐**  
 *(Operations was provisionally lowered to ◐, then restored to ● when the relocated observability documentation was found — see the Operations row.)*
@@ -164,11 +179,12 @@ text**, collected 2026-08-15.
 
 ### Architectural contrast worth keeping
 
-Google and AWS both reach `●` on Agent Services for opposite reasons. Google
-supplies the reasoning layer first-party through ADK; AWS explicitly delegates
-planning and reflection to substitutable third-party frameworks. The symbol
-flattens this away, but the contrast is direct evidence for the paper's thesis
-and belongs in §XI-C.
+*Withdrawn 24 September 2026.* This section contrasted Google supplying agent
+reasoning first-party with AWS delegating it to third-party frameworks. AWS
+documents a first-party managed agent loop (AgentCore Harness) before the
+snapshot, so the contrast does not hold, and §10.1 of the manuscript no longer
+uses it. Both vendors supply agent reasoning first-party; AWS additionally
+hosts third-party frameworks on the same runtime.
 
 ### ⚠ Google has reorganized the product
 
@@ -196,7 +212,7 @@ Two consequences:
 | Evaluation | Gen AI evaluation service; "Evaluate agents" documented as a distinct capability |
 | Runtime/lifecycle | Agent Platform described as a managed environment for "testing, release management, and reliability at a global scale" |
 
-### Not yet established
+### Not yet established (historical — all resolved before Table 4 was published)
 
 Governance specifics, Operations and monitoring breadth, Platform Management
 scope, Developer Experience breadth, and Model Services (Model Garden, routing,
@@ -213,7 +229,7 @@ observations above were re-extracted from page bodies for this reason.
 
 ## B — Microsoft (Foundry, Foundry Control Plane)
 
-Row as published in Table 4: **● ● ● ● ● ◐ ● ● ● ●**
+Row as published in Table 4: **● ● ● ● ● ● ● ● ● ●** (Governance re-rated ◐→● on 24 Sep 2026; the table below is the original assessment)
 Changes from baseline: **Agent Services ◐→●, Evaluation ◐→●, Platform
 Management ○→●**
 
@@ -264,7 +280,7 @@ responsibilities.
 
 ## D — IBM (watsonx.ai, watsonx.governance, watsonx Orchestrate)
 
-Row as published in Table 4: **● ● ● ◐ ● ● ● ◐ ◐ ●**
+Row as published in Table 4: **● ● ● ◐ ● ● ● ● ● ●** (Evaluation and Operations re-rated ◐→● on 24 Sep 2026; the table below is the original assessment)
 Changes from baseline: **Developer Experience ◐→●, AI Runtime ◐→●, Model
 Services ◐→●, Agent Services ◐→●, Evaluation ◐→◐ (held), Operations ◐→◐ (held),
 Platform Management ○→●**
@@ -332,17 +348,17 @@ than take the rating on trust.
 | Amazon Bedrock | Model Services | ● | Access to many foundation models with documented model swapping; model lifecycle states (Active/Legacy/EOL) exposed via API; token accounting, quotas, provisioned throughput. | <https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html> <br> <https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html> | 2026-08-15 | researcher-read |
 | Amazon Bedrock | Knowledge Services | ● | Knowledge Bases: managed RAG, vector stores, structured data stores, Neptune Analytics GraphRAG; metadata filtering including recency; RetrieveAndGenerate returns citations to source chunks. | <https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html> <br> <https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html> | 2026-08-15 | researcher-read |
 | Amazon Bedrock | Agent Services | ● | AgentCore Runtime, Harness, Memory (short/long term), Gateway (MCP/tools), Identity, Registry, Evaluations, Observability, multi-agent support, governed tool access. | <https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html> | 2026-08-15 | verified |
-| Amazon Bedrock | Governance | ◐ | Guardrails: content policies, denied topics, sensitive-information protection, contextual grounding, prompt-attack protection, automated reasoning checks; account-level enforcement. Registry adds governed publishing/approval. Domain also requires risk classification, usage policy and compliance reporting, not evidenced as first-party. | <https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html> <br> <https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html> | 2026-08-15 | researcher-read |
+| Amazon Bedrock | Governance | ◐ | Against Table 1 (policy, approval rules, risk classification, audit, compliance): **policy** — Guardrails, and AgentCore Policy evaluating Gateway traffic against Cedar policies; **approval** — Registry "control access through an approval workflow". **Audit partial** — Policy decision logs, model invocation logging and CloudTrail reconstruct participants, context and policy decisions, but no first-party record of human involvement (R12). Risk classification and compliance reporting not evidenced; AWS Audit Manager is a separately licensed adjacent service and is excluded. 2 of 5 firm. | <https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html> <br> <https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html> <br> <https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html> | 2026-08-15; re-rated 2026-09-24 | verified |
 | Amazon Bedrock | Security | ● | Guardrails prompt-injection, jailbreak and prompt-leakage detection; AgentCore Identity with fine-grained access control; Gateway governs tool/service access; IAM and CloudTrail over Bedrock API activity. | <https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html> <br> <https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html> | 2026-08-15 | researcher-read |
 | Amazon Bedrock | Evaluation | ● | Bedrock evaluations cover models **and** knowledge bases, plus models and RAG sources *outside* Bedrock; automatic, human and LLM-as-judge evaluation; custom datasets and metrics. AgentCore Evaluations is a purpose-built agent evaluation service operating on sessions, traces and spans. | <https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html> | 2026-08-15 | verified |
 | Amazon Bedrock | Operations | ● | Model invocation logging to CloudWatch Logs and S3; CloudWatch metrics including token and cache usage; AgentCore Observability with traces, workflow-step visualization, latency, token usage, errors, OTEL-compatible telemetry. | <https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html> <br> <https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html> | 2026-08-15 | researcher-read |
-| Amazon Bedrock | Platform Management | ◐ | AgentCore Registry: centralized catalog for agents, MCP servers, tools and skills across the organization, with publish/review/approval workflows. Bedrock control-plane APIs for model management, lifecycle, configuration and quotas. Domain also requires tenancy, environments, feature management, platform releases, platform metrics and roadmap — not evidenced as a unified capability. | <https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html> | 2026-08-15 | verified |
+| Amazon Bedrock | Platform Management | ● | Against Table 1 (tenancy, configuration, deployment, versioning, release, catalog, lifecycle evolution): **versioning** — "Each update to the AgentCore Runtime creates a new version with a complete, self-contained configuration"; "Versions are immutable once created"; **release** — "Endpoints can point to specific versions, allowing you to maintain different environments (e.g., development, staging, production)"; **deployment** — AgentCore Runtime; **configuration** — per-version configuration, quotas; **catalog** — Registry "a centralized catalog for organizing, curating, and discovering resources across your organization"; **lifecycle evolution** — model Active/Legacy/EOL states. **Tenancy partial** — per-session microVM isolation, no platform tenancy construct. 6 of 7 firm. Originally ◐ against responsibilities (feature management, roadmap, platform metrics) that are not in Table 1. | <https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agent-runtime-versioning.html> <br> <https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry.html> <br> <https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html> | 2026-08-15; re-rated 2026-09-24 | verified |
 | Microsoft Foundry | Developer Experience | ● | Foundry SDK: "A Foundry resource provides unified access to models, agents, and tools"; per-scenario SDK and endpoint guidance | <https://learn.microsoft.com/en-us/azure/foundry/how-to/develop/sdk-overview> | 2026-08-15 | verified |
 | Microsoft Foundry | AI Runtime | ● | Agent Service: "a managed platform for building, deploying, and scaling AI agents. Use any framework, any supported model from the Foundry model catalog" | <https://learn.microsoft.com/en-us/azure/foundry/agents/overview> | 2026-08-15 | verified |
 | Microsoft Foundry | Model Services | ● | Foundry model catalog with unified endpoint access | <https://learn.microsoft.com/en-us/azure/foundry/agents/overview> | 2026-08-15 | verified |
 | Microsoft Foundry | Knowledge Services | ● | **Foundry IQ** — "the managed knowledge layer that transforms enterprise content into reusable, permission-aware knowledge bases for agents", built on Azure AI Search | <https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview> | 2026-08-15 | verified |
 | Microsoft Foundry | Agent Services | ● | Agent Service plus Control Plane fleet management across multi-agent estates and multiple projects | <https://learn.microsoft.com/en-us/azure/foundry/agents/overview> <br> <https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview> | 2026-08-15 | verified |
-| Microsoft Foundry | Governance | ◐ | Control Plane covers "governance… compliance enforcement"; Content Safety supplies policy. Approval workflows and risk classification not directly evidenced — **see the governance calibration note** | <https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview> <br> <https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview> | 2026-08-15 | verified |
+| Microsoft Foundry | Governance | ● | Against Table 1: **policy** — Control Plane: "Define enterprise-wide guardrail policies for safety, compliance, and quality"; **compliance** — "Monitor compliance posture in real time, so that you can surface noncompliant assets and enable bulk remediation"; **approval** — built-in policy "[Preview]: Azure Machine Learning Deployments should only use approved Registry Models", restricting deployments to an approved list. **Audit partial** — "Apply versioned policies and track assignments to maintain full auditability and traceability across agents and environments"; the fuller AI-interaction audit requires Microsoft Purview, a separately licensed adjacent product, which is excluded. Risk classification not evidenced. 3 of 5 firm. | <https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview> (ms.date 2026-05-06) <br> <https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/built-in-policy-model-deployment> (ms.date 2026-02-02) | 2026-08-15; re-rated 2026-09-24 | verified |
 | Microsoft Foundry | Security | ● | **Prompt Shields**: "detects and blocks adversarial user input attacks on large language models… analyzing prompts **and documents** before content is generated" — covers indirect injection; Content Safety text/image APIs | <https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection> | 2026-08-15 | verified |
 | Microsoft Foundry | Evaluation | ● | Observability doc: "robust evaluation frameworks", "integrate automated quality gates into CI/CD pipelines", production monitoring | <https://learn.microsoft.com/en-us/azure/foundry/concepts/observability> | 2026-08-15 | verified |
 | Microsoft Foundry | Operations | ● | "You can trace, evaluate… and collect signals such as evaluation metrics, logs, traces, and model outputs to gain visibility into performance, quality, safety, and operational health" — the most explicit AI-specific observability of the four | <https://learn.microsoft.com/en-us/azure/foundry/concepts/observability> | 2026-08-15 | verified |
@@ -350,22 +366,22 @@ than take the rating on trust.
 | Google Vertex AI | Developer Experience | ● | Gen AI SDK: "unified interface" across the Gemini Developer API and Agent Platform; code portable between them "without rewriting your code". Model Garden discover/test/customize/deploy. Colab, Colab Enterprise, Workbench notebooks; GitHub samples. | <https://cloud.google.com/vertex-ai/generative-ai/docs/sdks/overview> | 2026-08-15 | verified |
 | Google Vertex AI | AI Runtime | ● | Agent Runtime (managed, serverless); Sessions provide execution state; Agent Gateway; asynchronous and bidirectional streaming. | <https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview> | 2026-08-15 | verified |
 | Google Vertex AI | Model Services | ● | Model Garden: single library of Google and partner models, consistent deployment pattern, integrated tuning/evaluation/serving. Documented model lifecycle with retirement dates and migration paths. Per-region and per-model quotas with token metrics. | <https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models> <br> <https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions> | 2026-08-15 | verified |
-| Google Vertex AI | Knowledge Services | ◐ | RAG Engine: multiple vector database choices (RagManagedDb, Vector Search, Pinecone), metadata-search filtering, reranking, cross-corpus retrieval, Document AI and LLM parsers, CMEK/VPC-SC. | <https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview> | 2026-08-15 | verified |
+| Google Vertex AI | Knowledge Services | ● | Against Table 1 (ingestion, indexing, refresh, structured, vector and graph retrieval, metadata filtering, attribution and citation): **ingestion** — "Ingest data from different data sources. For example, local files, Cloud Storage, and Google Drive"; **indexing** — "RAG Engine creates an index called a corpus"; **refresh** — incremental re-import skips a file when "The file has already been imported. The file hasn't changed"; **vector** — RagManagedDb, Vector Search, Pinecone and others; **metadata filtering** — `filter.metadata_filter` "using Common Expression Language (CEL)" (Preview); **citation** — "A successful response returns the generated content with citations." Graph retrieval absent (Spanner GraphRAG is an Architecture Center pattern, not a feature); structured retrieval only through the separately branded Agent Search, not credited. 6 of 8 firm. The original "no citation support found" was a retrieval error. | <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/rag-api> | 2026-08-15; re-rated 2026-09-24 | verified |
 | Google Vertex AI | Agent Services | ● | Memory Bank (generation, revisions, profiles, IAM-scoped access), Sessions, Skill Registry, Agent Identity, Managed Agents API, sandbox environment, Agent2Agent, first-party ADK. | <https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview> | 2026-08-15 | verified |
-| Google Vertex AI | Governance | ◐ | Model Armor enforces AI safety and security policies consistently across applications and supports compliance; configurable safety filters; IAM. | <https://cloud.google.com/security-command-center/docs/model-armor-overview> | 2026-08-15 | verified |
+| Google Vertex AI | Governance | ◐ | Against Table 1: **policy** — Model Armor; **approval** — the `vertexai.allowedModels` organization policy restricts users to an approved model set (credited on the same basis as Foundry's approved-models policy). **Audit partial** — Data Access audit logs (disabled by default) and Model Armor interceptions in traces; no record of human involvement. **Compliance partial** — the compliance widget depends on Security Command Center Premium/Enterprise, a separately licensed product, excluded. Risk classification not evidenced (SCC "AI risks by severity" ranks security posture, not AI use cases). 2 of 5 firm. | <https://cloud.google.com/security-command-center/docs/model-armor-overview> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/control-model-access> | 2026-08-15; re-rated 2026-09-24 | verified |
 | Google Vertex AI | Security | ● | Model Armor screens LLM prompts and responses, prevents malicious input, verifies content safety, protects sensitive data — including across other cloud providers. CMEK, VPC-SC, IAM, Agent Identity. | <https://cloud.google.com/security-command-center/docs/model-armor-overview> | 2026-08-15 | verified |
 | Google Vertex AI | Evaluation | ● | **Resolved 2026-08-15.** Canonical page: *Gen AI evaluation service overview* — "Gemini Enterprise Agent Platform provides evaluation for agents, predictive AI models, and generative AI models… The Gen AI evaluation service provides enterprise-grade tools for objective, data-driven assessment of generative AI models", supporting model migrations, prompt editing and fine-tuning. Separate agent-evaluation and model-evaluation paths documented. | <https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview> | 2026-08-15 | verified |
 | Google Vertex AI | Operations | ● | *Agent observability*: "comprehensive visibility into the performance, behavior, and health of your deployed agents and MCP servers", with telemetry sent "in the OpenTelemetry format"; *Traces*: distributed tracing via Cloud Trace, Cloud Logging and Telemetry APIs, where a trace comprises spans representing "a function call or an interaction with an LLM". Request-response logging to BigQuery is additionally available (Preview). | <https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview> <br> <https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/traces> | 2026-08-15 | verified |
-| Google Vertex AI | Platform Management | ◐ | Agent Platform is "a fully managed environment for developers to handle testing, release management, and reliability at a global scale"; configurable quotas; Model Garden and Skill Registry as catalogs; published model retirement schedule. | <https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/manage/overview> <br> <https://cloud.google.com/vertex-ai/generative-ai/docs/quotas> | 2026-08-15 | verified |
+| Google Vertex AI | Platform Management | ● | Against Table 1: **deployment** — deploy an agent to Agent Runtime; **configuration** — agent environment variables via `env_vars=`, project-level RagEngineConfig; **versioning** — "A model alias is a mutable, named reference to a model version"; **catalog** — Model Garden "helps you discover, test, customize, and deploy models", Agent Registry (GA 18 Jun 2026); **lifecycle evolution** — published retirement dates that "won't be moved to an earlier date than what is listed". **Release partial** — revision traffic splitting is Preview with no established launch date, not credited. **Tenancy partial** — Architecture Center guidance only. 5 of 7 firm. Originally ◐ against responsibilities not in Table 1. | <https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent> <br> <https://docs.cloud.google.com/vertex-ai/docs/model-registry/model-alias> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models> <br> <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions> | 2026-08-15; re-rated 2026-09-24 | verified |
 | IBM watsonx | Developer Experience | ● | Orchestrate ADK "packaged as a Python library and command line tool"; Developer Edition "supports running agents locally on your laptop"; Environments management for importing agents and tools | <https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=agents-building-using-adk> <br> <https://developer.watson-orchestrate.ibm.com/> | 2026-08-15 | verified |
 | IBM watsonx | AI Runtime | ● | Goal-driven autonomous agents, tool use, human-in-the-loop workflows that pause, capture context, resume and preserve audit traceability | <https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=agents-building-using-adk> | 2026-08-15 | researcher-read |
 | IBM watsonx | Model Services | ● | IBM and third-party foundation models, custom-model deployment, token-based inference, documented model lifecycle with retirement notice and migration expectations | <https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx> | 2026-08-15 | title-level |
-| IBM watsonx | Knowledge Services | ◐ | Vector indexes, RAG pattern, knowledge bases, built-in and external knowledge sources, programmatic vector-index management. No first-party evidence for graph retrieval, citation-returning retrieval, or freshness/versioning across the domain | <https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-rag.html?context=wx> | 2026-08-15 | title-level |
+| IBM watsonx | Knowledge Services | ◐ | Against Table 1: **ingestion** — knowledge-base document upload; **indexing** — built-in Milvus and watsonx.ai vector indexes; **vector retrieval** — Milvus, Elasticsearch and other stores; **citation** — "Use the citations_shown parameter to control how many citations appear during the interaction". **Metadata filtering partial** — a `filter` field in the configuration of an externally hosted store, not a platform filter; **refresh partial** — re-import only. Graph and structured retrieval not evidenced in admissible documentation. 4 of 8 firm. The original rationale's "no citation-returning retrieval" is withdrawn; the rating holds. | <https://developer.watson-orchestrate.ibm.com/knowledge_base/build_kb> <br> <https://www.ibm.com/docs/en/watsonx/saas?topic=data-retrieval-augmented-generation> | 2026-08-15; re-rated 2026-09-24 | verified |
 | IBM watsonx | Agent Services | ● | ADK "supports modular design, multi-agent orchestration, and integration with external tools and frameworks" | <https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=agents-building-using-adk> | 2026-08-15 | verified |
 | IBM watsonx | Governance | ● | watsonx.governance: "end-to-end monitoring for machine learning and generative AI models… from request to production"; facts from models built with "IBM tools **or third-party providers**" in a single dashboard; OpenPages integration | <https://www.ibm.com/docs/en/watsonx/saas?topic=governing-ai> | 2026-08-15 | verified |
 | IBM watsonx | Security | ● | IAM and access groups, encryption at rest and in motion, customer-managed keys, tenant isolation. AI-specific attack-surface evidence less explicit than AWS or Google | <https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-overview.html?context=wx> | 2026-08-15 | title-level |
-| IBM watsonx | Evaluation | ◐ | Agent evaluation and regression testing, governance monitoring. Domain also requires groundedness, hallucination, relevance, safety, cost and latency, business outcomes — not evidenced as a whole | <https://www.ibm.com/products/watsonx-orchestrate/developers> | 2026-08-15 | researcher-read |
-| IBM watsonx | Operations | ◐ | Monitoring in watsonx.governance, agent monitoring and analytics. No evidence of AI-specific traces, prompts, retrieved evidence, tool execution, policy decisions or token/cost telemetry at the breadth the domain requires | <https://www.ibm.com/products/watsonx-orchestrate/agent-control-plane> | 2026-08-15 | researcher-read |
+| IBM watsonx | Evaluation | ● | Against Table 1 (offline and online evaluation, correctness, groundedness, safety, outcomes): **offline** — the ADK evaluation framework assesses agent behavior "by comparing simulated agent interactions, referred to as trajectories, against a predefined set of reference data"; **online** — "Agentic runtime monitoring provides a governance capability for agentic AI services that run in production environments" (GA 11 Dec 2025); **correctness** — Text Match, Tool Call Precision/Recall, answer similarity; **groundedness** — Faithfulness, Answer relevance, Context relevance; **safety** — Input/Output HAP, Input/Output PII, Prompt safety risk; **outcomes** — Journey Success (task-level, not business KPIs). 6 of 6. Originally ◐ on a product page that names no metric. | <https://developer.watson-orchestrate.ibm.com/evaluate/overview> <br> <https://developer.watson-orchestrate.ibm.com/evaluate/evaluate> <br> <https://www.ibm.com/docs/en/watsonx/saas?topic=models-evaluating-agents-agentic-applications> | 2026-08-15; re-rated 2026-09-24 | verified |
+| IBM watsonx | Operations | ● | Against Table 1 (tracing, logging, AI-specific execution telemetry, policy and evaluation signals, provenance, cost and capacity): **tracing** — runtime monitoring "continuously collects execution traces"; ADK traces "visualize the complete path a request takes through the agent"; **logging** — activity tracking events "to report on activities that change the state of a service", including `agent-release.create` and `tool.run`; **AI telemetry** — input and output token count, tool call accuracy, conversation duration; **cost** — Estimated cost. **Signals partial** — evaluation metrics, dashboards and alerts are documented, policy-enforcement spans are September 2026 and excluded; **provenance partial**. 4 of 6 firm. Originally ◐ on a product page. | <https://www.ibm.com/docs/en/watsonx/saas?topic=models-evaluating-agents-agentic-applications> <br> <https://developer.watson-orchestrate.ibm.com/traces/overview> <br> <https://www.ibm.com/docs/en/watsonx/watson-orchestrate/base?topic=logs-list-events-activity-tracking> | 2026-08-15; re-rated 2026-09-24 | verified |
 | IBM watsonx | Platform Management | ● | Orchestrate agent control plane: "a centralized operational layer to observe, govern and optimize AI agents across your enterprise, **no matter where they were built or where they run**"; governed catalog, enterprise-wide agent and tool discovery, environments, model lifecycle | <https://www.ibm.com/products/watsonx-orchestrate/agent-control-plane> | 2026-08-15 | verified |
 
 ---
@@ -534,6 +550,121 @@ describes, and a reason the 15 August assessment is retained rather than replace
 The rubric, the ratings and the 15 August access dates are unchanged. Only the
 strength of the evidence behind them has changed.
 
+## Re-rating — 24 September 2026
+
+**Snapshot unchanged: 15 August 2026.** This is a correction to the scoring
+under the rubric already fixed, not a new assessment. Each cell was re-scored
+by counting, responsibility by responsibility, the principal responsibilities
+listed for its domain in **Table 1** of the manuscript. A cell was raised only
+where the supporting capability is documented in admissible sources **and**
+existed by the snapshot date, as shown by page dates, release notes or dated
+announcements (announcements were used for dating only, never as evidence of
+capability). Features documented as launching after 15 August were excluded.
+
+### Why the original ratings were too low
+
+Two causes, neither a finding about the vendors.
+
+1. **Scoring against an earlier domain definition.** Several rationales cited
+   responsibilities that Table 1 does not list — "feature management, platform
+   releases, platform metrics and roadmap" for Platform Management, "usage
+   policy" for Governance, an eight-responsibility list for Agent Services. The
+   rubric-asymmetry note above said Governance listed six responsibilities and
+   Platform Management nine; Table 1 lists five and seven.
+2. **Weaker or mistaken evidence.** watsonx Evaluation and Operations rested on
+   product pages that name no metric; Vertex AI Knowledge Services recorded "no
+   citation support found", which was a retrieval error.
+
+### Counting rules, stated so the re-score is mechanical
+
+- **Most** means more than half of the Table 1 responsibilities.
+- Only **firmly documented** responsibilities count toward "most". A partial
+  one — present but narrower than the responsibility, or dependent on an
+  excluded product — is recorded and not counted.
+- The **inclusion rule** and the Preview rule in *What the ratings measure*
+  apply to every vendor.
+
+### Cells changed (◐ → ●)
+
+| Cell | Firm / listed | Firm | Partial or absent | Pre-snapshot dating |
+|:---|:---:|:---|:---|:---|
+| Microsoft Foundry / Governance | 3 / 5 | policy, compliance, approval (approved-models policy) | audit partial without Purview; risk classification absent | Control Plane overview ms.date 2026-05-06; approved-models policy page ms.date 2026-02-02 |
+| Amazon Bedrock / Platform Management | 6 / 7 | versioning, release, deployment, configuration, catalog, lifecycle evolution | tenancy partial | AgentCore Runtime versioning since the 2025 preview; Registry public preview April 2026 |
+| Google Vertex AI / Knowledge Services | 6 / 8 | ingestion, indexing, refresh, vector, metadata filtering, citation | graph absent; structured only via Agent Search, not credited | RAG API citation and incremental-import text present in a 12 Mar 2026 archive capture; metadata search in an 11 Apr 2026 capture* |
+| Google Vertex AI / Platform Management | 5 / 7 | deployment, configuration, versioning, catalog, lifecycle evolution | release partial (revision traffic splitting undated, not credited); tenancy partial | Model Registry aliases, Model Garden and the model-versions page predate 2026; Agent Registry GA 18 Jun 2026 |
+| IBM watsonx / Evaluation | 6 / 6 | offline, online, correctness, groundedness, safety, outcomes | outcomes is task-level (Journey Success), not business KPIs | agent runtime monitoring GA 11 Dec 2025 (IBM announcement, used for dating) |
+| IBM watsonx / Operations | 4 / 6 | tracing, logging, AI-specific telemetry, cost | signals partial (policy-enforcement spans are Sep 2026, excluded); provenance partial | runtime monitoring GA 11 Dec 2025; ADK traces from ADK 2.5.0, before 2.14.0 of 14 Apr 2026 |
+
+\* The archive captures were reported by the verification pass; they could not
+be re-fetched on 24 September because the Wayback Machine rate-limited the
+request. The quoted text was confirmed verbatim on the live pages.
+
+### Cells held at ◐, with the reason on the record
+
+| Cell | Firm / listed | Firm | Why not ● |
+|:---|:---:|:---|:---|
+| Amazon Bedrock / Governance | 2 / 5 | policy (Guardrails, AgentCore Policy), approval (Registry approval workflow) | audit partial — no first-party record of human involvement; risk classification and compliance reporting absent; Audit Manager excluded |
+| Google Vertex AI / Governance | 2 / 5 | policy (Model Armor), approval (`vertexai.allowedModels`) | audit partial; compliance depends on Security Command Center, excluded; risk classification absent |
+| IBM watsonx / Knowledge Services | 4 / 8 | ingestion, indexing, vector, citation | metadata filtering is a field of an externally hosted store's configuration, not a platform filter; refresh is re-import only; graph and structured retrieval absent |
+
+Foundry Governance and the two hyperscaler Governance cells now differ on a
+stated ground: Foundry documents compliance posture monitoring and remediation
+natively in the Control Plane, while AWS and Google document compliance only
+through separately licensed products.
+
+### Verification of the other 31 cells
+
+Every ● cell in the domains touched above was re-checked against Table 1 in the
+same pass, and all held. The counts:
+
+- Foundry: Platform Management 7/7, Knowledge Services 6/8, Evaluation 6/6.
+- Bedrock: Agent Services 5/5, Knowledge Services 8/8.
+- watsonx: Governance 5/5, Platform Management 7/7.
+
+The watsonx Platform Management rationale no longer depends on the marketing
+page it cited. Environments, draft-to-live deployment, agent versions, the
+Discover catalog and the foundation-model lifecycle are all documented in
+admissible sources.
+
+### Evidence excluded as post-snapshot
+
+- IBM ADK `orchestrate controls` (2.15.0, 17 Aug 2026).
+- IBM ADK agent-version CLI (2.17.0, 15 Sep 2026).
+- IBM custom LLM-as-a-judge and Trace Inspector (GA 17 Aug 2026).
+- IBM model-control enforcement spans in traces (September 2026).
+- Google IAM Unified Access Policies (GA 31 Aug 2026).
+- Azure SQL knowledge source for Foundry IQ (2026-08-01-preview API).
+- The revised Bedrock model-lifecycle policy (models launched on or after
+  7 Sep 2026).
+
+### Agent reasoning finding — resolved
+
+The Agent Services note above says AWS delegates planning and reflection to
+third-party frameworks. The re-check found both documented first-party before
+the snapshot:
+
+- AgentCore Harness is "a managed agent loop" (preview April 2026, GA June 2026).
+- Episodic memory "generates reflections" (December 2025).
+
+The Bedrock ● is unaffected, since the cell is now 5 of 5. But the manuscript's
+§10.1 contrast ("agent reasoning is delegated to third-party frameworks by one
+vendor and supplied first-party by another"), Alternative B's substitutability
+reasoning and F2's packaging example all rested on that delegation. All three
+were corrected in the same pass. §10.1 drops the example and keeps the
+cost-placement one. Alternative B now rests on the Table 1 responsibilities,
+with AWS evidenced as offering both first-party and third-party agent
+realizations over one runtime. F2's example is replaced, and its result is
+unchanged, for the reason given in `falsification-assessment.md` §3.1.
+
+### Consequence for Table 2
+
+Alternative D (absorb Platform Management into Operations) was rejected partly
+because the register showed the two domains dissociating in opposite directions
+across three platforms. After this re-rating all four platforms are ● on both,
+so that evidence no longer exists. `alternative-decompositions.md` and Table 2
+now record assessment as not discriminating for Alternative D. It remains
+rejected, on substitutability.
+
 ## Falsification observations from this comparison
 
 Recorded in full in `falsification-assessment.md`; summarised here because both
@@ -546,9 +677,10 @@ observations arise from these forty cells.
   absorb what vendors document. It does not test the converse — whether the
   domains demand responsibilities that no platform provides.
 - **F2, boundaries — not met, with one exception.** The packaging differences
-  visible across these cells (agent reasoning supplied first-party by one vendor
-  and delegated to substitutable frameworks by another; platform management as a
-  fleet control plane in two platforms and as registry and quota APIs in the
+  visible across these cells (agent orchestration offered as a first-party
+  managed loop and through third-party frameworks on one runtime by one vendor,
+  and through its own kit by another; platform management as a fleet control
+  plane in two platforms and as registry, versioning and quota APIs in the
   others) follow each vendor's commercial surface rather than disputing the
   proposed boundaries. The exception is **cost placement**: one platform treats
   cost as an input to routing, another as an observability concern reported
@@ -585,7 +717,7 @@ original and it survives the evidence.
 
 ---
 
-## Earlier notes
+## Earlier notes (historical, superseded by the register)
 
 - **Microsoft Platform Management** — Foundry Control Plane is documented as "a
   unified management interface that provides visibility, governance, and control

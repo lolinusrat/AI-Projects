@@ -30,8 +30,10 @@ widening a domain definition, or where it had no home at all.
 
 **Result: no failure.** All forty cells were rated without redefining a domain,
 and no platform documented a responsibility that could not be placed. Every
-platform reached at least partial coverage in all ten domains; thirty-one of the
-forty ratings are substantial and nine partial.
+platform reached at least partial coverage in all ten domains; thirty-seven of
+the forty ratings are substantial and three partial, after the 24 September 2026
+re-rating recorded in `commercial-platform-evidence-matrix.md` (originally
+thirty-one and nine).
 
 **How to challenge this.** The result is weak in one direction that a reader
 should know about: the assessment ran *from* vendor documentation *to* the
@@ -39,7 +41,9 @@ domains, so it tests whether the domains can absorb what vendors document. It
 does not test the converse — whether the domains demand responsibilities that no
 platform provides. Platform Management is the domain where that converse
 question bites hardest, and the matrix records it as the weakest-covered domain
-in the earlier baseline. A reader who believes a domain is an invention rather
+in the earlier baseline. After re-rating all four platforms reach ● on it, so
+the converse question now has to be asked of the responsibilities the vendors
+document least — tenancy above all — rather than of the rating. A reader who believes a domain is an invention rather
 than a requirement should attack it there.
 
 ## 3 F2 — Boundaries
@@ -50,12 +54,23 @@ Assessed twice, against independent bodies of evidence.
 
 **Result: no repeated contradiction, with one recorded exception.**
 
-The packaging differences observed in §X-A — agent reasoning delegated to
-third-party frameworks by one vendor and supplied first-party by another,
-platform management appearing as a fleet control plane in two platforms and as
-registry and quota APIs in the others — follow each vendor's commercial surface.
-They place the same responsibilities differently without arguing that the
-proposed boundary is wrong.
+The packaging differences observed in §X-A — agent orchestration offered by one
+vendor both as a first-party managed loop and through third-party frameworks on
+the same runtime, and by another through its own development kit; platform
+management appearing as a fleet control plane in two platforms and as registry,
+versioning and quota APIs in the others — follow each vendor's commercial
+surface. They place the same responsibilities differently without arguing that
+the proposed boundary is wrong.
+
+An earlier version of this example said one vendor delegated agent reasoning to
+third-party frameworks. The 24 September 2026 re-check found AWS's AgentCore
+Harness (a first-party managed agent loop, GA June 2026) and episodic-memory
+reflection (December 2025) documented before the snapshot, so that example was
+withdrawn. The F2 result does not change. Harness does bundle orchestration with
+tool execution and memory, but AWS also offers the runtime on its own, hosting
+any framework — the vendor itself keeps the runtime separable from the agent
+loop. That is a packaging choice on one side of the proposed boundary, not a
+placement that contradicts it.
 
 **The exception: cost placement.** This architecture assigns cost monitoring to
 Operations and cost-aware routing to Model Services, with cost flowing back to

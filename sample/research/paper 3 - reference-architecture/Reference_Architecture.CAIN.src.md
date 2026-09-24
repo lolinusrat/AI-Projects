@@ -104,7 +104,7 @@ The work follows a design science research method because its objective is to co
 
 Twelve requirements consolidate what enterprise AI platforms must provide, each stated in technology-neutral terms. The consolidation test is the one stated in Section 3. Provider coupling and heterogeneous model access meet it and become R1; observability and auditability do not, because R12 constrains what may be retained where R8 does not, so they remain separate. The artifact records each normalization, consolidation and separation decision.
 
-**R1 — Multi-model support.** The platform must provide access to multiple AI models from multiple providers and support model and provider selection and substitution through a stable provider-neutral interface. Provider realizations may be managed, self-hosted, or a combination of both. Direct integration with individual providers creates coupling that impedes substitution and uniform control. [@lu-taxonomy]
+**R1 — Multi-model support.** The platform must provide access to multiple AI models from multiple providers and support selection and substitution among compatible model and provider realizations through a stable provider-neutral interface. Provider realizations may be managed, self-hosted, or a combination of both. Direct integration with individual providers creates coupling that impedes substitution and uniform control. [@lu-taxonomy]
 
 **R2 — Enterprise knowledge access.** The platform must provide access to and retrieval over enterprise knowledge, spanning unstructured documents, structured records and relationships, with support for ingestion, indexing, refresh, metadata filtering and source attribution or citation where applicable. [@lewis-rag;@edge-graphrag;@hogan]
 
@@ -174,7 +174,7 @@ Developer Experience exposes stable platform-consumption interfaces; AI Runtime 
 | Merge Governance, Security and Evaluation | Fails | Fails | Fails | Rejected | Sourced, owned and rated independently |
 | Merge AI Runtime with Agent Services | Favours separation | Does not discriminate | Favours separation | Rejected | Realizations substitute independently |
 | Split Platform Management | Favours the split | Does not discriminate | Favours the split | Not adopted | A product-management domain is not a technical capability |
-| Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Favours separation | Rejected | The two dissociate in both directions in the vendor evidence |
+| Absorb Platform Management into Operations | Favours separation | Weakly favours separation | Does not discriminate | Rejected | Realizations substitute independently |
 
 # 6 Capability-Based Reference Architecture
 
@@ -246,7 +246,7 @@ The architecture is demonstrated against three scenarios chosen to span heteroge
 
 An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
 
-AI Runtime coordinates the request path; Knowledge Services executes hybrid vector and graph retrieval with permissions applied at query time and citations returned; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
+AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval with the caller's permissions, decided by Security, applied at query time and citations returned; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
 
 The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to enforce.
 
@@ -254,7 +254,7 @@ The architecturally interesting property is that permission-aware retrieval is a
 
 A supplier invoice exception requires investigation across several systems and enterprise knowledge sources, a proposed resolution, and human approval before any financial commitment.
 
-Agent Services plans the investigation and invokes tools with declared permissions, using Knowledge Services where enterprise knowledge must be retrieved; the runtime enforces execution limits and interposes an approval step where governance policy or risk classification requires human authorization. The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
+Agent Services plans the investigation and invokes tools within declared permissions that Security enforces, using Knowledge Services where enterprise knowledge must be retrieved; the runtime enforces execution limits and interposes an approval step where governance policy or risk classification requires human authorization. The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
 
 Where policy requires human approval, its workflow coordination belongs in the runtime: an approval step implemented independently by each application cannot be governed uniformly or evidenced consistently.
 
@@ -262,10 +262,10 @@ Where policy requires human approval, its workflow coordination belongs in the r
 
 An engineering organization adopts AI assistance for code review, where suggestions must respect internal standards, must not leak proprietary code to unapproved providers, and must be measurable in their effect on delivery.
 
-Developer Experience exposes the code-review capability through the engineering workflow; AI Runtime coordinates the code-review interaction; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
+Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
 
 ::: {custom-style="Caption"}
-**Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting, – not exercised.
+**Table 3.** Capability coverage across the three reference scenarios. ● principal, ◐ supporting (not every supporting role is narrated), – not exercised.
 :::
 
 | Capability domain | S1 Assistant | S2 Agentic | S3 Engineering |
@@ -289,7 +289,7 @@ The architecture is evaluated against eight criteria derived from the requiremen
 
 **E2 — Technology independence.** No capability domain is defined by reference to a product, provider or framework: the architecture can be instantiated with commercial or self-hosted models, with vector or graph retrieval, and without being defined in terms of a particular orchestration framework. The test applied is substitution: materially different realizations of a domain should be substitutable without changing the interfaces of the domains that consume it. Section 10.3 reports that test executed rather than argued.
 
-**E3 — Extensibility.** New capabilities can be added within a domain without restructuring the architecture; Section 10.1 reports every first-party capability identified in the reviewed documentation placed without redefining a domain. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
+**E3 — Extensibility.** New capabilities can be added within a domain without restructuring the architecture, as the placement of every vendor capability in Section 10.1 shows. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
 
 **E4 — Reusability.** The three scenarios reuse overlapping domains without application-specific duplication; reuse is prescribed by D1 rather than left to team discretion.
 
@@ -316,19 +316,19 @@ Table 4 compares four commercial enterprise AI platforms against the ten capabil
 | Developer Experience | ● | ● | ● | ● |
 | AI Runtime | ● | ● | ● | ● |
 | Model Services | ● | ● | ● | ● |
-| Knowledge Services | ● | ● | ◐ | ◐ |
+| Knowledge Services | ● | ● | ● | ◐ |
 | Agent Services | ● | ● | ● | ● |
-| Governance | ◐ | ◐ | ◐ | ● |
+| Governance | ◐ | ● | ◐ | ● |
 | Security | ● | ● | ● | ● |
-| Evaluation | ● | ● | ● | ◐ |
-| Operations | ● | ● | ● | ◐ |
-| Platform Management | ◐ | ● | ◐ | ● |
+| Evaluation | ● | ● | ● | ● |
+| Operations | ● | ● | ● | ● |
+| Platform Management | ● | ● | ● | ● |
 
-First, capability absence is not what distinguishes these platforms. Thirty-one of the forty ratings are substantial and nine partial, and every platform documents at least partial coverage of all ten domains.
+First, capability absence is not what distinguishes these platforms. Thirty-seven of the forty ratings are substantial and three partial: Governance on two platforms, which document policy and approval but not risk classification, and Knowledge Services on one.
 
-Second, the platforms differ less in what they cover than in how they bound it. The same capability is packaged differently in each: agent reasoning is delegated to third-party frameworks by one vendor and supplied first-party by another. A qualitative reading, not a rated cell, shows cost treated as a routing input in one architecture and an observability concern in another. These differences concern how capabilities are packaged rather than whether they are documented, and they are invisible to a comparison that asks only whether a capability exists.
+Second, the platforms differ less in what they cover than in how they bound it. A qualitative reading, not a rated cell, shows cost treated as a routing input in one architecture and an observability concern in another.
 
-Third, no examined platform supplies a complete provider-independent frame, so the comparison evidences descriptive applicability rather than optimality: independent architectures map onto the proposed domains, but that does not establish these boundaries are preferable to every alternative. Against the falsification conditions, no completeness failure occurred — every first-party capability in the reviewed documentation was placed without redefining a domain. Nor did the comparison reveal a repeated boundary contradiction meeting the boundary-failure condition. The margin is narrower than the ratings suggest: that reading identifies cost placement as one architectural disagreement with the choice adopted here, which the architecture already treats as dual-owned; it is isolated rather than repeated.
+Third, no examined platform supplies a complete provider-independent frame, so the comparison evidences descriptive applicability rather than optimality: independent architectures map onto the proposed domains, but that does not establish these boundaries are preferable to every alternative. Against the falsification conditions, no completeness failure occurred — every first-party capability in the reviewed documentation was placed without redefining a domain. Nor did it reveal a repeated boundary contradiction, though the margin is narrower than the ratings suggest: cost placement is one architectural disagreement with the choice adopted here, isolated rather than repeated, and already treated as dual-owned.
 
 ## 10.2 Documentary Triangulation
 
@@ -371,7 +371,7 @@ The three assessments provide complementary evidence for different properties of
 
 ## 11.2 Limitations and Threats to Validity
 
-The evaluation has five principal limitations. First, the architecture is informed by industrial implementation work undertaken by the author, but confidentiality prevents organization-specific evidence from being reported; that grounding is therefore treated as design provenance rather than independent empirical validation. Second, the derivation and evaluation were conducted by a single researcher, introducing interpretive bias: the division of cost between model services and operations, and the retention of Platform Management despite product responsibilities that do not substitute cleanly, are judgment calls, which the stated criteria, the derivation record and the retained evidence make independently inspectable. Third, the commercial comparison is a documentation snapshot of rapidly evolving platforms, rated by the author, with access dates and per-cell evidence retained for reassessment; every rating is supported by retrieved page content, the twelve cells originally recorded at weaker provenance having since been re-verified without changing any rating, though two watsonx cells rest on product pages rather than technical documentation; domain definitions differ in breadth, so cross-domain comparisons should be read qualitatively. Fourth, the documentary check is triangulation rather than independent validation, for the reasons given in Section 10.2, and all 36 ratings were the author's own; five of the six sources were subsequently re-verified against full text without changing any rating, while ISO/IEC 42001 was assessed from its published clause and Annex A structure and therefore carries lower confidence; its falsification conditions were formulated after the evaluation rather than in advance, whereas F3's failure criterion was fixed before the substitution. Fifth, the ten-domain granularity is an architectural judgment rather than a uniquely determined decomposition. [@angelov] The evaluation therefore establishes internal consistency, capability coverage and one bounded containment result, not effectiveness in practice. The negative control establishes sensitivity of the containment measurement to a deliberately introduced boundary violation, but does not remove the same-researcher limitation; independent expert review of the boundaries, further valid substitutions where suitable instantiations exist, and evaluation of additional enterprise deployments where operational evidence can be reported remain future work.
+The evaluation has five principal limitations. First, the architecture is informed by industrial implementation work undertaken by the author, but confidentiality prevents organization-specific evidence from being reported; that grounding is therefore treated as design provenance rather than independent empirical validation. Second, the derivation and evaluation were conducted by a single researcher, introducing interpretive bias: the division of cost between model services and operations, and the retention of Platform Management despite product responsibilities that do not substitute cleanly, are judgment calls, which the stated criteria, the derivation record and the retained evidence make independently inspectable. Third, the commercial comparison is a documentation snapshot of rapidly evolving platforms, rated by the author, with access dates and per-cell evidence retained for reassessment; a re-check against Table 1, using only evidence available by the snapshot date, raised six ratings scored against an earlier domain definition or weaker sources; domain definitions differ in breadth, so cross-domain comparisons should be read qualitatively. Fourth, the documentary check is triangulation rather than independent validation, for the reasons given in Section 10.2, and all 36 ratings were the author's own; five of the six sources were subsequently re-verified against full text without changing any rating, while ISO/IEC 42001 was assessed from its published clause and Annex A structure and therefore carries lower confidence; its falsification conditions were formulated after the evaluation rather than in advance, whereas F3's failure criterion was fixed before the substitution. Fifth, the ten-domain granularity is an architectural judgment rather than a uniquely determined decomposition. [@angelov] The evaluation therefore establishes internal consistency, capability coverage and one bounded containment result, not effectiveness in practice. The negative control establishes sensitivity of the containment measurement to a deliberately introduced boundary violation, but does not remove the same-researcher limitation; independent expert review of the boundaries, further valid substitutions where suitable instantiations exist, and evaluation of additional enterprise deployments where operational evidence can be reported remain future work.
 
 ## 11.3 Comparison with Existing Approaches
 

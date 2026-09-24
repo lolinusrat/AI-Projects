@@ -72,11 +72,13 @@ rather than merely checking it.
    - **○ limited** — little first-party coverage is documented.
 4. Compare the resulting 40 ratings with **Table 4** of the paper.
 
-**Expected result: 31 ●, 9 ◐, 0 ○.** Every platform reaches at least partial
-coverage in all ten domains; the nine partial ratings fall in Governance
-(Bedrock, Foundry, Vertex AI), Knowledge Services (Vertex AI, watsonx),
-Platform Management (Bedrock, Vertex AI) and Evaluation and Operations
-(watsonx). If your totals differ by more than two or three cells, the
+**Expected result: 37 ●, 3 ◐, 0 ○.** Every platform reaches at least partial
+coverage in all ten domains; the three partial ratings are Governance (Bedrock,
+Vertex AI) and Knowledge Services (watsonx). This is the result after the
+24 September 2026 re-rating; the originally published 31 ●, 9 ◐ and the reason
+for each of the six changes are kept in the evidence matrix. Separately licensed
+adjacent products (Microsoft Purview, Google Security Command Center, AWS Audit
+Manager) are excluded for every vendor. If your totals differ by more than two or three cells, the
 disagreement is with the rubric rather than with the evidence, and the per-cell
 rationale column is where to look first.
 

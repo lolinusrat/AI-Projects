@@ -6,8 +6,9 @@ than uniquely determining it. This file tests that claim by constructing four
 plausible alternatives from the same twelve requirements and applying the same
 criteria to each.
 
-The exercise is only worth anything if the alternatives are allowed to win. Two
-of the four are rejected, one is genuinely ambiguous, and one is **defensible on
+The exercise is only worth anything if the alternatives are allowed to win. One
+of the four is rejected outright, two are rejected with separation supported
+but not compelled, and one is **defensible on
 the criteria and rejected on a ground the criteria do not capture**. That last
 result is reported here in full because it is the honest answer to "why ten and
 not eleven?".
@@ -62,7 +63,7 @@ in development.
 
 | Criterion | Verdict | Reasoning |
 |:---|:---|:---|
-| Substitutability | **Favours separation** | The vendor evidence is direct. Amazon delegates agent planning and reflection to substitutable third-party frameworks while supplying the runtime first-party; Google supplies agent reasoning first-party through its own kit. The same runtime therefore hosts different agent realizations, and the same agent framework runs on different runtimes. |
+| Substitutability | **Favours separation** | The separation rests first on Table 1: coordination, context, execution state and runtime control enforcement are AI Runtime responsibilities; planning, tool invocation, memory, reflection and multi-agent collaboration are Agent Services responsibilities. The vendor evidence shows several realization patterns over a runtime, not one. Amazon supplies a first-party managed agent loop — AgentCore Harness, which "handles orchestration, tool execution, memory management, and response generation" (GA June 2026) — while its AgentCore services "work together or independently with any open-source framework such as CrewAI, LangGraph, LlamaIndex, and Strands Agents", so one runtime hosts first-party and third-party agent realizations. Google supplies agent reasoning first-party through ADK. An earlier version of this cell said Amazon delegates planning and reflection to third-party frameworks; the 24 September 2026 re-check found Harness and episodic-memory reflection documented before the snapshot, and that claim is withdrawn. |
 | Ownership | **Does not discriminate** | In most enterprises at the scale this architecture targets, one AI platform team owns both. The criterion gives no reason to separate them, and none to merge them. This is a genuine null result. |
 | Assessment | **Favours separation** | The two are assessed on different evidence. Runtime health is latency, error rate, retry and fallback behaviour; agent quality is trajectory quality, tool-use correctness and the rate at which human approvers override proposals. An organization can be strong at one and weak at the other. |
 
@@ -112,12 +113,15 @@ splitting the domain, it disappears.
 |:---|:---|:---|
 | Substitutability | **Favours separation** | The two rest on different, independently replaced toolchains. Observability — tracing, metrics, alerting — is realized in a telemetry stack; tenancy, environments, configuration, feature flags and release management are realized in delivery and platform-engineering tooling. Substituting one imposes no change on the other. |
 | Ownership | **Weakly favours separation** | Running the platform and evolving it are different accountabilities — availability and incident response against roadmap, versioning and consumer adoption — but in a small platform team one person may hold both. The criterion discriminates, though not decisively. |
-| Assessment | **Favours separation, with direct evidence** | The 40-cell register shows the two domains dissociating **in both directions**: Amazon Bedrock and Google Vertex AI are rated ● on Operations and ◐ on Platform Management, while IBM watsonx is ◐ on Operations and ● on Platform Management. Three of the four platforms separate the two, and they do not separate the same way. A merged domain would report all three as uniformly partial and conceal a real difference in what each vendor has built. |
+| Assessment | **Does not discriminate on the vendor evidence** | The two are assessed on different measures in principle — availability, latency and incident response for Operations; versioning, release and consumer compatibility for Platform Management. But the 40-cell register no longer separates them: after the 24 September 2026 re-rating (see `commercial-platform-evidence-matrix.md`), all four platforms are ● on both. An earlier version of this file cited the two domains dissociating in opposite directions across three platforms; that dissociation came from Platform Management cells scored against an earlier domain definition and from watsonx Operations evidence drawn from a product page, and it did not survive re-scoring against Table 1. |
 
-**Verdict: rejected.** This is the strongest evidence in this file that a
-boundary earns its place, and it is empirical rather than definitional: if
-Operations and Platform Management were one capability, four independently
-developed platforms should not rate them differently, in opposite directions.
+**Verdict: rejected, on substitutability.** Separation is supported but not
+compelled: one criterion favours it, one weakly favours it, and assessment does
+not discriminate on the available evidence. This alternative was previously
+presented as the strongest empirical evidence in this file that a boundary earns
+its place. After the re-rating it is not — it now stands on the same footing as
+Alternative B, and it is reported that way rather than kept on evidence that no
+longer holds.
 
 Note the tension with Alternative C, which is deliberate. The evidence says
 Platform Management should not be absorbed into Operations *and* that its own
@@ -132,19 +136,18 @@ separate from Operations and is still the least clean domain in the model.
 | **A** Merge Governance + Security + Evaluation (8) | Fails | Fails | Fails | Rejected on the criteria; an independent source nonetheless makes this grouping for a different purpose |
 | **B** Merge AI Runtime + Agent Services (9) | Favours separation | No discrimination | Favours separation | Separation supported but not compelled |
 | **C** Split Platform Management (11) | Favours split | No discrimination | Favours split | **Alternative preferred on the criteria; rejected on frame consistency** |
-| **D** Absorb Platform Management into Operations (9) | Favours separation | Weakly favours separation | Favours separation, with dissociating vendor evidence | Rejected |
+| **D** Absorb Platform Management into Operations (9) | Favours separation | Weakly favours separation | No discrimination | Separation supported but not compelled |
 
 Three conclusions follow, and only the first is comfortable.
 
-1. **The criteria do real work.** They reject Alternatives A and D decisively
-   and on independent grounds — vendor evidence, enterprise ownership structure
-   and the rating distribution in the 40-cell register — rather than by
-   assertion. Alternative D is rejected on evidence that could have gone the
-   other way: four independently developed platforms rate Operations and
-   Platform Management differently, and in opposite directions.
-2. **They do not settle every boundary.** Ownership fails to discriminate cleanly in two
-   of the four alternatives, so a two-criterion majority is the most that can be
-   claimed for the runtime and agent boundary.
+1. **The criteria do real work.** They reject Alternative A decisively, on all
+   three criteria and on independent grounds — vendor evidence and enterprise
+   ownership structure — rather than by assertion.
+2. **They do not settle every boundary.** Ownership fails to discriminate cleanly
+   in two of the four alternatives, and assessment fails to discriminate for
+   Alternative D, so separation is supported but not compelled for both the
+   runtime and agent boundary and the Operations and Platform Management
+   boundary.
 3. **They are not sufficient on their own.** Alternative C is preferred on the
    criteria and is not adopted. The ten-domain model is therefore the product of
    the criteria *and* a frame decision about what a capability domain is — and
