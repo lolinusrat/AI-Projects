@@ -278,8 +278,8 @@ for strand, label in (("capability-coverage comparison", "commercial comparison"
 check("Section 10.3" in s3, "Section 3 points forward to the experiment")
 
 # ------------------------------------ E1 must match Table 3's principal/supporting
-# Platform Management is only "supporting" in every scenario and Section 9 narrates
-# no interaction with it, so E1 cannot claim the scenarios exercise all ten domains.
+# Platform Management is exercised only as "supporting" (in S3 alone), so E1 cannot
+# claim the scenarios exercise all ten domains as principal capabilities.
 check("represented as principal or supporting capabilities" in paper,
       "E1 states domain coverage in Table 3's own terms")
 # and the falsification framing must surface the overlap where it is first claimed
@@ -321,6 +321,12 @@ for n in (1, 2, 3):
         if v[n - 1] == "\u25cf" and not any(a in text for a in ALIAS.get(dom, (dom.lower(),))):
             unnamed.append(f"S{n}/{dom}")
 check(not unnamed, "every principal mark in Table 3 is named in its scenario", f"{unnamed}")
+# Platform Management was once marked supporting in every scenario while no scenario
+# exercised a Platform Management responsibility; a mark now requires narration.
+pm_unnamed = [f"S{n}" for n in (1, 2, 3)
+              if cells.get("Platform Management", ["\u2013"] * 3)[n - 1] != "\u2013"
+              and "platform management" not in _scenario(n)]
+check(not pm_unnamed, "every Platform Management mark in Table 3 is narrated", f"{pm_unnamed}")
 
 # ------------------------------- Fig. 4 arrow semantics vs the request-path prose
 # Fig. 4's dashed edges are control decisions and feedback: Security and Governance

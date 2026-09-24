@@ -31,7 +31,7 @@ lives, and what you should find.
 | Twelve requirements, each with a principal capability domain (C1, Table 1) | `requirements-traceability.md`, Matrix | 12 requirements, each mapped to at least one principal capability domain, none unmapped, and four recorded boundary challenges with resolutions | 4 min |
 | Forty vendor ratings (Table 4) | `commercial-platform-evidence-matrix.md`, 40-cell evidence register | **31 ●, 9 ◐, 0 ○**, and every row carrying rating, rationale, source URL, access date and provenance | 4 min |
 | All forty ratings content-verified (§XI-B) | `commercial-platform-evidence-matrix.md`, *Evidence re-verification* | 40 cells verified at body level, 12 of them in the 22 September pass; provenance 28/9/3 before, 40/0/0 after; no rating changed | 3 min |
-| Thirty-six documentary ratings (Table 5) | `documentary-triangulation.md` §5.1 | **19 ●, 12 ◐, 5 ○**, matching the matrix reproduced below | 4 min |
+| Thirty-six documentary ratings (Table 5) | `documentary-triangulation.md` §5.1 | **8 ●, 25 ◐, 3 ○**, matching the matrix reproduced below | 4 min |
 | S6 rated from full papers, not abstracts (§X-B) | `documentary-triangulation.md`, *Evidence re-verification — S6* | All three Lu et al. papers retrieved in full; P3 moves off abstract text to a body locator; no rating changed; S3 remains paywalled | 3 min |
 | Falsification outcomes (§X, §X-A, §X-B, §X-C) | `falsification-assessment.md` §5 | F1, F2 and F3 all tested and none met; one recorded exception each for F2's two assessments | 3 min |
 | Technology substitution executed, not argued (§X-C) | `technology-substitution-frozen.sha256.md`, then `technology-substitution-results.md` | The frozen record identifies the **original, pre-anonymization** protocol; the anonymized review copy is redacted and deliberately does not reproduce that digest (see the note in that file). What verifies here: `freeze_interface_inventory.py` reproduces its digest exactly, and both interface inventories share one records-only digest. The results record the substitution as **OpenAI → Ollama** | 4 min |
@@ -98,20 +98,23 @@ and third-party summaries were not used.
    addressed — before comparing across sources.
 4. Compare the resulting 36 ratings with **Table 5** of the paper.
 
-**Expected result: 19 ●, 12 ◐, 5 ○.** Reading the matrix by proposition, the
-corroboration counts are P1 = 2, P2 = 4, P3 = 2, P4 = 4, P5 = 3, P6 = 4. The
-five ○ ratings are NIST/P1, EU AI Act/P1, ISO 42001/P4, IBM/P3 and Lu et al./P6.
+**Expected result: 8 ●, 25 ◐, 3 ○.** Reading the matrix by proposition, the
+corroboration counts are P1 = 2, P2 = 1, P3 = 1, P4 = 3, P5 = 0, P6 = 1. The
+three ○ ratings are NIST/P1, EU AI Act/P1 and Lu et al./P6. This is the result
+after the 24 September 2026 consistency re-rating; the original 19 ●, 12 ◐, 5 ○
+and the reason for each of the thirteen changes are kept in
+`documentary-triangulation.md`.
 
 The full expected matrix:
 
 | Source | P1 | P2 | P3 | P4 | P5 | P6 |
 |:---|:--:|:--:|:--:|:--:|:--:|:--:|
-| NIST AI RMF and GenAI Profile | ○ | ● | ◐ | ◐ | ● | ● |
-| EU AI Act | ○ | ● | ◐ | ● | ● | ● |
-| ISO/IEC 42001 | ◐ | ● | ◐ | ○ | ● | ● |
-| IBM GenAI Capability Model | ● | ◐ | ○ | ● | ◐ | ◐ |
+| NIST AI RMF and GenAI Profile | ○ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| EU AI Act | ○ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| ISO/IEC 42001 | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| IBM GenAI Capability Model | ● | ◐ | ◐ | ● | ◐ | ◐ |
 | Enterprise AI Operating Framework | ● | ● | ● | ● | ◐ | ● |
-| Lu et al. reference architectures | ◐ | ◐ | ● | ● | ◐ | ○ |
+| Lu et al. reference architectures | ◐ | ◐ | ◐ | ● | ◐ | ○ |
 
 
 The sources were selected purposively against stated independence criteria, not
