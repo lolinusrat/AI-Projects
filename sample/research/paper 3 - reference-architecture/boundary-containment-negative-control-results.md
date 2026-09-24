@@ -23,7 +23,8 @@ modified after execution began. F3 was not re-run and its result is unchanged.
 
 Before the control, `freeze_interface_inventory.py` was run against the
 unmodified tree and compared with `technology-substitution.after.sha256`,
-recorded on 5 September 2026. All 116 digest lines were identical — the
+recorded on 5 September 2026. All 116 digest lines were identical (111 per-file digests plus
+the five surface aggregates) — the
 instrument reproduced the frozen post-substitution state seventeen days later,
 on a tree nobody had touched in between. The baseline for this control is
 therefore the same tree state F3 finished on.

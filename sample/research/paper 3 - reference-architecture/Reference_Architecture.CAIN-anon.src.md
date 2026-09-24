@@ -277,7 +277,7 @@ The architecture is evaluated against eight criteria derived from the requiremen
 
 **E2 — Technology independence.** No capability domain is defined by reference to a product, provider or framework: the architecture can be instantiated with commercial or self-hosted models, with vector or graph retrieval, and without being defined in terms of a particular orchestration framework. The test applied is substitution: materially different realizations of a domain should be substitutable without changing the interfaces of the domains that consume it. Section 10.3 reports that test executed rather than argued.
 
-**E3 — Extensibility.** New capabilities can be added within a domain without restructuring the architecture, as the placement of every vendor capability in Section 10.1 shows. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
+**E3 — Extensibility.** New capabilities can be added within a domain without restructuring the architecture, as the placement of every identified vendor capability in Section 10.1 shows. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
 
 **E4 — Reusability.** The three scenarios reuse overlapping domains without application-specific duplication; reuse is prescribed by D1 rather than left to team discretion.
 
@@ -316,7 +316,7 @@ First, capability absence is not what distinguishes these platforms. Thirty-six 
 
 Second, the platforms differ less in what they cover than in how they bound it. A qualitative reading, not a rated cell, shows cost treated as a routing input in one architecture and an observability concern in another.
 
-Third, no examined platform supplies a complete provider-independent frame, so the comparison evidences descriptive applicability rather than optimality: independent architectures map onto the proposed domains, but that does not establish these boundaries are preferable to every alternative. Against the falsification conditions, no completeness failure occurred — every first-party capability in the reviewed documentation was placed without redefining a domain. Nor did it reveal a repeated boundary contradiction, though the margin is narrower than the ratings suggest: cost placement is one architectural disagreement with the choice adopted here, isolated rather than repeated, and already treated as dual-owned.
+Third, no examined platform supplies a complete provider-independent frame, so the comparison evidences descriptive applicability rather than optimality: independent architectures map onto the proposed domains, but that does not establish these boundaries are preferable to every alternative. Against the falsification conditions, no completeness failure occurred — the first-party capabilities identified in the reviewed documentation were placed without redefining a domain. Nor did it reveal a repeated boundary contradiction, though the margin is narrower than the ratings suggest: cost placement is one architectural disagreement with the choice adopted here, isolated rather than repeated, and already treated as dual-owned.
 
 ## 10.2 Documentary Triangulation
 
