@@ -390,7 +390,7 @@ The architecture has been instantiated through a set of reference implementation
 
 ## 11.1 Evidence Synthesis
 
-The three assessments answer different questions. The commercial comparison tests fit: independently developed platforms map onto all ten domains without a domain being redefined. The documentary triangulation tests corroboration, separating established ideas from those more specific to this work. The substitution tests behavior under change: one Model Services substitution stayed within its boundary, and a negative control showed the measurement detects a planted violation. Together these support the coherence, descriptive applicability and empirical testability of the architecture, while stopping short of claiming optimality or enterprise effectiveness.
+The three assessments answer different questions. The commercial comparison tests fit: independently developed platforms map onto all ten domains without a domain being redefined or a boundary repeatedly contradicted. The documentary triangulation tests corroboration, separating established ideas from those more specific to this work. The substitution tests behavior under change: one Model Services substitution stayed within its boundary, and a negative control showed the measurement detects a planted violation. Together these support the coherence, descriptive applicability and empirical testability of the architecture, while stopping short of claiming optimality or enterprise effectiveness.
 
 ## 11.2 Limitations and Threats to Validity
 
