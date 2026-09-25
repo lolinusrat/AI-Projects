@@ -285,9 +285,9 @@ An employee asks a question spanning policy documents, prior decisions and struc
 | Operations | ◐ | ◐ | ◐ |
 | Platform Management | – | – | ◐ |
 
-AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval, with caller permissions enforced by Security at query time, and returns citations; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted; Evaluation assesses groundedness continuously in production.
+AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval, applying Security's access decisions for the caller at query time, and returns citations; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted; Evaluation assesses groundedness continuously in production.
 
-The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to enforce.
+The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to demonstrate.
 
 ## 9.2 Scenario 2 — Enterprise Agentic Workflow with Human Approval
 
@@ -301,7 +301,7 @@ Where policy requires human approval, its workflow coordination belongs in the r
 
 An engineering organization adopts AI-assisted code review, where suggestions must meet applicable engineering standards, must not leak proprietary code to unapproved providers, and must be measurable in their effect on delivery.
 
-Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; where review involves multi-step analysis, Agent Services plans the analysis and invokes approved engineering tools within declared permissions; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
+Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; where review involves multi-step analysis, Agent Services plans the analysis and invokes approved engineering tools within declared permissions; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as change failure rate, [@forsgren] and AI-assistance measures, such as suggestion acceptance, rather than model-level metrics alone.
 
 
 # 10 Evaluation
