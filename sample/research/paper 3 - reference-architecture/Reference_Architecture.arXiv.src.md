@@ -188,7 +188,7 @@ Each domain is specified in Table 1 by purpose, responsibilities, dependencies a
 
 | Alternative decomposition | Substitutability | Ownership | Assessment | Outcome | Decisive reason |
 |:------------|:-------|:---------|:-------|:------|:-----------------|
-| Merge Governance, Security and Evaluation | Fails | Fails | Fails | Rejected | Sourced, owned and assessed independently |
+| Merge Governance, Security and Evaluation | Fails | Fails | Fails | Rejected | Separately sourced, owned and assessed |
 | Merge AI Runtime with Agent Services | Favors separation | Does not discriminate | Favors separation | Rejected | Realizations substitute independently |
 | Split Platform Management | Favors the split | Does not discriminate | Favors the split | Not adopted | A product-management domain is not a technical capability |
 | Absorb Platform Management into Operations | Favors separation | Weakly favors separation | Does not discriminate | Rejected | Realizations substitute independently |
