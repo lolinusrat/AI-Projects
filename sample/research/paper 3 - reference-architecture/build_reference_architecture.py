@@ -117,7 +117,7 @@ BIB = [
     ("lewis-rag",
      'Lewis, P., et al.: Retrieval-augmented generation for knowledge-intensive NLP tasks. In: Advances in Neural Information Processing Systems, vol. 33, pp. 9459–9474 (2020)'),
     ("liu-agent-patterns",
-     'Liu, Y., et al.: Agent design pattern catalogue: a collection of architectural patterns for foundation model based agents. J. Syst. Softw. 220, 112278 (2025)'),
+     'Liu, Y., Lo, S.K., Lu, Q., Zhu, L., Zhao, D., Xu, X., Harrer, S., Whittle, J.: Agent design pattern catalogue: a collection of architectural patterns for foundation model based agents. J. Syst. Softw. 220, 112278 (2025)'),
     ("liu-contract",
      'Liu, Y., Liu, P., Liu, Y., Guan, Y., Hou, Z., Song, J.: A contract-centered architecture for scalable and manageable agentic runtimes. arXiv:2608.27086 (2026)'),
     ("lu-taxonomy",
