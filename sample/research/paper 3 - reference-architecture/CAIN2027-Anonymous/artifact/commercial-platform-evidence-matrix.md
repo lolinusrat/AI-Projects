@@ -657,6 +657,17 @@ Corrections this pass made to earlier notes:
   platform's own telemetry base, not as excluded adjacent products. AgentCore
   Observability is documented as "powered by Amazon CloudWatch".
 
+**Addendum (25 September 2026) — Vertex AI Operations count.** The table above
+omits one cell: Google Vertex AI / Operations was never given a firm/listed count,
+although the text says all forty were counted. Counted now from the evidence
+already in its register row, not re-read from the live pages: **4 / 6** — tracing
+(Cloud Trace), logging (Cloud Logging), AI-specific execution telemetry (spans for
+LLM interactions, OpenTelemetry format), provenance (request-response logging to
+BigQuery, Preview, admissible under the Preview rule). Policy and evaluation
+signals and cost and capacity are not evidenced in the row. More than half, so
+**● holds** and the 36 / 4 total is unchanged. With this cell, every one of the
+forty ratings now has a recorded count.
+
 The watsonx Platform Management rationale no longer depends on the marketing
 page it cited. Environments, draft-to-live deployment, agent versions, the
 Discover catalog and the foundation-model lifecycle are all documented in

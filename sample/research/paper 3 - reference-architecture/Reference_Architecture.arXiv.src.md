@@ -347,7 +347,7 @@ Table 4 compares four commercial enterprise AI platforms against the ten capabil
 | Operations | ● | ● | ● | ● |
 | Platform Management | ● | ● | ● | ● |
 
-First, capability absence is not what distinguishes these platforms. Thirty-six of the forty ratings are substantial and four partial: Governance on two platforms, which document policy and approval but not in-platform compliance; Model Services on Vertex AI, where provider abstraction, routing and fallback are only partial; and Knowledge Services on watsonx, which lacks graph and structured retrieval and documents refresh and metadata filtering only in part.
+First, capability absence is not what distinguishes these platforms. Thirty-six of the forty ratings are substantial and four partial: Governance on two platforms, which document policy and approval but not risk classification or in-platform compliance, and audit only in part; Model Services on Vertex AI, where provider abstraction, routing and fallback are only partial; and Knowledge Services on watsonx, which lacks graph and structured retrieval and documents refresh and metadata filtering only in part.
 
 Second, the platforms differ less in what they cover than in how they bound it. A qualitative reading, not a rated cell, shows cost treated as a routing input in one architecture and an observability concern in another.
 
