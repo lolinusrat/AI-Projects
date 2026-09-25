@@ -305,7 +305,7 @@ The architecture is evaluated against eight criteria derived from the requiremen
 
 ## 10.1 Comparative Capability Coverage
 
-Table 4 compares four commercial enterprise AI platforms against the ten capability domains using publicly available vendor documentation, with a documentation snapshot date of 15 August 2026. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Coverage is rated against the responsibilities of each domain in Table 1; ratings reflect documented first-party coverage, not product quality or maturity. The rubric was fixed before assessment and applied per cell before cross-platform comparison; the artifact records source, access date and rationale for all 40.
+Table 4 compares four commercial enterprise AI platforms against the ten capability domains using publicly available vendor documentation, with a documentation snapshot date of 15 August 2026. [@azure-ai;@vertex-ai;@bedrock;@watsonx] Coverage is rated against the responsibilities of each domain in Table 1; ● requires firmly documented first-party coverage of more than half of those responsibilities, excluding separately licensed or billed adjacent products; ratings reflect documented coverage, not product quality or maturity. The rubric was fixed before assessment and applied per cell before cross-platform comparison; the artifact records source, access date and rationale for all 40.
 
 ::: {custom-style="Caption"}
 **Table 4.** Capability coverage of four commercial enterprise AI platforms — Amazon Bedrock, Microsoft Foundry, Google Vertex AI and IBM watsonx — assessed from published vendor technical documentation. ● substantial, ◐ partial, ○ limited.
