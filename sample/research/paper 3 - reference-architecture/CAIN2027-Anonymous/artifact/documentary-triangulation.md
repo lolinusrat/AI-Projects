@@ -347,9 +347,10 @@ than as introduced here.
 
 **F5 — Capability-based organisation of an enterprise AI platform is attempted
 by few independent sources.** Only S4 and S5 reach ● on P1, and both are outside
-peer review. The two governance frameworks and the regulation do not organise on
-this basis at all, and Lu et al. work at the system rather than platform
-altitude. The proposition is therefore corroborated but thinly, and the paper
+peer review. NIST and the EU AI Act do not organise on this basis at all
+(○); ISO/IEC 42001 decomposes responsibilities thematically rather than into
+platform capabilities (◐); and Lu et al. work at the system rather than platform
+altitude (◐). The proposition is therefore corroborated but thinly, and the paper
 should not represent it as broadly established.
 
 ## 7 Limitations
