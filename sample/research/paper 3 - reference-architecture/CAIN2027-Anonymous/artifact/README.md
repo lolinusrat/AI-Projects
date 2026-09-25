@@ -29,7 +29,7 @@ lives, and what you should find.
 | Paper claim | Check against | Expected | Time |
 |:---|:---|:---|:--|
 | Twelve requirements, each with a principal capability domain (C1, Table 1) | `requirements-traceability.md`, Matrix | 12 requirements, each mapped to at least one principal capability domain, none unmapped, and four recorded boundary challenges with resolutions | 4 min |
-| Forty vendor ratings (Table 4) | `commercial-platform-evidence-matrix.md`, 40-cell evidence register | **31 ●, 9 ◐, 0 ○**, and every row carrying rating, rationale, source URL, access date and provenance | 4 min |
+| Forty vendor ratings (Table 4) | `commercial-platform-evidence-matrix.md`, 40-cell evidence register | **36 ●, 4 ◐, 0 ○**, and every row carrying rating, rationale, source URL, access date and provenance | 4 min |
 | All forty ratings content-verified (§XI-B) | `commercial-platform-evidence-matrix.md`, *Evidence re-verification* | 40 cells verified at body level, 12 of them in the 22 September pass; provenance 28/9/3 before, 40/0/0 after; no rating changed | 3 min |
 | Thirty-six documentary ratings (Table 5) | `documentary-triangulation.md` §5.1 | **8 ●, 25 ◐, 3 ○**, matching the matrix reproduced below | 4 min |
 | S6 rated from full papers, not abstracts (§X-B) | `documentary-triangulation.md`, *Evidence re-verification — S6* | All three Lu et al. papers retrieved in full; P3 moves off abstract text to a body locator; no rating changed; S3 remains paywalled | 3 min |

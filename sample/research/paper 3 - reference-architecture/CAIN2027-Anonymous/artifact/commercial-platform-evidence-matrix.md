@@ -331,13 +331,15 @@ than uniformly:
   could not be retrieved (IBM's `dataplatform` docs are a JavaScript
   single-page application). These three cells rest on the researcher's reading.
 
-**Evidence strength is not uniform across the 31 substantial ratings.** Two
-`●` ratings — IBM Model Services and IBM Security — rest on title-level
-evidence alone, meaning the cited page exists and is titled as claimed but its
-body could not be retrieved for independent confirmation. A reader weighing the
-comparison should treat those two cells as the weakest of the substantial
-ratings. IBM Knowledge Services is also title-level, but carries `◐`, where the
-consequence of weaker evidence is smaller.
+**Evidence strength was not uniform at the original snapshot.** Two
+`●` ratings — IBM Model Services and IBM Security — rested on title-level
+evidence alone, meaning the cited page existed and was titled as claimed but its
+body could not be retrieved for independent confirmation. IBM Knowledge Services
+was also title-level, and carries `◐`. The Provenance column records provenance
+at the 15 August snapshot; all forty cells, including these three, were
+content-verified on 22 September 2026 (see *Evidence re-verification* below).
+The Rating column carries the 24 September 2026 re-rating: 36 substantial,
+4 partial.
 
 All 40 ratings were assigned by a **single rater** (the researcher), as disclosed in §XI-B, where single-rater bias is stated as a
 threat to validity. The register exists so that

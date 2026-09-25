@@ -324,7 +324,7 @@ Table 4 compares four commercial enterprise AI platforms against the ten capabil
 | Operations | ● | ● | ● | ● |
 | Platform Management | ● | ● | ● | ● |
 
-First, capability absence is not what distinguishes these platforms. Thirty-six of the forty ratings are substantial and four partial: Governance on two platforms, which document policy and approval but not risk classification, and Knowledge Services and Model Services on one each.
+First, capability absence is not what distinguishes these platforms. Thirty-six of the forty ratings are substantial and four partial: Governance on two platforms, which document policy and approval but not in-platform compliance, and Knowledge Services and Model Services on one each.
 
 Second, the platforms differ less in what they cover than in how they bound it. A qualitative reading, not a rated cell, shows cost treated as a routing input in one architecture and an observability concern in another.
 
