@@ -40,7 +40,7 @@ The stable element is not the technology that implements a platform but the *cap
 
 This paper makes three contributions. The first two construct and specify the architectural artifact; the third carries the principal methodological contribution by operationalizing one boundary property as an empirical falsification test.
 
-**C1 — Capability derivation and boundaries.** A practice-informed and literature-grounded derivation of what an enterprise AI platform must provide, with explicit boundary criteria: twelve platform requirements consolidated from recurring architectural concerns identified across the researcher's prior enterprise practice and the software engineering literature, and ten capability domains grouped into consumption, execution, assurance and sustainment concerns, each specified by purpose, principal responsibilities and dependencies. Domain boundaries follow stated criteria — independent substitutability, ownership and assessment (Sections 3 to 5); Section 10.2 records that the contribution is the derivation rather than the criteria themselves.
+**C1 — Capability derivation and boundaries.** A practice-informed and literature-grounded derivation of what an enterprise AI platform must provide, with explicit boundary criteria: twelve platform requirements consolidated from recurring architectural concerns identified across the author's prior enterprise practice and the software engineering literature, and ten capability domains grouped into consumption, execution, assurance and sustainment concerns, each specified by purpose, principal responsibilities and dependencies. Domain boundaries follow stated criteria — independent substitutability, ownership and assessment (Sections 3 to 5); Section 10.2 records that the contribution is the derivation rather than the criteria themselves.
 
 **C2 — Architectural relationships.** A technology-neutral reference architecture that specifies dependencies and interactions among domains, the architectural decisions that shape them, the placement of assurance on the request path, the runtime feedback relationships among domains, and a federated operating model assigning capability ownership. The architecture is designed to remain stable as the technologies realizing each capability change (Sections 6 to 8).
 
@@ -98,7 +98,7 @@ The work follows a design science research method, which is appropriate because 
 
 **Demonstration.** The architecture is exercised against three representative enterprise scenarios (Section 9) rather than a single proprietary implementation, so that the demonstration can be inspected independently, following the guidance that reference architectures should be demonstrated across the class of systems they target. [@angelov;@galster]
 
-**Evaluation.** The architecture is evaluated against eight criteria (Section 10) using scenario-based analysis in the tradition of architecture evaluation methods, [@kazman-atam] supplemented by a capability-coverage comparison, a documentary triangulation whose evidence overlap is disclosed in Section 10.2, and a technology-substitution experiment (Section 10.3). Per-cell evidence is retained in an accompanying replication package that maps each claim to the file holding its evidence and to the steps that reproduce it. Threats to validity are discussed in Section 11.2.
+**Evaluation.** The architecture is evaluated against eight criteria (Section 10) using scenario-based analysis in the tradition of architecture evaluation methods, [@kazman-atam] supplemented by a capability-coverage comparison, a documentary triangulation whose evidence overlap is disclosed in Section 10.2, and a technology-substitution experiment (Section 10.3). Per-cell evidence is retained in an accompanying research artifact, organized as a replication package that maps each claim to the file holding its evidence and to the steps that reproduce it. Threats to validity are discussed in Section 11.2.
 
 # 4 Enterprise AI Platform Requirements
 
@@ -146,21 +146,21 @@ A capability domain is a coherent set of platform responsibilities that can be s
 
 Each domain is specified in Table 1 by purpose, responsibilities, dependencies and the requirements it discharges; *interface* here means the consumption boundary a domain exposes and its compatibility obligation, not an implementation API. The architectural distinctions that shape the decomposition are as follows.
 
-**Developer Experience** makes shared AI platform capabilities consumable through stable programming models. Where the SDK is harder to use than the underlying provider API, teams bypass the platform and its governance with it.
+**Developer Experience** makes shared AI platform capabilities consumable through stable programming models. Where the platform's SDK is harder to use than the underlying provider API, teams tend to bypass the platform, and its governance with it.
 
-**AI Runtime** coordinates execution across model, knowledge and agent services and is the common coordination point for request-path policy enforcement, while remaining independent of any individual model provider or orchestration framework.
+**AI Runtime** coordinates execution across Model, Knowledge and Agent Services and is the common coordination point for request-path policy enforcement, while remaining independent of any individual model provider or orchestration framework.
 
 **Model Services** abstracts governed model access. Model substitution is intended to occur behind a stable provider-neutral interface, with realization-specific change confined within this domain, which is where R1 is discharged.
 
-**Knowledge Services** provides governed retrieval as a shared capability. Permissions are applied at query time rather than filtering results afterwards, and source attribution or citation, where applicable, must be sufficient to reconstruct the evidence supporting an answer.
+**Knowledge Services** provides governed retrieval as a shared capability. It applies Security's access decisions at query time rather than filtering results afterwards, and source attribution or citation, where applicable, must be sufficient to reconstruct the evidence supporting an answer.
 
 **Agent Services** operates within declared tool permissions and execution limits.
 
-**Governance** operates independently of application logic and sits on the execution path, principally discharging R5 and R12, with Operations supplying the telemetry and provenance on which auditability depends.
+**Governance** operates independently of application logic and places its controls on the execution path, principally discharging R5 and R12, with Operations supplying the telemetry and provenance on which auditability depends.
 
 **Security** places controls in platform services rather than application code, with access decisions made per request rather than inherited from a network perimeter. [@nist-800-207]
 
-**Evaluation** is continuous rather than a release gate and spans the lifecycle rather than the model alone, discharging R7 and supplying the evidence Governance requires.
+**Evaluation** is continuous rather than only a release gate and spans the lifecycle rather than the model alone, discharging R7 and supplying the evidence Governance requires.
 
 **Operations** captures AI-specific telemetry that conventional infrastructure monitoring cannot. Model Services owns request-level accounting and cost-aware routing; Operations aggregates platform-level cost, utilization and capacity telemetry, discharges R8, and supplies the signals Evaluation and Governance depend on.
 
@@ -268,6 +268,8 @@ The architecture is demonstrated against three scenarios chosen to span heteroge
 
 An employee asks a question spanning policy documents, prior decisions and structured records, to be answered only from sources they are entitled to see, with citations.
 
+AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval, [@lewis-rag;@edge-graphrag] applying Security's access decisions for the caller at query time, and returns citations; Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted; Evaluation assesses groundedness continuously in production.
+
 ::: {custom-style="Caption"}
 **Table 3.** Capability coverage across the three reference scenarios. ● principal: part of the scenario's defining behavior; ◐ supporting: enables or assures that behavior, not always narrated; – not exercised.
 :::
@@ -284,8 +286,6 @@ An employee asks a question spanning policy documents, prior decisions and struc
 | Evaluation | ● | ● | ● |
 | Operations | ◐ | ◐ | ◐ |
 | Platform Management | – | – | ◐ |
-
-AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval, [@lewis-rag;@edge-graphrag] applying Security's access decisions for the caller at query time, and returns citations; Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted; Evaluation assesses groundedness continuously in production.
 
 The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to demonstrate.
 
@@ -314,15 +314,15 @@ The architecture is evaluated against eight criteria derived from the requiremen
 
 **E3 — Extensibility.** New capabilities can be accommodated within a domain without redefining the decomposition, as the placement of the vendor capabilities identified in Section 10.1 shows. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
 
-**E4 — Reusability.** The scenarios show three applications drawing on overlapping domains without application-specific duplication; reuse is prescribed by D1 rather than left to team discretion.
+**E4 — Reusability.** The three scenario applications reuse overlapping domains without application-specific duplication; reuse is prescribed by D1 rather than left to team discretion.
 
-**E5 — Governance support.** Governance controls are enforceable on the execution path (D2, Section 7), and accountability is independent of the delivery decision being assured (Section 8), supporting the record-keeping, transparency and human oversight obligations regulated settings impose. [@eu-ai-act;@nist-airmf]
+**E5 — Governance support.** Governance controls are enforceable on the execution path (D2, Section 7), and accountability is independent of the delivery decision being assured (Section 8), supporting the record-keeping and human-oversight obligations of regulated settings. [@eu-ai-act;@nist-airmf]
 
 **E6 — Security support.** Security spans identity, authorization, secrets, data classification and AI-specific surfaces, applied uniformly through platform services rather than per application. [@nist-genai-profile;@nist-adversarial-ml]
 
-**E7 — Operational support.** Operations captures AI-specific telemetry needed to support post-incident investigation beyond what conventional infrastructure metrics alone provide.
+**E7 — Operational support.** Operations captures the AI-specific telemetry that post-incident investigation needs and that conventional infrastructure metrics alone do not provide.
 
-**E8 — Developer experience.** The architecture treats low-friction platform consumption as a first-class obligation through Developer Experience and D1, rather than an aspiration. The risk that a poorly executed developer experience causes teams to bypass the platform is recorded in Section 5.
+**E8 — Developer experience.** Through Developer Experience and D1, the architecture treats low-friction platform consumption as a first-class obligation rather than an aspiration. The risk that a poorly executed developer experience causes teams to bypass the platform is recorded in Section 5.
 
 **Falsification conditions.** Mapping evidence is weak on its own, since a sufficiently abstract decomposition accommodates anything. Three conditions under which central claims of the architecture would be falsified are therefore stated explicitly. *Completeness failure* (F1) would occur if independently developed platforms repeatedly required a responsibility that no domain could hold without being redefined. *Boundary failure* (F2) would occur if published architectural descriptions repeatedly placed responsibilities inconsistently with the proposed decomposition, without the differences being attributable, from the available evidence, to product-specific packaging. *Technology-independence failure* (F3) would occur if substituting a materially different realization of one capability required changes outside its own domain. F1 is assessed in Section 10.1 and F2 in Sections 10.1 and 10.2 against external documentary evidence, with evidence overlap disclosed in Section 10.2, and F3 in Section 10.3 against a reference instantiation, under a failure criterion and an interface inventory both fixed before the substitution was performed.
 
@@ -347,7 +347,7 @@ The comparison asks whether capabilities documented by independently developed p
 | Operations | ● | ● | ● | ● |
 | Platform Management | ● | ● | ● | ● |
 
-First, capability absence is not what distinguishes these platforms. Thirty-six of the forty ratings are substantial and four partial: Governance on two platforms, which document policy and approval but not risk classification or in-platform compliance, and audit only in part; Model Services on Vertex AI, where provider abstraction, routing and fallback are only partial; and Knowledge Services on watsonx, which lacks graph and structured retrieval and documents refresh and metadata filtering only in part.
+First, capability absence is not what distinguishes these platforms. Thirty-six of the forty ratings are substantial and four partial: Governance on two platforms, which document policy and approval but not risk classification or in-platform compliance, and audit only in part; Model Services on Vertex AI, where provider abstraction, routing and fallback are only partial; and Knowledge Services on watsonx, which documents no graph or structured retrieval and documents refresh and metadata filtering only in part.
 
 Second, the platforms differ less in what they cover than in how they bound it. A qualitative reading, not a rated cell, shows cost treated as a routing input in one architecture and an observability concern in another.
 
@@ -398,7 +398,7 @@ The evaluation has five principal limitations. First, the architecture is inform
 
 ## 11.3 Comparison with Existing Approaches
 
-The closest examined comparator, the Enterprise AI Operating Framework, also organizes a platform into technology-independent capabilities with stated responsibilities, boundaries, ownership and guardrails. [@eaiof] The contribution therefore lies not in capability-based organization itself but in the derivation, specification and evaluation surrounding the decomposition: domains derived from twelve requirements against three stated criteria, specified relationships among them, and evaluation through the three complementary assessments of Section 10. The distinction here is not falsifiable framing itself but its discharge: a boundary's containment of realization-specific change is tested by an executed heterogeneous substitution. Stated at its narrowest, the contribution is neither technology-neutral decomposition, provider abstraction nor architecture-conformance checking, all established, but the operationalization of boundary containment as a falsifiable architectural property, in which a materially heterogeneous realization is substituted under a failure criterion and interface inventory fixed before execution, and cross-boundary interface change is measured as the outcome.
+The closest examined comparator, the Enterprise AI Operating Framework, also organizes a platform into technology-independent capabilities with stated responsibilities, boundaries, ownership and guardrails. [@eaiof] The contribution therefore lies not in capability-based organization itself but in the derivation, specification and evaluation surrounding the decomposition: domains derived from twelve requirements against three stated criteria, specified relationships among them, and evaluation through the three complementary assessments of Section 10. The distinction from contract-centered work that also frames an architectural property as falsifiable (Section 2.1) [@liu-contract] is not the framing itself but its discharge: a boundary's containment of realization-specific change is tested by an executed heterogeneous substitution. Stated at its narrowest, the contribution is neither technology-neutral decomposition, provider abstraction nor architecture-conformance checking, all established, but the operationalization of boundary containment as a falsifiable architectural property, in which a materially heterogeneous realization is substituted under a failure criterion and interface inventory fixed before execution, and cross-boundary interface change is measured as the outcome.
 
 # 12 Conclusion
 

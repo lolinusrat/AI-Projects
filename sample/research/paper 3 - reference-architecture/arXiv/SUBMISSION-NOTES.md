@@ -44,13 +44,11 @@ Enterprise AI platform, Reference architecture, Capability model, Software archi
 
 The paper refers to "an accompanying replication package" without a URL, because
 the artifact is not yet public. If the artifact is later published (Zenodo, for a
-DOI), two things follow:
-
-- the sentence in Section III should gain the URL;
-- the artifact's own reference numbers are keyed to the **CAIN** bibliography.
-  The arXiv build carries one extra reference (Liu et al., [32]), so every
-  reference from [32] onward shifts by one. An arXiv-specific artifact copy would
-  be needed before publishing it beside this preprint.
+DOI), the sentence in Section III should gain the URL. The three builds now share
+one bibliography (all 55 references, identical numbering), so the artifact's
+reference numbers apply to this preprint unchanged. *(Updated 25 September 2026:
+an earlier note said the arXiv build carried one extra reference; Liu et al. has
+since been added to the CAIN builds too.)*
 
 ## Provenance
 
@@ -58,7 +56,9 @@ Built from `../Reference_Architecture.arXiv.src.md` with:
 
     python3 ../build_reference_architecture.py arxiv
 
-That source is the named CAIN manuscript plus exactly three arXiv-specific
-changes: the Liu et al. near-neighbour comparison, "among the sources examined"
-in place of an absolute claim, and replication-package wording in place of
-"submitted with the paper".
+That source shares every correction with the CAIN sources, and differs from the
+named CAIN manuscript only where the 10-page limit forced CAIN to cut:
+per-domain paragraphs in Section V, longer Sections I–III wording, fuller
+E5–E8, an extra sentence in Section XI-C, replication-package wording in place of
+"submitted with the paper", and Table 3 placed after Scenario 1's opening
+paragraph. It also binds table captions to their tables, which CAIN does not.
