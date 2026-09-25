@@ -1,4 +1,4 @@
-# Artifact for: A Capability-Based Reference Architecture for Enterprise AI Platforms
+# Artifact for: Deriving and Testing Capability Boundaries for Enterprise AI Platforms
 
 This artifact supports the derivation, evaluation and reproducibility claims made
 in the accompanying paper. It is intended to be read on its own: no knowledge of

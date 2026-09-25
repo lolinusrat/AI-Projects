@@ -481,17 +481,22 @@ check(figs == [1, 2, 3, 4, 5], "five figures captioned", f"{figs}")
 for n in figs:
     check(re.search(rf"Fig\. {n}\b(?!\.\*\*)", paper) is not None, f"Fig. {n} cited in text")
 
-# ------------------------------------- the arXiv form abstract matches the paper
-# SUBMISSION-NOTES carries a plain-text abstract to paste into the arXiv form. It
-# drifted once when the manuscript abstract was reworded, so it is checked here.
+# ------------------------------------- the arXiv form abstract fits and agrees
+# SUBMISSION-NOTES carries a condensed plain-text abstract for the arXiv form,
+# whose field is capped at 1,920 characters (the PDF abstract is longer). It must
+# fit the cap and keep the paper's headline facts, so it cannot drift silently.
 _notes_p = ROOT / "arXiv" / "SUBMISSION-NOTES.md"
 if _notes_p.exists():
     _notes = _notes_p.read_text(encoding="utf-8")
-    _asrc = (ROOT / "Reference_Architecture.arXiv.src.md").read_text(encoding="utf-8")
-    _pa = _asrc.split("***Abstract*\u2014** ", 1)[1].split("\n")[0].strip()
-    _na = _notes.split("## Abstract (plain text for the form)", 1)[1].split("\n\n")[1].strip()
-    check(_na == _pa, "arXiv submission notes carry the manuscript's abstract verbatim",
-          "SUBMISSION-NOTES abstract differs from Reference_Architecture.arXiv.src.md")
+    _sec = _notes.split("## Abstract (plain text for the form)", 1)[1].split("\n## ", 1)[0]
+    _na = [b.strip() for b in _sec.split("\n\n") if b.strip()][-1]
+    check(len(_na) <= 1920, "arXiv form abstract fits the 1,920-character field",
+          f"{len(_na)} characters")
+    for _fact in ("twelve requirements", "ten domains", "four commercial",
+                  "six external sources", "three enterprise scenarios", "eight criteria",
+                  "changed no interface outside its own capability domain",
+                  "not capability-based organization itself"):
+        check(_fact in _na, f"arXiv form abstract states '{_fact}'")
 
 # ------------------------------------------------------------- artifact hygiene
 readme = (ART / "README.md").read_text(encoding="utf-8")
@@ -797,7 +802,9 @@ if pdf.exists() and shutil.which("pdfinfo") and shutil.which("pdftotext"):
     # resolved the pair into a numbered paragraph whose level-2 bullet glyph is "o".
     page1 = subprocess.run(["pdftotext", "-f", "1", "-l", "1", str(pdf), "-"],
                            capture_output=True, text=True).stdout.lstrip()
-    check(page1.startswith("A Capability-Based Reference Architecture"),
+    _anon_src = (ROOT / "Reference_Architecture.CAIN-anon.src.md").read_text(encoding="utf-8")
+    _title = re.search(r'custom-style="PaperTitle"\}\n(.+)', _anon_src).group(1).strip()
+    check(page1.startswith(_title[:40]),
           "the title renders with no stray glyph before it", repr(page1[:40]))
     whole = subprocess.run(["pdftotext", str(pdf), "-"],
                            capture_output=True, text=True).stdout

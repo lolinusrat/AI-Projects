@@ -1,5 +1,5 @@
 ::: {custom-style="PaperTitle"}
-A Capability-Based Reference Architecture for Enterprise AI Platforms
+Deriving and Testing Capability Boundaries for Enterprise AI Platforms
 :::
 
 ::: {custom-style="Abstract"}

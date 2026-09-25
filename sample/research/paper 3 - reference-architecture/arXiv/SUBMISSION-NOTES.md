@@ -26,12 +26,26 @@ evaluation method, not a model or algorithm.
 
 ## Abstract (plain text for the form)
 
-Enterprise organizations are moving from isolated artificial intelligence experiments to platforms that must support many AI-enabled applications across multiple business domains. Many architectures guiding that transition are technology-centric, expressed in terms of specific model providers, orchestration frameworks, vector stores and vendor services, all of which change far faster than the enterprise systems depending on them. The result is architectural churn, duplicated engineering effort and governance that is retrofitted rather than designed. This paper proposes a technology-neutral reference architecture for enterprise AI platforms organized around reusable architectural capabilities rather than implementation technologies. Following a design science research method, twelve platform requirements are derived from practice and the literature, and a capability model of ten domains grouped into consumption, execution, assurance and sustainment concerns is developed, with each domain specified by purpose, responsibilities and dependencies. From the capability model follow a layered reference architecture, a capability interaction model that makes the request path and its feedback loops explicit, and a federated operating model assigning ownership. The architecture is demonstrated through three representative enterprise scenarios — a knowledge assistant, an agentic workflow with human approval, and AI-assisted software engineering — and evaluated against eight criteria including requirements coverage, technology independence, extensibility and governance support. The evaluation combines a comparative assessment against four commercial enterprise AI platforms, documentary triangulation against six external governance, capability-model and reference-architecture sources, and a technology-substitution experiment against a reference instantiation. In that experiment, replacing the model-serving realization changed no interface outside its own capability domain. Capability-oriented practitioner frameworks also argue that capabilities outlast the technologies realizing them; the contribution here is not capability-based organization itself but the derivation and evaluation of the decomposition: boundaries drawn by explicit criteria, traceability from requirements to domains, assurance placed on the execution path, a reproducible comparison against commercial platforms, and the operationalization of boundary containment as a falsifiable architectural property.
+arXiv's abstract field allows at most 1,920 characters; the PDF abstract is
+2,499. Paste this condensed version (1745 characters) into the form. The PDF keeps
+the full abstract; every claim here is also in it.
+
+Enterprise organizations are moving from isolated AI experiments to shared platforms that support many AI-enabled applications. Architectures guiding that move are often expressed in terms of specific providers, frameworks and vendor services that change faster than the systems depending on them, producing architectural churn, duplicated effort and retrofitted governance. This paper proposes a technology-neutral reference architecture for enterprise AI platforms organized around reusable capabilities rather than implementation technologies. Following design science research, twelve requirements are derived from practice and the literature, and a capability model of ten domains, grouped into consumption, execution, assurance and sustainment concerns, is specified by purpose, responsibilities and dependencies. A layered reference architecture, a capability interaction model making the request path and its feedback loops explicit, and a federated operating model follow from it. The architecture is demonstrated through three enterprise scenarios and evaluated against eight criteria, combining a comparison with four commercial AI platforms, documentary triangulation against six external sources, and a technology-substitution experiment on a reference instantiation, in which replacing the model-serving realization changed no interface outside its own capability domain. The contribution is not capability-based organization itself but the derivation and evaluation of the decomposition: boundaries drawn by explicit criteria, traceability from requirements to domains, assurance on the execution path, a reproducible platform comparison, and the operationalization of boundary containment as a falsifiable architectural property.
 
 ## Index terms
 
 Enterprise AI platform, Reference architecture, Capability model, Software architecture, Platform engineering, AI governance, Design science.
 
+
+## Title arrangement with CAIN 2027
+
+CAIN allows arXiv preprints but asks that the submission title not be used
+publicly during review. The two titles therefore differ deliberately:
+
+- **arXiv (public, this preprint):** A Capability-Based Reference Architecture for Enterprise AI Platforms
+- **CAIN 2027 (anonymous submission):** Deriving and Testing Capability Boundaries for Enterprise AI Platforms
+
+Do not use or promote the CAIN title publicly until notification (11 Jan 2027).
 
 ## Two things the submission must not do
 

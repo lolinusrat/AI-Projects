@@ -1,6 +1,6 @@
 # Requirements Traceability
 
-Supplementary artifact for *A Capability-Based Reference Architecture for Enterprise AI Platforms*.
+Supplementary artifact for *Deriving and Testing Capability Boundaries for Enterprise AI Platforms*.
 
 This document records the derivation chain behind contribution **C1**:
 

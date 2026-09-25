@@ -1,7 +1,6 @@
 # Commercial Platform Coverage — Evidence Matrix
 
-Supporting dataset for **Table 4** of *A Capability-Based Reference Architecture
-for Enterprise AI Platforms*. It records how each of the 40 capability-coverage
+Supporting dataset for **Table 4** of *Deriving and Testing Capability Boundaries for Enterprise AI Platforms*. It records how each of the 40 capability-coverage
 ratings was derived, so the comparison is reproducible rather than an author
 impression.
 
