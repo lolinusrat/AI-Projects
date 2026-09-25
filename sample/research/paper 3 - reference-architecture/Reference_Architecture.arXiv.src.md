@@ -264,6 +264,10 @@ The AI platform team stewards the shared capability domains as platform products
 
 The architecture is demonstrated against three scenarios chosen to span heterogeneous enterprise AI workloads: retrieval-centered, agentic with human accountability, and developer-facing. Table 3 summarizes capability coverage. In each, the application is built against Developer Experience interfaces, and Operations supplies the telemetry and provenance on which evaluation and auditability depend.
 
+## 9.1 Scenario 1 — Enterprise Knowledge Assistant
+
+An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
+
 ::: {custom-style="Caption"}
 **Table 3.** Capability coverage across the three reference scenarios. ● principal: part of the scenario's defining behavior; ◐ supporting: enables or assures that behavior, not always narrated; – not exercised.
 :::
@@ -274,16 +278,12 @@ The architecture is demonstrated against three scenarios chosen to span heteroge
 | AI Runtime | ● | ● | ● |
 | Model Services | ◐ | ◐ | ● |
 | Knowledge Services | ● | ◐ | – |
-| Agent Services | – | ● | – |
+| Agent Services | – | ● | ◐ |
 | Governance | ● | ● | ◐ |
 | Security | ● | ● | ● |
 | Evaluation | ● | ● | ● |
 | Operations | ◐ | ◐ | ◐ |
 | Platform Management | – | – | ◐ |
-
-## 9.1 Scenario 1 — Enterprise Knowledge Assistant
-
-An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
 
 AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval with the caller's permissions, decided by Security, applied at query time and citations returned; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted, on which auditability depends; Evaluation assesses groundedness continuously in production.
 
@@ -301,7 +301,7 @@ Where policy requires human approval, its workflow coordination belongs in the r
 
 An engineering organization adopts AI assistance for code review, where suggestions must respect internal standards, must not leak proprietary code to unapproved providers, and must be measurable in their effect on delivery.
 
-Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
+Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; where review involves multi-step analysis, Agent Services plans the review and invokes approved engineering tools within declared permissions; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
 
 
 # 10 Evaluation
