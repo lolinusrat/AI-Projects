@@ -266,7 +266,7 @@ The architecture is demonstrated against three scenarios chosen to span heteroge
 
 ## 9.1 Scenario 1 — Enterprise Knowledge Assistant
 
-An employee asks a question spanning policy documents, prior decisions and structured records, answerable only from sources they are entitled to see, with citations.
+An employee asks a question spanning policy documents, prior decisions and structured records, to be answered only from sources they are entitled to see, with citations.
 
 ::: {custom-style="Caption"}
 **Table 3.** Capability coverage across the three reference scenarios. ● principal: part of the scenario's defining behavior; ◐ supporting: enables or assures that behavior, not always narrated; – not exercised.
@@ -285,7 +285,7 @@ An employee asks a question spanning policy documents, prior decisions and struc
 | Operations | ◐ | ◐ | ◐ |
 | Platform Management | – | – | ◐ |
 
-AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval, applying Security's access decisions for the caller at query time, and returns citations; [@lewis-rag;@edge-graphrag] Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted; Evaluation assesses groundedness continuously in production.
+AI Runtime coordinates the request path; Knowledge Services executes hybrid structured, vector and graph retrieval, [@lewis-rag;@edge-graphrag] applying Security's access decisions for the caller at query time, and returns citations; Model Services routes to an approved model; Governance supplies the applicable usage and evidence requirements; Operations captures the execution provenance, including sources consulted; Evaluation assesses groundedness continuously in production.
 
 The architecturally interesting property is that permission-aware retrieval is a platform capability rather than an application concern: were each assistant to filter for itself, the enterprise would inherit inconsistent controls and the auditability required by R12 would be far harder to demonstrate.
 
@@ -299,9 +299,9 @@ Where policy requires human approval, its workflow coordination belongs in the r
 
 ## 9.3 Scenario 3 — AI-Assisted Software Engineering
 
-An engineering organization adopts AI-assisted code review, where suggestions must meet applicable engineering standards, must not leak proprietary code to unapproved providers, and must be measurable in their effect on delivery.
+An engineering organization adopts AI-assisted code review, where suggestions must meet applicable engineering standards and be measurable in their effect on delivery, and proprietary code must not reach unapproved providers.
 
-Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; where review involves multi-step analysis, Agent Services plans the analysis and invokes approved engineering tools within declared permissions; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as change failure rate, [@forsgren] and AI-assistance measures, such as suggestion acceptance, rather than model-level metrics alone.
+Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; where review involves multi-step analysis, Agent Services plans the analysis and invokes approved engineering tools within declared permissions; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that code from restricted repositories reaches only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as change failure rate, [@forsgren] and AI-assistance measures, such as suggestion acceptance, rather than model-level metrics alone.
 
 
 # 10 Evaluation
