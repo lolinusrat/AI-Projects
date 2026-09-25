@@ -40,14 +40,14 @@ each is stated so that a source can be judged to address it or not.
 | ID | Proposition | Where the paper asserts it |
 |:---|:---|:---|
 | **P1** | An enterprise AI platform should be organised as a set of reusable **capability domains** rather than as products, components or services. | §5, D1 |
-| **P2** | Capability definitions should be **technology-independent**, so that the implementing technology can be substituted without changing the capability structure. | §5.2 design principle, D2, E2 |
+| **P2** | Capability definitions should be **technology-independent**, so that the implementing technology can be substituted without changing the capability structure. | §5 (domain definitions), D2, E2 |
 | **P3** | Each capability should carry an **explicit responsibility boundary and a consumable interface**, so that it can be consumed without knowledge of its implementation. | §5 (interfaces/dependencies per domain), §6, E3 |
 | **P4** | Assurance controls should be applied **on the execution path** — per request, as execution proceeds — rather than only through periodic assessment. | R5, D3, §7, E5 |
 | **P5** | **Feedback relationships** between capabilities are architecturally significant and must be represented, not only the forward request path. | §7 (governance→runtime, evaluation→developer experience, operations→model services) |
-| **P6** | Capabilities should be **owned, versioned and managed through a lifecycle** independently of their consumers. | D4, §5.10, §8 |
+| **P6** | Capabilities should be **owned, versioned and managed through a lifecycle** independently of their consumers. | D4, Table 1 (Platform Management), §8 |
 
 P1, P2 and P6 are propositions the paper explicitly does **not** claim as novel
-(§2.2, §2.6). P3, P4 and P5 are where the paper locates its contribution. The
+(§2.2, §2.5). P3, P4 and P5 are where the paper locates its contribution. The
 triangulation is therefore as informative when it fails to corroborate as when
 it succeeds.
 
