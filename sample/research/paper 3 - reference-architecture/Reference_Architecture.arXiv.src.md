@@ -312,7 +312,7 @@ The architecture is evaluated against eight criteria derived from the requiremen
 
 **E2 — Technology independence.** No capability domain is defined by reference to a product, provider or framework: the architecture can be instantiated with commercial or self-hosted models, with vector or graph retrieval, and without being defined in terms of a particular orchestration framework. The test applied is boundary containment under substitution: materially different realizations of a domain should be substitutable without changing the interfaces of the domains that consume it. Section 10.3 reports that test executed rather than argued.
 
-**E3 — Extensibility.** New capabilities can be accommodated within a domain without redefining the decomposition, as the placement of the vendor capabilities identified in Section 10.1 shows. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
+**E3 — Extensibility.** The vendor capabilities identified in Section 10.1 can be accommodated within the existing domains without redefining the decomposition. Adding a domain remains possible but should be rare, and no evidence here bears on that case; the four-concern grouping indicates where one would belong.
 
 **E4 — Reusability.** The three scenario applications reuse overlapping domains without application-specific duplication; reuse is prescribed by D1 rather than left to team discretion.
 
