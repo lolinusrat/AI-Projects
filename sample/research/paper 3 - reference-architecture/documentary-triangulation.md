@@ -397,7 +397,7 @@ should not represent it as broadly established.
    almost any well-formed platform architecture.
 4. **Uneven provenance.** S3 was assessed from the published clause and Annex A
    structure rather than from the full paywalled text, and its cells carry lower
-   confidence than the five sources retrieved in full. S2 is cited by Article
+   confidence than the four sources retrieved in full. S2 is cited by Article
    number throughout but only Articles 9 and 14 were retrieved verbatim.
 5. **Two sources are not peer-reviewed.** S4 is vendor-authored and S5 is a
    single-author practitioner framework. They carry the most weight on P1 and P3,

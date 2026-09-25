@@ -588,6 +588,14 @@ if zp.exists():
           "zip entries sit under one named top-level folder")
     check(not any(re.search(r"__MACOSX|\.DS_Store|/\.", n) for n in names),
           "zip carries no macOS metadata", f"{[n for n in names if '.' == n.split('/')[-1][:1]]}")
+    # a directory entry without an execute bit unzips to a folder nobody can open
+    with zipfile.ZipFile(zp) as z:
+        bad_perm = [i.filename for i in z.infolist()
+                    if (i.external_attr >> 16) and (
+                        (i.filename.endswith("/") and (i.external_attr >> 16) & 0o555 != 0o555)
+                        or (not i.filename.endswith("/") and (i.external_attr >> 16) & 0o444 != 0o444))]
+    check(not bad_perm, "zip entries unpack readable (dirs 755-style, files 644-style)",
+          f"{bad_perm}")
     newest = max(f.stat().st_mtime for f in ART.glob("*.md"))
     check(zp.stat().st_mtime >= newest,
           "zip is not stale relative to the artifact files",
@@ -735,8 +743,8 @@ check("limit of effort" in paper,
       "manuscript attributes the single substitution to the instantiation, not to effort")
 
 # --------------- Fig. 4: legend, caption, prose and Table 1 must tell one story
-FEEDBACK = ("**Governance to runtime.**", "**Evaluation to developer experience.**",
-            "**Operations to model services.**")
+FEEDBACK = ("**Governance to runtime.**", "**Evaluation to Developer Experience.**",
+            "**Operations to Model Services.**")
 for h in FEEDBACK:
     check(h in paper, f"Section VII names the feedback relationship {h.strip('*.')}")
 check("Three feedback paths complete the model" in paper,
