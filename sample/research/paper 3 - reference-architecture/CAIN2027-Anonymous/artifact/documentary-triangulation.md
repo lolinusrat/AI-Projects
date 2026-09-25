@@ -103,7 +103,7 @@ A rating of ○ is a finding about the source's scope, not a criticism of it.
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **S1** NIST AI RMF + GenAI Profile | ○ | ◐ | ◐ | ◐ | ◐ | ◐ |
 | **S2** EU AI Act | ○ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| **S3** ISO/IEC 42001 | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| **S3** ISO/IEC 42001 | ○ | ◐ | ◐ | ◐ | ◐ | ◐ |
 | **S4** IBM GenAI Capability Model | ● | ◐ | ◐ | ● | ◐ | ◐ |
 | **S5** EAIOF | ● | ● | ● | ● | ◐ | ● |
 | **S6** Lu et al. | ◐ | ◐ | ◐ | ● | ◐ | ○ |
@@ -142,7 +142,7 @@ rubric. Quotation marks indicate verbatim text from the source.
 
 | Prop | Rating | Evidence (locator) | Rationale |
 |:--|:--:|:---|:---|
-| P1 | ◐ | Annex A: 38 controls in nine objectives, A.2–A.10, covering AI policy, internal organisation, resources, impact assessment, life cycle, data, information for interested parties, use, and third-party relationships | A decomposition of responsibilities, but thematic rather than of platform capabilities |
+| P1 | ○ | Annex A: 38 controls in nine objectives, A.2–A.10, covering AI policy, internal organisation, resources, impact assessment, life cycle, data, information for interested parties, use, and third-party relationships | Annex A decomposes management and control objectives thematically; it does not organise the shared platform by capabilities, so it does not engage P1 (re-rated from ◐, 25 September 2026) |
 | P2 | ◐ | A management-system standard applicable to any organisation providing or using AI systems | Stated independently of implementing technology by construction, which implies the proposition without stating it |
 | P3 | ◐ | A.3 requires roles and responsibilities to be defined and allocated; A.10 allocates responsibility across supplier and customer boundaries | Organisational boundaries, not technical interfaces |
 | P4 | ◐ | A.6 covers the AI system life cycle including operation and monitoring; A.9 covers responsible use | Operation and monitoring are required life-cycle controls, comparable to S1's post-deployment monitoring; where controls sit relative to a request is not addressed |
@@ -295,6 +295,30 @@ best-corroborated propositions. P4 is, and F2 now reports it with three sources.
 F3's substance is unchanged, and its cells now match it. F4 is recounted. F5 is
 unchanged.
 
+## Consistency re-rating — 25 September 2026
+
+**Original assessment snapshot: 31 August 2026; sources unchanged.** One further
+cell was found applied unevenly. NIST P1 is ○ because its Core is organised by
+risk-management function rather than capability; ISO/IEC 42001 P1 was ◐ on the
+ground that Annex A is "a decomposition of responsibilities, but thematic rather
+than of platform capabilities". Both are decompositions of responsibilities on a
+non-capability basis, which is the second clause of the §4 ○ definition — the
+source's structure "is organised on a basis that does not engage it". No source
+was re-read and no evidence changed.
+
+| Cell | Was | Now | Reason |
+|:---|:--:|:--:|:---|
+| S3 / P1 | ◐ | ○ | Annex A decomposes control objectives thematically; it does not organise the platform by capabilities — the same ground as S1 P1 |
+
+Totals move from 8 ●, 25 ◐, 3 ○ to **8 ●, 24 ◐, 4 ○**. The ● counts by
+proposition are unchanged (P1–P6 = 2, 1, 1, 3, 0, 1). Across the 24 and 25
+September passes, fourteen cells have been re-rated. The rubric is now printed in
+the Table 5 caption, so the asymmetry would have been visible to a reader.
+
+**What changes in the findings.** None in substance. F5 now reports all three
+governance sources as not organising on a capability basis, which strengthens its
+conclusion that P1 is corroborated thinly.
+
 ## 6 Findings
 
 **F1 — Full corroboration comes only from the capability sources.** Every ● in
@@ -347,9 +371,9 @@ than as introduced here.
 
 **F5 — Capability-based organisation of an enterprise AI platform is attempted
 by few independent sources.** Only S4 and S5 reach ● on P1, and both are outside
-peer review. NIST and the EU AI Act do not organise on this basis at all
-(○); ISO/IEC 42001 decomposes responsibilities thematically rather than into
-platform capabilities (◐); and Lu et al. work at the system rather than platform
+peer review. NIST, the EU AI Act and ISO/IEC 42001 do not organise on this basis at
+all (○) — ISO's Annex A decomposes control objectives thematically, not into
+platform capabilities; and Lu et al. work at the system rather than platform
 altitude (◐). The proposition is therefore corroborated but thinly, and the paper
 should not represent it as broadly established.
 
