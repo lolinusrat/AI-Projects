@@ -19,8 +19,8 @@ narrower question:
 
 **The two families are not equally external to the derivation.** The governance
 family — S1-S3, the NIST AI RMF with its Generative AI Profile, the EU AI Act and
-ISO/IEC 42001 — also informed the requirements of Section IV: R4, R5, R6, R7, R8
-and R12 cite them. Where those sources corroborate a proposition they partly
+ISO/IEC 42001 — is partly internal to the requirements of Section IV: R4, R5, R6, R7, R8
+and R12 cite S1 and S2. ISO/IEC 42001 (S3) is cited by no requirement. Where S1 and S2 corroborate a proposition they partly
 restate an input to it, and their ratings should be read as consistency rather
 than as confirmation. The structural family — S4-S6 — is largely independent of the requirements:
 S4 and S5 are cited by no requirement, while the Lu et al. taxonomy carried in
