@@ -223,7 +223,8 @@ check(before.splitlines()[1:] == after.splitlines()[1:],
 # manuscript reports F3 as an experiment, in its own section, prediction first
 check("## 10.3" in paper, "manuscript has a Section 10.3 reporting the substitution")
 s103 = paper[paper.index("## 10.3"):paper.index("# 11 Discussion")]
-check("should force an interface change" in s103,
+_pred = "should require no interface change outside that domain"
+check(_pred in s103 and "**Result" in s103 and s103.index(_pred) < s103.index("**Result"),
       "Section 10.3 states the prediction before the result")
 check("failure condition was not met" in s103.lower(),
       "Section 10.3 reports the outcome against the criterion fixed in advance")
