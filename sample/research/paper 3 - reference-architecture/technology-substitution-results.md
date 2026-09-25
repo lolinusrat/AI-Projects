@@ -234,6 +234,13 @@ candidates were examined after the F3 result was recorded. None did.
 | `Retriever` SPI, AI Runtime | Pre-existing SPI | **None** | Excluded: the contract has no realizations behind it |
 | `GuardrailExecutor` SPI, AI Runtime | Pre-existing SPI | Remote service client; local heuristic | Excluded; see below |
 
+**Record clarification (25 September 2026).** The sentence above stating that
+all three further candidates were examined after the F3 result was recorded is
+inaccurate. As the table records, the first candidate was excluded before the
+experiment (protocol §2); the other two were examined after the F3 result was
+recorded. This corrects the chronology only; it does not change the screening
+outcome or the F3 result.
+
 ### 11.1 Why the guardrail candidate was excluded
 
 Two reasons, either sufficient on its own.
