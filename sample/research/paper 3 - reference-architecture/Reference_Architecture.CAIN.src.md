@@ -252,9 +252,9 @@ The architecturally interesting property is that permission-aware retrieval is a
 
 ## 9.2 Scenario 2 — Enterprise Agentic Workflow with Human Approval
 
-A supplier invoice exception requires investigation across several systems and enterprise knowledge sources, a proposed resolution, and human approval before any financial commitment.
+A supplier invoice exception requires investigation across several systems and knowledge sources, a proposed resolution, and human approval before any financial commitment.
 
-Agent Services plans the investigation and invokes tools within declared permissions that Security enforces, using Model Services for inference and Knowledge Services where enterprise knowledge must be retrieved; the runtime enforces execution limits and interposes an approval step where governance policy or risk classification requires human authorization. The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes an agent that is useful from one that is merely active.
+Agent Services plans the investigation and invokes tools within declared permissions that Security enforces, using Model Services for inference and Knowledge Services where enterprise knowledge must be retrieved; the runtime enforces execution limits and interposes an approval step where governance policy or risk classification requires human authorization. The approver is a participant with authority, receiving the proposal with its evidence and confidence rather than a recommendation to accept. Evaluation assesses trajectory quality and the rate at which approvers override proposals, which distinguishes a useful agent from a merely active one.
 
 Where policy requires human approval, its workflow coordination belongs in the runtime: an approval step implemented independently by each application cannot be governed uniformly or evidenced consistently.
 
@@ -262,7 +262,7 @@ Where policy requires human approval, its workflow coordination belongs in the r
 
 An engineering organization adopts AI assistance for code review, where suggestions must respect internal standards, must not leak proprietary code to unapproved providers, and must be measurable in their effect on delivery.
 
-Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
+Developer Experience provides the APIs and SDKs through which code review is integrated into the engineering workflow; AI Runtime coordinates the code-review interaction; where review involves multi-step analysis, Agent Services plans the review and invokes approved engineering tools within declared permissions; Model Services routes to models approved for source code, which may be self-hosted for confidentiality; Security enforces data classification so that restricted repositories reach only approved endpoints; Platform Management versions and releases the capability so the workflow adopts changes without breaking; Evaluation measures engineering outcomes, such as defect escape rates, and AI-assistance measures such as suggestion acceptance, rather than model-level metrics alone. [@forsgren]
 
 ::: {custom-style="Caption"}
 **Table 3.** Capability coverage across the three reference scenarios. ● principal: part of the scenario's defining behavior; ◐ supporting: enables or assures that behavior, not always narrated; – not exercised.
@@ -274,7 +274,7 @@ Developer Experience provides the APIs and SDKs through which code review is int
 | AI Runtime | ● | ● | ● |
 | Model Services | ◐ | ◐ | ● |
 | Knowledge Services | ● | ◐ | – |
-| Agent Services | – | ● | – |
+| Agent Services | – | ● | ◐ |
 | Governance | ● | ● | ◐ |
 | Security | ● | ● | ● |
 | Evaluation | ● | ● | ● |
