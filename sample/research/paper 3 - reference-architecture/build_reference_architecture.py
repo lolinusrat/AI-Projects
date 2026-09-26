@@ -408,7 +408,9 @@ IEEE_STYLES = "".join([
               spacing='w:before="120" w:after="60"'),
     style_xml("Caption", "Caption", None, size="16", align="both", keep_lines=True,
               spacing='w:before="60" w:after="120"'),
-    style_xml("Bibliography", "Bibliography", None, size="16", align="both",
+    # arXiv has no page limit: left-align so long URLs do not open wide gaps.
+    style_xml("Bibliography", "Bibliography", None, size="16",
+              align="left" if VARIANT == "arxiv" else "both",
               indent='w:left="280" w:hanging="280"',
               spacing='w:before="0" w:after="20" w:line="200" w:lineRule="auto"'),
 ])
