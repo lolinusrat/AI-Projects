@@ -401,7 +401,7 @@ check("moreira-ra-eval" in cited_keys,
       "manuscript cites the 2026 mapping study on reference-architecture evaluation")
 check("experimental methods the most common evaluation approach" in paper,
       "manuscript concedes that experimental RA evaluation is established practice")
-check("maccormack" in cited_keys and "propagation-cost metrics" in paper,
+check("maccormack" in cited_keys and ("propagation-cost metrics" in paper or "propagation-cost and decoupling-level metrics" in paper),
       "manuscript distinguishes the substitution test from propagation-cost metrics")
 check("gopinath-substrate" in cited_keys,
       "manuscript cites the nearest contemporary substrate-portability work")
