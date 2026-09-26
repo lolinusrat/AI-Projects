@@ -585,7 +585,7 @@ def keep_table_together(tbl):
     return tbl
 
 
-def keep_caption_with_table(xml):
+def keep_caption_with_table(xml, only=None):
     """A table caption sits above its table, so it needs keepNext too.
 
     Figure captions sit below their figure and must not get keepNext, so this
@@ -594,6 +594,8 @@ def keep_caption_with_table(xml):
     """
     def one(m):
         p = m.group(0)
+        if only and not any(t in re.sub(r"<[^>]+>", "", p) for t in only):
+            return p
         if "<w:keepNext/>" in p:
             return p
         if "<w:pPr>" in p:
@@ -643,6 +645,10 @@ def patch_tables(xml):
     # limit, gets captions bound to their tables; CAIN keeps the space.
     if not VARIANT.startswith("cain"):
         xml_out = keep_caption_with_table(xml_out)
+    else:
+        # Binding every caption costs CAIN about five lines; Table 4's caption
+        # is the one Word strands at a column foot, so bind that one alone.
+        xml_out = keep_caption_with_table(xml_out, only=("Table 4.",))
     return xml_out
 
 
