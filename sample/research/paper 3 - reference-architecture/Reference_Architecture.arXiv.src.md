@@ -428,7 +428,7 @@ This paper derived ten capability domains for shared enterprise AI platforms fro
 
 **Data availability.** The replication package, including the evidence registers behind Tables 4 and 5 and the frozen protocol, interface inventories, results and negative control of the substitution experiment, is openly available under CC BY 4.0 at <https://doi.org/10.5281/zenodo.22975770>.
 
-**Acknowledgment.** The author utilized OpenAI ChatGPT and Anthropic Claude for text drafting and language revision. All AI-generated content was reviewed and verified by the author, who retains full responsibility for the research design, data analysis, evidence, and conclusions.
+**Acknowledgment.** The author utilized OpenAI ChatGPT and Anthropic Claude for text drafting and language revision. All AI-generated content was reviewed and verified by the author, who retains full responsibility for the research design, data analysis, evidence, and conclusions. The author thanks Matteo Esposito for reviewing an earlier version of the manuscript and for his helpful feedback.
 
 # References
 
