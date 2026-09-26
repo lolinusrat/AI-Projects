@@ -61,7 +61,10 @@ archived on Zenodo. The paper cites the **concept DOI**, which always resolves t
 the latest version:
 
 - concept DOI (cite this): **10.5281/zenodo.22975770**
-- v1.0 version DOI: 10.5281/zenodo.22975771 (v1.0.1–v1.0.3 are wording fixes; Zenodo mints their DOIs as it processes them)
+- version DOIs (do not cite; the Zenodo badge shows the latest one):
+  v1.0 10.5281/zenodo.22975771, v1.0.1 10.5281/zenodo.22976001,
+  v1.0.2 10.5281/zenodo.22976057, v1.0.3 10.5281/zenodo.22976066
+  (v1.0.1–v1.0.3 are wording fixes)
 
 The DOI appears in Section III and in a *Data availability* statement, as text
 only — deliberately **not** as a bibliography entry. Every entry prints in every
