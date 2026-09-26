@@ -78,6 +78,17 @@ matrix = (ART / "commercial-platform-evidence-matrix.md").read_text(encoding="ut
 reg = re.findall(r"^\| (Amazon Bedrock|Microsoft Foundry|Google Vertex AI|IBM watsonx) \| "
                  r"([^|]+?) \| ([" + SYM + r"]) \|", matrix, re.M)
 check(len(reg) == 40, "artifact register has 40 rows", f"{len(reg)}")
+# each vendor section restates its Table 4 column; the Vertex AI one once lagged
+# a re-rating, so every restated row is checked against the manuscript column
+_col = {"A — Amazon": 0, "B — Microsoft": 1, "C — Google": 2, "D — IBM": 3}
+_stale = []
+for _sec, _i in _col.items():
+    _m = re.search(r"^## " + _sec + r".*?^Final Table 4 row: \*\*([" + SYM + r" ]+)\*\*",
+                   matrix, re.M | re.S)
+    _want = " ".join(t3_cells[(r[0], _i)] for r in t3_body)
+    if not _m or _m.group(1).strip() != _want:
+        _stale.append(f"{_sec}: {(_m.group(1).strip() if _m else 'missing')} vs {_want}")
+check(not _stale, "each vendor section's restated row equals its Table 4 column", f"{_stale}")
 plat_order = ["Amazon Bedrock", "Microsoft Foundry", "Google Vertex AI", "IBM watsonx"]
 reg_map = {(d.strip(), plat_order.index(p)): s for p, d, s in reg}
 check(set(reg_map) == set(t3_cells), "register cells match Table 4 cells",
