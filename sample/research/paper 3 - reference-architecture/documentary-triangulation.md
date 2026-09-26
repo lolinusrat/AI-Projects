@@ -180,7 +180,7 @@ rubric. Quotation marks indicate verbatim text from the source.
 | P3 | ◐ | The growing capabilities of foundation models "can eventually absorb other components of AI systems, posing challenges of moving boundary and interface evolution in architecture design" (FM-systems reference architecture, abstract) | Boundary and interface evolution is a named architectural concern with a dedicated design decision, but between components of an individual system — the narrower unit on which S6 P1 is also partial |
 | P4 | ● | Both architectures target responsible foundation-model systems and agents, addressing responsible-AI quality attributes "such as security and accountability" through patterns applied around the model and the agent; the agent architecture is evaluated by mapping to two real-world agents | Controls are placed architecturally around execution |
 | P5 | ◐ | Continuous validation and monitoring appear among the patterns | Feedback is not presented as a distinct set of architectural relationships |
-| P6 | ○ | Ownership, capability versioning and an operating model are not addressed | Out of scope for a system-level reference architecture |
+| P6 | ○ | Ownership and an operating model are not addressed. Versioning appears as a co-versioning registry and AIBOM audit traceability; accountability is named as a responsible-AI quality attribute | Accountability and co-versioning are engaged, but not ownership and lifecycle of capabilities independently of their consumers: the structure is organised on a basis that does not engage P6 (second clause of the §4 ○ definition). Rationale corrected 22 September 2026; rating unchanged |
 
 ### 5.2 Negative and qualifying findings, retained
 
