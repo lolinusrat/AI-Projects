@@ -368,7 +368,7 @@ check("cross-boundary interface change is measured as the outcome" in paper,
 # The artifact writes citations as "[29] Lu et al.". Bibliography numbering is
 # positional, so adding a reference silently invalidates every later number. This
 # once left 19 of 20 artifact citations pointing at the wrong work.
-_disp = {"Amershi et al.": "amershi-se4ml", "Dekoninck et al.": "dekoninck-routing",
+_disp = {"EU AI Act": "eu-ai-act", "CNCF": "cncf-platforms", "NIST AI RMF": "nist-airmf", "Amershi et al.": "amershi-se4ml", "Dekoninck et al.": "dekoninck-routing",
          "Edge et al.": "edge-graphrag", "Evans": "evans-ddd", "Forsgren et al.": "forsgren",
          "Hogan et al.": "hogan", "Lewis et al.": "lewis-rag", "Liu et al.": "liu-agent-patterns",
          "Lu et al.": "lu-taxonomy", "NIST AI RMF": "nist-airmf",
