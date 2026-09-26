@@ -54,15 +54,25 @@ Do not use or promote the CAIN title publicly until notification (11 Jan 2027).
 2. **Do not retitle this preprint** to match any later anonymous CAIN title. The
    public record keeps this title.
 
-## Known open point
+## Replication package
 
-The paper refers to "an accompanying replication package" without a URL, because
-the artifact is not yet public. If the artifact is later published (Zenodo, for a
-DOI), the sentence in Section III should gain the URL. The three builds now share
-one bibliography (all 55 references, identical numbering), so the artifact's
-reference numbers apply to this preprint unchanged. *(Updated 25 September 2026:
-an earlier note said the arXiv build carried one extra reference; Liu et al. has
-since been added to the CAIN builds too.)*
+Public, named, CC BY 4.0: <https://github.com/lolinusrat/capability-reference-architecture-artifact>,
+archived on Zenodo. The paper cites the **concept DOI**, which always resolves to
+the latest version:
+
+- concept DOI (cite this): **10.5281/zenodo.22975770**
+- v1.0 version DOI: 10.5281/zenodo.22975771 (v1.0.1–v1.0.3 are wording fixes; Zenodo mints their DOIs as it processes them)
+
+The DOI appears in Section III and in a *Data availability* statement, as text
+only — deliberately **not** as a bibliography entry. Every entry prints in every
+build, so a reference would put the author's name into the anonymous CAIN
+manuscript and would renumber the arXiv bibliography away from the artifact's
+"[n] Name" citations. The CAIN builds must never link this package.
+
+The package is built by `build_replication_package.py` from the named artifact
+files at the paper root; rebuild, push and release a new version whenever those
+files change. The three builds share one bibliography (59 references), so the
+artifact's reference numbers apply to this preprint unchanged.
 
 ## Provenance
 

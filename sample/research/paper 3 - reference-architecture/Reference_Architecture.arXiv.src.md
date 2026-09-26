@@ -98,7 +98,7 @@ The work follows a design science research method, which is appropriate because 
 
 **Demonstration.** The architecture is exercised against three representative enterprise scenarios (Section 9) rather than a single proprietary implementation, so that the demonstration can be inspected independently, following the guidance that reference architectures should be demonstrated across the class of systems they target. [@angelov;@galster]
 
-**Evaluation.** The architecture is evaluated against eight criteria (Section 10) using scenario-based analysis in the tradition of architecture evaluation methods, [@kazman-atam] supplemented by a capability-coverage comparison, a documentary triangulation whose evidence overlap is disclosed in Section 10.2, and a technology-substitution experiment (Section 10.3). Per-cell evidence is retained in an accompanying research artifact, organized as a replication package that maps each claim to the file holding its evidence and to the steps that reproduce it. Threats to validity are discussed in Section 11.2.
+**Evaluation.** The architecture is evaluated against eight criteria (Section 10) using scenario-based analysis in the tradition of architecture evaluation methods, [@kazman-atam] supplemented by a capability-coverage comparison, a documentary triangulation whose evidence overlap is disclosed in Section 10.2, and a technology-substitution experiment (Section 10.3). Per-cell evidence is retained in an accompanying research artifact, organized as a replication package that maps each claim to the file holding its evidence and to the steps that reproduce it; it is archived at <https://doi.org/10.5281/zenodo.22975770>. Threats to validity are discussed in Section 11.2.
 
 # 4 Enterprise AI Platform Requirements
 
@@ -425,6 +425,8 @@ The resulting value is therefore not another catalog of enterprise AI technologi
 # 12 Conclusion
 
 This paper derived ten capability domains for shared enterprise AI platforms from twelve requirements and explicit boundary criteria, making execution-path assurance, feedback relationships and ownership explicit. Technologies are implementation choices; this work proposes capability responsibilities, interfaces and ownership as a more stable basis for architectural commitments. Evaluation combined commercial-platform comparison, documentary triangulation and a heterogeneous substitution test, which observed no cross-boundary interface change for the Model Services substitution. Future work should evaluate the boundaries with independent practitioners, extend substitution testing to further capability domains and independently developed instantiations, and extend evaluation to additional enterprise deployments where operational evidence can be reported.
+
+**Data availability.** The replication package, including the evidence registers behind Tables 4 and 5 and the frozen protocol, interface inventories, results and negative control of the substitution experiment, is openly available under CC BY 4.0 at <https://doi.org/10.5281/zenodo.22975770>.
 
 **Acknowledgment.** The author utilized OpenAI ChatGPT and Anthropic Claude for text drafting and language revision. All AI-generated content was reviewed and verified by the author, who retains full responsibility for the research design, data analysis, evidence, and conclusions.
 
